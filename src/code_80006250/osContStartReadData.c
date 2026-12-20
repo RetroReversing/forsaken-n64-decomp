@@ -1,0 +1,39 @@
+#include "common.h"
+
+/* identical to func_8001E330 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to osContStartReadData in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
+/* identical to osContStartReadData in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to osContStartReadData in TARZAN (local match library) (matched), with its names changed by decompdecomp */
+/* identical to func_80008890 in Donald Duck Goin' Qu (local match library) (matched), with its names changed by decompdecomp */
+/* identical to osContStartReadData in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
+/* identical to func_8003FC70 in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
+/* identical to osContStartReadData in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
+/* identical to osContStartReadData in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
+/* identical to osContStartReadData in TWINE (local match library) (matched), with its names changed by decompdecomp */
+/* identical to osContStartReadData in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
+extern char D_800B5CE0[];
+extern u8 D_800B5D20;
+s32 osRecvMesg(s32, s32, s32);
+void func_80019BA4(void);
+void func_80019C10(void);
+void __osPackReadData(void);
+s32 __osSiRawStartDma(s32, void *);
+
+/* Starts a controller read: if the last PIF command was not a button read, sends the
+   packed command first and waits for the reply. Then starts the PIF read DMA and
+   returns its result. Holds the PIF lock for the whole sequence. */
+s32 osContStartReadData(s32 mq)
+{
+    s32 ret;
+
+    func_80019BA4();
+    if (D_800B5D20 != 1) {
+        __osPackReadData();
+        __osSiRawStartDma(1, D_800B5CE0);
+        osRecvMesg(mq, 0, 1);
+    }
+    ret = __osSiRawStartDma(0, D_800B5CE0);
+    D_800B5D20 = 1;
+    func_80019C10();
+    return ret;
+}

@@ -1,0 +1,34 @@
+extern u8 D_800E4CF2;
+extern char D_8038F800[];
+extern char D_803B5000[];
+u32 func_80018E00(void);
+
+void func_800D15E8(s32 arg0, s32 arg1, u32 arg2) {
+    u32 idx;
+    s32 off;
+    u16 px;
+    u32 hi;
+    char *p1;
+    char *p2;
+    u16 i;
+
+    if (D_800E4CF2 != 0) {
+        idx = func_80018E00() >> 1;
+        if (idx >= 0xF0) {
+            idx = 0xEF;
+        }
+        off = idx * 0x280;
+        p2 = D_8038F800 + off;
+        p1 = D_803B5000 + off;
+        hi = (arg0 << 8) & 0xF800U;
+        px = hi | ((arg1 << 3) & 0x7C0) | ((arg2 >> 2) & 0x3E);
+        i = 0;
+        do {
+            *(u16 *)p1 = px;
+            p1 += 2;
+            *(u16 *)p2 = px;
+            p2 += 2;
+            i++;
+        } while (i < 0x3C0);
+    }
+}

@@ -1,0 +1,81 @@
+extern s32 func_8000BDE4(s32, void *, u8, s32, s32, s32, u8 *, s32, s32);
+extern u8 D_80022090;
+extern s16 D_80022094;
+extern s16 D_80022098;
+extern s32 D_8002209C;
+extern s32 D_800220B4;
+extern f32 D_800220BC;
+extern f32 D_800220C0;
+extern f32 D_800233F8;
+extern f32 D_800233FC;
+extern u8 D_800400F0;
+extern s16 D_8004010E;
+extern s32 D_8004013C;
+extern s16 D_80040150;
+extern u16 D_80040158;
+extern u16 D_8004015A;
+extern s16 D_80040178;
+extern s32 D_800DD39C;
+extern s32 D_800E4494;
+extern u16 D_800E5450;
+extern s32 *D_800E5460;
+extern s32 D_800E5650;
+extern u8 D_800E56C0;
+extern s32 D_80176328;
+
+struct un4 { u8 b[4]; };
+
+void func_800CFDC4(void) {
+    u8 sp28[0x100];
+    s32 var_a1;
+    s32 var_a3;
+    s32 i;
+    u8 *p;
+
+    { var_a3 = func_8000BDE4(0xF, &D_800E5650, ((struct { u8 p[0x35]; u8 b; u8 r[2]; } *)&D_800E56C0)[D_80176328].b, 0, 0, 0x100, sp28, 0, 0);
+    if (var_a3 == 0) {
+        p = sp28;
+        var_a1 = 0;
+        for (i = 0x47; i >= 0; i--) {
+            var_a1 += *p++;
+        }
+        if (var_a1 == *(s32 *)(sp28 + 0x48)) {
+            if (*(s32 *)(sp28 + 0x44) != (s32)0xC0D0FACE) {
+                var_a3 = 1;
+            } else {
+                do { do { for (i = 0; i < 0x1E; i++) {
+                    (&D_800400F0)[i] = sp28[i];
+                }
+                for (i = 0; i < 4; i++) {
+                    (&D_80022090)[i] = sp28[0x1E + i];
+                }
+                *(struct un4 *)&D_8004013C = *(struct un4 *)(sp28 + 0x24);
+                do { D_80022094 = 1; D_80040178 = 0; D_8004010E = 0; } while (0);
+                {
+                  __typeof__((sp28[0x23]) + 0) callArg = sp28[0x23];
+                  D_80040150 = sp28[0x22];
+                  D_80022098 = callArg;
+                }
+                D_800220C0 = *(f32 *)(sp28 + 0x28);
+                D_800220BC = *(f32 *)(sp28 + 0x2C); } while (0);
+                D_800233F8 = *(f32 *)(sp28 + 0x30);
+                D_800233FC = *(f32 *)(sp28 + 0x34);
+                D_80040158 = *(u16 *)(sp28 + 0x38); } while (0);
+                D_8004015A = *(u16 *)(sp28 + 0x3A);
+                {
+                  __typeof__(((*(s32 *)(sp28 + 0x3C) & ~0x13BF) | 0x40) + 0) callArg1 = (*(s32 *)(sp28 + 0x3C) & ~0x13BF) | 0x40;
+                  D_800220B4 = *(s32 *)(sp28 + 0x40);
+                  D_8002209C = callArg1;
+                }
+            }
+        } else {
+            var_a3 = 1;
+        }
+    }
+    if (var_a3 != 0) {
+        D_800E5460 = &D_800E4494;
+    } else {
+        D_800E5460 = &D_800DD39C;
+    } }
+    D_800E5450 |= 0xA;
+}

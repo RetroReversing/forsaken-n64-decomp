@@ -1,0 +1,94 @@
+name: Forsaken (North America)
+sha1: 03686669dd065e76f269b604a107c7683058e24c
+options:
+  disassemble_all: true
+  auto_decompile_empty_functions: false
+  basename: forsaken
+  target_path: baserom.z64
+  elf_path: build/forsaken.elf
+  base_path: .
+  platform: n64
+  compiler: KMC
+  ld_script_path: forsaken.ld
+  ld_dependencies: true
+  find_file_boundaries: true
+  header_encoding: ASCII
+  o_as_suffix: true
+  use_legacy_include_asm: false
+  mips_abi_float_regs: o32
+  symbol_addrs_path:
+  - symbol_addrs.txt
+  reloc_addrs_path:
+  - reloc_addrs.txt
+  extensions_path: tools/splat_ext
+  rodata_string_guesser_level: 2
+  data_string_guesser_level: 2
+  create_bss_pads: false
+segments:
+- name: header
+  type: header
+  start: 0
+- name: ipl3
+  type: bin
+  start: 64
+- name: entry
+  type: code
+  start: 4096
+  vram: 2147484672
+  subsegments:
+  - - 4096
+    - hasm
+  - - 4180
+    - data
+- name: main
+  type: code
+  start: 10160
+  vram: 2147490736
+  follows_vram: entry
+  subsegments:
+  - - 10160
+    - rodata
+    - main_data_27B0
+  - - 10176
+    - c
+    - main_text_27C0
+  - - 15168
+    - rodata
+    - main_data_3B40
+- type: bin
+  start: 15728
+  follows_vram: main
+- name: code_80006250
+  type: code
+  start: 28240
+  vram: 2147508816
+  subsegments:
+  - - 28240
+    - c
+    - code_80006250
+  - - 142396
+    - rodata
+    - code_80006250_data_22C3C
+  - - 142400
+    - c
+    - code_80006250_text_22C40
+  - - 142444
+    - rodata
+    - code_80006250_data_22C6C
+- type: bin
+  start: 142448
+- name: program_800B82B0
+  type: code
+  start: 8388608
+  vram: 2148238000
+  subsegments:
+  - - 8388608
+    - data
+    - program_800B82B0_startup_data
+  - - 8438992
+    - c
+    - program_800B82B0
+  - - 8492724
+    - data
+    - program_800B82B0
+- - 9209416
