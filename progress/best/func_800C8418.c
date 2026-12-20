@@ -1,4 +1,4 @@
-s32 func_800C8684();
+s32 drawFontChar();
 extern f32 D_800B8B40;
 extern f32 D_800B8B44;
 extern u16 gSceneStateFlags;
@@ -31,10 +31,10 @@ void func_800C8418(u8 *arg0, u8 *arg1, u16 arg2, s16 arg3, u8 arg4, f32 unused_p
             if (!(gSceneStateFlags & 8)) {
                 do { xx = (s16)x; } while (0);
             } else {
-                func_800C8684(arg0, (s16)(x - gFadeProgress / 30), arg3, (c - 0x20) & 0xFF, arg4 & 0xFF, arg5 & 0xFF, arg6 & 0xFF, v & 0xFF);
+                drawFontChar(arg0, (s16)(x - gFadeProgress / 30), arg3, (c - 0x20) & 0xFF, arg4 & 0xFF, arg5 & 0xFF, arg6 & 0xFF, v & 0xFF);
                 do { xx = x + gFadeProgress / 30; } while (0);
             }
-            do { x += func_800C8684(arg0, xx, arg3, (c - 0x20) & 0xFF, arg4 & 0xFF, arg5 & 0xFF, arg6 & 0xFF, v & 0xFF); } while (0);
+            do { x += drawFontChar(arg0, xx, arg3, (c - 0x20) & 0xFF, arg4 & 0xFF, arg5 & 0xFF, arg6 & 0xFF, v & 0xFF); } while (0);
             if (*arg1 == 0xA) {
                 arg1++;
                 x = arg2;

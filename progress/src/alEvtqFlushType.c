@@ -15,23 +15,23 @@ s32 osSetIntMask(s32);
 void alLink(void *, void *);
 void alUnlink(void *);
 
-void alEvtqFlushType(void *arg0, s16 arg1) {
-    s32 temp_s4;
-    void *temp_s1;
-    void *var_s0;
+/* Removes every queued event of the given type from the event queue, folding each removed event's delay into the following event so timing is kept, then relinks it onto the queue. */ void alEvtqFlushType(void *evtq, s16 eventType) {
+    s32 savedIntMask;
+    void *nextEvent;
+    void *event;
 
-    temp_s4 = osSetIntMask(1);
-    var_s0 = *(void **)((s8 *)arg0 + 8);
-    while (var_s0 != NULL) {
-        temp_s1 = *(void **)var_s0;
-        if (*(s16 *)((s8 *)var_s0 + 0xC) == arg1) {
-            if (temp_s1 != NULL) {
-                *(s32 *)((s8 *)temp_s1 + 8) += *(s32 *)((s8 *)var_s0 + 8);
+    savedIntMask = osSetIntMask(1);
+    event = *(void **)((s8 *)evtq + 8);
+    while (event != NULL) {
+        nextEvent = *(void **)event;
+        if (*(s16 *)((s8 *)event + 0xC) == eventType) {
+            if (nextEvent != NULL) {
+                *(s32 *)((s8 *)nextEvent + 8) += *(s32 *)((s8 *)event + 8);
             }
-            alUnlink(var_s0);
-            alLink(var_s0, arg0);
+            alUnlink(event);
+            alLink(event, evtq);
         }
-        var_s0 = temp_s1;
+        event = nextEvent;
     }
-    osSetIntMask(temp_s4);
+    osSetIntMask(savedIntMask);
 }

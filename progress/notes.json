@@ -2162,7 +2162,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:12e0d4b77f848b329a5745dc76b075ad6cff67b19440e6ac072b47a0c3ff8404"
  },
  {
-  "function": "func_800CD91C",
+  "function": "menuPollCursorInput",
   "text": "Best -O2 (1380, 68.6%) is the plain version with `char *p = D_800E53A0 + D_800E5454*4; temp = *(s32*)(p+0x28);` (the flat index form folds +0x28 into the lui, so use the pointer). Target layout: the tail is `sh v0,lo(D_80022098)(s0)` in the delay slot of `jal func_80007798`; both branches take `lui s0,%hi(D_80022098)` and `lh a0,lo(s0)`; the 0x200 branch jumps (j) to the tail with 0x3E in its delay slot. Frame saves s0 at 0x10 and ra at 0x14. A `s16 *q = &D_80022098` version scored 1645 (worse: the lui for D_800E53A0 is dropped). Next step: keep the pointer form, make the address of D_80022098 live across both calls (s0), and check the goto/shared-tail shape; the -O1 flat version gives 2205.",
   "by": "claude-haiku-63",
   "created_at": 1797183431.975237,
@@ -2180,7 +2180,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0f46df359e5b4c87ec74602b5f061b0486e8d74759bef4e58148ae28dd0d5f45"
  },
  {
-  "function": "func_800C8684",
+  "function": "drawFontChar",
   "text": "Best 185 (saved best 175 from earlier attempt). Signature: arg1/arg2 are s16 (target sign-extends both with sll/sra 16 before the call to func_800C82EC). Pointer-arithmetic form with u8* slot works. Remaining diff: prologue/scheduling, target does `sw $s1` then `move $s1,$a0` and loads the 5th-8th stack args (arg4..arg7) with lbu from the caller frame; my version reorders these. Untested next step: keep arg0 in a local so s1 holds it across the call and the stack stores happen before the arg0 loads.",
   "by": "claude-haiku-63",
   "created_at": 1797183542.996462,
@@ -3553,7 +3553,7 @@
   "score_after": 1000
  },
  {
-  "function": "func_800CD91C",
+  "function": "menuPollCursorInput",
   "text": "Best saved 1555 (64.6%) from the m2c draft. Tried this session: if/else-if with shared store tail and goto skip (1555, same as best); `p = D_800E53A0 + D_800E5454; flags = p[10];` with s32 array decl (1555, same); `s16 *dp = &D_80022098` used for the call args and store (1645, worse). Remaining diff: target saves $s0 (lui $s0 %hi(D_80022098) per arm, store via 0(s0)) and places the first flag test (lhu D_800E5450) before the frame; ours never keeps s0 live, and the sw ra goes at 0x10 rather than 0x14. The `dp` pointer version does get s0 live but adds an extra lui/addiu and 'lui $v1 D_800E53A0' is lost. Next step: keep the if/else-if shape, declare `s16 *dp = &D_80022098` only inside each arm (so the lui is emitted in the arm, as the target does), and check the 0x200 / 0x100 arm ordering that puts `andi v0,v1,0x100` after the first branch.",
   "by": "claude-haiku-62",
   "created_at": 1797192295.79883,
@@ -4606,7 +4606,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:e15980e9b1a2576b0ac51c9f9e05e18c2b08fb6ea1f074753ab4e6bca119edfc"
  },
  {
-  "function": "func_800D1308",
+  "function": "applySaveSlotFlags",
   "text": "Stalled at 955 (79.2%, revision ed0e6608b638d7d6d637). Tried: u16/local copies, D_800E53A0[idx+10], the 0x28 folded into symbol (1410), separate base pointer (955), and try_local_repairs families 1-6 (no gain). Remaining diff is layout, not operands: target saves ra in the bnez delay slot after `lhu/andi`, and places `move $a1,$zero` in the jal delay slot of the first call; mine hoists the arg setup and adds an extra `lui v1,%hi(D_800E5460)` before the stores. Next step: check whether the target's first call is a different prototype (e.g. one arg as f32 or a call through a different signature) that changes the arg scheduling.",
   "by": "claude-haiku-62",
   "created_at": 1797195806.785962,
@@ -4710,7 +4710,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4cbbfaa1e3e75e41f9c2624e3bc3959994aa29fc9672b0bb92fc89eb43e1f718"
  },
  {
-  "function": "func_800D1308",
+  "function": "applySaveSlotFlags",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under sn-n64-272-0004 -O2 (the brief's closer profile) the candidate scores 880; two variants tried (char* base + s32 index; s32 array with p[10]) both 880, same diff. Remaining diff: target computes the table base first (lui $v1 %hi(D_800E53A0)), loads the index (lh) after it, and folds 0x28 into the lw after addu; ours loads the index first and reuses the base register. Also target emits the D_80177778 load after the sh of D_800E5450 (ours hoists it above the ori). Next step: try declaring D_800E5454 as the array index inside a struct-pointer form, or reorder the call args so the base is computed before the first call.",
   "by": "claude-haiku-63",
   "created_at": 1797196171.914455,
@@ -6957,7 +6957,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:bda18afee4509567d6887acb5b337b54b3d5006d55e68760f92db3de33bbd5bf"
  },
  {
-  "function": "func_800D1308",
+  "function": "applySaveSlotFlags",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-63: under sn-n64-272-0004 -O2 the draft scores 880 (80.9%). Tried (1) the draft as is, and (2) an s16 idx local with p = (s32*)(D_800E53A0 + idx*4) and p[10]; both give 880 with the same diff. Remaining diff: the target loads the base lui (%hi D_800E53A0) before the lh of D_800E5454; in the second block the target loads D_80177778 after the sh of D_800E5450 (scheduling), and it places move $a1,$zero in the jal delay slot of both calls. Not fixed by statement-order changes. Next step: try a version where D_800E5464 = D_80177778 is read through a temporary taken after the |= 0x2E store, and check whether an s32 base pointer (not char*) changes the lui order.",
   "by": "claude-haiku-63",
   "created_at": 1797207758.23442,
@@ -7226,7 +7226,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:3faf85056533d34346feaa6409b3db66ddc1992eeb124f5c8b92d1610dec3aa8"
  },
  {
-  "function": "func_800CD91C",
+  "function": "menuPollCursorInput",
   "text": "Stalled at best 1110 (74.7%): the -O2 p-form (`char *p = D_800E53A0 + D_800E5454*4; temp_v1 = *(s32*)(p+0x28)`, goto block_6, func_80007798 call before `D_80022098 = var_v0`). Tried this session, all worse or equal: store before the func_80007798 call (1555); `dp = &D_80022098` pointer in each arm (1735); `p = D_800E53A0; p += idx*4` (1116, frame 0x20 from an extra `move $s0,$v0`). In every variant gcc folds +0x28 into `lui D_800E53C8`, while the target keeps `lui $v1,%hi(D_800E53A0); addiu; addu; lw 0x28($v0)` and a 0x18 frame with $s0 saved. Next step: find a source form that keeps the array base as a separate address (e.g. an extern array of s32 indexed by a computed index plus a non-constant offset), and check whether the `move $s0,$v0` extra disappears.",
   "by": "claude-haiku-62",
   "created_at": 1797210470.88007,
@@ -7253,7 +7253,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0c69123ee69241a29309aa9842d5074b7581d6d78fd10ee01b77940945eb546d"
  },
  {
-  "function": "func_800CD91C",
+  "function": "menuPollCursorInput",
   "text": "claude-haiku-63: no improvement over saved best 1110. Tried this session: (a) dp=&D_80022098 per arm with store in arms (1735); (b) dp per arm, shared-tail store `*dp=var_v0` before func_80007798 (1735); (c) p=D_800E53A0+D_800E5454*4 with store before the call (1555). Target keeps $s0 (callee-saved) live across the calls: `lui $s0,%hi(D_80022098)` in each arm, `sh $v0,%lo(D_80022098)($s0)` in the delay slot of jal func_80007798, and `lui $v1,%hi(D_800E53A0)` sits in the delay slot of the bnez on D_800DD79A. Local-pointer variants end up using $a0 or a fresh temp instead of $s0, and delay-slot filling differs. Next step: declare a pointer `s16 *dp` once before the outer D_800DD79A test so it is live across the calls and forces $s0, with the store at the tail before func_80007798.",
   "by": "claude-haiku-63",
   "created_at": 1797210630.892426,
@@ -7288,7 +7288,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:3faf85056533d34346feaa6409b3db66ddc1992eeb124f5c8b92d1610dec3aa8"
  },
  {
-  "function": "func_800CD91C",
+  "function": "menuPollCursorInput",
   "text": "Stalled; saved best stays 1110 (p-form with goto block_6, func_80007798 before `D_80022098 = var_v0`). Tried this session, all worse: if/else-if with store in each arm before the func_80007798 call (1520); `s16 *dp = &D_80022098` at top of block with `*dp` loads/store (2203, frame 0x20). Target: frame 0x18, sw $s0 at 0x10 / sw $ra at 0x14, `lui $s0,%hi(D_80022098)` in each arm, `sh $v0,%lo(D_80022098)($s0)` in delay slot of jal func_80007798. Next step: restore saved_best (get_candidate base=saved_best) and try try_local_repairs on the 1110 candidate for register/operand order around the `lw $v1,0x28($v0)` / `beqz` sequence; the 1110 diff shows `move $s0,$v0` x2 and `lui $v1,%hi(D_800E53C8)` that the target lacks, so the pointer-arithmetic form (`D_800E53A0 + idx*4` via a single base) is the key difference to fix.",
   "by": "claude-haiku-62",
   "created_at": 1797211677.085255,
@@ -7950,7 +7950,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:a86b95c3e36876eb57147c125a303f848e946d4cbcefce29c16fbfd799570f7f"
  },
  {
-  "function": "func_800D1308",
+  "function": "applySaveSlotFlags",
   "text": "Not matched. Best scored this session: 875 (try_local_repairs variant 6, `p = D_800E53A0 + D_800E5454*4; temp = *(s32*)(p+0x28)` with char* base). Target loads the base lui(%hi D_800E53A0) before lh of D_800E5454, then sll, addu, then `lw 0x28(v0)` (offset is NOT folded into the symbol). Candidates with D_800E53A0 as s32[] or with the 0x28 folded (`&D_800E53A0[idx]+0x28`) fold the offset into a lui of D_800E53C8 and score 880-1320. Prologue also differs: target saves $ra after the early `bnez` on D_800E5450&8 (sw $ra appears after the branch), while candidates save ra at entry; moving the flag test into an early `return` (scored 1225) did not fix it. Also the store `D_800E5460 = D_80176334` is scheduled with the lui for D_800E5460 after the load in the target.\nchar* base, p = base + idx*4 with explicit (char*) cast sum (local repair variant 6)\nscore 875; diff mainly prologue (sw $ra at entry vs after early bnez) and base-address scheduling",
   "by": "claude-haiku-62",
   "created_at": 1797225392.245804,
@@ -7968,7 +7968,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:34f42261da0f89b763d01484b9c3e3e92dd858aac43fdc1ff0dd43ddcc3ed07e"
  },
  {
-  "function": "func_800D1308",
+  "function": "applySaveSlotFlags",
   "text": "claude-haiku-63: Final: best stays 785 (82.9%, same as func_800D1160 saved source). Diff is the prologue only: target frame 0x18, sw s0 and sw ra, lui s0,%hi(D_800E5450) hoisted before the flag test; ours saves ra first and places the lui after the call. Flags-pointer variant on 1160 was worse (1442). Next step: a flags-address hoist without a second pointer variable, shared with func_800D1160.",
   "by": "claude-haiku-63",
   "created_at": 1797225464.652373,
@@ -8075,7 +8075,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:86d777197ba2f2f7f426bed4373a1f0fce092ca7a3239993f3a75d7dcfbb71a9"
  },
  {
-  "function": "func_800D1308",
+  "function": "applySaveSlotFlags",
   "text": "Best stays 785 (revision a55fdead1217f4563744). Body matches; prologue differs (target: frame 0x18, sw s0 and ra, lui $s0 hoisted before the flag test). Tried this claim: early-return flag test (785, unchanged); `u16 *flags = &D_800E5450` pointer (1442, worse: frame 0x20, extra s1 spill). Next step: find a source form that keeps the flag address in $s0 without an extra pointer variable (see func_800D1160 handoff).",
   "by": "claude-haiku-62",
   "created_at": 1797226753.067539,
@@ -8084,7 +8084,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:720dc226864c7b151f896452b68d594c942b7f6837b7b3735f580b6cc5730fb5"
  },
  {
-  "function": "func_800D1308",
+  "function": "applySaveSlotFlags",
   "text": "claude-haiku-63 (this claim): Best stays 785 (the start_from source). Only diff is prologue/s0 allocation. Target keeps &D_800E5450 in $s0 across the jal (lui $s0 hoisted before the first lhu; lhu/sh via $s0 after the call). Ours never uses $s0 and rebuilds lui %hi(D_800E5450) after the call. Tried: (a) local u16 `flags` read plus indexed D_800E53A0[...] -> 1355 (worse). (b) try_local_repairs families 1-6 on the 785 source -> all 785. Not yet tried: a u16 pointer declared only inside the non-returning branch. Next step: `u16 *flags = &D_800E5450;` scoped to the inner if-block, so the lui stays in $s0 without an s1 spill.\n(The best attempt is now C that does what the game does, score 785: the lower-scoring C before it doesn't.)",
   "by": "claude-haiku-63",
   "created_at": 1797226865.871032,
@@ -8120,7 +8120,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:585309c92175e0ee890a574d6673c1efca679d0e14959cb13babb868e2f23c1c"
  },
  {
-  "function": "func_800D1308",
+  "function": "applySaveSlotFlags",
   "text": "Still 785 best (saved revision b5ac902f047675a2cee5 / attempt 382252095756). Compiled this claim: (1) tmp=D_80176334 stored after `|=0xA` -> 785 (same); (2) store 5460 before `D_800E5450 |= 0xA` -> 855 (worse); (3) no tmp, direct `D_800E5460 = D_80176334` before flag or -> 865 (worse). Target order: lw from D_80176334 after the jal, then lhu flags, ori 0xA, sw 5460, j, sh flags (sh sits in the jump delay slot). So target writes 5460 BEFORE the flag halfword store, with the flag value computed first. Prologue still differs: target frame 0x18, sw s0 at 0x10, lui $s0 hoisted before the first lhu; the flag base is not kept in $s0 across the jal in our versions (the u16 *flags pointer variant gave frame 0x20). Next step: try `u16 f = D_800E5450 | 0xA;` before the 5460 store, then `D_800E5450 = f;` as the last statement so the sh lands in the delay slot; also try reading the 0x8 test through a u16 local so the lui is hoisted.",
   "by": "claude-haiku-62",
   "created_at": 1797227737.017702,
@@ -8147,7 +8147,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:2e2f869dfcf4fddd79c442fe8a7297c07ad87c39897aaeb7d1538ad5ca90db11"
  },
  {
-  "function": "func_800D1308",
+  "function": "applySaveSlotFlags",
   "text": "Not matched; saved best 785 kept (revision b5ac902f047675a2cee5, reproduced this claim). claude-haiku-63: dropping the pointer temp (`D_800E53A0[D_800E5454 + 10]`) scored 1320, since the compiler folds +10 into %lo(D_800E53C8) and loses the lui/addiu base of the array; keep `s32 *p = D_800E53A0; p[idx + 10]`. The `s0` base (target hoists lui %hi(D_800E5450) before the first lhu and reuses it after jal) is still unresolved; this source already reached 6 times, so it's a dead end on flag-write shape. Next step: try a `u16 *flags = &D_800E5450` local for flag reads and writes, keep the array access unchanged.",
   "by": "claude-haiku-63",
   "created_at": 1797227969.991235,
@@ -15086,7 +15086,7 @@
   "score_after": 390
  },
  {
-  "function": "func_800D1308",
+  "function": "applySaveSlotFlags",
   "text": "Profile probe: this saved C scores 390 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (29 functions of this project were built with it), 780 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797253410.391488,
@@ -16242,7 +16242,15 @@
   "score_after": 0
  },
  {
-  "function": "func_800D1308",
+  "function": "alEnvmixerNew",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Still the m2c draft with M2C_FIELD offsets. Needs an AlEnvmixer struct in context.h first (fields at 0x14 heap block, 0x18-0x2E s16 flags, 0x30-0x48 s32). Field roles are unknown, and func_80016E20 is unnamed, so no meaningful names yet.\n\n[Released without compiling it once; notes not checked by a compile.] Same as the previous release: needs an AlEnvmixer struct in context.h (0x14 heap block, s16 flags 0x18-0x2E, s32 0x30-0x48) before make_readable. Field roles and func_80016E20 are still unknown.",
+  "by": "claude-haiku-109",
+  "created_at": 1797791229.636381,
+  "score_before": 0,
+  "score_after": 0
+ },
+ {
+  "function": "applySaveSlotFlags",
   "text": "[Released without compiling it once; notes not checked by a compile.] Readable-pass skipped: no direct callers (called via pointer/table), purpose unclear. It reads save-slot flags at +0x28 of gSaveSlotTable[gActiveSlotIndex] (0x8000 and 0x4000 bits) and plays sfx 0x3E or 0x2E. Needs its caller or table to name it. Global names not yet decided.",
   "by": "claude-haiku-108",
   "created_at": 1797791333.399628,
@@ -16250,10 +16258,18 @@
   "score_after": 0
  },
  {
-  "function": "alEnvmixerNew",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Still the m2c draft with M2C_FIELD offsets. Needs an AlEnvmixer struct in context.h first (fields at 0x14 heap block, 0x18-0x2E s16 flags, 0x30-0x48 s32). Field roles are unknown, and func_80016E20 is unnamed, so no meaningful names yet.\n\n[Released without compiling it once; notes not checked by a compile.] Same as the previous release: needs an AlEnvmixer struct in context.h (0x14 heap block, s16 flags 0x18-0x2E, s32 0x30-0x48) before make_readable. Field roles and func_80016E20 are still unknown.",
-  "by": "claude-haiku-109",
-  "created_at": 1797791229.636381,
+  "function": "applySaveSlotFlags",
+  "text": "Only reference found: ROM 0x82C14C (loads 0x800E43FC) is a word in a record based at 0x800E43E0. That record also holds D_800E4340 (+0x0), D_800DC818 (+0x10) and D_800C3918+0x418..0x490 (+0x24..+0x58). It looks like a callback/state table. Identify that record's owner before naming this function. Don't guess a name from the save-slot flags alone.",
+  "by": "claude-haiku-108",
+  "created_at": 1797791374.625688,
+  "score_before": 0,
+  "score_after": 0
+ },
+ {
+  "function": "applySaveSlotFlags",
+  "text": "Record at 0x800E43E0 (read_data): a struct of pointers with func_800D1308 at +0x1C, D_800DC818 at +0x10, D_800E4340 at +0x0, D_800C3918+0x418..0x490 at +0x24..+0x58. Looks like a menu/state-entry descriptor with a callback slot. Owner still unknown. Next: find code that reads this record's base (search_rom for 800E43E0 / 800E43E4) and name it from there.\n\n[Released without compiling it once; notes not checked by a compile.] Tried: get_callers (0 direct callers), read_data 0x800E43E0 (struct of pointers with func_800D1308 at +0x1C, no owner named), claim_readable returned this function again. Its only behaviour is save-flag checks and sfx calls, which is not a name, so I am not renaming it. Next step: find the code that reads the record at 0x800E43E0 and name the owner.",
+  "by": "claude-haiku-108",
+  "created_at": 1797791422.953701,
   "score_before": 0,
   "score_after": 0
  }

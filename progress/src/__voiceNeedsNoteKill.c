@@ -15,50 +15,50 @@ struct Voice
 };
 void alUnlink(Voice *node);
 void alLink(Voice *node, Voice **list);
-s32 __voiceNeedsNoteKill(void *arg0, s32 arg1, s32 arg2)
+/* Looks for an active voice playing noteKey in the synth's voice list at +0x50. If its accumulated delay has passed delayLimit, the voice is unlinked and moved to the list at +0x48. Returns 0 when the voice must wait, and 1 otherwise. */ s32 __voiceNeedsNoteKill(void *synth, s32 noteKey, s32 delayLimit)
 {
-  Voice *v = *((Voice **) (((u8 *) arg0) + 0x50));
-  s32 total = 0;
-  s32 ret = 1;
-  s32 d;
-  while (v != NULL)
+  Voice *voice = *((Voice **) (((u8 *) synth) + 0x50));
+  s32 elapsed = 0;
+  s32 result = 1;
+  s32 delta;
+  while (voice != NULL)
   {
     Voice *next;
-    next = (*v).next;
-    d = v->field08;
-    total += d;
-    if ((v->field0C == 5) && ((*v).field10 == arg1))
+    next = (*voice).next;
+    delta = voice->field08;
+    elapsed += delta;
+    if ((voice->field0C == 5) && ((*voice).field10 == noteKey))
     {
-      if (arg2 < total)
+      if (delayLimit < elapsed)
       {
         if (next != NULL)
         {
-          if (arg0)
+          if (synth)
           {
-            next->field08 += d;
+            next->field08 += delta;
           }
           else
           {
-            next->field08 += d;
+            next->field08 += delta;
           }
         }
-        alUnlink(v);
-        alLink(v, (Voice **) (((u8 *) arg0) + 0x48));
-        return ret;
+        alUnlink(voice);
+        alLink(voice, (Voice **) (((u8 *) synth) + 0x48));
+        return result;
       }
-      ret = 0;
+      result = 0;
       break;
     }
-    v = next;
+    voice = next;
   }
 
-  if ((*v).field10 || total)
+  if ((*voice).field10 || elapsed)
   {
-    return ret;
+    return result;
   }
   else
   {
-    return ret;
+    return result;
   }
 }
 

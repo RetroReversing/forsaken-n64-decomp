@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK queueSpriteDraw(s16, s16, s16, u8, s32, s32, s32, s32, s32, s32, s32, s32); /* extern */
 
-s32 func_800C8684(void *arg0, s16 arg1, s16 arg2, s32 arg3, u8 arg4, u8 arg5, u8 arg6, u8 arg7) {
+s32 drawFontChar(void *arg0, s16 arg1, s16 arg2, s32 arg3, u8 arg4, u8 arg5, u8 arg6, u8 arg7) {
     s32 temp_s0;
     s32 temp_v1;
     void *temp_v0;

@@ -8,7 +8,7 @@ typedef struct {
     s16 m6;
 } Rec_func_800D0388_D_800E545C;
 
-s32 func_800CBFF8(s32 arg0) ;
+s32 menuPrevEnabledEntry(s32 arg0) ;
                  
         
             

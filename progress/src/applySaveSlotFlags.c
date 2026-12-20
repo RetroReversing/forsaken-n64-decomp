@@ -25,22 +25,22 @@ extern s32 gCurrentSceneDataPtr;
 extern s32 gCurrentDataSet;
 extern s32 gSavedSceneDataPtr;
 
-void func_800D1308(void) {
-    M2C_UNK *__base_D_800E53A0;
-    s32 temp;
+/* Applies the active save slot's flags (at +0x28) to the scene state: starts the slot's data set or restores the saved scene pointer. */ void applySaveSlotFlags(void) {
+    M2C_UNK *slotTable;
+    s32 slotFlags;
     s32 temp_v1;
 
     if (!(gSceneStateFlags & 8)) {
-        __base_D_800E53A0 = &gSaveSlotTable;
-        temp = M2C_FIELD((((gActiveSlotIndex) + __base_D_800E53A0)), s32 *, 0x28);
-        temp = temp;
-        if (temp & 0x8000) {
+        slotTable = &gSaveSlotTable;
+        slotFlags = M2C_FIELD((((gActiveSlotIndex) + slotTable)), s32 *, 0x28);
+        slotFlags = slotFlags;
+        if (slotFlags & 0x8000) {
             sfxStart(0x3E, 0, 1.0f);
             gActiveDataPtr = gCurrentDataSet;
             gSceneStateFlags |= 0xA;
             return;
         }
-        if (temp & 0x4000) {
+        if (slotFlags & 0x4000) {
             sfxStart(0x2E, 0, 1.0f);
             gSceneStateFlags |= 0x2E;
             gCurrentSceneDataPtr = gSavedSceneDataPtr;

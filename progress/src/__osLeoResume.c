@@ -19,7 +19,7 @@ extern char __osRunQueue[];
 extern void *D_800B4990;
 extern s32 D_800B4994;
 
-void __osLeoResume(void) {
+/* Pushes the pending LEO event value into the message ring at D_800B4990 if it has room, then wakes the first thread waiting on that ring. */ void __osLeoResume(void) {
     void *__repair_ring;
     s32 temp_a0;
     s32 temp_v1;

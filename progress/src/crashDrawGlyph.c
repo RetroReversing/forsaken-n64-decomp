@@ -14,5 +14,5 @@ s32 crashDrawGlyph(u8 *arg0, s16 arg1, s16 arg2, u8 arg3) {
     if (ptr != 0) {
         func_800096BC(ptr, arg1, arg2, *(u16 *)(entry + 0xE0), arg0[0]);
     }
-    return arg0[idx + 1] + 1;
+    return (arg0 + idx)[1] + 1;
 }

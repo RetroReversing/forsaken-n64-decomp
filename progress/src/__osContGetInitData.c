@@ -29,28 +29,28 @@ typedef struct {
 extern u32 contPifRam[16];
 extern u8 __osMaxControllers;
 
-void __osContGetInitData(u8 *pattern, OSContStatus *data) {
-    u8 *pifEntry;
-    __OSContRequesFormat resp;
-    int i;
-    u8 bits = 0;
+/* Reads each channel's init/query response from PIF RAM, fills statusOut for every channel that answered, and stores a bitmask of connected channels in connectedMask. */ void __osContGetInitData(u8 *connectedMask, OSContStatus *statusOut) {
+    u8 *pifChannel;
+    __OSContRequesFormat response;
+    int channel;
+    u8 mask = 0;
 
     /* Reads each channel's init/query response from the PIF RAM. Fills data[i]
        with type and status for every channel that answered, and stores a bitmask
        of the connected channels in *pattern. */
-    pifEntry = (u8*)&contPifRam;
+    pifChannel = (u8*)&contPifRam;
 
-    for (i = 0; i < __osMaxControllers; i++, pifEntry += sizeof(resp), data++) {
-        resp = *((__OSContRequesFormat*)pifEntry);
-        data->errno = (resp.rxsize & 0xC0) >> 4;
+    for (channel = 0; channel < __osMaxControllers; channel++, pifChannel += sizeof(response), statusOut++) {
+        response = *((__OSContRequesFormat*)pifChannel);
+        statusOut->errno = (response.rxsize & 0xC0) >> 4;
 
-        if (data->errno != 0) {
+        if (statusOut->errno != 0) {
             continue;
         }
 
-        data->type = ((resp.typel << 8) | resp.typeh);
-        data->status = resp.status;
-        bits |= (1 << i);
+        statusOut->type = ((response.typel << 8) | response.typeh);
+        statusOut->status = response.status;
+        mask |= (1 << channel);
     }
-    *pattern = bits;
+    *connectedMask = mask;
 }
