@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1797790891.208831,
- "revision": 2541,
+ "saved_at": 1797791261.938339,
+ "revision": 2548,
  "title": "Forsaken",
  "platform": "n64",
  "game": {
@@ -2129,7 +2129,7 @@
   },
   "41216:2147521792": {
    "vram": 2147521792,
-   "function": "func_80009500",
+   "function": "upkFormatLabel",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -2209,7 +2209,7 @@
   },
   "8443576:2148292968": {
    "vram": 2148292968,
-   "function": "func_800C5968",
+   "function": "pakCheckSaveFiles",
    "toolchain": "sn-n64-272-0004",
    "flags": [
     "-G0",
@@ -2838,7 +2838,7 @@
   },
   "8466024:2148315416": {
    "vram": 2148315416,
-   "function": "func_800CB118",
+   "function": "sceneReset",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -3425,7 +3425,7 @@
   },
   "8469876:2148319268": {
    "vram": 2148319268,
-   "function": "func_800CC024",
+   "function": "sceneSetPhaseIndex",
    "toolchain": "sn-n64-272-0004",
    "flags": [
     "-G0",
@@ -4644,19 +4644,6 @@
     "-fno-builtin"
    ],
    "reason": "Preserve calls after builtin symbol rename: cosf"
-  },
-  "93152:2147573728": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "alAuxBusPull",
-   "vram": 2147573728
   }
  },
  "instructions": "",
@@ -4750,8 +4737,7 @@
   "local_source_382252089941": "common_local_source_382252089941.h",
   "local_source_382252089943": "common_local_source_382252089943.h",
   "local_source_382252089945": "common_local_source_382252089945.h",
-  "local_source_382252089946": "common_local_source_382252089946.h",
-  "code_80006250": "common_code_80006250.h"
+  "local_source_382252089946": "common_local_source_382252089946.h"
  },
  "functions": {
   "main": {
@@ -5024,10 +5010,10 @@
    "best_score": 29048,
    "best_by": ""
   },
-  "func_80009500": {
+  "upkFormatLabel": {
    "vram": 2147521792,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "videoResetFramebuffer": {
    "vram": 2147521976,
@@ -5052,7 +5038,7 @@
   "startIoThread": {
    "vram": 2147522720,
    "matched_by": "claude-haiku-63",
-   "readable": false
+   "readable": true
   },
   "func_80009960": {
    "vram": 2147522912,
@@ -5507,7 +5493,7 @@
   "__getTrackByte": {
    "vram": 2147549748,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "__readVarLen": {
    "vram": 2147549932,
@@ -5822,7 +5808,7 @@
   "alSndpAllocate": {
    "vram": 2147566304,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_800143A0": {
    "vram": 2147566496,
@@ -6042,7 +6028,7 @@
   "alResampleParam": {
    "vram": 2147578268,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "alFxPull": {
    "vram": 2147578464,
@@ -6114,10 +6100,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "_allocatePVoice": {
+  "allocatePVoice": {
    "vram": 2147582360,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "alSynStopVoice": {
    "vram": 2147582544,
@@ -6142,7 +6128,7 @@
   "alSynSetVol": {
    "vram": 2147583232,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "alSynSetFXMix": {
    "vram": 2147583424,
@@ -6372,7 +6358,7 @@
   "__osPackRequestData": {
    "vram": 2147590256,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "osSetTimer": {
    "vram": 2147590448,
@@ -6969,10 +6955,10 @@
    "best_score": 3355,
    "best_by": ""
   },
-  "func_800C5968": {
+  "pakCheckSaveFiles": {
    "vram": 2148292968,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "func_800C5A24": {
    "vram": 2148293156,
@@ -7224,10 +7210,10 @@
    "matched_by": "",
    "readable": false
   },
-  "func_800CB118": {
+  "sceneReset": {
    "vram": 2148315416,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "func_800CB1D8": {
    "vram": 2148315608,
@@ -7299,7 +7285,7 @@
    "matched_by": "claude-haiku-63",
    "readable": false
   },
-  "func_800CC024": {
+  "sceneSetPhaseIndex": {
    "vram": 2148319268,
    "matched_by": "claude-haiku-62",
    "readable": false
@@ -7671,7 +7657,7 @@
   "func_80007458": "local_source_382252089372",
   "func_80007748": "local_source_382252089374",
   "checkThreadStacks": "local_source_382252089390",
-  "func_80009500": "local_source_382252089399",
+  "upkFormatLabel": "local_source_382252089399",
   "func_800096BC": "local_source_382252089401",
   "crashDrawString": "local_source_382252089403",
   "piDmaRequest": "local_source_382252089406",
@@ -8084,7 +8070,7 @@
    "status": "open"
   },
   {
-   "name": "func_80009500",
+   "name": "upkFormatLabel",
    "vram": 2147521792,
    "size": 184,
    "status": "open"
@@ -9566,7 +9552,7 @@
    "status": "open"
   },
   {
-   "name": "_allocatePVoice",
+   "name": "allocatePVoice",
    "vram": 2147582360,
    "size": 184,
    "status": "open"
@@ -10604,7 +10590,7 @@
    "status": "open"
   },
   {
-   "name": "func_800C5968",
+   "name": "pakCheckSaveFiles",
    "vram": 2148292968,
    "size": 188,
    "status": "open"
@@ -10910,7 +10896,7 @@
    "status": "open"
   },
   {
-   "name": "func_800CB118",
+   "name": "sceneReset",
    "vram": 2148315416,
    "size": 192,
    "status": "open"
@@ -11000,7 +10986,7 @@
    "status": "open"
   },
   {
-   "name": "func_800CC024",
+   "name": "sceneSetPhaseIndex",
    "vram": 2148319268,
    "size": 96,
    "status": "open"
@@ -12130,6 +12116,12 @@
    "kind": "func"
   },
   {
+   "name": "upkFormatLabel",
+   "address": 2147521792,
+   "size": 184,
+   "kind": "func"
+  },
+  {
    "name": "videoResetFramebuffer",
    "address": 2147521976,
    "size": 260,
@@ -13252,7 +13244,7 @@
    "kind": "func"
   },
   {
-   "name": "_allocatePVoice",
+   "name": "allocatePVoice",
    "address": 2147582360,
    "size": 184,
    "kind": "func"
@@ -14278,6 +14270,12 @@
    "kind": "func"
   },
   {
+   "name": "pakCheckSaveFiles",
+   "address": 2148292968,
+   "size": 188,
+   "kind": "func"
+  },
+  {
    "name": "bezierCubicCoeffs",
    "address": 2148295544,
    "size": 348,
@@ -14302,6 +14300,12 @@
    "kind": "func"
   },
   {
+   "name": "sceneReset",
+   "address": 2148315416,
+   "size": 192,
+   "kind": "func"
+  },
+  {
    "name": "drawFadeOverlay",
    "address": 2148315760,
    "size": 276,
@@ -14317,6 +14321,12 @@
    "name": "menuNextEnabledEntry",
    "address": 2148319176,
    "size": 48,
+   "kind": "func"
+  },
+  {
+   "name": "sceneSetPhaseIndex",
+   "address": 2148319268,
+   "size": 96,
    "kind": "func"
   },
   {
@@ -15781,7 +15791,7 @@
   },
   {
    "address": 2147623064,
-   "type": "u16",
+   "type": "s16",
    "source": "match"
   },
   {

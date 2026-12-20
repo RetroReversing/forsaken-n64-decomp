@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 checkStackSlot(s32);                             /* extern */
-s32 func_80009500(M2C_UNK *, s32, M2C_UNK *, M2C_UNK *); /* extern */
+s32 upkFormatLabel(M2C_UNK *, s32, M2C_UNK *, M2C_UNK *); /* extern */
 s32 crashDrawString(s32, M2C_UNK, M2C_UNK *);         /* extern */
 M2C_UNK piReadWord(M2C_UNK, u32 *);              /* extern */
 M2C_UNK sprintf(); /* extern */
@@ -98,7 +98,7 @@ void func_80008C4C(void *arg0) {
     do { { long long phantom_wide = temp_s2; } do { do { temp_s3 = arg0 + 0x20; } while (0); } while (0); } while (0);
     sprintf(&m2c_initial_frame.view_sp18.value, &gCrashHandlerThreadFormatText, M2C_FIELD(temp_s3, M2C_UNK **, 0xFC), M2C_FIELD(temp_s3, u32 *, 0x104), (&D_800236B8)[M2C_FIELD(__repair_hdr_arg0, s32 *, 0x14)], M2C_FIELD(__repair_hdr_arg0, s32 *, 0x14));
     temp_s5 = crashDrawString(0x1E, 0x28, &m2c_initial_frame.view_sp18.value);
-    temp_s2 = func_80009500(&m2c_initial_frame.view_sp18.value, M2C_FIELD(temp_s3, s32 *, 0x100), &gCrashHandlerCauseLabelText, &D_800236D8);
+    temp_s2 = upkFormatLabel(&m2c_initial_frame.view_sp18.value, M2C_FIELD(temp_s3, s32 *, 0x100), &gCrashHandlerCauseLabelText, &D_800236D8);
     sprintf(&m2c_initial_frame.view_sp18.value, &gCrashHandlerDateFormatText, &m2c_initial_frame.view_sp18.value, (u32) M2C_FIELD(&D_80002F30, u8 *, 0), (s32) M2C_FIELD(&D_80002F30, u8 *, 1), (s32) M2C_FIELD(&D_80002F30, u8 *, 2));
     crashDrawString(0x1E, 0x3C, &m2c_initial_frame.view_sp18.value);
     piReadWord(0xC, &m2c_initial_frame.view_sp218.value);

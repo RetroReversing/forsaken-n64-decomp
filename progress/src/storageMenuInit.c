@@ -1,4 +1,4 @@
-s32 func_800C5968();
+s32 pakCheckSaveFiles();
 extern s32 gSceneDefaultFloatData;
 extern u8 gSaveFileMissingFlag;
 extern s32 gPakFallbackDataSet;
@@ -20,7 +20,7 @@ extern s32 func_800D1218;
     gSavedSceneDataPtr = &gSceneDefaultFloatData;
     gMenuMode = 3;
     gMenuRowBase = 0;
-    storageStatus = func_800C5968();
+    storageStatus = pakCheckSaveFiles();
     if ((u32) (storageStatus - 3) < 2U) {
         gCurrentMenuPtr = &gPakFallbackDataSet;
         return;

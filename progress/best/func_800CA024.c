@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 M2C_UNK debugPrintf(); /* extern */
 M2C_UNK func_8000BD88(); /* extern */
 M2C_UNK func_8000DAB0();                            /* extern */
-s32 func_800C5968();                                /* extern */
+s32 pakCheckSaveFiles();                                /* extern */
 s32 func_800C6278(s16, M2C_UNK *);                  /* extern */
 s32 func_800C6314(s32, s32, M2C_UNK);               /* extern */
 M2C_UNK func_800C656C(M2C_UNK *, M2C_UNK);          /* extern */
@@ -299,7 +299,7 @@ __repair_addr = (char *)((&D_800E54C0 + 0x24));
             func_8000DAB0();
         } while (D_800287B8 == 0);
     }
-    temp_s0_3 = func_800C5968();
+    temp_s0_3 = pakCheckSaveFiles();
     debugPrintf(&D_800B8D08);
     switch (gPhase) {
     case 1:

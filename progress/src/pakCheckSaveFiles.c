@@ -1,0 +1,27 @@
+typedef s32 M2C_UNK;
+s32 pfsRequest(M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32);
+s32 func_800C56B8();
+extern volatile s32 D_800287BC;
+extern u8 D_8008ED40;
+extern M2C_UNK gPakRequestBuf;
+extern s32 gMatchingSaveFileCount;
+
+/* Controller Pak save-file check: issues a pfs request, runs the follow-up scan when that succeeds, and waits for the pak callback on code 0xA. Returns the status, 1 if the Pak is ready. */ s32 pakCheckSaveFiles(void) {
+    s32 status;
+
+    status = pfsRequest(0xD, &gPakRequestBuf, 0, 0, 0, 0, 0, 0, 0);
+    gMatchingSaveFileCount = 0;
+    if (status == 0) {
+        status = func_800C56B8();
+    }
+    if (status == 0xA) {
+        D_800287BC = 0;
+        func_8000B5B0();
+        while (D_800287BC == 0) {
+        }
+        if (D_8008ED40 == 1) {
+            status = 1;
+        }
+    }
+    return status;
+}

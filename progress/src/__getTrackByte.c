@@ -4,50 +4,50 @@
 /* identical to func_80040A24 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80038D64 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8002DA28 (matched), with its names changed by decompdecomp */
-s32 __getTrackByte(s32 arg0, s32 arg1)
+/* Returns the next byte of a track's event stream. While a repeat count is set (flag at 0x98) it reads from the repeat pointer; a 0xFE escape with a non-0xFE follower sets up a backward repeat (16-bit offset and count) before reading. */ s32 __getTrackByte(s32 arg0, s32 track)
 {
-  unsigned char temp_v1_2;
-  u8 *temp_v0;
-  u8 *temp_v0_2;
-  void *temp_a2;
-  void *temp_a3;
-  void *temp_t0;
-  void *temp_v1;
-  void *temp_v1_3;
-  s32 backOffset;
-  temp_t0 = arg0 + arg1;
-  if ((*((u8 *) (((char *) temp_t0) + 0x98))) != 0)
+  unsigned char nextByte;
+  u8 *repCur;
+  u8 *repCur2;
+  void *cur;
+  void *posSlot;
+  void *trackFlags;
+  void *repSlot;
+  void *newPos;
+  s32 jumpHi;
+  trackFlags = arg0 + track;
+  if ((*((u8 *) (((char *) trackFlags) + 0x98))) != 0)
   {
-    temp_v1 = (arg1 * 4) + arg0;
-    temp_v0 = *((u8 **) (((char *) temp_v1) + 0x58));
-    arg0 = *temp_v0;
-    *((u8 **) (((char *) temp_v1) + 0x58)) = (u8 *) (temp_v0 + 1);
+    repSlot = (track * 4) + arg0;
+    repCur = *((u8 **) (((char *) repSlot) + 0x58));
+    arg0 = *repCur;
+    *((u8 **) (((char *) repSlot) + 0x58)) = (u8 *) (repCur + 1);
     goto block_5;
   }
-  temp_a3 = (arg1 * 4) + arg0;
-  temp_a2 = *((void **) (((char *) temp_a3) + 0x18));
-  arg0 = *((u8 *) (((char *) temp_a2) + 0));
-  *((void **) (((char *) temp_a3) + 0x18)) = (void *) (temp_a2 + 1);
-  arg1 = arg0 & 0xFF;
-  if (arg1 == 0xFE)
+  posSlot = (track * 4) + arg0;
+  cur = *((void **) (((char *) posSlot) + 0x18));
+  arg0 = *((u8 *) (((char *) cur) + 0));
+  *((void **) (((char *) posSlot) + 0x18)) = (void *) (cur + 1);
+  track = arg0 & 0xFF;
+  if (track == 0xFE)
   {
-    temp_v1_2 = (*((u8 *) (((char *) temp_a2) + 1))) & 0xFF;
-    *((void **) (((char *) temp_a3) + 0x18)) = (void *) (temp_a2 + 2);
-    if (temp_v1_2 != arg1)
+    nextByte = (*((u8 *) (((char *) cur) + 1))) & 0xFF;
+    *((void **) (((char *) posSlot) + 0x18)) = (void *) (cur + 2);
+    if (nextByte != track)
     {
-      arg0 = *((u8 *)temp_a2 + 2);
-      *((void **) (((char *) temp_a3) + 0x18)) = (void *) (temp_a2 + 3);
-      arg1 = *((u8 *)temp_a2 + 3);do{
-      backOffset = temp_v1_2 << 8;}while(0);
-      do { temp_v1_3 = temp_a2 + 4;
-      *((void **) (((char *) temp_a3) + 0x18)) = temp_v1_3; } while (0);
-      *((u8 **) (((char *) temp_a3) + 0x58)) = (u8 *) (temp_v1_3 - ((arg0 | backOffset) + 4));
-      *((u8 *) (((char *) temp_t0) + 0x98)) = (u8) arg1;
-      temp_v0_2 = *((u8 **) (((char *) temp_a3) + 0x58));
-      arg0 = *temp_v0_2;
-      *((u8 **) (((char *) temp_a3) + 0x58)) = (u8 *) (temp_v0_2 + 1);
+      arg0 = *((u8 *)cur + 2);
+      *((void **) (((char *) posSlot) + 0x18)) = (void *) (cur + 3);
+      track = *((u8 *)cur + 3);do{
+      jumpHi = nextByte << 8;}while(0);
+      do { newPos = cur + 4;
+      *((void **) (((char *) posSlot) + 0x18)) = newPos; } while (0);
+      *((u8 **) (((char *) posSlot) + 0x58)) = (u8 *) (newPos - ((arg0 | jumpHi) + 4));
+      *((u8 *) (((char *) trackFlags) + 0x98)) = (u8) track;
+      repCur2 = *((u8 **) (((char *) posSlot) + 0x58));
+      arg0 = *repCur2;
+      *((u8 **) (((char *) posSlot) + 0x58)) = (u8 *) (repCur2 + 1);
       block_5:
-      *((u8 *) (((char *) temp_t0) + 0x98)) = (u8) ((*((u8 *) (((char *) temp_t0) + 0x98))) - 1);
+      *((u8 *) (((char *) trackFlags) + 0x98)) = (u8) ((*((u8 *) (((char *) trackFlags) + 0x98))) - 1);
 
     }
   }

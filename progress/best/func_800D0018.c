@@ -1,6 +1,6 @@
 u8 * func_80002F08();
 s32 debugPrintf();
-s32 func_800C5968();
+s32 pakCheckSaveFiles();
 s32 func_800CFB54();
 s32 func_800CFDC4();
 void *func_800CFFD0();
@@ -52,7 +52,7 @@ void func_800D0018(void) {
     func_80002F08(((struct __table_24_u8_p *)(D_800E4170))->a[D_800220B4], (gCurrentRecordIndex * 0x38) + ((char *) key));
         if ((((struct __rows_D_800E56E0_38 *)((char *) key))->e[gCurrentRecordIndex].m16) != 0) {
             func_800CFB54(D_800C44B0);
-            do { do { do { r = func_800C5968(); } while (0); } while (0); } while (0);
+            do { do { do { r = pakCheckSaveFiles(); } while (0); } while (0); } while (0);
             if ((u32)(r - 3) >= 2U) {
                 if (r == 6) {
                     gActiveDataPtr = ((s32 *)0x800E0000);

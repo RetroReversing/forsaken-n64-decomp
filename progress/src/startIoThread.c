@@ -9,7 +9,7 @@ extern char data_8008C040[];
 extern char D_8008C040[];
 extern s32 func_80009960;
 
-void startIoThread(void) {
+/* Creates and starts the I/O message thread (id 3, priority 10), computes the 16-byte aligned ROM addresses of two data blocks, and registers the stacks of the thread and the two blocks. */ void startIoThread(void) {
     osCreateThread(data_8008C040, 3, &func_80009960, 0, D_8008C040, 0xA);
     osStartThread(data_8008C040);
     D_80089FC8 = ((u32) &D_80081BBF >> 4) * 0x10;

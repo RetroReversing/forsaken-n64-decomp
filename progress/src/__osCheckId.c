@@ -10,7 +10,7 @@
 s32 __osPfsSelectBank(void);
 s32 __osContRamRead(s32, s32, s32, u8 *);
 
-/* Checks the Controller Pak ID block: re-selects the bank if flagged, reads the 32-byte ID from the card (retrying once on a busy error), and compares it with the copy kept in pfs. Returns 0 if equal, 2 on mismatch, or the read error. */ s32 __osCheckId(void *pfs) {
+/* Checks the Controller Pak ID block: re-selects the bank if flagged, reads the 32-byte ID from the card (retrying once when the read returns 2), and compares it with the copy kept in pfs. Returns 0 if equal, 2 on mismatch, or the read error. */ /* Checks the Controller Pak ID block: re-selects the bank if flagged, reads the 32-byte ID from the card (retrying once on a busy error), and compares it with the copy kept in pfs. Returns 0 if equal, 2 on mismatch, or the read error. */ s32 __osCheckId(void *pfs) {
     u8 idBlock[0x20];
     s32 ret;
     s32 i;

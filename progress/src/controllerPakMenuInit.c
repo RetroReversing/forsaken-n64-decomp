@@ -12,7 +12,7 @@ extern s32 gMenuRowBase;
 extern void *gCurrentDataSet;
 extern void *gSavedSceneDataPtr;
 extern void func_800D1218(void);
-s32 func_800C5968(void *);
+s32 pakCheckSaveFiles(void *);
 
 typedef struct {
     char pad0[0x6];
@@ -74,7 +74,7 @@ extern Rec_D_800E430C gDefaultMenuRecord;
     gSavedSceneDataPtr = &D_800DDC04;
     gMenuMode = 3;
     gMenuRowBase = 0;
-    menuResult = func_800C5968(&gSelectionMenuRecord);
+    menuResult = pakCheckSaveFiles(&gSelectionMenuRecord);
     if ((u32)(menuResult - 3) < 2U) {
         gCurrentMenuPtr = &gPakFallbackDataSet;
         return;

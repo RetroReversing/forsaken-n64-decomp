@@ -20,7 +20,6 @@ extern void *__osRunningThread;
  * is now queued. Interrupts stay masked for the whole update. */
 void osSetThreadPri(void *thread, s32 priority)
 {
-  OSThread *target;
   s32 savedIntLevel;
   s32 priorityChanged;
 

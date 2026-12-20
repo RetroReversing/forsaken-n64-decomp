@@ -1,4 +1,4 @@
-s32 func_800C5968();
+s32 pakCheckSaveFiles();
 s32 func_800CF87C(s32, void *);
 extern s8 D_800220AD;
 extern char gPakFallbackDataSet[];
@@ -15,7 +15,7 @@ void func_800CF8DC(void) {
     void *p;
     s32 t;
 
-    t = func_800C5968();
+    t = pakCheckSaveFiles();
     if ((u32)(t - 3) < 2U) goto blkA;
     if (t == 6) goto blkA;
     if (t != 0xA) goto notA;

@@ -1,4 +1,4 @@
-extern s32 func_800C5968(s32 *);
+extern s32 pakCheckSaveFiles(s32 *);
 extern u8 gPakFallbackDataSet[];
 extern u8 gDefaultMenuItems[];
 extern u8 gDefaultMenuRecord[];
@@ -21,7 +21,7 @@ void func_800D0DFC(void) {
     gMenuMode = 3;
     gMenuRowBase = 0;
     gSavedSceneDataPtr = f;
-    r = func_800C5968(&gMenuMode);
+    r = pakCheckSaveFiles(&gMenuMode);
     if ((u32)(r - 3) < 2U) {
         goto taken;
     }

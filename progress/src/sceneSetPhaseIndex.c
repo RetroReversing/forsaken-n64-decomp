@@ -1,7 +1,7 @@
 s16 menuNextEnabledEntry(s16);
 extern s16 gPhaseIndex;
 
-void func_800CC024(s32 arg0) {
+void sceneSetPhaseIndex(s32 arg0) {
     s32 n = arg0;
     gPhaseIndex = 0;
     n -= 1;

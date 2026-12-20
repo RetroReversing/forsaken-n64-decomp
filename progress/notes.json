@@ -1664,7 +1664,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:626fda72026e979191a03a04d728dbe7ee7c04138823bfebd06d67c559a420ca"
  },
  {
-  "function": "func_80009500",
+  "function": "upkFormatLabel",
   "text": "Re-claimed with no new work. Best stays 60 (candidate revision 1141ba11d7b97180e8d5). Residual: the `lw $a3,0(s0)` (r->name) is scheduled before the `move $a0,$s3` / `addiu $a1` argument setup. Local repairs and temp variants gave 60 each. Next step: change the first sprintf's argument order or the destination expression (e.g., a `char *dst = arg0;` temp) to shift the argument evaluation order.",
   "by": "claude-haiku-63",
   "created_at": 1797179786.202934,
@@ -1985,7 +1985,7 @@
   "score_after": 505
  },
  {
-  "function": "func_800CC024",
+  "function": "sceneSetPhaseIndex",
   "text": "do-while with temp counter; var_s0 = arg0-1; guard on arg0; decl-order swap; a separate s16 cur local; -O1 of the same shape\nBest saved 791 at -O2 (mine: pointer in s1/s2, lui not hoisted). Target: guard on arg0 copy in v0, counter s0 = arg0-1, lui hoisted with pointer in s1 via v1. -O1 gave 890-1242; the cur-local variant gave 986.",
   "by": "claude-haiku-63",
   "created_at": 1797182110.430397,
@@ -2242,7 +2242,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d4c9e3de0be5dd97f95bf3686fcd255fbc03cae03ef2775a06fb5a464f8a8444"
  },
  {
-  "function": "func_800CB118",
+  "function": "sceneReset",
   "text": "Best revision 522242d539e5f8cd6e36 scores 335 (93.0%). Diff is address/order: target materialises %hi(D_8004010E) (lui $a2) before %hi(D_800E5450) and loads D_800E5450 before storing D_8004010E=4, then ori 9 and sh. Ours loads %hi(D_800E5450) first. try_local_repairs gave no win (store_run_move 435, member/width variants worse). Not closed after 2 compiles this turn; stopping for session budget. Next step: reorder the D_8004010E=4 store and the D_800E5450 |= 9 statement, or take the address of D_8004010E into a temp before the store.",
   "by": "claude-haiku-62",
   "created_at": 1797184262.673772,
@@ -2251,7 +2251,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:bfabd8baea0ab3e0618448be13a6ba2d822a33d56a7497e38dc4fb0095809443"
  },
  {
-  "function": "func_800C5968",
+  "function": "pakCheckSaveFiles",
   "text": "Best candidate df53fde7cd1dbeb63f0d scores 235 (95.0%): var_s1 return form with a single if-block. Remaining diff: target keeps the value in $s1 across the func_8000B5B0 call (frame 0x38 with ra and s1 saved); ours uses a 0x30 frame and $s0, and the D_800287BC store/call order matters. Tried: swapping store and call (1223, worse); local repairs (no gain; loop_goto form 888). Stopping for session budget after 5 compiles. Next step: make the value live across the call explicit (use var_s1 after func_8000B5B0 as the return value) so GCC saves $s1 and grows the frame to 0x38.",
   "by": "claude-haiku-62",
   "created_at": 1797184281.3860989,
@@ -3189,7 +3189,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:ad890ccb82e96f4e91d85ea733ff558aea75a77ee6a353ae98221944988adc34"
  },
  {
-  "function": "func_80009500",
+  "function": "upkFormatLabel",
   "text": "Best stays the saved 60 (revision 1141ba11d7b97180e8d5). Tried the handoff's dst temp (dst = arg0 for both sprintf calls): scored 140, worse; the callee-saved register assignment shifts (move $s4,$a1 and the sw slots move). Remaining diff is the register/stack layout of the saved registers and the lw of r->name ordering. Next step: from the saved 60 candidate only, try keeping arg0 unnamed (no dst temp) and reorder `r = arg3` after the first sprintf call. Do not retry the dst temp.",
   "by": "claude-haiku-62",
   "created_at": 1797190947.606162,
@@ -3804,7 +3804,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:ae998c592c8ec557a4d6d8cd494e7674e31791db2c7ff557f78cfc2c32379046"
  },
  {
-  "function": "func_800CB118",
+  "function": "sceneReset",
   "text": "Best 335 (revision 522242d539e5f8cd6e36). Body right; differences are only in the address/call setup order around D_8004010E and D_800E5450. Target starts with lui $a2,%hi(D_8004010E), then lui $a1,%hi(D_800E5450), lhu and the store of 4 to D_8004010E before the |=9 store, and has no addiu for &D_8004010E at that point. Tried: moving |= 9 after the call (1250); pointer p = &D_8004010E stores (335, same diff); try_local_repairs families (unsigned divide, signedness, member alias, store-run, allocation, field width) gave no gain. Next step: check whether the call's third argument is passed from a register holding the address (the target may not call func_800C656C with &D_8004010E at all); compare the call site args in the target assembly before rewriting.",
   "by": "claude-haiku-63",
   "created_at": 1797193246.923918,
@@ -4843,7 +4843,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:16b01e1ebcb2ad76a870952ccee60c277c5df733a77069734d1665a59235040e"
  },
  {
-  "function": "func_80009500",
+  "function": "upkFormatLabel",
   "text": "claude-haiku-62: two more variants on this claim, both worse than the saved 60 (revision 1141ba11d7b97180e8d5): (a) `r = arg3;` moved after the first sprintf scored 600; (b) `char *dst = arg0;` used only for the second sprintf scored 487 (the callee-saved assignment shifts to s5/s6). Saved 60 remains the best. Next step: none of these temps helps; the likely fix is in the argument/save order of the first sprintf call, not in the temps. Try an explicit cast-free rewrite of the loop as `for (r = arg3; r->mask != 0; r++)` on the saved 60 only.",
   "by": "claude-haiku-62",
   "created_at": 1797196528.715747,
@@ -5102,7 +5102,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9a3a6052621ffe44906bffc04ed3013de94a580de648a82a1078cedb491482e5"
  },
  {
-  "function": "func_800CB118",
+  "function": "sceneReset",
   "text": "[Released without compiling it once; notes not checked by a compile.] Best stays 335 at -O2 (rev 238d0c423bf1a56c92a7). Neighbour stats suggest -O1, but a plain -O1 draft of the same source scored 1405 (70.7%): the target loads &D_800DCB1C and D_8008ED40 early, and the struct stores come before the lui/ori of D_800E5450. Next step: at -O2, try reordering the D_800E5450 |= 9 block to come before the D_8008ED40 zero stores, and leave the D_800DCB1C argument computed late.",
   "by": "claude-haiku-63",
   "created_at": 1797197229.70805,
@@ -15094,7 +15094,7 @@
   "score_after": 390
  },
  {
-  "function": "func_800CB118",
+  "function": "sceneReset",
   "text": "Profile probe: 8 of its 12 nearest matched neighbours were built with it, and this saved C scores 100 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float against 335 under its own settings, so func_800CB118 now builds with it (this function only; score 100). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
   "created_at": 1797253413.723319,
@@ -16238,6 +16238,14 @@
   "text": "[Released without compiling it once; notes not checked by a compile.] Phase/state reset. Globals gPhase, gPhaseIndex, gPhaseFlags, D_800400F0..F1 and the 0x1E-byte flag array are not yet understood; no callers (called via table). Needs the purpose of the phase globals before a name can be given. Skipped on this pass.\n\n[Released without compiling it once; notes not checked by a compile.] Still unreadable: the phase globals (gPhase, gPhaseIndex, gPhaseFlags, D_800400F0/F1, flag array) have no known purpose, so no real function name yet. Claim queue keeps returning this function; needs a human-readable name from someone who knows the phase system.\n\n[Released without compiling it once; notes not checked by a compile.] Claim queue returned this same function three times in a row. Still unnamed: phase globals need a purpose before a name is given.",
   "by": "claude-haiku-108",
   "created_at": 1797790689.870805,
+  "score_before": 0,
+  "score_after": 0
+ },
+ {
+  "function": "alEnvmixerNew",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Still the m2c draft with M2C_FIELD offsets. Needs an AlEnvmixer struct in context.h first (fields at 0x14 heap block, 0x18-0x2E s16 flags, 0x30-0x48 s32). Field roles are unknown, and func_80016E20 is unnamed, so no meaningful names yet.\n\n[Released without compiling it once; notes not checked by a compile.] Same as the previous release: needs an AlEnvmixer struct in context.h (0x14 heap block, s16 flags 0x18-0x2E, s32 0x30-0x48) before make_readable. Field roles and func_80016E20 are still unknown.",
+  "by": "claude-haiku-109",
+  "created_at": 1797791229.636381,
   "score_before": 0,
   "score_after": 0
  }
