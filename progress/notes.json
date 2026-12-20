@@ -1511,7 +1511,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:94c641ebf37789d2dfd3aa80054373aa8dfe813dd05b384f091908d5b3c9e4da"
  },
  {
-  "function": "func_8000B45C",
+  "function": "fontDrawGlyph",
   "text": "Best 120 (96.1%). Source: `arg0` as u8*; `if (arg3==0) return arg0[1]+1;`; `temp_v1 = arg0 + arg3*8`; `temp_a0 = *(s32*)(temp_v1+0xE4)`; if nonzero `c = arg0[0]; func_800C8780(temp_a0, arg1, arg2, *(s16*)(temp_v1+0xE0), c);`; return `*(u8*)((arg0+arg3)+1)+1`. The `arg0+arg3` form fixes the addu operand order. Remaining diff: target does `sll a1` (widen arg1), then `lbu c`, `lh a3`, then `sra a2`; ours does lbu/lh before the widens. Tried: u8 vs s32 local c (120 both); widening arg1/arg2 into s32 locals before the lbu (120, same order). Next step: the widens are the only ordering difference; try passing `(s16)arg1` inline in the call with c declared as u8 and the lh load moved into a local `s16 h` before the lbu, or test whether a different call-argument type for arg1 (s32) changes the widen placement.",
   "by": "claude-haiku-62",
   "created_at": 1797179295.931679,
@@ -1601,7 +1601,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:b1ba4ae24ac237fd577eb6a78f4b0e54e1d8204e44e3fe583258e97b7130a25e"
  },
  {
-  "function": "func_8000B2F4",
+  "function": "fontDrawString",
   "text": "Loop shape found (do/while over u8 string, s16 var_s1 += func(arg0, var_s1, arg3, s[i]-0x20)). Target keeps (s16)arg3 in s3 (sll/sra hoisted) and uses s16 index s0; my candidates lose the s3 hoist and s4/s2 regalloc. Tried s16/s32 index and s32 arg3 with cast: best 595. Next step: try arg3 as s32 with (s16) cast stored in a local before the loop, or declare locals in order to steer s3.",
   "by": "claude-haiku-62",
   "created_at": 1797179520.983094,
@@ -2189,7 +2189,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:70ec9f53496da711511c55f1663fca0bcff9ac5578c8e690f781c408e9880b35"
  },
  {
-  "function": "func_800CF3A8",
+  "function": "menuApplyPhaseFlagEnables",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under sn-n64-272-0004 -G0 -mips3 -O1 (the neighbours' level) the best is 30 (99.3%) via try_compiler (not saved, not exact): u8 *p, u16 t; each if-arm sets p = D_800E3504 and does *(u16 *)(p + off) = *(u16 *)(p + off) & 0xFFFE (or | 1) for offsets 0, 0x34 and 0x68 gated on D_8002209C & 0x4000 / 0x8000 / 0x10000; then t = D_8004013E; D_8002209A = t. Only the base register differs: the target keeps the base in $v1 (lui $v1 + addiu $v1), we use $v0. Hoisting p = D_800E3504 above the first if gave 2930 (worse). Next step: from the 30 source, try_local_repairs (needs the own-profile revision) or try a variant where the base is declared as a struct pointer so the register choice changes. The own -O2 profile was saved at 1895 and was not the right profile.",
   "by": "claude-haiku-62",
   "created_at": 1797183576.694392,
@@ -3136,7 +3136,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:79b05736cd4da618080588d6df86fac2c4adcc473a260d80a9662c2e4e26d8a3"
  },
  {
-  "function": "func_8000B45C",
+  "function": "fontDrawGlyph",
   "text": "Not matched. Best now 120 (96.1%), 31 vs 31 insns; the call-site pattern is right. Working C: u8 *arg0, s16 arg1, s16 arg2, s32 arg3; if arg3==0 return arg0[1]+1; temp_v1=arg0+arg3*8; temp_a0=*(s32*)(temp_v1+0xE4); if(temp_a0) func_800C8780(temp_a0,arg1,arg2,*(s16*)(temp_v1+0xE0),arg0[0]); return (arg0+arg3)[1]+1. Remaining diff: target loads arg0[0] (lbu) after the sll/sra of arg1/arg2 and before lh a3 0xE0; ours loads lbu and lh before those conversions. Tried: temporaries temp_a4/temp_a3 (no change), (arg0+arg3)[1] (gave 120). Next step: try declaring arg1/arg2 as s32 with explicit (s16) casts at the call, or try_local_repairs compare on the 120 candidate for expression_order.",
   "by": "claude-haiku-63",
   "created_at": 1797190845.241623,
@@ -3251,7 +3251,7 @@
   "score_after": 150
  },
  {
-  "function": "func_8000B2F4",
+  "function": "fontDrawString",
   "text": "Not worked this session beyond one rewrite (a plain while loop over arg1, 595, worse than saved_best 275). Start from saved_best (275, rev 0d38c8363ca50e3e4ab2). Next step: keep the 2-arg loop form and fix the loop-variable width from saved_best.",
   "by": "claude-haiku-63",
   "created_at": 1797191157.65429,
@@ -4727,7 +4727,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:ae74e1d16012f870226ae8d75b60319cc76835834e8ec06b729d5f3911fede36"
  },
  {
-  "function": "func_8000B45C",
+  "function": "fontDrawGlyph",
   "text": "Not matched. Best 125 (95.9%) by my source; saved best 120 stays. Remaining diff is only argument-evaluation order: target converts arg1 (sll/sra) before the lbu arg0[0] and lh 0xE0 loads, and converts arg2 after them; mine loads both before any conversion. Tried without change: local-repair debug_statement_boundary variants; `b = arg0[arg3+1]` temp; a separate `s16 a1 = arg1` local. Next step: try a different argument order by calling through a wrapper or by giving func_800C8780 int-typed parameters for arg1/arg2 to change how the conversions are scheduled.",
   "by": "claude-haiku-62",
   "created_at": 1797196219.166759,
@@ -4807,7 +4807,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:ad890ccb82e96f4e91d85ea733ff558aea75a77ee6a353ae98221944988adc34"
  },
  {
-  "function": "func_8000B2F4",
+  "function": "fontDrawString",
   "text": "Not matched. Best stays 595 (permuter source). Tried: plain s16 i/s do-while calling func_8000B45C((u8*)arg0, s, arg3, arg1[i]-0x20) -> 595 under the function's profile and 595 under -mgp32 -mfp32 -O2 -g (try_compiler). Both stay at the same diff: the target loads the byte arg1[i] (lbu a3) after the sll/sra of arg1 and before `move a0,s4`, and keeps the call's s16 result in s1 with `addu s1,s1,v0` after the call. Mine loads the byte before the sll and puts the 0x10($sp) save in a different slot. Also the target keeps arg2 in s1 and arg3 in s3 and copies arg0 to s4 first; my version puts the arg copies in a different order. Next step: make arg0 a local `s32 base = arg0;` used as the first call argument so the s4 copy is emitted first, and keep the s16 accumulator as `s1 = arg2` before the loop.",
   "by": "claude-haiku-62",
   "created_at": 1797196392.841251,
@@ -5952,7 +5952,7 @@
   "score_after": 2405
  },
  {
-  "function": "func_8000B2F4",
+  "function": "fontDrawString",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (effort budget). Prior best 595 under the function's profile; 455 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g. Next step: try the 455 C via try_compiler under that profile, then compare the first mismatch.",
   "by": "claude-haiku-63",
   "created_at": 1797199820.093681,
@@ -6048,7 +6048,7 @@
   "score_after": 260
  },
  {
-  "function": "func_8000B2F4",
+  "function": "fontDrawString",
   "text": "Best 275 (goto-tail loop, from try_local_repairs explicit_loop_backedge variant 1; plain do-while stays at 595). Target: saved regs arg0->s4, arg1->s2, pos->s1, w(arg3)->s3, i->s0; prologue stores s4,s2,s1,ra,s3,s0; target loads arg1[i+1] via temp (addiu v1,s0,1; sll/sra) and adds return into s1 after the call's delay slot. Remaining diff: prologue store/move order (move s1,a2 should sit right after its sw), and ordering of lbu a3 vs addu s1. Tried: for(;;) with break: 595 (worse); u16 i: 1475; declaration order: no change. Next step: try moving 'pos = arg2' into the declaration initializer or placing the loop-exit check as the first statement inside the label body, to pull move s1,a2 up beside its store.",
   "by": "claude-haiku-62",
   "created_at": 1797200213.371114,
@@ -6102,7 +6102,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:b1ba4ae24ac237fd577eb6a78f4b0e54e1d8204e44e3fe583258e97b7130a25e"
  },
  {
-  "function": "func_8000B2F4",
+  "function": "fontDrawString",
   "text": "claude-haiku-63: Saved best 275 (goto-tail loop, revision 0fa68d514ef1a66739b6) remains the start. This session's clean do-while form scored 850: the prologue differs (target saves s4=arg0 with `move s4,a0` early; ours drops the s4 save). Adding a local `s16 w = arg3` did not change it. Target sign-extends pos/i with sll/sra each iteration. Next step: keep the 275 goto form and fix the prologue save order, or run try_local_repairs on it.",
   "by": "claude-haiku-63",
   "created_at": 1797203722.4298,
@@ -6377,7 +6377,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:50f3203162466410dc25357f01a7d41c3307a345f7a812f356dabc8107be2512"
  },
  {
-  "function": "func_8000B2F4",
+  "function": "fontDrawString",
   "text": "claude-haiku-62 (session 2): not matched; saved best 275 (revision 0fa68d514ef1a66739b6, goto-tail loop) remains the best. Tried and worse: moving `i = 0; w = arg3;` inside the if (970); next = i+1 temp with explicit goto form (570); try_local_repairs on 275 gave no better variant. Target keeps w as sll/sra per iteration, uses i+1 in a temp for the loop test, and saves s4=arg0 first. Next step: from the 275 form, write the loop test as `if (arg1[i+1] != 0)` with the temp stored into i only on the taken path, and check whether the allocator then saves s4 first.",
   "by": "claude-haiku-62",
   "created_at": 1797204739.629222,
@@ -6579,7 +6579,7 @@
   "score_after": 3570
  },
  {
-  "function": "func_8000B2F4",
+  "function": "fontDrawString",
   "text": "claude-haiku-62 (session 3): not matched. Saved best stays 570 (revision 6135947f61b43911fb41, goto-tail loop, w=arg3 at top). Tried this session, all worse: do-while with s16 next/i (595, same asm diff with or without w); w/i set inside the arg1[0] test (1260); s32 w (1040, prologue saves reordered). Target saves s4 first (move s4,a0), then s2=a1, s1=a2, ra, s3 after the first test, s0=0 after the test; its loop uses sll/sra on pos, i and w each iteration. Next step: start from the 570 goto form and move `s32 w` out of the prologue so the w sll lands after the arg1[0] test.",
   "by": "claude-haiku-62",
   "created_at": 1797205995.533792,
@@ -14870,7 +14870,7 @@
   "score_after": 635
  },
  {
-  "function": "func_8000B2F4",
+  "function": "fontDrawString",
   "text": "Profile probe: this saved C scores 455 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (20 functions of this project were built with it), 570 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797251564.0432892,
@@ -16270,6 +16270,14 @@
   "text": "Record at 0x800E43E0 (read_data): a struct of pointers with func_800D1308 at +0x1C, D_800DC818 at +0x10, D_800E4340 at +0x0, D_800C3918+0x418..0x490 at +0x24..+0x58. Looks like a menu/state-entry descriptor with a callback slot. Owner still unknown. Next: find code that reads this record's base (search_rom for 800E43E0 / 800E43E4) and name it from there.\n\n[Released without compiling it once; notes not checked by a compile.] Tried: get_callers (0 direct callers), read_data 0x800E43E0 (struct of pointers with func_800D1308 at +0x1C, no owner named), claim_readable returned this function again. Its only behaviour is save-flag checks and sfx calls, which is not a name, so I am not renaming it. Next step: find the code that reads the record at 0x800E43E0 and name the owner.",
   "by": "claude-haiku-108",
   "created_at": 1797791422.953701,
+  "score_before": 0,
+  "score_after": 0
+ },
+ {
+  "function": "threadQueueRemove",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Takes (key, slot). Calls checkThreadStacks(slot) first, then walks the singly-linked list at slot entry +0x10 of table D_80023430 (0x14-byte entries, stride slot*0x14). The first node whose word 0 equals key has that word cleared and is unlinked. Unclear whether this is a thread-stack, PFS or audio-queue remove; check its callers (get_callers) before naming it.",
+  "by": "claude-haiku-108",
+  "created_at": 1797791612.206041,
   "score_before": 0,
   "score_after": 0
  }

@@ -8,22 +8,22 @@ extern char gSaveSlotTable[];
 extern u16 gSceneStateFlags;
 extern s16 gActiveSlotIndex;
 
-void menuPollCursorInput(void) {
-    char *base;
-    s32 *p;
-    s16 r;
+/* Moves the menu cursor to the previous or next enabled entry when the active save slot's input flags request it, plays the cursor sound, then refreshes the mission info. */ void menuPollCursorInput(void) {
+    char *slotTable;
+    s32 *slotWords;
+    s16 nextIndex;
 
     if (!(gSceneStateFlags & 8)) {
         if (D_800DD79A == 0) {
-            base = gSaveSlotTable;
-            p = (s32 *)(base + (gActiveSlotIndex << 2));
-            if (p[10] & 0x200) {
-                r = menuPrevEnabledEntry(gPhaseIndex);
-                gPhaseIndex = r;
+            slotTable = gSaveSlotTable;
+            slotWords = (s32 *)(slotTable + (gActiveSlotIndex << 2));
+            if (slotWords[10] & 0x200) {
+                nextIndex = menuPrevEnabledEntry(gPhaseIndex);
+                gPhaseIndex = nextIndex;
                 sfxStart(0x3E, 0, 1.0f);
-            } else if (p[10] & 0x100) {
-                r = menuNextEnabledEntry(gPhaseIndex);
-                gPhaseIndex = r;
+            } else if (slotWords[10] & 0x100) {
+                nextIndex = menuNextEnabledEntry(gPhaseIndex);
+                gPhaseIndex = nextIndex;
                 sfxStart(0x3E, 0, 1.0f);
             }
         }

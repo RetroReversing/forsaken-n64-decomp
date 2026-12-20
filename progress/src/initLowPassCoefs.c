@@ -7,15 +7,15 @@
 /* identical to func_8003C170 in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80065DD0 in Command&Conquer (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8009B850 in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80014CA0 in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
+/* identical to initLowPassCoefs in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800701C0 in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8009DC60 in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80060F50 in BRUNSWICKBOWLING (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80037F50 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80014CA0 in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to initLowPassCoefs in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800452A0 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8018C8F0 in BATMAN BEYOND RETURN (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80014CA0 in ARMYMEN SARGE 2 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to initLowPassCoefs in ARMYMEN SARGE 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800C5270 in AIDYN_CHRONICLES (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006A4A0 in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800890D0 in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
@@ -4206,7 +4206,7 @@ ALMicroTime     _samplesToTime(ALSynth *synth, s32 samples);
 
 
 
-void            func_80014CA0 (ALLowPass *lp);
+void            initLowPassCoefs (ALLowPass *lp);
 
 
 
@@ -4535,7 +4535,7 @@ typedef struct OSMesgQueue_s {
 
 extern void     osCreateMesgQueue(OSMesgQueue *, OSMesg *, s32);
 extern s32      osSendMesg(OSMesgQueue *, OSMesg, s32);
-extern s32      func_8001F6B0(OSMesgQueue *, OSMesg, s32);
+extern s32      osJamMesg(OSMesgQueue *, OSMesg, s32);
 extern s32      osRecvMesg(OSMesgQueue *, OSMesg *, s32);
 
  
@@ -4932,13 +4932,13 @@ extern u32  osPiGetStatus(void);
 extern s32  osPiGetDeviceType(void);
 extern s32  osPiWriteIo(u32, u32);
 extern s32  osPiReadIo(u32, u32 *);
-extern s32  func_8001F600(OSIoMesg *, s32, s32, u32, void *, u32, OSMesgQueue *);
+extern s32  osPiStartDma(OSIoMesg *, s32, s32, u32, void *, u32, OSMesgQueue *);
 extern void osCreatePiManager(OSPri, OSMesgQueue *, OSMesg *, s32);
 
  
 
 extern OSPiHandle *osCartRomInit(void);
-extern OSPiHandle *func_8001E5B0(void);
+extern OSPiHandle *osLeoDiskInit(void);
 extern OSPiHandle *osDriveRomInit(void);
 
 extern s32 osEPiDeviceType(OSPiHandle *, OSPiInfo *);
@@ -5919,7 +5919,7 @@ extern s32 osPfsFileState(OSPfs *, s32, OSPfsState *);
 extern s32 osPfsGetLabel(OSPfs *, u8 *, int *);
 extern s32 osPfsSetLabel(OSPfs *, u8 *);
 extern s32 osPfsIsPlug(OSMesgQueue *, u8 *);
-extern s32 func_8001CA10(OSPfs *, s32 *);
+extern s32 osPfsFreeBlocks(OSPfs *, s32 *);
 extern s32 osPfsNumFiles(OSPfs *, s32 *, s32 *);
 
 
@@ -7437,7 +7437,7 @@ extern void     D_800612A0(void *, int);
 
  
 
-extern int		func_8001FC60(char *s, const char *fmt, ...);
+extern int		sprintf(char *s, const char *fmt, ...);
 extern void		osSyncPrintf(const char *fmt, ...);
 
  
@@ -7514,25 +7514,25 @@ void alAuxBusNew(ALAuxBus *m, void *sources, s32 maxSources);
 void alMainBusNew(ALMainBus *m, void *sources, s32 maxSources);
 void alSaveNew(ALSave *f);
 
-void func_80014CA0 (ALLowPass *lp)
+/* Sets the low-pass filter's gain and cutoff coefficient table: first 8 entries zeroed, then powers of the normalised cutoff. */ void initLowPassCoefs (ALLowPass *filter)
 {
-    s32		i, temp;
-    s16		fc;
-    f64		ffc, fcoef;
+    s32 i, fcScaled;
+    s16 fcQ15;
+    f64 fcNorm, coef;
 
-    temp = lp->fc * 16384 ;
-    fc = temp >> 15;
-    lp->fgain = 16384  - fc;
+    fcScaled = filter->fc * 16384 ;
+    fcQ15 = fcScaled >> 15;
+    filter->fgain = 16384  - fcQ15;
 
-    lp->first = 1;
+    filter->first = 1;
     for (i=0; i<8; i++)
-	lp->fcvec.fccoef[i] = 0;
+        filter->fcvec.fccoef[i] = 0;
 
-    lp->fcvec.fccoef[i++] = fc;
-    fcoef = ffc = (f64)fc/ 16384 ;
+    filter->fcvec.fccoef[i++] = fcQ15;
+    coef = fcNorm = (f64)fcQ15/ 16384 ;
 
     for (; i<16; i++){
-	fcoef *= ffc;
-	lp->fcvec.fccoef[i] = (s16)(fcoef * 16384 );
+        coef *= fcNorm;
+        filter->fcvec.fccoef[i] = (s16)(coef * 16384 );
     }
 }

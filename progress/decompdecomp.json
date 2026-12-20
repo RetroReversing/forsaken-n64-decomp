@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1797791500.525201,
- "revision": 2559,
+ "saved_at": 1797791645.534861,
+ "revision": 2566,
  "title": "Forsaken",
  "platform": "n64",
  "game": {
@@ -1947,7 +1947,7 @@
   },
   "38192:2147518768": {
    "vram": 2147518768,
-   "function": "func_80008930",
+   "function": "threadQueueRemove",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -1999,7 +1999,7 @@
   },
   "49244:2147529820": {
    "vram": 2147529820,
-   "function": "func_8000B45C",
+   "function": "fontDrawGlyph",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -2103,7 +2103,7 @@
   },
   "48884:2147529460": {
    "vram": 2147529460,
-   "function": "func_8000B2F4",
+   "function": "fontDrawString",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -3635,7 +3635,7 @@
   },
   "8483064:2148332456": {
    "vram": 2148332456,
-   "function": "func_800CF3A8",
+   "function": "menuApplyPhaseFlagEnables",
    "toolchain": "sn-n64-272-0004",
    "flags": [
     "-G0",
@@ -4644,19 +4644,6 @@
     "-fno-builtin"
    ],
    "reason": "Preserve calls after builtin symbol rename: cosf"
-  },
-  "109500:2147590076": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "__osContGetInitData",
-   "vram": 2147590076
   }
  },
  "instructions": "",
@@ -4751,8 +4738,7 @@
   "local_source_382252089941": "common_local_source_382252089941.h",
   "local_source_382252089943": "common_local_source_382252089943.h",
   "local_source_382252089945": "common_local_source_382252089945.h",
-  "local_source_382252089946": "common_local_source_382252089946.h",
-  "code_80006250": "common_code_80006250.h"
+  "local_source_382252089946": "common_local_source_382252089946.h"
  },
  "functions": {
   "main": {
@@ -4995,10 +4981,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80008930": {
+  "threadQueueRemove": {
    "vram": 2147518768,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "func_800089D4": {
    "vram": 2147518932,
@@ -5130,20 +5116,20 @@
    "matched_by": "",
    "readable": false
   },
-  "func_8000B2F4": {
+  "fontDrawString": {
    "vram": 2147529460,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_8000B398": {
    "vram": 2147529624,
    "best_score": 60,
    "best_by": ""
   },
-  "func_8000B45C": {
+  "fontDrawGlyph": {
    "vram": 2147529820,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "func_8000B4D8": {
    "vram": 2147529944,
@@ -5228,7 +5214,7 @@
   "guMtxL2F": {
    "vram": 2147535752,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "guMtxIdentF": {
    "vram": 2147535920,
@@ -5248,7 +5234,7 @@
   "guMtxXFMF": {
    "vram": 2147536460,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "guPerspectiveF": {
    "vram": 2147536640,
@@ -5408,7 +5394,7 @@
   "_bnkfPatchBank": {
    "vram": 2147546468,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "_bnkfPatchInst": {
    "vram": 2147546640,
@@ -5703,7 +5689,7 @@
   "__initFromBank": {
    "vram": 2147562044,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "__setInstChanState": {
    "vram": 2147562216,
@@ -5813,7 +5799,7 @@
   "_removeEvents": {
    "vram": 2147565972,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "_DivS32ByF32": {
    "vram": 2147566140,
@@ -5913,12 +5899,12 @@
   "__nextSampleTime": {
    "vram": 2147568632,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "func_80014CA0": {
+  "initLowPassCoefs": {
    "vram": 2147568800,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "alFxNew": {
    "vram": 2147568964,
@@ -6668,7 +6654,7 @@
   "osPiStartDma": {
    "vram": 2147612160,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "osJamMesg": {
    "vram": 2147612336,
@@ -7078,7 +7064,7 @@
   "drawFontChar": {
    "vram": 2148304516,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_800C8734": {
    "vram": 2148304692,
@@ -7353,7 +7339,7 @@
   "menuPollCursorInput": {
    "vram": 2148325660,
    "matched_by": "claude-haiku-63",
-   "readable": false
+   "readable": true
   },
   "sortIndexByKeyDesc": {
    "vram": 2148325836,
@@ -7455,10 +7441,10 @@
    "matched_by": "claude-haiku-63",
    "readable": false
   },
-  "func_800CF3A8": {
+  "menuApplyPhaseFlagEnables": {
    "vram": 2148332456,
    "matched_by": "claude-haiku-63",
-   "readable": false
+   "readable": true
   },
   "func_800CF454": {
    "vram": 2148332628,
@@ -7678,8 +7664,8 @@
   "crashDrawString": "local_source_382252089403",
   "piDmaRequest": "local_source_382252089406",
   "func_8000B278": "local_source_382252089429",
-  "func_8000B2F4": "local_source_382252089430",
-  "func_8000B45C": "local_source_382252089432",
+  "fontDrawString": "local_source_382252089430",
+  "fontDrawGlyph": "local_source_382252089432",
   "pfsHandleRequest": "local_source_382252089438",
   "pfsRequest": "local_source_382252089440",
   "alEvtqPostEvent": "exact_match_382252089530_2",
@@ -7737,7 +7723,7 @@
   "optionsRefreshLabels": "local_source_382252089910",
   "func_800CF2F0": "local_source_382252089913",
   "func_800CF374": "local_source_382252089915",
-  "func_800CF3A8": "local_source_382252089916",
+  "menuApplyPhaseFlagEnables": "local_source_382252089916",
   "func_800CF5E0": "local_source_382252089918",
   "func_800CF6C8": "local_source_382252089920",
   "func_800CF6EC": "local_source_382252089921",
@@ -8049,7 +8035,7 @@
    "status": "open"
   },
   {
-   "name": "func_80008930",
+   "name": "threadQueueRemove",
    "vram": 2147518768,
    "size": 164,
    "status": "open"
@@ -8272,7 +8258,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000B2F4",
+   "name": "fontDrawString",
    "vram": 2147529460,
    "size": 164,
    "status": "open"
@@ -8284,7 +8270,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000B45C",
+   "name": "fontDrawGlyph",
    "vram": 2147529820,
    "size": 124,
    "status": "open"
@@ -9328,7 +9314,7 @@
    "status": "open"
   },
   {
-   "name": "func_80014CA0",
+   "name": "initLowPassCoefs",
    "vram": 2147568800,
    "size": 164,
    "status": "open"
@@ -11188,7 +11174,7 @@
    "status": "open"
   },
   {
-   "name": "func_800CF3A8",
+   "name": "menuApplyPhaseFlagEnables",
    "vram": 2148332456,
    "size": 172,
    "status": "open"
@@ -12132,6 +12118,12 @@
    "kind": "func"
   },
   {
+   "name": "threadQueueRemove",
+   "address": 2147518768,
+   "size": 164,
+   "kind": "func"
+  },
+  {
    "name": "crashHandlerThread",
    "address": 2147519320,
    "size": 244,
@@ -12195,6 +12187,18 @@
    "name": "romReadWord",
    "address": 2147524836,
    "size": 176,
+   "kind": "func"
+  },
+  {
+   "name": "fontDrawString",
+   "address": 2147529460,
+   "size": 164,
+   "kind": "func"
+  },
+  {
+   "name": "fontDrawGlyph",
+   "address": 2147529820,
+   "size": 124,
    "kind": "func"
   },
   {
@@ -13059,6 +13063,12 @@
    "name": "__nextSampleTime",
    "address": 2147568632,
    "size": 168,
+   "kind": "func"
+  },
+  {
+   "name": "initLowPassCoefs",
+   "address": 2147568800,
+   "size": 164,
    "kind": "func"
   },
   {
@@ -14409,6 +14419,12 @@
    "name": "optionsRefreshLabels",
    "address": 2148331228,
    "size": 244,
+   "kind": "func"
+  },
+  {
+   "name": "menuApplyPhaseFlagEnables",
+   "address": 2148332456,
+   "size": 172,
    "kind": "func"
   },
   {

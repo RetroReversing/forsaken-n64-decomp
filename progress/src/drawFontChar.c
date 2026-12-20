@@ -18,19 +18,19 @@ extern f32 m2c_fbits;
 
 M2C_UNK queueSpriteDraw(s16, s16, s16, u8, s32, s32, s32, s32, s32, s32, s32, s32); /* extern */
 
-s32 drawFontChar(void *arg0, s16 arg1, s16 arg2, s32 arg3, u8 arg4, u8 arg5, u8 arg6, u8 arg7) {
-    s32 temp_s0;
-    s32 temp_v1;
-    void *temp_v0;
+/* Draws one font character at (x, y) with the given colour and returns its advance width; char 0 returns the font's space advance. */ s32 drawFontChar(void *font, s16 x, s16 y, s32 charCode, u8 red, u8 green, u8 blue, u8 alpha) {
+    s32 charIndex;
+    s32 glyphTexture;
+    void *glyph;
 
-    temp_s0 = arg3 & 0xFF;
-    if (temp_s0 == 0) {
-        return M2C_FIELD(arg0, u8 *, 1) + 1;
+    charIndex = charCode & 0xFF;
+    if (charIndex == 0) {
+        return M2C_FIELD(font, u8 *, 1) + 1;
     }
-    temp_v0 = arg0 + (temp_s0 * 8);
-    temp_v1 = M2C_FIELD(temp_v0, s32 *, 0xE4);
-    if (temp_v1 != 0) {
-        queueSpriteDraw(arg1, arg2, M2C_FIELD(temp_v0, s16 *, 0xE0), M2C_FIELD(arg0, u8 *, 0), temp_v1, 3, 0, (s32) arg4, (s32) arg5, (s32) arg6, (s32) arg7, 0);
+    glyph = font + (charIndex * 8);
+    glyphTexture = M2C_FIELD(glyph, s32 *, 0xE4);
+    if (glyphTexture != 0) {
+        queueSpriteDraw(x, y, M2C_FIELD(glyph, s16 *, 0xE0), M2C_FIELD(font, u8 *, 0), glyphTexture, 3, 0, (s32) red, (s32) green, (s32) blue, (s32) alpha, 0);
     }
-    return M2C_FIELD((arg0 + temp_s0), u8 *, 1) + 1;
+    return M2C_FIELD((font + charIndex), u8 *, 1) + 1;
 }

@@ -10,8 +10,8 @@ typedef struct {
 } Rec;
 extern Rec D_800E3504;
 
-void func_800CF3A8(void) {
-    u16 t;
+/* Sets or clears the enable bit on the three menu items from the phase flags, then copies the phase value into D_8002209A. */ void menuApplyPhaseFlagEnables(void) {
+    u16 copiedValue;
 
     if (gPhaseFlags & 0x4000) {
         D_800E3504.m0 = D_800E3504.m0 & 0xFFFE;
@@ -28,6 +28,6 @@ void func_800CF3A8(void) {
     } else {
         D_800E3504.m68 = D_800E3504.m68 | 1;
     }
-    t = D_8004013E;
-    D_8002209A = t;
+    copiedValue = D_8004013E;
+    D_8002209A = copiedValue;
 }
