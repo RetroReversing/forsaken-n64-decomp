@@ -1,5 +1,5 @@
 extern s8 D_80022090[];
-extern s32 D_800220B4;
+extern s32 gLanguageIndex;
 extern f32 D_800C0ED4;
 extern f32 gOptionsSelectedRow;
 extern char *gOptionsSubRowTable[];
@@ -21,8 +21,8 @@ extern Rec_D_800E2E2C gOptionsRowValue;
     one = 1.0f;
     subRowTable = gOptionsSubRowTable;
     gOptionsRowValue.m4 = (f32) D_80022090[(s32) gOptionsSelectedRow];
-    langOffset = D_800220B4 * 4;
+    langOffset = gLanguageIndex * 4;
     sprintf(*(char **)((u8 *)subRowTable + langOffset + 4), "%s %1.0f", *(char **)((u8 *)gPlayerLabelByLanguage + langOffset), (f64) (gOptionsSelectedRow + one));
-    langOffset = D_800220B4 * 4;
+    langOffset = gLanguageIndex * 4;
     sprintf(*(char **)((u8 *)subRowTable + langOffset + 0x38), "%s %2.0f", *(char **)((u8 *)gOptionsStyleLabels + langOffset), (f64) (gOptionsRowValue.m4 + one));
 }

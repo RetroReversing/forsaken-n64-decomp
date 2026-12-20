@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 s32 recordStoreSlotWords();
 extern s16 gPhaseIndex;
-extern s32 D_800220B4;
+extern s32 gLanguageIndex;
 extern char D_800E22FC[];
 extern char D_800E23E4[];
 extern void **D_80176318;
@@ -31,7 +31,7 @@ void func_800CE63C(void) {
 
     gListSelectedIndex = 0;
     temp = gPhaseIndex + (gPhaseIndex << 2);
-    temp_v1 = (temp << 3) + ((D_800220B4 * 8) + D_800E23E4);
+    temp_v1 = (temp << 3) + ((gLanguageIndex * 8) + D_800E23E4);
     temp_v0 = *temp_v1;
     D_80176318 = temp_v1;
     do { recordStoreSlotWords(M2C_FIELD(temp_v0, s32 *, 0), D_800E22FC, M2C_FIELD(temp_v0, u16 *, 4)); } while (0);

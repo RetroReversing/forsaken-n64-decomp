@@ -13,7 +13,7 @@
 extern u16 viRetraceCountdown;
 extern u32 viRetraceCount, viLastCount;
 extern u64 viCounterTotal;
-void *func_800192B0(void);
+void *viGetNextContext(void);
 void __osViSwapContext(void);
 u32 osGetCount(void);
 void __osTimerInterrupt(void);
@@ -30,7 +30,7 @@ void osSendMesg(s32, s32, s32);
     void *devMgr;
 
     viCtx = mgrArg;
-    viRetraceCountdown = F(func_800192B0(), u16, 2);
+    viRetraceCountdown = F(viGetNextContext(), u16, 2);
     if (!viRetraceCountdown) {
         viRetraceCountdown = 1;
     }
@@ -42,7 +42,7 @@ void osSendMesg(s32, s32, s32);
         case 13:
             __osViSwapContext();
             if (--viRetraceCountdown == 0) {
-                viCtx = func_800192B0();
+                viCtx = viGetNextContext();
                 if (F(viCtx, s32, 16)) {
                     osSendMesg(F(viCtx, s32, 16), F(viCtx, s32, 20), 0);
                 }

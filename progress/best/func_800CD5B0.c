@@ -22,7 +22,7 @@ extern s16 gPhaseIndex;
 extern s16 D_8002209A;
 extern s32 gPhaseFlags;
 extern f32 D_800220A0;
-extern s32 D_800220B4;
+extern s32 gLanguageIndex;
 extern f32 D_800B99E8;
 extern s32 gMissionNameTable[][5];
 extern char D_800DD4D0[];
@@ -58,9 +58,9 @@ void func_800CD5B0(void) {
     
 
     { do {  } while (0); }
-    (((Rec_func_800CD5B0_temp_t0 *) ((D_800220B4 * 4) + D_800DD65C))->m4) = (s32) gMissionNameTable[gPhaseIndex][D_800220B4];
+    (((Rec_func_800CD5B0_temp_t0 *) ((gLanguageIndex * 4) + D_800DD65C))->m4) = (s32) gMissionNameTable[gPhaseIndex][gLanguageIndex];
 
-    sprintf((((Rec_func_800CD5B0_temp_t0 *) ((D_800220B4 * 4) + D_800DD65C))->m38), "%s%s", *(s32 *)((D_800220B4 * 4) + D_800DD7C8), D_800DD804[temp_fv1 = (s32) M2C_FIELD(((char *)((((Rec_func_800CD5B0_D_800DD65C *) D_800DD65C)->m64))), f32 *, 4)][D_800220B4]);
+    sprintf((((Rec_func_800CD5B0_temp_t0 *) ((gLanguageIndex * 4) + D_800DD65C))->m38), "%s%s", *(s32 *)((gLanguageIndex * 4) + D_800DD7C8), D_800DD804[temp_fv1 = (s32) M2C_FIELD(((char *)((((Rec_func_800CD5B0_D_800DD65C *) D_800DD65C)->m64))), f32 *, 4)][gLanguageIndex]);
     if (temp_fv1 != 0) {
         gPhaseFlags |= 0x400;
     } else {
@@ -70,7 +70,7 @@ void func_800CD5B0(void) {
     temp_fv1 = (s32) M2C_FIELD((((Rec_func_800CD5B0_D_800DD65C *) D_800DD65C)->m98), f32 *, 4);
     loop_goto_1:
     {
- sprintf(M2C_FIELD(((D_800220B4 * 4) + D_800DD65C), s32 *, 0x6C), "%s%s", *(s32 *)((D_800220B4 * 4) + D_800DD7DC), D_800DD804[temp_fv1][D_800220B4]);
+ sprintf(M2C_FIELD(((gLanguageIndex * 4) + D_800DD65C), s32 *, 0x6C), "%s%s", *(s32 *)((gLanguageIndex * 4) + D_800DD7DC), D_800DD804[temp_fv1][gLanguageIndex]);
     }
     if (0)
     {
@@ -83,10 +83,10 @@ void func_800CD5B0(void) {
     }
     temp_fv1 = (s32) M2C_FIELD((((Rec_func_800CD5B0_D_800DD65C *) D_800DD65C)->mCC), f32 *, 4);
     
-    sprintf(M2C_FIELD(((D_800220B4 * 4) + D_800DD65C), s32 *, 0xA0), "%s%s", *(s32 *)((D_800220B4 * 4) + D_800DD7F0), D_800DD55C[temp_fv1][D_800220B4]);
+    sprintf(M2C_FIELD(((gLanguageIndex * 4) + D_800DD65C), s32 *, 0xA0), "%s%s", *(s32 *)((gLanguageIndex * 4) + D_800DD7F0), D_800DD55C[temp_fv1][gLanguageIndex]);
     
     temp = (f32) temp_fv1 * D_800B99E8;
     D_800220A0 = temp;
-    sprintf(M2C_FIELD(((D_800220B4 * 4) + D_800DD65C), s32 *, 0xD4), "%s%d", *(s32 *)((D_800220B4 * 4) + ((gPhase * 0x14) + D_800DD4D0)), (temp_fv1 = (s32) M2C_FIELD((((Rec_func_800CD5B0_D_800DD65C *) D_800DD65C)->m100), f32 *, 4)));
+    sprintf(M2C_FIELD(((gLanguageIndex * 4) + D_800DD65C), s32 *, 0xD4), "%s%d", *(s32 *)((gLanguageIndex * 4) + ((gPhase * 0x14) + D_800DD4D0)), (temp_fv1 = (s32) M2C_FIELD((((Rec_func_800CD5B0_D_800DD65C *) D_800DD65C)->m100), f32 *, 4)));
     D_8002209A = (s16) temp_fv1;
 }

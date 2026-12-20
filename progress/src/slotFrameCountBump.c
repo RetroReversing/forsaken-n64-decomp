@@ -1,4 +1,4 @@
-/* identical to func_80171220 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
+/* identical to func_80046D1C in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_800220B4;
+extern u16 slotFrameCount;
 
-void func_800D1478(void) {
-    D_800220B4 = 0;
+/* Adds one to the slot frame counter; another copy of the same increment at a different address. */ void slotFrameCountBump(void) {
+    slotFrameCount += 1;
 }

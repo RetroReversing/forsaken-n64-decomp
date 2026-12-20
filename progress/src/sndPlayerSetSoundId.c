@@ -1,4 +1,3 @@
-/* identical to func_80046D1C in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -13,8 +12,6 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u16 slotFrameCount;
-
-void func_800C53F4(void) {
-    slotFrameCount += 1;
+/* Stores the sound id in the sound player's slot at offset 0x3C. */ void sndPlayerSetSoundId(void *player, s16 soundId) {
+    M2C_FIELD(player, s32 *, 0x3C) = (s32) soundId;
 }

@@ -26,7 +26,7 @@ extern M2C_UNK D_80022090;
 extern f32 D_800220BC;
 extern f32 D_800220C0;
 extern void *D_800220C4;
-extern f32 D_800233F8;
+extern f32 gSfxVolumeLevel;
 extern f32 sndMasterLevel;
 extern M2C_UNK D_80039D20;
 extern u8 D_80039ED0[];
@@ -46,7 +46,7 @@ extern M2C_UNK systemInitThread;
         M2C_FIELD(&D_80022090, u8 *, 3) = (u8) M2C_FIELD(D_800220C4, u8 *, 3);
         D_800220BC = M2C_FIELD(D_800220C4, f32 *, 4);
         D_800220C0 = M2C_FIELD(D_800220C4, f32 *, 8);
-        D_800233F8 = M2C_FIELD(D_800220C4, f32 *, 0xC);
+        gSfxVolumeLevel = M2C_FIELD(D_800220C4, f32 *, 0xC);
         sndMasterLevel = M2C_FIELD(D_800220C4, f32 *, 0x10);
     } else {
         M2C_FIELD(D_800220C4, s32 *, 0x14) = 0;

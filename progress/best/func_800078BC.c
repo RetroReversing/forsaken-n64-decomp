@@ -1,7 +1,7 @@
 extern u32 D_80000880;
 extern f32 gSfx3DSlotDefaultTimeF32;
 extern s16 D_800233B2;
-extern f32 D_800233F8;
+extern f32 gSfxVolumeLevel;
 extern void *pfsErrorMsg;
 extern u32 D_80047DE0;
 extern u32 D_80047E40;
@@ -30,7 +30,7 @@ void func_800078BC(u32 arg0, void *arg1, void *arg2, void (*arg3)(), f32 arg4) {
     s32 temp_fv1;
 
     flag = D_800233B2;
-    temp_fs0 = D_800233F8 * arg4;
+    temp_fs0 = gSfxVolumeLevel * arg4;
     if (flag == 0) {
         if (arg0 >= 0x87U) {
             pfsErrorMsg = &D_80000880;

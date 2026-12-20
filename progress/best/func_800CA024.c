@@ -31,7 +31,7 @@ extern s16 gPhaseIndex;
 extern s8 D_800220A4;
 extern u8 gSlotCountdownEnabled;
 extern u8 D_800220AD;
-extern s32 D_800220B4;
+extern s32 gLanguageIndex;
 extern s32 D_800287B8;
 extern u8 slotStates[];
 extern M2C_UNK D_80040128;
@@ -396,7 +396,7 @@ block_41:
     case 3:
         if (D_800220A4 == 1) {
             var_s2 = 0;
-            temp_a0_2 = D_800220B4 * 8;
+            temp_a0_2 = gLanguageIndex * 8;
             var_v0_2 = 0;
             for (;;) {
                 temp_v0_8 = var_s2 + 1;

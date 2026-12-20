@@ -12,6 +12,6 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80013A64(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xC);
+/* Returns the sequence player's active flag (field at 0x2C), nonzero while a sequence is still playing. */ s32 sndSeqpIsPlaying(void *seqp) {
+    return M2C_FIELD(seqp, s32 *, 0x2C);
 }

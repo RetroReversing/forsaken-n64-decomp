@@ -1,7 +1,7 @@
 s32 func_800C8418();
 s32 func_800C8BE0();
 s32 fontStringWidth();
-extern s32 D_800220B4;
+extern s32 gLanguageIndex;
 extern f32 D_800B8B7C;
 extern char gCspBankPtrs[];
 
@@ -74,9 +74,9 @@ void func_800C94A0(void *arg0, s32 arg1, u16 arg2, s16 arg3, s32 arg4) {
                     var_s6 += 1;
                     if (temp_v1 & 8)
                     {
-                        temp_a2 = (arg3 + var_s0->dx) - (fontStringWidth(*(s32 *)((D_800220B4 * 4) + var_s1), *(s32 *)((var_s0->model * 4) + __base_D_800DC7B0)) >> 1);
+                        temp_a2 = (arg3 + var_s0->dx) - (fontStringWidth(*(s32 *)((gLanguageIndex * 4) + var_s1), *(s32 *)((var_s0->model * 4) + __base_D_800DC7B0)) >> 1);
                         var_s5 = temp_a2;
-                        func_800C8418(*(s32 *)((var_s0->model * 4) + __base_D_800DC7B0), *(s32 *)((D_800220B4 * 4) + var_s1), temp_a2, (s16) (sp36 + var_s0->dy), var_s0->b8, var_s0->b9, var_s0->bA, var_s0->bB);
+                        func_800C8418(*(s32 *)((var_s0->model * 4) + __base_D_800DC7B0), *(s32 *)((gLanguageIndex * 4) + var_s1), temp_a2, (s16) (sp36 + var_s0->dy), var_s0->b8, var_s0->b9, var_s0->bA, var_s0->bB);
                         var_s0++;
                     }
                     else
@@ -86,7 +86,7 @@ void func_800C94A0(void *arg0, s32 arg1, u16 arg2, s16 arg3, s32 arg4) {
                 }
                 else
                 {
-                    do { do { do { func_800C8BE0(*(s32 *)((D_800220B4 * 4) + var_s1), *(s32 *)((var_s0->model * 4) + __base_D_800DC7B0), (s16) (arg3 + var_s0->dx), (s16) (sp36 + var_s0->dy), 0, var_s0->b8, var_s0->b9, var_s0->bA, var_s0->bB); } while (0); } while (0); } while (0);
+                    do { do { do { func_800C8BE0(*(s32 *)((gLanguageIndex * 4) + var_s1), *(s32 *)((var_s0->model * 4) + __base_D_800DC7B0), (s16) (arg3 + var_s0->dx), (s16) (sp36 + var_s0->dy), 0, var_s0->b8, var_s0->b9, var_s0->bA, var_s0->bB); } while (0); } while (0); } while (0);
                     var_s6 += 1;
                     goto block_26;
                 }
@@ -108,26 +108,26 @@ void func_800C94A0(void *arg0, s32 arg1, u16 arg2, s16 arg3, s32 arg4) {
                     {
                         if ((s16) var_s0->dx != 0)
                         {
-                            do { var_a2 = var_s0->dx - (fontStringWidth(*(s32 *)((D_800220B4 * 4) + var_s1), *(s32 *)((var_s0->model * 4) + __base_D_800DC7B0)) >> 1); } while (0);
+                            do { var_a2 = var_s0->dx - (fontStringWidth(*(s32 *)((gLanguageIndex * 4) + var_s1), *(s32 *)((var_s0->model * 4) + __base_D_800DC7B0)) >> 1); } while (0);
                         }
                         else
                         {
-                            do { var_a2 = sp46 - (fontStringWidth(*(s32 *)((D_800220B4 * 4) + var_s1), *(s32 *)((var_s0->model * 4) + __base_D_800DC7B0)) >> 1); } while (0);
+                            do { var_a2 = sp46 - (fontStringWidth(*(s32 *)((gLanguageIndex * 4) + var_s1), *(s32 *)((var_s0->model * 4) + __base_D_800DC7B0)) >> 1); } while (0);
                         }
-                      func_800C8418(*(s32 *)((var_s0->model * 4) + __base_D_800DC7B0), *(s32 *)((D_800220B4 * 4) + var_s1), var_a2, temp_s4, var_s0->b8, var_s0->b9, var_s0->bA, var_s0->bB);
+                      func_800C8418(*(s32 *)((var_s0->model * 4) + __base_D_800DC7B0), *(s32 *)((gLanguageIndex * 4) + var_s1), var_a2, temp_s4, var_s0->b8, var_s0->b9, var_s0->bA, var_s0->bB);
                     }
                     else
                     {
                         if (temp_v1 & 8)
                         {
-                            do { do { do { do { var_a2 = (arg3 + var_s0->dx) - (fontStringWidth(*(s32 *)((D_800220B4 * 4) + var_s1), *(s32 *)((var_s0->model * 4) + __base_D_800DC7B0)) >> 1); } while (0); } while (0); } while (0); } while (0);
+                            do { do { do { do { var_a2 = (arg3 + var_s0->dx) - (fontStringWidth(*(s32 *)((gLanguageIndex * 4) + var_s1), *(s32 *)((var_s0->model * 4) + __base_D_800DC7B0)) >> 1); } while (0); } while (0); } while (0); } while (0);
                         }
                         else
                         {
                           var_a2 = var_s5;
 do { } while (0);
                         }
-                      func_800C8418(*(s32 *)((var_s0->model * 4) + __base_D_800DC7B0), *(s32 *)((D_800220B4 * 4) + var_s1), var_a2, temp_s4, var_s0->b8, var_s0->b9, var_s0->bA, var_s0->bB);
+                      func_800C8418(*(s32 *)((var_s0->model * 4) + __base_D_800DC7B0), *(s32 *)((gLanguageIndex * 4) + var_s1), var_a2, temp_s4, var_s0->b8, var_s0->b9, var_s0->bA, var_s0->bB);
                     } } while (0); } while (0); } while (0);
                 }
                 else
@@ -137,14 +137,14 @@ do { } while (0);
                     {
                         if ((s16) var_s0->dx != 0)
                         {
-                            var_a2_2 = var_s0->dx - (fontStringWidth(*(s32 *)((D_800220B4 * 4) + var_s1), *(s32 *)((var_s0->model * 4) + __base_D_800DC7B0)) >> 1);
+                            var_a2_2 = var_s0->dx - (fontStringWidth(*(s32 *)((gLanguageIndex * 4) + var_s1), *(s32 *)((var_s0->model * 4) + __base_D_800DC7B0)) >> 1);
                         }
                         else
                         {
-                            var_a2_2 = sp3E - (fontStringWidth(*(s32 *)((D_800220B4 * 4) + var_s1), *(s32 *)((var_s0->model * 4) + __base_D_800DC7B0)) >> 1);
+                            var_a2_2 = sp3E - (fontStringWidth(*(s32 *)((gLanguageIndex * 4) + var_s1), *(s32 *)((var_s0->model * 4) + __base_D_800DC7B0)) >> 1);
                         }
                     }
-                    do { func_800C8BE0(*(s32 *)((D_800220B4 * 4) + var_s1), *(s32 *)((var_s0->model * 4) + __base_D_800DC7B0), var_a2_2, temp_s4, 0, var_s0->b8, var_s0->b9, var_s0->bA, var_s0->bB); } while (0);
+                    do { func_800C8BE0(*(s32 *)((gLanguageIndex * 4) + var_s1), *(s32 *)((var_s0->model * 4) + __base_D_800DC7B0), var_a2_2, temp_s4, 0, var_s0->b8, var_s0->b9, var_s0->bA, var_s0->bB); } while (0);
                 } } while (0);
                 var_s4 = temp_s4;
                 var_s4 += *(u8 *)*(s32 *)((var_s0->model * 4) + __base_D_800DC7B0);

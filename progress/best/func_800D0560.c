@@ -1,4 +1,4 @@
-extern s32 D_800220B4;
+extern s32 gLanguageIndex;
 extern u8 gSelectionMenuLayout[];
 extern u8 D_800E3650[];
 extern u8 gControllerPakMenuStrings[];
@@ -59,7 +59,7 @@ s32 __cmp_global_0;
         ent = gSaveRecords + e * 0x38;
         do { do { if (ent[0x36] != 0) {
             cell = (s16 *)((gControllerPakMenuStrings + 0xd8) + ((i + 3) * 52));
-            sprintf(*(char **)((u8 *)cell + D_800220B4 * 4 + 4), "%d - EMPTY", e + 1, ent);
+            sprintf(*(char **)((u8 *)cell + gLanguageIndex * 4 + 4), "%d - EMPTY", e + 1, ent);
             if (!(gMenuMode != 2 && gStorageFreeSpace != 0)) {
                 *cell = 1;
             } else {
@@ -73,19 +73,19 @@ s32 __cmp_global_0;
             } else {
                 fmt = "%d - %s ( %d PAGES )";
             }
-            sprintf(*(char **)((u8 *)cell + D_800220B4 * 4 + 4), fmt, ent[0x35] + 1, ent + 0x20, pages);
+            sprintf(*(char **)((u8 *)cell + gLanguageIndex * 4 + 4), fmt, ent[0x35] + 1, ent + 0x20, pages);
             *cell = 0x100;
         } } while (0); } while (0);
         i += 1;
     } while (i < 5);
 
     do { a = gStorageFreeSpace;
-    sprintf(*(char **)(gControllerPakMenuStrings + D_800220B4 * 4 + 0x24), "%s : %d", D_800E4B84[D_800220B4], a / 0x100); } while (0);
+    sprintf(*(char **)(gControllerPakMenuStrings + gLanguageIndex * 4 + 0x24), "%s : %d", D_800E4B84[gLanguageIndex], a / 0x100); } while (0);
     __repair_a_1 = gSaveFileSizeTotal;
-    sprintf(*(char **)(gControllerPakMenuStrings + D_800220B4 * 4 + 0x48), "%s : %d", D_800E4B98[D_800220B4], __repair_a_1 / 0x100);
-    sprintf(*(char **)(gControllerPakMenuStrings + D_800220B4 * 4 + 0x6C), "%s : 1", D_800E4BAC[D_800220B4]);
-    sprintf(*(char **)(gControllerPakMenuStrings + (D_800220B4 + (D_800220B4 * 3)) + 0x90), "%s : %d", *(s32 *)(((D_800E3650 + 0x1000) + 0x50c) + D_800220B4 * 4), 0x10 - D_800E5A40);
-    sprintf(*(char **)(gControllerPakMenuStrings + D_800220B4 * 4 + 0xB4), "%s : %d", D_800E4B70[D_800220B4], D_800E5A40);
+    sprintf(*(char **)(gControllerPakMenuStrings + gLanguageIndex * 4 + 0x48), "%s : %d", D_800E4B98[gLanguageIndex], __repair_a_1 / 0x100);
+    sprintf(*(char **)(gControllerPakMenuStrings + gLanguageIndex * 4 + 0x6C), "%s : 1", D_800E4BAC[gLanguageIndex]);
+    sprintf(*(char **)(gControllerPakMenuStrings + (gLanguageIndex + (gLanguageIndex * 3)) + 0x90), "%s : %d", *(s32 *)(((D_800E3650 + 0x1000) + 0x50c) + gLanguageIndex * 4), 0x10 - D_800E5A40);
+    sprintf(*(char **)(gControllerPakMenuStrings + gLanguageIndex * 4 + 0xB4), "%s : %d", D_800E4B70[gLanguageIndex], D_800E5A40);
 
     temp = gControllerPakMenuStrings + 0xCC;
     *(s32 *)(temp + 0xd8) = 3;

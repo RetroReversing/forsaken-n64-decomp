@@ -15,6 +15,6 @@ typedef s32 M2C_UNK32;
 
 extern u16 slotFrameCount;
 
-void func_800C5300(void) {
+/* Advances slotFrameCount by one frame; identical copy used in a function pointer table. */ void slotFrameCountAdvanceTableCopy3(void) {
     slotFrameCount += 1;
 }

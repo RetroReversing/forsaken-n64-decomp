@@ -4,7 +4,7 @@ void *func_800C5D20(void *, s32, s32, s32, s32, s32, f32, s32);
 s16 func_800CB414(s16);
 s16 func_800CB4C8(s16);
 void guRotateRPYF(void *, s32, f32, s32);
-extern s32 func_800CB6FC;
+extern s32 playerSelectSetDone;
 extern s8 D_8002208C;
 extern s16 gPhase;
 extern s32 gSceneStepTable;
@@ -176,7 +176,7 @@ void func_800CB70C(void) {
         }
         if (var_v0_4 != 0) {
             gPlayerSelectDoneFlag = 0;
-            sfxStart(*((s32 *)((char *)&D_800DC6A8 + ((u16 *)&gSceneStepTable)[gPlayerSelectIndex] * 4)), &func_800CB6FC, 1.0f);
+            sfxStart(*((s32 *)((char *)&D_800DC6A8 + ((u16 *)&gSceneStepTable)[gPlayerSelectIndex] * 4)), &playerSelectSetDone, 1.0f);
         }
         if (gPlayerSelectDoneFlag != 0) {
             gPlayerSelectLocked = 0;

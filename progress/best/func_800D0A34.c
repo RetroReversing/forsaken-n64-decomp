@@ -2,7 +2,7 @@ extern int D_800E5624;
 extern int D_800E5628;
 extern unsigned short D_800E4AF4;
 extern unsigned short D_800E49BC;
-extern int D_800220B4;
+extern int gLanguageIndex;
 extern float D_800C4720;
 extern float D_800C4724;
 extern char D_800E4954[];
@@ -58,7 +58,7 @@ void func_800D0A34(void) {
         {
             var_s2 += 0x34;
             var_s0 += 1;
-            do { stringCopyEnd(*(unsigned char **)((D_800220B4 * 4) + (char *)temp_s1 + 4)); } while (0);
+            do { stringCopyEnd(*(unsigned char **)((gLanguageIndex * 4) + (char *)temp_s1 + 4)); } while (0);
             if (var_s0 < 7)
             {
                 continue;
@@ -80,7 +80,7 @@ void func_800D0A34(void) {
         var_a3 = (var_s0 * 0x34) + 0x68;
         do
         {
-            do { do { do { do { __base_D_800E53A0 = *(char **)((D_800220B4 * 4) + (var_a3 + __base_D_800E4954) + 4); } while (0); } while (0); } while (0); } while (0);
+            do { do { do { do { __base_D_800E53A0 = *(char **)((gLanguageIndex * 4) + (var_a3 + __base_D_800E4954) + 4); } while (0); } while (0); } while (0); } while (0);
             {
               __typeof__((temp_t0[4]) + 0) callArg = temp_t0[4];
               var_s0 += 1;

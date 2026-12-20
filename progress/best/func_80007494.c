@@ -19,7 +19,7 @@ s32 upkReadEntry();
 s32 func_8000DAB0();
 s32 osRecvMesg();
 s32 alCSeqNew();
-s32 func_80010360();
+s32 sndSeqpIsPlaying();
 s32 alSeqpPlay();
 s32 alSeqpSetSeq();
 s32 alSeqpSetVol();
@@ -77,7 +77,7 @@ join_0:
         alSeqpSetVol(D_800233D4, (s16)((s32)((f32)sndRequest.vol * sndMasterLevel)));
         break;
     case 4:
-        if (func_80010360(D_800233D4) == 0) {
+        if (sndSeqpIsPlaying(D_800233D4) == 0) {
             sndRequest.state = 0;
         }
         break;

@@ -3,7 +3,7 @@ s32 recordStoreSlotWords();
 extern s16 gPhaseIndex;
 extern s32 gPhaseFlags;
 extern f32 D_800220A0;
-extern s32 D_800220B4;
+extern s32 gLanguageIndex;
 extern s16 D_8004010E;
 extern char gMissionEntryTable[];
 extern char D_800E3B44[];
@@ -34,16 +34,16 @@ char *__repair_addr;
     base = D_800E3B44;
     recs = gMissionEntryTable;
     do {
-__repair_addr = (char *)((D_800220B4 * 0x10) + (var_s1 * 0x50) + (s32)recs);
+__repair_addr = (char *)((gLanguageIndex * 0x10) + (var_s1 * 0x50) + (s32)recs);
 
         if ((*(s32 *)(__repair_addr)) == gPhaseIndex) {
-            sprintf(*(char **)((base + 0x24) + D_800220B4 * 4), "%s%s", *(s32 *)(D_800220B4 * 4 + D_800E3D04), gMissionNameTable[*(s32 *)((D_800220B4 * 0x10) + (var_s1 * 0x50) + recs)][D_800220B4]);
+            sprintf(*(char **)((base + 0x24) + gLanguageIndex * 4), "%s%s", *(s32 *)(gLanguageIndex * 4 + D_800E3D04), gMissionNameTable[*(s32 *)((gLanguageIndex * 0x10) + (var_s1 * 0x50) + recs)][gLanguageIndex]);
             D_80176320 = var_s1;
-            temp_v0 = (D_800220B4 * 0x10) + (var_s1 * 0x50) + recs;
+            temp_v0 = (gLanguageIndex * 0x10) + (var_s1 * 0x50) + recs;
             recordStoreSlotWords(((__repair_record_temp_v0 *)temp_v0)->field_4, base + 0x48, ((__repair_record_temp_v0 *)temp_v0)->field_8);
             temp_lo = D_8004010E * var_s1;
             gPhaseFlags |= 0x800;
-            temp_v0 = (D_800220B4 * 0x10) + (var_s1 * 0x50) + recs;
+            temp_v0 = (gLanguageIndex * 0x10) + (var_s1 * 0x50) + recs;
             D_800220A0 = ((__repair_record_temp_v0 *)temp_v0)->field_C;
             gPhaseIndex = (s16)((__repair_record_temp_v0 *)temp_v0)->field_2;
             gSceneStepTable.m2 = (s16)(temp_lo & 0xF);

@@ -21,7 +21,7 @@ extern volatile short D_800233B2;
 extern int D_800233B8;
 extern int D_800233BC;
 extern unsigned int D_800233C0;
-extern float D_800233F8;
+extern float gSfxVolumeLevel;
 extern float sndMasterLevel;
 extern char D_80028E10[];
 extern char spTaskQueue[];
@@ -63,10 +63,10 @@ void func_800065D8(void) {
             D_800220C0_value = D_800220C0;
             *(float *)(D_800220C4 + 4) = D_800220BC;
             *(float *)(D_800220C4 + 8) = D_800220C0_value;
-            *(float *)(D_800220C4 + 0xC) = D_800233F8;
+            *(float *)(D_800220C4 + 0xC) = gSfxVolumeLevel;
             *(float *)(D_800220C4 + 0x10) = sndMasterLevel;
             *(int *)(D_800220C4 + 0x14) = 0x0C0DFACE;
-            pfsPostRequest(3, &D_800233F8, &sndMasterLevel, 0x0C0DFACE);
+            pfsPostRequest(3, &gSfxVolumeLevel, &sndMasterLevel, 0x0C0DFACE);
             continue;
         case 0:
             spTaskFinish(*(void **)sum_arm);

@@ -2,7 +2,7 @@ typedef struct { char pad[0xc]; u8 *ptr; } Blob;
 s32 sprintf();
 s32 func_800C8418();
 s32 fontStringWidth();
-extern s32 D_800220B4;
+extern s32 gLanguageIndex;
 extern Blob gCspBankPtrs;
 extern s32 D_800E2A18[][5];
 extern s32 D_800E2B30[][5];
@@ -31,9 +31,9 @@ void func_800CEFD0(s32 arg0) {
     late_zero = 0;
     if (temp_s5 > late_zero) {
         do {
-            sprintf(sp20, D_800C0ED8, D_800E2B30[var_s1[0]][D_800220B4]);
+            sprintf(sp20, D_800C0ED8, D_800E2B30[var_s1[0]][gLanguageIndex]);
             func_800C8418(gCspBankPtrs.ptr, sp20, (s16)(0xAA - fontStringWidth(sp20, gCspBankPtrs.ptr)), var_s4, 0xD2, 0xB8, 0xC, 0xFF);
-            func_800C8418(gCspBankPtrs.ptr, D_800E2A18[var_s1[1]][D_800220B4], 0xAA, var_s4, 0xD2, 0xB8, 0xC, 0xFF);
+            func_800C8418(gCspBankPtrs.ptr, D_800E2A18[var_s1[1]][gLanguageIndex], 0xAA, var_s4, 0xD2, 0xB8, 0xC, 0xFF);
             var_s2 += 1;
             var_s4 += *gCspBankPtrs.ptr;
             var_s1 += 2;

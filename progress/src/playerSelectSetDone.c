@@ -15,6 +15,6 @@ typedef s32 M2C_UNK32;
 
 extern s8 gPlayerSelectDoneFlag;
 
-void func_800CB6FC(void) {
+/* Marks player selection as finished by setting gPlayerSelectDoneFlag. */ void playerSelectSetDone(void) {
     gPlayerSelectDoneFlag = 1;
 }

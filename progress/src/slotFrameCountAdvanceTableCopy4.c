@@ -1,3 +1,4 @@
+/* identical to func_80046D1C in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -12,6 +13,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800186E0(s32 arg0, void *arg1, s16 arg2) {
-    M2C_FIELD(arg1, s16 *, 0x16) = arg2;
+extern u16 slotFrameCount;
+
+/* Advances slotFrameCount by one frame; identical copy used in a function pointer table. */ void slotFrameCountAdvanceTableCopy4(void) {
+    slotFrameCount += 1;
 }

@@ -31,7 +31,7 @@ s32 guRotateRPYF(s32 *, f32, f32, f32);     /* extern */
 s32 sprintf();
 extern char D_7FFFFF80[];
 extern s16 gPhaseIndex[];
-extern s32 D_800220B4[];
+extern s32 gLanguageIndex[];
 extern u8 slotStates[];
 extern void *D_8004011C;
 extern s16 slotFrameCount;
@@ -215,18 +215,18 @@ loop_2:
     (((Rec_func_800CCEBC_D_8004011C *) D_8004011C)->m0) = 0xB6000000;
     temp_a3_2 = D_8004011C + 8;
     (((Rec_func_800CCEBC_D_8004011C *) D_8004011C)->m4) = 0x20000;
-    sprintf(gMissionBriefingTextSlots, temp_s3, *(s32 *)((D_800220B4[0] * 4) + ((gPhaseIndex[0] * 0x14) + (s32)gMissionNameTable)), temp_a3_2);
+    sprintf(gMissionBriefingTextSlots, temp_s3, *(s32 *)((gLanguageIndex[0] * 4) + ((gPhaseIndex[0] * 0x14) + (s32)gMissionNameTable)), temp_a3_2);
     D_8004011C = temp_a3_2;
-    sprintf(temp_s3, *(s32 *)((D_800220B4[0] * 4) + ((gPhaseIndex[0] * 0x14) + gMissionNameTable)), temp_a3_2);
-    sprintf(D_800DD35C, "EINSATZ : %s", *(s32 *)((D_800220B4[0] * 4) + ((gPhaseIndex[0] * 0x14) + gMissionNameTable)), temp_a3_2);
-    sprintf(D_800DD360, gMissionTitleFmtSpanish, *(s32 *)((D_800220B4[0] * 4) + ((gPhaseIndex[0] * 0x14) + gMissionNameTable)), temp_a3_2);
-    sprintf(D_800DD364, "MISSIONE : %s", *(s32 *)((D_800220B4[0] * 4) + ((gPhaseIndex[0] * 0x14) + gMissionNameTable)), temp_a3_2);
+    sprintf(temp_s3, *(s32 *)((gLanguageIndex[0] * 4) + ((gPhaseIndex[0] * 0x14) + gMissionNameTable)), temp_a3_2);
+    sprintf(D_800DD35C, "EINSATZ : %s", *(s32 *)((gLanguageIndex[0] * 4) + ((gPhaseIndex[0] * 0x14) + gMissionNameTable)), temp_a3_2);
+    sprintf(D_800DD360, gMissionTitleFmtSpanish, *(s32 *)((gLanguageIndex[0] * 4) + ((gPhaseIndex[0] * 0x14) + gMissionNameTable)), temp_a3_2);
+    sprintf(D_800DD364, "MISSIONE : %s", *(s32 *)((gLanguageIndex[0] * 4) + ((gPhaseIndex[0] * 0x14) + gMissionNameTable)), temp_a3_2);
     temp_s3 = "STATUS : %s";
-    sprintf(D_800DD378[0], temp_s3, gMissionStatusStrTable[slotStates[gPhaseIndex[0]]][D_800220B4[0]], temp_a3_2);
-    sprintf(D_800DD378[1], "STATUT : %s", gMissionStatusStrTable[slotStates[gPhaseIndex[0]]][D_800220B4[0]], temp_a3_2);
-    sprintf(D_800DD378[2], temp_s3, gMissionStatusStrTable[slotStates[gPhaseIndex[0]]][D_800220B4[0]], temp_a3_2);
-    sprintf(D_800DD378[3], "ESTADO : %s", gMissionStatusStrTable[slotStates[gPhaseIndex[0]]][D_800220B4[0]], temp_a3_2);
-    sprintf(D_800DD378[4], temp_s3, gMissionStatusStrTable[slotStates[gPhaseIndex[0]]][D_800220B4[0]], temp_a3_2);
+    sprintf(D_800DD378[0], temp_s3, gMissionStatusStrTable[slotStates[gPhaseIndex[0]]][gLanguageIndex[0]], temp_a3_2);
+    sprintf(D_800DD378[1], "STATUT : %s", gMissionStatusStrTable[slotStates[gPhaseIndex[0]]][gLanguageIndex[0]], temp_a3_2);
+    sprintf(D_800DD378[2], temp_s3, gMissionStatusStrTable[slotStates[gPhaseIndex[0]]][gLanguageIndex[0]], temp_a3_2);
+    sprintf(D_800DD378[3], "ESTADO : %s", gMissionStatusStrTable[slotStates[gPhaseIndex[0]]][gLanguageIndex[0]], temp_a3_2);
+    sprintf(D_800DD378[4], temp_s3, gMissionStatusStrTable[slotStates[gPhaseIndex[0]]][gLanguageIndex[0]], temp_a3_2);
     if (!(gSceneStateFlags & 8)) {
         temp_fv1_3 = gMenuAnglePerSlot * (f32) slotFrameCount;
         if (gMenuCarouselAngle < temp_fv1_3) {

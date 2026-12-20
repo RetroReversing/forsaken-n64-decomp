@@ -15,6 +15,6 @@ typedef s32 M2C_UNK32;
 
 extern u16 slotFrameCount;
 
-void slotFrameCountIncrement(void) {
+/* Adds one to the slot frame counter; same body as slotFrameCountAdvance at 0x800C5190. */ void slotFrameCountIncrement(void) {
     slotFrameCount += 1;
 }

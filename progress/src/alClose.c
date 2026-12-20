@@ -10,13 +10,13 @@ typedef s32 M2C_UNK32;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-M2C_UNK func_80017F70();                            /* extern */
+M2C_UNK sndClearHandle();                            /* extern */
 extern s32 alSynth;
 
-/* Closes the audio synth if one is open: calls func_80017F70, then clears alSynth. */
+/* Closes the audio synth if one is open: calls sndClearHandle, then clears alSynth. */
 void alClose(void) {
     if (alSynth != 0) {
-        func_80017F70();
+        sndClearHandle();
         alSynth = 0;
     }
 }

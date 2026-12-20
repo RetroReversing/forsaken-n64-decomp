@@ -20,7 +20,7 @@ extern float D_800E2E30;
 s32 sprintf(s32, s32 *, s32, f64);    /* extern */
 s32 func_800CEFD0();
 extern char D_80022090[];
-extern s32 D_800220B4;
+extern s32 gLanguageIndex;
 extern f32 D_800C0EE0;
 extern f32 gOptionsSelectedRow;
 extern char gOptionsRowValue[];
@@ -54,10 +54,10 @@ __base_D_800E53A0 = gSaveSlotTable;
 block_5:
         *((s32) gOptionsSelectedRow + D_80022090) = (s8) (s32) (*(f32 *)&D_800E2E30);
     }
-    temp_v1_2 = D_800220B4 * 4;
+    temp_v1_2 = gLanguageIndex * 4;
     __base_D_800E2E64 = gOptionsSubRowTable;
     sprintf(M2C_FIELD((temp_v1_2 + __base_D_800E2E64), s32 *, 4), "%s %1.0f", *(s32 *)(temp_v1_2 + gPlayerLabelByLanguage), (f64) (gOptionsSelectedRow + (temp_fs0 = D_800C0EE0)));
-    temp_v1_3 = D_800220B4 * 4;
+    temp_v1_3 = gLanguageIndex * 4;
     sprintf(M2C_FIELD((temp_v1_3 + __base_D_800E2E64), s32 *, 0x38), "%s %2.0f", *(s32 *)(temp_v1_3 + gOptionsStyleLabels), (f64) ((*(f32 *)&D_800E2E30) + temp_fs0));
     func_800CEFD0((s32) ((f32)*(s32 *)&D_800E2E30));
 }

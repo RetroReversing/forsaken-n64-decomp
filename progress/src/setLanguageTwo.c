@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_800220B4;
+extern s32 gLanguageIndex;
 
-void func_800D14B4(void) {
-    D_800220B4 = 2;
+/* Selects language index 2 by setting gLanguageIndex. */ /* Sets the unknown flag gLanguageIndex to 2. Its purpose is not known yet. */ void setLanguageTwo(void) {
+    gLanguageIndex = 2;
 }

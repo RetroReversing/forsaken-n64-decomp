@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 alSndpGetState(void *); /* matched callee */
-void func_800143F0(void *, s16); /* matched callee */
+void sndPlayerSetSoundId(void *, s16); /* matched callee */
 s32 osRecvMesg(void *, void *, s32); /* matched callee */
 s16 alSndpAllocate(void *, s32, s32, void *);       /* extern */
 M2C_UNK alSndpPlay(void *);                         /* extern */
@@ -100,7 +100,7 @@ void func_80007B54(void) {
                         goto block_15;}
                     else
                     {
-                        func_800143F0(D_800233D0, (s16) (((Rec_func_80007B54_var_s0 *) var_s0)->m4));
+                        sndPlayerSetSoundId(D_800233D0, (s16) (((Rec_func_80007B54_var_s0 *) var_s0)->m4));
                         goto block_14;
                     }
                 }
@@ -117,7 +117,7 @@ void func_80007B54(void) {
         else
         {
 block_6:
-            func_800143F0(D_800233D0, (s16) (((Rec_func_80007B54_var_s0 *) var_s0)->m4));
+            sndPlayerSetSoundId(D_800233D0, (s16) (((Rec_func_80007B54_var_s0 *) var_s0)->m4));
             if (alSndpGetState(D_800233D0) == 0)
             {
                 do { func_800143A0(D_800233D0, (s16) (((Rec_func_80007B54_var_s0 *) var_s0)->m4));
@@ -183,7 +183,7 @@ loop_20:
             M2C_FIELD(var_s0, s32 *, 4) = alSndpAllocate(D_800233D0, M2C_FIELD(((M2C_FIELD(var_s0, u32 *, 8) * 4) + D_80047FC0), s32 *, 0x10), temp_a2, var_a3);
             if (!((u16) M2C_FIELD(var_s0, s32 *, 4) & 0x8000))
             {
-                func_800143F0(D_800233D0, (s16) (u16) M2C_FIELD(var_s0, s32 *, 4));
+                sndPlayerSetSoundId(D_800233D0, (s16) (u16) M2C_FIELD(var_s0, s32 *, 4));
                 alSndpSetPitch(D_800233D0, M2C_FIELD(var_s0, s32 *, 0xC));
                 alSndpSetFXMix(D_800233D0, M2C_FIELD(var_s0, u8 *, 0x13));
                 alSndpSetPan(D_800233D0, M2C_FIELD(var_s0, u8 *, 0x12));

@@ -11,7 +11,7 @@ typedef struct Slot {
 
 extern Slot D_80047E40[16];
 extern u16 D_800233B2;
-extern f32 D_800233F8;
+extern f32 gSfxVolumeLevel;
 extern f32 gSfxSlotDefaultTimeF32;
 extern f32 gSfxLifeScaleLowId;
 extern f32 gSfxScaleIdHighF32;
@@ -57,7 +57,7 @@ do { do { slot->b13 = 0; } while (0); } while (0);
                 } else {
                     dead_count_0++;
                 }
-                slot->life = (u16) (s32) (D_800233F8 * (arg2 * scale));
+                slot->life = (u16) (s32) (gSfxVolumeLevel * (arg2 * scale));
                 if ((s16) slot->life >= 0x3E9) {
                     do { do { osSendMesg(&D_80047DE0, slot, 0); } while (0); } while (0);
                     return;

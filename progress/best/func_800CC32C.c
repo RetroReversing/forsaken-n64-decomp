@@ -3,7 +3,7 @@ s32 sprintf();
 s32 resolveRefTable();
 extern u16 gPhaseIndex;
 extern s32 gPhaseFlags;
-extern s32 D_800220B4;
+extern s32 gLanguageIndex;
 extern u8 slotStates[];
 extern s16 gSlotCountdown;
 extern s16 slotFrameCount;
@@ -58,16 +58,16 @@ void func_800CC32C(void) {
     resolveRefTable(D_800E54C0[D_800DD484[i]].f0, 1, D_800DD4A4);
   }
   resolveRefTable(D_800E54C0[D_800DD484[(s16)gPhaseIndex]].f0, 0);
-  sprintf(gMissionBriefingTextSlots[0], gMissionTitleFmt, gMissionNameTable[(s16)gPhaseIndex][D_800220B4]);
-  sprintf(gMissionBriefingTextSlots[1], gMissionTitleFmt, gMissionNameTable[(s16)gPhaseIndex][D_800220B4]);
-  sprintf(gMissionBriefingTextSlots[2], (gMissionTitleFmt + 0x10), gMissionNameTable[(s16)gPhaseIndex][D_800220B4]);
-  sprintf(gMissionBriefingTextSlots[3], (gMissionTitleFmt + 0x20), gMissionNameTable[(s16)gPhaseIndex][D_800220B4]);
-  sprintf(gMissionBriefingTextSlots[4], gMissionTitleFmtItalian, gMissionNameTable[(s16)gPhaseIndex][D_800220B4]);
-  sprintf(gMissionBriefingTextSlots[9], gStatusLineFmt, gMissionStatusStrTable[slotStates[(s16)gPhaseIndex]][D_800220B4]);
-  sprintf(gMissionBriefingTextSlots[10], gStatusLineFmtFrench, gMissionStatusStrTable[slotStates[(s16)gPhaseIndex]][D_800220B4]);
-  sprintf(gMissionBriefingTextSlots[11], gStatusLineFmt, gMissionStatusStrTable[slotStates[(s16)gPhaseIndex]][D_800220B4]);
-  sprintf(gMissionBriefingTextSlots[12], gStatusLineFmtSpanish, gMissionStatusStrTable[slotStates[(s16)gPhaseIndex]][D_800220B4]);
-  sprintf(gMissionBriefingTextSlots[13], gStatusLineFmt, gMissionStatusStrTable[slotStates[(s16)gPhaseIndex]][D_800220B4]);
+  sprintf(gMissionBriefingTextSlots[0], gMissionTitleFmt, gMissionNameTable[(s16)gPhaseIndex][gLanguageIndex]);
+  sprintf(gMissionBriefingTextSlots[1], gMissionTitleFmt, gMissionNameTable[(s16)gPhaseIndex][gLanguageIndex]);
+  sprintf(gMissionBriefingTextSlots[2], (gMissionTitleFmt + 0x10), gMissionNameTable[(s16)gPhaseIndex][gLanguageIndex]);
+  sprintf(gMissionBriefingTextSlots[3], (gMissionTitleFmt + 0x20), gMissionNameTable[(s16)gPhaseIndex][gLanguageIndex]);
+  sprintf(gMissionBriefingTextSlots[4], gMissionTitleFmtItalian, gMissionNameTable[(s16)gPhaseIndex][gLanguageIndex]);
+  sprintf(gMissionBriefingTextSlots[9], gStatusLineFmt, gMissionStatusStrTable[slotStates[(s16)gPhaseIndex]][gLanguageIndex]);
+  sprintf(gMissionBriefingTextSlots[10], gStatusLineFmtFrench, gMissionStatusStrTable[slotStates[(s16)gPhaseIndex]][gLanguageIndex]);
+  sprintf(gMissionBriefingTextSlots[11], gStatusLineFmt, gMissionStatusStrTable[slotStates[(s16)gPhaseIndex]][gLanguageIndex]);
+  sprintf(gMissionBriefingTextSlots[12], gStatusLineFmtSpanish, gMissionStatusStrTable[slotStates[(s16)gPhaseIndex]][gLanguageIndex]);
+  sprintf(gMissionBriefingTextSlots[13], gStatusLineFmt, gMissionStatusStrTable[slotStates[(s16)gPhaseIndex]][gLanguageIndex]);
   gMenuCarouselAngle = gMenuAnglePerSlot * (f32)slotFrameCount;
 }
 

@@ -1,5 +1,5 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-void func_8000778C(f32); /* matched callee */
+void sfxSetVolumeLevel(f32); /* matched callee */
 s32 func_800C67BC(s32, s32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32); /* extern */
 s32 sceneTransitionInit();
 extern s32 D_8000030C;
@@ -39,7 +39,7 @@ block_7:
                 if ((gMenuTransitionStep + 1) == 1) {
                     do { sceneTransitionInit((gMenuTransitionStep + 1), &gSceneStateFlags); } while (0);
                 } else {
-                    do { func_8000778C(0.9f);
+                    do { sfxSetVolumeLevel(0.9f);
                     gActiveDataPtr = D_800DCECC; } while (0);
                     upd1 = gSceneStateFlags;
                     gSceneStateFlags = upd1 | 0xA;

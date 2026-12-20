@@ -1,7 +1,7 @@
 void sndSetMasterLevel(f32);
-void func_8000778C(f32);
+void sfxSetVolumeLevel(f32);
 s32 sprintf(s32, s32 *, s32, f64);
-extern s32 D_800220B4;
+extern s32 gLanguageIndex;
 extern s16 D_8004013E;
 extern f32 D_800C0524;
 extern char gOptionRowTable[];
@@ -17,14 +17,14 @@ extern char gNameValueFmtAlt[];
     f32 volumeScale;
 
     rowTable = gOptionRowTable;
-    labelOffset = D_800220B4 * 4;
+    labelOffset = gLanguageIndex * 4;
     sprintf(*(s32 *)(rowTable + labelOffset + 4), gNameValueFmt, *(s32 *)(gSfxVolumeLabels + labelOffset), (f64) *(f32 *)(*(s32 *)(rowTable + 0x30) + 4));
-    labelOffset = D_800220B4 * 4;
+    labelOffset = gLanguageIndex * 4;
     sprintf(*(s32 *)(rowTable + labelOffset + 0x38), gNameValueFmt, *(s32 *)(gMusicVolumeLabels + labelOffset), (f64) *(f32 *)(*(s32 *)(rowTable + 0x64) + 4));
-    labelOffset = D_800220B4 * 4;
+    labelOffset = gLanguageIndex * 4;
     sprintf(*(s32 *)(rowTable + labelOffset + 0x6C), gNameValueFmtAlt, *(s32 *)(gLivesLabelByLanguage + labelOffset), (f64) *(f32 *)(*(s32 *)(rowTable + 0x98) + 4));
     volumeScale = 0.009f;
-    func_8000778C(*(f32 *)(*(s32 *)(rowTable + 0x30) + 4) * volumeScale);
+    sfxSetVolumeLevel(*(f32 *)(*(s32 *)(rowTable + 0x30) + 4) * volumeScale);
     sndSetMasterLevel(*(f32 *)(*(s32 *)(rowTable + 0x64) + 4) * volumeScale);
     D_8004013E = (s16) *(f32 *)(*(s32 *)(rowTable + 0x98) + 4);
 }
