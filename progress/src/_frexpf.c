@@ -4382,7 +4382,7 @@ typedef struct OSThread_s {
 
 extern void     osCreateThread(OSThread *, OSId, void (*)(void *), void *, void *, OSPri);
 extern void     D_80011748(OSThread *);
-extern void     func_8001F190(void);
+extern void     osYieldThread(void);
 extern void     osStartThread(OSThread *);
 extern void     osStopThread(OSThread *);
 extern OSId     osGetThreadId(OSThread *);
@@ -4530,7 +4530,7 @@ typedef struct OSMesgQueue_s {
 
 extern void     osCreateMesgQueue(OSMesgQueue *, OSMesg *, s32);
 extern s32      osSendMesg(OSMesgQueue *, OSMesg, s32);
-extern s32      func_8001F6B0(OSMesgQueue *, OSMesg, s32);
+extern s32      osJamMesg(OSMesgQueue *, OSMesg, s32);
 extern s32      osRecvMesg(OSMesgQueue *, OSMesg *, s32);
 
  
@@ -4927,13 +4927,13 @@ extern u32  osPiGetStatus(void);
 extern s32  osPiGetDeviceType(void);
 extern s32  osPiWriteIo(u32, u32);
 extern s32  osPiReadIo(u32, u32 *);
-extern s32  func_8001F600(OSIoMesg *, s32, s32, u32, void *, u32, OSMesgQueue *);
+extern s32  osPiStartDma(OSIoMesg *, s32, s32, u32, void *, u32, OSMesgQueue *);
 extern void osCreatePiManager(OSPri, OSMesgQueue *, OSMesg *, s32);
 
  
 
 extern OSPiHandle *osCartRomInit(void);
-extern OSPiHandle *func_8001E5B0(void);
+extern OSPiHandle *osLeoDiskInit(void);
 extern OSPiHandle *osDriveRomInit(void);
 
 extern s32 osEPiDeviceType(OSPiHandle *, OSPiInfo *);
@@ -5914,7 +5914,7 @@ extern s32 osPfsFileState(OSPfs *, s32, OSPfsState *);
 extern s32 osPfsGetLabel(OSPfs *, u8 *, int *);
 extern s32 osPfsSetLabel(OSPfs *, u8 *);
 extern s32 osPfsIsPlug(OSMesgQueue *, u8 *);
-extern s32 func_8001CA10(OSPfs *, s32 *);
+extern s32 osPfsFreeBlocks(OSPfs *, s32 *);
 extern s32 osPfsNumFiles(OSPfs *, s32 *, s32 *);
 
 
@@ -7432,7 +7432,7 @@ extern void     bzero(void *, int);
 
  
 
-extern int		func_8001FC60(char *s, const char *fmt, ...);
+extern int		sprintf(char *s, const char *fmt, ...);
 extern void		osSyncPrintf(const char *fmt, ...);
 
 
@@ -7575,7 +7575,7 @@ f32 _getVol(f32 ivol, s32 samples, s16 ratem, u16 ratel);
 
 
 
-f64
+/* Splits value into a mantissa in [0.5, 1) with the sign kept, storing the matching power of two in *eptr. */ f64
 _frexpf(f64 value, s32 *eptr)
 {
     f64 absvalue;

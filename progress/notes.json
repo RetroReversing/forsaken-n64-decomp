@@ -2332,7 +2332,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:002d0975c106e59b57201e4cbc7775850d2a8bb3ff59bd291c50c651702e4153"
  },
  {
-  "function": "func_800C4900",
+  "function": "memBlockPoolInit",
   "text": "Still open. Best under own -O2 profile: 2005 (the source in start_from; the loop uses n=i+1 with (s16)n<0x40 cond). Tried: (s16) cast on loop index inside the multiply (2175, worse); -O1 rewrite of my own (2455, worse than the recorded -O1 draft at 1540). Target loop: counter in a0, base pointer in a1 via addiu of %lo(D_800E4D80), counter compare with sll/sra 16. Remaining diff: register choice for the base pointer and the tail D_80022070/D_80000318 load order. Next step: under -O1, start from the recorded 1540 draft and fix the base-pointer register allocation (a1 vs a2) before touching the tail.\n(The best attempt is now C that does what the game does, score 2005: the lower-scoring C before it doesn't.)",
   "by": "claude-haiku-62",
   "created_at": 1797185437.815708,
@@ -2341,7 +2341,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4381178660bbad658861726cdb1ac52a13121b24b7b066c3a3b58ce9adb80a1a"
  },
  {
-  "function": "func_800D0450",
+  "function": "storageMenuInit",
   "text": "Compiled the goto-chain form (revision ad9598a1dd5056271b2a) under the function's own -O2 profile: 1295 (saved best 825 stays). Under -O1 the same source scored 1180 via try_compiler, so the -O1 profile is the better lead; the earlier note is still the handoff. Next step: under -O1, move the ret block so it is the shared tail that the t!=0 path jumps to, and test if (D_800E3D18) before the t!=0 check.",
   "by": "claude-haiku-63",
   "created_at": 1797185496.9021251,
@@ -2359,7 +2359,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6313eb2e3f25457de15b2ff72b9c1292bcaa534a21d34f7aa2898d9655ec823b"
  },
  {
-  "function": "func_800CEEDC",
+  "function": "optionsRefreshLabels",
   "text": "Session result: no match. Best stays the saved -O2 score 2715. -O1 draft (try_compiler, the profile the neighbours use) scored 3450. A rewritten -O2 draft scored 3835, worse than saved best. The target does a float-to-int conversion (trunc.w.s of D_800E2E1C), indexes a byte table with lb, converts back with cvt.s.w, then the sprintf arguments use the result. None of my drafts have this. Next step: at -O1, write the index as `(s32) D_800E2E1C` into a byte load from D_80022090 and add the result to D_800C0ED4 before the first sprintf, then compile and compare the trunc.w.s and cvt.s.w rows first.",
   "by": "claude-haiku-63",
   "created_at": 1797185656.192202,
@@ -3759,7 +3759,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0f46df359e5b4c87ec74602b5f061b0486e8d74759bef4e58148ae28dd0d5f45"
  },
  {
-  "function": "func_800CEEDC",
+  "function": "optionsRefreshLabels",
   "text": "Best under own profile is 1130 (saved from 2715), revision 6b08366c41b965c38ca2. Source: fs0 = D_800C0ED4; base = D_800E2E64 (char **); a = D_800E2E1C; D_800E2E2C.m4 = (f32)D_80022090[(s32)a]; two sprintf calls with args *(char**)((u8*)base + off + 4 / +0x38), (f64)(a+fs0) and (f64)(m4+fs0). Remaining diff: target loads D_800E2E1C first (lwc1 $f0) and does add.s right after trunc, before the lb; ours loads D_800C0ED4 and reloads. Tried, no gain: reordering fs0/base/a (1130); adding `b = a + fs0` before the store (1130, same instructions). Integer division for the offset breaks sign handling (6519). -O1 best was 1895 under try_compiler. Next step: try the index as `s32 idx = (s32)D_800E2E1C` and compute the double argument from the same loaded value before the lb, or try a separate f32 local for D_800E2E1C only at the trunc.",
   "by": "claude-haiku-62",
   "created_at": 1797193063.629812,
@@ -3937,7 +3937,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0736616f0e6e50e5878ffc01b4b5f3eff3891d2e2e2e2ce8362a1bbee8484579"
  },
  {
-  "function": "func_800C4900",
+  "function": "memBlockPoolInit",
   "text": "Haiku-63: released early. My rewrite (3605) is worse than saved best 1410 and should not be the start. Its errors: the zero-store base uses %lo(D_800E4D80+0x14) on the array symbol instead of a plain base plus 0x14 field offset, and the D_800E5380 pointer chain is reordered. Next step: restore saved_best (1410) with get_candidate(base=\"saved_best\") and change only the zero-store line to `*(s32 *)((u8 *)D_800E4D80 + i * 0x18 + 0x14) = 0;`, then compile.",
   "by": "claude-haiku-63",
   "created_at": 1797193701.680539,
@@ -5190,7 +5190,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0736616f0e6e50e5878ffc01b4b5f3eff3891d2e2e2e2ce8362a1bbee8484579"
  },
  {
-  "function": "func_800C4900",
+  "function": "memBlockPoolInit",
   "text": "Haiku-63 (session 2): Best under -O2 is revision 5f083b32e2310443f8f4 at 1595 (72.5%), still worse than saved 1410. It uses a global struct `Holder {Node *head; s32 tail;}` for D_800E5380 (head store, tail=0), a 6-word `Ent` struct with `.f` zeroing in the loop, and a local `start = D_80022070` reused for two fields. Remaining diff: the target loads D_80022070 into $a0 right after `sw $zero`, and loads D_80022078 into $a1 later; the target also keeps `lui $s1,%hi(D_800E5380)` live across the call. Tried and worse: u8-array loop base with +0x14 folded into the symbol (3605); pointer-to-s32 global (3295/3150); -O1 with the same source (2215). Next step: from revision 5f083b32e2310443f8f4, try a second load of D_80022070 directly in the field stores (no local) and move `D_800E5380.tail = 0` after the `start` loads, to match the target's store order.",
   "by": "claude-haiku-63",
   "created_at": 1797197457.773776,
@@ -5217,7 +5217,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:10bdbef316e634f4239c34c00550b914e5c6e389be92ac8fee52b5d11caa80ff"
  },
  {
-  "function": "func_800CEEDC",
+  "function": "optionsRefreshLabels",
   "text": "Best stays 1130 (revision 6b08366c41b965c38ca2). Tried this session: (a) fs0 = D_800C0ED4 moved after a = D_800E2E1C with t = a + fs0 early: 1130, no change. (b) a = D_800E2E1C before fs0 = D_800C0ED4 (load order matches target): 1130, no change. (c) fs0 read after the m4 store: 1580, worse. Target load order is a (lwc1 + trunc.w.s + add.s), then D_800C0ED4 through `lui $at` + `lwc1 $fs0`; ours uses $v0/$v1 for that lui, which is the one row no source reorder has moved. Next step: find out why GCC 2.7.2 emits `lui $at` for the D_800C0ED4 load (compare with a matched neighbour that reads a float global next to a sprintf call), then decide whether a float-global read can be expressed to get $at.",
   "by": "claude-haiku-62",
   "created_at": 1797197510.232371,
@@ -6182,7 +6182,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:79eadaa6f2d56bf1158fd98ebc5f7f9c357775f31db61409e5a7912e117f7023"
  },
  {
-  "function": "func_800CEEDC",
+  "function": "optionsRefreshLabels",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (session 2): saved best 1130 stays. Re-checked -O1 profile with the best C: 1895, worse. Target order is lui $v0/lwc1 for D_800E2E1C, then trunc.w.s and add.s, then D_800C0ED4 via lui $at. Next step: try loading D_800C0ED4 through a temporary after the D_800E2E1C load, to match the lui $at form.",
   "by": "claude-haiku-62",
   "created_at": 1797203930.473136,
@@ -15118,7 +15118,7 @@
   "score_after": 760
  },
  {
-  "function": "func_800C4900",
+  "function": "memBlockPoolInit",
   "text": "Profile probe: this saved C scores 335 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (32 functions of this project were built with it), 570 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797253423.212286,
@@ -15126,7 +15126,7 @@
   "score_after": 335
  },
  {
-  "function": "func_800CEEDC",
+  "function": "optionsRefreshLabels",
   "text": "Profile probe: this saved C scores 210 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (32 functions of this project were built with it), 850 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797253424.6830568,
@@ -16202,6 +16202,14 @@
   "score_after": 0
  },
  {
+  "function": "audioReclaimIdleVoices",
+  "text": "rename_symbol hung for about 900 s on D_80023404 -> audioPendingMsgs (same as last session), so polish_function was blocked: it refuses until func_800081BC has a descriptive name. Planned: rename D_80023404->audioPendingMsgs, D_80023408->audioFrameCounter, D_80046730->audioMsgQueue, D_8007B990->audioNodeList, func_800081BC->audioFlushExpired. Then polish_function with renames var_s0->i, sp10->msg, var_s0_2->node, temp_s1->next and a one-line comment. Retry the rename once the server responds; check names first in case it landed.",
+  "by": "claude-haiku-108",
+  "created_at": 1797788041.595535,
+  "score_before": 0,
+  "score_after": 0
+ },
+ {
   "function": "updateSceneSlotEvents",
   "text": "[Released without compiling it once; notes not checked by a compile.] Blocked: rename_symbol for func_800D0EE0 (and func_8000BDE4 -> pfsSendRequest, func_80007798 -> sfxStart) hangs past 600 s; polish_function refuses until the function has a real name. Plan once renames work: polish_function with locals base->sfxSlots, base2->records, p1->recordId, p2->recordFlags, temp_a0->slotFlags, temp_v1->dataSet, temp_t0->record, idx->recordOffset, and the comment above.",
   "by": "claude-haiku-109",
@@ -16222,14 +16230,6 @@
   "text": "[Released without compiling it once; notes not checked by a compile.] Still not polished: rename_symbol hangs (290+ s, repeated calls report 'still running') for func_80007798 -> sfxStart, so the function cannot get a readable name and polish_function refuses. No renames applied. Plan once rename works: rename func_800D0EE0, then polish_function with renames base->sceneSlots, base2->recordTable, temp_t0->rec, p1->recName, p2->recEnd, idx->recOffset, temp_a0->slotFlags, temp_v1->dataSet; comment \"Plays SFX and sends a pfs request for the active slot's event flags.\" Behaviour: if scene flag 8 clear, set gActiveDataPtr from gCurrentDataSet; slot flag 0x8000 -> sfx 0x3E, scene flags |= 0xA, pfs request 0x11 for the current record; slot flag 0x4000 -> sfx 0x2E, flags |= 0xA. Header needs a record struct for D_800E56C0 (0x38 stride) and a slot table struct for D_800E53A0 (stride 0xC, flags word at +0x28).",
   "by": "claude-haiku-109",
   "created_at": 1797788497.705888,
-  "score_before": 0,
-  "score_after": 0
- },
- {
-  "function": "audioReclaimIdleVoices",
-  "text": "rename_symbol hung for about 900 s on D_80023404 -> audioPendingMsgs (same as last session), so polish_function was blocked: it refuses until func_800081BC has a descriptive name. Planned: rename D_80023404->audioPendingMsgs, D_80023408->audioFrameCounter, D_80046730->audioMsgQueue, D_8007B990->audioNodeList, func_800081BC->audioFlushExpired. Then polish_function with renames var_s0->i, sp10->msg, var_s0_2->node, temp_s1->next and a one-line comment. Retry the rename once the server responds; check names first in case it landed.",
-  "by": "claude-haiku-108",
-  "created_at": 1797788041.595535,
   "score_before": 0,
   "score_after": 0
  }

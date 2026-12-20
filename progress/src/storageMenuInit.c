@@ -12,28 +12,28 @@ extern s32 *gCurrentDataSet;
 extern s32 *gSavedSceneDataPtr;
 extern s32 func_800D1218;
 
-void func_800D0450(void) {
-    s32 temp_v0;
-    s32 *p;
+/* Resets the menu to the default data set, then picks the storage or default menu from the storage check result. */ void storageMenuInit(void) {
+    s32 storageStatus;
+    s32 *dataSet;
 
-    gCurrentDataSet = p = &gDefaultDataSet;
+    gCurrentDataSet = dataSet = &gDefaultDataSet;
     gSavedSceneDataPtr = &gSceneDefaultFloatData;
     gMenuMode = 3;
     gMenuRowBase = 0;
-    temp_v0 = func_800C5968();
-    if ((u32) (temp_v0 - 3) < 2U) {
+    storageStatus = func_800C5968();
+    if ((u32) (storageStatus - 3) < 2U) {
         gCurrentMenuPtr = &D_800E3EF8;
         return;
     }
-    if (temp_v0 == 6) {
+    if (storageStatus == 6) {
         gCurrentMenuPtr = &D_800E3EF8;
         return;
     }
-    if (temp_v0 == 0xA) {
+    if (storageStatus == 0xA) {
         gCurrentMenuPtr = &D_800E3EF8;
         return;
     }
-    if (temp_v0 != 0) {
+    if (storageStatus != 0) {
         gCurrentMenuPtr = &gDefaultMenuRecord;
         *(s32 **)((u8 *)&gDefaultMenuRecord + 0x10) = &gDefaultMenuItems;
         *(s16 *)((u8 *)&gDefaultMenuRecord + 0xE) = 5;
@@ -43,7 +43,7 @@ void func_800D0450(void) {
         return;
     }
     if (gSaveFileMissingFlag != 0) {
-        *(s16 *)((u8 *)p + 6) = 2;
+        *(s16 *)((u8 *)dataSet + 6) = 2;
         gSaveFileMissingFlag = 0;
     }
 }

@@ -13,7 +13,7 @@ extern s32 *gCurrentDataSet;
 extern s32 gSavedSceneDataPtr;
 s32 sfxStart(s32, s32, f32);
 s32 pfsRequest();
-s8 func_800C5498();
+s8 textCodeToAscii();
 s32 func_800CFB54();
 
 void func_800D0FE8(void) {
@@ -39,7 +39,7 @@ void func_800D0FE8(void) {
             __base_D_800E46C0 = D_800E46C0;
             temp_s0 = pfsRequest(0x11, D_800E5650, *(u16 *)(ent + 8), *(s32 *)((gSaveRecords + idx) + 4), ((__base_D_800E46C0 + 0x1000) + idx) + 0xE, ent + 0xA, 0, 0, 0);
             if (*(u8 *)(ent + 0x37) != 0) {
-                gSaveFileTagStr = func_800C5498(*(u8 *)(ent + 0xA));
+                gSaveFileTagStr = textCodeToAscii(*(u8 *)(ent + 0xA));
             }
             if (temp_s0 != 0) {
                 gActiveDataPtr = (s32 *)gSaveStatusMenuRecord;

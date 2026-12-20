@@ -1,7 +1,7 @@
 void osViSetSpecialFeatures();
 void osViBlack();
 s32 func_80002E80();
-s32 func_800C4900();
+s32 memBlockPoolInit();
 s32 func_800CA024();
 s32 func_800CA98C();
 s32 func_800D14D0();
@@ -22,7 +22,7 @@ void func_800C4780(void) {
     s32 temp_a0;
     s32 temp_a1;
 
-    func_800C4900();
+    memBlockPoolInit();
     osViBlack(1);
     func_800D14D0();
     osViBlack(0);

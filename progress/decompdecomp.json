@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1797789542.934041,
- "revision": 2516,
+ "saved_at": 1797790152.606578,
+ "revision": 2525,
  "title": "Forsaken",
  "platform": "n64",
  "game": {
@@ -1921,7 +1921,7 @@
   },
   "8442344:2148291736": {
    "vram": 2148291736,
-   "function": "func_800C5498",
+   "function": "textCodeToAscii",
    "toolchain": "sn-n64-272-0004",
    "flags": [
     "-G0",
@@ -2313,7 +2313,7 @@
   },
   "8487328:2148336720": {
    "vram": 2148336720,
-   "function": "func_800D0450",
+   "function": "storageMenuInit",
    "toolchain": "sn-n64-272-0004",
    "flags": [
     "-G0",
@@ -2543,8 +2543,7 @@
     "-mgas",
     "-meb",
     "-mhard-float"
-   ],
-   "timeout": 20
+   ]
   },
   "8445332:2148294724": {
    "vram": 2148294724,
@@ -3310,7 +3309,7 @@
   },
   "8439376:2148288768": {
    "vram": 2148288768,
-   "function": "func_800C4900",
+   "function": "memBlockPoolInit",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -3792,7 +3791,7 @@
   },
   "8481836:2148331228": {
    "vram": 2148331228,
-   "function": "func_800CEEDC",
+   "function": "optionsRefreshLabels",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -4738,8 +4737,7 @@
   "local_source_382252089941": "common_local_source_382252089941.h",
   "local_source_382252089943": "common_local_source_382252089943.h",
   "local_source_382252089945": "common_local_source_382252089945.h",
-  "local_source_382252089946": "common_local_source_382252089946.h",
-  "code_80006250": "common_code_80006250.h"
+  "local_source_382252089946": "common_local_source_382252089946.h"
  },
  "functions": {
   "main": {
@@ -5225,7 +5223,7 @@
   "guMtxIdent": {
    "vram": 2147536000,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "guMtxCatF": {
    "vram": 2147536240,
@@ -5450,7 +5448,7 @@
   "alCSeqNextEvent": {
    "vram": 2147547564,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "__alCSeqNextDelta": {
    "vram": 2147547808,
@@ -5710,7 +5708,7 @@
   "__seqpStopOsc": {
    "vram": 2147562608,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "__setUsptFromTempo": {
    "vram": 2147562848,
@@ -5720,7 +5718,7 @@
   "alSeqNew": {
    "vram": 2147562912,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "alSeqNextEvent": {
    "vram": 2147563144,
@@ -5990,7 +5988,7 @@
   "_frexpf": {
    "vram": 2147576336,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "_ldexpf": {
    "vram": 2147576560,
@@ -6530,7 +6528,7 @@
   "__osPfsGetStatus": {
    "vram": 2147603904,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_8001D6A0": {
    "vram": 2147604128,
@@ -6585,7 +6583,7 @@
   "osLeoDiskInit": {
    "vram": 2147607984,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "__osLeoInterrupt": {
    "vram": 2147608240,
@@ -6777,10 +6775,10 @@
    "best_score": 800,
    "best_by": "claude-haiku-62"
   },
-  "func_800C4900": {
+  "memBlockPoolInit": {
    "vram": 2148288768,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "func_800C49E8": {
    "vram": 2148289000,
@@ -6937,10 +6935,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_800C5498": {
+  "textCodeToAscii": {
    "vram": 2148291736,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "func_800C5580": {
    "vram": 2148291968,
@@ -7412,10 +7410,10 @@
    "matched_by": "claude-haiku-62",
    "readable": true
   },
-  "func_800CEEDC": {
+  "optionsRefreshLabels": {
    "vram": 2148331228,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "func_800CEFD0": {
    "vram": 2148331472,
@@ -7542,10 +7540,10 @@
    "matched_by": "claude-haiku-63",
    "readable": false
   },
-  "func_800D0450": {
+  "storageMenuInit": {
    "vram": 2148336720,
    "matched_by": "claude-haiku-62",
-   "readable": false
+   "readable": true
   },
   "func_800D053C": {
    "vram": 2148336956,
@@ -7686,7 +7684,7 @@
   "__osLeoResume": "local_source_382252089745",
   "lldiv": "local_source_382252089770",
   "func_800215B0": "local_source_382252089774",
-  "func_800C4900": "local_source_382252089783",
+  "memBlockPoolInit": "local_source_382252089783",
   "func_800C5298": "local_source_382252089801",
   "func_800C541C": "local_source_382252089811",
   "func_800C5580": "local_source_382252089816",
@@ -7720,7 +7718,7 @@
   "func_800CE428": "local_source_382252089903",
   "func_800CE448": "local_source_382252089904",
   "optionsUpdateVolumeRows": "local_source_382252089909",
-  "func_800CEEDC": "local_source_382252089910",
+  "optionsRefreshLabels": "local_source_382252089910",
   "func_800CF2F0": "local_source_382252089913",
   "func_800CF374": "local_source_382252089915",
   "func_800CF3A8": "local_source_382252089916",
@@ -10376,7 +10374,7 @@
    "status": "open"
   },
   {
-   "name": "func_800C4900",
+   "name": "memBlockPoolInit",
    "vram": 2148288768,
    "size": 232,
    "status": "open"
@@ -10568,7 +10566,7 @@
    "status": "open"
   },
   {
-   "name": "func_800C5498",
+   "name": "textCodeToAscii",
    "vram": 2148291736,
    "size": 232,
    "status": "open"
@@ -11138,7 +11136,7 @@
    "status": "open"
   },
   {
-   "name": "func_800CEEDC",
+   "name": "optionsRefreshLabels",
    "vram": 2148331228,
    "size": 244,
    "status": "open"
@@ -11294,7 +11292,7 @@
    "status": "open"
   },
   {
-   "name": "func_800D0450",
+   "name": "storageMenuInit",
    "vram": 2148336720,
    "size": 236,
    "status": "open"
@@ -14170,6 +14168,18 @@
    "kind": "string"
   },
   {
+   "name": "memBlockPoolInit",
+   "address": 2148288768,
+   "size": 232,
+   "kind": "func"
+  },
+  {
+   "name": "textCodeToAscii",
+   "address": 2148291736,
+   "size": 232,
+   "kind": "func"
+  },
+  {
    "name": "bezierCubicCoeffs",
    "address": 2148295544,
    "size": 348,
@@ -14218,9 +14228,21 @@
    "kind": "func"
   },
   {
+   "name": "optionsRefreshLabels",
+   "address": 2148331228,
+   "size": 244,
+   "kind": "func"
+  },
+  {
    "name": "controllerPakMenuInit",
    "address": 2148334036,
    "size": 316,
+   "kind": "func"
+  },
+  {
+   "name": "storageMenuInit",
+   "address": 2148336720,
+   "size": 236,
    "kind": "func"
   },
   {
@@ -14443,6 +14465,12 @@
    "name": "gOptionsSelectedRow",
    "address": 2148412956,
    "size": 16,
+   "kind": "data"
+  },
+  {
+   "name": "gOptionsRowValue",
+   "address": 2148412972,
+   "size": 4,
    "kind": "data"
   },
   {
@@ -14930,12 +14958,12 @@
   {
    "address": 2147484416,
    "type": "s32",
-   "source": "match"
+   "source": "sdk"
   },
   {
    "address": 2147484440,
-   "type": "s32",
-   "source": "match"
+   "type": "u32",
+   "source": "sdk"
   },
   {
    "address": 2147484768,
@@ -15655,7 +15683,7 @@
   {
    "address": 2147650184,
    "type": "OSThread *",
-   "source": "match"
+   "source": "sdk"
   },
   {
    "address": 2147650192,
@@ -16225,7 +16253,7 @@
   {
    "address": 2148412956,
    "type": "f32",
-   "source": "agent"
+   "source": "match"
   },
   {
    "address": 2148412972,
@@ -16234,18 +16262,18 @@
   },
   {
    "address": 2148413028,
-   "type": "u8[104]",
-   "source": "agent"
+   "type": "char *[]",
+   "source": "match"
   },
   {
    "address": 2148413184,
-   "type": "char *[5]",
-   "source": "agent"
+   "type": "char *[]",
+   "source": "match"
   },
   {
    "address": 2148413204,
-   "type": "char *[5]",
-   "source": "agent"
+   "type": "char *[]",
+   "source": "match"
   },
   {
    "address": 2148413368,
@@ -16280,7 +16308,7 @@
   {
    "address": 2148416792,
    "type": "u8",
-   "source": "agent"
+   "source": "match"
   },
   {
    "address": 2148417272,
@@ -16304,12 +16332,12 @@
   },
   {
    "address": 2148418136,
-   "type": "u8[180]",
-   "source": "agent"
+   "type": "s32",
+   "source": "match"
   },
   {
    "address": 2148418316,
-   "type": "Rec_D_800E430C",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -16364,8 +16392,8 @@
   },
   {
    "address": 2148420992,
-   "type": "u8[1536]",
-   "source": "agent"
+   "type": "u8[]",
+   "source": "match"
   },
   {
    "address": 2148422528,
@@ -16659,7 +16687,7 @@
   },
   {
    "address": 2149016372,
-   "type": "s32",
+   "type": "s32 *",
    "source": "match"
   },
   {
@@ -16689,6 +16717,16 @@
   }
  ],
  "global_descriptions": [
+  {
+   "address": 2147484416,
+   "description": "N64 video standard set by IPL3 boot code (0 = PAL, 1 = NTSC, 2 = MPAL).",
+   "polished": true
+  },
+  {
+   "address": 2147484440,
+   "description": "Installed RDRAM size in bytes (0x00400000 = 4 MiB standard, 0x00800000 = 8 MiB Expansion Pak).",
+   "polished": true
+  },
   {
    "address": 2147484768,
    "description": "Constant float 1.0f (bytes 3F 80 00 00) stored in the boot data section. Never written at runtime; a literal-pool value read as a float, not game state. Its matched use in systemInitThread passes 1.0f directly.",
@@ -17167,6 +17205,11 @@
   {
    "address": 2147495952,
    "description": "Start of the RSP microcode data section for the task ucode, 352 bytes of constant ROM data (RSP instructions/tables, not game state). Its address is the task's ucode_data pointer, and D_80002F40 is the matching ucode text start; the text size is computed as (D_80003010 - D_80002F40) = 208 bytes. Used by both the graphics task builder (func_800D16B0) and the audio task builder (func_800070D0). Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147650184,
+   "description": "Priority-sorted queue of runnable libultra threads waiting for the CPU.",
    "polished": true
   },
   {
@@ -17915,7 +17958,7 @@
    "name": "guLookAt",
    "vram": 2147534672,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -17939,7 +17982,7 @@
     "target_sha256": "4a4e7626204183aa356bc0a9f3908a30c35177c75800b6f6ee95dd973a1ab61b",
     "bytes": 900,
     "evidence": "Exact linked SDK code and referenced data; not matching C.",
-    "at": 1797779211.682337,
+    "at": 1797789921.513282,
     "alias_note": ""
    },
    "asm_code": "Verified SDK assembly; excluded from C matching."

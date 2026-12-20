@@ -10,7 +10,7 @@ s32 bzero(void *, s32);
 s32 __osDisableInt(void);
 void __osRestoreInt(s32);
 
-void *osLeoDiskInit(void) {
+/* Initializes the 64DD LEO disk controller registers and clears its 0x60-byte state block, then links the block at the head of the LEO list under interrupt lock. */ void *osLeoDiskInit(void) {
     u8 *p = D_800B7204;
     s32 old;
     s32 v;

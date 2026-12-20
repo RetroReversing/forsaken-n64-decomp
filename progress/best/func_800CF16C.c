@@ -23,7 +23,7 @@ extern char D_80022090[];
 extern s32 D_800220B4;
 extern f32 D_800C0EE0;
 extern f32 gOptionsSelectedRow;
-extern char D_800E2E2C[];
+extern char gOptionsRowValue[];
 extern char gOptionsSubRowTable[];
 extern s16 D_800E2ED2;
 extern char gPlayerLabelByLanguage[];

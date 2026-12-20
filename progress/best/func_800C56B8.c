@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK debugPrintf(M2C_UNK *, void *);           /* extern */
 s32 pfsRequest(M2C_UNK, M2C_UNK *, s32, M2C_UNK *, s32, s32, s32, s32, s32); /* extern */
-s32 func_800C5498(u8);                              /* extern */
+s32 textCodeToAscii(u8);                              /* extern */
 s32 func_800C55F8(M2C_UNK *, void *);               /* extern */
 M2C_UNK sprintf(void *, M2C_UNK *);                 /* extern */
 extern M2C_UNK D_800B8A84;
@@ -129,7 +129,7 @@ loop_23:
                         } else {
                             goto loop_23;
                         }
-                    } else if (((func_800C5498(M2C_FIELD(var_s0_2, u8 *, 0xA)) & 0xFF) != M2C_FIELD(&gSaveFileTagStr, u8 *, 0))) {
+                    } else if (((textCodeToAscii(M2C_FIELD(var_s0_2, u8 *, 0xA)) & 0xFF) != M2C_FIELD(&gSaveFileTagStr, u8 *, 0))) {
                         var_s1 += 1;
                         do { var_s0_2 += 14; } while (0);
                         if (var_s1 >= 0x10) {
