@@ -21,7 +21,7 @@ M2C_UNK func_8000BD88(); /* extern */
 M2C_UNK func_8000DAB0();                            /* extern */
 s32 pakCheckSaveFiles();                                /* extern */
 s32 upkLoadEntryAlloc(s16, M2C_UNK *);                  /* extern */
-s32 func_800C6314(s32, s32, M2C_UNK);               /* extern */
+s32 upkLoadEntryBuffer(s32, s32, M2C_UNK);               /* extern */
 M2C_UNK sceneBlendBegin(M2C_UNK *, M2C_UNK);          /* extern */
 M2C_UNK resetPhaseState();                            /* extern */
 M2C_UNK func_800CE448();                            /* extern */
@@ -254,11 +254,11 @@ do {
         staged_field_global0 = ((var_s2 << 0x10) >> 0x10); temp_s1 = staged_field_global0 * 8;
         temp_v0_2 = &sp10[0] + temp_s1;
         temp_s1_2 = temp_s1 + &D_800E54C0;
-        (((Rec_func_800CA024_temp_s1_2 *) temp_s1_2)->m0) = func_800C6314((((Rec_func_800CA024_temp_v0_2 *) temp_v0_2)->m0), (((Rec_func_800CA024_temp_v0_2 *) temp_v0_2)->m4), 0);
+        (((Rec_func_800CA024_temp_s1_2 *) temp_s1_2)->m0) = upkLoadEntryBuffer((((Rec_func_800CA024_temp_v0_2 *) temp_v0_2)->m0), (((Rec_func_800CA024_temp_v0_2 *) temp_v0_2)->m4), 0);
         if (((var_s2 << 0x10) >> 0x10) == 0x12) {
 __repair_addr = (char *)((&D_800E54C0 + 0x24));
 
-            M2C_FIELD(__repair_addr, s32 *, 4) = func_800C6314(spA0[0], M2C_FIELD(spA0, s32 *, 4), 0);
+            M2C_FIELD(__repair_addr, s32 *, 4) = upkLoadEntryBuffer(spA0[0], M2C_FIELD(spA0, s32 *, 4), 0);
         } else {
             (((Rec_func_800CA024_temp_s1_2 *) temp_s1_2)->m4) = 0;
         }

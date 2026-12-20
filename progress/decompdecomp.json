@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1797793471.290542,
- "revision": 2611,
+ "saved_at": 1797793528.349091,
+ "revision": 2613,
  "title": "Forsaken",
  "platform": "n64",
  "game": {
@@ -1384,8 +1384,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "49584:2147530160": {
    "vram": 2147530160,
@@ -2223,7 +2222,7 @@
   },
   "8446052:2148295444": {
    "vram": 2148295444,
-   "function": "func_800C6314",
+   "function": "upkLoadEntryBuffer",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -2785,7 +2784,7 @@
   },
   "8482880:2148332272": {
    "vram": 2148332272,
-   "function": "func_800CF2F0",
+   "function": "sceneCheckSlotEventBlend",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -4739,8 +4738,7 @@
   "local_source_382252089941": "common_local_source_382252089941.h",
   "local_source_382252089943": "common_local_source_382252089943.h",
   "local_source_382252089945": "common_local_source_382252089945.h",
-  "local_source_382252089946": "common_local_source_382252089946.h",
-  "code_80006250": "common_code_80006250.h"
+  "local_source_382252089946": "common_local_source_382252089946.h"
  },
  "functions": {
   "main": {
@@ -5261,7 +5259,7 @@
   "guScaleF": {
    "vram": 2147538336,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "guScale": {
    "vram": 2147538432,
@@ -7003,10 +7001,10 @@
    "matched_by": "",
    "readable": true
   },
-  "func_800C6314": {
+  "upkLoadEntryBuffer": {
    "vram": 2148295444,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "bezierCubicCoeffs": {
    "vram": 2148295544,
@@ -7428,10 +7426,10 @@
    "best_score": 1155,
    "best_by": ""
   },
-  "func_800CF2F0": {
+  "sceneCheckSlotEventBlend": {
    "vram": 2148332272,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "func_800CF354": {
    "vram": 2148332372,
@@ -7695,7 +7693,7 @@
   "matrixTransposeRotation": "local_source_382252089821",
   "resolveRefTable": "local_source_382252089825",
   "upkLoadEntryAlloc": "local_source_382252089827",
-  "func_800C6314": "local_source_382252089828",
+  "upkLoadEntryBuffer": "local_source_382252089828",
   "bezierCubicCoeffs": "local_source_382252089829",
   "evalCubicCurvePoint": "local_source_382252089830",
   "sceneBlendUpdate": "local_source_382252089832",
@@ -7723,7 +7721,7 @@
   "func_800CE448": "local_source_382252089904",
   "optionsUpdateVolumeRows": "local_source_382252089909",
   "optionsRefreshLabels": "local_source_382252089910",
-  "func_800CF2F0": "local_source_382252089913",
+  "sceneCheckSlotEventBlend": "local_source_382252089913",
   "func_800CF374": "local_source_382252089915",
   "menuApplyPhaseFlagEnables": "local_source_382252089916",
   "sceneSlotUnlockSfx2": "local_source_382252089918",
@@ -10648,7 +10646,7 @@
    "status": "open"
   },
   {
-   "name": "func_800C6314",
+   "name": "upkLoadEntryBuffer",
    "vram": 2148295444,
    "size": 100,
    "status": "open"
@@ -11158,7 +11156,7 @@
    "status": "open"
   },
   {
-   "name": "func_800CF2F0",
+   "name": "sceneCheckSlotEventBlend",
    "vram": 2148332272,
    "size": 100,
    "status": "open"
@@ -14592,6 +14590,12 @@
    "kind": "func"
   },
   {
+   "name": "upkLoadEntryBuffer",
+   "address": 2148295444,
+   "size": 100,
+   "kind": "func"
+  },
+  {
    "name": "bezierCubicCoeffs",
    "address": 2148295544,
    "size": 348,
@@ -14745,6 +14749,12 @@
    "name": "optionsRefreshLabels",
    "address": 2148331228,
    "size": 244,
+   "kind": "func"
+  },
+  {
+   "name": "sceneCheckSlotEventBlend",
+   "address": 2148332272,
+   "size": 100,
    "kind": "func"
   },
   {

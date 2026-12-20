@@ -15,10 +15,10 @@ typedef s32 M2C_UNK32;
 
 s32 guMtxIdentF();
 
-void guScaleF(void *arg0, f32 arg1, f32 arg2, f32 arg3) {
-    guMtxIdentF(arg0);
-    M2C_FIELD(arg0, f32 *, 0) = arg1;
-    M2C_FIELD(arg0, f32 *, 0x14) = arg2;
-    M2C_FIELD(arg0, f32 *, 0x28) = arg3;
-    M2C_FIELD(arg0, f32 *, 0x3C) = 1.0f;
+/* Builds a float scale matrix in mtx: identity with x, y and z on the diagonal. */ void guScaleF(void *mtx, f32 x, f32 y, f32 z) {
+    guMtxIdentF(mtx);
+    M2C_FIELD(mtx, f32 *, 0) = x;
+    M2C_FIELD(mtx, f32 *, 0x14) = y;
+    M2C_FIELD(mtx, f32 *, 0x28) = z;
+    M2C_FIELD(mtx, f32 *, 0x3C) = 1.0f;
 }

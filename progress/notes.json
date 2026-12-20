@@ -2003,7 +2003,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:ae74e1d16012f870226ae8d75b60319cc76835834e8ec06b729d5f3911fede36"
  },
  {
-  "function": "func_800C6314",
+  "function": "upkLoadEntryBuffer",
   "text": "Best candidate is revision 199b24e8675a28d9619b, score 60. It has `temp_s0 = func_800C6278(arg0);`, which matches the target. Remaining diff: the target loads `*arg1` (lw $a0,0(s1)) after the arg0*12 chain, and the candidate loads it early. Reordering to `(arg0*0xC) + *arg1 + 4` scored 215 (worse). Untested next step: declare `s32 off;` at the top of the function, then `off = arg0 * 0xC;` after the call, and use `*arg1 + off + 4`. The C89 declaration-after-statement error in my last attempt came from declaring `off` mid-block.",
   "by": "claude-haiku-62",
   "created_at": 1797182172.375309,
@@ -2012,7 +2012,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:f911be1dfec6a4d244c44f43dad9d25c5cf23a864779a002374c04152efa1002"
  },
  {
-  "function": "func_800CF2F0",
+  "function": "sceneCheckSlotEventBlend",
   "text": "Best is revision fd1e824b1dd2fbec711f, score 540. Clean C: `char *p; if (!(D_800E5450 & 8)) { p = D_800E53A0 + (D_800E5454 * 4); if (*(s32 *)(p + 0x28) & 0x8000) { D_800E5450 |= 9; func_800C656C(D_800DCB1C, 0); } }`. The M2C_FIELD version scored 635. The early-return form `if (D_800E5450 & 8) return;` also scored 540, with the same diff. Remaining diff: the target does `lhu D_800E5450; andi; bnez` BEFORE the stack frame (`addiu sp` and `sw ra` come after the branch), and its branch lands one instruction further. The candidate sets up the frame first. Untested next step: find a source shape that makes gcc skip the frame on the early-exit path, e.g. split the body into a separate static helper or a tail-position call. Also check whether the target was compiled with -O2 instead of -O1.",
   "by": "claude-haiku-62",
   "created_at": 1797182298.14981,
@@ -3589,7 +3589,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:cd2f2418642e38ebb58c2e6178175ea15cb3d6a3602e5fbc73dac7e074fe34d9"
  },
  {
-  "function": "func_800C6314",
+  "function": "upkLoadEntryBuffer",
   "text": "Best stays 60 (-O2 default). Remaining diff: target computes arg0*12 into $v1 (sll/addu/sll) before loading *arg1 into $a0 (lw $a0,($s1)), then addu $a0,$a0,$v1; the +4 is applied in the jal delay slot. Ours loads *arg1 first. Tried: off=(arg0*0xC)+4 temp gives 340 (worse; sll lands in $a0, lw in $v1); off=arg0*0xC then *arg1+off+4 gives 60 (same diff). Next step: force the product into a separate temp whose lifetime spans the call (e.g. declare `s32 off` and evaluate `off = arg0 * 12` before `temp_s0` is assigned), or try `*arg1` read via a pointer temp declared after off.",
   "by": "claude-haiku-63",
   "created_at": 1797192395.973248,
@@ -3598,7 +3598,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:f911be1dfec6a4d244c44f43dad9d25c5cf23a864779a002374c04152efa1002"
  },
  {
-  "function": "func_800CF2F0",
+  "function": "sceneCheckSlotEventBlend",
   "text": "Best under the function's own profile is now 190 (candidate e751ecbd7b0ff22c12cd): p = D_800E53A0; p += D_800E5454*4 inside the !(D_800E5450&8) branch. Under -O2 it is 235, the handoff draft 240. Not matched. Remaining diff: target's prologue schedules `lhu`/`andi`/`bnez` before the sw $ra/addiu $sp, and emits `lui $v1,%hi(D_800E53A0)` before the `lui $v0,%hi(D_800E5454)` for the lh; the lh result and base share $v0 in the target. Tried: base assigned before the branch (440), folded base with +0x28 (810). Next step: at the function's own profile, try `char *p` declared with the base as `p = D_800E53A0;` before the `if`, keeping the `p += ...` inside the branch, to match the early lui of the base.",
   "by": "claude-haiku-63",
   "created_at": 1797192439.572769,
@@ -4745,7 +4745,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:ed9bd3159f35e620c0d046ddf06d43b9e07bd08ceb82e52ef11d405ee627ec38"
  },
  {
-  "function": "func_800CF2F0",
+  "function": "sceneCheckSlotEventBlend",
   "text": "Not matched; best 190 (92.4%), the saved C in the claim. Remaining diff: the target puts `lui a1` + `lhu a0,D_800E5450` before the frame setup, and its `sw $ra` sits in the bnez delay slot; so the bnez encodes 0x10 (target) vs 0x0f (ours), i.e. one instruction placement difference. Tried: a local `u16 flags` read (same 190, same diff). Next step: try the flag read as `if (!(D_800E5450 & 8))` split into a helper-free form with the call's return ignored, or add `(void)` to the call, so gcc keeps the early lhu before the prologue; also compare with func_800D1308 (same D_800E53A0 index pattern, currently 880 under -O2).",
   "by": "claude-haiku-63",
   "created_at": 1797196262.35042,
@@ -5119,7 +5119,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:79eadaa6f2d56bf1158fd98ebc5f7f9c357775f31db61409e5a7912e117f7023"
  },
  {
-  "function": "func_800CF2F0",
+  "function": "sceneCheckSlotEventBlend",
   "text": "Best 190 (92.4%, rev 987be1983f6b1e36dee9): saved best with `u16 flags = D_800E5450` read once and `D_800E5450 = flags | 9`. Remaining diff: first `bnez` to the epilogue encodes 0x10 vs ours 0x0f (target body one instruction longer between that branch and the epilogue); D_800E53A0 lui/addiu ordering differs. Tried: `if (flags & 8) return;` early-return form (190, same diff); `*(s32*)(D_800E53A0 + idx*4 + 0x28)` form at -O1 (635); local repairs (signedness, temp hoists, address temps) gave 190 or worse. Next step: try the epilogue-side store as `D_800E5450 |= 9` after the call, or give the cached flags a second read to make the extra instruction.",
   "by": "claude-haiku-63",
   "created_at": 1797197285.869228,
@@ -14806,7 +14806,7 @@
   "score_after": 35
  },
  {
-  "function": "func_800CF2F0",
+  "function": "sceneCheckSlotEventBlend",
   "text": "Compiler detection: func_800CF2F0's saved C scores 10 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float, 190 under its own settings. Evidence: the judge's scores alone. Nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
   "by": "restored",
   "created_at": 1797251519.184337,
