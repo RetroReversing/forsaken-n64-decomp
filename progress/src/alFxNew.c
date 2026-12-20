@@ -1195,7 +1195,7 @@ typedef struct {
 } ALFx;
 void alFxNew(ALFx *r, ALSynConfig *c, ALHeap *hp);
 Acmd *alFxPull(void *f, s16 *outp, s32 out, s32 sampleOffset, Acmd *p);
-s32 func_80017610(void *filter, s32 paramID, void *param);
+s32 alFxStoreIfModeOne(void *filter, s32 paramID, void *param);
 s32 alFxParamHdl(void *filter, s32 paramID, void *param);
 typedef struct ALMainBus_s {
     ALFilter filter;
@@ -1785,7 +1785,7 @@ void func_8005ED30(ALLowPass *lp)
     s32 *param = 0;
     ALFilter *f = (ALFilter *) r;
     ALDelay *d;
-    alSaveInit(f, 0, func_80017610, AL_FX);
+    alSaveInit(f, 0, alFxStoreIfModeOne, AL_FX);
     f->handler = alFxPull;
     r->paramHdl = (ALSetFXParam)alFxParamHdl;
     switch (c->fxType) {

@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8000B5B0();                            /* extern */
+M2C_UNK pfsRequestPakCheck();                            /* extern */
 
-void func_800CF354(void) {
-    func_8000B5B0();
+/* Table entry that starts a controller pak check by calling pfsRequestPakCheck. */ void pfsPakCheckStep(void) {
+    pfsRequestPakCheck();
 }

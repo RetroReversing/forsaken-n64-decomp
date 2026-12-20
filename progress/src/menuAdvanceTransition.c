@@ -2,7 +2,7 @@
 extern u16 gMenuTransitionStep;
 extern s32 gMenuTransitionTimer;
 
-void func_800CE428(void) {
+/* Moves the menu transition to its next step and restarts its 0xB4-frame timer (no direct callers; reached through a table) */ void menuAdvanceTransition(void) {
     gMenuTransitionStep += 1;
     gMenuTransitionTimer = 0xB4;
 }

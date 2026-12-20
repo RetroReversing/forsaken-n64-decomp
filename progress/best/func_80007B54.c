@@ -34,8 +34,8 @@ extern void *volatile D_800233D0;
 extern u8 D_800465A0[];
 extern M2C_UNK D_80047DE0;
 extern const s32 D_80047FC0;
-extern s32 D_8007B1B4;
-extern f32 D_8007B1B8;
+extern s32 sfxFadeState;
+extern f32 sfxFadeLevel;
 extern f32 D_8007B1BC;
 extern u16 D_8007B9B4;
 
@@ -170,7 +170,7 @@ loop_20:
                 M2C_FIELD(var_s0, s32 *, 0x10) = (s32) (((Rec_func_80007B54_sp10 *) sp10)->m10);
             } while (0);
             M2C_FIELD(var_s0, M2C_UNK (**)(), 0x14) = temp_a0;
-            temp_fv1 = (s32) (D_8007B1B8 * (f32) (s16) (u16) M2C_FIELD(var_s0, s32 *, 0x10));
+            temp_fv1 = (s32) (sfxFadeLevel * (f32) (s16) (u16) M2C_FIELD(var_s0, s32 *, 0x10));
             if (temp_fv1 < 0x3E9)
             {
                 temp_v0_3 = M2C_FIELD(var_a3, M2C_UNK (**)(M2C_UNK (*)(), u32, s32, void *), 0xC);
@@ -226,7 +226,7 @@ block_26:
         (((Rec_func_80007B54_sp10 *) sp10)->m0) = 0;
         osInvalDCache(sp10, 0x18);
     }
-    if (D_8007B1B4 != 0)
+    if (sfxFadeState != 0)
     {
         var_s2 = 0;
         var_s0 = D_800465A0;
@@ -234,7 +234,7 @@ block_26:
         {
             if ((((Rec_func_80007B54_var_s0_3 *) var_s0)->m0) == 1)
             {
-                if ((s32) ((f32) (s16) (((Rec_func_80007B54_var_s0_3 *) var_s0)->m10) * D_8007B1B8) < 0x3E9)
+                if ((s32) ((f32) (s16) (((Rec_func_80007B54_var_s0_3 *) var_s0)->m10) * sfxFadeLevel) < 0x3E9)
                 {
                     (((Rec_func_80007B54_var_s0_3 *) var_s0)->m0) = 4;
                 }
@@ -244,21 +244,21 @@ block_26:
             var_s0 += 6;
         } while (var_v0_3 < 0x10);
     }
-    if (D_8007B1B4 != 1)
+    if (sfxFadeState != 1)
     {
-        if ((D_8007B1B4 != 0)) {
-            if ((D_8007B1B4 == 2)) {
-            D_8007B1B4 = 0;
+        if ((sfxFadeState != 0)) {
+            if ((sfxFadeState == 2)) {
+            sfxFadeState = 0;
             }
         }
     } else {
-        temp_fv1_2 = D_8007B1B8 + D_8007B1BC;
+        temp_fv1_2 = sfxFadeLevel + D_8007B1BC;
         var_fv0 = 0.0f;
-        D_8007B1B8 = temp_fv1_2;
+        sfxFadeLevel = temp_fv1_2;
         if ((temp_fv1_2 <= 0.0f) || (var_fv0 = 1.0f, (var_fv0 <= temp_fv1_2)))
         {
-            D_8007B1B8 = var_fv0;
-            D_8007B1B4 = 0;
+            sfxFadeLevel = var_fv0;
+            sfxFadeState = 0;
         }
     }
 }

@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 
 extern void *alSynth;
 
-void alParamFree(M2C_UNK *arg0) {
+/* Returns a param block to the synth's free list (the head pointer at offset 0x2C of alSynth). */ void alParamFree(M2C_UNK *param) {
     void *__repair_link_base;
 
     __repair_link_base = alSynth;
-    *arg0 = M2C_FIELD(__repair_link_base, M2C_UNK **, 0x2C);
-    M2C_FIELD(__repair_link_base, M2C_UNK **, 0x2C) = arg0;
+    *param = M2C_FIELD(__repair_link_base, M2C_UNK **, 0x2C);
+    M2C_FIELD(__repair_link_base, M2C_UNK **, 0x2C) = param;
 }

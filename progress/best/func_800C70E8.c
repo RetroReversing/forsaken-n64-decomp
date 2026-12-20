@@ -3,7 +3,7 @@ typedef struct { s32 v; } __attribute__((packed)) m2c_u32p;
 #define UNAL32(p) (((m2c_u32p *)(p))->v)
 
 s32 sfxStart();
-s32 func_8000BD88();
+s32 pfsPostRequest();
 extern char D_8008E708[];
 extern char D_8008ED48[];
 extern char gSaveSlotTable[];
@@ -46,7 +46,7 @@ int __repair_literal;
     char *temp;
     s32 *old1;
     temp_s1 = M2C_FIELD(arg0, s32 *, 8);
-    do { func_8000BD88(1); } while (0);
+    do { pfsPostRequest(1); } while (0);
     var_s5 = 0;
     var_s2 = gSaveSlotTable;
     do {

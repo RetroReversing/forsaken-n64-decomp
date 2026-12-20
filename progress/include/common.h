@@ -47,3 +47,16 @@ typedef struct AlEnvmixer {
     s32 unk44;
     s32 unk48;
 } AlEnvmixer;
+
+/* Sound player (alSndp). Only the current-sound fields are named so far. */
+typedef struct AlSndpSound {
+    u8 unk00[0x28];
+    s32 state;       /* 0x28: stopped, playing or stopping */
+    u8 unk2C[0x4];
+} AlSndpSound;       /* 0x30 bytes per entry */
+
+typedef struct AlSndp {
+    u8 unk00[0x3C];
+    s32 soundIndex;      /* 0x3C: index of the current sound */
+    AlSndpSound *sounds; /* 0x40: sound table */
+} AlSndp;

@@ -16,7 +16,7 @@ typedef struct { s32 active; OSThread *thread; OSMesgQueue *cmdQueue; OSMesgQueu
 extern void __osTimerServicesInit(void);
 extern void osCreateMesgQueue(OSMesgQueue *, OSMesg *, s32);
 extern void osSetEventMesg(u32, OSMesgQueue *, OSMesg);
-extern OSPri func_80019290(OSThread *);
+extern OSPri osGetThreadPri(OSThread *);
 extern void osSetThreadPri(OSThread *, OSPri);
 extern u32 __osDisableInt(void);
 extern void osCreateThread(OSThread *, OSId, void (*)(void *), void *, void *, OSPri);
@@ -50,7 +50,7 @@ static void viMgrMain(void *arg);
     osSetEventMesg(7, &viEventQueue, &viRetraceMsg);
     osSetEventMesg(3, &viEventQueue, &viCounterMsg);
     oldPri = -1;
-    currentPri = func_80019290(0);
+    currentPri = osGetThreadPri(0);
     if (currentPri < pri) {
         oldPri = currentPri;
         osSetThreadPri(0, pri);

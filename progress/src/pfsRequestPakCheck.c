@@ -12,14 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *__osRunningThread;
+M2C_UNK pfsPostRequest(M2C_UNK);                     /* extern */
 
-s32 func_80019290(void *arg0) {
-    void *var_a0;
-
-    var_a0 = arg0;
-    if (var_a0 == NULL) {
-        var_a0 = __osRunningThread;
-    }
-    return M2C_FIELD(var_a0, s32 *, 4);
+/* Queues a controller-pak request of type 3 for the PFS thread. */ void pfsRequestPakCheck(void) {
+    pfsPostRequest(3);
 }

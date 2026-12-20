@@ -1,4 +1,3 @@
-/* identical to func_80046D1C in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -13,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u16 slotFrameCount;
-
-void func_800C51A4(void) {
-    slotFrameCount += 1;
+/* Copies three fields (0x0, 0x4, 0xC) of a sequence event from src into dest, used when posting and handling the next sequence event */ void seqEventCopyFields(void *dest, void *src) {
+    M2C_FIELD(dest, s32 *, 8) = (s32) M2C_FIELD(src, s32 *, 0);
+    M2C_FIELD(dest, u16 *, 0x1A) = (u16) M2C_FIELD(src, u16 *, 0xC);
+    M2C_FIELD(dest, s32 *, 0xC) = (s32) M2C_FIELD(src, s32 *, 4);
 }

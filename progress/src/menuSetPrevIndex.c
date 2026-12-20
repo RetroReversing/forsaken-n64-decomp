@@ -16,10 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800C8F18(void *arg0) {
-    f32 temp_fv0;
+extern void *gCurrentMenuPtr;
 
-    temp_fv0 = M2C_FIELD(arg0, f32 *, 0xC);
-    M2C_FIELD(arg0, s8 *, 0x13) = 1;
-    M2C_FIELD(arg0, f32 *, 0xC) = (f32) (temp_fv0 * temp_fv0);
+/* Stores the current menu index minus one (offsets 4 and 6 of gCurrentMenuPtr); the field meanings are not confirmed. */ void menuSetPrevIndex(void) {
+    M2C_FIELD(gCurrentMenuPtr, s16 *, 6) = (s16) (M2C_FIELD(gCurrentMenuPtr, u16 *, 4) - 1);
 }

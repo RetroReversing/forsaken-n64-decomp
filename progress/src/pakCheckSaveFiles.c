@@ -16,7 +16,7 @@ extern s32 gMatchingSaveFileCount;
     }
     if (status == 0xA) {
         D_800287BC = 0;
-        func_8000B5B0();
+        pfsRequestPakCheck();
         while (D_800287BC == 0) {
         }
         if (D_8008ED40 == 1) {

@@ -1170,7 +1170,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:30d364e8c8a2311388ca59b8341eea077088857d7e5733dbd403e0c4e25097b5"
  },
  {
-  "function": "func_800C885C",
+  "function": "pfsUnusedRoutineTrap",
   "text": "Profile probe: this saved C scores 700 under sn-n64-272-0004 -G0 -mips3 -O1 -mgas -meb -mhard-float (another optimisation level of its compiler), 850 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797178574.3560472,
@@ -1179,7 +1179,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:a132c39284ebaafe5c8aeb91b93d538061e799f6330d4a43cc715b1411a302fd"
  },
  {
-  "function": "func_800C8878",
+  "function": "pfsUnusedRoutineTrapCopy",
   "text": "Profile probe: this saved C scores 700 under sn-n64-272-0004 -G0 -mips3 -O1 -mgas -meb -mhard-float (another optimisation level of its compiler), 850 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797178574.789589,
@@ -1188,7 +1188,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9df328cffb5e9b18d61f5fe5147fa014d4156cad12277ee212eebcb6c3b42981"
  },
  {
-  "function": "func_800C8894",
+  "function": "pfsUnusedRoutineTrapAlt",
   "text": "Profile probe: this saved C scores 700 under sn-n64-272-0004 -G0 -mips3 -O1 -mgas -meb -mhard-float (another optimisation level of its compiler), 850 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797178574.9209049,
@@ -1350,7 +1350,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:fe49b84d0d219c1210857bec30e096200d6ff1d17d868b8043e316d4c7f2dfe7"
  },
  {
-  "function": "func_800C885C",
+  "function": "pfsUnusedRoutineTrap",
   "text": "Target is `lui/lui/addiu/sw` storing &D_800B8B48 (\"Unused routine!!\") into D_800236B4, then `break 1, 1` (debug trap, code 1), `jr $ra`, `nop`. The store part is easy in C; the `break 1,1` has no pure-C source in this compiler: M2C_BREAK/__builtin_trap are unknown symbols (they become jal calls), and asm(\"break 1,1\") is inline asm, which this task forbids. The SN64 guide lists no break intrinsic. Next step: only if a non-asm break builtin is found for sn-n64-272-0004 (or the original used a macro over asm), retry with it; otherwise leave as hand-written assembly.",
   "by": "claude-haiku-62",
   "created_at": 1797178960.038631,
@@ -1386,7 +1386,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:a86b95c3e36876eb57147c125a303f848e946d4cbcefce29c16fbfd799570f7f"
  },
  {
-  "function": "func_800C8894",
+  "function": "pfsUnusedRoutineTrapAlt",
   "text": "Same as func_800C885C: store of &D_800B8B48 into D_800236B4 then `break 1, 1`. No pure-C way found: M2C_BREAK and __builtin_trap become unresolved jal calls; asm(\"break 1,1\") is inline asm. Next step: only if a non-asm break builtin for sn-n64-272-0004 is found.",
   "by": "claude-haiku-62",
   "created_at": 1797179015.977389,
@@ -1403,7 +1403,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:8e32bf7dd26191abefa276e06b24bb5ba600cdb05669b70b9a11a1c737148191"
  },
  {
-  "function": "func_800CE428",
+  "function": "menuAdvanceTransition",
   "text": "Target (-O2 profile): lui a1 %hi(D_800DDD20); lui a0 %hi(D_800DDD24); lhu v0 D_800DDD20; li v1,0xB4; sw v1 D_800DDD24; addiu v0,v0,1; jr; sh v0 D_800DDD20. Saved draft (D_800DDD24=0xB4; D_800DDD20 += 1) scores 235 with the load in v1 and the constant in v0. Tried: tmp=D_800DDD20; store; D_800DDD20=tmp+1 (235, lui a1 moved after the lhu); tmp=D_800DDD20+1 before the store (235); s16 tmp and an int temp variant (235). The whole difference is register choice and placement of the lui a1 in front of the load. Next step: test the -O1 profile (try_compiler with sn-n64-272-0004 -O1; 7 of 7 neighbours use -O1, and a -O1 draft scores 440 here), or a single-statement form with the load and +1 combined into one expression.",
   "by": "claude-haiku-62",
   "created_at": 1797179035.380588,
@@ -1484,7 +1484,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:af170c6b431b00a7f25f3cc44a41371615606f7558df652ac9753272c336c691"
  },
  {
-  "function": "func_8000BD88",
+  "function": "pfsPostRequest",
   "text": "Best 550 (76%). Target loads D_800287B4 twice before the frame setup (`lui a2; lw v0; lw v1`), then `addiu sp`/`sw ra`, computes idx*36 as (x<<3 + x)<<2, stores arg0, writes back (v1+1)&0x1f. Ours puts the prologue first. Tried: index in a local (550, same, prologue still first); hoisting idx and next into locals before the store (640, worse). Next step: check whether the prologue placement is driven by a compiler profile (compiler_experiments -O1 or search_flags) rather than source; the source shape already matches the arithmetic.",
   "by": "claude-haiku-62",
   "created_at": 1797179198.372934,
@@ -1673,7 +1673,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:8a92fba792fdc553876001e087496f7826db2748c34e39d3d818136dfa54098a"
  },
  {
-  "function": "func_8000BD88",
+  "function": "pfsPostRequest",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of the session and not worked. No attempts made.",
   "by": "claude-haiku-63",
   "created_at": 1797179788.500022,
@@ -1708,7 +1708,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6c287913777bd88d361fe285424e7a80b5cff032c3c6438e17c15b396776c827"
  },
  {
-  "function": "func_800C885C",
+  "function": "pfsUnusedRoutineTrap",
   "text": "Best 260 (revision a808cacb89179983ace8): the store `D_800236B4 = &D_800B8B48;` matches; the trailing `break 1, 1` is not producible in pure C here. Tried: __builtin_trap (missing symbol, jal), 1/zero division (div check, wrong shape), volatile division (1610). Next step: find a C-only source that emits a bare `break 1,1`, possibly a debug-assert idiom from a matched function in this unit; then add `jr $ra; nop`.",
   "by": "claude-haiku-63",
   "created_at": 1797180068.988582,
@@ -1717,7 +1717,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:a132c39284ebaafe5c8aeb91b93d538061e799f6330d4a43cc715b1411a302fd"
  },
  {
-  "function": "func_800C8894",
+  "function": "pfsUnusedRoutineTrapAlt",
   "text": "Same blocker as func_800C885C: store of &D_800B8B48 into D_800236B4 matches; trailing `break 1, 1` not producible in pure C here. Best 260 (revision 724dd049db29780942d4). Next step: a C-only idiom emitting bare `break 1,1`, then `jr $ra; nop`.",
   "by": "claude-haiku-63",
   "created_at": 1797180094.438544,
@@ -3314,7 +3314,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6c287913777bd88d361fe285424e7a80b5cff032c3c6438e17c15b396776c827"
  },
  {
-  "function": "func_8000BD88",
+  "function": "pfsPostRequest",
   "text": "Best saved 445 (80.6%). Target loads D_800287B4 twice: first into v0 for the index (sll 3 / addu with v0 gives *36), second into v1 for the increment and the store back via %lo(D)($a2) with a2 = lui hi. Tried: volatile global (550, worse; the store and load order changes). Next step: keep the non-volatile 445 source and try splitting the index read into a separate statement from the increment (two reads of the global in source order) without volatile, or write the store with the lui hi computed once (a2) so the store uses %lo(D)(a2).",
   "by": "claude-haiku-63",
   "created_at": 1797191348.904873,
@@ -3440,7 +3440,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:28b867ca563d4ec4aa6306ab6d52c9b79cde73ec94ba19dddd847845c1116ac4"
  },
  {
-  "function": "func_800CE428",
+  "function": "menuAdvanceTransition",
   "text": "claude-haiku-63: stalled at 235 (-O2 profile). Tried: temp t = D_800DDD20; t++; store (235); store D_800DDD24 between the load and the increment (235, same register diff); -O1 via try_compiler gives 440 with a different structure, so -O2 stays. The remaining diff is register choice only (target loads the halfword into v0 and the constant into v1; mine swaps them), which I could not change with plain C statement order. Next step: try s16 or int temp with the load and increment in one expression, or swap the order of the two stores.",
   "by": "claude-haiku-63",
   "created_at": 1797191795.129676,
@@ -3813,7 +3813,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:bfabd8baea0ab3e0618448be13a6ba2d822a33d56a7497e38dc4fb0095809443"
  },
  {
-  "function": "func_800CE428",
+  "function": "menuAdvanceTransition",
   "text": "Best 235. Only register assignment differs: target loads the u16 into $v0 and the constant 0xB4 into $v1 (sw $v1,D_800DDD24($a0)); ours loads into $v1 and the constant into $a0. Tried: statement order swapped (235), ++/+=2/-- forms (235), local u16 temp (235), s16 type (235), local s32 k = 0xB4 first (235, constant lands in $a0), do-while around the store (635). Next step: try declaring the u16 update through a local u16 that is read before the constant is set, or give the constant a local of type u16 so it takes the v1 slot.",
   "by": "claude-haiku-63",
   "created_at": 1797193280.343283,
@@ -4667,7 +4667,7 @@
   "score_after": 370
  },
  {
-  "function": "func_8000BD88",
+  "function": "pfsPostRequest",
   "text": "Best 445 (80.6%), revision eed69d002310e893bedf (non-volatile source: idx = D_800287B4; temp = D_8008E718 + idx*0x24; D_800287B4 = (D_800287B4+1)&0x1F; *temp = arg0; osSendMesg(D_8008E600, temp, 1)). Splitting the index read into its own statement gives the same 445 (no change). Remaining diff: the target's first instructions are the two loads of D_800287B4 (lw $v0 and lw $v1) before the stack frame, and its prologue (addiu sp / sw ra) is scheduled after them; mine puts the prologue first. Next step: try a leaf-style body that calls osSendMesg through a local copy of the argument, or check whether the target's osSendMesg takes a different prototype (its 3rd arg could be a non-constant), since that affects where the frame is set up.",
   "by": "claude-haiku-62",
   "created_at": 1797196013.307822,
@@ -5917,7 +5917,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:bda18afee4509567d6887acb5b337b54b3d5006d55e68760f92db3de33bbd5bf"
  },
  {
-  "function": "func_8000BD88",
+  "function": "pfsPostRequest",
   "text": "Best remains 445 (80.6%, saved). Tried: index as separate stmt (445), pointer before index copy (445), store before increment (550, worse). Target has two loads of D_800287B4 (lw $v0 index, lw $v1 increment) with the lui in $a2 and the frame setup after the loads. Candidates read the global once or use $v1 for the lui. Next step: try a source where the increment is computed from a second read after the store (e.g. write *temp first, then D_800287B4 = (D_800287B4+1)&0x1F), or try compiler_experiments with -O1 for the scheduling.\nindex read as separate statement; pointer before index copy; store before increment\n445 unchanged for first two, 550 for store-before-increment",
   "by": "claude-haiku-63",
   "created_at": 1797199763.9920409,
@@ -8183,7 +8183,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:8e32bf7dd26191abefa276e06b24bb5ba600cdb05669b70b9a11a1c737148191"
  },
  {
-  "function": "func_8000BD88",
+  "function": "pfsPostRequest",
   "text": "[Released without compiling it once; notes not checked by a compile.] Target (sn-n64-272-0004 -O1 -fschedule-insns2) reads D_800287B4 twice: lw v0 (index, before the address math) and lw v1 (increment, loaded early), but the addiu/andi/store of v1 land after `sw a0,(a1)`. Best under this profile: draft C (temp = D_800287B4; temp_a1 = temp*0x24 + D_8008E718; D_800287B4 = temp&0x1F after the store; osSendMesg) scores 130. Tried: separate idx/next temporaries (365), a precomputed next = (D_800287B4+1)&0x1F (365), and a single temp reused for the increment (820). Compiler sees one load and reloads after the store. Next step: a volatile-free spelling that forces a second read of D_800287B4 before the address computation (e.g. an intermediate with a separate `(s32)D_800287B4` cast), or check whether the -O2 profile of the draft has the same load pair.",
   "by": "claude-haiku-63",
   "created_at": 1797267709.866814,
@@ -8397,7 +8397,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:79eadaa6f2d56bf1158fd98ebc5f7f9c357775f31db61409e5a7912e117f7023"
  },
  {
-  "function": "func_8000BD88",
+  "function": "pfsPostRequest",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-63: under sn-n64-272-0004 -O1 -fschedule-insns2 the prior 130 remains the best. My attempts: (a) temp=D; addr=D*0x24+base; store arg0; D=(D+1)&0x1F: 820. (b) idx=D; next=(D+1)&0x1F before store: 305 (the two loads get CSE'd into one, so the target's second lw of D_800287B4 is missing). (c) alias data_800287B4 for the increment load: 580 (register permutation worse). Next step: start from the 130 C and keep the second load via the alias only in the increment; the target loads D into v0 (index) first, then into v1 (increment), both before the addiu/andi/sw of arg0.",
   "by": "claude-haiku-63",
   "created_at": 1797268931.228236,
@@ -8851,7 +8851,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:8e32bf7dd26191abefa276e06b24bb5ba600cdb05669b70b9a11a1c737148191"
  },
  {
-  "function": "func_8000BD88",
+  "function": "pfsPostRequest",
   "text": "Not matched; saved best 250 (own profile) stays. Tried under sn-n64-272-0004 -O1 -fschedule-insns2 with both data symbols declared: `temp=D; temp_a1=D*0x24+base; D=(temp+1)&0x1F; *temp_a1=arg0; osSendMesg` scores 595. Target's order: lw index, lw increment (second load), address math, `sw a0,(a1)`, then `sw v1, D_800287B4` after the store, i.e. the global store is last, before the jal. Mine stores the global before the `sw a0`, and the target also has the lui/addiu of D_8008E718 separate from the index math. Next step: under -O1 -fschedule-insns2, keep the increment in a local and store it to D_800287B4 after `*temp_a1 = arg0;` (move the global store below the array store), then re-check the register order of the two D_800287B4 loads.",
   "by": "claude-haiku-62",
   "created_at": 1797269845.626604,
@@ -11000,7 +11000,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:8e32bf7dd26191abefa276e06b24bb5ba600cdb05669b70b9a11a1c737148191"
  },
  {
-  "function": "func_8000BD88",
+  "function": "pfsPostRequest",
   "text": "Target reads D_800287B4 twice (lui $a2 + lw $v0, then lw $v1 with the same base), stores arg0 at idx*36 + D_8008E718, then stores (idx+1)&0x1F back and calls osSendMesg(&D_8008E600, ptr, 1). Tried under the function's profile: separate idx/next locals (580), single-expression `D_800287B4 = (D_800287B4 + 1) & 0x1F` (550; lui goes to $v1, not $a2), local idx with the same store (550, no change). Saved best 250 is still the closest. Next step: find a source form that keeps the lui $a2 base shared with the final store and reloads the global for the increment; the frame 0x18 and the prologue order (addiu sp before sw ra) already match.",
   "by": "claude-haiku-62",
   "created_at": 1797286555.918659,
@@ -14353,7 +14353,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6c287913777bd88d361fe285424e7a80b5cff032c3c6438e17c15b396776c827"
  },
  {
-  "function": "func_8000BD88",
+  "function": "pfsPostRequest",
   "text": "Best under sn-n64-272-0004 -G0 -mips3 -O1 -mgas -meb -mhard-float -fschedule-insns2 is 70 (97%): temp=D_800287B4; temp+=1; temp_a1=(s32*)(D*0x24 + D_8008E718); *temp_a1=arg0; D=temp&0x1F; osSendMesg(pfsStates,temp_a1,1). Only remaining diff: the target loads D into $v0 first (index, used in address math) and the second load into $v1 (increment); mine swap them, and the addiu/andi sit after the address math in the target. Tried and worse (under same flags): reading index first then temp (385), temp=D+1 before address (385), idx local + temp&=0x1F (365), volatile global (still 70, no change), with 0006 -O2 (950/380). Next step: try a variant where the increment read is a separate expression after the address (e.g. temp_a1 computed from a first read, then temp=D+1 with D read again), or try_local_repairs on the 70 candidate for register swap.",
   "by": "claude-haiku-62",
   "created_at": 1797778245.944527,
@@ -14591,7 +14591,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:dfac42b91551528e041f688374c67b17466feaa4caa59db128a10bf464e37350"
  },
  {
-  "function": "func_8000BD88",
+  "function": "pfsPostRequest",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62: under sn-n64-272-0004 -O1 -fschedule-insns2 the 70-score C (temp=D; temp+=1 first) is the closest. Target loads D twice up front (lw v0 = index, lw v1 = increment), then computes the address, then addiu v1 after the addu. Tried: computing the address first with temp=D+1 after (385); idx/temp split (385). Both worse. Next step: write the increment so its load/add sits after the address computation without an early second load (e.g. store-then-increment with a volatile-free re-read), or check sn-n64-272-0006 -O2.",
   "by": "claude-haiku-62",
   "created_at": 1797781100.279215,
@@ -14798,7 +14798,7 @@
   "score_after": 200
  },
  {
-  "function": "func_800CE428",
+  "function": "menuAdvanceTransition",
   "text": "Compiler detection: func_800CE428's saved C scores 35 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, 235 under its own settings. Evidence: the judge's scores alone. Nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
   "by": "restored",
   "created_at": 1797251518.9547882,
@@ -16645,5 +16645,13 @@
   "score_before": 4825,
   "score_after": 3935,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:228c76467b5f64d77be1f39655551170c3a646b41b1a7df41775410c235b38eb"
+ },
+ {
+  "function": "osContGetQuery",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not started. Next step: rename arg0 to channel (or similar) after confirming __osContGetInitData's arg meaning, then polish with a one-line comment.",
+  "by": "claude-haiku-108",
+  "created_at": 1797796849.098646,
+  "score_before": 0,
+  "score_after": 0
  }
 ]

@@ -22,11 +22,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80013008(void *arg0, s32 arg1) {
+/* Returns the ticks left until the fade end time stored at offset 0x24 of fade, or 1000 once that time has passed. */
+s32 sndFadeTimeLeft(void *fade, s32 now) {
     s32 temp_v1;
     s32 var_v0;
 
-    temp_v1 = M2C_FIELD(arg0, s32 *, 0x24) - arg1;
+    temp_v1 = M2C_FIELD(fade, s32 *, 0x24) - now;
     var_v0 = temp_v1;
     if (temp_v1 >= 0) {
         return var_v0;

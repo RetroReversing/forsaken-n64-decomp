@@ -1,14 +1,14 @@
 void spTaskQueueAdvance(void);
 void spTaskFinish(void *);
 void spTaskBegin(unsigned char *);
-void func_80018D80(void);
+void spSetSignalStatus(void);
 int osRecvMesg(void *, void *, int);
 void osSetEventMesg(int, int, int);
 void osViBlack(int);
 void osViSetEvent(int, int, short);
 void osViSwapBuffer(int);
 int sndSetRequestParam(int);
-int func_8000BD88(int, float *, float *, int);
+int pfsPostRequest(int, float *, float *, int);
 int func_8000DAB0(void);
 int osSendMesg(void *, int, int);
 int osViGetCurrentMode(void);
@@ -66,7 +66,7 @@ void func_800065D8(void) {
             *(float *)(D_800220C4 + 0xC) = D_800233F8;
             *(float *)(D_800220C4 + 0x10) = sndMasterLevel;
             *(int *)(D_800220C4 + 0x14) = 0x0C0DFACE;
-            func_8000BD88(3, &D_800233F8, &sndMasterLevel, 0x0C0DFACE);
+            pfsPostRequest(3, &D_800233F8, &sndMasterLevel, 0x0C0DFACE);
             continue;
         case 0:
             spTaskFinish(*(void **)sum_arm);

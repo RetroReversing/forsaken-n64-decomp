@@ -12,8 +12,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8000BD88(M2C_UNK);                     /* extern */
+extern void *__osRunningThread;
 
-void func_8000B5B0(void) {
-    func_8000BD88(3);
+/* Returns the priority of a thread (offset 4 of OSThread); a NULL thread means the running thread. */ s32 osGetThreadPri(void *thread) {
+    void *target;
+
+    target = thread;
+    if (target == NULL) {
+        target = __osRunningThread;
+    }
+    return M2C_FIELD(target, s32 *, 4);
 }

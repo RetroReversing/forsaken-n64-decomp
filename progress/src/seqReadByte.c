@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -12,10 +11,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u8 seqReadByte(void *arg0) {
-    u8 *temp_v1;
+/* Returns the next byte of the sequence data and advances the read pointer at offset 8. */
+u8 seqReadByte(void *seq) {
+    u8 *cursor;
 
-    temp_v1 = M2C_FIELD(arg0, u8 **, 8);
-    M2C_FIELD(arg0, u8 **, 8) = (u8 *) (temp_v1 + 1);
-    return *temp_v1;
+    cursor = M2C_FIELD(seq, u8 **, 8);
+    M2C_FIELD(seq, u8 **, 8) = (u8 *) (cursor + 1);
+    return *cursor;
 }

@@ -4,7 +4,7 @@ extern s32 D_800287B4;
 extern char pfsRequestQueue[];
 extern char D_8008E718[];
 
-void func_8000BD88(s32 arg0) {
+void pfsPostRequest(s32 arg0) {
     s32 *temp_a1;
     s32 temp;
 

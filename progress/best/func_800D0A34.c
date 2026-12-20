@@ -18,7 +18,7 @@ extern short gActiveSlotIndex;
 extern short gFadeAlpha;
 extern int gMatchingSaveFileCount;
 extern int gMenuRowBase;
-unsigned char *func_80002F08(unsigned char *);
+unsigned char *stringCopyEnd(unsigned char *);
 float cosf(float);
 void queueSpriteDraw(short, short, int, int, int, int);
 int saveRecordFindUsed(int);
@@ -58,7 +58,7 @@ void func_800D0A34(void) {
         {
             var_s2 += 0x34;
             var_s0 += 1;
-            do { func_80002F08(*(unsigned char **)((D_800220B4 * 4) + (char *)temp_s1 + 4)); } while (0);
+            do { stringCopyEnd(*(unsigned char **)((D_800220B4 * 4) + (char *)temp_s1 + 4)); } while (0);
             if (var_s0 < 7)
             {
                 continue;

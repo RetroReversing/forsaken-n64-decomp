@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK debugPrintf(); /* extern */
-M2C_UNK func_8000BD88(); /* extern */
+M2C_UNK pfsPostRequest(); /* extern */
 M2C_UNK func_8000DAB0();                            /* extern */
 s32 pakCheckSaveFiles();                                /* extern */
 s32 upkLoadEntryAlloc(s16, M2C_UNK *);                  /* extern */
@@ -248,7 +248,7 @@ char *__repair_addr;
     sp16C = D_800B8CE4.m4;
     sp170 = temp_a1;
     sp174 = D_800B8CE4.mC;
-    do { func_8000BD88(1, temp_a1, &D_800B8CE4, (s16 *) var_a3); } while (0);
+    do { pfsPostRequest(1, temp_a1, &D_800B8CE4, (s16 *) var_a3); } while (0);
     var_s2 = 0;
 do {
         staged_field_global0 = ((var_s2 << 0x10) >> 0x10); temp_s1 = staged_field_global0 * 8;
@@ -292,7 +292,7 @@ __repair_addr = (char *)((&D_800E54C0 + 0x24));
     gActiveRecordIndex = 0;
     gActiveSlotIndex = 0;
     debugPrintf(&D_800B8CF4, 0x8000, &gFullscreenBuffer);
-    func_8000BD88(1);
+    pfsPostRequest(1);
     func_8000DAB0();
     if (D_800287B8 == 0) {
         do {

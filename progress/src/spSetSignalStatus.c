@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80013A6C(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, s32 *, 8) = (s32) M2C_FIELD(arg1, s32 *, 0);
-    M2C_FIELD(arg0, u16 *, 0x1A) = (u16) M2C_FIELD(arg1, u16 *, 0xC);
-    M2C_FIELD(arg0, s32 *, 0xC) = (s32) M2C_FIELD(arg1, s32 *, 4);
+M2C_UNK __osSpSetStatus(M2C_UNK);                     /* extern */
+
+/* Writes the SP status word with 0x400 set, via __osSpSetStatus; the caller sets bit 0x10 in its flag byte first. */ void spSetSignalStatus(void) {
+    __osSpSetStatus(0x400);
 }

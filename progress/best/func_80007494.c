@@ -11,7 +11,7 @@ extern char gUpdateMidiBadSongText[];
 extern s32 D_800233D4;
 extern s32 D_800233E0;
 extern f32 sndMasterLevel;
-extern u8 D_80023400;
+extern u8 sndMasterLevelDirty;
 extern s32 *pfsErrorMsg;
 extern s32 D_80046728;
 extern char D_80089FE8[];
@@ -83,12 +83,12 @@ join_0:
         break;
     do { once_0 = 0; } while (0); if (once_0) goto join_0;
     }
-    if (D_80023400 != 0 && sndRequest.state == 1) {
+    if (sndMasterLevelDirty != 0 && sndRequest.state == 1) {
         var_a1 = (s32)((f32)sndRequest.vol * sndMasterLevel);
         if (var_a1 > 0x7FFF) {
             var_a1 = 0x7FFF;
         }
         alSeqpSetVol(D_800233D4, (s16)var_a1);
-        D_80023400 = 0;
+        sndMasterLevelDirty = 0;
     }
 }

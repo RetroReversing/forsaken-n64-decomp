@@ -12,8 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80013A88(void *arg0, void *arg1) {
-    M2C_FIELD(arg1, s32 *, 0) = (s32) M2C_FIELD(arg0, s32 *, 8);
-    M2C_FIELD(arg1, u16 *, 0xC) = (u16) M2C_FIELD(arg0, u16 *, 0x1A);
-    M2C_FIELD(arg1, s32 *, 4) = (s32) M2C_FIELD(arg0, s32 *, 0xC);
+/* Copies three parameter fields from src to dst. The field offsets are used as recorded; their meanings are not yet known. */
+void sndCopyVoiceParams(void *src, void *dst) {
+    M2C_FIELD(dst, s32 *, 0) = (s32) M2C_FIELD(src, s32 *, 8);
+    M2C_FIELD(dst, u16 *, 0xC) = (u16) M2C_FIELD(src, u16 *, 0x1A);
+    M2C_FIELD(dst, s32 *, 4) = (s32) M2C_FIELD(src, s32 *, 0xC);
 }

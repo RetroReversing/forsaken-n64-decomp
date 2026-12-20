@@ -1,8 +1,8 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 extern f32 sndMasterLevel;
-extern s8 D_80023400;
+extern s8 sndMasterLevelDirty;
 
-void sndSetMasterLevel(f32 arg0) {
-    sndMasterLevel = arg0;
-    D_80023400 = 1;
+/* Sets the sound master level and marks it dirty so the audio thread picks it up. */
+void sndSetMasterLevel(f32 level) {
+    sndMasterLevel = level;
+    sndMasterLevelDirty = 1;
 }

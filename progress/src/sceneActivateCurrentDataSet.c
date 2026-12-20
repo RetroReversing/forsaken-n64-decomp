@@ -3,7 +3,7 @@ extern u16 gSceneStateFlags;
 extern s32 gActiveDataPtr;
 extern s32 gCurrentDataSet;
 
-void sceneActivateCurrentDataSet(void) {
+/* Makes gCurrentDataSet the active data set and sets scene state flags 0xA. */ void sceneActivateCurrentDataSet(void) {
     gActiveDataPtr = gCurrentDataSet;
     gSceneStateFlags |= 0xA;
 }

@@ -7,7 +7,7 @@ s32 func_80002064(s32, s32, s32, s32, s32);
 void loadUpkEntryAndFlush(s32);
 void createSystemThreads(void);
 void sndPostRequest(s32, s32);
-void func_8000BD88(s32);
+void pfsPostRequest(s32);
 void func_800C4780(void);
 void func_800C6CE0(void);
 extern s32 gZBufferMegBoundaryErrorText;
@@ -48,7 +48,7 @@ void func_8000295C(void) {
         }
     }
     pfsThreadStart();
-    func_8000BD88(3);
+    pfsPostRequest(3);
     createSystemThreads();
     D_8004013E = 3;
     loadUpkEntryAndFlush(1);

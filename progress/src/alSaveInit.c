@@ -12,11 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void alSaveInit(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = arg1;
-    M2C_FIELD(arg0, s32 *, 8) = arg2;
-    M2C_FIELD(arg0, s16 *, 0xC) = 0;
-    M2C_FIELD(arg0, s16 *, 0xE) = 0;
-    M2C_FIELD(arg0, s32 *, 0x10) = arg3;
+/* Initialises the common header of an audio save/param object: clears its first word and two shorts, then stores the pull function, param handler and type */ void alSaveInit(void *save, s32 pullFunc, s32 paramHandler, s32 saveType) {
+    M2C_FIELD(save, s32 *, 0) = 0;
+    M2C_FIELD(save, s32 *, 4) = pullFunc;
+    M2C_FIELD(save, s32 *, 8) = paramHandler;
+    M2C_FIELD(save, s16 *, 0xC) = 0;
+    M2C_FIELD(save, s16 *, 0xE) = 0;
+    M2C_FIELD(save, s32 *, 0x10) = saveType;
 }

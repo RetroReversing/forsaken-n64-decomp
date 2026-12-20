@@ -63,7 +63,7 @@ inline static int inline_fn(int arg0)
   return (*((volatile s32 *) 0xA450000C)) <= arg0;
 }
 
-s32 func_800189C0(void)
+/* Returns nonzero when the AI DMA FIFO is full (bit 31 of AI_STATUS is set), so aiDmaStart must wait. */ s32 aiDmaIsFull(void)
 {
   return inline_fn(0 - 1);
 }

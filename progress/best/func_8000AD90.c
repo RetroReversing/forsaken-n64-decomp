@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 compareS64(s32, u32, s32, u32); /* matched callee */
-s64 func_800219E0(s32, s32, s32, s32); /* matched callee */
+s64 unsignedDiv64Quotient(s32, s32, s32, s32); /* matched callee */
 u64 func_80021690(f32);                             /* extern */
 f32 func_80021920();                   /* extern */
 s32 osGetTime(s32);                                 /* extern */
@@ -107,7 +107,7 @@ loop_2:
                             f32 *var_s2 = M2C_FIELD(temp_v1_3, f32 **, 0);
                             temp_ret_2 = func_80021690((var_fs0 - var_fv0));
                             temp_v1_4 = (u32) temp_ret_2;
-                            temp_ret_3 = func_800219E0((temp_ret_2 << 6) | (temp_v1_4 >> 0x1A), temp_v1_4 << 6, 0, 3);
+                            temp_ret_3 = unsignedDiv64Quotient((temp_ret_2 << 6) | (temp_v1_4 >> 0x1A), temp_v1_4 << 6, 0, 3);
                             var_s0 = temp_ret_3;
                             temp_s1_a1 = (u32) (u64) temp_ret_3;
                             var_a0 = var_s0;
@@ -123,7 +123,7 @@ loop_2:
                         f32 *var_s2 = M2C_FIELD(temp_v1_3, f32 **, 0);
                         temp_ret_4 = func_80021690(temp_fa0);
                         temp_v1_5 = (u32) temp_ret_4;
-                        temp_ret_5 = func_800219E0((temp_ret_4 << 6) | (temp_v1_5 >> 0x1A), temp_v1_5 << 6, 0, 0xBB8);
+                        temp_ret_5 = unsignedDiv64Quotient((temp_ret_4 << 6) | (temp_v1_5 >> 0x1A), temp_v1_5 << 6, 0, 0xBB8);
                         var_s0 = temp_ret_5;
                         temp_s1_a1 = (u32) (u64) temp_ret_5;
                         var_a0 = var_s0;

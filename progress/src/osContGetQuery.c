@@ -16,8 +16,8 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK __osContGetInitData(M2C_UNK *, s32);              /* extern */
 
-void osContGetQuery(s32 arg0) {
-    M2C_UNK sp10;
+/* Queries the controllers' status without keeping the connected-channel mask, which is written to a discarded local. */ void osContGetQuery(s32 statusOut) {
+    M2C_UNK connectedMask;
 
-    __osContGetInitData(&sp10, arg0);
+    __osContGetInitData(&connectedMask, statusOut);
 }

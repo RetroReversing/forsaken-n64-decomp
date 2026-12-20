@@ -61,8 +61,8 @@ extern s32 D_80048278;
 extern s32 D_8004827C;
 extern s32 D_800482A0;
 extern s32 D_8007B1B0;
-extern s32 D_8007B1B4;
-extern f32 D_8007B1B8;
+extern s32 sfxFadeState;
+extern f32 sfxFadeLevel;
 extern s32 data_8007B1C0;
 extern s32 D_8007B1C0;
 extern s32 D_80089FE8;
@@ -249,14 +249,14 @@ void func_80006BC0(void) {
         var_a0 += 0x18;
     } while (__repair_inline(0x10, var_s5)); } while (0); } while (0);
     D_800233B0 = 0;
-    D_8007B1B4 = 0;
+    sfxFadeState = 0;
     sndRequest.m0 = 0;
     sndRequest.m8 = 0x100;
     sndRequest.mC = -1;
     sndRequest.m10 = 5;
     sndRequest.m4 = 0;
     D_80000820_value = gAudioUnityGainF32; p80046720 = D_80046720; do {
-        D_8007B1B8 = D_80000820_value;
+        sfxFadeLevel = D_80000820_value;
         func_800089D4(p80046720, 0x6D60, 4);
     } while (0);
     func_800089D4(D_80046724, 0x4E20, 4);
