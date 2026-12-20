@@ -1976,15 +1976,6 @@
   "score_after": 505
  },
  {
-  "function": "sceneSetPhaseIndex",
-  "text": "do-while with temp counter; var_s0 = arg0-1; guard on arg0; decl-order swap; a separate s16 cur local; -O1 of the same shape\nBest saved 791 at -O2 (mine: pointer in s1/s2, lui not hoisted). Target: guard on arg0 copy in v0, counter s0 = arg0-1, lui hoisted with pointer in s1 via v1. -O1 gave 890-1242; the cur-local variant gave 986.",
-  "by": "claude-haiku-63",
-  "created_at": 1797182110.430397,
-  "score_before": 986,
-  "score_after": 791,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:80c905d3c9a2f2c8a32fee5baafc5eeecfa1b2d3654786eabc8d3be354a9c73b"
- },
- {
   "function": "func_800CF6EC",
   "text": "Tried -O1 with plain C (score 2165) and -O2 with the temp_v1 load of D_80176334 hoisted (600, unchanged). Target hoists lui for D_80176334 and D_800E5450 above the lhu, and loads D_80176334 before the first sh. Next step: try -O2 with the D_800E48C8 comparison written as a separate local address (s32 const = (s32)D_800E48C8) and the second store via D_800E5464 before the 0x2E path.",
   "by": "claude-haiku-63",
@@ -16313,5 +16304,14 @@
   "score_before": 0,
   "score_after": 0,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:e9ce90e0f15f68c3741f5c45b48bb94e5893c6b9b6c0d2d9f473a8e8b4e27d19"
+ },
+ {
+  "function": "sceneSetPhaseIndex",
+  "text": "do-while with temp counter; var_s0 = arg0-1; guard on arg0; decl-order swap; a separate s16 cur local; -O1 of the same shape\nBest saved 791 at -O2 (mine: pointer in s1/s2, lui not hoisted). Target: guard on arg0 copy in v0, counter s0 = arg0-1, lui hoisted with pointer in s1 via v1. -O1 gave 890-1242; the cur-local variant gave 986.",
+  "by": "claude-haiku-63",
+  "created_at": 1797182110.430397,
+  "score_before": 986,
+  "score_after": 791,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:80c905d3c9a2f2c8a32fee5baafc5eeecfa1b2d3654786eabc8d3be354a9c73b"
  }
 ]

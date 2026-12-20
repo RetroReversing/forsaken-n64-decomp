@@ -1,13 +1,13 @@
 s16 menuNextEnabledEntry(s16);
 extern s16 gPhaseIndex;
 
-void sceneSetPhaseIndex(s32 arg0) {
-    s32 n = arg0;
+/* Resets gPhaseIndex to 0, then advances it steps times through the enabled menu entries. */ void sceneSetPhaseIndex(s32 steps) {
+    s32 remaining = steps;
     gPhaseIndex = 0;
-    n -= 1;
-    if (arg0 != 0) {
+    remaining -= 1;
+    if (steps != 0) {
         do {
             gPhaseIndex = menuNextEnabledEntry(gPhaseIndex);
-        } while (n-- != 0);
+        } while (remaining-- != 0);
     }
 }

@@ -30596,12 +30596,12 @@
     "platform": "n64",
     "rom_sha1": "7c670b224acfa960df902c866febb679806cb3fb"
    },
-   "symbols_sha256": "cbd40d945229db870e9a3b018d30383d6c2f61f6840ea0fc4eaa175a3e42dbd1",
-   "recorded_at": 1797267716.085994,
-   "attempt_id": 382252097198,
-   "source_sha256": "373353bbab6bdb7ff04fe6d5a99fbc9f22561d7bcee1944003d60a1ea15ff774",
-   "header_sha256": "ef50537ec77316eb192f158f3d32bf754164d7075a43c62f8fe0b366d851fff3",
-   "context_version": 1,
+   "symbols_sha256": "8ddf0def75734ae50663da10c2d306b483f314ba6064db2f41add75bf63297c0",
+   "recorded_at": 1797793538.743405,
+   "attempt_id": 382252099355,
+   "source_sha256": "f25464f60bce7dc1263e85e3638c428fb8306698a2ffc583c2f12b291cea8b48",
+   "header_sha256": "cf2bb7e9a177b70e11bb7a64aa872d3a35df3372b69c60d17d346f8a4fa4410f",
+   "context_version": 111,
    "compiler": {
     "toolchain": "sn-n64-272-0004",
     "flags": [
@@ -30637,7 +30637,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -30646,33 +30646,9 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Library/Application Support/decompnet/toolchains/mcp-gateway/decomp-mcp-gateway",
-     "sn64",
-     "--cc",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0004/cc1n64.exe",
-     "--cpp",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0004/cppn64.exe",
-     "--assembler",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0004/asn64.exe",
-     "--converter",
-     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
-     "--runner",
-     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
-     "{src}",
-     "{obj}",
-     "{include}",
-     "-G0",
-     "-mips3",
-     "-O2",
-     "-mgas",
-     "-meb",
-     "-mhard-float"
-    ],
-    "language": "c",
     "context_unit": "",
     "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
-    "context_sha256": "ef50537ec77316eb192f158f3d32bf754164d7075a43c62f8fe0b366d851fff3"
+    "context_sha256": "cf2bb7e9a177b70e11bb7a64aa872d3a35df3372b69c60d17d346f8a4fa4410f"
    },
    "target_sha256": "1dc2c2128efe11f272085b2515c87c21bc726660d30e7d452ff5f5f295172660",
    "relocations_sha256": "9305e2265b58467942c1b7e30301006796afb8fc6d0784631b450f30a5574f6a",
@@ -34823,7 +34799,8 @@
   "34272fcd966aa17f3b234b16952d45198f71f355da14e20df2ad3924396f144b": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\ns32 func_800D1954(s32 arg0) {\n    return (arg0 & ~0xF) + 0x10;\n}\n",
   "0a57b0a3fe3a4947033689e69bb4c2927f916e15ece21fb0248442b343c15efe": "u32 viGetCurrentLine(void);\nextern char D_8038F828[];\nextern char D_803B5028[];\n\n/* Paints a 2-pixel span of 16-bit 5551 colour (r 0-31, g 0-31, b 0-255) on the framebuffer row for the current VI scanline, in both buffers; the row cycles through 240 lines. */ void videoPaintRasterLine(u32 r, u32 g, u32 b) {\n    char *bufB;\n    char *bufA;\n    u32 rowOffset;\n    u32 row;\n    u32 px;\n    s16 pixel;\n    u32 rgbBits;\n\n    row = viGetCurrentLine() >> 1;\n    px = row * 4;\n    if (row >= 0xF0U) {\n        do {\n            row -= 0xF0;\n        } while (row >= 0xF0U);\n        px = row * 4;\n    }\n    rowOffset = (px + row) << 7;\n    bufA = rowOffset + D_8038F828;\n    bufB = rowOffset + D_803B5028;\n    rgbBits = ((r << 8) & 0xF800) | ((g * 8) & 0x7C0);\n    pixel = (((b >> 2) & 0x3E) | rgbBits) | 1;\n    for (px = 0; (px & 0xFFFF) < 2U; px++) {\n        *(s16 *)bufA = pixel;\n        bufA += 2;\n        *(s16 *)bufB = pixel;\n        bufB += 2;\n    }\n}\n",
   "8a07a2551677bc921471c3753218499d8ae03a493c44609342e86b1c54b57d11": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid osCreateMesgQueue(void *, s32, s32); /* matched callee */\nvoid osStartThread(void *); /* matched callee */\nM2C_UNK osCreateThread(M2C_UNK *, M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK *, s32); /* extern */\nextern M2C_UNK gCrashThread;\nextern M2C_UNK gCrashThreadStack;\nextern M2C_UNK gCrashMsgQueue;\nextern M2C_UNK gCrashMsgBuf;\nextern M2C_UNK crashHandlerThread;\n\n/* Creates the crash handler's message queue and thread (priority 50) and starts it. */ void createCrashHandlerThread(void) {\n    osCreateMesgQueue(&gCrashMsgQueue, (s32) &gCrashMsgBuf, 1);\n    osCreateThread(&gCrashThread, 7, &crashHandlerThread, 0, &gCrashThreadStack, 0x32);\n    osStartThread(&gCrashThread);\n}\n",
-  "cd18c291aad82d4635228a482cd2e71da4744c6acce7ef282046a59c89224e2e": "typedef u64 OSTime;\ntypedef struct OSTimer_s OSTimer;\nextern u32 __osDisableInt(void);\nextern void __osRestoreInt(u32);\nextern u32 osGetCount(void);\nextern void __osSetCompare(u32);\nextern u32 __osLastCount;\n\n/* Schedules the next timer interrupt: the compare value is the current count plus interval.\n * Interrupts are masked while the compare register is written. */\nvoid __osSetTimerIntr(OSTime interval)\n{\n    OSTime newCompare;\n    u32 savedMask;\n\n    savedMask = __osDisableInt();\n    __osLastCount = osGetCount();\n    newCompare = __osLastCount + interval;\n    __osSetCompare(newCompare);\n    __osRestoreInt(savedMask);\n}"
+  "cd18c291aad82d4635228a482cd2e71da4744c6acce7ef282046a59c89224e2e": "typedef u64 OSTime;\ntypedef struct OSTimer_s OSTimer;\nextern u32 __osDisableInt(void);\nextern void __osRestoreInt(u32);\nextern u32 osGetCount(void);\nextern void __osSetCompare(u32);\nextern u32 __osLastCount;\n\n/* Schedules the next timer interrupt: the compare value is the current count plus interval.\n * Interrupts are masked while the compare register is written. */\nvoid __osSetTimerIntr(OSTime interval)\n{\n    OSTime newCompare;\n    u32 savedMask;\n\n    savedMask = __osDisableInt();\n    __osLastCount = osGetCount();\n    newCompare = __osLastCount + interval;\n    __osSetCompare(newCompare);\n    __osRestoreInt(savedMask);\n}",
+  "f25464f60bce7dc1263e85e3638c428fb8306698a2ffc583c2f12b291cea8b48": "s16 menuNextEnabledEntry(s16);\nextern s16 gPhaseIndex;\n\n/* Resets gPhaseIndex to 0, then advances it steps times through the enabled menu entries. */ void sceneSetPhaseIndex(s32 steps) {\n    s32 remaining = steps;\n    gPhaseIndex = 0;\n    remaining -= 1;\n    if (steps != 0) {\n        do {\n            gPhaseIndex = menuNextEnabledEntry(gPhaseIndex);\n        } while (remaining-- != 0);\n    }\n}\n"
  },
  "headers": {
   "ef50537ec77316eb192f158f3d32bf754164d7075a43c62f8fe0b366d851fff3": "/* context.h for Forsaken: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
