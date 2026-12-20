@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 u32 guRandom(void); /* matched callee */
 M2C_UNK sndPostRequest();        /* extern */
-M2C_UNK func_800082C0();                            /* extern */
+M2C_UNK sndStopAndResetLevel();                            /* extern */
 extern volatile s16 gPhase;
 extern s16 gPhaseArg;
 extern s16 gPhaseIndex;
@@ -94,7 +94,7 @@ s32 func_80002064(void) {
 block_4:
             gPhaseIndex = var_v0_2;
             D_8002209A = 0xA;
-            func_800082C0();
+            sndStopAndResetLevel();
             sndPostRequest(2, 0x100);
             return 0;
         case 2:
@@ -111,7 +111,7 @@ block_4:
             D_8004010E = 0;
             gPhaseIndex = 3;
             D_8002209A = 0xA;
-            func_800082C0();
+            sndStopAndResetLevel();
             sndPostRequest(2, 0x100);
             D_800220B0 = 4;
             return 1;

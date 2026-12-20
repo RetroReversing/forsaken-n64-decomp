@@ -22,7 +22,7 @@ extern int D_800233B8;
 extern int D_800233BC;
 extern unsigned int D_800233C0;
 extern float D_800233F8;
-extern float D_800233FC;
+extern float sndMasterLevel;
 extern char D_80028E10[];
 extern char spTaskQueue[];
 extern char D_80046568[];
@@ -64,9 +64,9 @@ void func_800065D8(void) {
             *(float *)(D_800220C4 + 4) = D_800220BC;
             *(float *)(D_800220C4 + 8) = D_800220C0_value;
             *(float *)(D_800220C4 + 0xC) = D_800233F8;
-            *(float *)(D_800220C4 + 0x10) = D_800233FC;
+            *(float *)(D_800220C4 + 0x10) = sndMasterLevel;
             *(int *)(D_800220C4 + 0x14) = 0x0C0DFACE;
-            func_8000BD88(3, &D_800233F8, &D_800233FC, 0x0C0DFACE);
+            func_8000BD88(3, &D_800233F8, &sndMasterLevel, 0x0C0DFACE);
             continue;
         case 0:
             spTaskFinish(*(void **)sum_arm);

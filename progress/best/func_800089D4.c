@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 * func_800087B4();
+s32 * threadNodeAlloc();
 u32 checksumBytes();
 s32 debugPrintf();
 s32 checkThreadStacks();
@@ -40,7 +40,7 @@ void func_800089D4(s32 arg0, u32 arg1, s32 arg2) {
                 var_s1 = M2C_FIELD(var_s1, s32 **, 0x10);
             } while (M2C_FIELD(var_s1, s32 *, 0x10) != 0);
         }
-        temp_v0 = func_800087B4();
+        temp_v0 = threadNodeAlloc();
         M2C_FIELD(temp_v0, s32 *, 0) = arg0;
         M2C_FIELD(temp_v0, s32 *, 4) = 1;
         M2C_FIELD(temp_v0, u32 *, 8) = arg1;

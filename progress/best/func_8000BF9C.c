@@ -5,9 +5,9 @@ void func_800C8418(void *, void *, s32, s32, s32, s32, s32, s32);
 void sfxStart(s32, s32, f32);
 extern u8 D_80001170[];
 extern u8 D_80001174[];
-extern u16 D_80028910[];
+extern u16 voiceRecords[];
 extern s32 D_80028A10;
-extern u8 D_8008ED60[];
+extern u8 voiceSlotMap[];
 extern u8 *D_8008ED70;
 extern u8 D_800D84A8[];
 
@@ -39,7 +39,7 @@ void func_8000BF9C(void) {
                           (s32) guRandom() % 128 + 0x7F, (s32) guRandom() % 128 + 0x7F,
                           (s32) guRandom() % 128 + 0x7F, 0xFF);
             var_s3 = D_80001174;
-            if (D_8008ED60[*(s32 *)(D_8008ED70 + 4)] == 0x11)
+            if (voiceSlotMap[*(s32 *)(D_8008ED70 + 4)] == 0x11)
             {
                 var_s3 = D_80001170;
             }
@@ -51,7 +51,7 @@ void func_8000BF9C(void) {
     }
     var_s1 = 0;
     temp_s2 = temp_s7 & 0xFFFF;
-    var_s0 = (u8 *) D_80028910;
+    var_s0 = (u8 *) voiceRecords;
     loop_0: {
         if (temp_s2 != 0)
         {
@@ -62,7 +62,7 @@ void func_8000BF9C(void) {
                 if (*(u16 *)((*(u16 *)(var_s0 + 0xC) * 2) + *(s32 *)var_s0) == 0xFFFF)
                 {
                     sfxStart(0x68, 0, 1.0f);
-                    temp_v1_5 = var_s1 + D_8008ED60;
+                    temp_v1_5 = var_s1 + voiceSlotMap;
                     *(u16 *)(var_s0 + 0xC) = 0;
                     if (*temp_v1_5 == 0x12)
                     {

@@ -5,23 +5,23 @@
 /* identical to func_800381F8 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80032230 (matched), with its names changed by decompdecomp */
 /* identical to readVarLen (matched), with its names changed by decompdecomp */
-int readVarLen(void *arg0) {
-    u8 *temp_v0;
-    u8 *temp_v1_2;
-    u8 temp_v1;
-    int var_a0;
+/* Reads a MIDI-style variable-length quantity from the sequence's read pointer (+0x08), advancing it past the bytes used. */ int readVarLen(void *seq) {
+    u8 *readPtr;
+    u8 *nextPtr;
+    u8 byte;
+    int value;
 
-    temp_v0 = *(u8 **)((s8 *)arg0 + 8);
-    *(u8 **)((s8 *)arg0 + 8) = temp_v0 + 1;
-    var_a0 = *temp_v0;
-    if (var_a0 & 0x80) {
-        var_a0 &= 0x7F;
+    readPtr = *(u8 **)((s8 *)seq + 8);
+    *(u8 **)((s8 *)seq + 8) = readPtr + 1;
+    value = *readPtr;
+    if (value & 0x80) {
+        value &= 0x7F;
         do {
-            temp_v1_2 = *(u8 **)((s8 *)arg0 + 8);
-            *(u8 **)((s8 *)arg0 + 8) = temp_v1_2 + 1;
-            temp_v1 = *temp_v1_2;
-            var_a0 = (var_a0 << 7) + (temp_v1 & 0x7F);
-        } while (temp_v1 & 0x80);
+            nextPtr = *(u8 **)((s8 *)seq + 8);
+            *(u8 **)((s8 *)seq + 8) = nextPtr + 1;
+            byte = *nextPtr;
+            value = (value << 7) + (byte & 0x7F);
+        } while (byte & 0x80);
     }
-    return var_a0;
+    return value;
 }

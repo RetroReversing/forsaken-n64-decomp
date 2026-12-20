@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 extern u8 D_800220AC;
 extern u8 slotStates[];
-extern u16 D_80040158;
+extern u16 gSlotCountdown;
 extern u16 slotCounter;
 extern M2C_UNK slotTable;
 
@@ -31,7 +31,7 @@ char *__repair_addr;
     seq = slotCounter + 1;
     slotCounter = seq;
     if (D_800220AC != 0) {
-        D_80040158 += 1;
+        gSlotCountdown += 1;
     }
 __base_D_800DC724 = &slotTable;
     __repair_addr = (char *)((((s16) seq * 3) + __base_D_800DC724));

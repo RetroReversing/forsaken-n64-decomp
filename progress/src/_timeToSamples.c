@@ -26,9 +26,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern f64 D_80001700;
-extern f64 D_80001708;
+extern f64 gMicrosecondsPerSecond;
+extern f64 gTimeRoundingBias;
 
 s32 _timeToSamples(void *arg0, s32 arg1) {
-    return (s32) (f32) (((f64) ((f32) arg1 * (f32) M2C_FIELD(arg0, s32 *, 0x44)) / D_80001700) + D_80001708) & ~0xF;
+    return (s32) (f32) (((f64) ((f32) arg1 * (f32) M2C_FIELD(arg0, s32 *, 0x44)) / gMicrosecondsPerSecond) + gTimeRoundingBias) & ~0xF;
 }

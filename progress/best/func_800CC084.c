@@ -20,7 +20,7 @@ M2C_UNK resolveRefTable(s32, M2C_UNK);                /* extern */
 extern u16 gPhaseIndex;
 extern M2C_UNK *pfsErrorMsg;
 extern u8 slotStates[];
-extern s16 D_80040158;
+extern s16 gSlotCountdown;
 extern s16 slotCounter;
 extern M2C_UNK D_800B9468;
 extern u8 gMenuItemStateTable[];
@@ -42,7 +42,7 @@ char *__repair_addr;
   arg0 = arg0_in;
   arg0_in = 0;
   __base_D_800DC6E8 = gMenuItemStateTable;
-  temp_t3 = D_80040158;
+  temp_t3 = gSlotCountdown;
   temp_t3 *= 2;
   {
     u8 *__fence___base_D_800DC6E8;
@@ -71,7 +71,7 @@ char *__repair_addr;
           {
             slotCounter = var_v0;
           }
-          D_80040158 = (u16) D_80040158 - 1;
+          gSlotCountdown = (u16) gSlotCountdown - 1;
         }
         break;
         case 0xc000:
@@ -88,7 +88,7 @@ char *__repair_addr;
             }
           }
           while (0);
-          D_80040158 = (u16) D_80040158 + 1;
+          gSlotCountdown = (u16) gSlotCountdown + 1;
         }
         break;
         case 0x400:
@@ -104,22 +104,22 @@ char *__repair_addr;
         break;
       }
       __base_D_800DC724 = &slotTable;
-      if ((slotStates[*(s32 *)((D_80040158 * 4) + ((slotCounter * 3) + (u8 *)__base_D_800DC724))] == 0) && (arg3 & 0xFF))
+      if ((slotStates[*(s32 *)((gSlotCountdown * 4) + ((slotCounter * 3) + (u8 *)__base_D_800DC724))] == 0) && (arg3 & 0xFF))
       {
-        D_80040158 = D_80040158;
+        gSlotCountdown = gSlotCountdown;
         do {
         slotCounter = slotCounter;
     } while (0);
       }
       else
       {
-        temp_s2 = *(s32 *)((D_80040158 * 4) + ((slotCounter * 0xC) + (u8 *)__base_D_800DC724));
+        temp_s2 = *(s32 *)((gSlotCountdown * 4) + ((slotCounter * 0xC) + (u8 *)__base_D_800DC724));
         if (arg2 & 0xFF)
         {
-          resolveRefTable(*(s32 *)((D_800DD484[*(s32 *)((D_80040158 * 4) + ((slotCounter * 0xC) + (u8 *)__base_D_800DC724))] * 8) + (u8 *)&D_800E54C0), 1);
+          resolveRefTable(*(s32 *)((D_800DD484[*(s32 *)((gSlotCountdown * 4) + ((slotCounter * 0xC) + (u8 *)__base_D_800DC724))] * 8) + (u8 *)&D_800E54C0), 1);
           resolveRefTable(*(s32 *)((D_800DD484[temp_s2] * 8) + (u8 *)&D_800E54C0), 0);
         }
-__repair_addr = (char *)(((char *)(((D_80040158 * 4) + (((slotCounter + (slotCounter << 1)) << 2) + (u8 *)__base_D_800DC724)))));
+__repair_addr = (char *)(((char *)(((gSlotCountdown * 4) + (((slotCounter + (slotCounter << 1)) << 2) + (u8 *)__base_D_800DC724)))));
 
         gPhaseIndex = M2C_FIELD(__repair_addr, u16 *, 2);
       }

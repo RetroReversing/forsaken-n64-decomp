@@ -17,7 +17,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s16 read16();
-s32 read32();
+s32 readBigEndian32();
 extern f64 D_80001670;
 
 /* Initializes an ALSeq from a Standard MIDI File in memory: checks the MThd header, reads the format and PPQN division, and positions the cursor at the first MTrk chunk. */ void alSeqNew(void *seq, s32 data, s32 length) {
@@ -28,15 +28,15 @@ extern f64 D_80001670;
     M2C_FIELD(seq, s16 *, 0x1A) = 0;
     M2C_FIELD(seq, s32 *, 0xC) = 0;
     M2C_FIELD(seq, s32 *, 8) = data;
-    if (read32() == 0x4D546864) {
-        read32(seq);
+    if (readBigEndian32() == 0x4D546864) {
+        readBigEndian32(seq);
         if (((read16(seq) << 0x10) == 0) && (read16(seq) == 1)) {
             division = read16(seq);
             M2C_FIELD(seq, s16 *, 0x18) = division;
             if (!(division & 0x8000)) {
                 M2C_FIELD(seq, f32 *, 0x14) = (f32) (D_80001670 / (f64) (f32) division);
-                if (read32(seq) == 0x4D54726B) {
-                    read32(seq);
+                if (readBigEndian32(seq) == 0x4D54726B) {
+                    readBigEndian32(seq);
                     M2C_FIELD(seq, s32 *, 4) = (s32) M2C_FIELD(seq, s32 *, 8);
                 }
             }

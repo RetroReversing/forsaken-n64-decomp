@@ -1,4 +1,4 @@
-void func_800073D8(f32);
+void sndSetMasterLevel(f32);
 void func_8000778C(f32);
 s32 sprintf(s32, s32 *, s32, f64);
 extern s32 D_800220B4;
@@ -25,6 +25,6 @@ extern char gNameValueFmtAlt[];
     sprintf(*(s32 *)(rowTable + labelOffset + 0x6C), gNameValueFmtAlt, *(s32 *)(gLivesLabelByLanguage + labelOffset), (f64) *(f32 *)(*(s32 *)(rowTable + 0x98) + 4));
     volumeScale = 0.009f;
     func_8000778C(*(f32 *)(*(s32 *)(rowTable + 0x30) + 4) * volumeScale);
-    func_800073D8(*(f32 *)(*(s32 *)(rowTable + 0x64) + 4) * volumeScale);
+    sndSetMasterLevel(*(f32 *)(*(s32 *)(rowTable + 0x64) + 4) * volumeScale);
     D_8004013E = (s16) *(f32 *)(*(s32 *)(rowTable + 0x98) + 4);
 }

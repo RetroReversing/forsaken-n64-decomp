@@ -3,23 +3,23 @@
 /* identical to __lookupVoice in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80043510 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __lookupVoice in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
-void *__lookupVoice(u8 *arg0, s32 arg1, s32 arg2) {
-    u8 *v;
+/* Walks the player's voice list and returns the first voice matching channel and key that is not in state 3 or 4, or NULL if none. */ void *__lookupVoice(u8 *player, s32 channel, s32 key) {
+    u8 *voice;
 
-    v = *(u8 **)(arg0 + 0x64);
-    if (v == 0) {
+    voice = *(u8 **)(player + 0x64);
+    if (voice == 0) {
         return 0;
     }
-    arg1 &= 0xFF;
-    arg2 &= 0xFF;
+    channel &= 0xFF;
+    key &= 0xFF;
     while (1) {
-        if (v[0x32] == arg1 && v[0x31] == arg2) {
-            if (!((u32)(v[0x35] - 3) < 2)) {
-                return v;
+        if (voice[0x32] == channel && voice[0x31] == key) {
+            if (!((u32)(voice[0x35] - 3) < 2)) {
+                return voice;
             }
         }
-        v = *(u8 **)v;
-        if (v == 0) {
+        voice = *(u8 **)voice;
+        if (voice == 0) {
             return 0;
         }
     }

@@ -7,12 +7,12 @@ extern s32 D_800220B4;
 extern f32 D_800220BC;
 extern f32 D_800220C0;
 extern f32 D_800233F8;
-extern f32 D_800233FC;
+extern f32 sndMasterLevel;
 extern u8 slotStates;
 extern s16 D_8004010E;
 extern s32 D_8004013C;
 extern s16 D_80040150;
-extern u16 D_80040158;
+extern u16 gSlotCountdown;
 extern u16 slotCounter;
 extern s16 D_80040178;
 extern s32 gSceneMenuRecord;
@@ -59,8 +59,8 @@ void func_800CFDC4(void) {
                 D_800220C0 = *(f32 *)(sp28 + 0x28);
                 D_800220BC = *(f32 *)(sp28 + 0x2C); } while (0);
                 D_800233F8 = *(f32 *)(sp28 + 0x30);
-                D_800233FC = *(f32 *)(sp28 + 0x34);
-                D_80040158 = *(u16 *)(sp28 + 0x38); } while (0);
+                sndMasterLevel = *(f32 *)(sp28 + 0x34);
+                gSlotCountdown = *(u16 *)(sp28 + 0x38); } while (0);
                 slotCounter = *(u16 *)(sp28 + 0x3A);
                 {
                   __typeof__(((*(s32 *)(sp28 + 0x3C) & ~0x13BF) | 0x40) + 0) callArg1 = (*(s32 *)(sp28 + 0x3C) & ~0x13BF) | 0x40;

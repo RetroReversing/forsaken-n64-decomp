@@ -31,7 +31,7 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
 #define gRawWords(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = (a); _g->words.w1 = (b); }
 #endif
 extern Gfx *D_8004011C;
-extern s16 D_80040158;
+extern s16 gSlotCountdown;
 extern s16 slotCounter;
 extern M2C_UNK slotTable;
 extern f32 gMenuCellScale;
@@ -72,7 +72,7 @@ char *__repair_addr;
   arg0 = arg0_in;
   do { do { arg0_in = 0; } while (0); } while (0);
 
-    temp_s4 = D_80040158;
+    temp_s4 = gSlotCountdown;
     temp_s5 = slotCounter;
     temp_s6 = gPhaseIndex;
     if ((func_800CC084(1, arg1, 0, 0) != 0) || (arg0 == 0))
@@ -89,7 +89,7 @@ char *__repair_addr;
             if (temp_v1_2 != 1) {
                 if (!((temp_v1_2 == 0) || (temp_v1_2 != 2)))
                 {
-                    do { arg0 = temp_t3 + D_80040158; } while (0);
+                    do { arg0 = temp_t3 + gSlotCountdown; } while (0);
                     var_v1 = arg0 + &gMenuCellFadeLevels;
                     gRawWords(D_8004011C++, 0xBC00200A, 0x23232300);
                     gDPSetCombine(D_8004011C++, 0x327e64, -0x805);
@@ -104,7 +104,7 @@ char *__repair_addr;
                 }
                 else
                 {
-                    temp2 = (temp_t3 + D_80040158);
+                    temp2 = (temp_t3 + gSlotCountdown);
                     var_v1 = temp2 + &gMenuCellFadeLevels;
                     gDPSetCombine(D_8004011C++, 0x327e64, -0x805);
                     gRawWords(D_8004011C++, 0xBC00200A, 0);
@@ -122,7 +122,7 @@ char *__repair_addr;
                     }
                 }
             } else {
-                do { arg0 = ((M2C_UNK *)((s8 *)&gMenuCellFadeLevels + D_80040158)); } while (0); var_v1 = temp_t3 + arg0;
+                do { arg0 = ((M2C_UNK *)((s8 *)&gMenuCellFadeLevels + gSlotCountdown)); } while (0); var_v1 = temp_t3 + arg0;
                 gDPSetCombine(D_8004011C++, 0x123224, 0xFF67CFE7);
                 gRawWords(D_8004011C++, 0xBC00200A, 0x64646400);
                 gRawWords(D_8004011C++, 0xBC00240A, 0x64646400);
@@ -138,16 +138,16 @@ block_12:
                     *var_v1 = var_v0;
                 }
             }
-            var_s0 = *(s32 *)((slotCounter + (slotCounter << 1)) + &gMenuCellFadeLevels + D_80040158);
+            var_s0 = *(s32 *)((slotCounter + (slotCounter << 1)) + &gMenuCellFadeLevels + gSlotCountdown);
         }
         do { do { do { gRawWords(D_8004011C++, 0xFA000000, var_s0 | ~0xFF);
-__repair_addr = (char *)((D_80040158 * 4) + ((((slotCounter * 3) << 2)) + &slotTable));
+__repair_addr = (char *)((gSlotCountdown * 4) + ((((slotCounter * 3) << 2)) + &slotTable));
 
-        func_800C5B4C(arg1, gMenuGridBaseX + ((f32) D_80040158 * gMenuCellColumnStep), gMenuCellFixedCoord, (gMenuCarouselBaseOffset + ((f32) slotCounter * gMenuAnglePerSlot)) - arg2, (s32) *(*(s32 *)(__repair_addr) + D_800DD484), 0, gMenuCellScale); } while (0); } while (0); } while (0);
-        *(s8 *)((slotCounter * 3) + &gMenuCellFadeLevels + D_80040158) = var_s0;
+        func_800C5B4C(arg1, gMenuGridBaseX + ((f32) gSlotCountdown * gMenuCellColumnStep), gMenuCellFixedCoord, (gMenuCarouselBaseOffset + ((f32) slotCounter * gMenuAnglePerSlot)) - arg2, (s32) *(*(s32 *)(__repair_addr) + D_800DD484), 0, gMenuCellScale); } while (0); } while (0); } while (0);
+        *(s8 *)((slotCounter * 3) + &gMenuCellFadeLevels + gSlotCountdown) = var_s0;
         __base_D_800DD4A4 = D_800DD4A4;
-        *(s8 *)((slotCounter * 3) + __base_D_800DD4A4 + D_80040158) = 1;
-        D_80040158 = temp_s4;
+        *(s8 *)((slotCounter * 3) + __base_D_800DD4A4 + gSlotCountdown) = 1;
+        gSlotCountdown = temp_s4;
         slotCounter = temp_s5;
         gPhaseIndex = temp_s6;
     }

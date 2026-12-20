@@ -5,7 +5,7 @@ extern u16 gPhaseIndex;
 extern s32 gPhaseFlags;
 extern s32 D_800220B4;
 extern u8 slotStates[];
-extern s16 D_80040158;
+extern s16 gSlotCountdown;
 extern s16 slotCounter;
 extern char gMissionTitleFmt[];
 extern char gMissionTitleFmtAlt[];
@@ -52,7 +52,7 @@ void func_800CC32C(void) {
   gPhaseFlags |= 0x2000;
   __base_D_800DC724 = slotTable;
   temp = __base_D_800DC724 + slotCounter * 12;
-  gPhaseIndex = *(u16 *)(((char *)((temp + D_80040158 * 4) + 2)));
+  gPhaseIndex = *(u16 *)(((char *)((temp + gSlotCountdown * 4) + 2)));
   for (i = 0; i < 30; i++)
   {
     resolveRefTable(D_800E54C0[D_800DD484[i]].f0, 1, D_800DD4A4);

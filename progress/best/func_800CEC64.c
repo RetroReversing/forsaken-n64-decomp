@@ -1,7 +1,7 @@
 s32 sprintf(s32, s32 *, s32, f64);
 extern s32 D_800220B4;
 extern f32 D_800233F8;
-extern f32 D_800233FC;
+extern f32 sndMasterLevel;
 extern s16 D_8004013E;
 extern f32 D_800C0520;
 extern char gOptionRowTable[];
@@ -18,7 +18,7 @@ s32 __repair_phase_temp;
 
     do { do { base = gOptionRowTable; } while (0); } while (0);
     t1 = D_800233F8 * 111.111115f;
-    t2 = D_800233FC * 111.111115f;
+    t2 = sndMasterLevel * 111.111115f;
     *(f32 *)(*(char **)(base + 0x30) + 4) = t1;
     *(f32 *)(*(char **)(base + 0x64) + 4) = t2;
     *(f32 *)(*(char **)(base + 0x98) + 4) = (f32) D_8004013E;

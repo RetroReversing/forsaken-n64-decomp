@@ -35,7 +35,7 @@ extern s32 D_800220B4;
 extern s32 D_800287B8;
 extern u8 slotStates[];
 extern M2C_UNK D_80040128;
-extern s16 D_80040158;
+extern s16 gSlotCountdown;
 extern s16 slotCounter;
 extern u8 D_8008E70B;
 extern u16 D_8008ED48;
@@ -325,7 +325,7 @@ __repair_addr = (char *)((&D_800E54C0 + 0x24));
             *var_a0_2 = &gSceneMenuRecord;
             if (staged_field_global0 != 0) {
                 var_a0_2 = &gMenuItemStateTable;
-                if (!(*(s32 *)((D_80040158 * 2) + (((slotCounter + (slotCounter << 1)) << 1) + &gMenuItemStateTable)) & 0x100)) {
+                if (!(*(s32 *)((gSlotCountdown * 2) + (((slotCounter + (slotCounter << 1)) << 1) + &gMenuItemStateTable)) & 0x100)) {
                     var_v0 = temp_a1_2 + 3;
                     if (gPhaseIndex == 8) {
                         u16 var_v0_a1;
@@ -347,7 +347,7 @@ block_22:
             if (temp_v0_6 != NULL) {
                 temp_v0_6();
             }
-            temp_v0_7 = M2C_FIELD(((D_80040158 * 4) + (((slotCounter + (slotCounter << 1)) << 2) + &slotTable)), u16 *, 2);
+            temp_v0_7 = M2C_FIELD(((gSlotCountdown * 4) + (((slotCounter + (slotCounter << 1)) << 2) + &slotTable)), u16 *, 2);
             gPhaseIndex = (s16) temp_v0_7;
             temp_v1_4 = (s16) temp_v0_7 + slotStates;
             var_a0 = temp_s0_5;

@@ -12,18 +12,18 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800073D8(f32);                         /* extern */
+M2C_UNK sndSetMasterLevel(f32);                         /* extern */
 M2C_UNK sndPostRequest(M2C_UNK, M2C_UNK);            /* extern */
 extern f32 gSfxDefaultLevelF32;
-extern f32 D_800233FC;
-extern f32 D_8007B99C;
+extern f32 sndMasterLevel;
+extern f32 sndSavedLevel;
 extern volatile s32 sndRequest;
 
-void func_800082C0(void) {
-    D_8007B99C = D_800233FC;
+/* Saves the current master level, sends the sound thread a stop request (-1), waits until it takes the request, then sets the master level back to 0.75. */ void sndStopAndResetLevel(void) {
+    sndSavedLevel = sndMasterLevel;
     sndPostRequest(-1, 0x200);
     do {
 
     } while (sndRequest != 0);
-    func_800073D8(0.75f);
+    sndSetMasterLevel(0.75f);
 }

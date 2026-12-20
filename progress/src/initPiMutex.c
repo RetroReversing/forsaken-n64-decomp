@@ -30,7 +30,7 @@ extern s32 gPiMutexInited;
 extern M2C_UNK gPiMutexMsgBuf;
 extern M2C_UNK gPiMutexQueue;
 
-void func_8001F4C0(void) {
+/* Creates the PI mutex message queue and posts one token so the first caller can take the PI lock. */ void initPiMutex(void) {
     gPiMutexInited = 1;
     osCreateMesgQueue(&gPiMutexQueue, &gPiMutexMsgBuf, 1);
     osSendMesg(&gPiMutexQueue, 0, 0);

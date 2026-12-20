@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void threadStackBind(s32 *, s32); /* matched callee */
-void func_8000BEF0(void); /* matched callee */
+void initVoiceTables(void); /* matched callee */
 void osStartThread(void *); /* matched callee */
 M2C_UNK osCreateThread(M2C_UNK *, M2C_UNK, M2C_UNK *, M2C_UNK, s32 *, s32); /* extern */
 M2C_UNK osInitialize();                             /* extern */
@@ -27,7 +27,7 @@ extern f32 D_800220BC;
 extern f32 D_800220C0;
 extern void *D_800220C4;
 extern f32 D_800233F8;
-extern f32 D_800233FC;
+extern f32 sndMasterLevel;
 extern M2C_UNK D_80039D20;
 extern u8 D_80039ED0[];
 extern s32 D_8003C0C0;
@@ -38,7 +38,7 @@ extern M2C_UNK systemInitThread;
 /* Entry point: initialises libultra, sets up the heap start and dev-boot header, then creates and starts the main thread with an 8 KB stack. */ void main(void) {
     osInitialize();
     D_800B4780 = (s32) &D_8008EE7F & ~0xFF;
-    func_8000BEF0();
+    initVoiceTables();
     if ((D_8000030C == 1) && (M2C_FIELD(D_800220C4, s32 *, 0x14) == 0x0C0DFACE)) {
         M2C_FIELD(&D_80022090, u8 *, 0) = (u8) M2C_FIELD(D_800220C4, u8 *, 0);
         M2C_FIELD(&D_80022090, u8 *, 1) = (u8) M2C_FIELD(D_800220C4, u8 *, 1);
@@ -47,7 +47,7 @@ extern M2C_UNK systemInitThread;
         D_800220BC = M2C_FIELD(D_800220C4, f32 *, 4);
         D_800220C0 = M2C_FIELD(D_800220C4, f32 *, 8);
         D_800233F8 = M2C_FIELD(D_800220C4, f32 *, 0xC);
-        D_800233FC = M2C_FIELD(D_800220C4, f32 *, 0x10);
+        sndMasterLevel = M2C_FIELD(D_800220C4, f32 *, 0x10);
     } else {
         M2C_FIELD(D_800220C4, s32 *, 0x14) = 0;
     }

@@ -30,7 +30,7 @@ extern s32 siAccessInited;
 extern M2C_UNK siAccessMesgBuf;
 extern M2C_UNK siAccessMesgQ;
 
-void func_80019B50(void) {
+/* Marks SI access as initialised and sets up its one-slot message queue, seeded with one token so the first acquire succeeds. */ void siAccessMutexInit(void) {
     siAccessInited = 1;
     osCreateMesgQueue(&siAccessMesgQ, &siAccessMesgBuf, 1);
     osSendMesg(&siAccessMesgQ, 0, 0);

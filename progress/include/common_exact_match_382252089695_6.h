@@ -6948,7 +6948,7 @@ extern u8 __osPfsInodeCacheBank;
 void __osSiGetAccess(void);
 void __osSiRelAccess(void);
 int __osSiDeviceBusy(void);
-void func_80019B50(void);
+void siAccessMutexInit(void);
 
 #endif
 

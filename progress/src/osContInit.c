@@ -5,7 +5,7 @@ extern u8 contRamReadPending;
 extern OSMesg contMesgBuf;
 extern OSMesgQueue contMesgQueue;
 extern u8 __osMaxControllers;
-void func_80019B50(void);
+void siAccessMutexInit(void);
 
 /* Initializes the controller subsystem once: waits 500 ms after power-up if needed, sends a
    status request over the PIF, fills in the initial status data and sets up the reply queue.
@@ -42,7 +42,7 @@ s32 osContInit(OSMesgQueue* mq, u8* bitpattern, OSContStatus* data) {
 
     __osContGetInitData(bitpattern, data);
     contRamReadPending = CONT_CMD_REQUEST_STATUS;
-    func_80019B50();
+    siAccessMutexInit();
     osCreateMesgQueue(&contMesgQueue, &contMesgBuf, 1);
 
     return ret;

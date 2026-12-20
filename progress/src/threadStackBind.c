@@ -7,7 +7,7 @@ typedef struct Node {
 } Node;
 
 void checkThreadStacks(s32);
-Node *func_800087B4(void);
+Node *threadNodeAlloc(void);
 extern Node D_80023430[];
 
 /* Checks the thread stacks, then binds the stack to the slot's entry. If the entry is already in use, a node is appended to its list, and the stack is marked with 0xFACEFACE. */ void threadStackBind(s32 *stack, s32 slot) {
@@ -26,7 +26,7 @@ extern Node D_80023430[];
                 tail = tail->next;
             } while (tail->next != NULL);
         }
-        node = func_800087B4();
+        node = threadNodeAlloc();
         node->f4 = 0;
         node->f8 = 0;
         node->fC = 0;

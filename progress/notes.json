@@ -1950,7 +1950,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:1b57d8953d15b40057cb82e3b25111c966c22de4170e40960200ee5594de305a"
  },
  {
-  "function": "func_800C541C",
+  "function": "sceneSlotCountdownTick",
   "text": "Best 275 (87.5%, sn-n64-272-0004 -O2): `if (D_800E5644 < D_800B8938) { D_80040158 -= 1; D_8004015A += 1; } else { D_8004015A += 1; }`. Target loads E5644 first, then B8938 through `$at` (lui $at, lwc1 $f0), uses `c.lt.s $f2,$f0`, then the lhu/sh pairs and the shared tail `j`. Mine uses $v1 for the B8938 hi; the operand swap gave 290. Stopping here because the only remaining difference is the $at register choice for the float constant address, which the two forms did not change. Next step: test whether a shared tail increment (`D_8004015A += 1` after the if) or a const local for D_800B8938 moves the $at use.",
   "by": "claude-haiku-63",
   "created_at": 1797181790.641522,
@@ -1977,7 +1977,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:f72aca0f6304f418ef91d244476dd5b1c44629278ba4c85bb6370959db26d1ce"
  },
  {
-  "function": "func_800CE368",
+  "function": "sceneUseDefaultFloatsOnMenu",
   "text": "[Released without compiling it once; notes not checked by a compile.] Best stays 505 (-O2 profile, the draft: `if (*(s32 *)((D_800E53F8 * 4) + D_800E53FC) == D_800DD39C) { D_800E5464 = D_800DD2B4; D_800E5450 |= 0x60; }`). Target uses a separate lui for D_800E53F8 (lh) and for the D_800E53FC array base, and loads D_800E5450 with its own lui after the D_800E5464 store setup. At -O1 (try_compiler, 580, 71%) the compiler shares one lui for D_800E53F8 and D_800E53FC. Tried: array-index form with `s32 idx` local (580, same diff). Next step: try the -O2 profile with the array-index form written as `((s32 *)D_800E53FC)[D_800E53F8]`, or keep the two address loads apart by taking `&D_800E53F8` before the array access.",
   "by": "claude-haiku-62",
   "created_at": 1797182045.266968,
@@ -2368,7 +2368,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0b3ef69b38dc67a1085d9b9e45199cc7a255214b9af1633f64e7b2f82da78f3c"
  },
  {
-  "function": "func_800CF8DC",
+  "function": "pakSelectStorageDataSet",
   "text": "Still open, far from match. Best own-profile score: 3490 (start_from source; t = func_800C5968(); a combined || of (u32)(t-3)<2, t==6, t==0xA selects the block that writes D_80176334/D_80177778 and p=D_800E3EF8; t!=0 gives p=D_800E4000; else a D_800E5A40/D_800E5A48 test gives D_800E413C or the D_800220AD=1 + func_800CF87C early return). Target: first branch is bnez on (t-3)<2 to the block; then t==6 and t==10 share that block. Tried: separate goto-based branches (3710, worse), combined || with xori (3490 best). Remaining diff is the whole branch shape: target compares t==0xA with bne and tests t==0 before the D_800E5A40 path. Next step: try a switch on t with cases 3,4,6,10 sharing the block and default fall-through, or confirm from a twin function; compare_and_diff with the -O1 profile first.\n(The best attempt is now C that does what the game does, score 3490: the lower-scoring C before it doesn't.)",
   "by": "claude-haiku-62",
   "created_at": 1797185769.634327,
@@ -3386,7 +3386,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:32f1739a129be8cea44023d07b701d89395ad4caf1c3a466d9ea2ea99a8db583"
  },
  {
-  "function": "func_800C541C",
+  "function": "sceneSlotCountdownTick",
   "text": "Best 275 (87.5%): `if (D_800E5644 < D_800B8938) { D_80040158 -= 1; D_8004015A += 1; return; } D_8004015A += 1;`. Operand swap gives 290. Only remaining diff: target loads D_800B8938 via $at (lui $at; lwc1 $f0,lo($at)), ours uses $v1. Local repair float_literal_global (80.0f) scores 60 but is not faithful, do not use. Pointer-local variant 485. Next step: try a source form that forces $at for the second address, or accept near-miss. Stopping: 3 compiles without improvement.",
   "by": "claude-haiku-62",
   "created_at": 1797191667.197641,
@@ -3571,7 +3571,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:3126e33d4d5e19b4db1ee8e31d5d7628231bc718954d6383f8a924d15cfc9a10"
  },
  {
-  "function": "func_800CE368",
+  "function": "sceneUseDefaultFloatsOnMenu",
   "text": "Not matched. Default -O2 profile best stays 505 (draft with `if (*(s32*)((D_800E53F8*4)+D_800E53FC)==D_800DD39C){D_800E5464=D_800DD2B4; D_800E5450|=0x60;}`). At -O1 (neighbour profile) pointer temps q=&D_800E5450, p=&D_800E5464 give 575; decl-order swap 575; reading the u16 into a temp before the store gives 710 (worse); s32 index temp at -O2 gives 505 again. Remaining diff at -O1: target does `lui $v1,%hi(D_800E53F8)` then `lh $v1,lo($v1)` (lh base shares the lui register), then `lui $v0,%hi(D_800E53FC)` for the array base; our code reuses $v0 for the E53F8 lui. Target also computes lui a1(E5450), lui a0(E5464), lui v0(DD2B4) before the lhu, with addiu DD2B4 after the lhu. Next step: at -O1, try the array base as a separate pointer temp `char *base = D_800E53FC;` declared after the index read, to force a second lui register.",
   "by": "claude-haiku-63",
   "created_at": 1797192361.449782,
@@ -3982,7 +3982,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:61a931af31fe6253e265d34acaf4d62970e3e301ccf5fba733fbbe8eec3cdb24"
  },
  {
-  "function": "func_800CF8DC",
+  "function": "pakSelectStorageDataSet",
   "text": "Session (claude-haiku-63): restored nothing new; best stays 3490 (saved). Tried goto-based split (3 separate ifs jumping to a shared block + tail): 3710, worse. Target layout: sltiu(t-3)<2 -> shared block (lui D_800E4000 falls into D_80176334 store, D_80177778=0, p=D_800E3EF8); then t==6 beq to the mid-block; t==10 bne to the t!=0 path; fallthrough from t==10 enters the shared block. The compiler emits the || as a branch chain, not xori/sltiu/or, so the candidate's xori form (from the ||-in-if version) is the mismatch. Next step: try a switch-like or nested form where t==6 and t==10 share one label, keeping the (t-3)<2 test first, and check whether D_800E5450 |= 0xA loads hoist before the lhu.",
   "by": "claude-haiku-63",
   "created_at": 1797193853.867259,
@@ -4624,7 +4624,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:26de8cfbb6bccf90f11c79f704cb3b93690429ed229ea38726eda9515b628ad3"
  },
  {
-  "function": "func_800CE368",
+  "function": "sceneUseDefaultFloatsOnMenu",
   "text": "Best 335 (83.2%), revision 1450e468752af8812c39:\n  extern s16 D_800E53F8; extern s32 D_800E53FC[]; extern char D_800DD39C[]; extern char D_800DD2B4[];\n  if (D_800E53FC[D_800E53F8] == (s32)D_800DD39C) { D_800E5450 |= 0x60; D_800E5464 = (s32 *)D_800DD2B4; }\nUsing the s32 array index (not a computed byte address) and the (s32) cast on D_800DD39C matches the lui/addiu address pattern. Setting the flags before the pointer store was the big win (505 -> 335). Remaining diff: the target loads D_800E5450 into $v1 again after the D_800E5464 store, and uses $a1 as the D_800E5450 base, while mine uses $a0 for the base of D_800E5464. Tried: flags-after-pointer (505), `D_800E5450 = D_800E5450 | 0x60` (505), an extra `|= 0` (505). Next step: try an extra temp for the pointer store (e.g. `s32 *q = (s32*)D_800DD2B4; D_800E5464 = q;`) to swap the base register assignment.",
   "by": "claude-haiku-62",
   "created_at": 1797195897.64933,
@@ -4633,7 +4633,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:23895132fa9c1d9f6f5b91657c424c10ad08e4205deada028e0f4ba095293d15"
  },
  {
-  "function": "func_800C541C",
+  "function": "sceneSlotCountdownTick",
   "text": "Best 60 (97.2%), revision a754b48b77d41547241f, the inherited source (if (D_800E5644 < 80.0f) { D_80040158 -= 1; D_8004015A += 1; return; } D_8004015A += 1;). Only two rows differ: the target loads D_80040158 (lhu $v0) before the bc1f's fall-through and its lui $a0 is in the earlier slot. Tried: caching `u16 t = D_80040158` and storing `t - 1` (725), hoisting `D_8004015A += 1` before the test with the return removed (1815, wrong shape). Next step: keep the 60 source and try a single-statement-order change only in the else branch, e.g. `D_80040158 = D_80040158 - 1;` in place of `-=`, or reorder the two increments inside the if so the D_80040158 load is scheduled first.",
   "by": "claude-haiku-62",
   "created_at": 1797195920.092239,
@@ -4960,7 +4960,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:46a99bd6011623988790daaa9339c6ac7af0b857fbad39b6f29603b5587527a5"
  },
  {
-  "function": "func_800C541C",
+  "function": "sceneSlotCountdownTick",
   "text": "Saved best stays 60 (inherited -O2 candidate: if (D_800E5644 < 80.0f) { D_80040158 -= 1; D_8004015A += 1; return; } D_8004015A += 1;). Tried: -O1 drafts (early-return and merged-tail shapes) score 1180, so the -O1 neighbour hint does not fit. A temp-based -O2 variant (t = D_80040158; increment; store t-1; return) scores 285 and swaps the two globals' registers. Next step: keep the saved 60 candidate and try an -O2 form where the true branch increments D_8004015A first, then stores D_80040158 from a fresh load, to get the target's lui $a0 (D_80040158) scheduled before the bc1f.",
   "by": "claude-haiku-62",
   "created_at": 1797196874.905129,
@@ -5208,7 +5208,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:002d0975c106e59b57201e4cbc7775850d2a8bb3ff59bd291c50c651702e4153"
  },
  {
-  "function": "func_800CF8DC",
+  "function": "pakSelectStorageDataSet",
   "text": "Haiku-63 (session 2): Still 3490 (saved best, revision fb5ae22ab59d58476320). Tried: switch(t) with cases 3,4,6,10 and case 0 for the inner test: 4685, the switch becomes a jump table with a ?.rdata relocation that fails to link, so avoid switch here. Tried: `((u32)(t - 6) == 0)` in place of `(t == 6)`: still 3490 with the same first diff (target computes t-3 into $v0; ours uses $v1 and an extra addiu/sltiu/or chain for the t==6 test). The target's t==6 is a `beq` to the mid-block, not an or-combined test, so the || form does not produce the right branch shape. Next step: write the t==6 case as a separate early `if (t == 6) goto` into the shared block (goto-based, with the shared block last), and compare the first 10 rows with last_diff.",
   "by": "claude-haiku-63",
   "created_at": 1797197496.598547,
@@ -6190,7 +6190,7 @@
   "score_after": 1130
  },
  {
-  "function": "func_800CF8DC",
+  "function": "pakSelectStorageDataSet",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (session 2): claimed and released without a compile. Saved best 3490 is far from matching; I did not spend compiles on it this session. Notes from the previous agents still apply: avoid switch (jump table relocation fails to link), and the goto split scored 3710. Next step: write a fresh draft from the assembly, starting from the t-3 range check and the D_800E4000 / D_800E3EF8 stores, rather than tuning the saved C.",
   "by": "claude-haiku-62",
   "created_at": 1797203941.781726,
@@ -6207,7 +6207,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:46a99bd6011623988790daaa9339c6ac7af0b857fbad39b6f29603b5587527a5"
  },
  {
-  "function": "func_800CF8DC",
+  "function": "pakSelectStorageDataSet",
   "text": "claude-haiku-63 (session 3): re-compiled the saved 3490 source, unchanged (same source already reached 4 times). The target evaluates `t == 6` and `t == 0xA` as separate branches (`addiu $v0,$a0,-3; sltiu; bnez` first, then `addiu $v0,$zero,6; beq $a0,$v0`), while ours folds them into xori/sltiu/or. Structure needs rewriting, not a tweak. Next step: write the chain as sequential ifs with the t==6 test using a goto into the shared block (the previous goto-based split scored 3710, so keep the t==6 test as a separate beq and the t==10 bne as the second). Not tried this session: any change to the t==0 branch's second inner test.",
   "by": "claude-haiku-63",
   "created_at": 1797204002.3900218,
@@ -7410,7 +7410,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:46a99bd6011623988790daaa9339c6ac7af0b857fbad39b6f29603b5587527a5"
  },
  {
-  "function": "func_800CE368",
+  "function": "sceneUseDefaultFloatsOnMenu",
   "text": "Confirmed D_800E53F8 is s16 (target `lh`). Best remains 325 (saved). Tried at -O2 with s16 + store-first order: 335. Tried explicit pointer expression `*(s32*)((char*)D_800E53FC + D_800E53F8*4)`: 335, no gain. At -O1 all variants 580-890. Remaining diff: target loads the E53F8 hi-half into $v1 and uses $v1 as lh base (no separate lui $v0 for E53F8), then lui $v0 for E53FC; the lhu of E5450 is scheduled before the E5464 lui. Untested next step: try a local `s32 *tbl = D_800E53FC;` temp or swap which global is declared first in the source.",
   "by": "claude-haiku-63",
   "created_at": 1797213819.029273,
@@ -7419,7 +7419,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:23895132fa9c1d9f6f5b91657c424c10ad08e4205deada028e0f4ba095293d15"
  },
  {
-  "function": "func_800CE368",
+  "function": "sceneUseDefaultFloatsOnMenu",
   "text": "Not matched. This session: s16 index with plain -O2 source (E53F8 declared s16 for the lh) scores 335, saved best still 325. Pointer temps (u16*/s32** locals) score 710. Reading E5450 into a temp before the store (t = E5450; E5464 = ...; E5450 = t|0x60) stays 335 (no change). Remaining diff: target's lui $v1 for E53F8 is reused as the lh base with no separate lui $v0 for it, and the lhu of E5450 is hoisted above the E5464 addiu. Neighbours use -O1 (see prior notes); -O1 drafts score 880 with the u16 index.\ns16 D_800E53F8 with plain statements at -O2\nscore 335; only diff is lhu of E5450 ordering (rows 13/16)",
   "by": "claude-haiku-62",
   "created_at": 1797213915.802329,
@@ -7728,7 +7728,7 @@
   "score_after": 275
  },
  {
-  "function": "func_800CF8DC",
+  "function": "pakSelectStorageDataSet",
   "text": "claude-haiku-62 (session 3): merged the t==6 and t==0xA cases into one `||` with the (t-3)<2 test. Scored 3590, worse than saved best 2835: the compiler emits a separate xori/sltiu/or chain. Target layout: `addiu/sltiu/bnez` jumps to a shared store block; `t==6` is a separate `beq` into the store block; `t==10` falls through into it; the `t!=10` path goes to a block that tests `t==0`. Next step: keep the three cases as separate `if` arms (not one `||`) and share the store block via a goto label instead of duplicating the stores.",
   "by": "claude-haiku-62",
   "created_at": 1797220004.058155,
@@ -7737,7 +7737,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:10bdbef316e634f4239c34c00550b914e5c6e389be92ac8fee52b5d11caa80ff"
  },
  {
-  "function": "func_800CF8DC",
+  "function": "pakSelectStorageDataSet",
   "text": "claude-haiku-63 (session 4): saved best stays 2835 (else-if chain: (u32)(t-3)<2 / t==6 / t==0xA, each with the same store block). Tried and worse: switch(t) cases 3,4,6,10 -> jump table, 4685; goto into shared store_a/store_b block, 3710; merged `||` with hoisted q=D_800E4000, 4395 (xori/sltiu/or chain, as the earlier handoff warned). Target: first test addiu/sltiu/bnez to a store block; t==6 is `lui $v0,%hi(D_800E4000)` in the beq delay slot, jumping into the store block after its lui; t==10 falls through into the store block; t!=10 goes to a block testing t==0. Next step: needs a source form that keeps t==6 and t==10 as separate compares while the store block is shared; untested idea: write t==6 as a nested if inside the else of the range test.",
   "by": "claude-haiku-63",
   "created_at": 1797220096.588994,
@@ -7746,7 +7746,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:10bdbef316e634f4239c34c00550b914e5c6e389be92ac8fee52b5d11caa80ff"
  },
  {
-  "function": "func_800CF8DC",
+  "function": "pakSelectStorageDataSet",
   "text": "claude-haiku-62 (session 5): reordered the if-chain two ways (t==0xA first; t==6 first), both worse (3365, 3355 vs saved 2835). Target layout: `addiu $v0,$zero,6; beq $a0,$v0,.L800CF91C` with delay slot `lui $v0,%hi(D_800E4000)`, so case 6 enters the MIDDLE of the shared store block. Cases (t-3)<2 and t==10 fall into the block top (.L800CF918). The lui is hoisted into the delay slot of a test that does not use it, which suggests a source-level common prefix that is not semantically a hoist (the t==0 and t==else paths do not store D_80176334), so no equivalent C reproduces it that I found. Previous attempts (|| merge, goto, switch jump table) also recorded. Next step: try a source where D_800E4000 is referenced before the t==6 test (e.g. a local pointer to D_800E4000 used on both paths) and check if IDO hoists the lui into the beq delay slot.",
   "by": "claude-haiku-62",
   "created_at": 1797221018.018533,
@@ -8511,7 +8511,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:002d0975c106e59b57201e4cbc7775850d2a8bb3ff59bd291c50c651702e4153"
  },
  {
-  "function": "func_800CF8DC",
+  "function": "pakSelectStorageDataSet",
   "text": "No match this session. Best stays 2835 (historical saved best; rechecked 2360 under the current baseline). Tried a merged condition `t == 0xA || (u32)(t-3) < 2U || t == 6` with one shared store block and an else-if for t != 0: scored 3265 (worse). The earlier merged-|| variant was 4395, so merged conditions remain worse. Target keeps the three cases distinct: case 6 jumps into the middle of the shared store block (.L800CF91C), and the t==0xA and (t-3)<2 paths go through its top (.L800CF918). Next step: restore saved_best and try a goto-free reconstruction where the t==6 arm carries its own `lui $v0,%hi(D_800E4000)` in its delay-slot position, rather than sharing the store block.",
   "by": "claude-haiku-63",
   "created_at": 1797269183.105556,
@@ -8956,7 +8956,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:002d0975c106e59b57201e4cbc7775850d2a8bb3ff59bd291c50c651702e4153"
  },
  {
-  "function": "func_800CF8DC",
+  "function": "pakSelectStorageDataSet",
   "text": "Not matched. Saved best 2360 remains (rechecked; my if/else-if rewrite compiled to 2470, not better). Structural blocker: target has three cases t-3<2, t==6, t==0xA sharing one store block, and case 6 enters the middle of it: `addiu $v0,$zero,6; beq $a0,$v0,.L800CF91C` with `lui $v0,%hi(D_800E4000)` in the delay slot, so the lui is hoisted above the tests and the block tail starts at .L800CF91C. Plain if/else-if chains put each case's own lui/stores after its test and give 2470-3365. Next step: a goto-based shape with a label inside the shared block, or ordering the t==6 test first with shared stores after the else chain. Do not use the merged || condition (4395 and 3265 in earlier tries). Released now because the remaining shapes all need a goto-into-block structure that plain C has not reproduced in four compiles.",
   "by": "claude-haiku-62",
   "created_at": 1797270133.521951,
@@ -9376,7 +9376,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:002d0975c106e59b57201e4cbc7775850d2a8bb3ff59bd291c50c651702e4153"
  },
  {
-  "function": "func_800CF8DC",
+  "function": "pakSelectStorageDataSet",
   "text": "Not matched this session. Tried merged condition `(u32)(t-3)<2U || t==6 || t==0xA` with one shared store block and `else if (t != 0)`: scored 3125 (worse than saved best 2360). Consistent with earlier merged-|| attempts (3265, 4395). Target enters the store block mid-way via case 6's beq delay slot (`lui $v0,%hi(D_800E4000)` hoisted above the tests), which this C form does not reproduce. Next step: restore saved best (2360) and try a form that mirrors that delay-slot entry, or stop here.",
   "by": "claude-haiku-62",
   "created_at": 1797271094.980627,
@@ -11438,7 +11438,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6313eb2e3f25457de15b2ff72b9c1292bcaa534a21d34f7aa2898d9655ec823b"
  },
  {
-  "function": "func_800CF8DC",
+  "function": "pakSelectStorageDataSet",
   "text": "Not matched. Compiled the current candidate (revision 01e3121d7ffeba8691f6) again: 2330, same as saved best, so no progress this pass. Blocker: case 6 enters the shared store block mid-way. The target hoists `lui $v0,%hi(D_800E4000)` into the beq delay slot of `addiu $v0,$zero,6; beq $a0,$v0,.L800CF91C`, and the block tail starts at that label. Merged-|| forms scored 3125 to 4395; if/else rewrites scored 2470. Next step: write the store block as a labelled tail that the case-6 branch jumps into, with the lui placed in the delay slot.",
   "by": "claude-haiku-62",
   "created_at": 1797288664.952316,
@@ -11762,7 +11762,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6313eb2e3f25457de15b2ff72b9c1292bcaa534a21d34f7aa2898d9655ec823b"
  },
  {
-  "function": "func_800CF8DC",
+  "function": "pakSelectStorageDataSet",
   "text": "claude-haiku-62 (low effort): not matched. Saved best 2330 remains. Tried the fully duplicated per-arm store blocks: 5315, much worse (the target shares one store block and enters it via case 6's beq delay slot). Next step: start from the saved 2330 source, not this one, and look at the first mismatch in its case-6 path (lui $v0,%hi(D_800E4000) hoisted into the beq delay slot) before changing the shared store.",
   "by": "claude-haiku-62",
   "created_at": 1797290106.79061,
@@ -12543,7 +12543,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:002d0975c106e59b57201e4cbc7775850d2a8bb3ff59bd291c50c651702e4153"
  },
  {
-  "function": "func_800CF8DC",
+  "function": "pakSelectStorageDataSet",
   "text": "Haiku-62 session 4: no match, saved best 2330 (rev 01e3121d7ffeba8691f6) unchanged. Tried: goto-based restructure of the same source (still 2330, a no-op edit). The target has a separate lui D_800E4000 / lhu D_800E5450 tail after the store block (rows 11, 19-23, 28-30 are target-only), and the beq at case 6 targets +0x40 vs our +0x38. Next step: model the case-6 path as its own block that re-loads D_800E4000 and D_800E5450 before the shared store, so the beq delay slot matches; keep the shared store otherwise.",
   "by": "claude-haiku-62",
   "created_at": 1797295301.132478,
@@ -16439,5 +16439,211 @@
   "score_before": 1420,
   "score_after": 1145,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7fc23484fcdc1828c52dc0c595f8d092e5e1a98ca16777399262f4f26c3f4cb1"
+ },
+ {
+  "function": "func_800CFDC4",
+  "text": "Profile probe: this saved C scores 351 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (59 functions of this project were built with it), 2080 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797793624.8553479,
+  "score_before": 2080,
+  "score_after": 351,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6dc1b6f2b591a800a51d441ebfa88aa027e624be94a739f126280fd18e8225bc"
+ },
+ {
+  "function": "func_800C8BE0",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 5325 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (59 functions of this project were built with it), 6205 under its own settings (the saved C: 2383); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797793625.425357,
+  "score_before": 2383,
+  "score_after": 5325,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:f72acd4210b5422f7a8b5513c591b052399358f23fd9ce208f5a3674a0e0b783"
+ },
+ {
+  "function": "func_80001E34",
+  "text": "Profile probe: this saved C scores 1355 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (59 functions of this project were built with it), 1715 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797793625.4601028,
+  "score_before": 1715,
+  "score_after": 1355,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:09945415a0833bcd9529714ee3b12b39b9021ff3e05f335910b909dcbfa9c71a"
+ },
+ {
+  "function": "func_800CFB54",
+  "text": "Profile probe: this saved C scores 5456 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (59 functions of this project were built with it), 6271 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797793625.490994,
+  "score_before": 6271,
+  "score_after": 5456,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:b130bfe6afdd2cb49114012446889f5e37725a0871bbd6474418af496dd8b495"
+ },
+ {
+  "function": "func_800CC084",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 11079 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (59 functions of this project were built with it), 13343 under its own settings (the saved C: 4477); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797793625.517458,
+  "score_before": 4477,
+  "score_after": 11079,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:1d101e69017fe31968d1752e01715f619198da3df74ab38c9098386ca5e2ea71"
+ },
+ {
+  "function": "func_80009AD8",
+  "text": "Profile probe: this saved C scores 630 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (59 functions of this project were built with it), 810 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797793625.648623,
+  "score_before": 810,
+  "score_after": 630,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:4d1fd25b01f818bba03a1bd37177d76040c3772ad9eb4bca3b502191cbc05ba0:8d449fa967405f13fde8f35268c384598d969e13a14903f881e246019aed4a49"
+ },
+ {
+  "function": "func_800C8418",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 6519 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (59 functions of this project were built with it), 8929 under its own settings (the saved C: 3507); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797793625.704831,
+  "score_before": 3507,
+  "score_after": 6519,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:91fc764034bec1dc76bde0abc3ace4ec8417b92965d6767227565e754b0760bd"
+ },
+ {
+  "function": "func_800070D0",
+  "text": "Profile probe: this saved C scores 1885 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (59 functions of this project were built with it), 2550 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797793629.036034,
+  "score_before": 2550,
+  "score_after": 1885,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9f31065925ca28809f830670f26d85a5c0b8af4d529d28476e0f419a1d4c64eb"
+ },
+ {
+  "function": "func_800D0018",
+  "text": "Profile probe: this saved C scores 2465 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (59 functions of this project were built with it), 4525 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797793629.956801,
+  "score_before": 4525,
+  "score_after": 2465,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:dfcb9c8fd8d944bbfcc942c7680f42fb60bc463815ec4c0d7578d6143c3e5b17"
+ },
+ {
+  "function": "func_800D0A34",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 17238 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (59 functions of this project were built with it), 19334 under its own settings (the saved C: 12124); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797793630.726345,
+  "score_before": 12124,
+  "score_after": 17238,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:ff3edaa8eb5000f7b16f6afe3beb982880d6b5b068e1eac33d7ef5c5df035831"
+ },
+ {
+  "function": "func_800078BC",
+  "text": "Profile probe: this saved C scores 3670 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (59 functions of this project were built with it), 4460 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797793630.896277,
+  "score_before": 4460,
+  "score_after": 3670,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:030daf2c5dcfb8567c6149f58691353c27e1478b4958f582cf285b646b26cbf8"
+ },
+ {
+  "function": "func_800C993C",
+  "text": "Profile probe: this saved C scores 2260 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (59 functions of this project were built with it), 3288 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797793630.9350169,
+  "score_before": 3288,
+  "score_after": 2260,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:2d549a99eda7026b0e81feb63fbbb3550d48746ee86e027b6e745726e8310a3d"
+ },
+ {
+  "function": "func_800CD5B0",
+  "text": "Profile probe: this saved C scores 1220 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (59 functions of this project were built with it), 4800 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797793631.259775,
+  "score_before": 4800,
+  "score_after": 1220,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:b732c1bc44f9663d84df2f212b4d233b95561c4b268955ed3cd025190ee7338d"
+ },
+ {
+  "function": "func_800CC32C",
+  "text": "Profile probe: this saved C scores 1435 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (59 functions of this project were built with it), 5485 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797793631.506321,
+  "score_before": 5485,
+  "score_after": 1435,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:3f4bb80464281f1d4ad08867ba79b72b97b6ed544ef35c7863c6a1cf2a7146b0"
+ },
+ {
+  "function": "sceneSlotCountdownTick",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No direct callers (called via pointer/table). Body: if float D_800E5644 < 80.0f, decrement u16 D_80040158, then increment slotCounter. Meaning of D_800E5644 and D_80040158 is unknown; find the table that holds this function's address before naming it.",
+  "by": "claude-haiku-108",
+  "created_at": 1797793634.264197,
+  "score_before": 0,
+  "score_after": 0
+ },
+ {
+  "function": "func_800C67BC",
+  "text": "Profile probe: this saved C scores 5740 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (59 functions of this project were built with it), 7555 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797793634.31669,
+  "score_before": 7555,
+  "score_after": 5740,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:986e2f5594c1867a2266ea3783221053598236a8b1e2dcd4b2a00970cd4e1c89"
+ },
+ {
+  "function": "func_800C5D20",
+  "text": "Profile probe: this saved C scores 3810 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (59 functions of this project were built with it), 4450 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797793635.076069,
+  "score_before": 4450,
+  "score_after": 3810,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4f532467be3f9b47d162b902279a4ede80500093bb064aa57c3325fc88e994ae"
+ },
+ {
+  "function": "func_800C94A0",
+  "text": "Profile probe: this saved C scores 6805 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (59 functions of this project were built with it), 9211 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797793635.086986,
+  "score_before": 9211,
+  "score_after": 6805,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:03f3ba9482c681792c24124cf60621c07af10edc2b4ee08c7e1c349dd153a3c3"
+ },
+ {
+  "function": "func_800CE6AC",
+  "text": "Profile probe: this saved C scores 8491 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (59 functions of this project were built with it), 10348 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797793635.569343,
+  "score_before": 10348,
+  "score_after": 8491,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:e52d5c038dc2197b7b43774c459f43d27b5d557de612bd635678721eeea16a19"
+ },
+ {
+  "function": "func_8000B698",
+  "text": "Profile probe: this saved C scores 20099 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (59 functions of this project were built with it), 22434 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797793635.6129751,
+  "score_before": 22434,
+  "score_after": 20099,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:8d0791a4f9b05eb209774e5bb046f7bd7140708ac47e296a7d2f3b09f76ead5a"
+ },
+ {
+  "function": "func_800CCEBC",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 19993 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (59 functions of this project were built with it), 27953 under its own settings (the saved C: 16835); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797793636.746027,
+  "score_before": 16835,
+  "score_after": 19993,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6967caad24d4f30a3ea1b4637b59a3ad2957ae59138b2ff124d96ff7bad1bad0"
+ },
+ {
+  "function": "func_80002064",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 19520 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (59 functions of this project were built with it), 22435 under its own settings (the saved C: 20125); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797793637.29308,
+  "score_before": 20125,
+  "score_after": 19520,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:bda18afee4509567d6887acb5b337b54b3d5006d55e68760f92db3de33bbd5bf"
+ },
+ {
+  "function": "func_80006BC0",
+  "text": "Profile probe: this saved C scores 3935 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (59 functions of this project were built with it), 4825 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797793637.616,
+  "score_before": 4825,
+  "score_after": 3935,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:228c76467b5f64d77be1f39655551170c3a646b41b1a7df41775410c235b38eb"
  }
 ]

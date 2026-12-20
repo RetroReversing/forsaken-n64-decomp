@@ -11,7 +11,7 @@ extern s32 gStorageFreeSpace;
 extern void *gCurrentDataSet;
 extern s32 gSavedSceneDataPtr;
 
-void func_800CF8DC(void) {
+void pakSelectStorageDataSet(void) {
     void *p;
     s32 t;
 

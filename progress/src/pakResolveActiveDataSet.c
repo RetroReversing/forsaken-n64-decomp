@@ -1,5 +1,5 @@
 s32 pfsRequest(s32, void *, s32, s32, s32, s32, s32, s32, s32);
-void func_800CF8DC(void);
+void pakSelectStorageDataSet(void);
 extern u8 gPakFallbackDataSet[];
 extern u8 gStorageDataSet[];
 extern u8 gDefaultMenuRecord[];
@@ -8,7 +8,7 @@ extern void *gActiveDataPtr;
 extern u8 gPakRequestBuf[];
 extern void *gCurrentDataSet;
 
-/* Queries the controller pak after a pak request: error statuses fall back to gPakFallbackDataSet, a successful status keeps the storage data set, and a zero status calls func_800CF8DC. */ void pakResolveActiveDataSet(void) {
+/* Queries the controller pak after a pak request: error statuses fall back to gPakFallbackDataSet, a successful status keeps the storage data set, and a zero status calls pakSelectStorageDataSet. */ void pakResolveActiveDataSet(void) {
     s32 status;
 
     status = pfsRequest(0x14, gPakRequestBuf, 0, 0, 0, 0, 0, 0, 0);
@@ -29,5 +29,5 @@ b:
         gSceneStateFlags |= 0xA;
         return;
     }
-    func_800CF8DC();
+    pakSelectStorageDataSet();
 }

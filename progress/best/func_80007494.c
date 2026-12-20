@@ -10,7 +10,7 @@ extern struct SeqState sndRequest;
 extern char gUpdateMidiBadSongText[];
 extern s32 D_800233D4;
 extern s32 D_800233E0;
-extern f32 D_800233FC;
+extern f32 sndMasterLevel;
 extern u8 D_80023400;
 extern s32 *pfsErrorMsg;
 extern s32 D_80046728;
@@ -63,7 +63,7 @@ join_0:
             sndRequest.state = 1;
             var_v0 = (f32 *)0x80020000;
         } else {
-            var_v0 = &D_800233FC;
+            var_v0 = &sndMasterLevel;
         }
         alSeqpSetVol(D_800233D4, (s16)((s32)((f32)sndRequest.vol * *var_v0)));
         break;
@@ -74,7 +74,7 @@ join_0:
             sndRequest.state = 4;
             alSeqpStop(D_800233D4);
         }
-        alSeqpSetVol(D_800233D4, (s16)((s32)((f32)sndRequest.vol * D_800233FC)));
+        alSeqpSetVol(D_800233D4, (s16)((s32)((f32)sndRequest.vol * sndMasterLevel)));
         break;
     case 4:
         if (func_80010360(D_800233D4) == 0) {
@@ -84,7 +84,7 @@ join_0:
     do { once_0 = 0; } while (0); if (once_0) goto join_0;
     }
     if (D_80023400 != 0 && sndRequest.state == 1) {
-        var_a1 = (s32)((f32)sndRequest.vol * D_800233FC);
+        var_a1 = (s32)((f32)sndRequest.vol * sndMasterLevel);
         if (var_a1 > 0x7FFF) {
             var_a1 = 0x7FFF;
         }
