@@ -4,7 +4,7 @@ void func_8000A1A0(s32, u8 *);
 void func_8000A6F0(s32, s8 *);
 void piReadWord(s32, s8 *);
 void func_80009D80(s32, s8 *);
-u32 func_8000A0B4(s32, u32);
+u32 checksumBytes(s32, u32);
 extern s32 D_80089FC8;
 extern u8 *D_80089FCC;
 extern s8 *pfsErrorMsg;
@@ -88,7 +88,7 @@ void func_80009AD8(s32 arg0, s32 arg1, s32 arg2, u32 arg3) {
             break;
         }
     } while (var_s5 != 0x454E4421);
-    if (arg2 != func_8000A0B4(sp120, arg3)) {
+    if (arg2 != checksumBytes(sp120, arg3)) {
         pfsErrorMsg = D_80000EE0;
         *(s32 *) 0 = -1;
     }

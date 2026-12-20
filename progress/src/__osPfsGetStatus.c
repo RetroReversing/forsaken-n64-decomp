@@ -4,7 +4,7 @@ extern s8 D_800A3B34;
 extern u8 contRamReadCmds[];
 s32 __osSiRawStartDma(s32, void *);
 s32 contRamPrepareReadCmd(s32);
-s32 func_8001D730(s32, void *);
+s32 contRamDecodeSlot(s32, void *);
 s32 osRecvMesg(s32, void *, s32);
 
 /* Reads a controller pak's status block over the SI bus and returns a state code (2, 1 or 4 for the flagged states, otherwise the DMA result). */ s32 __osPfsGetStatus(s32 arg0, s32 arg1) {
@@ -17,7 +17,7 @@ s32 osRecvMesg(s32, void *, s32);
     osRecvMesg(arg0, ackBuf, 1);
     dmaStatus = __osSiRawStartDma(0, contRamReadCmds);
     osRecvMesg(arg0, ackBuf, 1);
-    func_8001D730(arg1, response);
+    contRamDecodeSlot(arg1, response);
     if ((response[2] & 1) && (response[2] & 2)) {
         return 2;
     }

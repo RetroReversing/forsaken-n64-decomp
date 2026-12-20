@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 * func_800087B4();
-u32 func_8000A0B4();
+u32 checksumBytes();
 s32 debugPrintf();
 s32 checkThreadStacks();
 extern char gDebugTextBlock[];
@@ -44,7 +44,7 @@ void func_800089D4(s32 arg0, u32 arg1, s32 arg2) {
         M2C_FIELD(temp_v0, s32 *, 0) = arg0;
         M2C_FIELD(temp_v0, s32 *, 4) = 1;
         M2C_FIELD(temp_v0, u32 *, 8) = arg1;
-        temp_v0_2 = func_8000A0B4(arg0, arg1);
+        temp_v0_2 = checksumBytes(arg0, arg1);
         M2C_FIELD(temp_v0, u32 *, 0xC) = temp_v0_2;
         M2C_FIELD(temp_v0, s32 *, 0x10) = 0;
         do { debugPrintf(gDebugTextBlock, temp_v0_2); } while (0);
@@ -54,7 +54,7 @@ void func_800089D4(s32 arg0, u32 arg1, s32 arg2) {
     M2C_FIELD(temp_s0, s32 *, 0) = arg0;
     M2C_FIELD(temp_s0, s32 *, 4) = 1;
     M2C_FIELD(temp_s0, u32 *, 8) = arg1;
-    temp_v0_3 = func_8000A0B4(arg0, arg1);
+    temp_v0_3 = checksumBytes(arg0, arg1);
     M2C_FIELD(temp_s0, u32 *, 0xC) = temp_v0_3;
     debugPrintf(gDebugTextBlock, temp_v0_3);
 }

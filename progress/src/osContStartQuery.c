@@ -16,7 +16,7 @@ extern u8 contRamReadPending;
 /* Starts a controller status query on the message queue mq. If contRamReadPending is set, it first
  * packs and writes a request to PIF RAM and waits for the reply on mq. Then it reads the
  * PIF RAM result, clears contRamReadPending, and returns the read's status. */
-s32 osContStartQuery(s32 mq)
+/* Starts a controller status query on msgQueue: if a read is pending, sends the request to PIF RAM and waits for the reply, then reads the PIF RAM result and returns its status. */ s32 osContStartQuery(s32 msgQueue)
 {
     s32 result;
 
@@ -24,7 +24,7 @@ s32 osContStartQuery(s32 mq)
     if (contRamReadPending != 0) {
         __osPackRequestData(0);
         __osSiRawStartDma(1, contPifRam);
-        osRecvMesg(mq, 0, 1);
+        osRecvMesg(msgQueue, 0, 1);
     }
     result = __osSiRawStartDma(0, contPifRam);
     contRamReadPending = 0;

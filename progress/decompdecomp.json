@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1797792726.634447,
- "revision": 2592,
+ "saved_at": 1797792783.453848,
+ "revision": 2593,
  "title": "Forsaken",
  "platform": "n64",
  "game": {
@@ -1440,7 +1440,7 @@
   },
   "44212:2147524788": {
    "vram": 2147524788,
-   "function": "func_8000A0B4",
+   "function": "checksumBytes",
    "toolchain": "sn-n64-272-0004",
    "flags": [
     "-G0",
@@ -1869,7 +1869,7 @@
   },
   "38068:2147518644": {
    "vram": 2147518644,
-   "function": "func_800088B4",
+   "function": "updateChecksumChain",
    "toolchain": "sn-n64-272-0004",
    "flags": [
     "-G0",
@@ -2166,8 +2166,7 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp64"
-   ],
-   "timeout": 20
+   ]
   },
   "38356:2147518932": {
    "vram": 2147518932,
@@ -3762,8 +3761,7 @@
     "-mgas",
     "-meb",
     "-mhard-float"
-   ],
-   "timeout": 20
+   ]
   },
   "8487128:2148336520": {
    "function": "func_800D0388",
@@ -4978,10 +4976,10 @@
    "matched_by": "claude-haiku-63",
    "readable": true
   },
-  "func_800088B4": {
+  "updateChecksumChain": {
    "vram": 2147518644,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "threadQueueRemove": {
    "vram": 2147518768,
@@ -5083,7 +5081,7 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_8000A0B4": {
+  "checksumBytes": {
    "vram": 2147524788,
    "matched_by": "autopilot",
    "readable": false
@@ -5456,7 +5454,7 @@
   "__alCSeqNextDelta": {
    "vram": 2147547808,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "__alCSeqGetTrackEvent": {
    "vram": 2147547936,
@@ -5701,7 +5699,7 @@
   "__resetPerfChanState": {
    "vram": 2147562300,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_800133BC": {
    "vram": 2147562428,
@@ -6006,7 +6004,7 @@
   "_getVol": {
    "vram": 2147577236,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80016E20": {
    "vram": 2147577376,
@@ -6306,7 +6304,7 @@
   "osContStartQuery": {
    "vram": 2147588592,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "osContGetQuery": {
    "vram": 2147588720,
@@ -6538,10 +6536,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_8001D730": {
+  "contRamDecodeSlot": {
    "vram": 2147604272,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "osMotorCheck": {
    "vram": 2147604400,
@@ -6971,7 +6969,7 @@
   "matrixTransposeRotation": {
    "vram": 2148293216,
    "matched_by": "claude-haiku-62",
-   "readable": false
+   "readable": true
   },
   "func_800C5AE8": {
    "vram": 2148293352,
@@ -8031,7 +8029,7 @@
    "status": "open"
   },
   {
-   "name": "func_800088B4",
+   "name": "updateChecksumChain",
    "vram": 2147518644,
    "size": 124,
    "status": "open"
@@ -8158,7 +8156,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000A0B4",
+   "name": "checksumBytes",
    "vram": 2147524788,
    "size": 48,
    "status": "open"
@@ -10078,7 +10076,7 @@
    "status": "open"
   },
   {
-   "name": "func_8001D730",
+   "name": "contRamDecodeSlot",
    "vram": 2147604272,
    "size": 128,
    "status": "open"
@@ -12132,6 +12130,12 @@
    "kind": "func"
   },
   {
+   "name": "updateChecksumChain",
+   "address": 2147518644,
+   "size": 124,
+   "kind": "func"
+  },
+  {
    "name": "threadQueueRemove",
    "address": 2147518768,
    "size": 164,
@@ -12201,6 +12205,12 @@
    "name": "upkReadEntry",
    "address": 2147524576,
    "size": 212,
+   "kind": "func"
+  },
+  {
+   "name": "checksumBytes",
+   "address": 2147524788,
+   "size": 48,
    "kind": "func"
   },
   {
@@ -13773,6 +13783,12 @@
    "name": "contRamPrepareReadCmd",
    "address": 2147604128,
    "size": 144,
+   "kind": "func"
+  },
+  {
+   "name": "contRamDecodeSlot",
+   "address": 2147604272,
+   "size": 128,
    "kind": "func"
   },
   {

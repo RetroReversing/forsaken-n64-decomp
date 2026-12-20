@@ -1,5 +1,5 @@
 s32 debugPrintf();
-s32 func_8000A0B4();
+s32 checksumBytes();
 extern char gDebugStringTable[];
 extern char D_80023430[];
 
@@ -22,9 +22,9 @@ s32 checkStackSlot(s32 arg0) {
                     return var_s1;
                 }
             } else if (once == mark) {
-                if (var_s0[3] != func_8000A0B4(node, var_s0[2])) {
-                    debugPrintf(gDebugStringTable, var_s0[3], func_8000A0B4((s32 *)var_s0[0], var_s0[2]));
-                    var_s0[3] = func_8000A0B4((s32 *)var_s0[0], var_s0[2]);
+                if (var_s0[3] != checksumBytes(node, var_s0[2])) {
+                    debugPrintf(gDebugStringTable, var_s0[3], checksumBytes((s32 *)var_s0[0], var_s0[2]));
+                    var_s0[3] = checksumBytes((s32 *)var_s0[0], var_s0[2]);
                     return var_s1 | 0x8000;
                 }
             }

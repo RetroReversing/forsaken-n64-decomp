@@ -1,27 +1,3 @@
-/* identical to func_8001C83C in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80010494 in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _getVol in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _getVol in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8000F7E4 in Donald Duck Goin' Qu (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80073384 in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _getVol in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8003E1EC in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800673B4 in Command&Conquer (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _getVol in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _getVol in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _getVol in CARMAGEDDON64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800722B4 in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8009FD54 in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _getVol in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8003A044 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _getVol in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8004731C in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _getVol in BATMAN BEYOND RETURN (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80095414 in ARMYMEN SARGE 2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _getVol in AIDYN_CHRONICLES (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _getVol in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8008B1C4 in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80036A84 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -36,32 +12,35 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 _getVol(f32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    f32 var_ft0;
-    f32 var_fv1;
-    s32 var_a1;
-    s32 var_v1;
+/* Scales a volume by a per-step rate raised to the power (ticks >> 3), by repeated squaring.
+ * The rate is a 16.16 fixed-point value given as an integer part (rateInt) and fraction
+ * (rateFrac). */
+f32 _getVol(f32 volume, s32 ticks, s32 rateInt, s32 rateFrac) {
+    f32 factor;
+    f32 rate;
+    s32 steps;
+    s32 bit;
 
-    var_a1 = arg1 >> 3;
-    if (var_a1 == 0) {
-        return arg0;
+    steps = ticks >> 3;
+    if (steps == 0) {
+        return volume;
     }
-    var_ft0 = 1.0f;
-    var_v1 = 0;
-    var_fv1 = ((f32) (arg2 << 0x10) + (f32) (arg3 & 0xFFFF)) / 65536.0f;
+    factor = 1.0f;
+    bit = 0;
+    rate = ((f32) (rateInt << 0x10) + (f32) (rateFrac & 0xFFFF)) / 65536.0f;
 loop_3:
-    if (var_a1 & 1) {
-        var_ft0 *= var_fv1;
+    if (steps & 1) {
+        factor *= rate;
     }
-    var_a1 = var_a1 >> 1;
-    if (var_a1 != 0) {
-        var_v1 += 1;
-        var_fv1 *= var_fv1;
-        if (var_v1 >= 0x20) {
+    steps = steps >> 1;
+    if (steps != 0) {
+        bit += 1;
+        rate *= rate;
+        if (bit >= 0x20) {
 
         } else {
             goto loop_3;
         }
     }
-    return arg0 * var_ft0;
+    return volume * factor;
 }

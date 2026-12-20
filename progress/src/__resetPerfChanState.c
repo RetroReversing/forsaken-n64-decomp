@@ -17,16 +17,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void __resetPerfChanState(void *arg0, s32 arg1) {
-    s32 temp_a1;
+/* Resets one channel's 16-byte state record in the synth's channel table (at +0x60) to defaults: clears the flag bytes at +6, +0xA and +0xB, sets +7 to 0x40, +9 to 0x7F, +8 to 5, the 16-bit field at +4 to 0xC8, and the float at +0xC to 1.0. */ void __resetPerfChanState(void *synth, s32 chanIdx) {
+    s32 chanOffset;
 
-    temp_a1 = arg1 * 0x10;
-    M2C_FIELD((temp_a1 + M2C_FIELD(arg0, s32 *, 0x60)), s8 *, 6) = 0;
-    M2C_FIELD((temp_a1 + M2C_FIELD(arg0, s32 *, 0x60)), s8 *, 0xA) = 0;
-    M2C_FIELD((temp_a1 + M2C_FIELD(arg0, s32 *, 0x60)), s8 *, 7) = 0x40;
-    M2C_FIELD((temp_a1 + M2C_FIELD(arg0, s32 *, 0x60)), s8 *, 9) = 0x7F;
-    M2C_FIELD((temp_a1 + M2C_FIELD(arg0, s32 *, 0x60)), s8 *, 8) = 5;
-    M2C_FIELD((temp_a1 + M2C_FIELD(arg0, s32 *, 0x60)), s8 *, 0xB) = 0;
-    M2C_FIELD((temp_a1 + M2C_FIELD(arg0, s32 *, 0x60)), s16 *, 4) = 0xC8;
-    M2C_FIELD((temp_a1 + M2C_FIELD(arg0, s32 *, 0x60)), f32 *, 0xC) = 1.0f;
+    chanOffset = chanIdx * 0x10;
+    M2C_FIELD((chanOffset + M2C_FIELD(synth, s32 *, 0x60)), s8 *, 6) = 0;
+    M2C_FIELD((chanOffset + M2C_FIELD(synth, s32 *, 0x60)), s8 *, 0xA) = 0;
+    M2C_FIELD((chanOffset + M2C_FIELD(synth, s32 *, 0x60)), s8 *, 7) = 0x40;
+    M2C_FIELD((chanOffset + M2C_FIELD(synth, s32 *, 0x60)), s8 *, 9) = 0x7F;
+    M2C_FIELD((chanOffset + M2C_FIELD(synth, s32 *, 0x60)), s8 *, 8) = 5;
+    M2C_FIELD((chanOffset + M2C_FIELD(synth, s32 *, 0x60)), s8 *, 0xB) = 0;
+    M2C_FIELD((chanOffset + M2C_FIELD(synth, s32 *, 0x60)), s16 *, 4) = 0xC8;
+    M2C_FIELD((chanOffset + M2C_FIELD(synth, s32 *, 0x60)), f32 *, 0xC) = 1.0f;
 }
