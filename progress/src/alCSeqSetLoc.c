@@ -17,32 +17,32 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void alCSeqSetLoc(void *arg0, void *arg1) {
-    s32 temp_v0;
-    s32 var_t0;
-    void *temp_a0;
-    void *temp_v1;
-    void *var_a2;
-    void *var_a3;
+/* Sets a sequence's playback position from loc: copies the position fields, then copies each of the 16 track states from loc into seq. */ void alCSeqSetLoc(void *seq, void *loc) {
+    s32 value;
+    s32 track;
+    void *srcTrack;
+    void *dstTrack;
+    void *dstPtr;
+    void *srcPtr;
 
-    M2C_FIELD(arg0, s32 *, 4) = (s32) M2C_FIELD(arg1, s32 *, 0);
-    var_t0 = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = (s32) M2C_FIELD(arg1, s32 *, 4);
-    M2C_FIELD(arg0, s32 *, 0x10) = (s32) M2C_FIELD(arg1, s32 *, 8);
-    var_a3 = arg1;
-    var_a2 = arg0;
+    M2C_FIELD(seq, s32 *, 4) = (s32) M2C_FIELD(loc, s32 *, 0);
+    track = 0;
+    M2C_FIELD(seq, s32 *, 0xC) = (s32) M2C_FIELD(loc, s32 *, 4);
+    M2C_FIELD(seq, s32 *, 0x10) = (s32) M2C_FIELD(loc, s32 *, 8);
+    srcPtr = loc;
+    dstPtr = seq;
     __repair_rows: {
-        M2C_FIELD(var_a2, s32 *, 0x18) = (s32) M2C_FIELD(var_a3, s32 *, 0xC);
-        temp_a0 = arg1 + var_t0;
-        M2C_FIELD(var_a2, s32 *, 0x58) = (s32) M2C_FIELD(var_a3, s32 *, 0x4C);
-        temp_v1 = arg0 + var_t0;
-        M2C_FIELD(temp_v1, u8 *, 0x98) = (u8) M2C_FIELD(temp_a0, u8 *, 0x8C);
-        M2C_FIELD(temp_v1, u8 *, 0xA8) = (u8) M2C_FIELD(temp_a0, u8 *, 0x9C);
-        temp_v0 = M2C_FIELD(var_a3, s32 *, 0xAC);
-        var_t0 += 1;
-        var_a3 += 4;
-        M2C_FIELD(var_a2, s32 *, 0xB8) = temp_v0;
-        var_a2 += 4;
+        M2C_FIELD(dstPtr, s32 *, 0x18) = (s32) M2C_FIELD(srcPtr, s32 *, 0xC);
+        srcTrack = loc + track;
+        M2C_FIELD(dstPtr, s32 *, 0x58) = (s32) M2C_FIELD(srcPtr, s32 *, 0x4C);
+        dstTrack = seq + track;
+        M2C_FIELD(dstTrack, u8 *, 0x98) = (u8) M2C_FIELD(srcTrack, u8 *, 0x8C);
+        M2C_FIELD(dstTrack, u8 *, 0xA8) = (u8) M2C_FIELD(srcTrack, u8 *, 0x9C);
+        value = M2C_FIELD(srcPtr, s32 *, 0xAC);
+        track += 1;
+        srcPtr += 4;
+        M2C_FIELD(dstPtr, s32 *, 0xB8) = value;
+        dstPtr += 4;
     }
-if (var_t0 < 0x10) goto __repair_rows;
+if (track < 0x10) goto __repair_rows;
 }

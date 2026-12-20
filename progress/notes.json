@@ -1233,6 +1233,15 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:79b05736cd4da618080588d6df86fac2c4adcc473a260d80a9662c2e4e26d8a3"
  },
  {
+  "function": "matrixTransposeRotation",
+  "text": "Profile probe: this saved C scores 535 under sn-n64-272-0004 -G4 -mips3 -O2 -mgas -meb -mhard-float (the saved C differs from the target only in how one symbol's address is built: the target builds it in `$at` (small data) where ours splits it, and the profile's -G0 decides which globals are small), 770 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797178588.097018,
+  "score_before": 770,
+  "score_after": 535,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9a891eb0b6d0d2c392296973e78a7b3be24b88d5b977f081d418cd137614951c"
+ },
+ {
   "function": "threadStackBind",
   "text": "Profile probe: this saved C scores 1335 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (22 functions of this project were built with it), 1635 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -1511,7 +1520,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:5127ee2838df9d6231a266c4a8f673b1826bdf0efb535a116d387e66d70950d9"
  },
  {
-  "function": "func_80009D80",
+  "function": "upkFillMem",
   "text": "Best 125 (revision af9949dec1bd087a73d0): calls func_8000A0E4(arg0+4), b = low16>>8 computed before the `n >= 0x4001` trap (same `D_800236B4 = D_80000F00; *(s32*)0 = -1` block as func_800073F0), then do-while byte fill of n bytes. Remaining diff: register choice in the trap block (target uses $v0 for hi(D_800236B4) and $v1 for hi(D_80000F00); ours swapped) and an extra `move $v1,$zero` from var_v1 = 0. Tried: for-loop over i (430, worse), count with separate var (same 125). Next step: rewrite the trap block with the two stores in the other order or via a temp pointer so the compiler swaps the lui registers; drop var_v1 by counting p up to end pointer.",
   "by": "claude-haiku-63",
   "created_at": 1797179296.973307,
@@ -1520,7 +1529,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9244651c6b43b230a99df8a67246160858ec49a0f3aea559e05262d8a2167da3"
  },
  {
-  "function": "func_8000B278",
+  "function": "fontDrawChar",
   "text": "Near-match at 125 (revision f9dfba7343f3eb3c9163): `s0 = arg3 & 0xFF; if (s0==0) return arg0[1]+1; p = arg0 + s0*8; a0 = *(s32*)(p+0xE4); if (a0) func_800C8780(a0, arg1, arg2, *(s16*)(p+0xE0), arg0[0]); return arg0[s0+1]+1;`. Only instruction order differs: target loads arg0[0] (lbu) and the 0xE0 halfword after the sll/sra casts of arg1/arg2, and computes `addu $v0,$s1,$s0` (base first). Tried moving the loads into locals before the call (still 125). Saved best 120 is from another source. Next step: write `(u8*)arg0 + s0` as the base (addu order) and try the two loads in the argument order arg1, arg2, then *(p+0xE0).",
   "by": "claude-haiku-63",
   "created_at": 1797179312.360191,
@@ -1619,7 +1628,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6e65b70549899c2b78f35e6f3a3a7937835e76abffb096300db8cdebe0160647"
  },
  {
-  "function": "func_8000B1C4",
+  "function": "fontDrawText",
   "text": "Best 630 (86%, saved candidate revision 7eb900174f3a072fff70). Shape: `s=arg1; y=arg3; x=arg2; c=*s; if(c) { a1=x<<16; do { s++; x += func_8000B278(arg0, a1>>16, y, (c-0x20)&0xFF); if(*s==10){ s++; x=x0; y+=*arg0;} c=*s; a1=x<<16; } while(c); }`. Remaining diff is register allocation and prologue order: target saves s3=a0, s0=a1, s2=a3, s1=a2, s4=a2 (`move $s4,$a2` right after the first lbu/beqz), and keeps the newline constant 10 in s5. Tried: x0 declared up front (630, same), x0 with separate x=arg2 (1330, worse), (s16)x inline (1330). Next step: hoist the newline compare into a local `s32 nl = 10;` so it gets a callee-saved register, and move `x0 = arg2` to just after the initial `c = *s` test.",
   "by": "claude-haiku-63",
   "created_at": 1797179633.865605,
@@ -3162,7 +3171,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:a15035484e9a62c589ec7246f00a9584aeb28b10ad05584cd84caccd267b13f4"
  },
  {
-  "function": "func_8000B278",
+  "function": "fontDrawChar",
   "text": "Near match. Saved best 120 (96% of insns in place). Tried: the 125 variant (revision 7222ca357132ea06a6d7, same shape as the saved source with s32/u8* typing and the call inline) and a hoisted-locals variant (e0 = *(s16*)(p+0xE0) and b0 = arg0[0] before the if; scored 545, worse: it changed the 0xE0 load to lhu and moved the sll/sra casts). Remaining difference is only load order: target emits addu $v1,$s1,$v0 then lw 0xe4($v1) and lh 0xe0($v1) (base-first addressing through $v1), with lbu arg0[0] after the arg casts. Next step: keep the 125 source and make the p-to-0xE0/0xE4 accesses use the same $v1 base (p as a separate pointer computed once), not a second addu. Do not retry hoisting.\nhoisted e0/b0 locals before the if\nscored 545, worse than 125 and saved best 120",
   "by": "claude-haiku-62",
   "created_at": 1797190914.232685,
@@ -3171,7 +3180,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6728cf1529f8ad71c4dcd3a3d3f3d215ec17de2ae8c66a3456e3d973b5de20f6"
  },
  {
-  "function": "func_8000B1C4",
+  "function": "fontDrawText",
   "text": "Not matched. Best saved is 615 (the s/x/y/c-local version from the earlier note; its candidate is the saved best, not this draft). Tried a clean rewrite with locals s, x, y, c, x0 (x0 = arg2 kept for the reset, y = arg3): scored 1025, worse. Its differences: target keeps arg3 as a signed short with move $s2,$a3 (we emit sll/sra of arg3), the saved arg2 copy is held in $s4 via an extra move, and the 0xA check's branch shape differs. Next step: start from the saved 615 candidate, not this draft; fix the arg3 cast (keep y as s16 and the reset to x0 as s32) before touching the register order.",
   "by": "claude-haiku-62",
   "created_at": 1797190932.167197,
@@ -4789,7 +4798,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:30d40c6516e5dbede99a7fb084f93ef9c9fea4db38226da8494c0598333bbb23"
  },
  {
-  "function": "func_8000B1C4",
+  "function": "fontDrawText",
   "text": "Best 615 (86.3%), revision ab140603b8dde1a33e0b (declaration order y, x0, x, s, c, a1). Target: arg0 -> $s3 (saved first at 0x1c), arg1 -> $s0 (0x10), arg3 -> $s2 (0x18), x -> $s1 (0x14), x0 copy of arg2 -> $s4 (0x20). Tried: s-first declaration 640; x0 after s (compile_patch 5795de9) still 615. Residual: the first differing rows are the prologue saves and `move $s3,$a0` / `move $s0,$a1` ordering, plus the extra `move $s1,$a2`. Next step: try a version where arg0 and arg1 are read into locals first (u8 *p0 = arg0) so their saved-register order changes; otherwise leave for a register-focused pass.",
   "by": "claude-haiku-63",
   "created_at": 1797196390.014976,
@@ -4915,7 +4924,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:626fda72026e979191a03a04d728dbe7ee7c04138823bfebd06d67c559a420ca"
  },
  {
-  "function": "func_8000B1C4",
+  "function": "fontDrawText",
   "text": "Best 615 (86.3%), from the m2c draft with the shifted call argument (var_a1 = var_s1 << 16, passed as var_a1 >> 16). Target differs in prologue order and register choice: it saves s0 at 0x10 and s3 (arg0 copy) at 0x1c before the moves; ours saves s3/s4 in a different order. Tried this session: separate `base = arg2` local (615, same diff); extra `p = arg0` local (625, worse); dropping the shift (1055, worse). Next step: write the arg1->s0 and arg2->s1 copies as the first statements in the order the target uses (s3=arg0, s0=arg1, s1=arg2), and use s4 only for the reset value.",
   "by": "claude-haiku-62",
   "created_at": 1797196751.2976,
@@ -8245,7 +8254,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:720461b0fcc389db1591a7ed9df30eff066335de35198a20baaee2eb02a7054e"
  },
  {
-  "function": "func_8000B1C4",
+  "function": "fontDrawText",
   "text": "Not matched; releasing now. Saved best 185 (use get_candidate base=saved_best). Latest rewrite scored 630, worse: target keeps arg0 in $s3 via a late move, spills s0/s2/s1 before the loop, and computes sll after `arg1 += 1`. The mismatch is register allocation and statement order in a small loop; no source spelling tried moved closer. Next step: try_local_repairs on the saved_best revision for temporary lifetimes (arg2 copy vs direct use, arg3/arg0 load order).",
   "by": "claude-haiku-63",
   "created_at": 1797268274.538882,
@@ -8520,7 +8529,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:878653eb57ff64197c783ed74d0af68f400285b0f2d45046f8f121a90f6be1e4"
  },
  {
-  "function": "func_8000B1C4",
+  "function": "fontDrawText",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under sn-n64-272-0006 (try_compiler, -G0 -mips3 -O2 -mgas -meb -mhard-float) the best I got is 165 (96.3%): plain loop with var_s1=arg2, var_a3=*arg1, var_s2 (s16) for arg3, var_a1 = var_s1<<16, and reset to arg2 on the 0xA path. Remaining diff is register assignment only: target saves arg0 in $s3 (move $s3,$a0 first), arg1 in $s0, arg3 in $s2, arg2 in $s1 and a second copy (reset) in $s4. Variants with a separate reset copy scored 180 and 185 (worse). Next step: from the 165 source, declare the arg0 copy (u8 *base) before the s16 arg3 copy and the reset copy last, so the saved-register order matches s3/s0/s2/s1/s4; then suggest() only if exact.",
   "by": "claude-haiku-62",
   "created_at": 1797269193.899163,
@@ -8604,7 +8613,7 @@
   "score_after": 150
  },
  {
-  "function": "func_8000B1C4",
+  "function": "fontDrawText",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released unworked so the next agent can take it.",
   "by": "claude-haiku-63",
   "created_at": 1797269363.505855,
@@ -9028,7 +9037,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:30d40c6516e5dbede99a7fb084f93ef9c9fea4db38226da8494c0598333bbb23"
  },
  {
-  "function": "func_8000B1C4",
+  "function": "fontDrawText",
   "text": "Not matched. Saved best 225 is kept. Structure is right (while(*p) loop, func_8000B278 call with (s16)x, (c-0x20)&0xFF, newline resets x to arg2 and adds *arg0 to y). Target register map: s0=arg1 pointer, s1=x, s2=y (arg3), s3=arg0, s4=copy of arg2 used for newline reset, s5=constant 10 held in a register across the loop. My rewrites (while form, do-while form, both with x0 copy) scored 955 and 1330: the compiler spills arg0 into s3 and makes arg1 copy in s0 but misorders the saves and drops the s5 constant hoist. Next step: keep the saved best's source and try a version where the 10 compare uses a local `s32 nl = 10` so it gets its own callee-saved register, and where x0 = arg2 is declared after the first use of arg2.",
   "by": "claude-haiku-63",
   "created_at": 1797270366.30261,
@@ -11080,7 +11089,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d2c19ea1033533c8cd169e4829ad3598e834c81853f16481f75e736d3ed385c6"
  },
  {
-  "function": "func_8000B1C4",
+  "function": "fontDrawText",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under sn-n64-272-0006 (-G0 -mips3 -O2 -mgas -meb -mhard-float) the best is score 125 with: x0 = arg2 as a separate s32; var_s1 = arg2; var_s0 = arg1; var_s2 = arg3; the do-while as in the saved C, with the newline reset `var_s1 = x0`. Remaining diff: target keeps the arg2 copy in s4 and x in s1; ours swaps them (regalloc), and the target computes `sll $a1,$s1,16` before `addiu $s0,$s0,1`. Tried under sn-0006 and worse: x0 declared first (180), x0 init from x0 for var_s1 (150), arg2 in var_a1 init (150). Next step: under sn-0006, try declaring var_s1 before var_s2 in the 125 version, or set x0 after var_s1 in source to flip which copy gets s1. Keep the function's own profile in mind: scores there were 185-225.",
   "by": "claude-haiku-62",
   "created_at": 1797286995.555845,
@@ -11315,7 +11324,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d2c19ea1033533c8cd169e4829ad3598e834c81853f16481f75e736d3ed385c6"
  },
  {
-  "function": "func_8000B1C4",
+  "function": "fontDrawText",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62: not matched. Under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float the best I reached is 125 (97.2%), the x0-copy structure from the handoff. Remaining diff: the target copies arg2 into $s4 first (`move $s4,$a2` before the sll of s1), and keeps s1 as x; the draft makes `move $s4,$s1`. Moving `x0 = arg2` to the top and `var_s1 = arg2` after the other inits scored 180 (worse, 6 regalloc differences). Next step: try a declaration with x0 initialised in the declaration list, or a single arg2 copy used for both the newline reset and the loop start, and compare with try_local_repairs on the 125 source.",
   "by": "claude-haiku-62",
   "created_at": 1797287995.32846,
@@ -11533,7 +11542,7 @@
   "score_after": 200
  },
  {
-  "function": "func_8000B1C4",
+  "function": "fontDrawText",
   "text": "claude-haiku-62: not matched. Under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float the best is 125 (97.2%), the saved x0/var_s1 form. Under the function's own profile the compile gave 630 (the 185 saved best is the one to restore with get_candidate(base=\"saved_best\")). Remaining diff: target saves arg0 into s3 in the prologue (`move $s3,$a0`, `sw $s3,0x1c`) and keeps arg2 in s1 and copies it to s4 with `move $s4,$a2` before the loop; ours CSEs x0 with var_s1 (`move $s4,$s1`). Tried: x0 assigned inside the if (570), var_s1 assigned inside the if with x0 earlier (595), x0 after var_s1 at top (125, no change). Next step: make x0 stay distinct from var_s1 (for example, a separate local set before the if) and make arg0 a live local before the loop so s3 is allocated to it.",
   "by": "claude-haiku-62",
   "created_at": 1797289052.533649,
@@ -12386,7 +12395,7 @@
   "score_after": 34430
  },
  {
-  "function": "func_8000B1C4",
+  "function": "fontDrawText",
   "text": "claude-haiku-62 (low effort): two more compiles, neither better than saved best 185. (a) x0 = arg2 at the top (the claim's form): 630. (b) arg0 copied to a local var_s3 and x0 = arg2 moved inside the if: 875. Both put the prologue saves in the wrong order: target saves s3 (arg0), s0 (arg1), s2 (arg3), s1 (arg2), s4 (arg2 copy), and its first real use is `beqz $a3` after `move $s4,$a2`. Under sn-n64-272-0006 the saved 125 form is closer (97.2%). Next step: restore saved_best (185) and try compile_variants that declare arg2's copy (s4) before the `var_s1 = arg2` line, so the register allocator assigns s4 to it first.",
   "by": "claude-haiku-62",
   "created_at": 1797294728.825273,
@@ -14128,7 +14137,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:f76b7103539fb004b64daa33d07718cd09894216e9d8ecb8943a263eab59eb0c"
  },
  {
-  "function": "func_8000B1C4",
+  "function": "fontDrawText",
   "text": "Profile probe: this saved C scores 125 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 185 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797740128.607518,
@@ -14415,7 +14424,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d2c19ea1033533c8cd169e4829ad3598e834c81853f16481f75e736d3ed385c6"
  },
  {
-  "function": "func_8000B1C4",
+  "function": "fontDrawText",
   "text": "Tried this session: sn-n64-272-0004 -G0 -mips3 -O2 with the recorded loop source scores 630; moving `var_s1 = arg2` and `x0 = arg2` to the top scores 655. Target keeps arg0 in s3, arg1 in s0, arg3 in s2, arg2 in s1 and a separate copy of arg2 in s4 (set in prologue). Ours spills s3 later and copies arg2 after the first lbu. Saved best stays 185 (gcc-2.7.2-kmc). Next step: force the s4 copy by making the reset value a separate variable used only in the else branch, and check the `(var_a3 - 0x20) & 0xFF` argument order.",
   "by": "claude-haiku-63",
   "created_at": 1797778481.342221,
@@ -14644,7 +14653,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:720461b0fcc389db1591a7ed9df30eff066335de35198a20baaee2eb02a7054e"
  },
  {
-  "function": "func_8000B1C4",
+  "function": "fontDrawText",
   "text": "Not matched. Compiled the saved C under this function's own profile: score 630 (worse than saved best 185). The stall was in try_compiler(sn-n64-272-0006, -G0 -mips3 -O2 -mgas -meb -mhard-float): it never returned in about 7 minutes, so the profile probe is unverified. Target spills s3 (arg0) and s0/s2/s1 to the frame in its own order, and keeps arg2 in s4 as a copy set in the prologue. Next step: rerun try_compiler on sn-n64-272-0006 with the saved C and check whether it is exact there.",
   "by": "claude-haiku-62",
   "created_at": 1797781752.80112,
@@ -16281,12 +16290,20 @@
   "score_after": 0
  },
  {
-  "function": "matrixTransposeRotation",
-  "text": "Profile probe: this saved C scores 535 under sn-n64-272-0004 -G4 -mips3 -O2 -mgas -meb -mhard-float (the saved C differs from the target only in how one symbol's address is built: the target builds it in `$at` (small data) where ours splits it, and the profile's -G0 decides which globals are small), 770 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797178588.097018,
-  "score_before": 770,
-  "score_after": 535,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9a891eb0b6d0d2c392296973e78a7b3be24b88d5b977f081d418cd137614951c"
+  "function": "alSynStopVoice",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Polish rejected: locals 'fn' (reused as function pointer and integer) and 'evt'/'time' renames refused as non-simple declarations. Needs make_readable keeping the dead 'fn = 0xF' store and the duplicate fn reloads; left as is.",
+  "by": "claude-haiku-108",
+  "created_at": 1797792844.1455538,
+  "score_before": 0,
+  "score_after": 0
+ },
+ {
+  "function": "alSynStopVoice",
+  "text": "make_readable refused twice (\"compiler context changed while polishing\"); polish refuses non-simple locals (fn reused as function pointer and integer 0xF). Try again later with a fresh compile.",
+  "by": "claude-haiku-108",
+  "created_at": 1797793009.562382,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4d1fd25b01f818bba03a1bd37177d76040c3772ad9eb4bca3b502191cbc05ba0:288f92c23c7a3f8deedb1beeb6af8fd83e2f3dc233e5adddd91cfc51b91ccd90"
  }
 ]

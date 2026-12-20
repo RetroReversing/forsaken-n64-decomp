@@ -14,7 +14,7 @@ typedef struct {
 extern Head gMemBlockListHead;
 extern s32 D_800DBAB0[];
 
-Blk *func_800C4EC0(void);
+Blk *memBlockAlloc(void);
 void func_800C4F90(Blk *a, Blk *b);
 s32 func_800C4FC0(void);
 
@@ -34,7 +34,7 @@ s32 func_800C49E8(s32 arg0, u32 arg1) {
             if (s0 != NULL) {
                 do {
                     if (s0->size >= s1) {
-                        s2 = func_800C4EC0();
+                        s2 = memBlockAlloc();
                         s3 = s0->f8;
                         v = D_800DBAB0[arg1];
                         { { s5 = (s3 + v) & -v; } }

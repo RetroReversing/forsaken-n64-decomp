@@ -2,12 +2,12 @@
 s32 threadStackBind();
 s32 osCreateThread();
 s32 osStartThread();
-extern char D_8008C450[];
+extern char pfsThread[];
 extern char pfsRequestQueue[];
 extern s32 func_8000B698;
 
-void func_8000B540(void) {
-    osCreateThread(D_8008C450, 6, &func_8000B698, 0, pfsRequestQueue, 0x7D);
-    osStartThread(D_8008C450);
+void pfsThreadStart(void) {
+    osCreateThread(pfsThread, 6, &func_8000B698, 0, pfsRequestQueue, 0x7D);
+    osStartThread(pfsThread);
     threadStackBind(pfsRequestQueue - 0x2000, 6);
 }

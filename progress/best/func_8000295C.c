@@ -2,7 +2,7 @@ s32 getPhaseCode(void);
 void func_800028EC(void);
 void func_80002924(void);
 void func_80008314(void);
-void func_8000B540(void);
+void pfsThreadStart(void);
 s32 func_80002064(s32, s32, s32, s32, s32);
 void loadUpkEntryAndFlush(s32);
 void createSystemThreads(void);
@@ -47,7 +47,7 @@ void func_8000295C(void) {
             *p-- = 0;
         }
     }
-    func_8000B540();
+    pfsThreadStart();
     func_8000BD88(3);
     createSystemThreads();
     D_8004013E = 3;

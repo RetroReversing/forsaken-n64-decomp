@@ -17,32 +17,32 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void alCSeqGetLoc(void *arg0, void *arg1) {
-    s32 temp_v0;
-    s32 var_t0;
-    void *temp_a0;
-    void *temp_v1;
-    void *var_a2;
-    void *var_a3;
+/* Copies a sequence's saved location: three header words, then 16 per-track words and byte pairs, from seq into loc. */ void alCSeqGetLoc(void *seq, void *loc) {
+    s32 word;
+    s32 i;
+    void *srcByte;
+    void *dstByte;
+    void *dstWord;
+    void *srcWord;
 
-    M2C_FIELD(arg1, s32 *, 0) = (s32) M2C_FIELD(arg0, s32 *, 4);
-    var_t0 = 0;
-    M2C_FIELD(arg1, s32 *, 4) = (s32) M2C_FIELD(arg0, s32 *, 0xC);
-    M2C_FIELD(arg1, s32 *, 8) = (s32) M2C_FIELD(arg0, s32 *, 0x10);
-    var_a3 = arg0;
-    var_a2 = arg1;
+    M2C_FIELD(loc, s32 *, 0) = (s32) M2C_FIELD(seq, s32 *, 4);
+    i = 0;
+    M2C_FIELD(loc, s32 *, 4) = (s32) M2C_FIELD(seq, s32 *, 0xC);
+    M2C_FIELD(loc, s32 *, 8) = (s32) M2C_FIELD(seq, s32 *, 0x10);
+    srcWord = seq;
+    dstWord = loc;
     __repair_rows: {
-        M2C_FIELD(var_a2, s32 *, 0xC) = (s32) M2C_FIELD(var_a3, s32 *, 0x18);
-        temp_a0 = arg0 + var_t0;
-        M2C_FIELD(var_a2, s32 *, 0x4C) = (s32) M2C_FIELD(var_a3, s32 *, 0x58);
-        temp_v1 = arg1 + var_t0;
-        M2C_FIELD(temp_v1, u8 *, 0x8C) = (u8) M2C_FIELD(temp_a0, u8 *, 0x98);
-        M2C_FIELD(temp_v1, u8 *, 0x9C) = (u8) M2C_FIELD(temp_a0, u8 *, 0xA8);
-        temp_v0 = M2C_FIELD(var_a3, s32 *, 0xB8);
-        var_t0 += 1;
-        var_a3 += 4;
-        M2C_FIELD(var_a2, s32 *, 0xAC) = temp_v0;
-        var_a2 += 4;
+        M2C_FIELD(dstWord, s32 *, 0xC) = (s32) M2C_FIELD(srcWord, s32 *, 0x18);
+        srcByte = seq + i;
+        M2C_FIELD(dstWord, s32 *, 0x4C) = (s32) M2C_FIELD(srcWord, s32 *, 0x58);
+        dstByte = loc + i;
+        M2C_FIELD(dstByte, u8 *, 0x8C) = (u8) M2C_FIELD(srcByte, u8 *, 0x98);
+        M2C_FIELD(dstByte, u8 *, 0x9C) = (u8) M2C_FIELD(srcByte, u8 *, 0xA8);
+        word = M2C_FIELD(srcWord, s32 *, 0xB8);
+        i += 1;
+        srcWord += 4;
+        M2C_FIELD(dstWord, s32 *, 0xAC) = word;
+        dstWord += 4;
     }
-if (var_t0 < 0x10) goto __repair_rows;
+if (i < 0x10) goto __repair_rows;
 }

@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void * func_800C4EC0(void); /* matched callee */
+void * memBlockAlloc(void); /* matched callee */
 extern u32 osMemSize;
 extern s32 D_80022070;
 extern const s32 D_80022078;
@@ -37,14 +37,14 @@ extern M2C_UNK gMemBlockListHead;
         M2C_FIELD(block, s32 *, 0x14) = 0;
         i = nextIndex;
     } while (nextIndex < 0x40);
-    node = func_800C4EC0();
+    node = memBlockAlloc();
     { void **__fence_temp_v0_2; do { __fence_temp_v0_2 = node; } while (0); M2C_FIELD(&gMemBlockListHead, void ***, 0) = __fence_temp_v0_2; }
     M2C_FIELD(&gMemBlockListHead, s32 *, 4) = 0;
     M2C_FIELD(node, s32 *, 8) = (s32) D_80022070;
     M2C_FIELD(node, s32 *, 0xC) = (s32) D_80022070;
     M2C_FIELD(node, s32 *, 0x10) = (s32) (D_80022078 - D_80022070);
     if ((u32) osMemSize > 0x400000U) {
-        expansionNode = func_800C4EC0();
+        expansionNode = memBlockAlloc();
         M2C_FIELD(expansionNode, s32 *, 8) = 0x80400000;
         M2C_FIELD(expansionNode, s32 *, 0x10) = (s32) (osMemSize - 0x400000);
         M2C_FIELD(expansionNode, void ***, 4) = (void **) M2C_FIELD(&gMemBlockListHead, void ***, 0);

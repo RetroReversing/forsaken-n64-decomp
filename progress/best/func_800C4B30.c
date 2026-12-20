@@ -19,7 +19,7 @@ typedef struct {
     s32 m10;
 } Rec_blk;
 
-void *func_800C4EC0(void);
+void *memBlockAlloc(void);
 void func_800C4F90(void *, void *);
 void func_800C4D18(void);
 void func_800C4FC0(void);
@@ -42,8 +42,8 @@ __repair_guard_body: {
             do {
                 if ((arg0 >= ((Rec_var_s0 *) var_s0)->m8) &&
                     ((u32) (((Rec_var_s0 *) var_s0)->m8 + ((Rec_var_s0 *) var_s0)->m10) >= (arg0 + temp_s1))) {
-                    temp_s2 = func_800C4EC0();
-                    temp_v0 = func_800C4EC0();
+                    temp_s2 = memBlockAlloc();
+                    temp_v0 = memBlockAlloc();
                     ((Rec_blk *) temp_s2)->m10 = temp_s1;
                     ((Rec_blk *) temp_s2)->m8 = arg0;
                     ((Rec_blk *) temp_s2)->mC = arg0;

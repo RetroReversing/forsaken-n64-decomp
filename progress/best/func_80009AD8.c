@@ -3,7 +3,7 @@ u32 romReadWord(s32);
 void func_8000A1A0(s32, u8 *);
 void func_8000A6F0(s32, s8 *);
 void piReadWord(s32, s8 *);
-void func_80009D80(s32, s8 *);
+void upkFillMem(s32, s8 *);
 u32 checksumBytes(s32, u32);
 extern s32 D_80089FC8;
 extern u8 *D_80089FCC;
@@ -48,7 +48,7 @@ void func_80009AD8(s32 arg0, s32 arg1, s32 arg2, u32 arg3) {
             arg1 += 0x4000;
             break;
         case 0x46494C4C:
-            func_80009D80(arg0, (s8 *) arg1);
+            upkFillMem(arg0, (s8 *) arg1);
             arg0 += 8;
             arg1 += 0x4000;
             break;

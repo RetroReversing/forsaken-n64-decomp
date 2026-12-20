@@ -19,14 +19,14 @@ extern f32 m2c_fbits;
 void osCreateMesgQueue(void *, s32, s32); /* matched callee */
 void osStartThread(void *); /* matched callee */
 M2C_UNK osCreateThread(M2C_UNK *, M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK *, s32); /* extern */
-extern M2C_UNK D_8007F990;
-extern M2C_UNK D_8007FF40;
+extern M2C_UNK gCrashThread;
+extern M2C_UNK gCrashThreadStack;
 extern M2C_UNK gCrashMsgQueue;
-extern M2C_UNK D_80081B58;
+extern M2C_UNK gCrashMsgBuf;
 extern M2C_UNK crashHandlerThread;
 
-void func_80008AE0(void) {
-    osCreateMesgQueue(&gCrashMsgQueue, (s32) &D_80081B58, 1);
-    osCreateThread(&D_8007F990, 7, &crashHandlerThread, 0, &D_8007FF40, 0x32);
-    osStartThread(&D_8007F990);
+/* Creates the crash handler's message queue and thread (priority 50) and starts it. */ void createCrashHandlerThread(void) {
+    osCreateMesgQueue(&gCrashMsgQueue, (s32) &gCrashMsgBuf, 1);
+    osCreateThread(&gCrashThread, 7, &crashHandlerThread, 0, &gCrashThreadStack, 0x32);
+    osStartThread(&gCrashThread);
 }

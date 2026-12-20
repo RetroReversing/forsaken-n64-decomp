@@ -1,6 +1,6 @@
 s32 debugPrintf();
 s32 pfsRequest();
-s32 func_800C5580();
+s32 encodeFontString();
 extern char D_80022090[];
 extern u8 D_80022099;
 extern s32 gPhaseFlags;
@@ -74,8 +74,8 @@ void func_800CFB54(void) {
         var_t4_2 -= 1;
         var_v0_2 -= 1;
     } while (var_t4_2 >= 0);
-    func_800C5580("FORSAKEN", sp128);
-    func_800C5580(gSaveFileTagStr, sp140);
+    encodeFontString("FORSAKEN", sp128);
+    encodeFontString(gSaveFileTagStr, sp140);
     var_t7 = pfsRequest(0x10, gPakRequestBuf, 0x3531, 0x4E464F45, sp128, sp140, (u8 *)0x100, &sp148, 0);
     var_t4_3 = 0;
     var_v1 = sp28;

@@ -11,16 +11,16 @@
 void guMtxIdentF(f32 *);
 void guMtxF2L(f32 *, void *);
 
-void guScale(void *arg0, f32 arg1, f32 arg2, f32 arg3)
+/* Builds a scale matrix for (x, y, z) in a float matrix and converts it to the fixed-point Mtx format at mtx. */ void guScale(void *mtx, f32 x, f32 y, f32 z)
 {
-    f32 mtx[4][4];
+    f32 scaleF[4][4];
     f32 *m;
 
-    m = &mtx[0][0];
+    m = &scaleF[0][0];
     guMtxIdentF(m);
-    m[0] = arg1;
-    m[5] = arg2;
-    m[10] = arg3;
+    m[0] = x;
+    m[5] = y;
+    m[10] = z;
     m[15] = 1.0f;
-    guMtxF2L(m, arg0);
+    guMtxF2L(m, mtx);
 }
