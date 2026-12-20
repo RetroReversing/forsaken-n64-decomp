@@ -16202,14 +16202,6 @@
   "score_after": 0
  },
  {
-  "function": "audioReclaimIdleVoices",
-  "text": "rename_symbol hung for about 900 s on D_80023404 -> audioPendingMsgs (same as last session), so polish_function was blocked: it refuses until func_800081BC has a descriptive name. Planned: rename D_80023404->audioPendingMsgs, D_80023408->audioFrameCounter, D_80046730->audioMsgQueue, D_8007B990->audioNodeList, func_800081BC->audioFlushExpired. Then polish_function with renames var_s0->i, sp10->msg, var_s0_2->node, temp_s1->next and a one-line comment. Retry the rename once the server responds; check names first in case it landed.",
-  "by": "claude-haiku-108",
-  "created_at": 1797788041.595535,
-  "score_before": 0,
-  "score_after": 0
- },
- {
   "function": "updateSceneSlotEvents",
   "text": "[Released without compiling it once; notes not checked by a compile.] Blocked: rename_symbol for func_800D0EE0 (and func_8000BDE4 -> pfsSendRequest, func_80007798 -> sfxStart) hangs past 600 s; polish_function refuses until the function has a real name. Plan once renames work: polish_function with locals base->sfxSlots, base2->records, p1->recordId, p2->recordFlags, temp_a0->slotFlags, temp_v1->dataSet, temp_t0->record, idx->recordOffset, and the comment above.",
   "by": "claude-haiku-109",
@@ -16230,6 +16222,14 @@
   "text": "[Released without compiling it once; notes not checked by a compile.] Still not polished: rename_symbol hangs (290+ s, repeated calls report 'still running') for func_80007798 -> sfxStart, so the function cannot get a readable name and polish_function refuses. No renames applied. Plan once rename works: rename func_800D0EE0, then polish_function with renames base->sceneSlots, base2->recordTable, temp_t0->rec, p1->recName, p2->recEnd, idx->recOffset, temp_a0->slotFlags, temp_v1->dataSet; comment \"Plays SFX and sends a pfs request for the active slot's event flags.\" Behaviour: if scene flag 8 clear, set gActiveDataPtr from gCurrentDataSet; slot flag 0x8000 -> sfx 0x3E, scene flags |= 0xA, pfs request 0x11 for the current record; slot flag 0x4000 -> sfx 0x2E, flags |= 0xA. Header needs a record struct for D_800E56C0 (0x38 stride) and a slot table struct for D_800E53A0 (stride 0xC, flags word at +0x28).",
   "by": "claude-haiku-109",
   "created_at": 1797788497.705888,
+  "score_before": 0,
+  "score_after": 0
+ },
+ {
+  "function": "audioReclaimIdleVoices",
+  "text": "rename_symbol hung for about 900 s on D_80023404 -> audioPendingMsgs (same as last session), so polish_function was blocked: it refuses until func_800081BC has a descriptive name. Planned: rename D_80023404->audioPendingMsgs, D_80023408->audioFrameCounter, D_80046730->audioMsgQueue, D_8007B990->audioNodeList, func_800081BC->audioFlushExpired. Then polish_function with renames var_s0->i, sp10->msg, var_s0_2->node, temp_s1->next and a one-line comment. Retry the rename once the server responds; check names first in case it landed.",
+  "by": "claude-haiku-108",
+  "created_at": 1797788041.595535,
   "score_before": 0,
   "score_after": 0
  }
