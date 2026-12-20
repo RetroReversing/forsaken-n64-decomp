@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1797807616.852824,
- "revision": 2747,
+ "saved_at": 1797807806.110516,
+ "revision": 2753,
  "title": "Forsaken",
  "platform": "n64",
  "game": {
@@ -4659,6 +4659,20 @@
    "timeout": 20,
    "function": "noOpCallback",
    "vram": 2148291720
+  },
+  "28624:2147509200": {
+   "toolchain": "sn-n64-272-0004",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mhard-float"
+   ],
+   "timeout": 20,
+   "function": "func_800063D0",
+   "vram": 2147509200
   }
  },
  "instructions": "",
@@ -4755,7 +4769,8 @@
   "local_source_382252089945": "common_local_source_382252089945.h",
   "local_source_382252089946": "common_local_source_382252089946.h",
   "program_800B82B0": "common_program_800B82B0.h",
-  "main_text_27C0": "common_main_text_27C0.h"
+  "main_text_27C0": "common_main_text_27C0.h",
+  "code_80006250": "common_code_80006250.h"
  },
  "functions": {
   "main": {
@@ -4845,8 +4860,8 @@
   },
   "func_800063D0": {
    "vram": 2147509200,
-   "best_score": 200,
-   "best_by": ""
+   "matched_by": "claude-haiku-62",
+   "readable": false
   },
   "spTaskQueueAdvance": {
    "vram": 2147509372,

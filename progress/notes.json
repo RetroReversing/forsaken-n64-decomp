@@ -1601,15 +1601,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:14a42af4288e176f6f9463e2c0c3652be010aa2d89b287186a7336db9b245727"
  },
  {
-  "function": "func_800063D0",
-  "text": "Best 1350 (rev c5335f7ece2eb5165faa). Structure is roughly right (flags=arg0[0]; (s32**)(arg0+0xC)==1 gate; flags&8 path with head=D_800401F0 local pointer; osSendMesg else path). Still differs: target uses beql branch-likely with store in delay slot for the v1==NULL test and a different exit layout; ret-variable shared exit scored worse (1795). Next step: test `if (v1 == NULL) { head->x = arg0; } else { ... }` with the osViSwapBuffer return in a separate block, to get the beql shape.",
-  "by": "claude-haiku-62",
-  "created_at": 1797179568.175141,
-  "score_before": 2150,
-  "score_after": 1350,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:720461b0fcc389db1591a7ed9df30eff066335de35198a20baaee2eb02a7054e"
- },
- {
   "function": "romReadWord",
   "text": "Stopping here for this session: the turn/context allowance is nearly used, so I am not running more compiles. Best 880 (rev d7a1d92f62ba6b560f11). Structure fits; remaining diff is the stack layout (sp10 0x10, sp14 0x14, s0 saved 0x18, ra 0x1c) and where the early *(s32*)arg0 return sits relative to the shared epilogue. Next step: copy the parameter into a local kept in s0 across the calls, and move the early return after the loop.",
   "by": "claude-haiku-62",
@@ -3225,15 +3216,6 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:509fb8d8aa6d5de16135328e13102cb5a3dbc868a8dbd48850cec68c029ec5fe"
  },
  {
-  "function": "func_800063D0",
-  "text": "Best is 720 (rev 683ba33e7da7911e2f87): the candidate with `if (head->0x10 == NULL)` as an else-less branch (store head->0x10=arg0, osViSwapBuffer, return 1) and a `do{}while` loop for the tail walk, with the tail store `v1->0x10=arg0` in the non-empty path. Tried: a shared-tail while-loop form (1350, worse); the v1!=NULL-first form with nested if (1350). Target still has `beql v0,zero` (branch-likely) around `sw a0,0x10(v1)` and a shared return/store tail at 0x98. Next step: try the loop-head form `if (v1 != NULL && v1->0x10 == NULL) { v1->0x10 = arg0; } else if (...)` from the 720 candidate, or try try_local_repairs(compare=true) on the 720 revision for branch_orientation.",
-  "by": "claude-haiku-63",
-  "created_at": 1797191132.531686,
-  "score_before": 1350,
-  "score_after": 720,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:720461b0fcc389db1591a7ed9df30eff066335de35198a20baaee2eb02a7054e"
- },
- {
   "function": "crashDrawGlyph",
   "text": "Not worked this session. Start from saved_best (150, rev e7581f396eda7cdbfd7d). My one attempt at a cast-based rewrite failed to compile (a stray leading M2C_UNK declaration line before the function; the typedef macro is not in the header). Next step: keep the m2c typedef block out of the source and retry.",
   "by": "claude-haiku-63",
@@ -4807,15 +4789,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:14a42af4288e176f6f9463e2c0c3652be010aa2d89b287186a7336db9b245727"
  },
  {
-  "function": "func_800063D0",
-  "text": "Not matched. Best stays 720 (83.2%, the nested form already saved). Tried a flattened form (early `if (v1 == NULL)` return, then `if (v1->next == NULL)` return, then the do-while) -> 1510, worse: it turns the target's branch-likely pairs into plain bnez/j chains. Target's shape: `beql v1,0` jumps to the osViSwapBuffer block with the `head->next = arg0` store in the delay slot; the non-null case does `lw v0,0x10(v1); beql v0,0` with the `v1->next = arg0` store in the delay slot, then a do-while loop with a `nop`. Remaining diff in the 720 source: the non-null tail jumps (`j ...+0x98`) and the nop placement. Next step: keep the 720 nested structure and make the else branch a `while` (not do-while) with the loop body reading `v1 = v1->next` so the compiler emits the beql delay-slot store; or try compile_variants on the three branch orders.",
-  "by": "claude-haiku-62",
-  "created_at": 1797196436.50092,
-  "score_before": 720,
-  "score_after": 720,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:720461b0fcc389db1591a7ed9df30eff066335de35198a20baaee2eb02a7054e"
- },
- {
   "function": "romReadWord",
   "text": "Not matched; saved best 835 (rev 9591a4002b3d052955c0) stands. Tried this claim: (a) plain rewrite with the `arg0 & 3` block first, range check returning *(s32*)arg0 early, while loop: 880. (b) same but with the loop nested under the range check and the `*(s32*)arg0` return last: 960. Both put the osGetTime/ func_8001F5B0 loop in a different block shape from the target, which tests the range check with beqz to a shared epilogue (j to +0x98). Next step: start from saved_best and only change the range check from `>` to a bool local, keeping the loop body unchanged. Released early because my effort budget for this session is nearly spent.",
   "by": "claude-haiku-63",
@@ -5949,14 +5922,6 @@
   "created_at": 1797199820.093681,
   "score_before": 275,
   "score_after": 275
- },
- {
-  "function": "func_800063D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (effort budget). Next agent: read get_function(section=\"brief\") first.",
-  "by": "claude-haiku-63",
-  "created_at": 1797199821.347733,
-  "score_before": 720,
-  "score_after": 720
  },
  {
   "function": "startIoThread",
@@ -8218,15 +8183,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:ed9bd3159f35e620c0d046ddf06d43b9e07bd08ceb82e52ef11d405ee627ec38"
  },
  {
-  "function": "func_800063D0",
-  "text": "Target flow (verified from asm): flags=a0[0]; if (flags&3) return 0; if (*(s32**)(a0+0xC)->... value != 1) return 0; if (flags & 8) { a0[0x10]=0; head = &D_800401F0 (addiu into reg, then lw 0x10); if (head->0x10 == 0) { head->0x10 = a0 (beql delay slot); osViSwapBuffer(a0->4); return 1; } v1 = head->0x10; if (v1->0x10 == 0) { v1->0x10 = a0 (beql delay slot) } else { walk v1 = v1->0x10 while v1->0x10 != 0; v1->0x10 = a0 } return 1; } else { if (a0->8) osSendMesg(a0->8, 2, 0); return 1 }. Tried this session: early-return form 1740 (direct D_800401F0+0x10 addressing is wrong shape); head-pointer form 1190; saved best 200 stays better. Both are branch-likely (beql) shapes the C form does not produce. Next step: test the nested if-else variant with the store in the non-empty branch and the osViSwapBuffer call in the empty branch as a true else, and compare the beql placement with try_local_repairs(compare=true).",
-  "by": "claude-haiku-62",
-  "created_at": 1797268142.219194,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:720461b0fcc389db1591a7ed9df30eff066335de35198a20baaee2eb02a7054e"
- },
- {
   "function": "fontDrawText",
   "text": "Not matched; releasing now. Saved best 185 (use get_candidate base=saved_best). Latest rewrite scored 630, worse: target keeps arg0 in $s3 via a late move, spills s0/s2/s1 before the loop, and computes sll after `arg1 += 1`. The mismatch is register allocation and statement order in a small loop; no source spelling tried moved closer. Next step: try_local_repairs on the saved_best revision for temporary lifetimes (arg2 copy vs direct use, arg3/arg0 load order).",
   "by": "claude-haiku-63",
@@ -8288,15 +8244,6 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:f76b7103539fb004b64daa33d07718cd09894216e9d8ecb8943a263eab59eb0c"
- },
- {
-  "function": "func_800063D0",
-  "text": "Releasing now: the residual is one delay-slot nop (target) vs move $v0,$zero (mine), and the two obvious restructures did not improve it (200 kept as best, `return 1` per branch gives 370). Next step: keep the 200 variant with the single __shared_return_1 label and try the branch-likely (beql) form of the flags&8 test, to get the delay-slot nop.",
-  "by": "claude-haiku-63",
-  "created_at": 1797268516.203451,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:720461b0fcc389db1591a7ed9df30eff066335de35198a20baaee2eb02a7054e"
  },
  {
   "function": "func_8000B5D0",
@@ -8625,15 +8572,6 @@
   "created_at": 1797269425.122179,
   "score_before": 370,
   "score_after": 370
- },
- {
-  "function": "func_800063D0",
-  "text": "claude-haiku-62 (session 3): saved best stays 200 (the goto __shared_return_1 form). Replacing the goto with a `return 1` per branch scored 370 (the flags&8 branch then compiles as `move $v0,$zero` where the target has a delay-slot nop). Compile of the current source gives 370, with the first diff at the `bne $v1,$v0` return-1 test. Next step: take the saved 200 C and try the branch-likely (beql) form of the flags&8 test, as the claude-haiku-63 note suggests; not tried in this session.",
-  "by": "claude-haiku-62",
-  "created_at": 1797269430.105518,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:720461b0fcc389db1591a7ed9df30eff066335de35198a20baaee2eb02a7054e"
  },
  {
   "function": "func_800CEC64",
@@ -10359,14 +10297,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:8b67beb2a1789d4d1abff3d2bc44f0c82769201d38ee4d641acd593f1f5127ab"
  },
  {
-  "function": "func_800063D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No new compile this claim. Asm confirms the shape: flags is loaded into a1 and passed to osViSwapBuffer; the osViSwap path ends with `j` to the return with addiu v0,1 in the delay slot, and the jal is followed by a nop. Earlier return-1-per-branch rewrites scored 370, so keep the saved 200 variant. Next step: try the beql form of the flags&8 test as the handoff suggests.",
-  "by": "claude-haiku-63",
-  "created_at": 1797273346.324537,
-  "score_before": 200,
-  "score_after": 200
- },
- {
   "function": "func_80009AD8",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-5-5: claimed at saved best 1690 (rev dc6aa6da7c2c79fe55be); did not compile again this round, releasing at effort limit. Open issues: the tail loop in the RAW-chunk case (0x52415721) is a placeholder, `var_s3 = (u8)*temp_v0; var_s3 += 1;` is not the original semantics, so it should be rewritten from the assembly before tuning registers. Also target loads 0x128($sp) after the func_8000A0E4 call, and the tail beqz/move differs. Next step: rewrite the 0x52415721 case body from the target assembly, then match the sp128 temp.",
   "by": "claude-haiku-62",
@@ -11018,15 +10948,6 @@
   "score_after": 150
  },
  {
-  "function": "func_800063D0",
-  "text": "Saved best 200 stays. Found: osViSwapBuffer takes ONE argument (s32), so the 200 form's two-argument call is wrong; the one-arg call is `osViSwapBuffer(*(s32 *)(arg0 + 4))`. Also take `head = D_800401F0` as a u8* and index head+0x10 (using the global directly gave a different %lo base). Best of these: 560 (86.9%) with `if (v1 != NULL) { if (next == NULL) next=arg0; else { do v1=next(v1) while (next(v1)!=NULL); next=arg0; } } else { head+0x10=arg0; osViSwapBuffer(...); return 1; }` and `*(arg0+0x10)=NULL` before the head load. Remaining diff: the target's do-while tail uses beql to the store and a second `lw v0,0x10(v1)` after the loop; ours jumps. Next step: write the loop as `for (;;)` with the store inside, or swap the arms of the `next == NULL` test to get beql orientation.\nhead-pointer version with if(v1!=NULL) arms (560); global-direct version (1190); original 200 form with two-arg osViSwapBuffer\n560 vs saved 200; remaining diff is branch orientation in the list-append tail",
-  "by": "claude-haiku-62",
-  "created_at": 1797286868.968239,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:720461b0fcc389db1591a7ed9df30eff066335de35198a20baaee2eb02a7054e"
- },
- {
   "function": "fontDrawText",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under sn-n64-272-0006 (-G0 -mips3 -O2 -mgas -meb -mhard-float) the best is score 125 with: x0 = arg2 as a separate s32; var_s1 = arg2; var_s0 = arg1; var_s2 = arg3; the do-while as in the saved C, with the newline reset `var_s1 = x0`. Remaining diff: target keeps the arg2 copy in s4 and x in s1; ours swaps them (regalloc), and the target computes `sll $a1,$s1,16` before `addiu $s0,$s0,1`. Tried under sn-0006 and worse: x0 declared first (180), x0 init from x0 for var_s1 (150), arg2 in var_a1 init (150). Next step: under sn-0006, try declaring var_s1 before var_s2 in the 125 version, or set x0 after var_s1 in source to flip which copy gets s1. Keep the function's own profile in mind: scores there were 185-225.",
   "by": "claude-haiku-62",
@@ -11245,14 +11166,6 @@
   "score_after": 150
  },
  {
-  "function": "func_800063D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not examined this session: claimed as a queued neighbour and released without a compile. No progress.",
-  "by": "claude-haiku-62",
-  "created_at": 1797287876.677428,
-  "score_before": 200,
-  "score_after": 200
- },
- {
   "function": "fontDrawText",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62: not matched. Under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float the best I reached is 125 (97.2%), the x0-copy structure from the handoff. Remaining diff: the target copies arg2 into $s4 first (`move $s4,$a2` before the sll of s1), and keeps s1 as x; the draft makes `move $s4,$s1`. Moving `x0 = arg2` to the top and `var_s1 = arg2` after the other inits scored 180 (worse, 6 regalloc differences). Next step: try a declaration with x0 initialised in the declaration list, or a single arg2 copy used for both the newline reset and the loop start, and compare with try_local_repairs on the 125 source.",
   "by": "claude-haiku-62",
@@ -11452,14 +11365,6 @@
   "created_at": 1797288985.682102,
   "score_before": 150,
   "score_after": 150
- },
- {
-  "function": "func_800063D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Haiku-64: Not compiled this claim; released to keep the session moving. The saved C is a repair-artifact draft (goto __shared_return_1, do/while in the list walk, and a one-arg osViSwapBuffer call with flags as the second argument) that does not compile cleanly under sn-n64-272-0004. The previous note's finding stands: osViSwapBuffer takes one s32 argument, so the call should be osViSwapBuffer(*(s32 *)(arg0 + 4)). Next step: rewrite from the target assembly as a clean function with the list walk as a plain while loop, then compile and compare against the saved best of 200.",
-  "by": "claude-haiku-62",
-  "created_at": 1797288994.135225,
-  "score_before": 200,
-  "score_after": 200
  },
  {
   "function": "fontDrawText",
@@ -14318,15 +14223,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:2e2f869dfcf4fddd79c442fe8a7297c07ad87c39897aaeb7d1538ad5ca90db11"
  },
  {
-  "function": "func_800063D0",
-  "text": "Saved best 200 (own profile) stays. Key findings: (1) osViSwapBuffer takes ONE arg (framebuffer = arg0[4]); the caller's (void*,u8) prototype is wrong. (2) D_800401F0 must go through a pointer variable (`head = D_800401F0; v1 = *(u8**)(head+0x10)`), otherwise the compiler folds +0x10 into a %lo(D_80040200) symbol and the lui/addiu pair is lost. (3) Target returns through a single exit with v0 preset to 0 in the bnez delay slot and set to 1 on the send/normal path: `ret = 0; ... ret = 1; return ret;` gives 310 (92.7%) but its ret lands in $a2 (move $a2,$zero x2) instead of $v0. Also the swap path returns 1 directly (j to the common exit with addiu v0,1). Next step: keep the ret=0 at the top, make the swap path `ret = 1; osViSwapBuffer(...); return ret;` or try_local_repairs on the 310 candidate to move ret into $v0 (scratch_role_reuse / parameter_carriers families).",
-  "by": "claude-haiku-62",
-  "created_at": 1797778409.40834,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:720461b0fcc389db1591a7ed9df30eff066335de35198a20baaee2eb02a7054e"
- },
- {
   "function": "func_80008354",
   "text": "[Released without compiling it once; notes not checked by a compile.] Re-claimed and released without a new compile: ido-7.1 and ido-5.3 both score 370 (lui $at, stray addiu), so they are not the compiler. Still best 70. No new idea beyond the earlier notes.",
   "by": "claude-haiku-63",
@@ -14544,15 +14440,6 @@
   "score_before": 165,
   "score_after": 165,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:2e2f869dfcf4fddd79c442fe8a7297c07ad87c39897aaeb7d1538ad5ca90db11"
- },
- {
-  "function": "func_800063D0",
-  "text": "Best stays at 200 (saved). Current structure (candidate revision 5873e4f29cb901a3e6cc, score 370) matches the control flow except the return-value setup: target has a nop in the delay slot where ours has `move $v0,$zero` (an explicit `return 0` path materialised too early), and the branch targets are off by one block (0x98 vs 0x7c). Note: spTaskQueue must be read through a local `head = spTaskQueue` (lui/addiu of the base, then lw 0x10(head)); writing `spTaskQueue + 0x10` directly folds to D_80040200 and mis-scores (1900). Also the call osViSwapBuffer gets only one argument (framebuffer). Next step: set the return value at the end (e.g. `return 0` only on the outer-if-else fallthrough) so no `move $v0,$zero` is emitted at the delay slot, then retune the 0x98/0x7c join with a shared return.",
-  "by": "claude-haiku-63",
-  "created_at": 1797781459.428894,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:720461b0fcc389db1591a7ed9df30eff066335de35198a20baaee2eb02a7054e"
  },
  {
   "function": "fontDrawText",
@@ -16701,5 +16588,118 @@
   "created_at": 1797645624.991776,
   "score_before": 10,
   "score_after": 1815
+ },
+ {
+  "function": "func_800063D0",
+  "text": "Best 1350 (rev c5335f7ece2eb5165faa). Structure is roughly right (flags=arg0[0]; (s32**)(arg0+0xC)==1 gate; flags&8 path with head=D_800401F0 local pointer; osSendMesg else path). Still differs: target uses beql branch-likely with store in delay slot for the v1==NULL test and a different exit layout; ret-variable shared exit scored worse (1795). Next step: test `if (v1 == NULL) { head->x = arg0; } else { ... }` with the osViSwapBuffer return in a separate block, to get the beql shape.",
+  "by": "claude-haiku-62",
+  "created_at": 1797179568.175141,
+  "score_before": 2150,
+  "score_after": 1350,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:720461b0fcc389db1591a7ed9df30eff066335de35198a20baaee2eb02a7054e"
+ },
+ {
+  "function": "func_800063D0",
+  "text": "Best is 720 (rev 683ba33e7da7911e2f87): the candidate with `if (head->0x10 == NULL)` as an else-less branch (store head->0x10=arg0, osViSwapBuffer, return 1) and a `do{}while` loop for the tail walk, with the tail store `v1->0x10=arg0` in the non-empty path. Tried: a shared-tail while-loop form (1350, worse); the v1!=NULL-first form with nested if (1350). Target still has `beql v0,zero` (branch-likely) around `sw a0,0x10(v1)` and a shared return/store tail at 0x98. Next step: try the loop-head form `if (v1 != NULL && v1->0x10 == NULL) { v1->0x10 = arg0; } else if (...)` from the 720 candidate, or try try_local_repairs(compare=true) on the 720 revision for branch_orientation.",
+  "by": "claude-haiku-63",
+  "created_at": 1797191132.531686,
+  "score_before": 1350,
+  "score_after": 720,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:720461b0fcc389db1591a7ed9df30eff066335de35198a20baaee2eb02a7054e"
+ },
+ {
+  "function": "func_800063D0",
+  "text": "Not matched. Best stays 720 (83.2%, the nested form already saved). Tried a flattened form (early `if (v1 == NULL)` return, then `if (v1->next == NULL)` return, then the do-while) -> 1510, worse: it turns the target's branch-likely pairs into plain bnez/j chains. Target's shape: `beql v1,0` jumps to the osViSwapBuffer block with the `head->next = arg0` store in the delay slot; the non-null case does `lw v0,0x10(v1); beql v0,0` with the `v1->next = arg0` store in the delay slot, then a do-while loop with a `nop`. Remaining diff in the 720 source: the non-null tail jumps (`j ...+0x98`) and the nop placement. Next step: keep the 720 nested structure and make the else branch a `while` (not do-while) with the loop body reading `v1 = v1->next` so the compiler emits the beql delay-slot store; or try compile_variants on the three branch orders.",
+  "by": "claude-haiku-62",
+  "created_at": 1797196436.50092,
+  "score_before": 720,
+  "score_after": 720,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:720461b0fcc389db1591a7ed9df30eff066335de35198a20baaee2eb02a7054e"
+ },
+ {
+  "function": "func_800063D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (effort budget). Next agent: read get_function(section=\"brief\") first.",
+  "by": "claude-haiku-63",
+  "created_at": 1797199821.347733,
+  "score_before": 720,
+  "score_after": 720
+ },
+ {
+  "function": "func_800063D0",
+  "text": "Target flow (verified from asm): flags=a0[0]; if (flags&3) return 0; if (*(s32**)(a0+0xC)->... value != 1) return 0; if (flags & 8) { a0[0x10]=0; head = &D_800401F0 (addiu into reg, then lw 0x10); if (head->0x10 == 0) { head->0x10 = a0 (beql delay slot); osViSwapBuffer(a0->4); return 1; } v1 = head->0x10; if (v1->0x10 == 0) { v1->0x10 = a0 (beql delay slot) } else { walk v1 = v1->0x10 while v1->0x10 != 0; v1->0x10 = a0 } return 1; } else { if (a0->8) osSendMesg(a0->8, 2, 0); return 1 }. Tried this session: early-return form 1740 (direct D_800401F0+0x10 addressing is wrong shape); head-pointer form 1190; saved best 200 stays better. Both are branch-likely (beql) shapes the C form does not produce. Next step: test the nested if-else variant with the store in the non-empty branch and the osViSwapBuffer call in the empty branch as a true else, and compare the beql placement with try_local_repairs(compare=true).",
+  "by": "claude-haiku-62",
+  "created_at": 1797268142.219194,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:720461b0fcc389db1591a7ed9df30eff066335de35198a20baaee2eb02a7054e"
+ },
+ {
+  "function": "func_800063D0",
+  "text": "Releasing now: the residual is one delay-slot nop (target) vs move $v0,$zero (mine), and the two obvious restructures did not improve it (200 kept as best, `return 1` per branch gives 370). Next step: keep the 200 variant with the single __shared_return_1 label and try the branch-likely (beql) form of the flags&8 test, to get the delay-slot nop.",
+  "by": "claude-haiku-63",
+  "created_at": 1797268516.203451,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:720461b0fcc389db1591a7ed9df30eff066335de35198a20baaee2eb02a7054e"
+ },
+ {
+  "function": "func_800063D0",
+  "text": "claude-haiku-62 (session 3): saved best stays 200 (the goto __shared_return_1 form). Replacing the goto with a `return 1` per branch scored 370 (the flags&8 branch then compiles as `move $v0,$zero` where the target has a delay-slot nop). Compile of the current source gives 370, with the first diff at the `bne $v1,$v0` return-1 test. Next step: take the saved 200 C and try the branch-likely (beql) form of the flags&8 test, as the claude-haiku-63 note suggests; not tried in this session.",
+  "by": "claude-haiku-62",
+  "created_at": 1797269430.105518,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:720461b0fcc389db1591a7ed9df30eff066335de35198a20baaee2eb02a7054e"
+ },
+ {
+  "function": "func_800063D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No new compile this claim. Asm confirms the shape: flags is loaded into a1 and passed to osViSwapBuffer; the osViSwap path ends with `j` to the return with addiu v0,1 in the delay slot, and the jal is followed by a nop. Earlier return-1-per-branch rewrites scored 370, so keep the saved 200 variant. Next step: try the beql form of the flags&8 test as the handoff suggests.",
+  "by": "claude-haiku-63",
+  "created_at": 1797273346.324537,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_800063D0",
+  "text": "Saved best 200 stays. Found: osViSwapBuffer takes ONE argument (s32), so the 200 form's two-argument call is wrong; the one-arg call is `osViSwapBuffer(*(s32 *)(arg0 + 4))`. Also take `head = D_800401F0` as a u8* and index head+0x10 (using the global directly gave a different %lo base). Best of these: 560 (86.9%) with `if (v1 != NULL) { if (next == NULL) next=arg0; else { do v1=next(v1) while (next(v1)!=NULL); next=arg0; } } else { head+0x10=arg0; osViSwapBuffer(...); return 1; }` and `*(arg0+0x10)=NULL` before the head load. Remaining diff: the target's do-while tail uses beql to the store and a second `lw v0,0x10(v1)` after the loop; ours jumps. Next step: write the loop as `for (;;)` with the store inside, or swap the arms of the `next == NULL` test to get beql orientation.\nhead-pointer version with if(v1!=NULL) arms (560); global-direct version (1190); original 200 form with two-arg osViSwapBuffer\n560 vs saved 200; remaining diff is branch orientation in the list-append tail",
+  "by": "claude-haiku-62",
+  "created_at": 1797286868.968239,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:720461b0fcc389db1591a7ed9df30eff066335de35198a20baaee2eb02a7054e"
+ },
+ {
+  "function": "func_800063D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not examined this session: claimed as a queued neighbour and released without a compile. No progress.",
+  "by": "claude-haiku-62",
+  "created_at": 1797287876.677428,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_800063D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Haiku-64: Not compiled this claim; released to keep the session moving. The saved C is a repair-artifact draft (goto __shared_return_1, do/while in the list walk, and a one-arg osViSwapBuffer call with flags as the second argument) that does not compile cleanly under sn-n64-272-0004. The previous note's finding stands: osViSwapBuffer takes one s32 argument, so the call should be osViSwapBuffer(*(s32 *)(arg0 + 4)). Next step: rewrite from the target assembly as a clean function with the list walk as a plain while loop, then compile and compare against the saved best of 200.",
+  "by": "claude-haiku-62",
+  "created_at": 1797288994.135225,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_800063D0",
+  "text": "Saved best 200 (own profile) stays. Key findings: (1) osViSwapBuffer takes ONE arg (framebuffer = arg0[4]); the caller's (void*,u8) prototype is wrong. (2) D_800401F0 must go through a pointer variable (`head = D_800401F0; v1 = *(u8**)(head+0x10)`), otherwise the compiler folds +0x10 into a %lo(D_80040200) symbol and the lui/addiu pair is lost. (3) Target returns through a single exit with v0 preset to 0 in the bnez delay slot and set to 1 on the send/normal path: `ret = 0; ... ret = 1; return ret;` gives 310 (92.7%) but its ret lands in $a2 (move $a2,$zero x2) instead of $v0. Also the swap path returns 1 directly (j to the common exit with addiu v0,1). Next step: keep the ret=0 at the top, make the swap path `ret = 1; osViSwapBuffer(...); return ret;` or try_local_repairs on the 310 candidate to move ret into $v0 (scratch_role_reuse / parameter_carriers families).",
+  "by": "claude-haiku-62",
+  "created_at": 1797778409.40834,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:720461b0fcc389db1591a7ed9df30eff066335de35198a20baaee2eb02a7054e"
+ },
+ {
+  "function": "func_800063D0",
+  "text": "Best stays at 200 (saved). Current structure (candidate revision 5873e4f29cb901a3e6cc, score 370) matches the control flow except the return-value setup: target has a nop in the delay slot where ours has `move $v0,$zero` (an explicit `return 0` path materialised too early), and the branch targets are off by one block (0x98 vs 0x7c). Note: spTaskQueue must be read through a local `head = spTaskQueue` (lui/addiu of the base, then lw 0x10(head)); writing `spTaskQueue + 0x10` directly folds to D_80040200 and mis-scores (1900). Also the call osViSwapBuffer gets only one argument (framebuffer). Next step: set the return value at the end (e.g. `return 0` only on the outer-if-else fallthrough) so no `move $v0,$zero` is emitted at the delay slot, then retune the 0x98/0x7c join with a shared return.",
+  "by": "claude-haiku-63",
+  "created_at": 1797781459.428894,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:720461b0fcc389db1591a7ed9df30eff066335de35198a20baaee2eb02a7054e"
  }
 ]
