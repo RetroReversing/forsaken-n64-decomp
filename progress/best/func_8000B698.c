@@ -46,7 +46,7 @@ extern u8 D_800287B1;
 extern s32 D_800287B8;
 extern s32 D_800287BC;
 extern s32 D_800287C0;
-extern char pfsStates[];
+extern char pfsRequestQueue[];
 extern char D_8008E620[];
 extern char pfsReplyQueue[];
 extern char D_8008E690[];
@@ -88,10 +88,10 @@ void func_8000B698(void) {
     sp38 = 2;
     func_80002E80(&D_8008ED48, 0, 0x18);
     func_80002E80(&D_8008E708, 0, 0x10);
-    osCreateMesgQueue(pfsStates, D_8008E620, 0x14);
+    osCreateMesgQueue(pfsRequestQueue, D_8008E620, 0x14);
     osCreateMesgQueue(pfsReplyQueue, D_8008E690, 0x14);
-    osSetEventMesg(5, pfsStates, &sp38);
-    osContInit(pfsStates, &D_800287B0, D_8008E6E0);
+    osSetEventMesg(5, pfsRequestQueue, &sp38);
+    osContInit(pfsRequestQueue, &D_800287B0, D_8008E6E0);
     sp68 = 0x8000;
     D_8008ED47 = 0x17;
     D_8008ED45 = 0x17;
@@ -100,7 +100,7 @@ void func_8000B698(void) {
     D_800287B1 = D_800287B0;
 loop_1:
 loop_2:
-    var_a0 = pfsStates;
+    var_a0 = pfsRequestQueue;
 loop_3:
     D_800287C0 = 1;
     osRecvMesg(var_a0, &sp60, 1);
@@ -171,16 +171,16 @@ loop_3:
         if (!(var_s7 & 0xFF)) {
             if (sp68 != 0x8000) {
                 if (sp68 != 0x8001) {
-                    var_a0 = pfsStates;
+                    var_a0 = pfsRequestQueue;
                 } else {
-                    if (osContStartReadData(pfsStates) == 0) {
+                    if (osContStartReadData(pfsRequestQueue) == 0) {
                         var_t2 = 0x8000;
                         goto block_29;
                     }
                     goto loop_2;
                 }
             } else {
-                if (osContStartQuery(pfsStates) == 0) {
+                if (osContStartQuery(pfsRequestQueue) == 0) {
                     var_t2 = 0x8001;
 block_29:
                     sp68 = var_t2;

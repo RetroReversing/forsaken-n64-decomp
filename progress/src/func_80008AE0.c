@@ -21,12 +21,12 @@ void osStartThread(void *); /* matched callee */
 M2C_UNK osCreateThread(M2C_UNK *, M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK *, s32); /* extern */
 extern M2C_UNK D_8007F990;
 extern M2C_UNK D_8007FF40;
-extern M2C_UNK D_80081B40;
+extern M2C_UNK gCrashMsgQueue;
 extern M2C_UNK D_80081B58;
-extern M2C_UNK func_80008B58;
+extern M2C_UNK crashHandlerThread;
 
 void func_80008AE0(void) {
-    osCreateMesgQueue(&D_80081B40, (s32) &D_80081B58, 1);
-    osCreateThread(&D_8007F990, 7, &func_80008B58, 0, &D_8007FF40, 0x32);
+    osCreateMesgQueue(&gCrashMsgQueue, (s32) &D_80081B58, 1);
+    osCreateThread(&D_8007F990, 7, &crashHandlerThread, 0, &D_8007FF40, 0x32);
     osStartThread(&D_8007F990);
 }

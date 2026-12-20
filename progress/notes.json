@@ -1798,7 +1798,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:1843d403904f7f947eb0ac1ad093a9c631f185b1ddb7142e8de4785be8c0571a"
  },
  {
-  "function": "func_800062DC",
+  "function": "createSystemThreads",
   "text": "Stalled at 676 after 4 compiles with no improvement (saved best 571 is from an earlier attempt). Cause: the target keeps D_800463B8 in two registers and saves four callee-saved slots plus ra at frame 0x28; my C CSEs the address and saves ra at 0x20. Local char* temps and (void*) casts did not change the output. Next step: try a source shape that forces a second address materialisation for the stack argument (for example a struct or array-based stack pointer), and try the saved best 571 source with compile_patch.",
   "by": "claude-haiku-62",
   "created_at": 1797180692.877791,
@@ -1807,7 +1807,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:32f1739a129be8cea44023d07b701d89395ad4caf1c3a466d9ea2ea99a8db583"
  },
  {
-  "function": "func_800086B8",
+  "function": "checkThreadStacks",
   "text": "Stalled at best 270 (95.7%) after 4 compiles with no improvement. The source with buf[256], the index loop and D_80023688[i] is the saved best. The remaining diff is the target's `beql $a3,$zero` branch-likely (addiu s0 in the delay slot), which the C compiler does not emit for this shape, and the lw of D_80023688[i] order. Tried: pointer walk (630), do/while (510). Next step: search_flags for a flag that yields branch-likely, or accept 270 as the best.",
   "by": "claude-haiku-62",
   "created_at": 1797180817.299233,
@@ -1860,7 +1860,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4be61cad1085ce2ea4250526e8dbf014b99402f1389b138c2acf4186dfeb0783"
  },
  {
-  "function": "func_800CBFC8",
+  "function": "menuNextEnabledEntry",
   "text": "Best 400 (sn-n64-272-0004 -O2). Target wraps with `addiu; sltiu $v0,$a0,0x96; beql $v0,$zero; move $a0,$zero` (real forward branch). Mine gives branchless `negu/and`. Tried `if (i >= 0x96U)`, `if (!(i < 0x96U))`, empty-then/else, and `i = i + 1` form: all 400. Next step: a signed index with `i < 0x96` compare, or a structure where the wrap is a separate guard, to force a branch.",
   "by": "claude-haiku-63",
   "created_at": 1797181293.213265,
@@ -2377,7 +2377,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:10bdbef316e634f4239c34c00550b914e5c6e389be92ac8fee52b5d11caa80ff"
  },
  {
-  "function": "func_800095B8",
+  "function": "videoResetFramebuffer",
   "text": "Still open, 76% (1540, start_from source). Target dispatch on D_80000300: ==1 -> &D_80028E10; <2 and ==0 -> &D_80029270; ==2 -> &D_800296D0; other values skip; all paths join at osViSetMode(a0). Tried: goto-based dispatch (2285, worse). Remaining diff: branch orientation and the lui hi of D_80000EA4 placement after the call (target loads a0 before the slti test). Next step: keep the 1540 shape, try structured_backedge / branch_orientation repairs via try_local_repairs on the do-while loop, then the register of the D_80000EA4 load.\n(The best attempt is now C that does what the game does, score 1540: the lower-scoring C before it doesn't.)",
   "by": "claude-haiku-62",
   "created_at": 1797185846.682349,
@@ -2404,7 +2404,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7076fb38b821ad0b42bdb35dbb122f8ad288617ccb918ea60c2505353fa237de"
  },
  {
-  "function": "func_800085B0",
+  "function": "checkStackSlot",
   "text": "Stopping: best 427 (93.5%). The remaining diff is the callee-saved register set and frame (target keeps s3=copy of counter and s4=&D_800008C0 across the loop, frame 0x24). Copy-of-counter and local-repair families did not change it. See the earlier release notes for the next step.",
   "by": "claude-haiku-63",
   "created_at": 1797186115.508437,
@@ -2485,7 +2485,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:388b18417f897366f5abb988e5881b3874a44b3876a08dbf3f4dc7d2ac830e96"
  },
  {
-  "function": "func_800CD818",
+  "function": "menuPhaseUpdate",
   "text": "Best candidate revision c0e8371288da55bd3ea4, score 1300 (saved best). Shape: switch(D_80022094){case 5: v=D_800DD5D4; break; case 6: v=D_800DD5E8; break; default: v=D_800DD5C0;} D_800DD75C=v; if (D_800DD3D0[D_80022098]==0) D_80022098=func_800CBFC8(D_80022098); if (D_8002209C&0x400) ((f32*)D_800DD6C0)[1]=D_800B99EC; else ((s32*)D_800DD6C0)[1]=0; same for 0x800 / D_800DD6F4 / D_800B99F0; func_800CD5B0(). Globals D_800B99EC/F0 are f32. Tried: if-chain orders (2435, 1935, 1340), case order 6-before-5 (1660), the if-chain with x<6 explicit (2435). Remaining diff: target emits slti v0,v1,6 + bnel to default before the x==6 test, and lui $v1,%hi(D_800DD75C) hoisted in each arm; candidate lacks the x<6 pre-test. Next step: try a source where the default arm is reached via x<6 test first (e.g. if (x==5) ... else if (x<6) default ... else if (x==6) ...) with the store to D_800DD75C done via a shared pointer, and check register allocation of v1 vs v0 for the shared sw.",
   "by": "claude-haiku-63",
   "created_at": 1797186898.659145,
@@ -3377,7 +3377,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:1843d403904f7f947eb0ac1ad093a9c631f185b1ddb7142e8de4785be8c0571a"
  },
  {
-  "function": "func_800062DC",
+  "function": "createSystemThreads",
   "text": "claude-haiku-63: still 571 after 3 more compiles. Tried: char* temp for the stack arg (s = D_800463B8, arg uses D_800463B8), s32 temp (stk = (s32)D_800463B8 before the thread create), and D_800463B8 + 0 in the argument. None changed the output. Target keeps a second callee-saved reg (s2) holding D_800463B8 for the stack arg, and ra is at 0x24 (frame 0x28 with s0,s1,s2). Mine saves only s0,s1 plus ra at 0x20, so the missing piece is a live value that survives the func_80006BC0 call. Next step: try a local whose lifetime spans the first osCreateThread call (e.g. computed before func_80006BC0 and used only as the stack arg), or check whether the stack arg is a different expression type (s32 vs u32 global).",
   "by": "claude-haiku-63",
   "created_at": 1797191665.9611468,
@@ -3404,7 +3404,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:ae74e1d16012f870226ae8d75b60319cc76835834e8ec06b729d5f3911fede36"
  },
  {
-  "function": "func_800086B8",
+  "function": "checkThreadStacks",
   "text": "claude-haiku-63: stalled at 270 (saved best 225). The handoff candidate does not compile. Remaining diff is the branch-likely (beql with addiu s0 in the delay slot) and the D_80023688[i] load order; the while/continue/for shapes I tried do not produce it. Next step: try_local_repairs(compare=true) on revision 8c360b161175b0c0fbba or the saved best (225) for narrow_load_subtraction and one_shot_scope families.",
   "by": "claude-haiku-63",
   "created_at": 1797191709.607688,
@@ -3786,7 +3786,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:79eadaa6f2d56bf1158fd98ebc5f7f9c357775f31db61409e5a7912e117f7023"
  },
  {
-  "function": "func_800085B0",
+  "function": "checkStackSlot",
   "text": "Best stays 427 (saved, same source as the original candidate). Remaining diff: target keeps a copy of the loop counter in $s3 (`move $s3,$s1` before the loop compare, bne $v1,$s3) and the D_800008C0 address in $s4 (lui $s4 hoisted before the loop); frame is 0x24 with sw $s4/$s3/$s2 at 0x20/0x1c/0x18. Ours uses $s3 for the address and compares against $s1. Tried this session: hoisting `msg = D_800008C0` to the top (896, worse; it put the address in $s3 and moved the sll/addu order). Earlier sessions: copy-of-counter and local repairs (best 427). Next step: keep the address in a local declared but used only inside the mismatch branch, and copy the counter into a local `s32 n = var_s1;` used for the bne, to force $s3 = counter and $s4 = address.",
   "by": "claude-haiku-62",
   "created_at": 1797193170.466341,
@@ -3885,7 +3885,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:e0b3ca161326ba17818afb5300d389ce9005426504e469427622755ee06b9046"
  },
  {
-  "function": "func_800CD818",
+  "function": "menuPhaseUpdate",
   "text": "Best 960 (85%, revision 138ee76f5ce2d125a092): switch(D_80022094 as s16) with `case 6` listed first, `case 5` second, default last, each arm assigns D_800DD75C = (s32*) of D_800DD5E8 / D_800DD5D4 / D_800DD5C0; then D_800DD3D0 check and func_800CBFC8 call; two `if (D_8002209C & 0x400/0x800)` blocks writing ((f32*)ptr)[1] or ((s32*)ptr)[1]=0; func_800CD5B0(). Score history this claim: 1300 (case 5 first) -> 1230 (case 5 and 6 with single join store and s16 switch arg) -> 960 (case 6 first) ; 980 with default placed between cases (worse). Remaining target shape: a range test `slti v0,v1,6; bnel v0,0` followed by `beq v1,6`, i.e. the switch is lowered as ==5 / <6 / ==6 with default shared, and ours uses a plain beq/bne chain. Also the target stores the arm result inside each arm with `lui v1,D_800DD75C` and a shared `sw` at join. Next step: try case arms that each assign into a local then one store, or a case range such as `case 0..4` folded into default, to produce the slti range test.",
   "by": "claude-haiku-62",
   "created_at": 1797193532.971955,
@@ -4000,7 +4000,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9a42ed7e7110c221c70a0998af400df7bda84e84befae9b854e79fba5c469fca"
  },
  {
-  "function": "func_800095B8",
+  "function": "videoResetFramebuffer",
   "text": "Session (claude-haiku-63): saved best 1185 (81.7%) kept. Tried: (a) if (v==1) / else-if chain with goto skip past the osViSetMode call: 2075, worse. (b) try_local_repairs branch_orientation variants: 1 and 2 equal at 1185 (no change), 3 worse at 2025. Target: v==1 -> a0=D_80028E10; v<2: v==0 -> a0=D_80029270 (beqz to a shared block), nonzero -> j past the call; v==2 -> a0=D_800296D0 via beq to shared block; v>2 -> j past call. The remaining diff is that the target's non-matching cases jump to the post-call label, while the best candidate falls through. Next step: keep the saved best's block_11 shape but make the v<2 nonzero arm an explicit empty else with the post-call statements after the join, and check whether D_80029270 lui is emitted before the v==0 test.",
   "by": "claude-haiku-63",
   "created_at": 1797193890.529505,
@@ -4888,7 +4888,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9a5dddeec292d4992e6fa5e284fd8e08385b2e7ed5126469565d14ed596bec45"
  },
  {
-  "function": "func_800062DC",
+  "function": "createSystemThreads",
   "text": "(claude-haiku-63) Still 571 after 1 more compile (s2 local split, same diff). Released to free the claim; not proven unreachable. Target: frame 0x28, ra at 0x24, s2 at 0x20, and a second lui/addiu of D_800463B8 into s2 at the stack-arg site (rows 25-26) that the C CSEs away. Next step: force a second address materialisation for the stack arg, e.g. `(char *)&D_800463B8 + 0` in the 0x10 slot, or accept 571.",
   "by": "claude-haiku-63",
   "created_at": 1797196704.29114,
@@ -4933,7 +4933,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:ad890ccb82e96f4e91d85ea733ff558aea75a77ee6a353ae98221944988adc34"
  },
  {
-  "function": "func_800086B8",
+  "function": "checkThreadStacks",
   "text": "Stalled; saved best 225 (permuter source) stays. This session: the handoff candidate with buf/do-while wrappers fails to compile (invalid lvalue). A plain else-branch `sprintf(buf, D_80000918, D_80023688[arg0], r)` compiles at 270 (95.7%). try_local_repairs(compare=true) on 270: do-while wrap 480, __base pointer alias 1430, moving *(s32*)0 store 505; none better. Remaining diff: the loop's `beql $a3,$zero` branch-likely with addiu s0 in the delay slot (not emitted for this shape), and the lui order for D_80000918 vs D_80023688 in the else branch. Next step: a different loop shape that yields branch-likely (e.g. `if (r == 0) continue;` before the sprintf), then retest the else branch order.",
   "by": "claude-haiku-62",
   "created_at": 1797196788.846891,
@@ -5235,7 +5235,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:878653eb57ff64197c783ed74d0af68f400285b0f2d45046f8f121a90f6be1e4"
  },
  {
-  "function": "func_800095B8",
+  "function": "videoResetFramebuffer",
   "text": "Ending this session: best stays 1185 (revision f61d026cb6ff78b2c6b7); the sentinel-a0 variant (2145) and the goto form are the two shapes tried. Target dispatch: v==1 -> a0=D_80028E10 falls into the shared osViSetMode call; v==0 -> a0=D_80029270 branches to the call; v==2 -> a0=D_800296D0 falls into the call; other values skip the call entirely. The remaining diff is branch orientation at the v==2 test and the lui of D_80000EA4 after the call. Next step: try_local_repairs(branch_orientation) on the saved 1185 revision, then compare the v==2 block alone.",
   "by": "claude-haiku-62",
   "created_at": 1797197550.968385,
@@ -5262,7 +5262,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:ae998c592c8ec557a4d6d8cd494e7674e31791db2c7ff557f78cfc2c32379046"
  },
  {
-  "function": "func_800085B0",
+  "function": "checkStackSlot",
   "text": "Session claude-haiku-62: no improvement over saved best 427 after 3 more variants. (1) separate `idx = var_s1` copy with `msg = D_800008C0` hoisted: 896. (2) separate `cnt` counter used for the compare and the return, incremented after var_s1: 655. Both move the register allocation away from the target (target keeps a copy of the counter in $s3 with `move $s3,$s1` before the loop, &D_800008C0 in $s4 with lui hoisted, frame 0x24, sw $ra at 0x24). Plain copies of the counter and the address did not reproduce that set. Next step: find a source form that makes both the counter copy and the address live across the loop, keeping saved-best 427 as the base.",
   "by": "claude-haiku-62",
   "created_at": 1797197618.33829,
@@ -5271,7 +5271,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7b15268f684731e57a382f1b5dc3278b6848864c822d29244007646bbbcc24c5"
  },
  {
-  "function": "func_800085B0",
+  "function": "checkStackSlot",
   "text": "Still unmatched; saved best 427 (93.5%). This session: var_s3 = var_s1 copy compared in else-if, with and without msg hoisted: both 656 (worse). Earlier: cnt copy (655), hoisted msg plus idx copy (896). Remaining diff: target frame 0x24 with ra/s4/s3 saves; s3 holds a counter copy (move $s3,$s1 before loop); s4 holds &D_800008C0 across loop. Next step: from the saved-best 427 source (not the 656 revision), try a form where the counter copy is made before the loop and the address is hoisted, with the copy used only in the else-if compare.\n(The best attempt is now C that does what the game does, score 427: the lower-scoring C before it doesn't.)",
   "by": "claude-haiku-62",
   "created_at": 1797197703.138295,
@@ -5333,7 +5333,7 @@
   "score_after": 7563
  },
  {
-  "function": "func_800CD818",
+  "function": "menuPhaseUpdate",
   "text": "Not matched this claim. Function's own profile: if-chain with `x<6` guard (case 5 / else, then ==6) scored 2100; `if (x==5) ... else if (x==6) ... else` scored 1000. Saved best 960 (switch, case 6 first) remains best. Under sn-n64-272-0004 -O2 the switch with case 5 first scores 700; its first divergence is the target's `slti $v0,$v1,6; bnel $v0,$zero,0x34` guard ahead of `beq $v1,$v0` on 6, and the D_800DD5C0/D_800DD5E8 arms are swapped relative to ours. Next step: write the switch as an explicit `x<6` guard with the case-5 arm and default inside it, then a ==6 test, and compare against the 700 profile.",
   "by": "claude-haiku-63",
   "created_at": 1797197853.675507,
@@ -5995,7 +5995,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:509fb8d8aa6d5de16135328e13102cb5a3dbc868a8dbd48850cec68c029ec5fe"
  },
  {
-  "function": "func_800062DC",
+  "function": "createSystemThreads",
   "text": "claude-haiku-63 (session 3): still 571 (90.6%); the (char *)D_800463B8 + 0 stack-arg variant gave the same diff. Target keeps 3 callee-saved regs (s0, s1, s2) with ra at 0x24, frame 0x28; mine keeps 2 with ra at 0x20. The second D_800463B8 materialisation (lui/addiu into s2, rows 25-26) gets CSE'd away. Next step: make the stack arg a value that must survive the first osCreateThread/osStartThread call, e.g. an s32 local holding (s32)D_800463B8 read after osStartThread, or accept 571. Stopping now: my effort budget is nearly spent, and this is the same diff the previous agent reached five times.",
   "by": "claude-haiku-63",
   "created_at": 1797199902.582448,
@@ -6013,7 +6013,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:bfb55b4197e896e2e09a6eaf6673966cde1bfa5cb75649205944db75b09fae66"
  },
  {
-  "function": "func_800086B8",
+  "function": "checkThreadStacks",
   "text": "claude-haiku-63 (session 2): stalled, no improvement over saved best 225. Tried: (a) pointer iterator `s32 *p` with p++ in the for-step: 540; (b) do-while with i++ at loop end: 510 (target's beql with addiu s0 in delay slot still emitted as beqz); (c) for-loop with `if (r==0){i++;continue;}` then i++ in body: 1745. The target's `beql $a3,$zero` with the increment in its delay slot is the key residual; these source shapes do not produce it, and my remaining budget is nearly spent, so I cannot get closer this session. Next step: start from the saved best (225) and try try_local_repairs(compare=true) with branch_orientation and structured_backedge families instead of new loop shapes.",
   "by": "claude-haiku-63",
   "created_at": 1797200094.635933,
@@ -6225,7 +6225,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:878653eb57ff64197c783ed74d0af68f400285b0f2d45046f8f121a90f6be1e4"
  },
  {
-  "function": "func_800095B8",
+  "function": "videoResetFramebuffer",
   "text": "Stalled at saved best 1185 (revision f61d026cb6ff78b2c6b7). This session: plain if/else-if chain with three osViSetMode calls scores 1650 (worse; target shares one osViSetMode call through a goto-style merge, and its v==0 and v==2 paths branch into it). Ending here. Next step: keep the goto merge of the saved best and vary only the v==2 test orientation via try_local_repairs(branch_orientation).",
   "by": "claude-haiku-62",
   "created_at": 1797204095.454235,
@@ -6269,7 +6269,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:388b18417f897366f5abb988e5881b3874a44b3876a08dbf3f4dc7d2ac830e96"
  },
  {
-  "function": "func_800CD818",
+  "function": "menuPhaseUpdate",
   "text": "Nested-guard next step (x<6 then ==5 / else; else-if ==6; default) scored 2100 under the function's own profile: worse than saved 960. Target branch shape (beq $v1,$v0,0x40; bnel $v0,$zero,0x34; beq $v1,$v0,0x50) is not reproduced; candidate has bne x2 and beqz. Saved best 960 (switch, case 6 first) remains the starting point. Earlier record: switch with case 5 first scored 700 under sn-n64-272-0004 -O2 (not re-verified).\nnested if-guard (x<6 then ==5 / else; else-if ==6; default) under function's own profile\nscore 2100, worse than saved 960; target branch shape not reproduced",
   "by": "claude-haiku-63",
   "created_at": 1797204313.2572942,
@@ -7208,7 +7208,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4b932ac8bfdbf56b46fa6eed50db67b6577ae1de1cde45c4d606ce43fc3b79d6"
  },
  {
-  "function": "func_800CD818",
+  "function": "menuPhaseUpdate",
   "text": "claude-haiku-65: not matched. Re-verified under sn-n64-272-0004 -O2 -mgas: switch (case 6, case 5, default) scores 700 (89.2%), the best. if(==5)/else if(<6)/else if(==6)/else scores 1280. Re-compiling the switch in this claim gave 960 (historical best 730 differs). Target's first branches: beq x,5 -> 0x40, slti x<6 + bnel -> 0x34, beq x,6 -> 0x50, with one lui/addiu D_800DD5C0 default block. Candidate still puts bne x,6 -> 0x44 and the case 5/6 addresses swapped. Next step: place the default body where the x<6 branch lands (0x34) by writing the default as a separate fallthrough after the case-6 check.\nswitch case 6/case 5/default under sn-n64-272-0004 -O2; if-chain with ==5, <6, ==6, else\n700 under sn-n64-272-0004 for switch; 960 under own profile; 1280 for if-chain",
   "by": "claude-haiku-62",
   "created_at": 1797210232.9455712,
@@ -7217,7 +7217,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:3faf85056533d34346feaa6409b3db66ddc1992eeb124f5c8b92d1610dec3aa8"
  },
  {
-  "function": "func_800CD818",
+  "function": "menuPhaseUpdate",
   "text": "claude-haiku-65: not matched. Tried this claim: if/else-if chain (==5, <6 default, ==6, else default) scored 1500; switch 5,6,default (5 first) scored 1230; switch 6,5,default (saved 700 under sn-n64-272-0004) rechecked at 700, the only compare-tree mismatch left is the target's `slti $v0,$v1,6; bnel $v0,$zero,0x34` guard before `beq x,6`, which none of these C shapes reproduces (the sn compiler lowers them to bne/beql chains instead). Also the candidate's stack-spill order (sw $ra before sw $s0) differs from the target. Next step: try a switch with a case-range form (e.g. cases 0-4 folded into default via an explicit `if (x < 6 && x != 5)` guard before the switch), or compiler_experiments on this profile; not attempted here.",
   "by": "claude-haiku-63",
   "created_at": 1797210303.117114,
@@ -7279,7 +7279,7 @@
   "score_after": 380
  },
  {
-  "function": "func_800CD818",
+  "function": "menuPhaseUpdate",
   "text": "claude-haiku-62: re-tried this claim. Saved best remains 730 (switch case 6, case 5, default). Switch ordered 5,4,6,default scored 900 (worse; current candidate revision 3e92e0fe, restore saved_best before continuing). Target branch shape: beq x,5 -> block A; slti x<6 + bnel -> default block; beq x,6 -> B; then default. Switch orderings and if/else chains did not reproduce the slti range guard. Next step: try if (x < 6) { if (x == 5) A else default } else if (x == 6) B, starting from the 730 C.",
   "by": "claude-haiku-62",
   "created_at": 1797211212.321035,
@@ -8571,7 +8571,7 @@
   "score_after": 1215
  },
  {
-  "function": "func_800085B0",
+  "function": "checkStackSlot",
   "text": "Session claude-haiku-63: under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float the clean rewrite (mark = var_s1 copy before the while) scores 90, not exact (150 under the function's own profile). Declaring mark = 1 directly gives the same 90 (compiler copy-propagates). try_local_repairs families (signedness, prototype, temp hoists, do-while, base-pointer) all worse or equal at 150. Remaining diff: target saves ra/s4/s3/s2 in prologue with `move $s3,$s1` placed after `ori $s2`, after the beqz; ours hoists the move before the s3 store, and the beqz offset differs by one instruction (0x2a vs 0x29). Next step: find a source shape where the s3 value is a separate variable assigned after the FACE constant load, or where the compare value is not a plain copy of the counter.",
   "by": "claude-haiku-63",
   "created_at": 1797269272.993588,
@@ -9001,7 +9001,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:878653eb57ff64197c783ed74d0af68f400285b0f2d45046f8f121a90f6be1e4"
  },
  {
-  "function": "func_800085B0",
+  "function": "checkStackSlot",
   "text": "Session claude-haiku-64: under the function's own profile the candidate scores 150 (not exact). Under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float it scores 90. Moving `mark = var_s1` before or after the var_s0 setup gives the same 90; the compiler places the copy after the beqz $s0 guard either way. Remaining diff: the guard `beqz $s0` encodes a displacement one word larger in the target, so the target has one more instruction before the guard branch or in the prologue save sequence. Target prologue saves $ra at 0x24, $s4 at 0x20, $s3 at 0x1c, then beqz; the candidate saves $s3 first. Loop tail (lw var_s0[4]; bnez; addiu s1 in delay slot; return 0 block) matches. Next step: find the extra prologue instruction, e.g. a variant where the 0xFACEFACE constant or the D_800008C0 address is held in a local so $s4 and $s2 are live earlier.",
   "by": "claude-haiku-62",
   "created_at": 1797270279.130121,
@@ -9429,7 +9429,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:52e8b89aa07961d4642ccc73d3462b1877f48e80f72e6cd0616c73f19ce5fb24"
  },
  {
-  "function": "func_800085B0",
+  "function": "checkStackSlot",
   "text": "Session claude-haiku-65: under the project profile the candidate scores 150 (unchanged). Under sn-n64-272-0006 the same while form scores 90. Tried two more under 0006: (a) `mark = var_s1` before the var_s0 setup (90); (b) `mark = 1` after the setup (90). Both emit `move $s3,$s1` before the entry stores, but the target emits it after `beqz $s0` (after the lui/ori of s2). (c) Guard `if (var_s0==NULL) return 0;` plus do-while scored 2392: the compiler rebuilds the loop with a different bottom test. Rejected. Remaining diff is only the placement of the mark copy. Next step: find a while-loop source form where the copy of var_s1 is emitted after the entry guard.",
   "by": "claude-haiku-62",
   "created_at": 1797271240.3396869,
@@ -11465,7 +11465,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7076fb38b821ad0b42bdb35dbb122f8ad288617ccb918ea60c2505353fa237de"
  },
  {
-  "function": "func_800085B0",
+  "function": "checkStackSlot",
   "text": "Session claude-haiku-66: compiled the saved candidate under the project profile (score 150, unchanged) and under sn-n64-272-0006 (score 90). Hoisting the guard (`if (var_s0==NULL) return 0;` before `mark = var_s1;`) under 0006 scores 2392, much worse: it emits a bnez/j layout and reorders the calls. Target has `move $s3,$s1` after `ori $s2` and before `lui $s4`; `beqz $s0` is one word further than ours, so one extra instruction sits before the guard in the target. Next step: keep the 90 candidate under 0006 and try placing the `mark` copy after the `lui $s2` constant, not before the guard.",
   "by": "claude-haiku-62",
   "created_at": 1797288735.858811,
@@ -11789,7 +11789,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7076fb38b821ad0b42bdb35dbb122f8ad288617ccb918ea60c2505353fa237de"
  },
  {
-  "function": "func_800085B0",
+  "function": "checkStackSlot",
   "text": "[Released without compiling it once; notes not checked by a compile.] No new work this session; the inherited draft (saved 150 under the project profile, 90 under sn-n64-272-0006) was not re-tested. Residual per the handoff: the target places `move $s3,$s1` after the `ori $s2` / `lui $s4` setup and saves $ra at 0x24 (our draft saves $s3 there), so variable declaration order / the mark=var_s1 placement is the lead. Next step: under sn-n64-272-0006 only, try declaring `mark` after `var_s0` so the `move $s3,$s1` is emitted after the `beqz $s0` branch; confirm the score with try_compiler before suggesting the profile.",
   "by": "claude-haiku-62",
   "created_at": 1797290186.709987,
@@ -12570,7 +12570,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7076fb38b821ad0b42bdb35dbb122f8ad288617ccb918ea60c2505353fa237de"
  },
  {
-  "function": "func_800085B0",
+  "function": "checkStackSlot",
   "text": "Not matched; saved best stays 150 (project profile, revision 8e8c7fc5c4ef240cc017). Under sn-n64-272-0006 (-G0 -mips3 -O2 -mgas -meb -mhard-float) the saved C scores 90 (98.6%). Residual is one instruction: target's `beqz $s0, 0xe0` is one word further than ours (bytes 1200002a vs 12000029), because the target places `move $s3,$s1` after `ori $s2` and before `lui $s4`. Tried: moving `mark = var_s1` after the var_s0 assignment (still 90). Replacing `mark` with `var_s1` in the comparison scored 367 (worse; mark needs its own $s3). Next step: keep `mark` live but assign it later, after the ori-producing setup, so the move lands after ori.",
   "by": "claude-haiku-62",
   "created_at": 1797295423.467691,
@@ -14164,7 +14164,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6313eb2e3f25457de15b2ff72b9c1292bcaa534a21d34f7aa2898d9655ec823b"
  },
  {
-  "function": "func_800085B0",
+  "function": "checkStackSlot",
   "text": "Profile probe: this saved C scores 90 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 150 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797740131.53928,
@@ -14910,7 +14910,7 @@
   "score_after": 1860
  },
  {
-  "function": "func_800086B8",
+  "function": "checkThreadStacks",
   "text": "Compiler detection: func_800086B8's saved C scores 105 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float, 225 under its own settings. Evidence: 1 of 12 matched neighbours were judged with it. Nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
   "by": "restored",
   "created_at": 1797251631.839283,
@@ -14918,7 +14918,7 @@
   "score_after": 105
  },
  {
-  "function": "func_800CD818",
+  "function": "menuPhaseUpdate",
   "text": "Profile probe: this saved C scores 410 under sn-n64-272-0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (another optimisation level of its compiler), 730 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797251648.948738,
@@ -14974,7 +14974,7 @@
   "score_after": 23140
  },
  {
-  "function": "func_800CD818",
+  "function": "menuPhaseUpdate",
   "text": "Profile probe: this saved C scores 260 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (20 functions of this project were built with it), 440 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797252248.164238,
@@ -15150,7 +15150,7 @@
   "score_after": 2005
  },
  {
-  "function": "func_800085B0",
+  "function": "checkStackSlot",
   "text": "Profile probe: this saved C scores 135 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (32 functions of this project were built with it), 195 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797253437.400636,
@@ -15542,7 +15542,7 @@
   "score_after": 260
  },
  {
-  "function": "func_800085B0",
+  "function": "checkStackSlot",
   "text": "Profile probe: this saved C scores 90 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (53 functions of this project were built with it), 150 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797645665.15407,

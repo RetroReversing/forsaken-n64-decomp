@@ -1,4 +1,4 @@
-s16 func_800CBFC8(s16);
+s16 menuNextEnabledEntry(s16);
 extern s16 gPhaseIndex;
 
 void func_800CC024(s32 arg0) {
@@ -7,7 +7,7 @@ void func_800CC024(s32 arg0) {
     n -= 1;
     if (arg0 != 0) {
         do {
-            gPhaseIndex = func_800CBFC8(gPhaseIndex);
+            gPhaseIndex = menuNextEnabledEntry(gPhaseIndex);
         } while (n-- != 0);
     }
 }

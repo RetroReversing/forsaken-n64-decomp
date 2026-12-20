@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s32 * func_800087B4();
 u32 func_8000A0B4();
 s32 debugPrintf();
-s32 func_800086B8();
+s32 checkThreadStacks();
 extern char gDebugTextBlock[];
 extern char D_80023430[];
 
@@ -30,7 +30,7 @@ void func_800089D4(s32 arg0, u32 arg1, s32 arg2) {
     void *temp_s0;
     void *var_s1;
 
-    func_800086B8(arg2);
+    checkThreadStacks(arg2);
     temp_v0_2 = (u32) (D_80023430);
     temp_s0 = (arg2 * 0x14) + ((char *) temp_v0_2);
     if (M2C_FIELD(temp_s0, s32 *, 0) != 0) {

@@ -18,32 +18,32 @@ extern f32 m2c_fbits;
 
 s32 osRecvMesg(void *, void *, s32); /* matched callee */
 M2C_UNK osSendMesg(M2C_UNK *, s32 *, M2C_UNK);      /* extern */
-extern M2C_UNK pfsStates;
+extern M2C_UNK pfsRequestQueue;
 extern M2C_UNK pfsReplyQueue;
 
-s32 pfsRequest(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8) {
-    s32 sp10[9];
-    s32 sp38;
-    s32 var_s0;
+/* Sends a nine-word request to the pfs thread and waits for its reply, retrying up to ten times while the result is nonzero; returns the result code. */ s32 pfsRequest(s32 cmd, s32 data, s32 param2, s32 param3, s32 param4, s32 param5, s32 param6, s32 param7, s32 param8) {
+    s32 request[9];
+    s32 result;
+    s32 attempt;
 
-    var_s0 = 1;
-    sp38 = -1;
+    attempt = 1;
+    result = -1;
 for (;;)
 {
-    if (sp38 != 0) {
-        sp10[1] = arg1;
-        sp10[2] = arg2;
-        sp10[0] = arg0;
-        sp10[4] = arg4;
-        sp10[5] = arg5;
-        sp10[6] = arg6;
-        sp10[7] = arg7;
-        sp10[8] = arg8;
-        sp10[3] = arg3;
-        osSendMesg(&pfsStates, sp10, 1);
-        osRecvMesg(&pfsReplyQueue, &sp38, 1);
-        var_s0 += 1;
-        if (var_s0 >= 0xA) {
+    if (result != 0) {
+        request[1] = data;
+        request[2] = param2;
+        request[0] = cmd;
+        request[4] = param4;
+        request[5] = param5;
+        request[6] = param6;
+        request[7] = param7;
+        request[8] = param8;
+        request[3] = param3;
+        osSendMesg(&pfsRequestQueue, request, 1);
+        osRecvMesg(&pfsReplyQueue, &result, 1);
+        attempt += 1;
+        if (attempt >= 0xA) {
 
         } else {
             continue;
@@ -51,5 +51,5 @@ for (;;)
     }
 break;
 }
-    return sp38;
+    return result;
 }

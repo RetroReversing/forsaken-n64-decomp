@@ -1,5 +1,5 @@
 s16 func_80009744(void *, s16, s16, u8);
-extern s32 D_800236B0;
+extern s32 gFramebuffer;
 extern char D_80025AC0;
 void osInvalDCache(s32, s32);
 
@@ -17,6 +17,6 @@ s32 func_800097D0(s32 arg0, s16 arg1, u8 *arg2) {
             i = t;
         } while (arg2[t] != 0);
     }
-    osInvalDCache(D_800236B0, 0x25800);
+    osInvalDCache(gFramebuffer, 0x25800);
     return arg0;
 }

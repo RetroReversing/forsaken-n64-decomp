@@ -7487,7 +7487,7 @@ s32 alSaveParam(void *filter, s32 paramID, void *param);
 
 
 
-Acmd *alSavePull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset,
+/* Pulls audio from the upstream filter into outp, then appends RSP commands that save the result to dramout (the ALSave filter's output buffer). */ Acmd *alSavePull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset,
                  Acmd *p)
 {
     Acmd        *ptr = p;

@@ -3,7 +3,7 @@ extern u32 *D_8004011C[];
 extern s32 D_800B4780;
 extern s16 gActiveBufferIndex;
 extern u8 gFrameDisplayListBuffers[];
-extern u8 D_8038F800[];
+extern u8 gCrashFramebuffer[];
 
 void func_800D1538(void) {
     u32 c0;
@@ -26,7 +26,7 @@ void func_800D1538(void) {
     D_80040120 = a0;
     a0[1] = 0;
     a0[2] = c1;
-    a3[1] = (n * 0x25800) + (u32)D_8038F800;
+    a3[1] = (n * 0x25800) + (u32)gCrashFramebuffer;
     D_8004011C[0] = a0;
     D_8004011C[0] = a3;
     D_8004011C[0] = t0;

@@ -1,4 +1,4 @@
-extern s32 D_800236B0;
+extern s32 gFramebuffer;
 
 void func_800096BC(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 i;
@@ -9,7 +9,7 @@ void func_800096BC(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 
     p = arg0;
     i = 0;
-    q = (u16 *)(D_800236B0 + (((arg2 * 0x140) + arg1) * 2));
+    q = (u16 *)(gFramebuffer + (((arg2 * 0x140) + arg1) * 2));
     n = arg4;
     do { if (n > 0) {
         do {

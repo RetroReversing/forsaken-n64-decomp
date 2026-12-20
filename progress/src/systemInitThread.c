@@ -11,7 +11,7 @@ s32 func_800098A0();
 s32 osCreatePiManager();
 s32 osCreateThread();
 s32 osCreateViManager();
-extern s32 D_80000300;
+extern s32 osTvType;
 extern f32 gFloatConstOne;
 extern char D_80028EB0[];
 extern char D_80029770[];
@@ -19,7 +19,7 @@ extern char D_8003BED0[];
 extern char D_8003C080[];
 extern char D_8003C0A0[];
 extern char D_800400C0[];
-extern s32 D_8038F800;
+extern s32 gCrashFramebuffer;
 extern s32 D_803B5000;
 extern s32 D_803DA800;
 extern s32 func_8000295C;
@@ -35,7 +35,7 @@ extern s32 func_8000295C;
     assetTableInit();
     osCreateViManager(0xFE);
     osViBlack(1);
-    var_a2 = &D_8038F800;
+    var_a2 = &gCrashFramebuffer;
     var_a1 = &D_803B5000;
     var_a0 = &D_803DA800;
     /*__repair_loop_weight*/do { var_v1 = 0; } while (0);
@@ -48,8 +48,8 @@ extern s32 func_8000295C;
         do { var_v1 += 1; } while (0);
         do { var_a2 += 4; } while (0);
     } while (var_v1 <= 0x12BFF);
-    osViSwapBuffer((s32) &D_8038F800);
-    if (D_80000300 == 1) {
+    osViSwapBuffer((s32) &gCrashFramebuffer);
+    if (osTvType == 1) {
         var_a0_2 = D_80028EB0;
     
     osViSetMode(var_a0_2);} else {

@@ -36,41 +36,41 @@ typedef struct {
     s32 mC;
 } Rec_func_800081BC_var_s0_2;
 
-void audioReclaimIdleVoices(void) {
-    M2C_UNK sp10;
-    s32 var_s0;
-    void **temp_s1;
-    void **var_s0_2;
+/* Drains pending DMA completion messages, then moves nodes idle for more than two audio frames from the active list to the free list. */ void audioReclaimIdleVoices(void) {
+    M2C_UNK msg;
+    s32 i;
+    void **next;
+    void **node;
 
-    var_s0 = 0;
+    i = 0;
     if (sPendingDmaCount > 0) {
         do {
-            osRecvMesg(&audioMsgQueue, &sp10, 0);
-            var_s0 += 1;
-        } while (var_s0 < sPendingDmaCount);
+            osRecvMesg(&audioMsgQueue, &msg, 0);
+            i += 1;
+        } while (i < sPendingDmaCount);
     }
-    var_s0_2 = audioNodeList.m4;
-    if (var_s0_2 != NULL) {
+    node = audioNodeList.m4;
+    if (node != NULL) {
         do {
-            temp_s1 = (((Rec_func_800081BC_var_s0_2 *) var_s0_2)->m0);
-            if ((u32) ((((Rec_func_800081BC_var_s0_2 *) var_s0_2)->mC) + 2) < (u32) audioFrameCounter) {
-                if (audioNodeList.m4 == var_s0_2) {
-                    audioNodeList.m4 = temp_s1;
+            next = (((Rec_func_800081BC_var_s0_2 *) node)->m0);
+            if ((u32) ((((Rec_func_800081BC_var_s0_2 *) node)->mC) + 2) < (u32) audioFrameCounter) {
+                if (audioNodeList.m4 == node) {
+                    audioNodeList.m4 = next;
                 }
-                alUnlink(var_s0_2);
+                alUnlink(node);
                 if (audioNodeList.m8 == NULL) {
-                    audioNodeList.m8 = var_s0_2;
-                    (((Rec_func_800081BC_var_s0_2 *) var_s0_2)->m0) = NULL;
-                    (((Rec_func_800081BC_var_s0_2 *) var_s0_2)->m4) = 0;
+                    audioNodeList.m8 = node;
+                    (((Rec_func_800081BC_var_s0_2 *) node)->m0) = NULL;
+                    (((Rec_func_800081BC_var_s0_2 *) node)->m4) = 0;
                     goto block_13;
                 }
-                alLink(var_s0_2, audioNodeList.m8);
-                var_s0_2 = temp_s1;
+                alLink(node, audioNodeList.m8);
+                node = next;
             } else {
 block_13:
-                var_s0_2 = temp_s1;
+                node = next;
             }
-        } while (var_s0_2 != NULL);
+        } while (node != NULL);
     }
     sPendingDmaCount = 0;
     audioFrameCounter += 1;

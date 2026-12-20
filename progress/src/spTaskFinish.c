@@ -15,9 +15,9 @@ typedef struct Mgr {
 extern Mgr spTaskQueue;
 extern s32 D_800233B4;
 extern void *pfsErrorMsg;
-extern char D_80000780[];
-extern char D_8000079C[];
-extern char D_800007BC[];
+extern char gSpTaskNoTaskErrorText[];
+extern char gAudioTaskYieldErrorText[];
+extern char gSpTaskNoAudioYieldErrorText[];
 extern char D_80137674[];
 
 s32 osSpTaskYielded(void *);
@@ -30,18 +30,18 @@ void func_8000AD90(void *, s32);
     u8 newFlags;
 
     if (task == NULL) {
-        pfsErrorMsg = D_80000780;
+        pfsErrorMsg = gSpTaskNoTaskErrorText;
         *(s32 *)task = -1;
     }
     spTaskQueue.count = 0;
     queue = &spTaskQueue;
     if ((task->flags & 0x10) && osSpTaskYielded(task->sync)) {
         if (task->flags & 4) {
-            pfsErrorMsg = D_8000079C;
+            pfsErrorMsg = gAudioTaskYieldErrorText;
             *(s32 *)NULL = -1;
         }
         if (queue->sync == NULL) {
-            pfsErrorMsg = D_800007BC;
+            pfsErrorMsg = gSpTaskNoAudioYieldErrorText;
             *(s32 *)queue->sync = -1;
         }
         newFlags = task->flags | 0x20;

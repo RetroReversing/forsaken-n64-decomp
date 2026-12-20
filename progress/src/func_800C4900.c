@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void * func_800C4EC0(void); /* matched callee */
-extern u32 D_80000318;
+extern u32 osMemSize;
 extern s32 D_80022070;
 extern const s32 D_80022078;
 extern u8 gMemBlockPool[];
@@ -43,10 +43,10 @@ void func_800C4900(void) {
     M2C_FIELD(temp_v0_2, s32 *, 8) = (s32) D_80022070;
     M2C_FIELD(temp_v0_2, s32 *, 0xC) = (s32) D_80022070;
     M2C_FIELD(temp_v0_2, s32 *, 0x10) = (s32) (D_80022078 - D_80022070);
-    if ((u32) D_80000318 > 0x400000U) {
+    if ((u32) osMemSize > 0x400000U) {
         temp_v0_3 = func_800C4EC0();
         M2C_FIELD(temp_v0_3, s32 *, 8) = 0x80400000;
-        M2C_FIELD(temp_v0_3, s32 *, 0x10) = (s32) (D_80000318 - 0x400000);
+        M2C_FIELD(temp_v0_3, s32 *, 0x10) = (s32) (osMemSize - 0x400000);
         M2C_FIELD(temp_v0_3, void ***, 4) = (void **) M2C_FIELD(&gMemBlockListHead, void ***, 0);
         *M2C_FIELD(&gMemBlockListHead, void ***, 0) = temp_v0_3;
     }

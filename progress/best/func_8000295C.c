@@ -5,7 +5,7 @@ void func_80008314(void);
 void func_8000B540(void);
 s32 func_80002064(s32, s32, s32, s32, s32);
 void func_80002DC8(s32);
-void func_800062DC(void);
+void createSystemThreads(void);
 void func_800073F0(s32, s32);
 void func_8000BD88(s32);
 void func_800C4780(void);
@@ -49,7 +49,7 @@ void func_8000295C(void) {
     }
     func_8000B540();
     func_8000BD88(3);
-    func_800062DC();
+    createSystemThreads();
     D_8004013E = 3;
     func_80002DC8(1);
     func_800C4780();

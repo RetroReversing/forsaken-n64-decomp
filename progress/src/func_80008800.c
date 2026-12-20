@@ -6,7 +6,7 @@ typedef struct Node {
     struct Node *next;
 } Node;
 
-void func_800086B8(s32);
+void checkThreadStacks(s32);
 Node *func_800087B4(void);
 extern Node D_80023430[];
 
@@ -16,7 +16,7 @@ void func_80008800(s32 *arg0, s32 arg1) {
     Node *last;
     Node *n;
 
-    func_800086B8(arg1);
+    checkThreadStacks(arg1);
     base = D_80023430;
     p = base + arg1;
     if (p->owner != NULL) {

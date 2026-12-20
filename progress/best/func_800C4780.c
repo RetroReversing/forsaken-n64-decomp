@@ -14,7 +14,7 @@ extern s8 D_800220AC;
 extern s32 D_800220B0;
 extern s8 D_8004013C;
 extern char D_800DBAA0[];
-extern char D_8038F800[];
+extern char gCrashFramebuffer[];
 extern char D_803B5000[];
 extern char D_803DA800[];
 
@@ -38,7 +38,7 @@ void func_800C4780(void) {
                 D_800220B0 = 0;
                 func_800CA024();
                 if (D_800220B0 == 0) {
-                    func_800CA98C(D_8038F800);
+                    func_800CA98C(gCrashFramebuffer);
                 }
                 goto tail;
             }
@@ -55,10 +55,10 @@ void func_800C4780(void) {
         func_800CA024();
     }
     if (D_800220B0 == 0) {
-        func_800CA98C(D_8038F800);
+        func_800CA98C(gCrashFramebuffer);
     }
 tail:
-    func_80002E80(D_8038F800, 0, 0x25800);
+    func_80002E80(gCrashFramebuffer, 0, 0x25800);
     func_80002E80(D_803B5000, 0, 0x25800);
     func_80002E80(D_803DA800, 0, 0x25800);
     D_800220AC = 0;

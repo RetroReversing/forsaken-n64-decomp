@@ -1,5 +1,5 @@
 extern u8 gRasterBarEnabled;
-extern char D_8038F800[];
+extern char gCrashFramebuffer[];
 extern char D_803B5000[];
 u32 func_80018E00(void);
 
@@ -18,7 +18,7 @@ void func_800D15E8(s32 arg0, s32 arg1, u32 arg2) {
             idx = 0xEF;
         }
         off = idx * 0x280;
-        p2 = D_8038F800 + off;
+        p2 = gCrashFramebuffer + off;
         p1 = D_803B5000 + off;
         hi = (arg0 << 8) & 0xF800U;
         px = hi | ((arg1 << 3) & 0x7C0) | ((arg2 >> 2) & 0x3E);

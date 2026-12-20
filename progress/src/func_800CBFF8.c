@@ -19,7 +19,7 @@ s32 func_800CBFF8(s32 arg0) {
     return i;
 }
 
-u32 func_800CBFC8(u32 arg0) {
+u32 menuNextEnabledEntry(u32 arg0) {
     u32 i = arg0;
     do {
         i++;

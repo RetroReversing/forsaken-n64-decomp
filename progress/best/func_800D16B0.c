@@ -20,7 +20,7 @@ extern char gFrameSyncMesgQueue[];
 extern char D_801777CF[];
 extern char D_80177C0F[];
 extern char gFrameDisplayListBuffers[];
-extern char D_8038F800[];
+extern char gCrashFramebuffer[];
 
 void func_800D16B0(void) {
     u8 *__base_D_80177780;
@@ -70,7 +70,7 @@ void func_800D16B0(void) {
       temp_a0_4 = (u8 *)((gActiveBufferIndex[0] * 0x14) + D_80177780);
     }
     {
-      __typeof__(((void *)((gActiveBufferIndex[0] * 0x25800) + D_8038F800)) + 0) callArg1 = (void *)((gActiveBufferIndex[0] * 0x25800) + D_8038F800);
+      __typeof__(((void *)((gActiveBufferIndex[0] * 0x25800) + gCrashFramebuffer)) + 0) callArg1 = (void *)((gActiveBufferIndex[0] * 0x25800) + gCrashFramebuffer);
       *(s32 *)(temp_a0_3_2 + 0x38) = (((u32) (gFrameSyncMesgQueue + 0x467) >> 4) * 0x10);
       *(s32 *)(temp_a0_3_2 + 0x3C) = 0xC00;
       *temp_a0_4 = 8;

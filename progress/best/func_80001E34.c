@@ -1,11 +1,11 @@
 void debugPrintf();
 void piReadWord(int, u32 *);
-extern u32 D_80000300;
+extern u32 osTvType;
 extern u32 D_80000304;
 extern u32 D_80000308;
 extern u32 D_8000030C;
 extern u32 D_80000314;
-extern s32 D_80000318;
+extern s32 osMemSize;
 extern int gN64InfoBannerText;
 extern int gReleaseVersionFormat;
 extern int gRcpVersion1StrText;
@@ -50,14 +50,14 @@ void func_80001E34(void) {
         debugPrintf(&gRspVersionFmtText, temp_s0 >> 0x18);
     }
     debugPrintf(&gPifVersionFmtText, D_80000314);
-    var_a1 = D_80000318;
+    var_a1 = osMemSize;
     debugPrintf(&gDramSizeFmtText, (u8) ((u32) (var_a1 / 0x400)));
-    if (D_80000300 == 0) {
+    if (osTvType == 0) {
         debugPrintf(&gVideoModePalText);
-    } else if (D_80000300 == 1) {
-        debugPrintf(D_80000300);
+    } else if (osTvType == 1) {
+        debugPrintf(osTvType);
     } else {
-        debugPrintf(&gVideoModeUnknownErrorFmt, D_80000300);
+        debugPrintf(&gVideoModeUnknownErrorFmt, osTvType);
     }
     debugPrintf(&gRomBaseAddrFmtText, D_80000308);
     if (D_80000304 == 0) {

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800086B8();
+s32 checkThreadStacks();
 extern char D_80023430[];
 
 void func_80008930(s32 arg0, s32 arg1) {
@@ -21,7 +21,7 @@ void func_80008930(s32 arg0, s32 arg1) {
     void *temp_v0;
     void *var_v1;
 
-    func_800086B8(arg1);
+    checkThreadStacks(arg1);
     __base_D_80023430 = D_80023430;
     var_v1 = (arg1 * 0x14) + __base_D_80023430;
     if ((M2C_FIELD(var_v1, s32 *, 0) != 0) && (M2C_FIELD(var_v1, s32 *, 0x10) != 0)) {

@@ -12,25 +12,25 @@ s32 __osSpDeviceBusy();
 extern char D_80001920[];
 extern char D_80001924[];
 
-s32 __osSpRawStartDma(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    if (arg1 & 7) {
+/* Starts a raw RSP DMA between SP memory and RDRAM. direction 0 uses the read length register (RDRAM to SP), otherwise the write one. Returns -1 if the DMA engine is busy. */ s32 __osSpRawStartDma(s32 direction, s32 spMemAddr, s32 dramAddr, s32 length) {
+    if (spMemAddr & 7) {
         alAssert(D_80001920, D_80001924, 0x3A);
     }
-    if (arg2 & 7) {
+    if (dramAddr & 7) {
         alAssert(D_80001920, D_80001924, 0x3B);
     }
-    if (arg3 & 7) {
+    if (length & 7) {
         alAssert(D_80001920, D_80001924, 0x3C);
     }
     if (__osSpDeviceBusy() != 0) {
         return -1;
     }
-    *(vs32 *)0xA4040000 = arg1;
-    *(vs32 *)0xA4040004 = osVirtualToPhysical(arg2);
-    if (arg0 == 0) {
-        *(vs32 *)0xA404000C = arg3 - 1;
+    *(vs32 *)0xA4040000 = spMemAddr;
+    *(vs32 *)0xA4040004 = osVirtualToPhysical(dramAddr);
+    if (direction == 0) {
+        *(vs32 *)0xA404000C = length - 1;
     } else {
-        *(vs32 *)0xA4040008 = arg3 - 1;
+        *(vs32 *)0xA4040008 = length - 1;
     }
     return 0;
 }

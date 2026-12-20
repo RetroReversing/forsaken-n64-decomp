@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1797789048.798196,
- "revision": 2509,
+ "saved_at": 1797789542.934041,
+ "revision": 2516,
  "title": "Forsaken",
  "platform": "n64",
  "game": {
@@ -2248,7 +2248,7 @@
   },
   "28380:2147508956": {
    "vram": 2147508956,
-   "function": "func_800062DC",
+   "function": "createSystemThreads",
    "toolchain": "sn-n64-272-0004",
    "flags": [
     "-G0",
@@ -2628,7 +2628,7 @@
   },
   "37560:2147518136": {
    "vram": 2147518136,
-   "function": "func_800086B8",
+   "function": "checkThreadStacks",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -2680,7 +2680,7 @@
   },
   "37296:2147517872": {
    "vram": 2147517872,
-   "function": "func_800085B0",
+   "function": "checkStackSlot",
    "toolchain": "sn-n64-272-0004",
    "flags": [
     "-G0",
@@ -3003,8 +3003,7 @@
     "-mgas",
     "-meb",
     "-mhard-float"
-   ],
-   "timeout": 20
+   ]
   },
   "36228:2147516804": {
    "vram": 2147516804,
@@ -3271,7 +3270,7 @@
   },
   "8476008:2148325400": {
    "vram": 2148325400,
-   "function": "func_800CD818",
+   "function": "menuPhaseUpdate",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -3349,7 +3348,7 @@
   },
   "38744:2147519320": {
    "vram": 2147519320,
-   "function": "func_80008B58",
+   "function": "crashHandlerThread",
    "toolchain": "sn-n64-272-0004",
    "flags": [
     "-G0",
@@ -3870,7 +3869,7 @@
   },
   "8469784:2148319176": {
    "vram": 2148319176,
-   "function": "func_800CBFC8",
+   "function": "menuNextEnabledEntry",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -4738,8 +4737,7 @@
   "local_source_382252089941": "common_local_source_382252089941.h",
   "local_source_382252089943": "common_local_source_382252089943.h",
   "local_source_382252089945": "common_local_source_382252089945.h",
-  "local_source_382252089946": "common_local_source_382252089946.h",
-  "code_80006250": "common_code_80006250.h"
+  "local_source_382252089946": "common_local_source_382252089946.h"
  },
  "functions": {
   "main": {
@@ -4822,10 +4820,10 @@
    "best_score": 165,
    "best_by": ""
   },
-  "func_800062DC": {
+  "createSystemThreads": {
    "vram": 2147508956,
    "matched_by": "claude-haiku-63",
-   "readable": false
+   "readable": true
   },
   "func_800063D0": {
    "vram": 2147509200,
@@ -4925,7 +4923,7 @@
   "audioReclaimIdleVoices": {
    "vram": 2147516860,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_800082C0": {
    "vram": 2147517120,
@@ -4957,15 +4955,15 @@
    "best_score": 100,
    "best_by": "claude-haiku-63"
   },
-  "func_800085B0": {
+  "checkStackSlot": {
    "vram": 2147517872,
    "best_score": 150,
    "best_by": "claude-haiku-63"
   },
-  "func_800086B8": {
+  "checkThreadStacks": {
    "vram": 2147518136,
    "matched_by": "claude-haiku-62",
-   "readable": false
+   "readable": true
   },
   "func_800087B4": {
    "vram": 2147518388,
@@ -5002,10 +5000,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80008B58": {
+  "crashHandlerThread": {
    "vram": 2147519320,
    "matched_by": "claude-haiku-63",
-   "readable": false
+   "readable": true
   },
   "func_80008C4C": {
    "vram": 2147519564,
@@ -5017,10 +5015,10 @@
    "matched_by": "",
    "readable": false
   },
-  "func_800095B8": {
+  "videoResetFramebuffer": {
    "vram": 2147521976,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "func_800096BC": {
    "vram": 2147522236,
@@ -5170,7 +5168,7 @@
   "pfsRequest": {
    "vram": 2147532260,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "func_8000BEF0": {
    "vram": 2147532528,
@@ -6075,7 +6073,7 @@
   "alSavePull": {
    "vram": 2147581504,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "alSaveParam": {
    "vram": 2147581760,
@@ -6200,7 +6198,7 @@
   "__osSpRawStartDma": {
    "vram": 2147585152,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80018D80": {
    "vram": 2147585408,
@@ -6230,7 +6228,7 @@
   "__osViInit": {
    "vram": 2147585616,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "osCreateViManager": {
    "vram": 2147585888,
@@ -7277,7 +7275,7 @@
    "best_score": 2028,
    "best_by": ""
   },
-  "func_800CBFC8": {
+  "menuNextEnabledEntry": {
    "vram": 2148319176,
    "matched_by": "autopilot",
    "readable": false
@@ -7332,10 +7330,10 @@
    "best_score": 4800,
    "best_by": ""
   },
-  "func_800CD818": {
+  "menuPhaseUpdate": {
    "vram": 2148325400,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "func_800CD91C": {
    "vram": 2148325660,
@@ -7570,7 +7568,7 @@
   "updateSceneSlotEvents": {
    "vram": 2148339424,
    "matched_by": "claude-haiku-62",
-   "readable": false
+   "readable": true
   },
   "func_800D0FE8": {
    "vram": 2148339688,
@@ -7658,7 +7656,7 @@
   "func_80002DC8": "local_source_382252089356",
   "func_80007458": "local_source_382252089372",
   "func_80007748": "local_source_382252089374",
-  "func_800086B8": "local_source_382252089390",
+  "checkThreadStacks": "local_source_382252089390",
   "func_80009500": "local_source_382252089399",
   "func_800096BC": "local_source_382252089401",
   "func_800097D0": "local_source_382252089403",
@@ -7710,8 +7708,8 @@
   "func_800CB0E0": "local_source_382252089869",
   "func_800CB1D8": "local_source_382252089871",
   "func_800CB384": "local_source_382252089873",
-  "func_800CBFC8": "local_source_382252089883",
-  "func_800CD818": "local_source_382252089894",
+  "menuNextEnabledEntry": "local_source_382252089883",
+  "menuPhaseUpdate": "local_source_382252089894",
   "func_800CD91C": "local_source_382252089895",
   "func_800CD9CC": "local_source_382252089896",
   "func_800CDED0": "local_source_382252089899",
@@ -7836,7 +7834,7 @@
    "status": "open"
   },
   {
-   "name": "func_800062DC",
+   "name": "createSystemThreads",
    "vram": 2147508956,
    "size": 244,
    "status": "open"
@@ -8005,13 +8003,13 @@
    "status": "open"
   },
   {
-   "name": "func_800085B0",
+   "name": "checkStackSlot",
    "vram": 2147517872,
    "size": 264,
    "status": "open"
   },
   {
-   "name": "func_800086B8",
+   "name": "checkThreadStacks",
    "vram": 2147518136,
    "size": 252,
    "status": "open"
@@ -8060,7 +8058,7 @@
    "status": "open"
   },
   {
-   "name": "func_80008B58",
+   "name": "crashHandlerThread",
    "vram": 2147519320,
    "size": 244,
    "status": "open"
@@ -8078,7 +8076,7 @@
    "status": "open"
   },
   {
-   "name": "func_800095B8",
+   "name": "videoResetFramebuffer",
    "vram": 2147521976,
    "size": 260,
    "status": "open"
@@ -10976,7 +10974,7 @@
    "status": "open"
   },
   {
-   "name": "func_800CBFC8",
+   "name": "menuNextEnabledEntry",
    "vram": 2148319176,
    "size": 48,
    "status": "open"
@@ -11042,7 +11040,7 @@
    "status": "open"
   },
   {
-   "name": "func_800CD818",
+   "name": "menuPhaseUpdate",
    "vram": 2148325400,
    "size": 260,
    "status": "open"
@@ -11427,6 +11425,18 @@
   }
  ],
  "symbols": [
+  {
+   "name": "osTvType",
+   "address": 2147484416,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "osMemSize",
+   "address": 2147484440,
+   "size": 4,
+   "kind": "data"
+  },
   {
    "name": "entrypoint",
    "address": 2147484672,
@@ -12052,6 +12062,12 @@
    "kind": "data"
   },
   {
+   "name": "createSystemThreads",
+   "address": 2147508956,
+   "size": 244,
+   "kind": "func"
+  },
+  {
    "name": "spTaskQueueAdvance",
    "address": 2147509372,
    "size": 348,
@@ -12072,6 +12088,30 @@
   {
    "name": "audioReclaimIdleVoices",
    "address": 2147516860,
+   "size": 260,
+   "kind": "func"
+  },
+  {
+   "name": "checkStackSlot",
+   "address": 2147517872,
+   "size": 264,
+   "kind": "func"
+  },
+  {
+   "name": "checkThreadStacks",
+   "address": 2147518136,
+   "size": 252,
+   "kind": "func"
+  },
+  {
+   "name": "crashHandlerThread",
+   "address": 2147519320,
+   "size": 244,
+   "kind": "func"
+  },
+  {
+   "name": "videoResetFramebuffer",
+   "address": 2147521976,
    "size": 260,
    "kind": "func"
   },
@@ -13818,13 +13858,25 @@
   {
    "name": "sPendingDmaCount",
    "address": 2147628036,
-   "size": 0,
+   "size": 4,
    "kind": "data"
   },
   {
    "name": "audioFrameCounter",
    "address": 2147628040,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "sStackNames",
+   "address": 2147628680,
    "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "gFramebuffer",
+   "address": 2147628720,
+   "size": 4,
    "kind": "data"
   },
   {
@@ -13861,6 +13913,18 @@
    "name": "alPanCurve",
    "address": 2147650640,
    "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "__osViContexts",
+   "address": 2147650944,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "__osViModeTable",
+   "address": 2147651000,
+   "size": 4,
    "kind": "data"
   },
   {
@@ -13906,7 +13970,13 @@
    "kind": "data"
   },
   {
-   "name": "pfsStates",
+   "name": "gCrashMsgQueue",
+   "address": 2148014912,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "pfsRequestQueue",
    "address": 2148066816,
    "size": 0,
    "kind": "data"
@@ -14128,6 +14198,18 @@
    "kind": "func"
   },
   {
+   "name": "menuNextEnabledEntry",
+   "address": 2148319176,
+   "size": 48,
+   "kind": "func"
+  },
+  {
+   "name": "menuPhaseUpdate",
+   "address": 2148325400,
+   "size": 260,
+   "kind": "func"
+  },
+  {
    "name": "optionsUpdateVolumeRows",
    "address": 2148330908,
    "size": 320,
@@ -14293,6 +14375,12 @@
    "name": "gMenuCellFadeLevels",
    "address": 2148390084,
    "size": 12,
+   "kind": "data"
+  },
+  {
+   "name": "gPhaseTable",
+   "address": 2148390748,
+   "size": 56,
    "kind": "data"
   },
   {
@@ -14828,9 +14916,25 @@
    "address": 2149026024,
    "size": 32784,
    "kind": "data"
+  },
+  {
+   "name": "gCrashFramebuffer",
+   "address": 2151217152,
+   "size": 0,
+   "kind": "data"
   }
  ],
  "global_types": [
+  {
+   "address": 2147484416,
+   "type": "s32",
+   "source": "match"
+  },
+  {
+   "address": 2147484440,
+   "type": "s32",
+   "source": "match"
+  },
   {
    "address": 2147484768,
    "type": "f32",
@@ -15053,8 +15157,8 @@
   },
   {
    "address": 2147485976,
-   "type": "char[16]",
-   "source": "agent"
+   "type": "char[]",
+   "source": "match"
   },
   {
    "address": 2147485992,
@@ -15068,8 +15172,8 @@
   },
   {
    "address": 2147486688,
-   "type": "char[32]",
-   "source": "agent"
+   "type": "char[]",
+   "source": "match"
   },
   {
    "address": 2147486720,
@@ -15522,8 +15626,28 @@
    "source": "match"
   },
   {
+   "address": 2147628036,
+   "type": "s32",
+   "source": "match"
+  },
+  {
+   "address": 2147628040,
+   "type": "u32",
+   "source": "match"
+  },
+  {
+   "address": 2147628680,
+   "type": "s32[]",
+   "source": "match"
+  },
+  {
+   "address": 2147628720,
+   "type": "s16 *",
+   "source": "match"
+  },
+  {
    "address": 2147628724,
-   "type": "s32 *",
+   "type": "char *",
    "source": "match"
   },
   {
@@ -15552,6 +15676,16 @@
    "source": "match"
   },
   {
+   "address": 2147650944,
+   "type": "u8[]",
+   "source": "match"
+  },
+  {
+   "address": 2147651000,
+   "type": "V *",
+   "source": "match"
+  },
+  {
    "address": 2147651040,
    "type": "__OSViContext *",
    "source": "sdk"
@@ -15574,6 +15708,16 @@
   {
    "address": 2147746288,
    "type": "Mgr",
+   "source": "match"
+  },
+  {
+   "address": 2147989904,
+   "type": "Rec_func_800081BC_D_8007B990",
+   "source": "match"
+  },
+  {
+   "address": 2148014912,
+   "type": "char[]",
    "source": "match"
   },
   {
@@ -16535,6 +16679,11 @@
    "address": 2149026024,
    "type": "u8[32784]",
    "source": "agent"
+  },
+  {
+   "address": 2151217152,
+   "type": "char[]",
+   "source": "match"
   }
  ],
  "global_descriptions": [

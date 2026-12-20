@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800085B0(s32);                             /* extern */
+s32 checkStackSlot(s32);                             /* extern */
 s32 func_80009500(M2C_UNK *, s32, M2C_UNK *, M2C_UNK *); /* extern */
 s32 func_800097D0(s32, M2C_UNK, M2C_UNK *);         /* extern */
 M2C_UNK piReadWord(M2C_UNK, u32 *);              /* extern */
@@ -199,7 +199,7 @@ void func_80008C4C(void *arg0) {
             dead_count_2++;
             dead_count_3++;
  } while (0);
-        if (func_800085B0(M2C_FIELD(__repair_hdr_arg0, s32 *, 0x14)) != 0) {
+        if (checkStackSlot(M2C_FIELD(__repair_hdr_arg0, s32 *, 0x14)) != 0) {
             sprintf(&m2c_initial_frame.view_sp118.value, &D_80000E74);
         } else {
             sprintf(&m2c_initial_frame.view_sp118.value, &D_80000E88);

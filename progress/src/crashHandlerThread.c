@@ -1,0 +1,40 @@
+void *osSetEventMesg(s32, void *, void *);
+s32 osRecvMesg(void *, void *, s32);
+s32 osViSwapBuffer(void *);
+s32 osViBlack(s32);
+s32 osInvalDCache(void *, s32);
+s32 osInvalICache(void *, s32);
+void func_80008C4C(s32);
+void videoResetFramebuffer(void);
+void func_800097D0(s32, s32, void *);
+s32 func_8000F480(void);
+extern s32 osMemSize;
+extern char gCrashHandlerTitleText[];
+extern void *gFramebuffer;
+extern s32 D_8007F980;
+extern s32 D_8007F984;
+extern char gCrashMsgQueue[];
+extern char gCrashFramebuffer[];
+
+/* Crash handler thread: waits for a crash message, then redraws the crash screen into gCrashFramebuffer, shows the title, shows the crash details when func_8000F480 reports a code, and invalidates the caches over all of RAM. */ void crashHandlerThread(void) {
+    s32 msg;
+    s32 crashCode;
+
+    osSetEventMesg(0xC, gCrashMsgQueue, (void *)0x10);
+    gFramebuffer = gCrashFramebuffer;
+    D_8007F984 = 0;
+    for (;;) {
+        osRecvMesg(gCrashMsgQueue, &msg, 1);
+        videoResetFramebuffer();
+        osViSwapBuffer(gFramebuffer);
+        osViBlack(0);
+        func_800097D0(0x1E, 0x14, gCrashHandlerTitleText);
+        crashCode = func_8000F480();
+        D_8007F980 = crashCode;
+        if (crashCode != 0) {
+            func_80008C4C(crashCode);
+        }
+        osInvalDCache((void *)0x80000000, osMemSize);
+        osInvalICache((void *)0x80000000, osMemSize);
+    }
+}

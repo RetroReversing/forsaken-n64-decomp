@@ -3,7 +3,7 @@ s32 func_8000A0B4();
 extern char gDebugStringTable[];
 extern char D_80023430[];
 
-s32 func_800085B0(s32 arg0) {
+s32 checkStackSlot(s32 arg0) {
     s32 *var_s0;
     s32 var_s1;
     s32 mark;
