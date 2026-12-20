@@ -24,6 +24,6 @@ typedef s32 M2C_UNK32;
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 extern M2C_UNK siAccessMesgQ;
 
-void __osSiRelAccess(void) {
+/* Releases the serial interface (SI) access lock by posting a message to siAccessMesgQ. */ void siReleaseAccess(void) {
     osSendMesg(&siAccessMesgQ, 0, 0);
 }

@@ -6,7 +6,7 @@ extern u8 motorOffBlock[];
 void osRecvMesg(s32, s32, s32);
 u8 __osContDataCrc(void *);
 void __osSiGetAccess(void);
-void __osSiRelAccess(void);
+void siReleaseAccess(void);
 void __osSiRawStartDma(s32, void *);
 void *memcpy(void *, const void *, u32);
 /* Checks the rumble pak on a channel: reads its status block over the SI bus and verifies the CRC. args[1] is the message queue, args[2] the channel. Returns 0 if the pak is ready, 4 on a CRC mismatch, 5 if the channel has no motor. */
@@ -34,6 +34,6 @@ u32 osMotorCheck(s32 *args)
   status = (response[2] & 0xC0) >> 4;
   if (status == 0 && __osContDataCrc(motorOffBlock) != response[0x26])
     status = 4;
-  __osSiRelAccess();
+  siReleaseAccess();
   return status;
 }

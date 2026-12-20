@@ -2,9 +2,9 @@
 /* adapted from similar verified C in func_800A93F0 in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 void unsignedDiv64(s32, s32, s32, s32, s64 *);
 
-s64 unsignedMod64(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s64 sp18;
+/* Returns the 64-bit unsigned remainder of dividend / divisor, each passed as two 32-bit halves. */ s64 unsignedMod64(s32 dividendHi, s32 dividendLo, s32 divisorHi, s32 divisorLo) {
+    s64 remainder;
 
-    unsignedDiv64(arg0, arg1, arg2, arg3, &sp18);
-    return sp18;
+    unsignedDiv64(dividendHi, dividendLo, divisorHi, divisorLo, &remainder);
+    return remainder;
 }

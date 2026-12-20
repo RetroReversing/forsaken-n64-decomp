@@ -640,7 +640,7 @@ extern u8 D_800E81C8;
 extern s32 __osEepromRead16K;
 extern u8 __osPfsInodeCacheBank;
 void __osSiGetAccess(void);
-void __osSiRelAccess(void);
+void siReleaseAccess(void);
 int func_80062BA0(void);
 void func_80062C60(void);
 static void __osPackRamReadData(int channel, u16 address);
@@ -671,7 +671,7 @@ static void __osPackRamReadData(int channel, u16 address);
             if (c != response.datacrc) {
                 ret = __osPfsGetStatus(mq, channel);
                 if (ret != 0) {
-                    __osSiRelAccess();
+                    siReleaseAccess();
                     return ret;
                 }
                 ret = 0x4;
@@ -684,6 +684,6 @@ static void __osPackRamReadData(int channel, u16 address);
             ret = 1;
         }
     } while ((ret == 0x4) && retry-- >= 0);
-    __osSiRelAccess();
+    siReleaseAccess();
     return ret;
 }

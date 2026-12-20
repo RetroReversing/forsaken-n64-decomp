@@ -6,7 +6,7 @@ extern u8 slotStates;
 extern u8 D_800400F1;
 extern s16 D_8004010E;
 extern u16 D_8004013A;
-extern s16 D_80040150;
+extern s16 gSceneStepTable;
 extern s16 D_80040178;
 extern u8 D_8004017C;
 extern u8 D_8008ED6E;
@@ -24,7 +24,7 @@ extern s32 *gActiveDataPtr;
         D_80040178 = 0;
         D_8004010E = 0;
         gActiveDataPtr = &D_800DDAC4;
-        D_80040150 = D_8004017C;
+        gSceneStepTable = D_8004017C;
         gPhaseIndex = D_8004013A;
     } else {
         resetPhaseState();

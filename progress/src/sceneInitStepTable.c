@@ -16,11 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_80040150;
+extern s16 gSceneStepTable[4];
 
+/* Fills gSceneStepTable with the identity step order 0, 1, 2, 3. */
 void sceneInitStepTable(void) {
-    M2C_FIELD(&D_80040150, s16 *, 0) = 0;
-    M2C_FIELD(&D_80040150, s16 *, 2) = 1;
-    M2C_FIELD(&D_80040150, s16 *, 4) = 2;
-    M2C_FIELD(&D_80040150, s16 *, 6) = 3;
+    gSceneStepTable[0] = 0;
+    gSceneStepTable[1] = 1;
+    gSceneStepTable[2] = 2;
+    gSceneStepTable[3] = 3;
 }

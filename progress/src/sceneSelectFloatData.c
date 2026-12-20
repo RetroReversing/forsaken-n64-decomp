@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK gSceneDefaultFloatBlock;
+extern M2C_UNK gSceneDefaultData;
 extern M2C_UNK gDefaultDataSet;
 extern u16 gSceneStateFlags;
 extern M2C_UNK *gCurrentSceneDataPtr;
@@ -30,7 +30,7 @@ void sceneSelectFloatData(void) {
     gSceneStateFlags = flags | 0xE;
     if (gCurrentDataSet == &gDefaultDataSet) {
         gSceneStateFlags = flags | 0x6E;
-        gCurrentSceneDataPtr = &gSceneDefaultFloatBlock;
+        gCurrentSceneDataPtr = &gSceneDefaultData;
         return;
     }
     gSceneStateFlags = flags | 0x2E;

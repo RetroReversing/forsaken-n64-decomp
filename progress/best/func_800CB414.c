@@ -1,5 +1,5 @@
 /* machine draft (m2c) for sn-n64-272-0004 -G0 -mips3 -O1 -mgas -meb -mhard-float, tried by autopilot */
-extern char D_80040150[];
+extern char gSceneStepTable[];
 extern s16 gPlayerSelectIndex;
 
 s16 func_800CB414(s32 arg0) {
@@ -19,7 +19,7 @@ s16 func_800CB414(s32 arg0) {
             var_v0_2 = 0 << 0x10;
 loop_5:
             temp_v0 = var_a0 + 1;
-            if (var_a1 == *(s16 *)((var_v0_2 >> 0xF) + D_80040150)) {
+            if (var_a1 == *(s16 *)((var_v0_2 >> 0xF) + gSceneStepTable)) {
                 temp_v0_2 = var_a1 + 1;
                 var_a1 = temp_v0_2;
                 if (temp_v0_2 >= 8) {

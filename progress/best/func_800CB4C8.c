@@ -1,4 +1,4 @@
-extern s16 D_80040150[];
+extern s16 gSceneStepTable[];
 extern s16 gPlayerSelectIndex;
 
 s16 func_800CB4C8(s32 arg0) {
@@ -17,7 +17,7 @@ s16 func_800CB4C8(s32 arg0) {
         nz = a3 > 0;
         if (nz) {
             do {
-                if (a1 == D_80040150[i]) {
+                if (a1 == gSceneStepTable[i]) {
                     a1 = a1 - 1;
                     if (a1 < 0) {
                         a1 = 7;

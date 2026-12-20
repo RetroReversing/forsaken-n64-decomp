@@ -20,7 +20,7 @@ extern M2C_UNK gSelectionMenuRecord;
 extern u16 gSceneStateFlags;
 extern M2C_UNK *gActiveDataPtr;
 
-void func_800CF8B8(void) {
+/* Makes gSelectionMenuRecord the active data record and sets scene state flags 0xA. */ void menuActivateSelectionRecord(void) {
     gActiveDataPtr = &gSelectionMenuRecord;
     gSceneStateFlags |= 0xA;
 }

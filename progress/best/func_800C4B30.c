@@ -20,7 +20,7 @@ typedef struct {
 } Rec_blk;
 
 void *memBlockAlloc(void);
-void func_800C4F90(void *, void *);
+void memBlockAppend(void *, void *);
 void func_800C4D18(void);
 void func_800C4FC0(void);
 
@@ -52,12 +52,12 @@ __repair_guard_body: {
                     ((Rec_blk *) temp_v0)->m10 = (s32) ((((Rec_var_s0 *) var_s0)->m8 + ((Rec_var_s0 *) var_s0)->m10) - temp_s3);
                     ((Rec_var_s0 *) var_s0)->m10 = (s32) (arg0 - ((Rec_var_s0 *) var_s0)->m8);
                     if (gMemBlockList.m4 != NULL) {
-                        func_800C4F90(temp_s2, gMemBlockList.m4);
+                        memBlockAppend(temp_s2, gMemBlockList.m4);
                     } else {
                         gMemBlockList.m4 = temp_s2;
                     }
                     if (gMemBlockList.m4 != NULL) {
-                        func_800C4F90(temp_v0, gMemBlockList.m0);
+                        memBlockAppend(temp_v0, gMemBlockList.m0);
                     }
                     func_800C4D18();
                     func_800C4FC0();

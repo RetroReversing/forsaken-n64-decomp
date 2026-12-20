@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1797795696.481523,
- "revision": 2666,
+ "saved_at": 1797796434.344609,
+ "revision": 2682,
  "title": "Forsaken",
  "platform": "n64",
  "game": {
@@ -2064,7 +2064,7 @@
   },
   "8465860:2148315252": {
    "vram": 2148315252,
-   "function": "func_800CB074",
+   "function": "phaseResetToStateFour",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -2077,7 +2077,7 @@
   },
   "8465896:2148315288": {
    "vram": 2148315288,
-   "function": "func_800CB098",
+   "function": "phaseResetToStateFive",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -2090,7 +2090,7 @@
   },
   "8465932:2148315324": {
    "vram": 2148315324,
-   "function": "func_800CB0BC",
+   "function": "phaseSetStateSix",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -2613,7 +2613,7 @@
   },
   "8484360:2148333752": {
    "vram": 2148333752,
-   "function": "func_800CF8B8",
+   "function": "menuActivateSelectionRecord",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -2797,7 +2797,7 @@
   },
   "8483864:2148333256": {
    "vram": 2148333256,
-   "function": "func_800CF6C8",
+   "function": "sceneActivateCurrentDataSet",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -2810,7 +2810,7 @@
   },
   "8487564:2148336956": {
    "vram": 2148336956,
-   "function": "func_800D053C",
+   "function": "sceneResetToDefaultData",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -2968,7 +2968,7 @@
   },
   "33608:2147514184": {
    "vram": 2147514184,
-   "function": "func_80007748",
+   "function": "latchFloatOnce",
    "toolchain": "sn-n64-272-0004",
    "flags": [
     "-G0",
@@ -3447,8 +3447,7 @@
     "-mgas",
     "-meb",
     "-mhard-float"
-   ],
-   "timeout": 20
+   ]
   },
   "8466788:2148316180": {
    "vram": 2148316180,
@@ -3765,7 +3764,7 @@
    ]
   },
   "8487128:2148336520": {
-   "function": "func_800D0388",
+   "function": "menuEnterMessageA",
    "vram": 2148336520,
    "toolchain": "sn-n64-272-0004",
    "flags": [
@@ -3779,7 +3778,7 @@
   },
   "8487284:2148336676": {
    "vram": 2148336676,
-   "function": "func_800D0424",
+   "function": "menuEnterSavedCursorMode",
    "toolchain": "sn-n64-272-0004",
    "flags": [
     "-G0",
@@ -4882,10 +4881,10 @@
    "best_score": 4740,
    "best_by": ""
   },
-  "func_80007748": {
+  "latchFloatOnce": {
    "vram": 2147514184,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80007774": {
    "vram": 2147514228,
@@ -5285,12 +5284,12 @@
   "guRandom": {
    "vram": 2147539184,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "osCreateMesgQueue": {
    "vram": 2147539680,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "osCreateThread": {
    "vram": 2147539728,
@@ -5415,7 +5414,7 @@
   "alInit": {
    "vram": 2147546976,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "alClose": {
    "vram": 2147547020,
@@ -5510,7 +5509,7 @@
   "alSeqpPlay": {
    "vram": 2147550064,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "alEvtqNew": {
    "vram": 2147550112,
@@ -5565,7 +5564,7 @@
   "alSeqpStop": {
    "vram": 2147551232,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "alCSPNew": {
    "vram": 2147551280,
@@ -5870,7 +5869,7 @@
   "__allocParam": {
    "vram": 2147568268,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "alParamFree": {
    "vram": 2147568312,
@@ -5970,7 +5969,7 @@
   "synAppendWord": {
    "vram": 2147573948,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "alEnvmixerPull": {
    "vram": 2147574000,
@@ -5995,7 +5994,7 @@
   "_ldexpf": {
    "vram": 2147576560,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "getRampRate": {
    "vram": 2147576596,
@@ -6020,7 +6019,7 @@
   "audioPoolCommand": {
    "vram": 2147577728,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "alResamplePull": {
    "vram": 2147577776,
@@ -6080,7 +6079,7 @@
   "alSaveParam": {
    "vram": 2147581760,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80017F70": {
    "vram": 2147581808,
@@ -6180,7 +6179,7 @@
   "osSpTaskStartGo": {
    "vram": 2147585004,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "__osSpDeviceBusy": {
    "vram": 2147585056,
@@ -6195,7 +6194,7 @@
   "__osSpSetPc": {
    "vram": 2147585104,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "__osSpRawStartDma": {
    "vram": 2147585152,
@@ -6327,10 +6326,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "__osSiRelAccess": {
+  "siReleaseAccess": {
    "vram": 2147589136,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "osContStartReadData": {
    "vram": 2147589184,
@@ -6645,7 +6644,7 @@
   "piMutexRelease": {
    "vram": 2147612032,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "piReadWord": {
    "vram": 2147612080,
@@ -6672,15 +6671,15 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_8001FC08": {
+  "stringLength": {
    "vram": 2147613704,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "memcpy": {
    "vram": 2147613740,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "sprintf": {
    "vram": 2147613792,
@@ -6770,7 +6769,7 @@
   "unsignedMod64": {
    "vram": 2147622976,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_800C4780": {
    "vram": 2148288384,
@@ -6812,10 +6811,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_800C4F90": {
+  "memBlockAppend": {
    "vram": 2148290448,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_800C4FC0": {
    "vram": 2148290496,
@@ -7192,20 +7191,20 @@
    "matched_by": "claude-haiku-62",
    "readable": false
   },
-  "func_800CB074": {
+  "phaseResetToStateFour": {
    "vram": 2148315252,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "func_800CB098": {
+  "phaseResetToStateFive": {
    "vram": 2148315288,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "func_800CB0BC": {
+  "phaseSetStateSix": {
    "vram": 2148315324,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "sceneBlendStart": {
    "vram": 2148315360,
@@ -7245,7 +7244,7 @@
   "sceneInitStepTable": {
    "vram": 2148316524,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_800CB594": {
    "vram": 2148316564,
@@ -7280,12 +7279,12 @@
   "menuNextEnabledEntry": {
    "vram": 2148319176,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "menuPrevEnabledEntry": {
    "vram": 2148319224,
    "matched_by": "claude-haiku-63",
-   "readable": false
+   "readable": true
   },
   "sceneSetPhaseIndex": {
    "vram": 2148319268,
@@ -7462,7 +7461,7 @@
    "best_score": 185,
    "best_by": ""
   },
-  "func_800CF6C8": {
+  "sceneActivateCurrentDataSet": {
    "vram": 2148333256,
    "matched_by": "autopilot",
    "readable": false
@@ -7487,10 +7486,10 @@
    "matched_by": "claude-haiku-62",
    "readable": true
   },
-  "func_800CF8B8": {
+  "menuActivateSelectionRecord": {
    "vram": 2148333752,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "pakSelectStorageDataSet": {
    "vram": 2148333788,
@@ -7527,27 +7526,27 @@
    "best_score": 4525,
    "best_by": ""
   },
-  "func_800D0388": {
+  "menuEnterMessageA": {
    "vram": 2148336520,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "menuSelectFirstSaveSlot": {
    "vram": 2148336564,
    "matched_by": "claude-haiku-62",
    "readable": true
   },
-  "func_800D0424": {
+  "menuEnterSavedCursorMode": {
    "vram": 2148336676,
    "matched_by": "claude-haiku-63",
-   "readable": false
+   "readable": true
   },
   "storageMenuInit": {
    "vram": 2148336720,
    "matched_by": "claude-haiku-62",
    "readable": true
   },
-  "func_800D053C": {
+  "sceneResetToDefaultData": {
    "vram": 2148336956,
    "matched_by": "",
    "readable": false
@@ -7657,7 +7656,7 @@
   "main": "local_source_382252089347",
   "loadUpkEntryAndFlush": "local_source_382252089356",
   "sndSetRequestParam": "local_source_382252089372",
-  "func_80007748": "local_source_382252089374",
+  "latchFloatOnce": "local_source_382252089374",
   "checkThreadStacks": "local_source_382252089390",
   "upkFormatLabel": "local_source_382252089399",
   "crashBlitGlyph": "local_source_382252089401",
@@ -7705,9 +7704,9 @@
   "sceneTransitionTimerTick": "local_source_382252089853",
   "resetPhaseState": "local_source_382252089863",
   "phaseStartPending": "local_source_382252089864",
-  "func_800CB074": "local_source_382252089866",
-  "func_800CB098": "local_source_382252089867",
-  "func_800CB0BC": "local_source_382252089868",
+  "phaseResetToStateFour": "local_source_382252089866",
+  "phaseResetToStateFive": "local_source_382252089867",
+  "phaseSetStateSix": "local_source_382252089868",
   "sceneBlendStart": "local_source_382252089869",
   "sceneTransitionInit": "local_source_382252089871",
   "syncSaveStatusFlags": "local_source_382252089873",
@@ -7726,13 +7725,13 @@
   "phaseStateReset": "local_source_382252089915",
   "menuApplyPhaseFlagEnables": "local_source_382252089916",
   "sceneSlotUnlockSfx2": "local_source_382252089918",
-  "func_800CF6C8": "local_source_382252089920",
+  "sceneActivateCurrentDataSet": "local_source_382252089920",
   "sceneSelectFloatData": "local_source_382252089921",
   "pakResolveActiveDataSet": "local_source_382252089923",
   "sceneLoadActiveRecord": "local_source_382252089924",
-  "func_800CF8B8": "local_source_382252089925",
-  "func_800D0424": "local_source_382252089935",
-  "func_800D053C": "local_source_382252089937",
+  "menuActivateSelectionRecord": "local_source_382252089925",
+  "menuEnterSavedCursorMode": "local_source_382252089935",
+  "sceneResetToDefaultData": "local_source_382252089937",
   "updateSceneSlotEvents": "local_source_382252089941",
   "sceneCheckSlotTransition": "local_source_382252089943",
   "applySaveSlotFlags": "local_source_382252089945",
@@ -7909,7 +7908,7 @@
    "status": "open"
   },
   {
-   "name": "func_80007748",
+   "name": "latchFloatOnce",
    "vram": 2147514184,
    "size": 44,
    "status": "open"
@@ -9825,7 +9824,7 @@
    "status": "open"
   },
   {
-   "name": "__osSiRelAccess",
+   "name": "siReleaseAccess",
    "vram": 2147589136,
    "size": 40,
    "status": "open"
@@ -10251,7 +10250,7 @@
    "status": "open"
   },
   {
-   "name": "func_8001FC08",
+   "name": "stringLength",
    "vram": 2147613704,
    "size": 36,
    "status": "open"
@@ -10419,7 +10418,7 @@
    "status": "open"
   },
   {
-   "name": "func_800C4F90",
+   "name": "memBlockAppend",
    "vram": 2148290448,
    "size": 48,
    "status": "open"
@@ -10875,19 +10874,19 @@
    "status": "open"
   },
   {
-   "name": "func_800CB074",
+   "name": "phaseResetToStateFour",
    "vram": 2148315252,
    "size": 36,
    "status": "open"
   },
   {
-   "name": "func_800CB098",
+   "name": "phaseResetToStateFive",
    "vram": 2148315288,
    "size": 36,
    "status": "open"
   },
   {
-   "name": "func_800CB0BC",
+   "name": "phaseSetStateSix",
    "vram": 2148315324,
    "size": 36,
    "status": "open"
@@ -11199,7 +11198,7 @@
    "status": "open"
   },
   {
-   "name": "func_800CF6C8",
+   "name": "sceneActivateCurrentDataSet",
    "vram": 2148333256,
    "size": 36,
    "status": "open"
@@ -11229,7 +11228,7 @@
    "status": "open"
   },
   {
-   "name": "func_800CF8B8",
+   "name": "menuActivateSelectionRecord",
    "vram": 2148333752,
    "size": 36,
    "status": "open"
@@ -11277,7 +11276,7 @@
    "status": "open"
   },
   {
-   "name": "func_800D0388",
+   "name": "menuEnterMessageA",
    "vram": 2148336520,
    "size": 44,
    "status": "open"
@@ -11289,7 +11288,7 @@
    "status": "open"
   },
   {
-   "name": "func_800D0424",
+   "name": "menuEnterSavedCursorMode",
    "vram": 2148336676,
    "size": 44,
    "status": "open"
@@ -11301,7 +11300,7 @@
    "status": "open"
   },
   {
-   "name": "func_800D053C",
+   "name": "sceneResetToDefaultData",
    "vram": 2148336956,
    "size": 36,
    "status": "open"
@@ -12134,6 +12133,12 @@
    "name": "sndSetRequestParam",
    "address": 2147513432,
    "size": 60,
+   "kind": "func"
+  },
+  {
+   "name": "latchFloatOnce",
+   "address": 2147514184,
+   "size": 44,
    "kind": "func"
   },
   {
@@ -13685,7 +13690,7 @@
    "kind": "func"
   },
   {
-   "name": "__osSiRelAccess",
+   "name": "siReleaseAccess",
    "address": 2147589136,
    "size": 40,
    "kind": "func"
@@ -14105,6 +14110,12 @@
    "kind": "func"
   },
   {
+   "name": "stringLength",
+   "address": 2147613704,
+   "size": 36,
+   "kind": "func"
+  },
+  {
    "name": "memcpy",
    "address": 2147613740,
    "size": 40,
@@ -14297,6 +14308,12 @@
    "kind": "data"
   },
   {
+   "name": "guRandomSeed",
+   "address": 2147650096,
+   "size": 4,
+   "kind": "data"
+  },
+  {
    "name": "gIntMask",
    "address": 2147650160,
    "size": 4,
@@ -14402,6 +14419,12 @@
    "name": "slotStates",
    "address": 2147746032,
    "size": 1,
+   "kind": "data"
+  },
+  {
+   "name": "gSceneStepTable",
+   "address": 2147746128,
+   "size": 8,
    "kind": "data"
   },
   {
@@ -14759,6 +14782,12 @@
    "kind": "func"
   },
   {
+   "name": "memBlockAppend",
+   "address": 2148290448,
+   "size": 48,
+   "kind": "func"
+  },
+  {
    "name": "slotCountersTick",
    "address": 2148291000,
    "size": 52,
@@ -14927,6 +14956,24 @@
    "kind": "func"
   },
   {
+   "name": "phaseResetToStateFour",
+   "address": 2148315252,
+   "size": 36,
+   "kind": "func"
+  },
+  {
+   "name": "phaseResetToStateFive",
+   "address": 2148315288,
+   "size": 36,
+   "kind": "func"
+  },
+  {
+   "name": "phaseSetStateSix",
+   "address": 2148315324,
+   "size": 36,
+   "kind": "func"
+  },
+  {
    "name": "sceneBlendStart",
    "address": 2148315360,
    "size": 56,
@@ -15071,6 +15118,12 @@
    "kind": "func"
   },
   {
+   "name": "sceneActivateCurrentDataSet",
+   "address": 2148333256,
+   "size": 36,
+   "kind": "func"
+  },
+  {
    "name": "sceneSelectFloatData",
    "address": 2148333292,
    "size": 96,
@@ -15092,6 +15145,12 @@
    "name": "sceneLoadActiveRecord",
    "address": 2148333692,
    "size": 60,
+   "kind": "func"
+  },
+  {
+   "name": "menuActivateSelectionRecord",
+   "address": 2148333752,
+   "size": 36,
    "kind": "func"
   },
   {
@@ -15119,15 +15178,33 @@
    "kind": "func"
   },
   {
+   "name": "menuEnterMessageA",
+   "address": 2148336520,
+   "size": 44,
+   "kind": "func"
+  },
+  {
    "name": "menuSelectFirstSaveSlot",
    "address": 2148336564,
    "size": 112,
    "kind": "func"
   },
   {
+   "name": "menuEnterSavedCursorMode",
+   "address": 2148336676,
+   "size": 44,
+   "kind": "func"
+  },
+  {
    "name": "storageMenuInit",
    "address": 2148336720,
    "size": 236,
+   "kind": "func"
+  },
+  {
+   "name": "sceneResetToDefaultData",
+   "address": 2148336956,
+   "size": 36,
    "kind": "func"
   },
   {
@@ -15275,7 +15352,7 @@
    "kind": "data"
   },
   {
-   "name": "gSceneDefaultFloatBlock",
+   "name": "gSceneDefaultData",
    "address": 2148389556,
    "size": 100,
    "kind": "data"
@@ -16702,6 +16779,11 @@
    "source": "match"
   },
   {
+   "address": 2147650096,
+   "type": "u32",
+   "source": "match"
+  },
+  {
    "address": 2147650160,
    "type": "s32",
    "source": "match"
@@ -16789,6 +16871,11 @@
   {
    "address": 2147746032,
    "type": "u8",
+   "source": "match"
+  },
+  {
+   "address": 2147746128,
+   "type": "s16[4]",
    "source": "match"
   },
   {
@@ -17253,7 +17340,7 @@
   },
   {
    "address": 2148389840,
-   "type": "u8[]",
+   "type": "char[]",
    "source": "match"
   },
   {

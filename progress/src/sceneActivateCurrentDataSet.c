@@ -3,7 +3,7 @@ extern u16 gSceneStateFlags;
 extern s32 gActiveDataPtr;
 extern s32 gCurrentDataSet;
 
-void func_800CF6C8(void) {
+void sceneActivateCurrentDataSet(void) {
     gActiveDataPtr = gCurrentDataSet;
     gSceneStateFlags |= 0xA;
 }

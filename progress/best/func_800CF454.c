@@ -16,7 +16,7 @@ typedef struct {
     s16 m4;
     s16 m6;
 } Rec_func_800CF454_D_80040150;
-extern Rec_func_800CF454_D_80040150 D_80040150;
+extern Rec_func_800CF454_D_80040150 gSceneStepTable;
 
 typedef struct { unsigned char pad_0[2]; unsigned short field_2; int field_4; int field_8; float field_C; } __repair_record_temp_v0;
 extern u32 gMissionNameTable[][5];
@@ -46,9 +46,9 @@ __repair_addr = (char *)((D_800220B4 * 0x10) + (var_s1 * 0x50) + (s32)recs);
             temp_v0 = (D_800220B4 * 0x10) + (var_s1 * 0x50) + recs;
             D_800220A0 = ((__repair_record_temp_v0 *)temp_v0)->field_C;
             gPhaseIndex = (s16)((__repair_record_temp_v0 *)temp_v0)->field_2;
-            D_80040150.m2 = (s16)(temp_lo & 0xF);
-            D_80040150.m4 = (s16)((temp_lo + 1) & 0xF);
-            D_80040150.m6 = (s16)((temp_lo + 2) & 0xF);
+            gSceneStepTable.m2 = (s16)(temp_lo & 0xF);
+            gSceneStepTable.m4 = (s16)((temp_lo + 1) & 0xF);
+            gSceneStepTable.m6 = (s16)((temp_lo + 2) & 0xF);
             return;
         }
         var_s1 += 1;

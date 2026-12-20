@@ -1,8 +1,8 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 extern u16 D_8003C0B8;
-extern u16 D_80040150;
+extern u16 gSceneStepTable;
 
-/* Copies four 16-bit values from D_80040150 to D_8003C0B8. */ void copyFourShorts(void) {
+/* Copies four 16-bit values from gSceneStepTable to D_8003C0B8. */ void copyFourShorts(void) {
     s32 i;
     char *dst;
     char *src;
@@ -10,7 +10,7 @@ extern u16 D_80040150;
 
     i = 0;
     dst = &D_8003C0B8;
-    src = &D_80040150;
+    src = &gSceneStepTable;
     do {
         value = *(u16 *)src;
         src += 2;

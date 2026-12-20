@@ -1,39 +1,13 @@
 extern char gEntryEnabledFlags[];
-extern void *gCurrentMenuPtr;
-extern s32 gMenuMode;
-extern s32 gMenuSavedCursor;
 
-typedef struct {
-    char pad0[0x6];
-    s16 m6;
-} Rec_func_800D0388_D_800E545C;
-
-s32 menuPrevEnabledEntry(s32 arg0) ;
-                 
-        
-            
-                    
-                     
-         
-                                 
-             
- 
-
-u32 menuNextEnabledEntry(u32 arg0) {
-    u32 i = arg0;
+/* Returns the next enabled menu entry after entry, wrapping from the last entry (0x96) back to 0. */
+u32 menuNextEnabledEntry(u32 entry) {
+    u32 index = entry;
     do {
-        i++;
-        if (i >= 0x96U) {
-            i = 0;
+        index++;
+        if (index >= 0x96U) {
+            index = 0;
         }
-    } while (gEntryEnabledFlags[i] == 0);
-    return i;
+    } while (gEntryEnabledFlags[index] == 0);
+    return index;
 }
-
-void func_800D0388(void) ;
-          
-                   
-                                                          
-                                                          
-                         
- 

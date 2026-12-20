@@ -32,7 +32,7 @@ extern s32 D_800220D8;
 extern s32 D_800220DC;
 extern s32 D_800220E0;
 extern s16 D_8004010E;
-extern s16 D_80040150;
+extern s16 gSceneStepTable;
 extern s16 D_80040178;
 
 s32 func_80002064(void) {
@@ -171,24 +171,24 @@ block_4:
                             if (temp_s0 < 0) {
                                 var_v0_5 = temp_s0 + 7;
                             }
-                            M2C_FIELD(&D_80040150, s16 *, 0) = temp_s0 - ((var_v0_5 >> 3) * 8);
+                            M2C_FIELD(&gSceneStepTable, s16 *, 0) = temp_s0 - ((var_v0_5 >> 3) * 8);
                             temp_v1_3 = temp_s0 + 1;
                             var_v0_6 = temp_v1_3;
                             if (temp_v1_3 < 0) {
                                 var_v0_6 = temp_s0 + 8;
                             }
-                            M2C_FIELD(&D_80040150, s16 *, 2) = (s16) (temp_v1_3 - ((var_v0_6 >> 3) * 8));
+                            M2C_FIELD(&gSceneStepTable, s16 *, 2) = (s16) (temp_v1_3 - ((var_v0_6 >> 3) * 8));
                             var_v0_7 = temp_a0;
                             if (temp_a0 < 0) {
                                 var_v0_7 = temp_a0 + 7;
                             }
-                            M2C_FIELD(&D_80040150, s16 *, 4) = (s16) ((temp_a0 - ((var_v0_7 >> 3) * 8)) + 8);
+                            M2C_FIELD(&gSceneStepTable, s16 *, 4) = (s16) ((temp_a0 - ((var_v0_7 >> 3) * 8)) + 8);
                             temp_v1_4 = temp_a0 + 1;
                             var_v0_8 = temp_v1_4;
                             if (temp_v1_4 < 0) {
                                 var_v0_8 = temp_a0 + 8;
                             }
-                            M2C_FIELD(&D_80040150, s16 *, 6) = (s16) ((temp_v1_4 - ((var_v0_8 >> 3) * 8)) + 8);
+                            M2C_FIELD(&gSceneStepTable, s16 *, 6) = (s16) ((temp_v1_4 - ((var_v0_8 >> 3) * 8)) + 8);
                             gPhase = 2;
                             D_80040178 = -1;
                             D_8004010E = (guRandom() % 3) + 2;
@@ -212,7 +212,7 @@ block_16:
                             if ((s32) temp_a1 < 0) {
                                 var_v0_9 = temp_a1 + 7;
                             }
-                            M2C_FIELD(&D_80040150, s16 *, 0) = temp_a1 - (((s32) var_v0_9 >> 3) * 8);
+                            M2C_FIELD(&gSceneStepTable, s16 *, 0) = temp_a1 - (((s32) var_v0_9 >> 3) * 8);
                             gPhase = 9;
                             gPhaseArg = 7;
                             D_80040178 = -1;
@@ -249,7 +249,7 @@ loop_31:
                                     if (!(var_s2 & temp_v1_6 & 0xFF)) {
                                         var_s1 = 1;
                                         var_s2 |= temp_v1_6;
-                                        ((s16 *) &D_80040150)[var_s0_2]= temp_a0_3;
+                                        ((s16 *) &gSceneStepTable)[var_s0_2]= temp_a0_3;
                                     }
                                     if (var_s1 == 0) {
                                         goto loop_31;
@@ -278,24 +278,24 @@ loop_31:
                     temp_a1_2 = temp_a0_4 + 1;
                     var_a2 = temp_a1_2;
                     temp_v0 = temp_a0_4 - ((var_v0_13 >> 3) * 8);
-                    M2C_FIELD(&D_80040150, s16 *, 0) = temp_v0;
+                    M2C_FIELD(&gSceneStepTable, s16 *, 0) = temp_v0;
                     D_800220D8 = (s32) temp_v0;
                     if (temp_a1_2 < 0) {
                         var_a2 = temp_a0_4 + 8;
                     }
-                    M2C_FIELD(&D_80040150, s16 *, 2) = (s16) (temp_a1_2 - ((var_a2 >> 3) * 8));
+                    M2C_FIELD(&gSceneStepTable, s16 *, 2) = (s16) (temp_a1_2 - ((var_a2 >> 3) * 8));
                     temp_a1_3 = temp_a0_4 + 2;
                     var_v0_14 = temp_a1_3;
                     if (temp_a1_3 < 0) {
                         var_v0_14 = temp_a0_4 + 9;
                     }
-                    M2C_FIELD(&D_80040150, s16 *, 4) = (s16) (temp_a1_3 - ((var_v0_14 >> 3) * 8));
+                    M2C_FIELD(&gSceneStepTable, s16 *, 4) = (s16) (temp_a1_3 - ((var_v0_14 >> 3) * 8));
                     temp_a1_4 = temp_a0_4 + 3;
                     var_v0_15 = temp_a1_4;
                     if (temp_a1_4 < 0) {
                         var_v0_15 = temp_a0_4 + 0xA;
                     }
-                    M2C_FIELD(&D_80040150, s16 *, 6) = (s16) (temp_a1_4 - ((var_v0_15 >> 3) * 8));
+                    M2C_FIELD(&gSceneStepTable, s16 *, 6) = (s16) (temp_a1_4 - ((var_v0_15 >> 3) * 8));
                     gPhase = 2;
                     D_80040178 = -1;
                     D_8004010E = 3;

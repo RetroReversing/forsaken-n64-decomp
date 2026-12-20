@@ -22,7 +22,7 @@ size_t strcspn(const char *,const char *);
 char *strdup(const char *);
 char *strerror(int);
 int stricmp(const char *,const char *);
-size_t func_8001FC08(const char *);
+size_t stringLength(const char *);
 char *strlwr(char *);
 char *strncat(char *,const char *,size_t);
 int strncmp(const char *,const char *,size_t);
@@ -286,7 +286,7 @@ int func_80065900(void* pfn(void*,const char*,size_t), void *arg, const char *fm
             break;
         case 's':
             px->s = ((char * *) (void *) (*pap = (char *) ((__alignof__(char *) > 4 ? ((int)*pap + 8 - 1) & -8 : ((int)*pap + 4 - 1) & -4) + (((sizeof (char *) + sizeof (int) - 1) / sizeof (int)) * sizeof (int)))))[-1];
-            px->n1 = func_8001FC08(px->s);
+            px->n1 = stringLength(px->s);
             if (px->prec >= 0 && px->prec < px->n1) {
                 px->n1 = px->prec;
             }

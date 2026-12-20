@@ -1,13 +1,13 @@
-extern u32 gSceneDefaultFloatBlock;
+extern u32 gSceneDefaultData;
 extern u16 gSceneStateFlags;
 extern u32 *gCurrentSceneDataPtr;
 
-void func_800D053C(void) {
+void sceneResetToDefaultData(void) {
     u16 *p = &gSceneStateFlags;
     u32 **q = &gCurrentSceneDataPtr;
     u32 *r;
     u16 t = *p;
-    r = &gSceneDefaultFloatBlock;
+    r = &gSceneDefaultData;
     *q = r;
     *p = t | 0x60;
 }

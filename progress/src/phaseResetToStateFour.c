@@ -2,7 +2,7 @@
 extern s16 gPhase;
 extern s32 gPhaseFlags;
 
-void func_800CB098(void) {
-    gPhase = 5;
+/* Sets gPhase to 4 and clears flag bit 0x800 in gPhaseFlags. */ void phaseResetToStateFour(void) {
+    gPhase = 4;
     gPhaseFlags &= ~0x800;
 }

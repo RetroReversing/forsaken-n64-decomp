@@ -1,6 +1,6 @@
 extern s16 gPhase;
 extern u16 D_8004010E;
-extern u16 D_80040150[];
+extern u16 gSceneStepTable[];
 extern u16 D_80040178;
 extern s32 gSelectNamePtrTable[];
 extern s32 gPlayerLabelTable[];
@@ -24,13 +24,13 @@ int sprintf();
     } else {
         gPlayerSelectNumber = D_80040178 + D_8004010E + 1;
     }
-    D_80040150[3] = 1;
-    D_80040150[2] = 1;
-    D_80040150[1] = 1;
-    D_80040150[0] = 1;
+    gSceneStepTable[3] = 1;
+    gSceneStepTable[2] = 1;
+    gSceneStepTable[1] = 1;
+    gSceneStepTable[0] = 1;
     gPlayerSelectFeedbackFrame = 0;
     gPlayerSelectFeedbackActive = 0;
-    gPlayerSelectChoice = D_80040150[gPlayerSelectIndex];
+    gPlayerSelectChoice = gSceneStepTable[gPlayerSelectIndex];
     sprintf(gPlayerLabelTable[0], "PLAYER 1");
     sprintf(gPlayerLabelTable[1], "JOUEUR 1");
     sprintf(gPlayerLabelTable[2], "SPIELER 1");

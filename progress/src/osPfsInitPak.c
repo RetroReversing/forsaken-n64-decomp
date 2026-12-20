@@ -653,7 +653,7 @@ extern u8 D_800E81C8;
 extern s32 __osEepromRead16K;
 extern u8 __osPfsInodeCacheBank;
 void __osSiGetAccess(void);
-void __osSiRelAccess(void);
+void siReleaseAccess(void);
 int func_80062BA0(void);
 void func_80062C60(void);
 /* Opens a controller pak: checks its status, reads and validates the ID block, caches the ID and bank layout in pfs, then runs osPfsChecker. */ s32 osPfsInitPak(OSMesgQueue* queue, OSPfs* pfs, int channel) {
@@ -666,7 +666,7 @@ void func_80062C60(void);
     __OSPackId repairedId;
     __osSiGetAccess();
     result = __osPfsGetStatus(queue, channel);
-    __osSiRelAccess();
+    siReleaseAccess();
     if (result != 0) {
         return result;
     }

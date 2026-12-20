@@ -11,7 +11,7 @@ extern f32 sndMasterLevel;
 extern u8 slotStates;
 extern s16 D_8004010E;
 extern s32 D_8004013C;
-extern s16 D_80040150;
+extern s16 gSceneStepTable;
 extern u16 gSlotCountdown;
 extern u16 slotFrameCount;
 extern s16 D_80040178;
@@ -53,7 +53,7 @@ void func_800CFDC4(void) {
                 do { gPhase = 1; D_80040178 = 0; D_8004010E = 0; } while (0);
                 {
                   __typeof__((sp28[0x23]) + 0) callArg = sp28[0x23];
-                  D_80040150 = sp28[0x22];
+                  gSceneStepTable = sp28[0x22];
                   gPhaseIndex = callArg;
                 }
                 D_800220C0 = *(f32 *)(sp28 + 0x28);

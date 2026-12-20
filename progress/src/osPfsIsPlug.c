@@ -39,7 +39,7 @@ s32 osPfsIsPlug(OSMesgQueue* mq, u8* pattern) {
             bits |= (1 << channel);
         }
     }
-    __osSiRelAccess();
+    siReleaseAccess();
     *pattern = bits;
     return ret;
 }

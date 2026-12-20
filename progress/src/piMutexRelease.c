@@ -24,6 +24,6 @@ typedef s32 M2C_UNK32;
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 extern M2C_UNK gPiMutexQueue;
 
-void piMutexRelease(void) {
+/* Releases the parallel interface (PI) mutex by posting a message to gPiMutexQueue. */ void piMutexRelease(void) {
     osSendMesg(&gPiMutexQueue, 0, 0);
 }

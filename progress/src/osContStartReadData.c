@@ -13,7 +13,7 @@ extern char contPifRam[];
 extern u8 contRamReadPending;
 s32 osRecvMesg(s32, s32, s32);
 void __osSiGetAccess(void);
-void __osSiRelAccess(void);
+void siReleaseAccess(void);
 void __osPackReadData(void);
 s32 __osSiRawStartDma(s32, void *);
 
@@ -32,6 +32,6 @@ s32 __osSiRawStartDma(s32, void *);
     }
     ret = __osSiRawStartDma(0, contPifRam);
     contRamReadPending = 1;
-    __osSiRelAccess();
+    siReleaseAccess();
     return ret;
 }

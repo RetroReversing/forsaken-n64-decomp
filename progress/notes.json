@@ -1421,7 +1421,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:dfac42b91551528e041f688374c67b17466feaa4caa59db128a10bf464e37350"
  },
  {
-  "function": "func_800CB074",
+  "function": "phaseResetToStateFour",
   "text": "Best 60 (93%): `D_80022094 = 4; D_8002209C &= ~0x800;`. Target order: lui v1 %hi(D_80022094); addiu v0,4; lui a0 %hi(D_8002209C); sh v0 D_80022094; lw; addiu v1,-0x801; and; jr; sw. The draft emits sh before the lui a0. Tried: tmp=D_8002209C first then store and and (425, the lui a0 is consumed in the wrong place); u16 for D_80022094 with 0xFFFFF7FF (425); -O1 try_compiler on the draft (60, same order). Next step: the store to D_80022094 must come after the lui for D_8002209C but before the lw; try a pointer `s32 *p = &D_8002209C` taken between the two stores, or a volatile-free two-statement split of the and.",
   "by": "claude-haiku-62",
   "created_at": 1797179058.390853,
@@ -1439,7 +1439,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6c287913777bd88d361fe285424e7a80b5cff032c3c6438e17c15b396776c827"
  },
  {
-  "function": "func_800CB098",
+  "function": "phaseResetToStateFive",
   "text": "Sibling of func_800CB074. Best 60 (93%) with `D_80022094 = 5; D_8002209C &= ~0x800;`. Only difference: target emits `lui a0 %hi(D_8002209C)` between the addiu of 5 and the sh; the draft emits the sh first. Tried: pointer p=&D_8002209C before the store (60, lui a0 moves to the front); p taken after the store with v=5 temp (225, worse). Next step: same as func_800CB074 (look for the ordering the original used, maybe a 2-statement form with the and split).",
   "by": "claude-haiku-62",
   "created_at": 1797179071.195128,
@@ -1448,7 +1448,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9c381a1e315ad8455fee95c2e2e0fa2b8ec8a89d4fa9f39005c1a29343db5139"
  },
  {
-  "function": "func_80007748",
+  "function": "latchFloatOnce",
   "text": "Best 280 (74%): `extern s32 D_8007B1B4; extern f32 D_8007B1BC; s32 func_80007748(f32 arg0) { s32 r; if (D_8007B1B4 != 0) return 0; r = 1; D_8007B1BC = arg0; D_8007B1B4 = r; return r; }`. Remaining diff: target branches with `bnez $v0` (non-likely, delay slot `move $v0,$zero`) and then sets v1 from v0; ours emits `bnel` and the return-value register is $v1 not $v0. Tried: var_v0 + copy (320), `if (flag)` form (280, same), `r=0` default with nested store (320). Next step: keep the 280 source and try reordering the store of D_8007B1BC relative to the flag store, or write the early-return with an explicit `r = 0` before the if so the delay slot is `move $v0,$zero`.",
   "by": "claude-haiku-63",
   "created_at": 1797179089.377163,
@@ -1753,7 +1753,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:f76b7103539fb004b64daa33d07718cd09894216e9d8ecb8943a263eab59eb0c"
  },
  {
-  "function": "func_800CB0BC",
+  "function": "phaseSetStateSix",
   "text": "Best 60 (original: D_80022094 = 6; D_8002209C &= ~0x800;). Remaining diff is the instruction order: target emits lui v1,D_80022094; addiu v0,6; sh; then lui a0,D_8002209C; lw; and; sw. Tried: swapped statement order (390), temp t = D_8002209C first (425), pointer s32 *p = &D_8002209C (60, same diff). try_local_repairs has no untried families. Next step: try the sh and the and/sw as separate scopes, or a u16 temp for the 6 so the constant is materialised before the lui a0.",
   "by": "claude-haiku-63",
   "created_at": 1797180374.642095,
@@ -1762,7 +1762,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:147b29870bf5e5329c3c4aa7a84514d6e49b7c094c9e3bd1aacd5d08673c443a"
  },
  {
-  "function": "func_800CF6C8",
+  "function": "sceneActivateCurrentDataSet",
   "text": "Best 20 (saved): u16 *f = &D_800E5450; D_800E5460 = D_80176334; *f = *f | 0xA; Only remaining diff: target emits lui v0,%hi(D_80176334) before lui a1,%hi(D_800E5450); candidate has the D_800E5450 lui first. Tried: hoisting the D_80176334 read into a local before the flag pointer (230), flag-first order (555), plain u16 flags local (240). Next step: force the D_80176334 load ahead of the flag address, e.g. a dummy pointer use of D_80176334 before &D_800E5450, or compile_patch on the 20 candidate with a swapped lui order.",
   "by": "claude-haiku-63",
   "created_at": 1797180464.121501,
@@ -1834,7 +1834,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:28b867ca563d4ec4aa6306ab6d52c9b79cde73ec94ba19dddd847845c1116ac4"
  },
  {
-  "function": "func_800CF8B8",
+  "function": "menuActivateSelectionRecord",
   "text": "Stalled at 210 (76.6%) after 3 compiles with no improvement. Best source: `D_800E5460 = &D_800E48FC; D_800E5450 |= 0xA;`. Remaining diff: the target emits `lui $a1,%hi(D_800E5460)` first, ours emits the 48FC lui first. Tried: u16/s16 for D_800E5450 (210), `s32 **p` pointer store (210), reversed order at -O1 (870). Next step: try `void *` for D_800E5460 with a cast on the store, or search_flags for the scheduling.",
   "by": "claude-haiku-62",
   "created_at": 1797181120.468485,
@@ -1843,7 +1843,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:e0b3ca161326ba17818afb5300d389ce9005426504e469427622755ee06b9046"
  },
  {
-  "function": "func_800D053C",
+  "function": "sceneResetToDefaultData",
   "text": "-O1 profile (sn-n64-272-0004 -O1) best 280 (68.9%) with: `u16 t = D_800E5450; D_800E5464 = D_800DD2B4; D_800E5450 = t | 0x60;`. Target schedules all three lui (E5450, E5464, DD2B4) before the lhu; addiu comes after the lhu, and the sw uses $a0. Statement-order variants: 885 (ori-first), 305 (pointer-store-first with temp). Next step: try a non-folding way to get the three lui hoisted above the load, e.g. a pointer local for the E5464 slot.",
   "by": "claude-haiku-63",
   "created_at": 1797181191.715887,
@@ -1851,7 +1851,7 @@
   "score_after": 230
  },
  {
-  "function": "func_800D0424",
+  "function": "menuEnterSavedCursorMode",
   "text": "Stalled at 420 (61.8%) at the function's own O2 profile after 3 compiles with no improvement. Best source: `D_80176324 = 2; t = ((Rec *)D_800E545C)->m6; ((Rec *)D_800E545C)->m6 = 3; D_80176330 = t;` with Rec = {char pad0[6]; s16 m6;}. The lh load matches. Remaining diff: the target does lui $a0 for D_80176324 first and keeps the D_800E545C pointer in $v1, ours loads it into $a0 and computes the lui later. Tried: local Rec* pointer (420), s16 temp (-O1 profile: 690). Next step: test the store ordering, or check whether the target's base comes from a separate expression.",
   "by": "claude-haiku-62",
   "created_at": 1797181192.331189,
@@ -1869,7 +1869,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:83fb705bf3aa7d53898d4724237cd0d8f81c2102f0d193914fd895fa3632d94d"
  },
  {
-  "function": "func_800D0388",
+  "function": "menuEnterMessageA",
   "text": "Best 420 (sn-n64-272-0004 -O2): `s32 t; D_80176324 = 1; t = ((struct*)D_800E545C)->m6 (s16 field at +6); ((struct*)...)->m6 = 2; D_80176330 = t;`. A s16 local gives lhu+sll+sra (475), a local struct pointer gives 475. Target hoists `lui $a0,%hi(D_80176324)` above the `lw $v1,%lo(D_800E545C)` load, loads with signed `lh` directly into the store value, and reuses $a0 for the sw. Stopping here because the remaining difference is register/address scheduling that the last three forms did not move. Next step: try storing through a temporary address (`s32 *a = &D_80176324`) to hoist the lui.",
   "by": "claude-haiku-63",
   "created_at": 1797181323.706768,
@@ -1885,6 +1885,15 @@
   "score_before": 210,
   "score_after": 40,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:eae479ad56ce976b2c84effdc03e90ac91e6ecb23e32f5d8a9a1c9dd986d7b0a"
+ },
+ {
+  "function": "menuTransitionInit",
+  "text": "Best 60 (96%, revision 8c622cf52e44eb00ae68): `if (D_80022096 == 0) { D_800DDD20 = 0; D_800DDD22 = 1; } else { D_800DDD20 = 1; D_800DDD22 = 4; }` (sn-n64-272-0004 -O2). Only difference: the target's `sh $zero,%lo(D_800DDD20)` comes after the `lui` pair, while mine is emitted before the second lui. -O1 gives 620, the draft gives 620, and the store-order swap gives 1010. Next step: try a `s16` temporary for the 0 value, or split the branches so the D_800DDD20 store is in its own statement after the D_800DDD22 one in the then-branch only.",
+  "by": "claude-haiku-63",
+  "created_at": 1797181417.667052,
+  "score_before": 620,
+  "score_after": 60,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:440124ffbc86fd443d53e591777c80cb751ebf52de5153a61ac10ffab0474430"
  },
  {
   "function": "phaseStateReset",
@@ -3260,7 +3269,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6e65b70549899c2b78f35e6f3a3a7937835e76abffb096300db8cdebe0160647"
  },
  {
-  "function": "func_800CB0BC",
+  "function": "phaseSetStateSix",
   "text": "Best 60 (93.3%). Target order: lui v1,hi(D_80022094); addiu v0,0,6; lui a0,hi(D_8002209C); sh v0 via v1; lw via a0; addiu v1,-0x801; and; sw via a0. Ours stores the halfword before the a0 lui. Tried: swapped statements (390), s32* pointer to D_8002209C (60, same diff), temp t = D_8002209C first (425), mask 0xFFFFF7FF (60), pointer declared at top with *p = *p & 0xFFFFF7FF (60, lui a0 moved to front). Next step: find a source form that keeps the a0 address live across the sh, e.g. an s16 pointer for D_80022094 declared after the s32 pointer, or try compiler_experiments on -O1 scheduling.",
   "by": "claude-haiku-62",
   "created_at": 1797191254.0806248,
@@ -3278,7 +3287,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9a5dddeec292d4992e6fa5e284fd8e08385b2e7ed5126469565d14ed596bec45"
  },
  {
-  "function": "func_800CF6C8",
+  "function": "sceneActivateCurrentDataSet",
   "text": "Best 20 (97.7%). Only diff: target emits lui v0,hi(D_80176334) before lui a1,hi(D_800E5450). Tried this session: same source (20); try_compiler -O1 (435); s32 local for D_80176334 then u16 flag assignment (230, reorders the loads). Earlier: 555 (flag first), 240 (plain u16 local). Next step: find a form that keeps the D_80176334 load ahead of the D_800E5450 lui without moving the lw, e.g. loading via a pointer to D_80176334 declared at top.",
   "by": "claude-haiku-62",
   "created_at": 1797191293.0284958,
@@ -3341,7 +3350,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:bda4e8a45391f6cae5fb1571bc3801b69b660ef5fb46b6a87c2ed6ba3c4da0a9"
  },
  {
-  "function": "func_800D053C",
+  "function": "sceneResetToDefaultData",
   "text": "Best -O1 score 60 (93.3%): `u16 *p=&D_800E5450; u32 **q=&D_800E5464; u32 *r; u16 t=*p; r=&D_800DD2B4; *q=r; *p=t|0x60;`. Target hoists all three lui (E5450, E5464, DD2B4) before the lhu and emits addiu $v0 after the lhu; with addiu before lhu the score is 60, with it after the lhu 220-225. Tried statement orders: 280, 225, 220, 60. Next step: try a -O2 form where the DD2B4 pointer is a file-scope-like local assigned before the load, or accept as near-miss.",
   "by": "claude-haiku-62",
   "created_at": 1797191542.013163,
@@ -3350,7 +3359,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:25a51f81d96db7083c3ffd2e8e84b9fb0f1df1c2387a7640fb787cbb081517b4"
  },
  {
-  "function": "func_800D0388",
+  "function": "menuEnterMessageA",
   "text": "Both candidate forms (direct struct read/write, and struct pointer read before D_80176324=1) score 420 (61.8%). Target keeps `lui $a0,%hi(D_80176324)` before `lw $v1,%lo(D_800E545C)($v0)`, stores constant 1 via $a0, and reads the 6-offset halfword after the store; ours hoists the D_80176324 lui after the lh. Final store to D_80176330 uses $v0 base in both. Next step: write D_80176324 through a local pointer (s32 *flag = &D_80176324; *flag = 1) declared before the struct read, to force the lui early.",
   "by": "claude-haiku-62",
   "created_at": 1797191543.85925,
@@ -3465,7 +3474,7 @@
   "score_after": 260
  },
  {
-  "function": "func_800CB074",
+  "function": "phaseResetToStateFour",
   "text": "Best 60 (93%). Tried: store-then-and (60), and-then-store (390), `s32 *p` pointer (60), `s16 *q` pointer (60), u32 declaration of D_8002209C (60). Every variant hoists `lui a0,%hi(D_8002209C)` before the `sh`, but the target emits `lui v1,%hi(D_80022094)` first, then `addiu v0,4`, then `lui a0`, then `sh`. Next step: find a source shape that makes the sh address computed before the and's address, e.g. a temporary holding D_80022094's address (`s16 *q` assigned before `*q = 4`, with the and as the last statement), or a different mask type.",
   "by": "claude-haiku-63",
   "created_at": 1797191926.101524,
@@ -3483,7 +3492,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:88353cb044a3162e57766288eb0c6f29d18fb24e2049d8be2a7c3f56c6991082"
  },
  {
-  "function": "func_800CF8B8",
+  "function": "menuActivateSelectionRecord",
   "text": "Best 210 (saved). Tried `D_800E5460 = &D_800E48FC; D_800E5450 |= 0xA;` with s32 or u8 types for D_800E48FC (both 210); statement swap gives 415. Target loads %hi(D_800E5460) into a1 first, then %hi(D_800E48FC), %hi(D_800E5450); the candidate reloads lui v0. Next step: try a typed pointer to D_800E5460 as a struct field, or a local `s32 *p` store order.",
   "by": "claude-haiku-63",
   "created_at": 1797192051.464635,
@@ -3492,7 +3501,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:e0b3ca161326ba17818afb5300d389ce9005426504e469427622755ee06b9046"
  },
  {
-  "function": "func_800CB098",
+  "function": "phaseResetToStateFive",
   "text": "Same shape as func_800CB074 (stores 5 instead of 4). Best 60; draft `D_80022094 = 5; D_8002209C &= ~0x800;` gives the same diff: lui a0 emitted before sh, target emits lui v1 first. Pointer and u32 variants also give 60. Shares the fix with func_800CB074.",
   "by": "claude-haiku-63",
   "created_at": 1797192057.75975,
@@ -3616,7 +3625,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d0624f5cd6923b71db13c699efb96ce8f5f8d61d535147753b68739e18373dfb"
  },
  {
-  "function": "func_800CB0BC",
+  "function": "phaseSetStateSix",
   "text": "Stalled at 60 (saved best, sn-n64-272-0004 -O1). Target order: lui $v1 %hi(D_80022094); addiu $v0,6; lui $a0 %hi(D_8002209C); sh (D_80022094); lw/addiu/and/sw on D_8002209C. Tried: u32 D_8002209C with 0xFFFFF7FF mask (same diff); pointer s16* for D_80022094 (same); u32 *q pointer for the and (lui $a0 moved first, still 60); search_flags: all variants 60 (flags not the issue). Remaining: the sh must come after lui $a0 in the target. Next step: try a volatile-free form that makes the D_8002209C address computed before the store, e.g. `s32 *a = &D_8002209C; *a = *a & ~0x800; D_80022094 = 6;` ordering with the and first, or accept 60.",
   "by": "claude-haiku-62",
   "created_at": 1797192543.208491,
@@ -3652,7 +3661,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9056724042a8c1781430ee7bc9352a548c959cc5a8650d406f0b0146f9f82881"
  },
  {
-  "function": "func_800CF6C8",
+  "function": "sceneActivateCurrentDataSet",
   "text": "Best 20 (saved, -O2; `u16 *f = &D_800E5450; D_800E5460 = D_80176334; *f = *f | 0xA;`). Only remaining diff: target emits lui $v0 %hi(D_80176334) then lui $a1 %hi(D_800E5450) (the two lui's swapped vs. mine). Tried with no gain: s32 temp of D_80176334 first (230); `s32 *g` pointer for E5460 (20 same diff); store to E5460 after the |= (545, worse); -O1 (435). Next step: find a source shape where the D_80176334 load address is formed before the D_800E5450 pointer, e.g. `s32 v = D_80176334;` then `D_800E5460 = v` declared with the `u16` pointer assigned after; or accept 20.",
   "by": "claude-haiku-62",
   "created_at": 1797192594.433266,
@@ -3670,7 +3679,7 @@
   "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6a1db5980a59b126a65f501eccf7c280e354ead16932565c3a340de7e31e4464"
  },
  {
-  "function": "func_800D053C",
+  "function": "sceneResetToDefaultData",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under the project's -O2 profile best stays 220. Under sn-n64-272-0004 -O1 the best I found is 60: `u16 *p=&D_800E5450; u32 **q=&D_800E5464; u32 *r=&D_800DD2B4; u16 t=*p; *q=r; *p=t|0x60;` Remaining diff: target does lhu $v1 (D_800E5450) before the addiu $v0 of D_800DD2B4; mine does the addiu first. Moving `u16 t=*p` before `r=` gives 220 (lui order changes); declaring r after t gives 140 (ordering worse). Next step: try a form where the addiu is folded (e.g. `*q = (u32*)((char*)&D_800DD2B4)`) or where t is read after the store to *q is written but before the r computation, to keep lhu ahead of addiu. Not exact, so no suggest() yet.",
   "by": "claude-haiku-62",
   "created_at": 1797192621.627955,
@@ -3831,7 +3840,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:5d5d17e4d485271966ba200b7f28154ef11df161574496a1d09b8890ec720801"
  },
  {
-  "function": "func_800CB098",
+  "function": "phaseResetToStateFive",
   "text": "claude-haiku-63: Still 60 after 2 more shapes: pointer `s32 *p=&D_8002209C` before `D_80022094=5` (lui a0 moves to front), and `s16 *q=&D_80022094; *q=5;` then `D_8002209C &= ~0x800` (sh loses lui v1 ordering, still 60). Target order: lui v1; addiu v0,5; lui a0; sh; lw; addiu v1,-0x801; and; jr; sw. Next step: try a typed struct/ unit view where D_8002209C and D_80022094 are one struct, so the compiler sees a single base address for both stores.",
   "by": "claude-haiku-63",
   "created_at": 1797193399.003562,
@@ -3858,7 +3867,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:ed9f6f46d256520c632f897907d744f79cdb71acc69e408c4f65f35cb1b65ee0"
  },
  {
-  "function": "func_800D0388",
+  "function": "menuEnterMessageA",
   "text": "claude-haiku-63: Still 420 best. Tried `s32 *a = &D_80176324; *a = 1;` before the struct read: 420, lw goes into $a0 instead of $v1. Target: lui a0 %hi(D_80176324) first, lw v1 from D_800E545C, sw 1 via a0, lh a0,6(v1), sh 2, lui v0, sw a0. Next step: try a local `s16 t` read placed after the `sw` of 1 in a separate pointer, or let the compiler see D_80176324 as a struct member of the same base as D_800E545C.",
   "by": "claude-haiku-63",
   "created_at": 1797193470.926252,
@@ -3867,7 +3876,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9af33e6c5207dafbf92505b67a0fc7dbf4f2484edc567cbf8f292dd9d64f2bad"
  },
  {
-  "function": "func_800CF8B8",
+  "function": "menuActivateSelectionRecord",
   "text": "claude-haiku-63: Best 210 unchanged. Tried `D_800E5450 = D_800E5450 | 0xA` with s32* D_800E5460 (210, same diff: lui a1 emitted after lui v0 rather than first). Target: lui a1 %hi(D_800E5460); lui v0 %hi(D_800E48FC); lui a0 %hi(D_800E5450); lhu v1; addiu v0 lo(D_800E48FC); sw; ori; sh. Next step: the target computes the address of D_800E48FC before the lhu, so try a `u32 addr = (u32)&D_800E48FC;` local stored as `D_800E5460 = (void*)addr` to make the address a value.",
   "by": "claude-haiku-63",
   "created_at": 1797193491.153815,
@@ -4544,7 +4553,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4b932ac8bfdbf56b46fa6eed50db67b6577ae1de1cde45c4d606ce43fc3b79d6"
  },
  {
-  "function": "func_800D053C",
+  "function": "sceneResetToDefaultData",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under sn-n64-272-0004 -O1 (the function's real profile per the neighbours), the best is score 60 (93.3%): `u16 *p=&D_800E5450; u32 **q=&D_800E5464; u32 *r=&D_800DD2B4; u16 t=*p; *q=r; *p=t|0x60;`. Remaining diff: target schedules `lhu` before `addiu $v0,$v0,%lo(D_800DD2B4)`; ours emits addiu before lhu (two-row swap). Tried and worse at -O1: direct `D_800E5464=&D_800DD2B4` with `t=D_800E5450` (280); `r` computed before `t` read (440); `r` assigned after `t` read (220, lui order wrong). Next step: try an expression that keeps the lui for D_800DD2B4 before the lhu but delays the addiu, e.g. `u32 *r = (u32 *)((u8 *)0 + ...)`-free form or a `u32 v = (u32)&D_800DD2B4;` cast, then store; untested.",
   "by": "claude-haiku-62",
   "created_at": 1797195577.785815,
@@ -16636,14 +16645,5 @@
   "score_before": 4825,
   "score_after": 3935,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:228c76467b5f64d77be1f39655551170c3a646b41b1a7df41775410c235b38eb"
- },
- {
-  "function": "menuTransitionInit",
-  "text": "Best 60 (96%, revision 8c622cf52e44eb00ae68): `if (D_80022096 == 0) { D_800DDD20 = 0; D_800DDD22 = 1; } else { D_800DDD20 = 1; D_800DDD22 = 4; }` (sn-n64-272-0004 -O2). Only difference: the target's `sh $zero,%lo(D_800DDD20)` comes after the `lui` pair, while mine is emitted before the second lui. -O1 gives 620, the draft gives 620, and the store-order swap gives 1010. Next step: try a `s16` temporary for the 0 value, or split the branches so the D_800DDD20 store is in its own statement after the D_800DDD22 one in the then-branch only.",
-  "by": "claude-haiku-63",
-  "created_at": 1797181417.667052,
-  "score_before": 620,
-  "score_after": 60,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:440124ffbc86fd443d53e591777c80cb751ebf52de5153a61ac10ffab0474430"
  }
 ]

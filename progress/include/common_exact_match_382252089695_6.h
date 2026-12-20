@@ -4211,7 +4211,7 @@ extern u8 __osMaxControllers;
 #define PFS_GET_STATUS                      \
     __osSiGetAccess();                      \
     ret = __osPfsGetStatus(queue, channel); \
-    __osSiRelAccess();                      \
+    siReleaseAccess();                      \
     if (ret != 0)                           \
         return ret;
 
@@ -6946,7 +6946,7 @@ extern s32 __osEepromRead16K;
 extern u8 __osPfsInodeCacheBank;
 
 void __osSiGetAccess(void);
-void __osSiRelAccess(void);
+void siReleaseAccess(void);
 int __osSiDeviceBusy(void);
 void siAccessMutexInit(void);
 

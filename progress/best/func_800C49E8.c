@@ -15,7 +15,7 @@ extern Head gMemBlockList;
 extern s32 D_800DBAB0[];
 
 Blk *memBlockAlloc(void);
-void func_800C4F90(Blk *a, Blk *b);
+void memBlockAppend(Blk *a, Blk *b);
 s32 func_800C4FC0(void);
 
 s32 func_800C49E8(s32 arg0, u32 arg1) {
@@ -41,7 +41,7 @@ s32 func_800C49E8(s32 arg0, u32 arg1) {
                         s4 = s5 - s3;
                         if (s0->size >= s1 + s4) {
                             if (gMemBlockList.second != NULL) {
-                                func_800C4F90(s2, gMemBlockList.second);
+                                memBlockAppend(s2, gMemBlockList.second);
                             } else {
                                 gMemBlockList.second = s2;
                             }

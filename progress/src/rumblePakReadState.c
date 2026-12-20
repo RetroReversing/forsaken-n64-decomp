@@ -6,7 +6,7 @@ extern u8 rumbleOnBlock[];
 void osRecvMesg(s32, s32, s32);
 u8 __osContDataCrc(void *);
 void __osSiGetAccess(void);
-void __osSiRelAccess(void);
+void siReleaseAccess(void);
 void __osSiRawStartDma(s32, void *);
 void *memcpy(void *, const void *, u32);
 
@@ -36,6 +36,6 @@ u32 rumblePakReadState(s32 *args)
   state = (status[2] & 0xC0) >> 4;
   if (state == 0 && __osContDataCrc(rumbleOnBlock) != status[0x26])
     state = 4;
-  __osSiRelAccess();
+  siReleaseAccess();
   return state;
 }
