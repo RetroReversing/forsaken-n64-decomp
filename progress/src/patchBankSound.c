@@ -1,0 +1,8 @@
+/* identical to patchBankSound in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
+/* identical to patchBankSound in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to patchBankSound in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to patchBankSound in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
+/* identical to patchBankSound in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
+typedef struct { u32 envelope; u32 keymap; u32 wavetable; u8 pad[2]; u8 flags; u8 padf; } PR_BankSound;
+extern void _bnkfPatchWaveTable(u32, u32, u32);
+void patchBankSound(PR_BankSound *p,u32 base,u32 waveBase) { if (!p->flags) { p->flags=1; p->envelope+=base; p->keymap+=base; p->wavetable+=base; _bnkfPatchWaveTable(p->wavetable,base,waveBase); } }

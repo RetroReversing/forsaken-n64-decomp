@@ -8,35 +8,35 @@
 extern s32 osSetIntMask(s32);
 extern void alLink(void *arg0, void *arg1);
 
-void __CSPRepostEvent(u8 *arg0, u8 *arg1) {
+/* Reposts an event into the sorted CSP event list, subtracting each passed entry's delay from the event's delay until it fits, then links it in and restores the interrupt mask. */ void __CSPRepostEvent(u8 *arg0, u8 *arg1) {
     u8 **var;
-    u8 *temp_a2;
-    s32 temp_s0;
-    s32 a0v;
-    s32 v1v;
+    u8 *entry;
+    s32 savedIntMask;
+    s32 remaining;
+    s32 entryDelay;
 
-    temp_s0 = osSetIntMask(1);
+    savedIntMask = osSetIntMask(1);
     var = (u8 **)(arg0 + 8);
     if (var != 0) {
         for (;;) {
-            temp_a2 = *var;
-            if (temp_a2 == 0) {
+            entry = *var;
+            if (entry == 0) {
                 alLink(arg1, var);
                 break;
             }
-            a0v = *(s32 *)(arg1 + 8);
-            v1v = *(s32 *)(temp_a2 + 8);
-            if (a0v < v1v) {
-                *(s32 *)(temp_a2 + 8) = v1v - a0v;
+            remaining = *(s32 *)(arg1 + 8);
+            entryDelay = *(s32 *)(entry + 8);
+            if (remaining < entryDelay) {
+                *(s32 *)(entry + 8) = entryDelay - remaining;
                 alLink(arg1, var);
                 break;
             }
-            *(s32 *)(arg1 + 8) = a0v - v1v;
+            *(s32 *)(arg1 + 8) = remaining - entryDelay;
             var = (u8 **)*var;
             if (var == 0) {
                 break;
             }
         }
     }
-    osSetIntMask(temp_s0);
+    osSetIntMask(savedIntMask);
 }

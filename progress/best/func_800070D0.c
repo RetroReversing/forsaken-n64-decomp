@@ -20,7 +20,7 @@ extern unsigned int D_8004827C;
 extern unsigned short D_8004827E;
 void * alAudioFrame(void *, s32 *, s16 *, s32); /* matched callee */
 void audioReclaimIdleVoices();
-s32 func_80018920();
+s32 aiDmaStart();
 s32 osVirtualToPhysical(s32); /* matched callee */
 s32 func_80007494();
 s32 func_80007B54();
@@ -92,7 +92,7 @@ void func_800070D0(void) {
         {
             goto loop_goto_1;
         }
-        do { func_80018920(*(s32 *)((temp_s0_2 * 4) + D_80048290), ((s16 *)D_800233E4)[temp_s0_2] * 4); } while (0);
+        do { aiDmaStart(*(s32 *)((temp_s0_2 * 4) + D_80048290), ((s16 *)D_800233E4)[temp_s0_2] * 4); } while (0);
         __base_D_80047DB0 = D_80047DB0;
         temp_v1 = (D_800233F0 * 0x14) + __base_D_80047DB0;
         temp_a0 = (D_800233F0 << 6) + D_80047D30;

@@ -28,7 +28,7 @@ void *__allocParam();
 
 /* Queues a start event for a voice on the synth. The event is stamped with the
  * current synth time plus the unit's time offset and handed to the unit's owner. */
-void alSynStartVoice(AlSynth *synth, AlVoice *voice, s32 param) {
+/* Queues a start event for a voice on the synth, stamped with the current synth time plus the unit's time offset, and hands it to the unit's owner. */ void alSynStartVoice(AlSynth *synth, AlVoice *voice, s32 param) {
     AlEvent *evt;
     AlOwner *owner;
     s32 time;

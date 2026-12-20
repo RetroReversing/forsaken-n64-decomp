@@ -891,7 +891,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:5f169b4323d70d910dca2dd6180b86c35d1f8ef559a3af409ec8f7040d582982"
  },
  {
-  "function": "_bnkfPatchInst",
+  "function": "patchInstrument",
   "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 148-byte function fingerprint 37bb554db1d345d7beac9ef57ac76d1ceed18d56; one name across selected SDK signatures, unique target fingerprint. Libraries: LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; built in / decompals/ultralib e24c836796df; libUltra 2.0H; libultra 2.0H / LIBGULTRA.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; libultra 2.0H / LIBGULTRA_ROM.A / sha256:57ddc0a4d24548bbf301ad8bb9de60a69e9e79f84fc1024d8e634cac5c048629. Name inferred from library code; not a verified C match.",
   "by": "autopilot",
   "created_at": 1795952966.2042089,
@@ -900,7 +900,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:16538aeafa12fd7890615ef2ac43105c0f19d9d15c6974c86660ce248b3ecf3a"
  },
  {
-  "function": "_bnkfPatchSound",
+  "function": "patchBankSound",
   "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 88-byte function fingerprint ab50951ae96d0b5ae8274bfb818281e0f2c50c5e; one name across selected SDK signatures, unique target fingerprint. Libraries: LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; built in / decompals/ultralib e24c836796df; libUltra 2.0H; libultra 2.0H / LIBGULTRA.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; libultra 2.0H / LIBGULTRA_ROM.A / sha256:57ddc0a4d24548bbf301ad8bb9de60a69e9e79f84fc1024d8e634cac5c048629. Name inferred from library code; not a verified C match.",
   "by": "autopilot",
   "created_at": 1795952971.62274,
@@ -2142,6 +2142,15 @@
   "score_before": 360,
   "score_after": 260,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:1f24ff0cefb15f3cdca25faf5080f3a858f4fc79d11107918f920d9f13bbe451"
+ },
+ {
+  "function": "updateSceneFade",
+  "text": "Best stays the saved draft at 985 (m2c-style, with var_v0 and the goto block_8 tail). Two rewrites tried and worse: a shared-store form with signed s16 compares scored 2730 (the compare was c.lt.s with swapped operands), and the same with !(D_800E5AC0 <= D_800B8B78) scored 2320 (the target loads D_800B8B78 via lui $at, we use $v1). The target loads D_800E5456 both signed (lh, for the < 0x1E and +0x1E compares) and unsigned (lhu, for the stored value); the saved draft keeps those distinct. Next step: start from the 985 draft, keep the goto tail, and try separating the lh compare variable from the lhu value variable, with the float compare as !(D_800E5AC0 <= D_800B8B78) and D_800B8B78 loaded through a local f32 so its lui sits before the lwc1 of D_800E5AC0.",
+  "by": "claude-haiku-62",
+  "created_at": 1797183352.330395,
+  "score_before": 985,
+  "score_after": 985,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:57d66e6fe6ac09f30ef375293801b4cec2494dfc2b294145b52f67ad5bbf582c"
  },
  {
   "function": "func_800C4C78",
@@ -3721,6 +3730,15 @@
   "score_before": 905,
   "score_after": 905,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:339dfcf179509c56cdbf87144a52cad2cd8005c274b5864f7637b2edb730a0e4"
+ },
+ {
+  "function": "updateSceneFade",
+  "text": "Caution: try_local_repairs variant 2 reports MATCH (revision 499f26b3d30bd185e877) only by replacing the global D_800B8B78 compare operand with the literal 0.99f. That is not a faithful source for the original global read; treat it as a bytewise accident, not a finished match. The faithful best is revision a8732d0495148fec4dca (score 205, global D_800B8B78 kept). Remaining diff there: target loads D_800B8B78 via `lui $at` in the float compare; ours uses `lui $v1`. Structure: u16 D_800E5456 with (s16) compares, u16 var_v0 stored inline in both branches (this form took 740/320 to 205). Next step: find a source form that makes the float-global load go through a fresh `lui $at` without introducing a literal.",
+  "by": "claude-haiku-63",
+  "created_at": 1797192807.571703,
+  "score_before": 985,
+  "score_after": 0,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:57d66e6fe6ac09f30ef375293801b4cec2494dfc2b294145b52f67ad5bbf582c"
  },
  {
   "function": "func_800CC6F8",
@@ -16270,23 +16288,5 @@
   "created_at": 1797791682.334545,
   "score_before": 0,
   "score_after": 0
- },
- {
-  "function": "updateSceneFade",
-  "text": "Best stays the saved draft at 985 (m2c-style, with var_v0 and the goto block_8 tail). Two rewrites tried and worse: a shared-store form with signed s16 compares scored 2730 (the compare was c.lt.s with swapped operands), and the same with !(D_800E5AC0 <= D_800B8B78) scored 2320 (the target loads D_800B8B78 via lui $at, we use $v1). The target loads D_800E5456 both signed (lh, for the < 0x1E and +0x1E compares) and unsigned (lhu, for the stored value); the saved draft keeps those distinct. Next step: start from the 985 draft, keep the goto tail, and try separating the lh compare variable from the lhu value variable, with the float compare as !(D_800E5AC0 <= D_800B8B78) and D_800B8B78 loaded through a local f32 so its lui sits before the lwc1 of D_800E5AC0.",
-  "by": "claude-haiku-62",
-  "created_at": 1797183352.330395,
-  "score_before": 985,
-  "score_after": 985,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:57d66e6fe6ac09f30ef375293801b4cec2494dfc2b294145b52f67ad5bbf582c"
- },
- {
-  "function": "updateSceneFade",
-  "text": "Caution: try_local_repairs variant 2 reports MATCH (revision 499f26b3d30bd185e877) only by replacing the global D_800B8B78 compare operand with the literal 0.99f. That is not a faithful source for the original global read; treat it as a bytewise accident, not a finished match. The faithful best is revision a8732d0495148fec4dca (score 205, global D_800B8B78 kept). Remaining diff there: target loads D_800B8B78 via `lui $at` in the float compare; ours uses `lui $v1`. Structure: u16 D_800E5456 with (s16) compares, u16 var_v0 stored inline in both branches (this form took 740/320 to 205). Next step: find a source form that makes the float-global load go through a fresh `lui $at` without introducing a literal.",
-  "by": "claude-haiku-63",
-  "created_at": 1797192807.571703,
-  "score_before": 985,
-  "score_after": 0,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:57d66e6fe6ac09f30ef375293801b4cec2494dfc2b294145b52f67ad5bbf582c"
  }
 ]

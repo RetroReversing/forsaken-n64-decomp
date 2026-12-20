@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1797791782.253188,
- "revision": 2573,
+ "saved_at": 1797791940.727797,
+ "revision": 2579,
  "title": "Forsaken",
  "platform": "n64",
  "game": {
@@ -2663,8 +2663,7 @@
     "-mgas",
     "-meb",
     "-mhard-float"
-   ],
-   "timeout": 20
+   ]
   },
   "8438992:2148288384": {
    "vram": 2148288384,
@@ -4739,8 +4738,7 @@
   "local_source_382252089941": "common_local_source_382252089941.h",
   "local_source_382252089943": "common_local_source_382252089943.h",
   "local_source_382252089945": "common_local_source_382252089945.h",
-  "local_source_382252089946": "common_local_source_382252089946.h",
-  "program_800B82B0": "common_program_800B82B0.h"
+  "local_source_382252089946": "common_local_source_382252089946.h"
  },
  "functions": {
   "main": {
@@ -5391,19 +5389,19 @@
   "alBnkfNew": {
    "vram": 2147546320,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "_bnkfPatchBank": {
    "vram": 2147546468,
    "matched_by": "autopilot",
    "readable": true
   },
-  "_bnkfPatchInst": {
+  "patchInstrument": {
    "vram": 2147546640,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "_bnkfPatchSound": {
+  "patchBankSound": {
    "vram": 2147546788,
    "matched_by": "autopilot",
    "readable": false
@@ -5601,7 +5599,7 @@
   "__CSPRepostEvent": {
    "vram": 2147555976,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80011B18": {
    "vram": 2147556120,
@@ -5741,7 +5739,7 @@
   "alSeqSecToTicks": {
    "vram": 2147563712,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "alSeqNewMarker": {
    "vram": 2147563856,
@@ -6116,7 +6114,7 @@
   "alSynStartVoice": {
    "vram": 2147582672,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "alSynStartVoiceParams": {
    "vram": 2147582832,
@@ -6151,7 +6149,7 @@
   "alSynAllocFX": {
    "vram": 2147583728,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "alCents2Ratio": {
    "vram": 2147583888,
@@ -6163,10 +6161,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80018920": {
+  "aiDmaStart": {
    "vram": 2147584288,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_800189C0": {
    "vram": 2147584448,
@@ -6366,7 +6364,7 @@
   "osSetTimer": {
    "vram": 2147590448,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "osPfsAllocateFile": {
    "vram": 2147590608,
@@ -6381,7 +6379,7 @@
   "__osClearPage": {
    "vram": 2147591980,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "__osContRamWrite": {
    "vram": 2147592128,
@@ -6561,7 +6559,7 @@
   "osPiRawReadIo": {
    "vram": 2147606528,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "osCreatePiManager": {
    "vram": 2147606688,
@@ -6751,7 +6749,7 @@
   "int64ToDouble": {
    "vram": 2147620992,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80021920": {
    "vram": 2147621152,
@@ -8710,13 +8708,13 @@
    "status": "open"
   },
   {
-   "name": "_bnkfPatchInst",
+   "name": "patchInstrument",
    "vram": 2147546640,
    "size": 148,
    "status": "open"
   },
   {
-   "name": "_bnkfPatchSound",
+   "name": "patchBankSound",
    "vram": 2147546788,
    "size": 88,
    "status": "open"
@@ -9628,7 +9626,7 @@
    "status": "open"
   },
   {
-   "name": "func_80018920",
+   "name": "aiDmaStart",
    "vram": 2147584288,
    "size": 148,
    "status": "open"
@@ -12528,13 +12526,13 @@
    "kind": "func"
   },
   {
-   "name": "_bnkfPatchInst",
+   "name": "patchInstrument",
    "address": 2147546640,
    "size": 148,
    "kind": "func"
   },
   {
-   "name": "_bnkfPatchSound",
+   "name": "patchBankSound",
    "address": 2147546788,
    "size": 88,
    "kind": "func"
@@ -13347,6 +13345,12 @@
    "name": "osAiSetFrequency",
    "address": 2147583984,
    "size": 296,
+   "kind": "func"
+  },
+  {
+   "name": "aiDmaStart",
+   "address": 2147584288,
+   "size": 148,
    "kind": "func"
   },
   {

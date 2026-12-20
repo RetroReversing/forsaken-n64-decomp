@@ -7,20 +7,20 @@ extern void _bnkfPatchBank(void *, u32, s32);
 
 typedef struct { s16 revision; s16 count; u32 banks[1]; } BFile;
 
-void alBnkfNew(BFile *arg0, s32 arg1) {
-    BFile *f;
-    u32 base;
-    s32 table;
-    s32 i;
+/* Relocates the bank pointers in a BFile by adding its base address, then patches each bank against the wave table. */ void alBnkfNew(BFile *arg0, s32 arg1) {
+    BFile *file;
+    u32 fileBase;
+    s32 waveTable;
+    s32 bankIdx;
 
-    f = arg0;
-    base = (u32)arg0;
-    table = arg1;
-    if (f->revision == 0x4231) {
-        for (i = 0; i < f->count; i++) {
-            f->banks[i] += base;
-            if (f->banks[i] != 0) {
-                _bnkfPatchBank((void *)f->banks[i], base, table);
+    file = arg0;
+    fileBase = (u32)arg0;
+    waveTable = arg1;
+    if (file->revision == 0x4231) {
+        for (bankIdx = 0; bankIdx < file->count; bankIdx++) {
+            file->banks[bankIdx] += fileBase;
+            if (file->banks[bankIdx] != 0) {
+                _bnkfPatchBank((void *)file->banks[bankIdx], fileBase, waveTable);
             }
         }
     }

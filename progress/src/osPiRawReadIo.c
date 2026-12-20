@@ -13,7 +13,7 @@ s32 alAssert(void *, void *, s32);
 /* Reads one 32-bit word from the cartridge (ROM) at romOffset, relative to D_80000308,
  * through the uncached cart window, into *dst. Waits until the PI DMA/IO is idle first.
  * Asserts when dst is NULL. Always returns 0. */
-s32 osPiRawReadIo(s32 romOffsetArg, s32 *dstArg)
+/* Reads one 32-bit word from cartridge ROM at romOffset through the uncached window into *dst, after waiting for PI to go idle. Asserts if dst is NULL. */ s32 osPiRawReadIo(s32 romOffsetArg, s32 *dstArg)
 {
   s32 *dst;
   s32 romOffset;
