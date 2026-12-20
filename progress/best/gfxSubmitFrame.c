@@ -22,7 +22,7 @@ extern char D_80177C0F[];
 extern char gFrameDisplayListBuffers[];
 extern char gCrashFramebuffer[];
 
-void func_800D16B0(void) {
+void gfxSubmitFrame(void) {
     u8 *__base_D_80177780;
     s32 __index_D_80177780;
     char *__base_D_80002F40;

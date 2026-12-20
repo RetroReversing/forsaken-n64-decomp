@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 void func_800C93C4(void); /* matched callee */
 void updateSceneFade(void); /* matched callee */
-void func_800D18C4(void); /* matched callee */
+void gfxEndFrame(void); /* matched callee */
 u32 guRandom(void); /* matched callee */
 s32 sceneBlendUpdate();                                /* extern */
 M2C_UNK func_800C70E8(void);                      /* extern */
@@ -192,7 +192,7 @@ block_14:
     func_800C993C(gCurrentMenuPtr);
     func_800C9CE0(gCurrentMenuPtr);
     func_800C7A2C();
-    func_800D18C4();
+    gfxEndFrame();
     func_800C93C4();
     gSceneFrameCounter += 1;
     D_800400C0 += guRandom();

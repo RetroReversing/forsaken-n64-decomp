@@ -1,18 +1,24 @@
-void func_800096BC(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+void crashBlitGlyph(u8 *bitmap, s32 x, s32 y, s32 width, s32 height);
 
-s32 crashDrawGlyph(u8 *arg0, s16 arg1, s16 arg2, u8 arg3) {
+/* Draws one crash-font glyph at (x, y) and returns the advance to the next glyph. The glyph
+ * index is the character code minus 0x20; index 0 (space) and out-of-range indexes draw
+ * nothing and just advance by the font's space width. */
+s32 crashDrawGlyph(u8 *font, s16 x, s16 y, u8 glyph)
+{
     s32 idx;
     u8 *entry;
-    u8 *ptr;
+    u8 *bitmap;
 
-    if ((u8)(arg3 - 1) >= 0x5F) {
-        return arg0[1] + 1;
+    if ((u8)(glyph - 1) >= 0x5F)
+    {
+        return font[1] + 1;
     }
-    idx = arg3;
-    entry = arg0 + idx * 8;
-    ptr = *(u8 **)(entry + 0xE4);
-    if (ptr != 0) {
-        func_800096BC(ptr, arg1, arg2, *(u16 *)(entry + 0xE0), arg0[0]);
+    idx = glyph;
+    entry = font + idx * 8;
+    bitmap = *(u8 **)(entry + 0xE4);
+    if (bitmap != 0)
+    {
+        crashBlitGlyph(bitmap, x, y, *(u16 *)(entry + 0xE0), font[0]);
     }
-    return (arg0 + idx)[1] + 1;
+    return (font + idx)[1] + 1;
 }

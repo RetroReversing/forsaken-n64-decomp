@@ -3,7 +3,7 @@ extern char gCrashFramebuffer[];
 extern char D_803B5000[];
 u32 viGetCurrentLine(void);
 
-void func_800D15E8(s32 arg0, s32 arg1, u32 arg2) {
+void rasterBarDraw(s32 arg0, s32 arg1, u32 arg2) {
     u32 idx;
     s32 off;
     u16 px;

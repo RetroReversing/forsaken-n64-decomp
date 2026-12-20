@@ -17,33 +17,33 @@ typedef struct {
 /* Writes one controller-pak request into the PIF RAM buffer: zeroes zero_count
  * bytes, then the 6-byte command header (1, 3, 0, 0xFF, 0xFF, 0xFF), then the
  * 0xFE terminator. The word at PIF offset 0x3C is set to 1 as the request flag. */
-void contRamPrepareReadCmd(s32 zero_count) {
+/* Writes one controller-pak read command into the PIF command buffer: zeroes zeroCount bytes, then the 6-byte header and the 0xFE terminator, and sets contRamReadFlag to 1. */ void contRamPrepareReadCmd(s32 zeroCount) {
     s32 i;
     Pack6 cmd;
-    Pack6 *pif;
-    s32 *status_word;
-    u8 fill;
+    Pack6 *cmdBuf;
+    s32 *flagPtr;
+    u8 fillByte;
     s8 pad[8];
 
-    status_word = &contRamReadFlag;
-    pif = (Pack6 *)((s8 *)status_word - 0x3C);
+    flagPtr = &contRamReadFlag;
+    cmdBuf = (Pack6 *)((s8 *)flagPtr - 0x3C);
     i = 0;
-    *status_word = 1;
+    *flagPtr = 1;
     cmd.a = 1;
     cmd.b = 3;
     contRamReadPending = 0;
     cmd.c = 0;
-    fill = 0xFF;
-    cmd.d = fill;
-    cmd.e = fill;
-    cmd.f = fill;
-    if (zero_count > 0) {
+    fillByte = 0xFF;
+    cmd.d = fillByte;
+    cmd.e = fillByte;
+    cmd.f = fillByte;
+    if (zeroCount > 0) {
         do {
-            *(s8 *)pif = 0;
+            *(s8 *)cmdBuf = 0;
             i++;
-            pif = (Pack6 *)((s8 *)pif + 1);
-        } while (i < zero_count);
+            cmdBuf = (Pack6 *)((s8 *)cmdBuf + 1);
+        } while (i < zeroCount);
     }
-    *pif = cmd;
-    ((u8 *)pif)[6] = 0xFE;
+    *cmdBuf = cmd;
+    ((u8 *)cmdBuf)[6] = 0xFE;
 }

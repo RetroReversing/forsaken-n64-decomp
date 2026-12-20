@@ -1,6 +1,6 @@
 extern s32 gFramebuffer;
 
-void func_800096BC(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+void crashBlitGlyph(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 i;
     s32 j;
     s32 n;
