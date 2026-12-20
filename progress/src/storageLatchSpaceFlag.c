@@ -3,7 +3,7 @@ extern u8 D_800220AD;
 extern s32 D_800E5A40;
 extern s32 gStorageFreeSpace;
 
-void func_800CFB10(void) {
+/* Sets the flag at 0x800220AD once storage has at least 256 bytes free, unless the state at D_800E5A40 is 0x10. The flag is never cleared here. */ void storageLatchSpaceFlag(void) {
     if ((D_800220AD == 0) && (D_800E5A40 != 0x10) && (((s32) gStorageFreeSpace / 256) != 0)) {
         D_800220AD = 1;
     }

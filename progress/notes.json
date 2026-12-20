@@ -1224,7 +1224,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:ed9bd3159f35e620c0d046ddf06d43b9e07bd08ceb82e52ef11d405ee627ec38"
  },
  {
-  "function": "func_80007458",
+  "function": "sndSetRequestParam",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1150 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g (another optimisation level of its compiler), 1370 under its own settings (the saved C: 1170); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797178582.500044,
@@ -1466,7 +1466,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:b1ba4ae24ac237fd577eb6a78f4b0e54e1d8204e44e3fe583258e97b7130a25e"
  },
  {
-  "function": "func_80007458",
+  "function": "sndSetRequestParam",
   "text": "Target is a spin-wait: `if (D==5) { do {} while (D==5); }` then store s16 arg0 at D+8 and s32 3 at D+0. Tried (kmc default): while-form (1220), pointer p=&D form (1460), do-while-in-if form (1220); sn-n64-272-0004 while-form (1380). All differ in the loop shape: target keeps the 5 in $v1 via `move $v1,$v0` after a `bnel` (branch-likely), with `lui $v0` hi-part reused as the base for the final store and `addiu $v1,$v0,lo` for the D+8 store. Untested next step: find a source where the compiler keeps the store base as hi (`lui $v0` shared between `sw` and an `addiu` address) \u2014 probably the D+8 store is via a struct pointer taken after the loop.",
   "by": "claude-haiku-63",
   "created_at": 1797179145.645219,
@@ -1475,7 +1475,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:79b05736cd4da618080588d6df86fac2c4adcc473a260d80a9662c2e4e26d8a3"
  },
  {
-  "function": "func_800215B0",
+  "function": "compareS64",
   "text": "Signed 64-bit three-way compare (returns 0 less, 2 greater, 1 equal) on (hi,lo) pairs. Best 360 (sn-n64-272-0004): nested-if form with signed hi compares then unsigned lo. Remaining diff: target falls through to `return 0` after `sltu $v0,a1,a3; beqz $v0` (i.e. branch to the equal/greater test when NOT less), while ours branches to the return-0 block (bnez). Tried: ret-variable form (690), else-chain (360, no change), flipped lo test (360). Next step: try ordering the lo test as `if (arg1 >= arg3)` at the top level with the return-0 as the final statement, or use try_local_repairs(branch_orientation) on the saved 360 candidate.",
   "by": "claude-haiku-63",
   "created_at": 1797179183.856274,
@@ -1932,7 +1932,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d31e4682fbb7369635179b4d1a4a9345ee8810583ccbbf8147e91c2fd90f9dcd"
  },
  {
-  "function": "func_800C8EA4",
+  "function": "fontStringWidth",
   "text": "Best under the -O2 profile: 360 saved (close shape 365: `p = arg0; c = *p; n = 0; while (c != 0) { if (c == 0xA) break; n = n + 1 + arg1[(u8)(c - 0x20) + 1]; p++; c = *p; }`). The -O1 try of the same shape gives 465, and the \"p++ first, do-while under if\" form gives 1055. Target order: `beqz $a2` with `move $a3,$zero` in its delay slot, `addiu $a0,$a0,1` in the `beq` delay slot, and the table load `lbu $v1,1($v0)` before the `addiu` of n. Register lifetimes differ throughout (c in $a2, n in $a3). Next step: make the `p++` a separate statement before the 0xA test (after the first load), and try a `u8` table pointer.",
   "by": "claude-haiku-63",
   "created_at": 1797181737.439242,
@@ -3127,7 +3127,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4cbbfaa1e3e75e41f9c2624e3bc3959994aa29fc9672b0bb92fc89eb43e1f718"
  },
  {
-  "function": "func_80007458",
+  "function": "sndSetRequestParam",
   "text": "Not matched. Two more compiles this session under gcc-2.7.2-kmc -O2: (a) a five-local with do/while on the global gave 1435 (worse than saved 1135); (b) a pointer p=&D form gave 1395. Both lose on the same shape: target loads D through the lui $a1 base with a %lo offset (lw $v1,%lo(D)($a1)), keeps 5 in $v1 via bnel + move $v1,$v0, and the final store re-does lui $v0 and addiu $v1,$v0,%lo(D) for the sh at +8. Our versions reuse the lui base and write sh via $a1 without the second lui. Next step: try a split of the store so the sh pointer is a separate expression from the final sw (e.g. q = (s16*)((u8*)&D+8) assigned after the loop), and keep the saved 1135 source as the start if no exact hit.",
   "by": "claude-haiku-62",
   "created_at": 1797190823.570362,
@@ -3341,7 +3341,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d31e4682fbb7369635179b4d1a4a9345ee8810583ccbbf8147e91c2fd90f9dcd"
  },
  {
-  "function": "func_800C8EA4",
+  "function": "fontStringWidth",
   "text": "Best 360 (77.5%, saved): m2c-shaped loop: var_a2=*s; a3=0; if(c!=0) loop { s++; if(c!=0xA){ v1=lbu(arg1+((c-0x20)&0xFF)+1); c=*s; a3=a3+1+v1; if(c!=0) goto loop; } } return a3. Target instead loads the first char into $a2 and has `beqz $a2` as the first branch (the ret-0 path); ours puts the first load in $v1 and adds an extra andi $v1,$v1,0xff. Tried: while-form (1760), do-while with u8 index (1145), goto form with u8 w (370). None beat 360. Next step: from the saved 360, keep the m2c loop but make the index computation u8-typed without the andi (e.g. `u8 idx = c - 0x20;`), and test whether the branch orientation in the first `if` gives `beqz`/`bnez` the target's layout.",
   "by": "claude-haiku-62",
   "created_at": 1797191537.818509,
@@ -6242,7 +6242,7 @@
   "score_after": 2042
  },
  {
-  "function": "func_800C8EA4",
+  "function": "fontStringWidth",
   "text": "Best stays saved at 190 (m2c draft, revision 86b075908e1a5df3cd7f). This session tried hand-written do/while forms with break at 0xA: u8 c with (u8)(c-0x20) index gives 1145 (andi on the loaded byte, c held in $v1 not $a2); s32 c with ((c-0x20)&0xFF)+1 gives 860 (extra move $a2,$zero, andi on the wrong register); u8 c with explicit mask gives 1145. The target loads the first char into $a2, tests beqz first with n=0 (move $a3,$zero) in its delay slot, and computes addiu v0=a3+1 before the table load. Next step: start from the saved 190 draft and only change the loop-head register (take c as the first-loaded variable with the 0xA test on it) rather than rewriting the loop.",
   "by": "claude-haiku-63",
   "created_at": 1797204124.331009,

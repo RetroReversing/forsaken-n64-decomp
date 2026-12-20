@@ -1,5 +1,5 @@
 f64 int64ToDouble(s64 value);
-s32 func_800215B0(s64 a, s64 b);
+s32 compareS64(s64 a, s64 b);
 extern f64 D_80001180;
 extern f64 D_80001188;
 extern f64 D_80001190;
@@ -22,7 +22,7 @@ s64 func_80021690(f32 arg0) {
     y = x / (*(f32 *)&D_80001180);
     
     q = (s64) ((u32) y) << 32;
-    if (func_800215B0(q, 0) > 0) {
+    if (compareS64(q, 0) > 0) {
         r = x - int64ToDouble(q);
     } else {
         r = x;

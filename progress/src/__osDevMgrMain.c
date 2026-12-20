@@ -23,7 +23,7 @@ typedef struct OSThread_s OSThread;
 extern void     osYieldThread(void);
 extern s32      osSendMesg(OSMesgQueue *, OSMesg, s32);
 extern s32      osRecvMesg(OSMesgQueue *, OSMesg *, s32);
-extern void     func_8001F150(u32);
+extern void     osEnableIntMaskBits(u32);
 extern void     clearIntMaskBits(u32);
 extern s32 osEpiWriteIo (struct OSPiHandle_s *, u32 , u32);
 extern s32 osEpiReadIo (struct OSPiHandle_s *, u32 , u32 *);
@@ -161,7 +161,7 @@ typedef struct {
 
                 blockInfo->errStatus = 4;
                 (*(volatile u32 *)((u32)(PI_STATUS_REG_ADDR) | 0xA0000000) = (u32)(PI_STATUS_CLR_INTR));
-                func_8001F150(LEO_INTR_MASK | 0x00000800);
+                osEnableIntMaskBits(LEO_INTR_MASK | 0x00000800);
             }
 
             osSendMesg(io_msg->hdr.retQueue, io_msg, 0);

@@ -1,6 +1,6 @@
 u32 guRandom(void);
 s32 func_8000BF40(s32);
-s32 func_800C8EA4(void *, void *);
+s32 fontStringWidth(void *, void *);
 void func_800C8418(void *, void *, s32, s32, s32, s32, s32, s32);
 void sfxStart(s32, s32, f32);
 extern u8 D_80001170[];
@@ -34,7 +34,7 @@ void func_8000BF9C(void) {
         }
         else
         {
-            temp_v0 = func_800C8EA4(*(void **)(D_8008ED70 + 8), D_800D84A8);
+            temp_v0 = fontStringWidth(*(void **)(D_8008ED70 + 8), D_800D84A8);
             func_800C8418(D_800D84A8, *(void **)(D_8008ED70 + 8), (0x140 - temp_v0) / 2, 0x50,
                           (s32) guRandom() % 128 + 0x7F, (s32) guRandom() % 128 + 0x7F,
                           (s32) guRandom() % 128 + 0x7F, 0xFF);
@@ -43,7 +43,7 @@ void func_8000BF9C(void) {
             {
                 var_s3 = D_80001170;
             }
-            temp_s0_2 = func_800C8EA4(var_s3, D_800D84A8);
+            temp_s0_2 = fontStringWidth(var_s3, D_800D84A8);
             func_800C8418(D_800D84A8, var_s3, (0x140 - temp_s0_2) / 2, 0x5A,
                           (s32) guRandom() % 128 + 0x7F, (s32) guRandom() % 128 + 0x7F,
                           (s32) guRandom() % 128 + 0x7F, 0xFF);

@@ -19,7 +19,7 @@
             filter = voice->pvoice->channelKnob;
             (*filter->setParam)(filter, AL_FILTER_ADD_UPDATE, freeParam);
         } else {
-            _freePVoice(drvr, voice->pvoice);
+            freePVoice(drvr, voice->pvoice);
         }
 
         voice->pvoice = 0;

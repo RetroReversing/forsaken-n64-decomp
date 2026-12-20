@@ -1,7 +1,7 @@
 s32 getPhaseCode(void);
 void func_800028EC(void);
 void func_80002924(void);
-void func_80008314(void);
+void sndSilenceAndRestoreLevel(void);
 void pfsThreadStart(void);
 s32 func_80002064(s32, s32, s32, s32, s32);
 void loadUpkEntryAndFlush(s32);
@@ -117,7 +117,7 @@ void func_8000295C(void) {
             *pg_ = D_8004014C; }
         }
         if (phaseState != 0) {
-            func_80008314();
+            sndSilenceAndRestoreLevel();
             phaseState = 7;
             gPhase = 1;
             D_800220A4[0] = 1;

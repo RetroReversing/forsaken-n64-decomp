@@ -1,6 +1,6 @@
 extern s32 D_800220B4;
 
-void func_800C5A24(s32 *arg0, char *arg1, s32 arg2) {
+void recordStoreSlotWords(s32 *arg0, char *arg1, s32 arg2) {
     s32 i;
     u32 off;
 

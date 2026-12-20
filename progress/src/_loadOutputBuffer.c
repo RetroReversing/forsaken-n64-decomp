@@ -4344,7 +4344,7 @@ typedef struct PVoice_s {
 
 ALParam         *__allocParam(void);
 void            __freeParam(ALParam *param);
-void            _freePVoice(ALSynth *drvr, PVoice *pvoice);
+void            freePVoice(ALSynth *drvr, PVoice *pvoice);
 void            collectPVoices(ALSynth *drvr);
 
 s32             _timeToSamples(ALSynth *ALSynth, s32 micros);
@@ -7764,7 +7764,7 @@ extern void 		__osGetHWIntrRoutine(OSHWIntr interrupt,
 
 
  
-extern void		func_8001F150(OSHWIntr);
+extern void		osEnableIntMaskBits(OSHWIntr);
 extern void		clearIntMaskBits(OSHWIntr);
 
 

@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1797794612.167252,
- "revision": 2637,
+ "saved_at": 1797795203.323418,
+ "revision": 2645,
  "title": "Forsaken",
  "platform": "n64",
  "game": {
@@ -1830,7 +1830,7 @@
   },
   "8484960:2148334352": {
    "vram": 2148334352,
-   "function": "func_800CFB10",
+   "function": "storageLatchSpaceFlag",
    "toolchain": "sn-n64-272-0004",
    "flags": [
     "-G0",
@@ -2116,7 +2116,7 @@
   },
   "36628:2147517204": {
    "vram": 2147517204,
-   "function": "func_80008314",
+   "function": "sndSilenceAndRestoreLevel",
    "toolchain": "sn-n64-272-0004",
    "flags": [
     "-G0",
@@ -2391,7 +2391,7 @@
   },
   "8443764:2148293156": {
    "vram": 2148293156,
-   "function": "func_800C5A24",
+   "function": "recordStoreSlotWords",
    "toolchain": "sn-n64-272-0004",
    "flags": [
     "-G0",
@@ -2916,7 +2916,7 @@
   },
   "8457344:2148306736": {
    "vram": 2148306736,
-   "function": "func_800C8F30",
+   "function": "objectSlotFindFree",
    "toolchain": "sn-n64-272-0004",
    "flags": [
     "-G0",
@@ -4155,7 +4155,7 @@
   },
   "32856:2147513432": {
    "vram": 2147513432,
-   "function": "func_80007458",
+   "function": "sndSetRequestParam",
    "toolchain": "sn-n64-272-0004",
    "flags": [
     "-G0",
@@ -4492,7 +4492,7 @@
   },
   "139696:2147620272": {
    "vram": 2147620272,
-   "function": "func_800215B0",
+   "function": "compareS64",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -4568,7 +4568,7 @@
   },
   "8457204:2148306596": {
    "vram": 2148306596,
-   "function": "func_800C8EA4",
+   "function": "fontStringWidth",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -4644,19 +4644,6 @@
     "-fno-builtin"
    ],
    "reason": "Preserve calls after builtin symbol rename: cosf"
-  },
-  "87980:2147568556": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "_timeToSamples",
-   "vram": 2147568556
   }
  },
  "instructions": "",
@@ -4751,8 +4738,7 @@
   "local_source_382252089941": "common_local_source_382252089941.h",
   "local_source_382252089943": "common_local_source_382252089943.h",
   "local_source_382252089945": "common_local_source_382252089945.h",
-  "local_source_382252089946": "common_local_source_382252089946.h",
-  "code_80006250": "common_code_80006250.h"
+  "local_source_382252089946": "common_local_source_382252089946.h"
  },
  "functions": {
   "main": {
@@ -4885,10 +4871,10 @@
    "matched_by": "claude-haiku-62",
    "readable": true
   },
-  "func_80007458": {
+  "sndSetRequestParam": {
    "vram": 2147513432,
    "matched_by": "claude-haiku-62",
-   "readable": false
+   "readable": true
   },
   "func_80007494": {
    "vram": 2147513492,
@@ -4945,10 +4931,10 @@
    "matched_by": "",
    "readable": true
   },
-  "func_80008314": {
+  "sndSilenceAndRestoreLevel": {
    "vram": 2147517204,
    "matched_by": "claude-haiku-63",
-   "readable": false
+   "readable": true
   },
   "func_80008354": {
    "vram": 2147517268,
@@ -5398,7 +5384,7 @@
   "alSeqFileNew": {
    "vram": 2147546256,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "alBnkfNew": {
    "vram": 2147546320,
@@ -5895,10 +5881,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "_freePVoice": {
+  "freePVoice": {
    "vram": 2147568420,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "timeToSamplesNoRound": {
    "vram": 2147568484,
@@ -6423,7 +6409,7 @@
   "__osIdCheckSum": {
    "vram": 2147593320,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "__osRepairPackId": {
    "vram": 2147593388,
@@ -6625,10 +6611,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_8001F150": {
+  "osEnableIntMaskBits": {
    "vram": 2147610960,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "osYieldThread": {
    "vram": 2147611024,
@@ -6745,10 +6731,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_800215B0": {
+  "compareS64": {
    "vram": 2147620272,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "signedDiv64": {
    "vram": 2147620336,
@@ -6975,7 +6961,7 @@
    "matched_by": "",
    "readable": true
   },
-  "func_800C5A24": {
+  "recordStoreSlotWords": {
    "vram": 2148293156,
    "matched_by": "claude-haiku-63",
    "readable": false
@@ -7110,10 +7096,10 @@
    "best_score": 2383,
    "best_by": ""
   },
-  "func_800C8EA4": {
+  "fontStringWidth": {
    "vram": 2148306596,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "func_800C8EE4": {
    "vram": 2148306660,
@@ -7125,10 +7111,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_800C8F30": {
+  "objectSlotFindFree": {
    "vram": 2148306736,
    "matched_by": "claude-haiku-63",
-   "readable": false
+   "readable": true
   },
   "func_800C8F74": {
    "vram": 2148306804,
@@ -7515,10 +7501,10 @@
    "matched_by": "claude-haiku-63",
    "readable": true
   },
-  "func_800CFB10": {
+  "storageLatchSpaceFlag": {
    "vram": 2148334352,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_800CFB54": {
    "vram": 2148334420,
@@ -7669,7 +7655,7 @@
  "function_headers": {
   "main": "local_source_382252089347",
   "loadUpkEntryAndFlush": "local_source_382252089356",
-  "func_80007458": "local_source_382252089372",
+  "sndSetRequestParam": "local_source_382252089372",
   "func_80007748": "local_source_382252089374",
   "checkThreadStacks": "local_source_382252089390",
   "upkFormatLabel": "local_source_382252089399",
@@ -7699,7 +7685,7 @@
   "osPfsChecker": "local_source_382252089727",
   "__osLeoResume": "local_source_382252089745",
   "lldiv": "local_source_382252089770",
-  "func_800215B0": "local_source_382252089774",
+  "compareS64": "local_source_382252089774",
   "memBlockPoolInit": "local_source_382252089783",
   "advanceSlotMark": "local_source_382252089801",
   "sceneSlotCountdownTick": "local_source_382252089811",
@@ -7714,7 +7700,7 @@
   "queueSpriteDraw": "local_source_382252089838",
   "drawFontChar": "local_source_382252089840",
   "func_800C8878": "local_source_382252089843",
-  "func_800C8EA4": "local_source_382252089847",
+  "fontStringWidth": "local_source_382252089847",
   "func_800C93C4": "local_source_382252089853",
   "resetPhaseState": "local_source_382252089863",
   "phaseStartPending": "local_source_382252089864",
@@ -7910,7 +7896,7 @@
    "status": "open"
   },
   {
-   "name": "func_80007458",
+   "name": "sndSetRequestParam",
    "vram": 2147513432,
    "size": 60,
    "status": "open"
@@ -7982,7 +7968,7 @@
    "status": "open"
   },
   {
-   "name": "func_80008314",
+   "name": "sndSilenceAndRestoreLevel",
    "vram": 2147517204,
    "size": 64,
    "status": "open"
@@ -9304,7 +9290,7 @@
    "status": "open"
   },
   {
-   "name": "_freePVoice",
+   "name": "freePVoice",
    "vram": 2147568420,
    "size": 64,
    "status": "open"
@@ -10180,7 +10166,7 @@
    "status": "open"
   },
   {
-   "name": "func_8001F150",
+   "name": "osEnableIntMaskBits",
    "vram": 2147610960,
    "size": 64,
    "status": "open"
@@ -10336,7 +10322,7 @@
    "status": "open"
   },
   {
-   "name": "func_800215B0",
+   "name": "compareS64",
    "vram": 2147620272,
    "size": 64,
    "status": "open"
@@ -10612,7 +10598,7 @@
    "status": "open"
   },
   {
-   "name": "func_800C5A24",
+   "name": "recordStoreSlotWords",
    "vram": 2148293156,
    "size": 60,
    "status": "open"
@@ -10774,7 +10760,7 @@
    "status": "open"
   },
   {
-   "name": "func_800C8EA4",
+   "name": "fontStringWidth",
    "vram": 2148306596,
    "size": 64,
    "status": "open"
@@ -10792,7 +10778,7 @@
    "status": "open"
   },
   {
-   "name": "func_800C8F30",
+   "name": "objectSlotFindFree",
    "vram": 2148306736,
    "size": 68,
    "status": "open"
@@ -11260,7 +11246,7 @@
    "status": "open"
   },
   {
-   "name": "func_800CFB10",
+   "name": "storageLatchSpaceFlag",
    "vram": 2148334352,
    "size": 68,
    "status": "open"
@@ -12132,6 +12118,12 @@
    "kind": "func"
   },
   {
+   "name": "sndSetRequestParam",
+   "address": 2147513432,
+   "size": 60,
+   "kind": "func"
+  },
+  {
    "name": "sfxStart",
    "address": 2147514264,
    "size": 292,
@@ -12147,6 +12139,12 @@
    "name": "sndStopAndResetLevel",
    "address": 2147517120,
    "size": 84,
+   "kind": "func"
+  },
+  {
+   "name": "sndSilenceAndRestoreLevel",
+   "address": 2147517204,
+   "size": 64,
    "kind": "func"
   },
   {
@@ -13170,7 +13168,7 @@
    "kind": "func"
   },
   {
-   "name": "_freePVoice",
+   "name": "freePVoice",
    "address": 2147568420,
    "size": 64,
    "kind": "func"
@@ -13992,6 +13990,12 @@
    "kind": "func"
   },
   {
+   "name": "osEnableIntMaskBits",
+   "address": 2147610960,
+   "size": 64,
+   "kind": "func"
+  },
+  {
    "name": "osYieldThread",
    "address": 2147611024,
    "size": 72,
@@ -14115,6 +14119,12 @@
    "name": "formatFloatDigits",
    "address": 2147618824,
    "size": 1440,
+   "kind": "func"
+  },
+  {
+   "name": "compareS64",
+   "address": 2147620272,
+   "size": 64,
    "kind": "func"
   },
   {
@@ -14342,7 +14352,7 @@
   {
    "name": "slotStates",
    "address": 2147746032,
-   "size": 0,
+   "size": 1,
    "kind": "data"
   },
   {
@@ -14748,6 +14758,12 @@
    "kind": "func"
   },
   {
+   "name": "recordStoreSlotWords",
+   "address": 2148293156,
+   "size": 60,
+   "kind": "func"
+  },
+  {
    "name": "matrixTransposeRotation",
    "address": 2148293216,
    "size": 136,
@@ -14811,6 +14827,18 @@
    "name": "drawFontChar",
    "address": 2148304516,
    "size": 176,
+   "kind": "func"
+  },
+  {
+   "name": "fontStringWidth",
+   "address": 2148306596,
+   "size": 64,
+   "kind": "func"
+  },
+  {
+   "name": "objectSlotFindFree",
+   "address": 2148306736,
+   "size": 68,
    "kind": "func"
   },
   {
@@ -14985,6 +15013,12 @@
    "name": "controllerPakMenuInit",
    "address": 2148334036,
    "size": 316,
+   "kind": "func"
+  },
+  {
+   "name": "storageLatchSpaceFlag",
+   "address": 2148334352,
+   "size": 68,
    "kind": "func"
   },
   {
@@ -15806,7 +15840,7 @@
   {
    "name": "gCrashFramebuffer",
    "address": 2151217152,
-   "size": 0,
+   "size": 4,
    "kind": "data"
   }
  ],
@@ -15824,7 +15858,7 @@
   {
    "address": 2147484768,
    "type": "f32",
-   "source": "agent"
+   "source": "match"
   },
   {
    "address": 2147484772,
@@ -15938,8 +15972,8 @@
   },
   {
    "address": 2147485488,
-   "type": "char[16]",
-   "source": "agent"
+   "type": "char[]",
+   "source": "match"
   },
   {
    "address": 2147485504,
@@ -15948,18 +15982,18 @@
   },
   {
    "address": 2147485568,
-   "type": "char[28]",
-   "source": "agent"
+   "type": "char[]",
+   "source": "match"
   },
   {
    "address": 2147485596,
-   "type": "char[32]",
-   "source": "agent"
+   "type": "char[]",
+   "source": "match"
   },
   {
    "address": 2147485628,
-   "type": "char[32]",
-   "source": "agent"
+   "type": "char[]",
+   "source": "match"
   },
   {
    "address": 2147485660,
@@ -16553,7 +16587,7 @@
   },
   {
    "address": 2147628720,
-   "type": "s32",
+   "type": "s16 *",
    "source": "match"
   },
   {
@@ -16643,7 +16677,7 @@
   },
   {
    "address": 2147654768,
-   "type": "PiDevCfg *[4]",
+   "type": "u8 *[]",
    "source": "match"
   },
   {
@@ -16658,22 +16692,27 @@
   },
   {
    "address": 2147746032,
-   "type": "u8[]",
+   "type": "u8",
    "source": "match"
   },
   {
    "address": 2147746136,
-   "type": "u16",
+   "type": "s16",
    "source": "match"
   },
   {
    "address": 2147746138,
-   "type": "u16",
+   "type": "s16",
+   "source": "match"
+  },
+  {
+   "address": 2147746160,
+   "type": "s32[]",
    "source": "match"
   },
   {
    "address": 2147746288,
-   "type": "Mgr",
+   "type": "Q",
    "source": "match"
   },
   {
@@ -16718,7 +16757,7 @@
   },
   {
    "address": 2148068704,
-   "type": "s8",
+   "type": "Rec_D_8008ED60",
    "source": "match"
   },
   {
@@ -17098,7 +17137,7 @@
   },
   {
    "address": 2148389556,
-   "type": "char[]",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -17214,12 +17253,12 @@
   {
    "address": 2148392226,
    "type": "s16",
-   "source": "agent"
+   "source": "match"
   },
   {
    "address": 2148392228,
    "type": "s32",
-   "source": "agent"
+   "source": "match"
   },
   {
    "address": 2148411608,
@@ -17303,12 +17342,12 @@
   },
   {
    "address": 2148417272,
-   "type": "u8[]",
+   "type": "s32",
    "source": "match"
   },
   {
    "address": 2148417536,
-   "type": "char[]",
+   "type": "u8[]",
    "source": "match"
   },
   {
@@ -17328,7 +17367,7 @@
   },
   {
    "address": 2148418316,
-   "type": "u8[]",
+   "type": "Rec_D_800E430C",
    "source": "match"
   },
   {
@@ -17358,7 +17397,7 @@
   },
   {
    "address": 2148420848,
-   "type": "s16",
+   "type": "u16",
    "source": "match"
   },
   {
@@ -17383,7 +17422,7 @@
   },
   {
    "address": 2148420992,
-   "type": "char[]",
+   "type": "u8[]",
    "source": "match"
   },
   {
@@ -17423,7 +17462,7 @@
   },
   {
    "address": 2148422742,
-   "type": "u16",
+   "type": "s16",
    "source": "match"
   },
   {
@@ -17433,7 +17472,7 @@
   },
   {
    "address": 2148422748,
-   "type": "s16 *",
+   "type": "s32 *",
    "source": "match"
   },
   {
@@ -17493,12 +17532,12 @@
   },
   {
    "address": 2148423248,
-   "type": "u8[]",
+   "type": "char[]",
    "source": "match"
   },
   {
    "address": 2148423360,
-   "type": "u8[]",
+   "type": "char[]",
    "source": "match"
   },
   {
@@ -17544,7 +17583,7 @@
   {
    "address": 2148424388,
    "type": "f32",
-   "source": "agent"
+   "source": "match"
   },
   {
    "address": 2148425680,
@@ -17619,22 +17658,22 @@
   {
    "address": 2149016334,
    "type": "s16",
-   "source": "agent"
+   "source": "match"
   },
   {
    "address": 2149016336,
    "type": "u16",
-   "source": "agent"
+   "source": "match"
   },
   {
    "address": 2149016338,
    "type": "u8",
-   "source": "agent"
+   "source": "match"
   },
   {
    "address": 2149016339,
    "type": "u8",
-   "source": "agent"
+   "source": "match"
   },
   {
    "address": 2149016340,
@@ -17644,7 +17683,7 @@
   {
    "address": 2149016341,
    "type": "u8",
-   "source": "agent"
+   "source": "match"
   },
   {
    "address": 2149016342,
@@ -17688,7 +17727,7 @@
   },
   {
    "address": 2149021560,
-   "type": "s32",
+   "type": "s32 *",
    "source": "match"
   },
   {
@@ -17703,7 +17742,7 @@
   },
   {
    "address": 2151217152,
-   "type": "char[]",
+   "type": "s32",
    "source": "match"
   }
  ],

@@ -7,7 +7,7 @@ void osSetEventMesg(int, int, int);
 void osViBlack(int);
 void osViSetEvent(int, int, short);
 void osViSwapBuffer(int);
-int func_80007458(int);
+int sndSetRequestParam(int);
 int func_8000BD88(int, float *, float *, int);
 int func_8000DAB0(void);
 int osSendMesg(void *, int, int);
@@ -55,7 +55,7 @@ void func_800065D8(void) {
         case 4:
             *(short *)&D_800233B2 = 0x1E;
             do { var_s6 = osViGetCurrentMode(); } while (0);
-            func_80007458(k_0x492);
+            sndSetRequestParam(k_0x492);
             D_800220C4[0] = (*(u8 *)&D_80022090);
             D_800220C4[1] = (*(u8 *)&D_80022090);
             D_800220C4[2] = D_80022090;

@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800215B0(s32, u32, s32, u32); /* matched callee */
+s32 compareS64(s32, u32, s32, u32); /* matched callee */
 s64 func_800219E0(s32, s32, s32, s32); /* matched callee */
 u64 func_80021690(f32);                             /* extern */
 f32 func_80021920();                   /* extern */
@@ -69,7 +69,7 @@ loop_2:
                 do {
         temp_v1_2 = (u32) (u64) temp_ret;
     } while (0);
-                if (func_800215B0(__repair_phase_temp_a0, temp_v1_2, 0, 0U) > 0) {
+                if (compareS64(__repair_phase_temp_a0, temp_v1_2, 0, 0U) > 0) {
                     var_fs0 = func_80021920(__repair_phase_temp_a0, temp_v1_2);
                     temp_v0_2 = ((s32) (var_s3 << 0x10) >> 0xC) + D_8008C250;
                 } else {
@@ -78,7 +78,7 @@ loop_2:
                 }
                 __repair_phase_temp_a0 = M2C_FIELD(temp_v0_2, s32 *, 8);
                 temp_s1 = M2C_FIELD(temp_v0_2, u32 *, 0xC);
-                if (func_800215B0(__repair_phase_temp_a0, temp_s1, 0, 0U) > 0) {
+                if (compareS64(__repair_phase_temp_a0, temp_s1, 0, 0U) > 0) {
                     var_fv0 = func_80021920(__repair_phase_temp_a0, temp_s1);
                 } else {
                     var_fv0 = 2.0f * func_80021920((__repair_phase_temp_a0 & 0) | ((u32) __repair_phase_temp_a0 >> 1), (temp_s1 & 1) | ((temp_s1 >> 1) | ((s32)(__repair_phase_temp_a0 << 0x1F))), ((s32)(__repair_phase_temp_a0 << 0x1F)));
@@ -111,7 +111,7 @@ loop_2:
                             var_s0 = temp_ret_3;
                             temp_s1_a1 = (u32) (u64) temp_ret_3;
                             var_a0 = var_s0;
-                            if (func_800215B0((s32) var_s0, temp_s1_a1, 0, 0U) > 0) {
+                            if (compareS64((s32) var_s0, temp_s1_a1, 0, 0U) > 0) {
                                 goto block_23;
                             }
                             var_a0_2 = var_s0 & 0;
@@ -127,7 +127,7 @@ loop_2:
                         var_s0 = temp_ret_5;
                         temp_s1_a1 = (u32) (u64) temp_ret_5;
                         var_a0 = var_s0;
-                        if (func_800215B0((s32) var_s0, temp_s1_a1, 0, 0U) > 0) {
+                        if (compareS64((s32) var_s0, temp_s1_a1, 0, 0U) > 0) {
 block_23:
                             *var_s2 = func_80021920((s32) var_a0, temp_s1_a1);
                         } else {

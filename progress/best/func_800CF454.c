@@ -1,5 +1,5 @@
 s32 sprintf();
-s32 func_800C5A24();
+s32 recordStoreSlotWords();
 extern s16 gPhaseIndex;
 extern s32 gPhaseFlags;
 extern f32 D_800220A0;
@@ -40,7 +40,7 @@ __repair_addr = (char *)((D_800220B4 * 0x10) + (var_s1 * 0x50) + (s32)recs);
             sprintf(*(char **)((base + 0x24) + D_800220B4 * 4), "%s%s", *(s32 *)(D_800220B4 * 4 + D_800E3D04), gMissionNameTable[*(s32 *)((D_800220B4 * 0x10) + (var_s1 * 0x50) + recs)][D_800220B4]);
             D_80176320 = var_s1;
             temp_v0 = (D_800220B4 * 0x10) + (var_s1 * 0x50) + recs;
-            func_800C5A24(((__repair_record_temp_v0 *)temp_v0)->field_4, base + 0x48, ((__repair_record_temp_v0 *)temp_v0)->field_8);
+            recordStoreSlotWords(((__repair_record_temp_v0 *)temp_v0)->field_4, base + 0x48, ((__repair_record_temp_v0 *)temp_v0)->field_8);
             temp_lo = D_8004010E * var_s1;
             gPhaseFlags |= 0x800;
             temp_v0 = (D_800220B4 * 0x10) + (var_s1 * 0x50) + recs;

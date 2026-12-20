@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800C5A24();
+s32 recordStoreSlotWords();
 extern s16 gPhaseIndex;
 extern s32 D_800220B4;
 extern char D_800E22FC[];
@@ -34,5 +34,5 @@ void func_800CE63C(void) {
     temp_v1 = (temp << 3) + ((D_800220B4 * 8) + D_800E23E4);
     temp_v0 = *temp_v1;
     D_80176318 = temp_v1;
-    do { func_800C5A24(M2C_FIELD(temp_v0, s32 *, 0), D_800E22FC, M2C_FIELD(temp_v0, u16 *, 4)); } while (0);
+    do { recordStoreSlotWords(M2C_FIELD(temp_v0, s32 *, 0), D_800E22FC, M2C_FIELD(temp_v0, u16 *, 4)); } while (0);
 }

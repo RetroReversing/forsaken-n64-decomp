@@ -32,7 +32,7 @@ typedef struct Ctx {
 
 s32 func_800C8418();
 s32 func_800C8BE0();
-s32 func_800C8EA4();
+s32 fontStringWidth();
 extern s32 D_800220B4;
 extern f32 D_800B8B80;
 extern char gCspBankPtrs[];
@@ -113,11 +113,11 @@ do {
                 {
                     if (a1 & 1)
                     {
-                        a2 = e->w1C - (func_800C8EA4(*(s32 *)((char *)e + 4 + D_800220B4 * 4), *(s32 *)(gCspBankPtrs + e->idx * 4)) >> 1);
+                        a2 = e->w1C - (fontStringWidth(*(s32 *)((char *)e + 4 + D_800220B4 * 4), *(s32 *)(gCspBankPtrs + e->idx * 4)) >> 1);
                     }
                     else
                     {
-                        a2 = sp2E - (func_800C8EA4(*(s32 *)((char *)e + 4 + D_800220B4 * 4), *(s32 *)(gCspBankPtrs + e->idx * 4)) >> 1);
+                        a2 = sp2E - (fontStringWidth(*(s32 *)((char *)e + 4 + D_800220B4 * 4), *(s32 *)(gCspBankPtrs + e->idx * 4)) >> 1);
                     }
                 }
                 else
@@ -132,11 +132,11 @@ do {
                 {
                     if (a1 & 1)
                     {
-                        a2 = e->w1C - (func_800C8EA4(*(s32 *)((char *)e + 4 + D_800220B4 * 4), *(s32 *)(gCspBankPtrs + e->idx * 4)) >> 1);
+                        a2 = e->w1C - (fontStringWidth(*(s32 *)((char *)e + 4 + D_800220B4 * 4), *(s32 *)(gCspBankPtrs + e->idx * 4)) >> 1);
                     }
                     else
                     {
-                        do { do { a2 = fp - (func_800C8EA4(*(s32 *)((char *)e + 4 + D_800220B4 * 4), *(s32 *)(gCspBankPtrs + e->idx * 4)) >> 1); } while (0); } while (0);
+                        do { do { a2 = fp - (fontStringWidth(*(s32 *)((char *)e + 4 + D_800220B4 * 4), *(s32 *)(gCspBankPtrs + e->idx * 4)) >> 1); } while (0); } while (0);
                     }
                 }
                 else

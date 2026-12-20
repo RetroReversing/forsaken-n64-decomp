@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 
 float cosf(float);
 s32 sfxStart(s32, s32, f32);
-s32 func_800C5A24();
+s32 recordStoreSlotWords();
 s32 func_800C5D20(s32 *, s32, s32, s32, s32, s32, f32, s32);
 s32 queueSpriteDraw();
 s32 func_800C94A0();
@@ -177,7 +177,7 @@ block_20:
 block_24:
         var_s4 = 0;
     }
-    do { func_800C5A24((((Rec_func_800CE6AC_temp_s1 *) temp_s1)->m0), D_800E22FC, (((Rec_func_800CE6AC_temp_s1 *) temp_s1)->m4)); } while (0);
+    do { recordStoreSlotWords((((Rec_func_800CE6AC_temp_s1 *) temp_s1)->m0), D_800E22FC, (((Rec_func_800CE6AC_temp_s1 *) temp_s1)->m4)); } while (0);
     func_800C94A0(D_800E23D0, D_800E22FC, (s16) (((Rec_func_800CE6AC_temp_s1 *) temp_s1)->m4), 0, 0);
     (((Rec_func_800CE6AC_temp_s1 *) temp_s1)->m18) += (((Rec_func_800CE6AC_temp_s1 *) temp_s1)->m24);
     (((Rec_func_800CE6AC_temp_s1 *) temp_s1)->m1C) += (((Rec_func_800CE6AC_temp_s1 *) temp_s1)->m28);

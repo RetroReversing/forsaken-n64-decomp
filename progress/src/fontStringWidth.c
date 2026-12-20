@@ -16,28 +16,28 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800C8EA4(u8 *arg0, s32 arg1) {
-    s32 var_a3;
-    u8 *var_a0;
-    u8 temp_v1;
-    u8 var_a2;
+/* Returns the pixel width of a string: the sum of each glyph's advance plus one, stopping at the newline or terminator. */ s32 fontStringWidth(u8 *text, s32 font) {
+    s32 width;
+    u8 *p;
+    u8 advance;
+    u8 c;
 
-    var_a0 = arg0;
-    var_a2 = *var_a0;
-    var_a3 = 0;
-    if (var_a2 != 0) {
+    p = text;
+    c = *p;
+    width = 0;
+    if (c != 0) {
         for (;;) {
-            var_a0 += 1;
-            if (var_a2 != 0xA) {
-                temp_v1 = M2C_FIELD((arg1 + ((unsigned char)(var_a2 - 0x20))), u8 *, 1);
-                var_a2 = *var_a0;
-                var_a3 = ((var_a3)) + ((1 + temp_v1));
-                if (var_a2 != 0) {
+            p += 1;
+            if (c != 0xA) {
+                advance = M2C_FIELD((font + ((unsigned char)(c - 0x20))), u8 *, 1);
+                c = *p;
+                width = ((width)) + ((1 + advance));
+                if (c != 0) {
                     continue;
                 }
             }
             break;
         }
     }
-    return var_a3;
+    return width;
 }

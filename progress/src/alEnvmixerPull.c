@@ -7,7 +7,7 @@ extern u8 gAudioAssertTag[], gAudioAssertFile[];
 extern void *alSynth;
 extern void alAssert(void *, void *, s32);
 extern void alParamFree(void *);
-extern void _freePVoice(void *, void *);
+extern void freePVoice(void *, void *);
 extern void *_pullSubFrame(VRALEnv *, s16 *, s16 *, s32, s32, void *);
 extern f32 _getVol(f32, s32, s16, u16);
 
@@ -102,7 +102,7 @@ void *alEnvmixerPull(VRALEnv *env, s16 *out, s32 count, s32 time, void *cmd) {
             void *synth = alSynth;
             voice = env->ctrl;
             ((struct PVoice *)voice->value)->offset = 0;
-            _freePVoice(synth, (void *)voice->value);
+            freePVoice(synth, (void *)voice->value);
         } break;
         default:
             cmd = _pullSubFrame(env, &leftOut, &rightOut, delta, time, cmd);

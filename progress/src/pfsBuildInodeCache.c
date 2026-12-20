@@ -3515,7 +3515,7 @@ extern void 		__osGetHWIntrRoutine(OSHWIntr interrupt,
 
 
  
-extern void		func_8001F150(OSHWIntr);
+extern void		osEnableIntMaskBits(OSHWIntr);
 extern void		clearIntMaskBits(OSHWIntr);
 
 
