@@ -4212,24 +4212,24 @@ void            func_800978E0 (ALLowPass *lp);
 
 s32 alAuxBusParam(void *filter, s32 paramID, void *param);
 
-/* Adds the RSP commands that pull one aux bus: two audio-command headers, then each source filter's handler. */ Acmd *alAuxBusPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset,
-                   Acmd *p)
+Acmd *alAuxBusPull(void *auxBus, s16 *outBuf, s32 outCount, s32 sampleOffset,
+                   Acmd *cmdList)
 {
-    Acmd        *ptr = p;
-    ALAuxBus     *m = (ALAuxBus *)filter;
-    ALFilter    **sources = m->sources;
+    Acmd        *cmd = cmdList;
+    ALAuxBus     *bus = (ALAuxBus *)auxBus;
+    ALFilter    **sources = bus->sources;
     s32         i;
 
      
 
 
-    {	Acmd *_a = (Acmd *) ptr++ ;	_a->words.w0 = ((unsigned int) (((unsigned int)( 2  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   1728   ) & ((0x01 << (  24 )) - 1)) << (  0 ))) ;	_a->words.w1 = (unsigned int)(  outCount<<1 );	} ;
-    {	Acmd *_a = (Acmd *) ptr++ ;	_a->words.w0 = ((unsigned int) (((unsigned int)( 2  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   2048   ) & ((0x01 << (  24 )) - 1)) << (  0 ))) ;	_a->words.w1 = (unsigned int)(  outCount<<1 );	} ;
+    {	Acmd *_a = (Acmd *) cmd++ ;	_a->words.w0 = ((unsigned int) (((unsigned int)( 2  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   1728   ) & ((0x01 << (  24 )) - 1)) << (  0 ))) ;	_a->words.w1 = (unsigned int)(  outCount<<1 );	} ;
+    {	Acmd *_a = (Acmd *) cmd++ ;	_a->words.w0 = ((unsigned int) (((unsigned int)( 2  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   2048   ) & ((0x01 << (  24 )) - 1)) << (  0 ))) ;	_a->words.w1 = (unsigned int)(  outCount<<1 );	} ;
 
-    for (i = 0; i < m->sourceCount; i++) {
-        ptr = (sources[i]->handler)(sources[i], outp, outCount, sampleOffset,
-                                    ptr);
+    for (i = 0; i < bus->sourceCount; i++) {
+        cmd = (sources[i]->handler)(sources[i], outBuf, outCount, sampleOffset,
+                                    cmd);
     }
 
-    return ptr;
+    return cmd;
 }
