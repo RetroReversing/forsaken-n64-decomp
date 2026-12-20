@@ -23,7 +23,7 @@ s32 pakCheckSaveFiles();                                /* extern */
 s32 upkLoadEntryAlloc(s16, M2C_UNK *);                  /* extern */
 s32 func_800C6314(s32, s32, M2C_UNK);               /* extern */
 M2C_UNK sceneBlendBegin(M2C_UNK *, M2C_UNK);          /* extern */
-M2C_UNK func_800CAEF8();                            /* extern */
+M2C_UNK resetPhaseState();                            /* extern */
 M2C_UNK func_800CE448();                            /* extern */
 extern s16 gPhase;
 extern s16 gPhaseArg;
@@ -310,7 +310,7 @@ __repair_addr = (char *)((&D_800E54C0 + 0x24));
         if (D_8004013C.m0 < 0) {
             temp_s0_4 = D_800DD070.m1C;
             gCurrentMenuPtr = &D_800DD070;
-            func_800CAEF8();
+            resetPhaseState();
             var_a0 = temp_s0_4;
         } else if (D_800220A4 == 1) {
             temp_a1_2 = gActiveRecordIndex;

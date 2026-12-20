@@ -4,7 +4,7 @@ void func_80002924(void);
 void func_80008314(void);
 void func_8000B540(void);
 s32 func_80002064(s32, s32, s32, s32, s32);
-void func_80002DC8(s32);
+void loadUpkEntryAndFlush(s32);
 void createSystemThreads(void);
 void func_800073F0(s32, s32);
 void func_8000BD88(s32);
@@ -51,19 +51,19 @@ void func_8000295C(void) {
     func_8000BD88(3);
     createSystemThreads();
     D_8004013E = 3;
-    func_80002DC8(1);
+    loadUpkEntryAndFlush(1);
     func_800C4780();
     gPhase = 2;
     *(s16 *)&D_80040178 = -1;
     D_8004010E = 0;
     gPhaseIndex = 0x16;
-    func_80002DC8(0);
+    loadUpkEntryAndFlush(0);
     func_800C6CE0();
     gPhase = 2;
     *(s16 *)&D_80040178 = -1;
     D_8004010E = 3;
     gPhaseIndex = 0x14;
-    func_80002DC8(0);
+    loadUpkEntryAndFlush(0);
     func_800C6CE0();
     gPhase = 0;
     while (1) {
@@ -71,7 +71,7 @@ void func_8000295C(void) {
             gPhaseIndex &= 0x7FFF;
         } else {
             func_800073F0(3, 0x100);
-            func_80002DC8(1);
+            loadUpkEntryAndFlush(1);
             func_800C4780();
         }
         D_800220B8 = 0;
@@ -100,7 +100,7 @@ void func_8000295C(void) {
                 do { do { if (temp_v0 != -1) {
                     func_800073F0(temp_v0, 0x100);
                 } } while (0); } while (0);
-                func_80002DC8(0);
+                loadUpkEntryAndFlush(0);
                 func_800C6CE0();
                 if (i_a2 != 1) {
                     break;

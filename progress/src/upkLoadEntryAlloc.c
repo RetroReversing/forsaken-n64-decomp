@@ -20,7 +20,7 @@ void upkLoadEntry(s32, s32, s32 *, s32); /* matched callee */
 s32 romReadWord(s32); /* matched callee */
 s32 func_800C49E8(s32, M2C_UNK);                    /* extern */
 extern M2C_UNK *pfsErrorMsg;
-extern M2C_UNK D_80089FD0;
+extern M2C_UNK gUpkReplyQueue;
 
 /* Allocates a buffer sized for UPK table entry index, DMAs that entry in from ROM, and returns the buffer. */ s32 upkLoadEntryAlloc(s32 index, s32 *table) {
     s32 buf;
@@ -30,6 +30,6 @@ extern M2C_UNK D_80089FD0;
         pfsErrorMsg = "Not enough memory!";
         __builtin_mips_debug_break_1_1();
     }
-    upkLoadEntry(index, buf, table, (s32) &D_80089FD0);
+    upkLoadEntry(index, buf, table, (s32) &gUpkReplyQueue);
     return buf;
 }

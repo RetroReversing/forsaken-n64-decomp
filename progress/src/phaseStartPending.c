@@ -1,4 +1,4 @@
-extern void func_800CAEF8(void);
+extern void resetPhaseState(void);
 extern s16 gPhase;
 extern u16 gPhaseIndex;
 extern s32 gPhaseFlags;
@@ -27,7 +27,7 @@ extern s32 *gActiveDataPtr;
         D_80040150 = D_8004017C;
         gPhaseIndex = D_8004013A;
     } else {
-        func_800CAEF8();
+        resetPhaseState();
     }
     if (D_8008ED6E == 0x12) {
         flagIndex = 0;

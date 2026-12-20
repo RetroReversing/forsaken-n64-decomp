@@ -2,7 +2,7 @@
 typedef s32 M2C_UNK;
 float cosf(float);
 void guMtxXFMF(void *, f32, f32, f32, f32 *, f32 *, f32 *);
-M2C_UNK func_800C5A60(s32, M2C_UNK *);
+M2C_UNK matrixTransposeRotation(s32, M2C_UNK *);
 extern f64 D_800B8B68;
 extern f32 D_800B8B70;
 extern f32 D_800B8B74;
@@ -110,7 +110,7 @@ join_0:
                 sp64 += M2C_FIELD(var_s0, f32 *, 0x12) * cosf(M2C_FIELD(var_s0, f32 *, 0x1E) + M2C_FIELD(var_s0, f32 *, 0x22));
                 sp68 += M2C_FIELD(var_s0, f32 *, 0x16) * cosf(M2C_FIELD(var_s0, f32 *, 0x1E) + M2C_FIELD(var_s0, f32 *, 0x26));
                 if (arg1 != 0) {
-                    func_800C5A60(arg1_late, sp20);
+                    matrixTransposeRotation(arg1_late, sp20);
                     guMtxXFMF(sp20, sp60, sp64, sp68, &sp60, &sp64, &sp68);
                 }
                 var_a3_2 = 0;

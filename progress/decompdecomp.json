@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1797792258.489352,
- "revision": 2586,
+ "saved_at": 1797792444.445629,
+ "revision": 2589,
  "title": "Forsaken",
  "platform": "n64",
  "game": {
@@ -1973,7 +1973,7 @@
   },
   "14792:2147495368": {
    "vram": 2147495368,
-   "function": "func_80002DC8",
+   "function": "loadUpkEntryAndFlush",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -3752,7 +3752,7 @@
   },
   "8465480:2148314872": {
    "vram": 2148314872,
-   "function": "func_800CAEF8",
+   "function": "resetPhaseState",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -4126,8 +4126,7 @@
     "-mgas",
     "-meb",
     "-mhard-float"
-   ],
-   "timeout": 20
+   ]
   },
   "112096:2147592672": {
    "function": "__osPackRamWriteData",
@@ -4505,7 +4504,7 @@
   },
   "8443824:2148293216": {
    "vram": 2148293216,
-   "function": "func_800C5A60",
+   "function": "matrixTransposeRotation",
    "toolchain": "sn-n64-272-0004",
    "flags": [
     "-G4",
@@ -4787,10 +4786,10 @@
    "matched_by": "claude-haiku-62",
    "readable": true
   },
-  "func_80002DC8": {
+  "loadUpkEntryAndFlush": {
    "vram": 2147495368,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "debugPrintf": {
    "vram": 2147495504,
@@ -5025,7 +5024,7 @@
   "crashBlitGlyph": {
    "vram": 2147522236,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "crashDrawGlyph": {
    "vram": 2147522372,
@@ -6335,7 +6334,7 @@
   "osContStartReadData": {
    "vram": 2147589184,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "osContGetReadData": {
    "vram": 2147589320,
@@ -6967,7 +6966,7 @@
    "matched_by": "claude-haiku-63",
    "readable": false
   },
-  "func_800C5A60": {
+  "matrixTransposeRotation": {
    "vram": 2148293216,
    "matched_by": "claude-haiku-62",
    "readable": false
@@ -7177,7 +7176,7 @@
    "best_score": 6023,
    "best_by": ""
   },
-  "func_800CAEF8": {
+  "resetPhaseState": {
    "vram": 2148314872,
    "matched_by": "",
    "readable": false
@@ -7655,7 +7654,7 @@
  },
  "function_headers": {
   "main": "local_source_382252089347",
-  "func_80002DC8": "local_source_382252089356",
+  "loadUpkEntryAndFlush": "local_source_382252089356",
   "func_80007458": "local_source_382252089372",
   "func_80007748": "local_source_382252089374",
   "checkThreadStacks": "local_source_382252089390",
@@ -7691,7 +7690,7 @@
   "func_800C5298": "local_source_382252089801",
   "func_800C541C": "local_source_382252089811",
   "func_800C5580": "local_source_382252089816",
-  "func_800C5A60": "local_source_382252089821",
+  "matrixTransposeRotation": "local_source_382252089821",
   "func_800C6044": "local_source_382252089825",
   "upkLoadEntryAlloc": "local_source_382252089827",
   "func_800C6314": "local_source_382252089828",
@@ -7703,7 +7702,7 @@
   "func_800C8878": "local_source_382252089843",
   "func_800C8EA4": "local_source_382252089847",
   "func_800C93C4": "local_source_382252089853",
-  "func_800CAEF8": "local_source_382252089863",
+  "resetPhaseState": "local_source_382252089863",
   "phaseStartPending": "local_source_382252089864",
   "func_800CB074": "local_source_382252089866",
   "func_800CB098": "local_source_382252089867",
@@ -7794,7 +7793,7 @@
    "status": "open"
   },
   {
-   "name": "func_80002DC8",
+   "name": "loadUpkEntryAndFlush",
    "vram": 2147495368,
    "size": 136,
    "status": "open"
@@ -10605,7 +10604,7 @@
    "status": "open"
   },
   {
-   "name": "func_800C5A60",
+   "name": "matrixTransposeRotation",
    "vram": 2148293216,
    "size": 136,
    "status": "open"
@@ -10857,7 +10856,7 @@
    "status": "open"
   },
   {
-   "name": "func_800CAEF8",
+   "name": "resetPhaseState",
    "vram": 2148314872,
    "size": 136,
    "status": "open"
@@ -12050,6 +12049,12 @@
    "name": "assetTableInit",
    "address": 2147495052,
    "size": 316,
+   "kind": "func"
+  },
+  {
+   "name": "loadUpkEntryAndFlush",
+   "address": 2147495368,
+   "size": 136,
    "kind": "func"
   },
   {
@@ -13979,6 +13984,18 @@
    "kind": "func"
   },
   {
+   "name": "gUpkTable",
+   "address": 2147623036,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gUpkLoadBusy",
+   "address": 2147623044,
+   "size": 4,
+   "kind": "data"
+  },
+  {
    "name": "gPhase",
    "address": 2147623060,
    "size": 2,
@@ -14123,6 +14140,12 @@
    "kind": "data"
   },
   {
+   "name": "gUpkLoadBuffer",
+   "address": 2147746160,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "spTaskQueue",
    "address": 2147746288,
    "size": 0,
@@ -14143,6 +14166,12 @@
   {
    "name": "gCrashMsgQueue",
    "address": 2148014912,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "gUpkReplyQueue",
+   "address": 2148048848,
    "size": 0,
    "kind": "data"
   },
@@ -14369,6 +14398,12 @@
    "kind": "func"
   },
   {
+   "name": "matrixTransposeRotation",
+   "address": 2148293216,
+   "size": 136,
+   "kind": "func"
+  },
+  {
    "name": "upkLoadEntryAlloc",
    "address": 2148295288,
    "size": 156,
@@ -14414,6 +14449,12 @@
    "name": "updateSceneFade",
    "address": 2148307964,
    "size": 164,
+   "kind": "func"
+  },
+  {
+   "name": "resetPhaseState",
+   "address": 2148314872,
+   "size": 136,
    "kind": "func"
   },
   {
@@ -15979,6 +16020,16 @@
    "address": 2147495952,
    "type": "u8[352]",
    "source": "agent"
+  },
+  {
+   "address": 2147623036,
+   "type": "s32",
+   "source": "match"
+  },
+  {
+   "address": 2147623044,
+   "type": "s32",
+   "source": "match"
   },
   {
    "address": 2147623060,

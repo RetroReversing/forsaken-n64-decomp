@@ -16,16 +16,16 @@ M2C_UNK upkLoadEntry(s32, s32, M2C_UNK *, M2C_UNK *); /* extern */
 M2C_UNK osInvalDCache(M2C_UNK, s32);                /* extern */
 M2C_UNK osInvalICache(M2C_UNK, s32);                /* extern */
 extern s32 osMemSize;
-extern s32 D_8002207C;
-extern s32 D_80022084;
-extern M2C_UNK D_80040170;
-extern M2C_UNK D_80089FD0;
+extern s32 gUpkTable;
+extern s32 gUpkLoadBusy;
+extern M2C_UNK gUpkLoadBuffer;
+extern M2C_UNK gUpkReplyQueue;
 
-void func_80002DC8(s32 arg0) {
-    D_80022084 = 0;
+/* Loads UPK entry `index` into gUpkLoadBuffer, invalidating the data and instruction caches over RAM before and after the DMA. */ void loadUpkEntryAndFlush(s32 index) {
+    gUpkLoadBusy = 0;
     osInvalDCache(0x80000000, osMemSize);
     osInvalICache(0x80000000, osMemSize);
-    upkLoadEntry(arg0, D_8002207C, &D_80040170, &D_80089FD0);
+    upkLoadEntry(index, gUpkTable, &gUpkLoadBuffer, &gUpkReplyQueue);
     osInvalDCache(0x80000000, osMemSize);
     osInvalICache(0x80000000, osMemSize);
 }

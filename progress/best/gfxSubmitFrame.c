@@ -4,7 +4,7 @@ extern char D_80002F40[];
 extern char data_80003010[];
 extern char sRspUcodeDataStart[];
 extern char D_80004440[];
-extern s32 D_80022084;
+extern s32 gUpkLoadBusy;
 extern char D_800220F0[];
 extern char D_800228F0[];
 extern s32 *pfsErrorMsg;
@@ -44,10 +44,10 @@ void gfxSubmitFrame(void) {
     *(s32 *)(temp_v1 + 4) = 0;
     D_8004011C = temp_v1 + 8;
     temp_v1 = (D_8004011C - D_80040120[0]); temp_a0_2 = temp_v1 >> 3;
-    if (D_80022084 < (s32) temp_a0_2) {
-        D_80022084 = (s32) temp_a0_2;
+    if (gUpkLoadBusy < (s32) temp_a0_2) {
+        gUpkLoadBusy = (s32) temp_a0_2;
     }
-    if (D_80022084 >= 0x800) {
+    if (gUpkLoadBusy >= 0x800) {
         pfsErrorMsg = (s32 *)D_800C4760;
     }
     temp_a0_3_1 = (u8 *)((gActiveBufferIndex[0] << 6) + gFrameBufferRecords);

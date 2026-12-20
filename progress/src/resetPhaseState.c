@@ -8,7 +8,7 @@ extern s8 D_8004013C[];
 extern s16 D_80040158;
 extern s16 D_8004015A;
 
-void func_800CAEF8(void) {
+void resetPhaseState(void) {
     s32 m;
     s32 i;
     s8 *p_1;
