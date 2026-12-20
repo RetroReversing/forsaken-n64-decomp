@@ -2,7 +2,7 @@ extern void func_80009AD8(s32, s32, s32, s32);
 extern void osCreateMesgQueue(void *, void *, s32);
 extern void osRecvMesg(void *, void **, s32);
 extern void osSendMesg(void *, s32, s32);
-extern char D_80081B60[];
+extern char piMgrMesgQ[];
 extern char D_80081B80[];
 extern char gUpkReplyQueue[];
 extern char D_80089FE8[];
@@ -12,9 +12,9 @@ extern char D_8008C1F0[];
 void func_80009960(void) {
     void *sp10;
     s32 msg = 0x0C0DFACE;
-    void *q = D_80081B60;
+    void *q = piMgrMesgQ;
 
-    osCreateMesgQueue(D_80081B60, D_80081B80, 0xA);
+    osCreateMesgQueue(piMgrMesgQ, D_80081B80, 0xA);
     osCreateMesgQueue(gUpkReplyQueue, D_8008A000, 0xA);
     osCreateMesgQueue(D_80089FE8, D_8008C1F0, 0xA);
     for (;;) {

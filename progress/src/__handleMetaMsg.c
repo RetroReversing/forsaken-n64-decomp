@@ -1,16 +1,12 @@
-/* identical to func_800A0044 in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __handleMetaMsg in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __handleMetaMsg in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800433F0 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __handleMetaMsg in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
-extern void __setUsptFromTempo(void *arg0, f32 arg1);
+extern void __setUsptFromTempo(void *seqp, f32 usPerTick);
 
-void __handleMetaMsg(void *arg0, u8 *arg1)
+/* Handles a MIDI meta event: FF 51 (set tempo) gives the 24-bit microseconds-per-quarter-note value. */
+void __handleMetaMsg(void *seqp, u8 *event)
 {
     char pad[0x10];
 
-    if (arg1[8] == 0xFF && arg1[9] == 0x51)
+    if (event[8] == 0xFF && event[9] == 0x51)
     {
-        __setUsptFromTempo(arg0, (f32) ((arg1[0xB] << 16) | (arg1[0xC] << 8) | arg1[0xD]));
+        __setUsptFromTempo(seqp, (f32) ((event[0xB] << 16) | (event[0xC] << 8) | event[0xD]));
     }
 }

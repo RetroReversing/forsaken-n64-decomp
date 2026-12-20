@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #endif
 
 extern struct { void * value; } D_8004011C;
-extern s16 gActiveBufferIndex[];
+extern s16 gMatrixBufferIndex[];
 extern u8 gRdpStaticCmdBuf[];
 extern void *gRdpListState;
 extern u8 gMainDisplayListBuf[];
@@ -322,14 +322,14 @@ s32 __repair_phase___repair_phase_temp_a0_7;
     D_8004011C.value = temp_a2_2;
     (((Rec_func_800C7A2C_temp_t5 *) temp_t5)->m0) = 0x06000000;
     gRdpListState = temp_a1;
-    (((Rec_func_800C7A2C_temp_t5 *) temp_t5)->m4) = (void *) ((((gActiveBufferIndex[0] << 16) >> 16) * 0x11AB8) + gMainDisplayListBuf);
+    (((Rec_func_800C7A2C_temp_t5 *) temp_t5)->m4) = (void *) ((((gMatrixBufferIndex[0] << 16) >> 16) * 0x11AB8) + gMainDisplayListBuf);
     (((Rec_func_800C7A2C_temp_t6 *) temp_t6)->m0) = 0xB7000000;
     (((Rec_func_800C7A2C_temp_t6 *) temp_t6)->m4) = 0x2000;
     (((Rec_func_800C7A2C_D_800E6114 *) gRdpListState)->m8) = 0xB8000000;
     (((Rec_func_800C7A2C_temp_a1 *) temp_a1)->m4) = 0;
     temp_a1_2 = temp_a2_2 + 8;
     gRdpListState = temp_a1 + 8;
-    (((Rec_func_800C7A2C_temp_a2_2 *) temp_a2_2)->m4) = (void *) ((((gActiveBufferIndex[0] << 16) >> 16) * 0xA0) + gRdpStaticCmdBuf);
+    (((Rec_func_800C7A2C_temp_a2_2 *) temp_a2_2)->m4) = (void *) ((((gMatrixBufferIndex[0] << 16) >> 16) * 0xA0) + gRdpStaticCmdBuf);
     D_8004011C.value = temp_a1_2;
     D_8004011C.value = temp_a2_2 + 0x10;
     (((Rec_func_800C7A2C_D_8004011C *) D_8004011C.value)->m8) = 0x06000000;
@@ -615,5 +615,5 @@ block_62:
     (((Rec_func_800C7A2C_temp_v1_7 *) temp_v1_7)->m4) = 0;
     D_8004011C.value += 8;
     (((Rec_func_800C7A2C_temp_t0_2 *) temp_t0_2)->m0) = 0x06000000;
-    (((Rec_func_800C7A2C_temp_t0_2 *) temp_t0_2)->m4) = (void *) ((((gActiveBufferIndex[0] << 16) >> 16) * 40972) + &gRdpMainCmdBuf);
+    (((Rec_func_800C7A2C_temp_t0_2 *) temp_t0_2)->m4) = (void *) ((((gMatrixBufferIndex[0] << 16) >> 16) * 40972) + &gRdpMainCmdBuf);
 }

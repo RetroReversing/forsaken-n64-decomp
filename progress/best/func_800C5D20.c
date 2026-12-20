@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 
 void guScaleF(void *, f32, f32, f32);
 void guTranslateF(void *, f32, f32, f32);
-s32 func_800C5AE8();
+s32 matrixPoolAlloc();
 s32 func_800C8F7C();
 s32 guMtxCatF();
 s32 guMtxF2L();
@@ -94,7 +94,7 @@ void func_800C5D20(s32 *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4, u16 arg5, 
     void *temp_v1_3;
 
     var_s0 = arg5;
-    temp_s3 = func_800C5AE8(arg0);
+    temp_s3 = matrixPoolAlloc(arg0);
     temp_ft0 = 0.75f;
     temp_ft0 *= arg6;
     if (gSceneStateFlags & 8) {

@@ -4,17 +4,17 @@
 /* identical to func_80043E90 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __alSeqNextDelta in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 s32 readVarLen();
-s32 __alSeqNextDelta(void *arg0, s32 *arg1)
+/* Reads the next variable-length delta time from a sequence while its read position is before the end of the data; returns 1 if a delta was read and 0 at the end. */ s32 __alSeqNextDelta(void *seq, s32 *delta)
 {
-  u32 temp_s1;
-  temp_s1 = *((u32 *) (((char *) arg0) + 8));
-  if (temp_s1 < ((u32) ((*((s32 *) (((char *) arg0) + 0))) + (*((s32 *) (((char *) arg0) + 0x10))))))
+  u32 pos;
+  pos = *((u32 *) (((char *) seq) + 8));
+  if (pos < ((u32) ((*((s32 *) (((char *) seq) + 0))) + (*((s32 *) (((char *) seq) + 0x10))))))
   {
-    *arg1 = readVarLen();
-    *((u32 *) (((char *) arg0) + 8)) = temp_s1;
+    *delta = readVarLen();
+    *((u32 *) (((char *) seq) + 8)) = pos;
     return 1;
   }
-  if (arg1)
+  if (delta)
   {
     return 0;
   }

@@ -7,7 +7,7 @@ extern f64 D_800B8B68;
 extern f32 D_800B8B70;
 extern f32 D_800B8B74;
 extern f32 gObjectSlotPool;
-extern s16 gActiveBufferIndex;
+extern s16 gMatrixBufferIndex;
 extern u8 D_800E54C0[];
 extern u8 gSceneFillR;
 extern u8 gSceneFillG;
@@ -58,7 +58,7 @@ f32 __repair_phase_temp_ft0;
 
     { long long phantom_wide = arg0; }
     arg1_late = arg1;
-__repair_addr = (char *)(((gActiveBufferIndex * 4) + (arg0 * 8)) + __base_D_800E54C0);
+__repair_addr = (char *)(((gMatrixBufferIndex * 4) + (arg0 * 8)) + __base_D_800E54C0);
 
 
     temp_v0 = *(s32 *)(__repair_addr);
@@ -114,7 +114,7 @@ join_0:
                     guMtxXFMF(sp20, sp60, sp64, sp68, &sp60, &sp64, &sp68);
                 }
                 var_a3_2 = 0;
-                __index_D_800E54C0 = (((arg0 * 8))) + (((gActiveBufferIndex * 4)));
+                __index_D_800E54C0 = (((arg0 * 8))) + (((gMatrixBufferIndex * 4)));
                 { u8 *__base_D_800E54C0_site_1 = D_800E54C0; var_t0 = M2C_FIELD(*(s32 *)(__base_D_800E54C0_site_1 + __index_D_800E54C0), s16 **, 4); }
                 if (temp_s1 != 0) {
                     var_a1 = (s8 *) var_t0 + 0xE;

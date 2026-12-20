@@ -38,12 +38,12 @@ extern s32 gSceneFrameCounter;
 extern M2C_UNK D_800DCBF8;
 extern M2C_UNK D_800DCCA0;
 extern M2C_UNK D_800DCD00;
-extern s16 gActiveBufferIndex;
+extern s16 gMatrixBufferIndex;
 extern f32 gTimerDecrementPerFrame;
 extern u16 gSceneStateFlags;
 extern s16 gMenuCachedValue;
 extern void *gCurrentMenuPtr;
-extern s16 gBufferSlotIndex;
+extern s16 gMatrixSlotIndex;
 extern u16 gPerspectiveMtx;
 extern M2C_UNK D_800E54C0;
 extern f32 gSceneBlendProgress;
@@ -123,7 +123,7 @@ block_3:
 loop_4:
     func_800D1538();
     func_800C7790();
-    gBufferSlotIndex = 0;
+    gMatrixSlotIndex = 0;
     func_800C70E8();
     p8004011C = D_8004011C;
     temp_v1 = p8004011C + 8;
@@ -165,7 +165,7 @@ block_6:
     temp_a0 = D_8004011C;
     (((Rec_func_800CAC18_temp_a1_2 *) temp_a0)->m0) = 0x06000000;
     D_8004011C += 8;
-    (((Rec_func_800CAC18_temp_a1_2 *) temp_a0)->m4) = (s32) *M2C_FIELD(((gActiveBufferIndex) + &D_800E54C0), s32 **, 0x90);
+    (((Rec_func_800CAC18_temp_a1_2 *) temp_a0)->m4) = (s32) *M2C_FIELD(((gMatrixBufferIndex) + &D_800E54C0), s32 **, 0x90);
     func_800C9E94(gCurrentMenuPtr);
 block_8:
     if (gMenuCachedValue <= 0) {

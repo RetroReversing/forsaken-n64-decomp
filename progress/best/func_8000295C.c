@@ -6,7 +6,7 @@ void pfsThreadStart(void);
 s32 func_80002064(s32, s32, s32, s32, s32);
 void loadUpkEntryAndFlush(s32);
 void createSystemThreads(void);
-void func_800073F0(s32, s32);
+void sndPostRequest(s32, s32);
 void func_8000BD88(s32);
 void func_800C4780(void);
 void func_800C6CE0(void);
@@ -18,7 +18,7 @@ extern s32 D_800220B0;
 extern s32 D_800220B8;
 extern u32 *pfsErrorMsg;
 extern f32 gSortKeys[];
-extern u8 D_800400F0[];
+extern u8 slotStates[];
 extern u16 D_8004010E;
 extern u8 D_8004013C[];
 extern s16 D_8004013E;
@@ -41,7 +41,7 @@ void func_8000295C(void) {
         *(s32 *)0 = -1;
     }
     {
-        u8 *p = D_800400F0;
+        u8 *p = slotStates;
         p += 0x1D;
         for (i = 0x1D; i >= 0; i--) {
             *p-- = 0;
@@ -70,7 +70,7 @@ void func_8000295C(void) {
         if (gPhaseIndex < 0) {
             gPhaseIndex &= 0x7FFF;
         } else {
-            func_800073F0(3, 0x100);
+            sndPostRequest(3, 0x100);
             loadUpkEntryAndFlush(1);
             func_800C4780();
         }
@@ -98,7 +98,7 @@ void func_8000295C(void) {
                 D_8004013C[1] = D_8004013C[0];
                 temp_v0 = getPhaseCode();
                 do { do { if (temp_v0 != -1) {
-                    func_800073F0(temp_v0, 0x100);
+                    sndPostRequest(temp_v0, 0x100);
                 } } while (0); } while (0);
                 loadUpkEntryAndFlush(0);
                 func_800C6CE0();

@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u16 D_8004015A;
+extern u16 slotCounter;
 
 void func_800C5398(void) {
-    D_8004015A += 1;
+    slotCounter += 1;
 }

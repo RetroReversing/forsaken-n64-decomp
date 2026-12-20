@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800C5AE8();                                /* extern */
+s32 matrixPoolAlloc();                                /* extern */
 M2C_UNK evalCubicCurvePoint(M2C_UNK *, f32, M2C_UNK *);   /* extern */
 M2C_UNK guLookAtF(M2C_UNK *, s32, f32, s32, f32, f32, f32, s32, f32, s32); /* extern */
 M2C_UNK guMtxCatF(M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
@@ -38,7 +38,7 @@ extern f32 gSceneBlendStep;
     f32 nextProgress;
     s32 mtxHandle;
 
-    mtxHandle = func_800C5AE8();
+    mtxHandle = matrixPoolAlloc();
     evalCubicCurvePoint(&gSceneBlendSrcA, gSceneBlendProgress, &gSceneBlendVecA);
     evalCubicCurvePoint(&gSceneBlendSrcB, gSceneBlendProgress, &gSceneBlendVecB);
     one = 1.0f;

@@ -2,7 +2,7 @@ extern void resetPhaseState(void);
 extern s16 gPhase;
 extern u16 gPhaseIndex;
 extern s32 gPhaseFlags;
-extern u8 D_800400F0;
+extern u8 slotStates;
 extern u8 D_800400F1;
 extern s16 D_8004010E;
 extern u16 D_8004013A;
@@ -32,7 +32,7 @@ extern s32 *gActiveDataPtr;
     if (D_8008ED6E == 0x12) {
         flagIndex = 0;
         do {
-            u8 *flagSlot = &D_800400F0 + flagIndex;
+            u8 *flagSlot = &slotStates + flagIndex;
             if (*flagSlot == 0) {
                 *flagSlot = 2;
             }

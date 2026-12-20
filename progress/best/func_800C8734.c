@@ -1,5 +1,5 @@
 void guScaleF(void *, f32, f32, f32);
-s32 func_800C5AE8();
+s32 matrixPoolAlloc();
 void guMtxCatF(void *, void *, void *);
 void guMtxF2L(void *, s32);
 void guRotateRPYF(void *, s32, s32, s32);
@@ -16,7 +16,7 @@ void func_800C8734(void *arg0) {
     s32 *p0;
     s32 *p1;
 
-    { temp_s1 = func_800C5AE8();
+    { temp_s1 = matrixPoolAlloc();
     if (D_8011C29A != 0) {
         s32 *p1_a1;
         s32 *p0_a1;

@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 u32 guRandom(void); /* matched callee */
-M2C_UNK func_800073F0();        /* extern */
+M2C_UNK sndPostRequest();        /* extern */
 M2C_UNK func_800082C0();                            /* extern */
 extern volatile s16 gPhase;
 extern s16 gPhaseArg;
@@ -95,7 +95,7 @@ block_4:
             gPhaseIndex = var_v0_2;
             D_8002209A = 0xA;
             func_800082C0();
-            func_800073F0(2, 0x100);
+            sndPostRequest(2, 0x100);
             return 0;
         case 2:
             gPhase = 9;
@@ -112,7 +112,7 @@ block_4:
             gPhaseIndex = 3;
             D_8002209A = 0xA;
             func_800082C0();
-            func_800073F0(2, 0x100);
+            sndPostRequest(2, 0x100);
             D_800220B0 = 4;
             return 1;
         case 4:
@@ -196,7 +196,7 @@ block_4:
                             D_8002209A = 0xA;
                             gPhaseIndex = (s16) temp_a0_2;
                             guRandom();
-                            func_800073F0(1, 0x100);
+                            sndPostRequest(1, 0x100);
                         }
                     } else {
 block_16:
@@ -267,7 +267,7 @@ loop_31:
                         temp_a2 = *(u8 *)((var_v0_10 - ((var_hi >> 1) * 3)) + &D_800220D4);
                         D_8002209A = 0xA;
                         gPhaseIndex = (s16) temp_a2;
-                        func_800073F0(var_a0, 0x100, temp_a2);
+                        sndPostRequest(var_a0, 0x100, temp_a2);
                     }
                 } else {
                     temp_a0_4 = D_800220D8 + (guRandom() % 7);

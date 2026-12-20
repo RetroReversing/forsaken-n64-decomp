@@ -26,12 +26,12 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
-extern s32 D_80029C80;
-extern M2C_UNK D_800B8280;
-extern M2C_UNK D_800B8290;
+extern s32 gPiMutexInited;
+extern M2C_UNK gPiMutexMsgBuf;
+extern M2C_UNK gPiMutexQueue;
 
 void func_8001F4C0(void) {
-    D_80029C80 = 1;
-    osCreateMesgQueue(&D_800B8290, &D_800B8280, 1);
-    osSendMesg(&D_800B8290, 0, 0);
+    gPiMutexInited = 1;
+    osCreateMesgQueue(&gPiMutexQueue, &gPiMutexMsgBuf, 1);
+    osSendMesg(&gPiMutexQueue, 0, 0);
 }

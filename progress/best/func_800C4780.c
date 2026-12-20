@@ -4,7 +4,7 @@ s32 func_80002E80();
 s32 memBlockPoolInit();
 s32 func_800CA024();
 s32 func_800CA98C();
-s32 func_800D14D0();
+s32 frameBuffersInit();
 extern s16 gPhase;
 extern u16 gPhaseIndex;
 extern s32 gPhaseFlags;
@@ -24,7 +24,7 @@ void func_800C4780(void) {
 
     memBlockPoolInit();
     osViBlack(1);
-    func_800D14D0();
+    frameBuffersInit();
     osViBlack(0);
     osViSetSpecialFeatures(0x42U);
     temp_a1 = gPhaseFlags;

@@ -20,22 +20,22 @@ void osCreateMesgQueue(void *, s32, s32); /* matched callee */
 s32 func_800C49E8(M2C_UNK, M2C_UNK);                /* extern */
 extern M2C_UNK gFrameBufferRecords;
 extern M2C_UNK gFrameSyncMesgQueue;
-extern M2C_UNK D_80178810;
+extern M2C_UNK frameSyncMesgBuf;
 
-void func_800D14D0(void) {
-    s32 temp_v0;
+/* Sets up the frame-sync message queue and points the two frame buffer records at a 16-byte aligned allocation, the second buffer 0x10000 bytes after the first. */ void frameBuffersInit(void) {
+    s32 bufAddr;
 
-    osCreateMesgQueue(&gFrameSyncMesgQueue, (s32) &D_80178810, 3);
-    temp_v0 = ((u32) (func_800C49E8(0x10400, 0x10) + 0xF) >> 4) * 0x10;
+    osCreateMesgQueue(&gFrameSyncMesgQueue, (s32) &frameSyncMesgBuf, 3);
+    bufAddr = ((u32) (func_800C49E8(0x10400, 0x10) + 0xF) >> 4) * 0x10;
     
     do { {
-        u8 *base;
-        s32 temp;
-        do { base = (u8 *) &gFrameBufferRecords; } while (0);
-    temp = temp_v0 + 0x10000;
-    M2C_FIELD(base, s32 *, 0x28) = temp_v0;
-    M2C_FIELD(base, s32 *, 0x2C) = temp;
-    M2C_FIELD(base, s32 *, 0x68) = temp_v0;
-    M2C_FIELD(base, s32 *, 0x6C) = (temp_v0 + 0x10000);
+        u8 *rec;
+        s32 bufAddrHi;
+        do { rec = (u8 *) &gFrameBufferRecords; } while (0);
+    bufAddrHi = bufAddr + 0x10000;
+    M2C_FIELD(rec, s32 *, 0x28) = bufAddr;
+    M2C_FIELD(rec, s32 *, 0x2C) = bufAddrHi;
+    M2C_FIELD(rec, s32 *, 0x68) = bufAddr;
+    M2C_FIELD(rec, s32 *, 0x6C) = (bufAddr + 0x10000);
     } } while (0);
 }

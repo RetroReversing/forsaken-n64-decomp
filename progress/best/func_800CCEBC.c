@@ -32,9 +32,9 @@ s32 sprintf();
 extern char D_7FFFFF80[];
 extern s16 gPhaseIndex[];
 extern s32 D_800220B4[];
-extern u8 D_800400F0[];
+extern u8 slotStates[];
 extern void *D_8004011C;
-extern s16 D_8004015A;
+extern s16 slotCounter;
 extern char gMissionTitleFmtSpanish[];
 extern f32 D_800B94D0;
 extern f32 D_800B94D4;
@@ -222,13 +222,13 @@ loop_2:
     sprintf(D_800DD360, gMissionTitleFmtSpanish, *(s32 *)((D_800220B4[0] * 4) + ((gPhaseIndex[0] * 0x14) + gMissionNameTable)), temp_a3_2);
     sprintf(D_800DD364, "MISSIONE : %s", *(s32 *)((D_800220B4[0] * 4) + ((gPhaseIndex[0] * 0x14) + gMissionNameTable)), temp_a3_2);
     temp_s3 = "STATUS : %s";
-    sprintf(D_800DD378[0], temp_s3, gMissionStatusStrTable[D_800400F0[gPhaseIndex[0]]][D_800220B4[0]], temp_a3_2);
-    sprintf(D_800DD378[1], "STATUT : %s", gMissionStatusStrTable[D_800400F0[gPhaseIndex[0]]][D_800220B4[0]], temp_a3_2);
-    sprintf(D_800DD378[2], temp_s3, gMissionStatusStrTable[D_800400F0[gPhaseIndex[0]]][D_800220B4[0]], temp_a3_2);
-    sprintf(D_800DD378[3], "ESTADO : %s", gMissionStatusStrTable[D_800400F0[gPhaseIndex[0]]][D_800220B4[0]], temp_a3_2);
-    sprintf(D_800DD378[4], temp_s3, gMissionStatusStrTable[D_800400F0[gPhaseIndex[0]]][D_800220B4[0]], temp_a3_2);
+    sprintf(D_800DD378[0], temp_s3, gMissionStatusStrTable[slotStates[gPhaseIndex[0]]][D_800220B4[0]], temp_a3_2);
+    sprintf(D_800DD378[1], "STATUT : %s", gMissionStatusStrTable[slotStates[gPhaseIndex[0]]][D_800220B4[0]], temp_a3_2);
+    sprintf(D_800DD378[2], temp_s3, gMissionStatusStrTable[slotStates[gPhaseIndex[0]]][D_800220B4[0]], temp_a3_2);
+    sprintf(D_800DD378[3], "ESTADO : %s", gMissionStatusStrTable[slotStates[gPhaseIndex[0]]][D_800220B4[0]], temp_a3_2);
+    sprintf(D_800DD378[4], temp_s3, gMissionStatusStrTable[slotStates[gPhaseIndex[0]]][D_800220B4[0]], temp_a3_2);
     if (!(gSceneStateFlags & 8)) {
-        temp_fv1_3 = gMenuAnglePerSlot * (f32) D_8004015A;
+        temp_fv1_3 = gMenuAnglePerSlot * (f32) slotCounter;
         if (gMenuCarouselAngle < temp_fv1_3) {
             gMenuCarouselAngle += D_800B94D8;
             return;

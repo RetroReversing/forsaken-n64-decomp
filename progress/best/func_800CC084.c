@@ -16,15 +16,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800C6044(s32, M2C_UNK);                /* extern */
+M2C_UNK resolveRefTable(s32, M2C_UNK);                /* extern */
 extern u16 gPhaseIndex;
 extern M2C_UNK *pfsErrorMsg;
-extern u8 D_800400F0[];
+extern u8 slotStates[];
 extern s16 D_80040158;
-extern s16 D_8004015A;
+extern s16 slotCounter;
 extern M2C_UNK D_800B9468;
 extern u8 gMenuItemStateTable[];
-extern M2C_UNK D_800DC724;
+extern M2C_UNK slotTable;
 extern u8 D_800DD484[];
 extern M2C_UNK D_800E54C0;
 
@@ -51,7 +51,7 @@ char *__repair_addr;
       __fence___base_D_800DC6E8 = __base_D_800DC6E8;
     }
     while (0);
-    temp_t0 = *(u16 *)(temp_t3 + ((D_8004015A * 6) + __fence___base_D_800DC6E8));
+    temp_t0 = *(u16 *)(temp_t3 + ((slotCounter * 6) + __fence___base_D_800DC6E8));
   }
   if (temp_t0 & arg0)
   {
@@ -61,15 +61,15 @@ char *__repair_addr;
       {
         case 0x200:
         {
-          D_8004015A = (u16) D_8004015A + 1;
+          slotCounter = (u16) slotCounter + 1;
         }
         break;
         case 0x3000:
         {
-          var_v0 = (u16) D_8004015A + 1;
-          if ((temp_t0 & 0x1000) || (var_v0 = (u16) D_8004015A - 1, ((temp_t0 & 0x2000) != 0)))
+          var_v0 = (u16) slotCounter + 1;
+          if ((temp_t0 & 0x1000) || (var_v0 = (u16) slotCounter - 1, ((temp_t0 & 0x2000) != 0)))
           {
-            D_8004015A = var_v0;
+            slotCounter = var_v0;
           }
           D_80040158 = (u16) D_80040158 - 1;
         }
@@ -80,11 +80,11 @@ char *__repair_addr;
           {
             if (temp_t0 & 0x4000)
             {
-              D_8004015A = (u16) D_8004015A + 1;
+              slotCounter = (u16) slotCounter + 1;
             }
-            if (*(s32 *)(temp_t3 + ((D_8004015A * 6) + __base_D_800DC6E8)) & 0x8000)
+            if (*(s32 *)(temp_t3 + ((slotCounter * 6) + __base_D_800DC6E8)) & 0x8000)
             {
-              D_8004015A = (u16) D_8004015A - 1;
+              slotCounter = (u16) slotCounter - 1;
             }
           }
           while (0);
@@ -93,7 +93,7 @@ char *__repair_addr;
         break;
         case 0x400:
         {
-          D_8004015A = (u16) D_8004015A - 1;
+          slotCounter = (u16) slotCounter - 1;
         }
         break;
         default:
@@ -103,23 +103,23 @@ char *__repair_addr;
         }
         break;
       }
-      __base_D_800DC724 = &D_800DC724;
-      if ((D_800400F0[*(s32 *)((D_80040158 * 4) + ((D_8004015A * 3) + (u8 *)__base_D_800DC724))] == 0) && (arg3 & 0xFF))
+      __base_D_800DC724 = &slotTable;
+      if ((slotStates[*(s32 *)((D_80040158 * 4) + ((slotCounter * 3) + (u8 *)__base_D_800DC724))] == 0) && (arg3 & 0xFF))
       {
         D_80040158 = D_80040158;
         do {
-        D_8004015A = D_8004015A;
+        slotCounter = slotCounter;
     } while (0);
       }
       else
       {
-        temp_s2 = *(s32 *)((D_80040158 * 4) + ((D_8004015A * 0xC) + (u8 *)__base_D_800DC724));
+        temp_s2 = *(s32 *)((D_80040158 * 4) + ((slotCounter * 0xC) + (u8 *)__base_D_800DC724));
         if (arg2 & 0xFF)
         {
-          func_800C6044(*(s32 *)((D_800DD484[*(s32 *)((D_80040158 * 4) + ((D_8004015A * 0xC) + (u8 *)__base_D_800DC724))] * 8) + (u8 *)&D_800E54C0), 1);
-          func_800C6044(*(s32 *)((D_800DD484[temp_s2] * 8) + (u8 *)&D_800E54C0), 0);
+          resolveRefTable(*(s32 *)((D_800DD484[*(s32 *)((D_80040158 * 4) + ((slotCounter * 0xC) + (u8 *)__base_D_800DC724))] * 8) + (u8 *)&D_800E54C0), 1);
+          resolveRefTable(*(s32 *)((D_800DD484[temp_s2] * 8) + (u8 *)&D_800E54C0), 0);
         }
-__repair_addr = (char *)(((char *)(((D_80040158 * 4) + (((D_8004015A + (D_8004015A << 1)) << 2) + (u8 *)__base_D_800DC724)))));
+__repair_addr = (char *)(((char *)(((D_80040158 * 4) + (((slotCounter + (slotCounter << 1)) << 2) + (u8 *)__base_D_800DC724)))));
 
         gPhaseIndex = M2C_FIELD(__repair_addr, u16 *, 2);
       }

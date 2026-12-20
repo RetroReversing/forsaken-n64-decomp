@@ -1,4 +1,4 @@
-extern s16 gActiveBufferIndex;
+extern s16 gMatrixBufferIndex;
 extern char D_800E5AD0[];
 extern char gRdpStaticCmdBuf[];
 extern void *D_800E6110;
@@ -35,12 +35,12 @@ int __repair_constant_index;
     D_8011C29A = 0;
     gDrawQueueCount = 0;
     D_80176308 = 0;
-    d = (u32 *)((gActiveBufferIndex * 0x11AB8) + gMainDisplayListBuf);
-    { u8 *bp = gFullscreenBuffer; gCurrentFrameBufferPtr = bp + gActiveBufferIndex * 0x9600; }
-    e = (u32 *)((gActiveBufferIndex * 0xA0) + gRdpStaticCmdBuf);
+    d = (u32 *)((gMatrixBufferIndex * 0x11AB8) + gMainDisplayListBuf);
+    { u8 *bp = gFullscreenBuffer; gCurrentFrameBufferPtr = bp + gMatrixBufferIndex * 0x9600; }
+    e = (u32 *)((gMatrixBufferIndex * 0xA0) + gRdpStaticCmdBuf);
     __base_D_800E5AD0 = D_800E5AD0;
-    D_800E6110 = (gActiveBufferIndex * 0x280) + __base_D_800E5AD0;
-    f = (u32 *)((gActiveBufferIndex * 0x28030) + gRdpMainCmdBuf);
+    D_800E6110 = (gMatrixBufferIndex * 0x280) + __base_D_800E5AD0;
+    f = (u32 *)((gMatrixBufferIndex * 0x28030) + gRdpMainCmdBuf);
     k1 = 0xBA000C02;
     k2 = 0xBA000E02;
     k3 = 0xFC119623;

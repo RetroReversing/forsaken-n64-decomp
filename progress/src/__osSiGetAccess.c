@@ -10,18 +10,18 @@ extern char D_80067C70[];
 extern char D_800677A8[];
 extern char D_800B6FF8[];
 
-extern s32 D_80029B30;
-extern char D_800B5C80[];
-extern char D_800B5C70[];
+extern s32 siAccessInited;
+extern char siAccessMesgQ[];
+extern char siAccessMesgBuf[];
 
-void __osSiGetAccess(void)
+/* Takes the SI (controller bus) access lock: on first use creates the mesg queue and posts one token, then waits until the token is received. */ void __osSiGetAccess(void)
 {
-    s32 sp10;
+    s32 msg;
 
-    if (D_80029B30 == 0) {
-        D_80029B30 = 1;
-        osCreateMesgQueue(D_800B5C80, D_800B5C70, 1);
-        osSendMesg(D_800B5C80, 0, 0);
+    if (siAccessInited == 0) {
+        siAccessInited = 1;
+        osCreateMesgQueue(siAccessMesgQ, siAccessMesgBuf, 1);
+        osSendMesg(siAccessMesgQ, 0, 0);
     }
-    osRecvMesg(D_800B5C80, &sp10, 1);
+    osRecvMesg(siAccessMesgQ, &msg, 1);
 }

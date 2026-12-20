@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK *, M2C_UNK);  /* extern */
-extern M2C_UNK D_80081B60;
+extern M2C_UNK piMgrMesgQ;
 extern M2C_UNK D_8008A028;
 
 void func_80009A84(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
@@ -27,5 +27,5 @@ void func_80009A84(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     M2C_FIELD(&D_8008A028, s32 *, 0xC) = arg3;
     M2C_FIELD(&D_8008A028, s32 *, 0x10) = arg4;
     M2C_FIELD(&D_8008A028, s32 *, 0x14) = arg5;
-    osSendMesg(&D_80081B60, &D_8008A028, 1);
+    osSendMesg(&piMgrMesgQ, &D_8008A028, 1);
 }

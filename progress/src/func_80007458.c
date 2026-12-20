@@ -1,11 +1,11 @@
-extern volatile s32 D_8007B9A0;
+extern volatile s32 sndRequest;
 
 void func_80007458(s16 arg0) {
     volatile s32 *p;
-    if (D_8007B9A0 == 5) {
-        do {} while (D_8007B9A0 == 5);
+    if (sndRequest == 5) {
+        do {} while (sndRequest == 5);
     }
-    p = &D_8007B9A0;
+    p = &sndRequest;
     *(s16 *)((s8 *)p + 8) = arg0;
-    D_8007B9A0 = 3;
+    sndRequest = 3;
 }

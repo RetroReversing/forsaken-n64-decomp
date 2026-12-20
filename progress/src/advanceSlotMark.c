@@ -17,24 +17,24 @@ extern f32 m2c_fbits;
 #endif
 
 extern u8 D_800220AC;
-extern u8 D_800400F0[];
+extern u8 slotStates[];
 extern u16 D_80040158;
-extern u16 D_8004015A;
-extern M2C_UNK D_800DC724;
+extern u16 slotCounter;
+extern M2C_UNK slotTable;
 
-void func_800C5298(void) {
+/* Advances the slot counter (wrapping u16), counts it when slot stats are on, and marks the state of the slot the counter now points at in slotTable as 2. */ void advanceSlotMark(void) {
     M2C_UNK *__base_D_800DC724;
 char *__repair_addr;
 
-    u16 temp_a1;
+    u16 seq;
 
-    temp_a1 = D_8004015A + 1;
-    D_8004015A = temp_a1;
+    seq = slotCounter + 1;
+    slotCounter = seq;
     if (D_800220AC != 0) {
         D_80040158 += 1;
     }
-__base_D_800DC724 = &D_800DC724;
-    __repair_addr = (char *)((((s16) temp_a1 * 3) + __base_D_800DC724));
+__base_D_800DC724 = &slotTable;
+    __repair_addr = (char *)((((s16) seq * 3) + __base_D_800DC724));
 
-    D_800400F0[M2C_FIELD(__repair_addr, s32 *, 4)] = 2;
+    slotStates[M2C_FIELD(__repair_addr, s32 *, 4)] = 2;
 }

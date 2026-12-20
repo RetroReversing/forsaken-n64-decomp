@@ -1,7 +1,7 @@
 s32 func_800C5B4C(s32, f32, f32, f32, s32, s32);
-extern u8 D_800400F0[];
+extern u8 slotStates[];
 extern u32 *D_8004011C;
-extern u8 D_800DC724[];
+extern u8 slotTable[];
 extern f32 gMenuCellScale;
 extern f32 gMenuGridBaseX;
 extern f32 gMenuCellFixedCoord;
@@ -57,10 +57,10 @@ f32 __repair_operand;
                 __repair_operand = gMenuGridBaseX;
                 x = __repair_operand + temp2 * gMenuCellColumnStep;
                 y = gMenuCarouselBaseOffset + temp * gMenuAnglePerSlot - arg1;
-                __base_D_800DC724 = D_800DC724;
+                __base_D_800DC724 = slotTable;
                 idx = *(u32 *)(__base_D_800DC724 + t1 + i * 4);
                 t0 = D_800DD484[idx];
-                a3 = D_800400F0[idx];
+                a3 = slotStates[idx];
                 do { do { switch (a3) {
                     case 1:
                         D_8004011C[0] = 0xFC123224;

@@ -13,13 +13,13 @@
 void alAssert(char *, char *, s32);
 s32 siIsBusy(void);
 
-s32 siWriteWordChecked(s32 arg0, s32 arg1) {
-    if (arg0 & 3) {
+/* Writes one word to a SI (controller) register through the uncached segment; asserts the address is word-aligned and returns -1 without writing if the SI interface is busy. */ s32 siWriteWordChecked(s32 addr, s32 value) {
+    if (addr & 3) {
         alAssert("EX", "sirawwrite.c", 0x34);
     }
     if (siIsBusy() != 0) {
         return -1;
     }
-    *(vs32 *)(arg0 | 0xA0000000) = arg1;
+    *(vs32 *)(addr | 0xA0000000) = value;
     return 0;
 }

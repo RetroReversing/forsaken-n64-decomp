@@ -22,8 +22,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-extern M2C_UNK D_800B5C80;
+extern M2C_UNK siAccessMesgQ;
 
 void __osSiRelAccess(void) {
-    osSendMesg(&D_800B5C80, 0, 0);
+    osSendMesg(&siAccessMesgQ, 0, 0);
 }

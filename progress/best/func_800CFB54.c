@@ -9,11 +9,11 @@ extern f32 D_800220BC;
 extern f32 D_800220C0;
 extern f32 D_800233F8;
 extern f32 D_800233FC;
-extern char D_800400F0[];
+extern char slotStates[];
 extern char D_8004013C[];
 extern u8 D_80040151;
 extern u16 D_80040158;
-extern u16 D_8004015A;
+extern u16 slotCounter;
 extern char D_800C4474[];
 extern char D_800C4490[];
 extern s8 gSaveFileMissingFlag;
@@ -80,7 +80,7 @@ void func_800CFB54(void) {
     var_t4_3 = 0;
     var_v1 = sp28;
     do {
-        temp_v0 = *(u8 *)(var_t4_3 + D_800400F0);
+        temp_v0 = *(u8 *)(var_t4_3 + slotStates);
         var_t4_3 += 1;
         *var_v1 = temp_v0;
         var_v1 = &(sp28)[var_t4_3];
@@ -107,7 +107,7 @@ void func_800CFB54(void) {
     sp50 = D_800220C0;
     sp54 = D_800220BC;
     sp60 = D_80040158;
-    sp62 = D_8004015A;
+    sp62 = slotCounter;
     do {
         temp_v0_3 = *(u8 *)var_t5;
         var_t5 += 1;

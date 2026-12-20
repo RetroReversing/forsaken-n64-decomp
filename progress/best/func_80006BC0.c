@@ -133,7 +133,7 @@ typedef struct {
     s32 mC;
     s32 m10;
 } Rec_func_80006BC0_D_8007B9A0;
-extern Rec_func_80006BC0_D_8007B9A0 D_8007B9A0;
+extern Rec_func_80006BC0_D_8007B9A0 sndRequest;
 
 void func_80006BC0(void) {
     f32 D_80000820_value;
@@ -250,11 +250,11 @@ void func_80006BC0(void) {
     } while (__repair_inline(0x10, var_s5)); } while (0); } while (0);
     D_800233B0 = 0;
     D_8007B1B4 = 0;
-    D_8007B9A0.m0 = 0;
-    D_8007B9A0.m8 = 0x100;
-    D_8007B9A0.mC = -1;
-    D_8007B9A0.m10 = 5;
-    D_8007B9A0.m4 = 0;
+    sndRequest.m0 = 0;
+    sndRequest.m8 = 0x100;
+    sndRequest.mC = -1;
+    sndRequest.m10 = 5;
+    sndRequest.m4 = 0;
     D_80000820_value = gAudioUnityGainF32; p80046720 = D_80046720; do {
         D_8007B1B8 = D_80000820_value;
         func_800089D4(p80046720, 0x6D60, 4);

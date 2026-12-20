@@ -1,7 +1,7 @@
 s32 osRecvMesg(void *, void *, s32);
 void rasterBarDraw(s32, s32, s32);
 void gfxSubmitFrame(void);
-extern u16 gActiveBufferIndex;
+extern u16 gMatrixBufferIndex;
 extern u8 gRasterBarEnabled;
 extern u8 skipFrameSync;
 extern char gFrameSyncMesgQueue[];
@@ -19,5 +19,5 @@ extern char gFrameSyncMesgQueue[];
         rasterBarDraw(0, 0xFF, 0);
     }
     gfxSubmitFrame();
-    gActiveBufferIndex ^= 1;
+    gMatrixBufferIndex ^= 1;
 }

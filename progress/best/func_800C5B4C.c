@@ -1,6 +1,6 @@
 void guScaleF(void *, f32, f32, f32);
 void guTranslateF(void *, f32, f32, f32);
-s32 func_800C5AE8();
+s32 matrixPoolAlloc();
 s32 guMtxCatF();
 s32 guMtxF2L();
 typedef union { struct { unsigned int w0; unsigned int w1; } words; long long force_structure_alignment; } Gfx;
@@ -31,7 +31,7 @@ void func_800C5B4C(s32 *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4, u16 arg5, 
     f_z = arg3;
     var_s0 = arg5;
     if (arg0 != 0) var_s0_2 = *(s16 *)arg0;
-    do { temp_s1 = func_800C5AE8(arg0);
+    do { temp_s1 = matrixPoolAlloc(arg0);
     do { do { if (gSceneStateFlags & 8) {
         var_s0 = (u16) (s32) ((f32) gFadeAlpha * D_800B8AA0);
     } } while (0); } while (0); temp_ft0 = arg6 * 0.75f; } while (0);

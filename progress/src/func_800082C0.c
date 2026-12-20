@@ -13,17 +13,17 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_800073D8(f32);                         /* extern */
-M2C_UNK func_800073F0(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK sndPostRequest(M2C_UNK, M2C_UNK);            /* extern */
 extern f32 gSfxDefaultLevelF32;
 extern f32 D_800233FC;
 extern f32 D_8007B99C;
-extern volatile s32 D_8007B9A0;
+extern volatile s32 sndRequest;
 
 void func_800082C0(void) {
     D_8007B99C = D_800233FC;
-    func_800073F0(-1, 0x200);
+    sndPostRequest(-1, 0x200);
     do {
 
-    } while (D_8007B9A0 != 0);
+    } while (sndRequest != 0);
     func_800073D8(0.75f);
 }

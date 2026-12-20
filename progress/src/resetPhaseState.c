@@ -2,13 +2,13 @@ extern s16 gPhase;
 extern s16 gPhaseIndex;
 extern s32 gPhaseFlags;
 extern s8 D_800220AB;
-extern s8 D_800400F0;
+extern s8 slotStates;
 extern s8 D_800400F1;
 extern s8 D_8004013C[];
 extern s16 D_80040158;
-extern s16 D_8004015A;
+extern s16 slotCounter;
 
-/* Resets phase state: sets gPhase and gPhaseIndex to 1, clears the phase flag bits in gPhaseFlags, zeroes the 30-byte state block at D_800400F0, and sets the menu/phase bytes to their start values. */ void resetPhaseState(void) {
+/* Resets phase state: sets gPhase and gPhaseIndex to 1, clears the phase flag bits in gPhaseFlags, zeroes the 30-byte state block at slotStates, and sets the menu/phase bytes to their start values. */ void resetPhaseState(void) {
     s32 flagClearMask;
     s32 idx;
     s8 *base;
@@ -18,7 +18,7 @@ extern s16 D_8004015A;
 
     do { do { do { flagClearMask = 0xFFFE3FFF; } while (0); } while (0);
     idx = 0x1D;
-    base = &D_800400F0;
+    base = &slotStates;
     p = base + 0x1D;
     gPhase = 1;
     byte = D_8004013C[3];
@@ -32,7 +32,7 @@ extern s16 D_8004015A;
         p -= 1;
     } while (idx >= 0);
     D_80040158 = 1;
-    D_8004015A = 0;
+    slotCounter = 0;
     D_800400F1 = 2; } while (0);
     D_800220AB = 0;
 }

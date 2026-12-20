@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s16 gActiveBufferIndex;
+extern s16 gMatrixBufferIndex;
 extern u8 gFullscreenBuffer[];
 extern void *gCurrentFrameBufferPtr;
 extern void *volatile gDisplayListWritePtr;
@@ -237,7 +237,7 @@ void func_800C88B0(u8 *arg0_in, s32 arg1_in, s16 arg2, s16 arg3, s32 arg4) {
     if (!(gFullscreenStripCursor & 0x1F)) {
 do {
         do { (((Rec_func_800C88B0_temp_a3_2 *) temp_a3)->m10) = 0x040081FF;
-        gDisplayListWritePtr = temp_a3 + 0x18; (((Rec_func_800C88B0_temp_t0_3 *) temp_t0_3)->m4) = (void *) ((gActiveBufferIndex * 0x9600) + (((((s16) gFullscreenStripCursor) << 4)) + gFullscreenBuffer)); } while (0);
+        gDisplayListWritePtr = temp_a3 + 0x18; (((Rec_func_800C88B0_temp_t0_3 *) temp_t0_3)->m4) = (void *) ((gMatrixBufferIndex * 0x9600) + (((((s16) gFullscreenStripCursor) << 4)) + gFullscreenBuffer)); } while (0);
 } while (0);
 }
     temp_a3_1 = gDisplayListWritePtr;

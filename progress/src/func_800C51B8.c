@@ -1,9 +1,9 @@
 extern u8 D_800220AC;
 extern u16 D_80040158;
-extern u16 D_8004015A;
+extern u16 slotCounter;
 
 void func_800C51B8(void) {
-    u16 *p = &D_8004015A;
+    u16 *p = &slotCounter;
     u8 f = D_800220AC;
     *p = *p + 1;
     do { if (f != 0) {

@@ -33,10 +33,10 @@ extern u8 D_800220AC;
 extern u8 D_800220AD;
 extern s32 D_800220B4;
 extern s32 D_800287B8;
-extern u8 D_800400F0[];
+extern u8 slotStates[];
 extern M2C_UNK D_80040128;
 extern s16 D_80040158;
-extern s16 D_8004015A;
+extern s16 slotCounter;
 extern u8 D_8008E70B;
 extern u16 D_8008ED48;
 extern M2C_UNK D_800B8B8C;
@@ -45,7 +45,7 @@ extern M2C_UNK D_800B8D08;
 extern f32 D_800B8D48;
 extern f32 D_800B8D4C;
 extern M2C_UNK *gMenuItemStateTable;
-extern M2C_UNK D_800DC724;
+extern M2C_UNK slotTable;
 extern M2C_UNK D_800DCB80;
 extern M2C_UNK D_800DCECC;
 extern M2C_UNK gSceneParamTable;
@@ -325,7 +325,7 @@ __repair_addr = (char *)((&D_800E54C0 + 0x24));
             *var_a0_2 = &gSceneMenuRecord;
             if (staged_field_global0 != 0) {
                 var_a0_2 = &gMenuItemStateTable;
-                if (!(*(s32 *)((D_80040158 * 2) + (((D_8004015A + (D_8004015A << 1)) << 1) + &gMenuItemStateTable)) & 0x100)) {
+                if (!(*(s32 *)((D_80040158 * 2) + (((slotCounter + (slotCounter << 1)) << 1) + &gMenuItemStateTable)) & 0x100)) {
                     var_v0 = temp_a1_2 + 3;
                     if (gPhaseIndex == 8) {
                         u16 var_v0_a1;
@@ -342,14 +342,14 @@ block_22:
             }
             gCurrentMenuPtr = &D_800DDBD0;
             temp_s0_5 = D_800DDBD0.m1C;
-            * ( s8 * ) ( gPhaseIndex + D_800400F0 ) = 1 ;
+            * ( s8 * ) ( gPhaseIndex + slotStates ) = 1 ;
             temp_v0_6 = *(s32 *)((gPhaseIndex * 4) + &D_800DCB80);
             if (temp_v0_6 != NULL) {
                 temp_v0_6();
             }
-            temp_v0_7 = M2C_FIELD(((D_80040158 * 4) + (((D_8004015A + (D_8004015A << 1)) << 2) + &D_800DC724)), u16 *, 2);
+            temp_v0_7 = M2C_FIELD(((D_80040158 * 4) + (((slotCounter + (slotCounter << 1)) << 2) + &slotTable)), u16 *, 2);
             gPhaseIndex = (s16) temp_v0_7;
-            temp_v1_4 = (s16) temp_v0_7 + D_800400F0;
+            temp_v1_4 = (s16) temp_v0_7 + slotStates;
             var_a0 = temp_s0_5;
             if (*temp_v1_4 == 0) {
                 *temp_v1_4 = 2;
