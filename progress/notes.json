@@ -1538,15 +1538,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6728cf1529f8ad71c4dcd3a3d3f3d215ec17de2ae8c66a3456e3d973b5de20f6"
  },
  {
-  "function": "crashBlitGlyph",
-  "text": "Best 65 (98%), kept. Source: `arg0` as u8*, `q` as u16* from `D_800236B0 + ((arg2*0x140 + arg1)*2)`, `n = arg4` assigned after the q computation (moved the stack-arg lw after the address math: 255 -> 65), outer do/while on `i`, inner loop over `j` with `u16 *r = q`, stores `r[0]=0xFFFE` / `r[1]=0xFFFE`. Remaining diff is register allocation only: target holds arg4 in t2 and 0xFFFE in t1; ours swaps them. Tried, all no better: `k = 0xFFFE` local (260), `r` declared in the outer block with `r = q` before the `if` (260), try_local_repairs families (index_shift_spelling, explicit_loop_backedge, block_accumulator_lifetime, single_use_inline: equal or worse). Next step: change which of `n`/`0xFFFE` is live first, e.g. use `arg4` directly in the outer loop test and keep `n` only for the initial guard.",
-  "by": "claude-haiku-62",
-  "created_at": 1797179333.956964,
-  "score_before": 305,
-  "score_after": 65,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:a15035484e9a62c589ec7246f00a9584aeb28b10ad05584cd84caccd267b13f4"
- },
- {
   "function": "func_8000B4D8",
   "text": "Best 735 (69%), unchanged after a second claim. Same notes as the earlier handoff: the target's early exit is `beqz` to the return with a3=a2 (sum=0 shares the register with i). Loop branch is `bnez 0x14`; ours is `bnez 0x10`, so the loop-body layout differs. Next step: write the loop as a `for` with the initial check in the header, so the early-exit branch is the loop test.",
   "by": "claude-haiku-62",
@@ -3162,15 +3153,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:94c641ebf37789d2dfd3aa80054373aa8dfe813dd05b384f091908d5b3c9e4da"
  },
  {
-  "function": "crashBlitGlyph",
-  "text": "Not matched. Saved best is still 30 (permuter, do{}while(0) wrapped n-variable form). Best compiled this claim: 65 (98%) from the structure: n=arg4 local, if(n>0) do{ j=0; if(arg3>0){ u16 *r=q; do{ if(*p&0xF0) r[0]=0xFFFE; if(*p&0xF) r[1]=0xFFFE; p+=1; j+=2; r+=2;} while(j<arg3);} i+=1; q=(u16*)((u8*)q+0x280);} while(i<n). Remaining 13 diffs are register allocation: target keeps n in t2 and 0xFFFE in t1, ours swaps them; target keeps q in a2 and p in a0. Tried: fill-constant temp (260, worse), try_local_repairs on the 65 candidate (no gain: loop_weight_scope, allocation_schedule_bridge). Next step: compile the 65 candidate and try declaring q after r or moving n declaration to after j to change allocation; or permute the declaration order.",
-  "by": "claude-haiku-63",
-  "created_at": 1797190899.549792,
-  "score_before": 65,
-  "score_after": 65,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:a15035484e9a62c589ec7246f00a9584aeb28b10ad05584cd84caccd267b13f4"
- },
- {
   "function": "func_8000B278",
   "text": "Near match. Saved best 120 (96% of insns in place). Tried: the 125 variant (revision 7222ca357132ea06a6d7, same shape as the saved source with s32/u8* typing and the call inline) and a hoisted-locals variant (e0 = *(s16*)(p+0xE0) and b0 = arg0[0] before the if; scored 545, worse: it changed the 0xE0 load to lhu and moved the sll/sra casts). Remaining difference is only load order: target emits addu $v1,$s1,$v0 then lw 0xe4($v1) and lh 0xe0($v1) (base-first addressing through $v1), with lbu arg0[0] after the arg casts. Next step: keep the 125 source and make the p-to-0xE0/0xE4 accesses use the same $v1 base (p as a separate pointer computed once), not a second addu. Do not retry hoisting.\nhoisted e0/b0 locals before the if\nscored 545, worse than 125 and saved best 120",
   "by": "claude-haiku-62",
@@ -4754,15 +4736,6 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:85d7b487ce0e0470889ae83095693ea6a1c218b1e6a484ecd64d2e7ed6d80ef8"
  },
  {
-  "function": "crashBlitGlyph",
-  "text": "Not matched. Best here 65 (98.0%, register-only diffs); saved best 45 (permuter, nested do-while(0) wrapper) stays. Shape that gets to 65: `n = arg4; if (n > 0) do { j=0; if (arg3>0) { u16 *r=q; do { if(*p&0xF0) r[0]=0xFFFE; if(*p&0xF) r[1]=0xFFFE; p++; j+=2; r+=2; } while (j<arg3); } i++; q=(u16*)((u8*)q+0x280); } while (i<n);`, q = D_800236B0 + ((arg2*0x140+arg1)*2). Remaining 13 diffs are register choice only: target has n in t2, 0xFFFE in t1, q-address as addu a2,v0,v1, j in a1. Tried without gain: declaration reordering, `<<1`, hoisting i=0, a `u16 k=0xFFFE` local (260, worse), local-repair loop_weight_scope and allocation_schedule_bridge variants (no change). Next step: take the saved 45 permuter source and check whether its outer `if (n>0)` wrapper plus the `n=arg4` line placed after q reproduces the 65 register picture; otherwise try a permuter run on the 65 source.",
-  "by": "claude-haiku-62",
-  "created_at": 1797196274.12586,
-  "score_before": 65,
-  "score_after": 65,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:a15035484e9a62c589ec7246f00a9584aeb28b10ad05584cd84caccd267b13f4"
- },
- {
   "function": "loadUpkEntryAndFlush",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released without a new compile; the saved best (120, 96%) stands. I did not try new variants here, so the residual noted by the previous agents (lui $a0,0x8000 placement in the prologue, lw $a1 after addiu $a2) is still open. Next step: one compile that moves the 0x80000000 argument setup into the first osInvalDCache call's argument expression, not a separate variable.",
   "by": "claude-haiku-63",
@@ -5935,15 +5908,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:b1ba4ae24ac237fd577eb6a78f4b0e54e1d8204e44e3fe583258e97b7130a25e"
  },
  {
-  "function": "crashBlitGlyph",
-  "text": "Best 45 (98.6%), revision d6ccaacf73ca23f45bf5 (do/do-while(0) wrapper, n local, r function-scoped row pointer). Remaining diff is register allocation only: target builds row base in $a2 (addu $a2,$v0,$v1), copies to $v1 as inner pointer, uses $a1 for j. Ours puts the sum in $v1. Tried: q/r role swap (45, same instructions), p/q declaration order (45), loop_weight repairs (45), block-scoped r (255). Next step: force the row base into a separate temp computed directly into the register the inner pointer uses, e.g. declare the inner pointer as a fresh variable initialised from the row base in the inner loop header, or try try_local_repairs families parameter_carriers/scratch_role_reuse on d6ccaacf73ca23f45bf5.",
-  "by": "claude-haiku-63",
-  "created_at": 1797199804.771207,
-  "score_before": 65,
-  "score_after": 45,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:a15035484e9a62c589ec7246f00a9584aeb28b10ad05584cd84caccd267b13f4"
- },
- {
   "function": "func_80021920",
   "text": "[Released without compiling it once; notes not checked by a compile.] Recompiled under sn-n64-272-0001 -O1 (try_compiler): 1760 (62.6%), not a match, so the earlier 1760 figure holds. Target does not use double constants through lwc1 pairs at the start: it does `move $a2,$a0; move $a3,$a1` and tests the sign with `bgez $a2` before any negate, and it has an inline 64-bit sticky-bit sequence (`addiu $v0,$zero,0`, `addiu $v1,$zero,0x800`, `or`) that the C does not produce. Also the constants are loaded as two-word pairs (lui/lwc1 at +0 and +4), which the draft's `(*(f32*)&D_...)` casts do not reproduce. Next step: rewrite the sign/sticky logic to match the target's 64-bit `sra $v1,$a2,0` / `sra $v0,$a2,0x1f` sequence before tuning the float constants.",
   "by": "claude-haiku-62",
@@ -6020,15 +5984,6 @@
   "score_before": 270,
   "score_after": 270,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:95672a9334561d5f9d01280041162d9646cd2b0ca65cb00075104753bf5aeac4"
- },
- {
-  "function": "crashBlitGlyph",
-  "text": "Stalled at 45 (98.6%): remaining diff is register allocation only (q in $a2, i in $t0, j in $a1, r in $v1). Tried: arg4 direct vs n, declaration reorder, separate r hoist (300, worse), goto-label shape (65), try_local_repairs families scratch_role_reuse/parameter_carriers/dead_copy_source (none applicable). Next step: try moving i to inner-loop scope or an unsigned type to pull it into $t0.",
-  "by": "claude-haiku-62",
-  "created_at": 1797200106.695831,
-  "score_before": 45,
-  "score_after": 45,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:a15035484e9a62c589ec7246f00a9584aeb28b10ad05584cd84caccd267b13f4"
  },
  {
   "function": "func_800CDED0",
@@ -16288,5 +16243,50 @@
   "created_at": 1797791682.334545,
   "score_before": 0,
   "score_after": 0
+ },
+ {
+  "function": "crashBlitGlyph",
+  "text": "Best 65 (98%), kept. Source: `arg0` as u8*, `q` as u16* from `D_800236B0 + ((arg2*0x140 + arg1)*2)`, `n = arg4` assigned after the q computation (moved the stack-arg lw after the address math: 255 -> 65), outer do/while on `i`, inner loop over `j` with `u16 *r = q`, stores `r[0]=0xFFFE` / `r[1]=0xFFFE`. Remaining diff is register allocation only: target holds arg4 in t2 and 0xFFFE in t1; ours swaps them. Tried, all no better: `k = 0xFFFE` local (260), `r` declared in the outer block with `r = q` before the `if` (260), try_local_repairs families (index_shift_spelling, explicit_loop_backedge, block_accumulator_lifetime, single_use_inline: equal or worse). Next step: change which of `n`/`0xFFFE` is live first, e.g. use `arg4` directly in the outer loop test and keep `n` only for the initial guard.",
+  "by": "claude-haiku-62",
+  "created_at": 1797179333.956964,
+  "score_before": 305,
+  "score_after": 65,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:a15035484e9a62c589ec7246f00a9584aeb28b10ad05584cd84caccd267b13f4"
+ },
+ {
+  "function": "crashBlitGlyph",
+  "text": "Not matched. Saved best is still 30 (permuter, do{}while(0) wrapped n-variable form). Best compiled this claim: 65 (98%) from the structure: n=arg4 local, if(n>0) do{ j=0; if(arg3>0){ u16 *r=q; do{ if(*p&0xF0) r[0]=0xFFFE; if(*p&0xF) r[1]=0xFFFE; p+=1; j+=2; r+=2;} while(j<arg3);} i+=1; q=(u16*)((u8*)q+0x280);} while(i<n). Remaining 13 diffs are register allocation: target keeps n in t2 and 0xFFFE in t1, ours swaps them; target keeps q in a2 and p in a0. Tried: fill-constant temp (260, worse), try_local_repairs on the 65 candidate (no gain: loop_weight_scope, allocation_schedule_bridge). Next step: compile the 65 candidate and try declaring q after r or moving n declaration to after j to change allocation; or permute the declaration order.",
+  "by": "claude-haiku-63",
+  "created_at": 1797190899.549792,
+  "score_before": 65,
+  "score_after": 65,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:a15035484e9a62c589ec7246f00a9584aeb28b10ad05584cd84caccd267b13f4"
+ },
+ {
+  "function": "crashBlitGlyph",
+  "text": "Not matched. Best here 65 (98.0%, register-only diffs); saved best 45 (permuter, nested do-while(0) wrapper) stays. Shape that gets to 65: `n = arg4; if (n > 0) do { j=0; if (arg3>0) { u16 *r=q; do { if(*p&0xF0) r[0]=0xFFFE; if(*p&0xF) r[1]=0xFFFE; p++; j+=2; r+=2; } while (j<arg3); } i++; q=(u16*)((u8*)q+0x280); } while (i<n);`, q = D_800236B0 + ((arg2*0x140+arg1)*2). Remaining 13 diffs are register choice only: target has n in t2, 0xFFFE in t1, q-address as addu a2,v0,v1, j in a1. Tried without gain: declaration reordering, `<<1`, hoisting i=0, a `u16 k=0xFFFE` local (260, worse), local-repair loop_weight_scope and allocation_schedule_bridge variants (no change). Next step: take the saved 45 permuter source and check whether its outer `if (n>0)` wrapper plus the `n=arg4` line placed after q reproduces the 65 register picture; otherwise try a permuter run on the 65 source.",
+  "by": "claude-haiku-62",
+  "created_at": 1797196274.12586,
+  "score_before": 65,
+  "score_after": 65,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:a15035484e9a62c589ec7246f00a9584aeb28b10ad05584cd84caccd267b13f4"
+ },
+ {
+  "function": "crashBlitGlyph",
+  "text": "Best 45 (98.6%), revision d6ccaacf73ca23f45bf5 (do/do-while(0) wrapper, n local, r function-scoped row pointer). Remaining diff is register allocation only: target builds row base in $a2 (addu $a2,$v0,$v1), copies to $v1 as inner pointer, uses $a1 for j. Ours puts the sum in $v1. Tried: q/r role swap (45, same instructions), p/q declaration order (45), loop_weight repairs (45), block-scoped r (255). Next step: force the row base into a separate temp computed directly into the register the inner pointer uses, e.g. declare the inner pointer as a fresh variable initialised from the row base in the inner loop header, or try try_local_repairs families parameter_carriers/scratch_role_reuse on d6ccaacf73ca23f45bf5.",
+  "by": "claude-haiku-63",
+  "created_at": 1797199804.771207,
+  "score_before": 65,
+  "score_after": 45,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:a15035484e9a62c589ec7246f00a9584aeb28b10ad05584cd84caccd267b13f4"
+ },
+ {
+  "function": "crashBlitGlyph",
+  "text": "Stalled at 45 (98.6%): remaining diff is register allocation only (q in $a2, i in $t0, j in $a1, r in $v1). Tried: arg4 direct vs n, declaration reorder, separate r hoist (300, worse), goto-label shape (65), try_local_repairs families scratch_role_reuse/parameter_carriers/dead_copy_source (none applicable). Next step: try moving i to inner-loop scope or an unsigned type to pull it into $t0.",
+  "by": "claude-haiku-62",
+  "created_at": 1797200106.695831,
+  "score_before": 45,
+  "score_after": 45,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:a15035484e9a62c589ec7246f00a9584aeb28b10ad05584cd84caccd267b13f4"
  }
 ]
