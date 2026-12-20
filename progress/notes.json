@@ -2144,15 +2144,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:1f24ff0cefb15f3cdca25faf5080f3a858f4fc79d11107918f920d9f13bbe451"
  },
  {
-  "function": "updateSceneFade",
-  "text": "Best stays the saved draft at 985 (m2c-style, with var_v0 and the goto block_8 tail). Two rewrites tried and worse: a shared-store form with signed s16 compares scored 2730 (the compare was c.lt.s with swapped operands), and the same with !(D_800E5AC0 <= D_800B8B78) scored 2320 (the target loads D_800B8B78 via lui $at, we use $v1). The target loads D_800E5456 both signed (lh, for the < 0x1E and +0x1E compares) and unsigned (lhu, for the stored value); the saved draft keeps those distinct. Next step: start from the 985 draft, keep the goto tail, and try separating the lh compare variable from the lhu value variable, with the float compare as !(D_800E5AC0 <= D_800B8B78) and D_800B8B78 loaded through a local f32 so its lui sits before the lwc1 of D_800E5AC0.",
-  "by": "claude-haiku-62",
-  "created_at": 1797183352.330395,
-  "score_before": 985,
-  "score_after": 985,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:57d66e6fe6ac09f30ef375293801b4cec2494dfc2b294145b52f67ad5bbf582c"
- },
- {
   "function": "func_800C4C78",
   "text": "Not matched; best saved is 1240 (the m2c draft, control flow wrong). Target treats D_800E5380 as a sentinel struct: the list head pointer lives at D_800E5380+4 (address taken as &D_800E5380, then lw 4(v0)), and the head-update store goes to D_800E5380+4 too. Walking: node = *(&D_800E5380+4); found \u2192 if node->prev (offset 4) then *prev = node->next (offset 0); if next then next->prev = node->prev; node->prev = NULL; node->next = head; if head then head->prev = node; head = node; then call func_800C4D18(next-or-node, &D_800E5380) and func_800C4FC0(), return 0; else return -1. A NodeList struct with pad0 + first (my attempt, 1755) mismatches on the register/branch order: the target's lui $a1 then addiu $v0 is computed once and reused. Next step: write the sentinel as a pointer-to-struct local (Node **head = (Node **)((u8*)&D_800E5380 + 4)) and check the branch orientation of the nested ifs; the 1240 draft's arg0 guard shape is right.",
   "by": "claude-haiku-63",
@@ -3730,15 +3721,6 @@
   "score_before": 905,
   "score_after": 905,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:339dfcf179509c56cdbf87144a52cad2cd8005c274b5864f7637b2edb730a0e4"
- },
- {
-  "function": "updateSceneFade",
-  "text": "Caution: try_local_repairs variant 2 reports MATCH (revision 499f26b3d30bd185e877) only by replacing the global D_800B8B78 compare operand with the literal 0.99f. That is not a faithful source for the original global read; treat it as a bytewise accident, not a finished match. The faithful best is revision a8732d0495148fec4dca (score 205, global D_800B8B78 kept). Remaining diff there: target loads D_800B8B78 via `lui $at` in the float compare; ours uses `lui $v1`. Structure: u16 D_800E5456 with (s16) compares, u16 var_v0 stored inline in both branches (this form took 740/320 to 205). Next step: find a source form that makes the float-global load go through a fresh `lui $at` without introducing a literal.",
-  "by": "claude-haiku-63",
-  "created_at": 1797192807.571703,
-  "score_before": 985,
-  "score_after": 0,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:57d66e6fe6ac09f30ef375293801b4cec2494dfc2b294145b52f67ad5bbf582c"
  },
  {
   "function": "func_800CC6F8",
@@ -16288,5 +16270,23 @@
   "created_at": 1797791682.334545,
   "score_before": 0,
   "score_after": 0
+ },
+ {
+  "function": "updateSceneFade",
+  "text": "Best stays the saved draft at 985 (m2c-style, with var_v0 and the goto block_8 tail). Two rewrites tried and worse: a shared-store form with signed s16 compares scored 2730 (the compare was c.lt.s with swapped operands), and the same with !(D_800E5AC0 <= D_800B8B78) scored 2320 (the target loads D_800B8B78 via lui $at, we use $v1). The target loads D_800E5456 both signed (lh, for the < 0x1E and +0x1E compares) and unsigned (lhu, for the stored value); the saved draft keeps those distinct. Next step: start from the 985 draft, keep the goto tail, and try separating the lh compare variable from the lhu value variable, with the float compare as !(D_800E5AC0 <= D_800B8B78) and D_800B8B78 loaded through a local f32 so its lui sits before the lwc1 of D_800E5AC0.",
+  "by": "claude-haiku-62",
+  "created_at": 1797183352.330395,
+  "score_before": 985,
+  "score_after": 985,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:57d66e6fe6ac09f30ef375293801b4cec2494dfc2b294145b52f67ad5bbf582c"
+ },
+ {
+  "function": "updateSceneFade",
+  "text": "Caution: try_local_repairs variant 2 reports MATCH (revision 499f26b3d30bd185e877) only by replacing the global D_800B8B78 compare operand with the literal 0.99f. That is not a faithful source for the original global read; treat it as a bytewise accident, not a finished match. The faithful best is revision a8732d0495148fec4dca (score 205, global D_800B8B78 kept). Remaining diff there: target loads D_800B8B78 via `lui $at` in the float compare; ours uses `lui $v1`. Structure: u16 D_800E5456 with (s16) compares, u16 var_v0 stored inline in both branches (this form took 740/320 to 205). Next step: find a source form that makes the float-global load go through a fresh `lui $at` without introducing a literal.",
+  "by": "claude-haiku-63",
+  "created_at": 1797192807.571703,
+  "score_before": 985,
+  "score_after": 0,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:57d66e6fe6ac09f30ef375293801b4cec2494dfc2b294145b52f67ad5bbf582c"
  }
 ]
