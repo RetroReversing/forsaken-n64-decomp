@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1797798747.287341,
- "revision": 2720,
+ "saved_at": 1797798907.758778,
+ "revision": 2721,
  "title": "Forsaken",
  "platform": "n64",
  "game": {
@@ -1605,8 +1605,7 @@
     "-mgas",
     "-meb",
     "-mhard-float"
-   ],
-   "timeout": 20
+   ]
   },
   "8441588:2148290980": {
    "vram": 2148290980,
@@ -4739,8 +4738,7 @@
   "local_source_382252089941": "common_local_source_382252089941.h",
   "local_source_382252089943": "common_local_source_382252089943.h",
   "local_source_382252089945": "common_local_source_382252089945.h",
-  "local_source_382252089946": "common_local_source_382252089946.h",
-  "program_800B82B0": "common_program_800B82B0.h"
+  "local_source_382252089946": "common_local_source_382252089946.h"
  },
  "functions": {
   "main": {
@@ -5473,10 +5471,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_8000FEAC": {
+  "bnkfWaveTableLoop": {
    "vram": 2147548844,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "alCSeqNewMarker": {
    "vram": 2147548852,
@@ -6931,12 +6929,12 @@
   "noOpCallback": {
    "vram": 2148291720,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "func_800C5490": {
+  "noOpHandler": {
    "vram": 2148291728,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "textCodeToAscii": {
    "vram": 2148291736,
@@ -7118,10 +7116,10 @@
    "matched_by": "claude-haiku-63",
    "readable": true
   },
-  "func_800C8F74": {
+  "clearObjectFlagByte": {
    "vram": 2148306804,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_800C8F7C": {
    "vram": 2148306812,
@@ -7248,10 +7246,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_800CB594": {
+  "noOpStub": {
    "vram": 2148316564,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "playerSelectReset": {
    "vram": 2148316572,
@@ -8800,7 +8798,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000FEAC",
+   "name": "bnkfWaveTableLoop",
    "vram": 2147548844,
    "size": 8,
    "status": "open"
@@ -10564,7 +10562,7 @@
    "status": "open"
   },
   {
-   "name": "func_800C5490",
+   "name": "noOpHandler",
    "vram": 2148291728,
    "size": 8,
    "status": "open"
@@ -10786,7 +10784,7 @@
    "status": "open"
   },
   {
-   "name": "func_800C8F74",
+   "name": "clearObjectFlagByte",
    "vram": 2148306804,
    "size": 8,
    "status": "open"
@@ -10942,7 +10940,7 @@
    "status": "open"
   },
   {
-   "name": "func_800CB594",
+   "name": "noOpStub",
    "vram": 2148316564,
    "size": 8,
    "status": "open"
@@ -12807,6 +12805,12 @@
    "name": "alCSeqSecToTicks",
    "address": 2147548684,
    "size": 160,
+   "kind": "func"
+  },
+  {
+   "name": "bnkfWaveTableLoop",
+   "address": 2147548844,
+   "size": 8,
    "kind": "func"
   },
   {
@@ -15108,6 +15112,12 @@
    "kind": "func"
   },
   {
+   "name": "noOpHandler",
+   "address": 2148291728,
+   "size": 8,
+   "kind": "func"
+  },
+  {
    "name": "textCodeToAscii",
    "address": 2148291736,
    "size": 232,
@@ -15240,6 +15250,12 @@
    "kind": "func"
   },
   {
+   "name": "clearObjectFlagByte",
+   "address": 2148306804,
+   "size": 8,
+   "kind": "func"
+  },
+  {
    "name": "sceneTransitionTimerTick",
    "address": 2148307908,
    "size": 56,
@@ -15321,6 +15337,12 @@
    "name": "sceneInitStepTable",
    "address": 2148316524,
    "size": 40,
+   "kind": "func"
+  },
+  {
+   "name": "noOpStub",
+   "address": 2148316564,
+   "size": 8,
    "kind": "func"
   },
   {

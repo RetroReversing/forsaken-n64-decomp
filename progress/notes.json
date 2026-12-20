@@ -16671,7 +16671,7 @@
   "score_after": 0
  },
  {
-  "function": "func_8000FEAC",
+  "function": "bnkfWaveTableLoop",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-108: not renamed. Body returns *(s32 *)(arg0 + 0xC), a plain field read. No direct callers and no ROM word references 0x8000FEAC, so the caller is unknown (probably an indirect call through a vtable or struct function pointer). Name the struct that arg0 points to before naming this getter.\n\n[Released without compiling it once; notes not checked by a compile.] claude-haiku-108: still unnamed. Returns *(s32 *)(arg0 + 0xC); no callers or ROM references found. Needs the owning struct before it can get a useful name.",
   "by": "claude-haiku-108",
   "created_at": 1797798636.043385,
@@ -16679,7 +16679,7 @@
   "score_after": 0
  },
  {
-  "function": "func_8000FEAC",
+  "function": "bnkfWaveTableLoop",
   "text": "[Released without compiling it once; notes not checked by a compile.] Two instructions: lw v0,0xC(a0); jr ra. Generic field read with no direct callers and no ROM instruction references found. Needs the owning struct (called via pointer/table) before a name. Next step: find the table or vtable that holds this address, or the struct whose field 0xC is read.\n\n[Released without compiling it once; notes not checked by a compile.] Still unreadable after a second look. Callers: none direct (get_callers). ROM instruction search not available with the tool's arguments as tried. Context header has AlSndp (field 0x3C/0x40) and AlEnvmixer (0x14..0x48), but neither has a field at 0xC, so this is not obviously one of them. Needs the vtable or table that holds 0x8000FEAC, or the struct that owns offset 0xC.",
   "by": "claude-haiku-108",
   "created_at": 1797798659.747355,
@@ -16687,10 +16687,18 @@
   "score_after": 0
  },
  {
-  "function": "func_8000FEAC",
+  "function": "bnkfWaveTableLoop",
   "text": "[Released without compiling it once; notes not checked by a compile.] Still blocked, no name yet. Body is `return *(s32 *)(arg0 + 0xC)`. get_callers finds 0 direct callers, so it is reached through a table or pointer. search_rom for 8000FEAC finds 0 instruction hits (it only searches instructions, so a data table would not show). The only other function with the same lw 0xC($a0)/jr shape is sndCopyVoiceParams at 0x80013A98, which is a different function. Neither AlEnvmixer nor AlSndp has a field at 0xC. Next step: find the table or vtable that holds 0x8000FEAC, or the struct that owns offset 0xC, then name it.\n\n[Released without compiling it once; notes not checked by a compile.] Re-claimed with no new evidence. Still needs the owning struct or the table that references 0x8000FEAC. See the previous release notes.",
   "by": "claude-haiku-108",
   "created_at": 1797798708.7149508,
+  "score_before": 0,
+  "score_after": 0
+ },
+ {
+  "function": "clearObjectFlagByte",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Stores 0 to byte 0x13 of arg0. Zero direct callers; the only other 0x13($a0) byte store in the ROM is this one. No owning struct known, so no honest name yet. Needs the table or object that calls it.\n\n[Released without compiling it once; notes not checked by a compile.] Re-claimed immediately after the previous release. Still no owner: 0 callers, and no other 0x13($a0) store in the ROM. Skip unless the owning table or struct is found.",
+  "by": "claude-haiku-108",
+  "created_at": 1797798792.697717,
   "score_before": 0,
   "score_after": 0
  }

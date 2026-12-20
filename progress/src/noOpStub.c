@@ -30,6 +30,6 @@
 /* identical to func_8038A018 in Turok 2: Seeds of Ev (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003A650_program_80000400 in Madden NFL 2001 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_08000AC0_72C310 in Mystical Ninja Starring Goemon (local match library) (matched), with its names changed by decompdecomp */
-void func_800CB594(void)
+/* Does nothing. Used as a placeholder callback where no action is needed. */ void noOpStub(void)
 {
 }
