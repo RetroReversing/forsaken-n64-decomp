@@ -1,5 +1,5 @@
 extern s32 sfxStart(s32, s32, f32);
-extern char gSceneDefaultFloatData[];
+extern char gSceneDefaultFloatBlock[];
 extern char gDefaultDataSet[];
 extern char gSaveSlotTable[];
 extern u16 gSceneStateFlags;
@@ -33,7 +33,7 @@ void func_800D1218(void) {
             if (gCurrentDataSet == (s32) gDefaultDataSet)
             {
                 gSceneStateFlags = temp_a0 | 0x6E;
-                gCurrentSceneDataPtr = (s32 *) gSceneDefaultFloatData;
+                gCurrentSceneDataPtr = (s32 *) gSceneDefaultFloatBlock;
                 return;
             }
             else

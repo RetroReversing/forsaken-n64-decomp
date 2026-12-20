@@ -1,5 +1,5 @@
 s32 sfxStart(s32, s32, f32);
-extern char gSceneDefaultFloatData[];
+extern char gSceneDefaultFloatBlock[];
 extern char gSaveSlotTable[];
 extern u16 gSceneStateFlags;
 extern s16 gActiveSlotIndex;
@@ -22,7 +22,7 @@ extern s32 gCurrentDataSet;
         }
         if (slotFlags & 0x4000) {
             sfxStart(0x2E, 0, 1.0f);
-            gCurrentSceneDataPtr = (s32 *)gSceneDefaultFloatData;
+            gCurrentSceneDataPtr = (s32 *)gSceneDefaultFloatBlock;
             gSceneStateFlags |= 0x6E;
         }
     }

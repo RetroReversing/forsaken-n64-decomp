@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1797793543.004682,
- "revision": 2614,
+ "saved_at": 1797793568.646842,
+ "revision": 2617,
  "title": "Forsaken",
  "platform": "n64",
  "game": {
@@ -2732,7 +2732,7 @@
   },
   "8483900:2148333292": {
    "vram": 2148333292,
-   "function": "func_800CF6EC",
+   "function": "sceneSelectFloatData",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -2793,8 +2793,7 @@
     "-mgas",
     "-meb",
     "-mhard-float"
-   ],
-   "timeout": 20
+   ]
   },
   "8483864:2148333256": {
    "vram": 2148333256,
@@ -3435,8 +3434,7 @@
     "-mgas",
     "-meb",
     "-mhard-float"
-   ],
-   "timeout": 20
+   ]
   },
   "8479128:2148328520": {
    "vram": 2148328520,
@@ -4646,19 +4644,6 @@
     "-fno-builtin"
    ],
    "reason": "Preserve calls after builtin symbol rename: cosf"
-  },
-  "64992:2147545568": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "__osSetTimerIntr",
-   "vram": 2147545568
   }
  },
  "instructions": "",
@@ -4753,9 +4738,7 @@
   "local_source_382252089941": "common_local_source_382252089941.h",
   "local_source_382252089943": "common_local_source_382252089943.h",
   "local_source_382252089945": "common_local_source_382252089945.h",
-  "local_source_382252089946": "common_local_source_382252089946.h",
-  "code_80006250": "common_code_80006250.h",
-  "program_800B82B0": "common_program_800B82B0.h"
+  "local_source_382252089946": "common_local_source_382252089946.h"
  },
  "functions": {
   "main": {
@@ -5346,7 +5329,7 @@
   "osSetEventMesg": {
    "vram": 2147544320,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "osSetThreadPri": {
    "vram": 2147544416,
@@ -5946,12 +5929,12 @@
   "alAuxBusNew": {
    "vram": 2147570640,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "alMainBusNew": {
    "vram": 2147570732,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "alSaveNew": {
    "vram": 2147570824,
@@ -6171,7 +6154,7 @@
   "alCents2Ratio": {
    "vram": 2147583888,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "osAiSetFrequency": {
    "vram": 2147583984,
@@ -7483,10 +7466,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_800CF6EC": {
+  "sceneSelectFloatData": {
    "vram": 2148333292,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_800CF74C": {
    "vram": 2148333388,
@@ -7743,7 +7726,7 @@
   "menuApplyPhaseFlagEnables": "local_source_382252089916",
   "sceneSlotUnlockSfx2": "local_source_382252089918",
   "func_800CF6C8": "local_source_382252089920",
-  "func_800CF6EC": "local_source_382252089921",
+  "sceneSelectFloatData": "local_source_382252089921",
   "pakResolveActiveDataSet": "local_source_382252089923",
   "func_800CF87C": "local_source_382252089924",
   "func_800CF8B8": "local_source_382252089925",
@@ -11221,7 +11204,7 @@
    "status": "open"
   },
   {
-   "name": "func_800CF6EC",
+   "name": "sceneSelectFloatData",
    "vram": 2148333292,
    "size": 96,
    "status": "open"
@@ -14787,6 +14770,12 @@
    "kind": "func"
   },
   {
+   "name": "sceneSelectFloatData",
+   "address": 2148333292,
+   "size": 96,
+   "kind": "func"
+  },
+  {
    "name": "pakResolveActiveDataSet",
    "address": 2148333472,
    "size": 220,
@@ -14955,7 +14944,7 @@
    "kind": "data"
   },
   {
-   "name": "gSceneDefaultFloatData",
+   "name": "gSceneDefaultFloatBlock",
    "address": 2148389556,
    "size": 100,
    "kind": "data"

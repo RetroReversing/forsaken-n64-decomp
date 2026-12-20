@@ -33,9 +33,9 @@ s32 func_80016E20();
 extern s32 alMainBusPull;
 extern s32 func_80016F80;
 
-void alMainBusNew(void *arg0, s32 arg1, s32 arg2) {
-    func_80016E20(arg0, &alMainBusPull, &func_80016F80, 7);
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
-    M2C_FIELD(arg0, s32 *, 0x18) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x1C) = arg1;
+/* Initialises the main sound bus and stores its id and output id. */ void alMainBusNew(void *bus, s32 id, s32 outId) {
+    func_80016E20(bus, &alMainBusPull, &func_80016F80, 7);
+    M2C_FIELD(bus, s32 *, 0x14) = 0;
+    M2C_FIELD(bus, s32 *, 0x18) = outId;
+    M2C_FIELD(bus, s32 *, 0x1C) = id;
 }

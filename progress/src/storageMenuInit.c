@@ -1,5 +1,5 @@
 s32 pakCheckSaveFiles();
-extern s32 gSceneDefaultFloatData;
+extern s32 gSceneDefaultFloatBlock;
 extern u8 gSaveFileMissingFlag;
 extern s32 gPakFallbackDataSet;
 extern s32 gDefaultMenuItems;
@@ -17,7 +17,7 @@ extern s32 func_800D1218;
     s32 *dataSet;
 
     gCurrentDataSet = dataSet = &gDefaultDataSet;
-    gSavedSceneDataPtr = &gSceneDefaultFloatData;
+    gSavedSceneDataPtr = &gSceneDefaultFloatBlock;
     gMenuMode = 3;
     gMenuRowBase = 0;
     storageStatus = pakCheckSaveFiles();
