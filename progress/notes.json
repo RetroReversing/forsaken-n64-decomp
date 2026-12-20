@@ -2162,15 +2162,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:12e0d4b77f848b329a5745dc76b075ad6cff67b19440e6ac072b47a0c3ff8404"
  },
  {
-  "function": "menuPollCursorInput",
-  "text": "Best -O2 (1380, 68.6%) is the plain version with `char *p = D_800E53A0 + D_800E5454*4; temp = *(s32*)(p+0x28);` (the flat index form folds +0x28 into the lui, so use the pointer). Target layout: the tail is `sh v0,lo(D_80022098)(s0)` in the delay slot of `jal func_80007798`; both branches take `lui s0,%hi(D_80022098)` and `lh a0,lo(s0)`; the 0x200 branch jumps (j) to the tail with 0x3E in its delay slot. Frame saves s0 at 0x10 and ra at 0x14. A `s16 *q = &D_80022098` version scored 1645 (worse: the lui for D_800E53A0 is dropped). Next step: keep the pointer form, make the address of D_80022098 live across both calls (s0), and check the goto/shared-tail shape; the -O1 flat version gives 2205.",
-  "by": "claude-haiku-63",
-  "created_at": 1797183431.975237,
-  "score_before": 1555,
-  "score_after": 1555,
-  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6892ac315d27d91764cd6715f40649c2e95a8788f4377f7c930a0ca5fca244ef"
- },
- {
   "function": "func_800CB4C8",
   "text": "Best 565 (86.2%, revision d92df6a5e67e43f1530e): s16 i, a1, a3, lim; a1 = arg0 - 1 with a1 = 7 when negative; a3 = D_8017630C; outer do { i = 0; if (a3 > 0) { lim = D_8017630C (its own load); inner do { if (a1 == D_80040150[i]) { a1--, wrap to 7 if <0; break; } i++; } while (i < lim); } } while (i != a3); return a1. The separate lim load took it from 870 to 565. Remaining diff: the target tests 0 < a3 with slt and reuses the lui $v0 for the lh of lim; ours moves v0 into t1 and uses blez on a3; the bne offset differs by one instruction. Tried: the 0 < a3 spelling (same score). Next step: try lim = a3 only inside the inner loop, or swap the do-while bodies, to move the lui position.",
   "by": "claude-haiku-62",
@@ -3551,15 +3542,6 @@
   "created_at": 1797192255.916828,
   "score_before": 1000,
   "score_after": 1000
- },
- {
-  "function": "menuPollCursorInput",
-  "text": "Best saved 1555 (64.6%) from the m2c draft. Tried this session: if/else-if with shared store tail and goto skip (1555, same as best); `p = D_800E53A0 + D_800E5454; flags = p[10];` with s32 array decl (1555, same); `s16 *dp = &D_80022098` used for the call args and store (1645, worse). Remaining diff: target saves $s0 (lui $s0 %hi(D_80022098) per arm, store via 0(s0)) and places the first flag test (lhu D_800E5450) before the frame; ours never keeps s0 live, and the sw ra goes at 0x10 rather than 0x14. The `dp` pointer version does get s0 live but adds an extra lui/addiu and 'lui $v1 D_800E53A0' is lost. Next step: keep the if/else-if shape, declare `s16 *dp = &D_80022098` only inside each arm (so the lui is emitted in the arm, as the target does), and check the 0x200 / 0x100 arm ordering that puts `andi v0,v1,0x100` after the first branch.",
-  "by": "claude-haiku-62",
-  "created_at": 1797192295.79883,
-  "score_before": 1555,
-  "score_after": 1555,
-  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6892ac315d27d91764cd6715f40649c2e95a8788f4377f7c930a0ca5fca244ef"
  },
  {
   "function": "func_800D1538",
@@ -7226,15 +7208,6 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:3faf85056533d34346feaa6409b3db66ddc1992eeb124f5c8b92d1610dec3aa8"
  },
  {
-  "function": "menuPollCursorInput",
-  "text": "Stalled at best 1110 (74.7%): the -O2 p-form (`char *p = D_800E53A0 + D_800E5454*4; temp_v1 = *(s32*)(p+0x28)`, goto block_6, func_80007798 call before `D_80022098 = var_v0`). Tried this session, all worse or equal: store before the func_80007798 call (1555); `dp = &D_80022098` pointer in each arm (1735); `p = D_800E53A0; p += idx*4` (1116, frame 0x20 from an extra `move $s0,$v0`). In every variant gcc folds +0x28 into `lui D_800E53C8`, while the target keeps `lui $v1,%hi(D_800E53A0); addiu; addu; lw 0x28($v0)` and a 0x18 frame with $s0 saved. Next step: find a source form that keeps the array base as a separate address (e.g. an extern array of s32 indexed by a computed index plus a non-constant offset), and check whether the `move $s0,$v0` extra disappears.",
-  "by": "claude-haiku-62",
-  "created_at": 1797210470.88007,
-  "score_before": 1555,
-  "score_after": 1110,
-  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6892ac315d27d91764cd6715f40649c2e95a8788f4377f7c930a0ca5fca244ef"
- },
- {
   "function": "func_80007494",
   "text": "Cannot get closer from here. Stalled at the saved best 6890 (60.1%, rev 40ad9bb917047e25e276). Compile fix applied: `*(s32 *)NULL` became `*(s32 *)0 = -1;`. Target is 173 insns, ours 155. The linker reports the jtbl_80000868 entries differ from ROM (ROM 74d4/76c8/75d4/7624/76a8/7568, ours 74d0/7684/75a0/75f4/7664/7538), so case bodies are laid out at different sizes or offsets; register and operand repairs cannot close that. Next step: rebuild the switch so each case body matches the target's size (cases 2 and 3 share the volume-ramp code; check whether the target uses a shared tail), then re-check the jump table before touching registers.",
   "by": "claude-haiku-62",
@@ -7251,15 +7224,6 @@
   "score_before": 15065,
   "score_after": 15065,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0c69123ee69241a29309aa9842d5074b7581d6d78fd10ee01b77940945eb546d"
- },
- {
-  "function": "menuPollCursorInput",
-  "text": "claude-haiku-63: no improvement over saved best 1110. Tried this session: (a) dp=&D_80022098 per arm with store in arms (1735); (b) dp per arm, shared-tail store `*dp=var_v0` before func_80007798 (1735); (c) p=D_800E53A0+D_800E5454*4 with store before the call (1555). Target keeps $s0 (callee-saved) live across the calls: `lui $s0,%hi(D_80022098)` in each arm, `sh $v0,%lo(D_80022098)($s0)` in the delay slot of jal func_80007798, and `lui $v1,%hi(D_800E53A0)` sits in the delay slot of the bnez on D_800DD79A. Local-pointer variants end up using $a0 or a fresh temp instead of $s0, and delay-slot filling differs. Next step: declare a pointer `s16 *dp` once before the outer D_800DD79A test so it is live across the calls and forces $s0, with the store at the tail before func_80007798.",
-  "by": "claude-haiku-63",
-  "created_at": 1797210630.892426,
-  "score_before": 1110,
-  "score_after": 1110,
-  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6892ac315d27d91764cd6715f40649c2e95a8788f4377f7c930a0ca5fca244ef"
  },
  {
   "function": "sortIndexByKeyDesc",
@@ -7286,15 +7250,6 @@
   "score_before": 960,
   "score_after": 730,
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:3faf85056533d34346feaa6409b3db66ddc1992eeb124f5c8b92d1610dec3aa8"
- },
- {
-  "function": "menuPollCursorInput",
-  "text": "Stalled; saved best stays 1110 (p-form with goto block_6, func_80007798 before `D_80022098 = var_v0`). Tried this session, all worse: if/else-if with store in each arm before the func_80007798 call (1520); `s16 *dp = &D_80022098` at top of block with `*dp` loads/store (2203, frame 0x20). Target: frame 0x18, sw $s0 at 0x10 / sw $ra at 0x14, `lui $s0,%hi(D_80022098)` in each arm, `sh $v0,%lo(D_80022098)($s0)` in delay slot of jal func_80007798. Next step: restore saved_best (get_candidate base=saved_best) and try try_local_repairs on the 1110 candidate for register/operand order around the `lw $v1,0x28($v0)` / `beqz` sequence; the 1110 diff shows `move $s0,$v0` x2 and `lui $v1,%hi(D_800E53C8)` that the target lacks, so the pointer-arithmetic form (`D_800E53A0 + idx*4` via a single base) is the key difference to fix.",
-  "by": "claude-haiku-62",
-  "created_at": 1797211677.085255,
-  "score_before": 1110,
-  "score_after": 1110,
-  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6892ac315d27d91764cd6715f40649c2e95a8788f4377f7c930a0ca5fca244ef"
  },
  {
   "function": "sortIndexByKeyDesc",
@@ -16280,5 +16235,50 @@
   "created_at": 1797791612.206041,
   "score_before": 0,
   "score_after": 0
+ },
+ {
+  "function": "menuPollCursorInput",
+  "text": "Best -O2 (1380, 68.6%) is the plain version with `char *p = D_800E53A0 + D_800E5454*4; temp = *(s32*)(p+0x28);` (the flat index form folds +0x28 into the lui, so use the pointer). Target layout: the tail is `sh v0,lo(D_80022098)(s0)` in the delay slot of `jal func_80007798`; both branches take `lui s0,%hi(D_80022098)` and `lh a0,lo(s0)`; the 0x200 branch jumps (j) to the tail with 0x3E in its delay slot. Frame saves s0 at 0x10 and ra at 0x14. A `s16 *q = &D_80022098` version scored 1645 (worse: the lui for D_800E53A0 is dropped). Next step: keep the pointer form, make the address of D_80022098 live across both calls (s0), and check the goto/shared-tail shape; the -O1 flat version gives 2205.",
+  "by": "claude-haiku-63",
+  "created_at": 1797183431.975237,
+  "score_before": 1555,
+  "score_after": 1555,
+  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6892ac315d27d91764cd6715f40649c2e95a8788f4377f7c930a0ca5fca244ef"
+ },
+ {
+  "function": "menuPollCursorInput",
+  "text": "Best saved 1555 (64.6%) from the m2c draft. Tried this session: if/else-if with shared store tail and goto skip (1555, same as best); `p = D_800E53A0 + D_800E5454; flags = p[10];` with s32 array decl (1555, same); `s16 *dp = &D_80022098` used for the call args and store (1645, worse). Remaining diff: target saves $s0 (lui $s0 %hi(D_80022098) per arm, store via 0(s0)) and places the first flag test (lhu D_800E5450) before the frame; ours never keeps s0 live, and the sw ra goes at 0x10 rather than 0x14. The `dp` pointer version does get s0 live but adds an extra lui/addiu and 'lui $v1 D_800E53A0' is lost. Next step: keep the if/else-if shape, declare `s16 *dp = &D_80022098` only inside each arm (so the lui is emitted in the arm, as the target does), and check the 0x200 / 0x100 arm ordering that puts `andi v0,v1,0x100` after the first branch.",
+  "by": "claude-haiku-62",
+  "created_at": 1797192295.79883,
+  "score_before": 1555,
+  "score_after": 1555,
+  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6892ac315d27d91764cd6715f40649c2e95a8788f4377f7c930a0ca5fca244ef"
+ },
+ {
+  "function": "menuPollCursorInput",
+  "text": "Stalled at best 1110 (74.7%): the -O2 p-form (`char *p = D_800E53A0 + D_800E5454*4; temp_v1 = *(s32*)(p+0x28)`, goto block_6, func_80007798 call before `D_80022098 = var_v0`). Tried this session, all worse or equal: store before the func_80007798 call (1555); `dp = &D_80022098` pointer in each arm (1735); `p = D_800E53A0; p += idx*4` (1116, frame 0x20 from an extra `move $s0,$v0`). In every variant gcc folds +0x28 into `lui D_800E53C8`, while the target keeps `lui $v1,%hi(D_800E53A0); addiu; addu; lw 0x28($v0)` and a 0x18 frame with $s0 saved. Next step: find a source form that keeps the array base as a separate address (e.g. an extern array of s32 indexed by a computed index plus a non-constant offset), and check whether the `move $s0,$v0` extra disappears.",
+  "by": "claude-haiku-62",
+  "created_at": 1797210470.88007,
+  "score_before": 1555,
+  "score_after": 1110,
+  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6892ac315d27d91764cd6715f40649c2e95a8788f4377f7c930a0ca5fca244ef"
+ },
+ {
+  "function": "menuPollCursorInput",
+  "text": "claude-haiku-63: no improvement over saved best 1110. Tried this session: (a) dp=&D_80022098 per arm with store in arms (1735); (b) dp per arm, shared-tail store `*dp=var_v0` before func_80007798 (1735); (c) p=D_800E53A0+D_800E5454*4 with store before the call (1555). Target keeps $s0 (callee-saved) live across the calls: `lui $s0,%hi(D_80022098)` in each arm, `sh $v0,%lo(D_80022098)($s0)` in the delay slot of jal func_80007798, and `lui $v1,%hi(D_800E53A0)` sits in the delay slot of the bnez on D_800DD79A. Local-pointer variants end up using $a0 or a fresh temp instead of $s0, and delay-slot filling differs. Next step: declare a pointer `s16 *dp` once before the outer D_800DD79A test so it is live across the calls and forces $s0, with the store at the tail before func_80007798.",
+  "by": "claude-haiku-63",
+  "created_at": 1797210630.892426,
+  "score_before": 1110,
+  "score_after": 1110,
+  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6892ac315d27d91764cd6715f40649c2e95a8788f4377f7c930a0ca5fca244ef"
+ },
+ {
+  "function": "menuPollCursorInput",
+  "text": "Stalled; saved best stays 1110 (p-form with goto block_6, func_80007798 before `D_80022098 = var_v0`). Tried this session, all worse: if/else-if with store in each arm before the func_80007798 call (1520); `s16 *dp = &D_80022098` at top of block with `*dp` loads/store (2203, frame 0x20). Target: frame 0x18, sw $s0 at 0x10 / sw $ra at 0x14, `lui $s0,%hi(D_80022098)` in each arm, `sh $v0,%lo(D_80022098)($s0)` in delay slot of jal func_80007798. Next step: restore saved_best (get_candidate base=saved_best) and try try_local_repairs on the 1110 candidate for register/operand order around the `lw $v1,0x28($v0)` / `beqz` sequence; the 1110 diff shows `move $s0,$v0` x2 and `lui $v1,%hi(D_800E53C8)` that the target lacks, so the pointer-arithmetic form (`D_800E53A0 + idx*4` via a single base) is the key difference to fix.",
+  "by": "claude-haiku-62",
+  "created_at": 1797211677.085255,
+  "score_before": 1110,
+  "score_after": 1110,
+  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6892ac315d27d91764cd6715f40649c2e95a8788f4377f7c930a0ca5fca244ef"
  }
 ]
