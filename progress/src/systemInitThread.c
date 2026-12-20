@@ -7,7 +7,7 @@ void osViSetSpecialFeatures(u32); /* matched callee */
 void osViSetYScale(f32); /* matched callee */
 void osViSwapBuffer(s32); /* matched callee */
 s32 assetTableInit();
-s32 func_800098A0();
+s32 startIoThread();
 s32 osCreatePiManager();
 s32 osCreateThread();
 s32 osCreateViManager();
@@ -31,7 +31,7 @@ extern s32 func_8000295C;
     char *var_a2;
     s32 var_v1;
 
-    func_800098A0();
+    startIoThread();
     assetTableInit();
     osCreateViManager(0xFE);
     osViBlack(1);

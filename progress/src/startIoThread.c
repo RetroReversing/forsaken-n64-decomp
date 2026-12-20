@@ -9,7 +9,7 @@ extern char data_8008C040[];
 extern char D_8008C040[];
 extern s32 func_80009960;
 
-void func_800098A0(void) {
+void startIoThread(void) {
     osCreateThread(data_8008C040, 3, &func_80009960, 0, D_8008C040, 0xA);
     osStartThread(data_8008C040);
     D_80089FC8 = ((u32) &D_80081BBF >> 4) * 0x10;

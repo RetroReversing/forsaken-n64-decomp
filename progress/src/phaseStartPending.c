@@ -13,14 +13,14 @@ extern u8 D_8008ED6E;
 extern s32 D_800DDAC4;
 extern s32 *gActiveDataPtr;
 
-void func_800CAF80(void) {
-    s32 i;
-    u8 *base;
-    u8 t;
+/* Starts the phase requested in D_800400F1 if one is pending, otherwise resets phase state. When D_8008ED6E is 0x12, sets the 30 phase flags that are still zero to 2 and adds the 0x1C000 flag bits. */ void phaseStartPending(void) {
+    s32 flagIndex;
+    u8 *unusedBase;
+    u8 pendingState;
 
-    t = D_800400F1;
-    if (t == 1) {
-        gPhase = t;
+    pendingState = D_800400F1;
+    if (pendingState == 1) {
+        gPhase = pendingState;
         D_80040178 = 0;
         D_8004010E = 0;
         gActiveDataPtr = &D_800DDAC4;
@@ -30,14 +30,14 @@ void func_800CAF80(void) {
         func_800CAEF8();
     }
     if (D_8008ED6E == 0x12) {
-        i = 0;
+        flagIndex = 0;
         do {
-            u8 *p = &D_800400F0 + i;
-            if (*p == 0) {
-                *p = 2;
+            u8 *flagSlot = &D_800400F0 + flagIndex;
+            if (*flagSlot == 0) {
+                *flagSlot = 2;
             }
-            i++;
-        } while (i < 0x1E);
+            flagIndex++;
+        } while (flagIndex < 0x1E);
         gPhaseFlags |= 0x1C000;
     }
 }

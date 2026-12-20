@@ -1,7 +1,7 @@
 extern u8 gRasterBarEnabled;
 extern char gCrashFramebuffer[];
 extern char D_803B5000[];
-u32 func_80018E00(void);
+u32 viGetCurrentLine(void);
 
 void func_800D15E8(s32 arg0, s32 arg1, u32 arg2) {
     u32 idx;
@@ -13,7 +13,7 @@ void func_800D15E8(s32 arg0, s32 arg1, u32 arg2) {
     u16 i;
 
     if (gRasterBarEnabled != 0) {
-        idx = func_80018E00() >> 1;
+        idx = viGetCurrentLine() >> 1;
         if (idx >= 0xF0) {
             idx = 0xEF;
         }

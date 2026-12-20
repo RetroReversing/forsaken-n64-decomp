@@ -5,7 +5,7 @@
 
 s32 func_8001FC60();
 s32 sortIndexByKeyDesc(void *p);
-s32 func_800CDAA4(void *p);
+s32 sortIndicesByKey(void *p);
 extern s16 gPhase;
 extern char D_800220A4[];
 extern char gSortKeys[];
@@ -53,7 +53,7 @@ void func_800CDB70(void) {
     { memcpy(&sp18, D_800B9E08, 4);
     if (gPhase == 4) {
         var_s4 = 0;
-        func_800CDAA4(&sp18);
+        sortIndicesByKey(&sp18);
         if ((D_8004010E + D_80040178) >= 0) {
             do {
                 temp_s2 = var_s4 + 1;

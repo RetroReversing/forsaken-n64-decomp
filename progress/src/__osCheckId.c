@@ -10,26 +10,26 @@
 s32 __osPfsSelectBank(void);
 s32 __osContRamRead(s32, s32, s32, u8 *);
 
-s32 __osCheckId(void *arg0) {
-    u8 buf[0x20];
-    s32 result;
+/* Checks the Controller Pak ID block: re-selects the bank if flagged, reads the 32-byte ID from the card (retrying once on a busy error), and compares it with the copy kept in pfs. Returns 0 if equal, 2 on mismatch, or the read error. */ s32 __osCheckId(void *pfs) {
+    u8 idBlock[0x20];
+    s32 ret;
     s32 i;
-    u8 *p;
+    u8 *blockByte;
 
-    if (*(u8 *)((u8 *)arg0 + 0x65) != 0) {
-        *(u8 *)((u8 *)arg0 + 0x65) = 0;
-        result = __osPfsSelectBank();
-        if (result != 0) return result;
+    if (*(u8 *)((u8 *)pfs + 0x65) != 0) {
+        *(u8 *)((u8 *)pfs + 0x65) = 0;
+        ret = __osPfsSelectBank();
+        if (ret != 0) return ret;
     }
-    result = __osContRamRead(*(s32 *)((u8 *)arg0 + 4), *(s32 *)((u8 *)arg0 + 8), 1, buf);
-    if (result == 0) goto compare;
-    if (result != 2) return result;
-    result = __osContRamRead(*(s32 *)((u8 *)arg0 + 4), *(s32 *)((u8 *)arg0 + 8), 1, buf);
-    if (result != 0) return result;
+    ret = __osContRamRead(*(s32 *)((u8 *)pfs + 4), *(s32 *)((u8 *)pfs + 8), 1, idBlock);
+    if (ret == 0) goto compare;
+    if (ret != 2) return ret;
+    ret = __osContRamRead(*(s32 *)((u8 *)pfs + 4), *(s32 *)((u8 *)pfs + 8), 1, idBlock);
+    if (ret != 0) return ret;
 compare:
-    for (i = 0, p = buf; i < 0x20; i++, p++) {
-        u8 *q = (u8 *)arg0 + i;
-        if (q[0xC] != *p) return 2;
+    for (i = 0, blockByte = idBlock; i < 0x20; i++, blockByte++) {
+        u8 *storedByte = (u8 *)pfs + i;
+        if (storedByte[0xC] != *blockByte) return 2;
     }
     return 0;
 }

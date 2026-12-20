@@ -16,16 +16,16 @@
 /* identical to func_8005FF80 in BRUNSWICKBOWLING (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003D3E0 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to pi_raw_start_dma in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001E230 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
+/* identical to piStartRawDma in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8018B8D0 in BATMAN BEYOND RETURN (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001E230 in ARMYMEN SARGE 2 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to piStartRawDma in ARMYMEN SARGE 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800544E0 in BASSMASTERS2000 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001E230 in All Star Baseball 99 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to piStartRawDma in All Star Baseball 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800BE6C0 in AIDYN_CHRONICLES (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80063340 in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80091FA0 in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001E230 in TWINE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001E230 in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
+/* identical to piStartRawDma in TWINE (local match library) (matched), with its names changed by decompdecomp */
+/* identical to piStartRawDma in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 extern s32 D_80000308;
 extern s32 osVirtualToPhysical(void *);
 
@@ -39,23 +39,23 @@ extern s32 osVirtualToPhysical(void *);
  * RAM address (physical) and the cart address (ROM base | cartAddr, 28 bits),
  * then the length minus one. direction 0 writes to the cart, 1 reads from it;
  * any other value returns -1. */
-s32 func_8001E230(s32 direction, s32 cartAddr, void *ramAddr, s32 length)
+/* Starts a raw cartridge DMA on the PI: waits until the PI is idle, sets RAM and cart addresses, then the length minus one. dir 0 writes to the cart, 1 reads from it; other values return -1. */ s32 piStartRawDma(s32 dir, s32 romOffset, void *ramBuf, s32 len)
 {
-    vu32 *lenReg;
+    vu32 *lenRegPtr;
 
     while (PI_STATUS_REG & 3) {}
-    PI_DRAM_ADDR_REG = osVirtualToPhysical(ramAddr);
-    PI_CART_ADDR_REG = (D_80000308 | cartAddr) & 0x1fffffff;
-    switch (direction) {
+    PI_DRAM_ADDR_REG = osVirtualToPhysical(ramBuf);
+    PI_CART_ADDR_REG = (D_80000308 | romOffset) & 0x1fffffff;
+    switch (dir) {
     case 0:
-        lenReg = (vu32 *)PI_WR_LEN_REG;
+        lenRegPtr = (vu32 *)PI_WR_LEN_REG;
         break;
     case 1:
-        lenReg = (vu32 *)PI_RD_LEN_REG;
+        lenRegPtr = (vu32 *)PI_RD_LEN_REG;
         break;
     default:
         return -1;
     }
-    *lenReg = length - 1;
+    *lenRegPtr = len - 1;
     return 0;
 }

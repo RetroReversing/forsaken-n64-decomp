@@ -158,7 +158,7 @@ typedef struct {
     s32 (*dma)(s32, u32, void *, u32);
     s32 (*edma)(OSPiHandle *, s32, u32, void *, u32);
 } OSDevMgr;
-extern OSPiHandle *D_80029C6C;
+extern OSPiHandle *gPiHandleList;
 extern u32 osPiGetStatus(void);
 extern s32 osPiGetDeviceType(void);
 extern s32 osPiWriteIo(u32, u32);
@@ -530,7 +530,7 @@ extern int __osAtomicDec(unsigned int *p);
 extern u32 func_8005EA40(u8 *buf, u32 size, u32 type);
 extern OSDevMgr D_800795C0;
 extern OSPiHandle *D_800795E0[];
-extern OSPiHandle D_800B7180;
+extern OSPiHandle gCartRomHandle;
 extern OSPiHandle D_801539E0;
 extern OSMesgQueue D_800E9770;
 extern u32 D_800795F0;
@@ -546,25 +546,25 @@ s32 func_80064C50(OSPiHandle *, u32 , u32);
 s32 func_80064B00(OSPiHandle *, u32 , u32 *);
 s32 func_8005B7B0(OSPiHandle *, s32 , u32 , void *, u32 );
 OSMesgQueue *func_80064AE0(void);
-OSPiHandle D_800B7180 __attribute__((aligned(0x8)));
-OSPiHandle* osCartRomInit(void) {
+OSPiHandle gCartRomHandle __attribute__((aligned(0x8)));
+/* Initializes the cart ROM PI handle (gCartRomHandle) from the ROM's timing word, once, and links it onto the PI handle list. */ OSPiHandle* osCartRomInit(void) {
     u32 domain = 0;
     u32 saveMask;
-    if (D_800B7180.baseAddress == ((u32)(0x10000000)|0xA0000000))
-        return &D_800B7180;
-    D_800B7180.type = 0;
-    D_800B7180.baseAddress = ((u32)(0x10000000)|0xA0000000);
+    if (gCartRomHandle.baseAddress == ((u32)(0x10000000)|0xA0000000))
+        return &gCartRomHandle;
+    gCartRomHandle.type = 0;
+    gCartRomHandle.baseAddress = ((u32)(0x10000000)|0xA0000000);
     osPiRawReadIo(0, &domain);
-    D_800B7180.latency = domain & 0xff;
-    D_800B7180.pulse = (domain >> 8) & 0xff;
-    D_800B7180.pageSize = (domain >> 0x10) & 0xf;
-    D_800B7180.relDuration = (domain >> 0x14) & 0xf;
-    D_800B7180.domain = 0;
-    D_800B7180.speed = 0;
-    bzero(&D_800B7180.transferInfo, sizeof(__OSTranxInfo));
+    gCartRomHandle.latency = domain & 0xff;
+    gCartRomHandle.pulse = (domain >> 8) & 0xff;
+    gCartRomHandle.pageSize = (domain >> 0x10) & 0xf;
+    gCartRomHandle.relDuration = (domain >> 0x14) & 0xf;
+    gCartRomHandle.domain = 0;
+    gCartRomHandle.speed = 0;
+    bzero(&gCartRomHandle.transferInfo, sizeof(__OSTranxInfo));
     saveMask = __osDisableInt();
-    D_800B7180.D_800B83A0 = D_80029C6C;
-    D_80029C6C = &D_800B7180;
+    gCartRomHandle.D_800B83A0 = gPiHandleList;
+    gPiHandleList = &gCartRomHandle;
     __osRestoreInt(saveMask);
-    return &D_800B7180;
+    return &gCartRomHandle;
 }

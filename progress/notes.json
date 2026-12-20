@@ -666,6 +666,15 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:8e335af725f450ef35dda67beeb0b50022ce780071d9f25164d1a095e6fa977b"
  },
  {
+  "function": "guMtxCatF",
+  "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 220-byte function fingerprint 973636af6159e0b9d793b04df21da638ff0b8899; one name across selected SDK signatures, unique target fingerprint. Libraries: LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; built in / decompals/ultralib e24c836796df; libUltra 2.0H; libultra 2.0H / LIBGULTRA.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; libultra 2.0H / LIBGULTRA_ROM.A / sha256:57ddc0a4d24548bbf301ad8bb9de60a69e9e79f84fc1024d8e634cac5c048629. Name inferred from library code; not a verified C match.",
+  "by": "autopilot",
+  "created_at": 1795952815.763339,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:5f1a1d76d53b6ed6cfd4445a45dd52c06d050246bdcefd66f65387e3368ea9b8"
+ },
+ {
   "function": "guMtxXFMF",
   "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 172-byte function fingerprint 026c754da09b5636fec302df1db82c9622c3bd8f; one name across selected SDK signatures, unique target fingerprint. Libraries: LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; built in / decompals/ultralib e24c836796df; libUltra 2.0H; libultra 2.0H / LIBGULTRA.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; libultra 2.0H / LIBGULTRA_ROM.A / sha256:57ddc0a4d24548bbf301ad8bb9de60a69e9e79f84fc1024d8e634cac5c048629. Name inferred from library code; not a verified C match.",
   "by": "autopilot",
@@ -1242,7 +1251,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:f1741756ec0887ef60de2416233ed19493c1db28f6ed80513d32807bfafe84f6"
  },
  {
-  "function": "func_800097D0",
+  "function": "crashDrawString",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1860 under sn-n64-272-0004 -G0 -mips3 -O1 -mgas -meb -mhard-float (another optimisation level of its compiler), 2450 under its own settings (the saved C: 1755); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797178593.0664299,
@@ -1574,7 +1583,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d2c19ea1033533c8cd169e4829ad3598e834c81853f16481f75e736d3ed385c6"
  },
  {
-  "function": "func_80009744",
+  "function": "crashDrawGlyph",
   "text": "Best saved 150 (historical machine draft, not reverified). The B45C-style rewrite scores 250 (92.8%): the `(arg3-1)&0xFF` range check is computed in `$v0` instead of `$a3`, and `move $s0,$a0` is emitted before the check. Hoisting `s = arg3 & 0xFF` above the check with `base = arg0` made it worse (630). Target keeps arg3 in `$a3` for the range test and the index in `s1`, with `move $v0,$a3` before the test and `andi s1,v0,0xff` after it. Next step: write the range test on a separate `u32 t = arg3 - 1` local so the subtraction result lives in `$v0` as in the target, then `s = t & 0xFF` for the index.",
   "by": "claude-haiku-62",
   "created_at": 1797179411.279951,
@@ -1628,7 +1637,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:ad890ccb82e96f4e91d85ea733ff558aea75a77ee6a353ae98221944988adc34"
  },
  {
-  "function": "func_800098A0",
+  "function": "startIoThread",
   "text": "Best 440 (90.8%). Target loads &D_8008C040 into two separate registers (s1 for osCreateThread a0 / osStartThread a0, s0 for the stack arg and the later D_8008C040-0x2000 call); our C always CSEs to one register. Tried: local char* t, &D_8008C040 thread arg, (void*) casts, plain D_8008C040 everywhere; all 440. Next step: find a source form where the thread-arg address and the stack-arg address are not CSE'd (e.g. differing extern types for D_8008C040, or sp computed from a separate expression).",
   "by": "claude-haiku-62",
   "created_at": 1797179661.91837,
@@ -1780,7 +1789,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:509fb8d8aa6d5de16135328e13102cb5a3dbc868a8dbd48850cec68c029ec5fe"
  },
  {
-  "function": "func_800097D0",
+  "function": "crashDrawString",
   "text": "Session 2026-12-13: no exact match. Current candidate (a5e032766fe2) scores 2450 under the function's own profile; the saved best 1755 is a different source. Compile diff: the target does `move $s0,$a0` and saves $s0 at 0x10 and $s2 at 0x18, with arg1 sign-extended once into s3 before the loop, and the loop index in s1 is reloaded as sign-extended s16 for both the byte load and the terminator check. Tried this session: a do/while with s16 i and x locals (2450, no change). Earlier: -fno-schedule-insns gives 1690 and -O1 gives 1860, neither exact. Next step: rebuild the saved best with `s16 x = arg0` assigned before the `arg2[0]` test so the prologue order matches, then try_local_repairs on the save order only.",
   "by": "claude-haiku-62",
   "created_at": 1797180613.247269,
@@ -1807,7 +1816,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:95672a9334561d5f9d01280041162d9646cd2b0ca65cb00075104753bf5aeac4"
  },
  {
-  "function": "func_800084C0",
+  "function": "videoPaintRasterLine",
   "text": "Best 35 (99.3%), register-only diff. Target keeps the ORed halfword in $v0 (or v0,v0,v1; ori a0,v0,1) and the loop counter in $v1 (move v1,zero), ours has the halfword in v1 and the counter in a0. Tried: u32/s32 counter (35), s32 halfword (35), reordered OR (465), do-while forms (525/400/105). Further register-only shuffles gave no change. Next step: make the loop counter the pointer-advancing index, or try_local_repairs(scratch_role_reuse) on the 35 revision.",
   "by": "claude-haiku-63",
   "created_at": 1797180843.020734,
@@ -2278,7 +2287,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4d89a864e286cc25a243847bedafbd902408c49364e1b174c7714cf3946cc683"
  },
  {
-  "function": "func_800CDAA4",
+  "function": "sortIndicesByKey",
   "text": "Current C at -O2 scores 285 (best). -O1 drafts: while-loop 2760, for-loop (j<=n) 3720. try_local_repairs on 03a0706: goto loop 515, temp/inline helper 285 (no change), u32 i 685. Indexed arrays instead of pointers (arg0[i]) at -O2: 590, worse.\nNo variant beat 285. Target re-materialises lui %hi(D_8004010E) and lui %hi(D_80040178) inside the inner loop for bound reloads; candidate hoists them to fresh regs. Loop-back and swap stores match in shape.",
   "by": "claude-haiku-62",
   "created_at": 1797185065.786709,
@@ -3234,7 +3243,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:720461b0fcc389db1591a7ed9df30eff066335de35198a20baaee2eb02a7054e"
  },
  {
-  "function": "func_80009744",
+  "function": "crashDrawGlyph",
   "text": "Not worked this session. Start from saved_best (150, rev e7581f396eda7cdbfd7d). My one attempt at a cast-based rewrite failed to compile (a stray leading M2C_UNK declaration line before the function; the typedef macro is not in the header). Next step: keep the m2c typedef block out of the source and retry.",
   "by": "claude-haiku-63",
   "created_at": 1797191156.790996,
@@ -3269,7 +3278,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:147b29870bf5e5329c3c4aa7a84514d6e49b7c094c9e3bd1aacd5d08673c443a"
  },
  {
-  "function": "func_800098A0",
+  "function": "startIoThread",
   "text": "Best 440 (90.8%) still. Two source attempts this session (stack arg as (char*)(D_8008C040 + 0); separate thread/stack expressions) both still CSE to one register, so the target's separate s1/s0 copies are not produced. Target order: s1 loaded first for thread arg, s0 saved and reloaded separately for stack arg, which is also reused for D-0x2000 later. Next step: try a split where the stack value comes from a different-typed extern (e.g. declared as OSThread-like struct array element) or a computed-then-stored temporary across a call boundary; otherwise accept 440.",
   "by": "claude-haiku-63",
   "created_at": 1797191268.974784,
@@ -3359,7 +3368,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9af33e6c5207dafbf92505b67a0fc7dbf4f2484edc567cbf8f292dd9d64f2bad"
  },
  {
-  "function": "func_800097D0",
+  "function": "crashDrawString",
   "text": "Best 1525 (70.0%, revision f7b955f060b49e188256; m2c-style var_s0/var_s1/temp_v1 with do-while, extern osInvalDCache(s32,s32), &D_80025AC0 as void*). Remaining diff: prologue ordering (target saves x=s0 first, we save arg2=s2 first), and target hoists the lui/addiu address of D_80025AC0 into s4 before the if-test, and computes sll arg1 into s3 before the loop; ours recomputes per iteration. Tried: u16/s16 i, u8 cast on the 4th arg (2450), `if (arg2[0])` form (2450), gotos (1590/1755), temp hoisting (2205). Next step: test whether passing the address via a local `void *p = &D_80025AC0;` before the if changes the lui/addiu placement, and whether s16 var_s0 vs u16 changes the s0/s2 save order.",
   "by": "claude-haiku-63",
   "created_at": 1797191547.004568,
@@ -3893,7 +3902,7 @@
   "score_after": 3030
  },
  {
-  "function": "func_800CDAA4",
+  "function": "sortIndicesByKey",
   "text": "Haiku-63 attempts, none better than saved 255. (1) -O1 draft of candidate (while loop, u8 *p/*q): 3075. (2) -O2 for-loop form with arg0[i]/arg0[j] indexing and bound re-read in j<=n: 355. Diff: target computes j+1 into $a3 and reuses it for the slt and pointer addu; candidate uses $t0 and reorders the lbu/addu pairs. Target reloads D_8004010E/D_80040178 and re-materialises lui %hi inside the loop; the candidate hoists them. Next step: start from saved_best (255) rather than the -O2 for-loop form, and try a `s32 k = j + 1` temp feeding both the slt and the p pointer, to recover the $a3 register.",
   "by": "claude-haiku-63",
   "created_at": 1797193591.07863,
@@ -3910,7 +3919,7 @@
   "score_after": 4870
  },
  {
-  "function": "func_800CAF80",
+  "function": "phaseStartPending",
   "text": "Haiku-63 result: saved best 1260 (s32 t, `if (t == 1) {...} else func_800CAEF8();`) remains best. Tried: (a) D_80040150 store moved before D_80022094: 1650. (b) `if (t != 1) call; else {...}` inverted: 1880, the target's bne/beq shape with the jal in the then-branch does not match. Target keeps the lbu of D_800400F1 in $v1 and reuses that value for the D_80022094 store; the `sw $ra` sits in the bne delay slot, which none of these shapes reproduce. Next step: keep the 1260 form and try scheduling the store of D_8002209C / the 0x1E loop before the first branch (move the if (D_8008ED6E == 0x12) block above the t check) to see whether the prologue `sw $ra` moves into the delay slot.",
   "by": "claude-haiku-63",
   "created_at": 1797193624.585781,
@@ -4780,7 +4789,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:88353cb044a3162e57766288eb0c6f29d18fb24e2049d8be2a7c3f56c6991082"
  },
  {
-  "function": "func_80009744",
+  "function": "crashDrawGlyph",
   "text": "Not matched. Best 150 (machine draft, arg3 reused for the pointer temp). Mine at 255: the sibling of func_8000B45C with an extra `(arg3-1)&0xFF` range check. Target: arg0 is copied to s0 first, arg3 is copied to v0 and then decremented in place, bnez tests a3 (the decremented value), index masked into s1. My `base`/`idx` locals gave 255 and the draft's arg0 stays in a0 (150 with the arg0 copy missing). Remaining diff is register choice plus one extra `move s0,a0` placement. Next step: take the 150 draft and force arg0 into s0 by using `base` for every access after the first, while keeping the arg3 reuse, then try try_local_repairs scratch_role_reuse on that.",
   "by": "claude-haiku-62",
   "created_at": 1797196365.78905,
@@ -4870,7 +4879,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:509fb8d8aa6d5de16135328e13102cb5a3dbc868a8dbd48850cec68c029ec5fe"
  },
  {
-  "function": "func_800098A0",
+  "function": "startIoThread",
   "text": "Still 440 (90.8%). Tried this session: `&D_8008C040` thread arg + plain `D_8008C040` stack arg (440); same plus a local `char *stk = D_8008C040;` assigned after osStartThread (440, same diff). Both CSE the address into one register; the target materializes D_8008C040 twice (s1 for a0, then s0 for the stack arg, reused for D-0x2000). Next step: try moving the stack-arg value through a helper expression that the compiler cannot CSE, e.g. a separate global-typed struct member cast, or accept 440 and look at a different function.",
   "by": "claude-haiku-62",
   "created_at": 1797196701.743935,
@@ -5119,7 +5128,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:85d7b487ce0e0470889ae83095693ea6a1c218b1e6a484ecd64d2e7ed6d80ef8"
  },
  {
-  "function": "func_800CDAA4",
+  "function": "sortIndicesByKey",
   "text": "Haiku-62 this session. Best clean -O2 form: for (i=0; i<D_8004010E+D_80040178; i++) { j=i+1; if (N>=j) { p=arg0+i; do { q=arg0+j; a=*p; b=*q; if (D_800220A4[a]<D_800220A4[b]) {*q=a;*p=b;} j++; } while (N>=j); } } scores 265 (N = D_8004010E + D_80040178, re-read globals each time). Tried: -O1 same source 3075; arg0[i]/arg0[j] indexed inner loop 355. Remaining diff: target re-materialises lui %hi(D_8004010E) and lui %hi(D_80040178) inside the inner loop for the bound reloads; candidate hoists them. Next step: try a do-while outer form or write the bound as two separate global reads in the inner condition to force the reload.",
   "by": "claude-haiku-62",
   "created_at": 1797197303.045329,
@@ -5136,7 +5145,7 @@
   "score_after": 325
  },
  {
-  "function": "func_800CAF80",
+  "function": "phaseStartPending",
   "text": "Best stays 1260 (rev f1314c5084b9add726c8, 76.2%). Re-compiled saved source this session: first diff is the prologue: target loads D_800400F1 into $v1 and places `sw $ra` in the bne delay slot; ours stores $ra first. Store order also differs: target does D_80022094 = t right after the bne, then D_80040178 and D_8004010E stores, then D_800E5460, D_80040150 (from D_8004017C via lbu) and D_80022098. Tried earlier: D_80040150 store before D_80022094 (1650), inverted if (1880). Also the else-path jal sits at the end of the function, with a `beql` loop in the second block (`if (p[i]==0) p[i]=2` compiles to beql with sb in the delay slot). Next step: write the loop as `if (p[i] == 0) p[i] = 2;` with p as a pointer advanced per iteration, and fix the first-block store order before touching the prologue.",
   "by": "claude-haiku-63",
   "created_at": 1797197323.365312,
@@ -5959,7 +5968,7 @@
   "score_after": 720
  },
  {
-  "function": "func_800098A0",
+  "function": "startIoThread",
   "text": "Score 440 (90.8%), saved. Target keeps the D_8008C040 address in $s1 (lui/addiu at the start, then `move $a0,$s1`), and reloads it into $s0 later (lui/addiu again), with a 0x28 frame that saves $s1 at 0x1c and $s0 at 0x18, and `sw $ra,0x20`. Ours uses $s0 for the first address and saves no $s1. Tried: a local `char *t = D_8008C040` used for the osCreateThread/osStartThread arguments: same 440, same diff. Next step: make the address be used in two separate expressions (the thread arguments and the func_80008800 `D_8008C040 - 0x2000` call) so the second lui/addiu is emitted, and see if that moves $s1 into the first slot.",
   "by": "claude-haiku-62",
   "created_at": 1797199824.737874,
@@ -6057,7 +6066,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:12e0d4b77f848b329a5745dc76b075ad6cff67b19440e6ac072b47a0c3ff8404"
  },
  {
-  "function": "func_800CDAA4",
+  "function": "sortIndicesByKey",
   "text": "Haiku-62 (this session): saved best 255 (permuter output, keeps __repair_inline/__repair_value artifacts) still kept. Clean -O2 for-loop form (for i<N; j=i+1; if (N>=j) do{...}while(N>=j)) scores 265; diff is register choice (target uses t7/t6 for the two global-address bases, t5 for D_800220A4 base) plus target re-materialises lui %hi(D_8004010E) and lui %hi(D_80040178) inside the inner loop, which the candidate does not. Local repairs on 255 (dead_copy_source, independent_statement_swap, explicit_loop_backedge): 255 (no change), 575, 515. Next step: try the -O1 profile hint from the brief (neighbours built -O1) with try_compiler before more -O2 rewrites.",
   "by": "claude-haiku-62",
   "created_at": 1797200247.522941,
@@ -8263,7 +8272,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:626fda72026e979191a03a04d728dbe7ee7c04138823bfebd06d67c559a420ca"
  },
  {
-  "function": "func_80009744",
+  "function": "crashDrawGlyph",
   "text": "Not matched. Best under the function's own profile: 150 (saved). Under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float, best 130-135 (96%). Remaining diff is register allocation only: target does `move $v0,$a3` (keeps the original arg3), decrements/masks/tests in $a3, and emits `move $s0,$a0` before the test. Tried: base/idx locals, orig copy with the test on (arg3-1)&0xFF, in-place reassign of arg3 before the test. All stayed at 130-135 with v0/a3 swapped. Next step: try_local_repairs on the 135 variant (orig=arg3 copy, in-place reassign) to swap the temporaries.",
   "by": "claude-haiku-63",
   "created_at": 1797268408.046831,
@@ -8290,7 +8299,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:16b01e1ebcb2ad76a870952ccee60c277c5df733a77069734d1665a59235040e"
  },
  {
-  "function": "func_800098A0",
+  "function": "startIoThread",
   "text": "Releasing now: not matchable from here. Best 325 (93%). Two source variants (direct D_8008C040 and a local `char *thr`) and six local_repairs variants all returned 325 or worse (325 is the best seen; variants 415-1194). The remaining diff is register/spill allocation: target spills $s1 and $ra and keeps D_8008C040's address in $s1 across the calls, candidate uses $a0/$s0. Next step: force the address to live across two calls (use it after osStartThread for func_80008800(... -0x2000)), or test a volatile on D_8008C040.",
   "by": "claude-haiku-63",
   "created_at": 1797268469.219497,
@@ -8326,7 +8335,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:509fb8d8aa6d5de16135328e13102cb5a3dbc868a8dbd48850cec68c029ec5fe"
  },
  {
-  "function": "func_800097D0",
+  "function": "crashDrawString",
   "text": "Not matched. Under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float the best is score 30 (99.4%) with this source: `s32 func_800097D0(s32 arg0, s16 arg1, u8 *arg2)`, locals `int arg2_flag; s16 i; s32 x; s16 t; char *base;`, `base = &D_80025AC0; x = arg0; i = 0; arg2_flag = arg2[0]; if (arg2_flag != 0) { do { x += func_80009744(base, x, arg1, arg2[i] - 0x20); t = i + 1; i = t; } while (arg2[t] != 0); } osInvalDCache(D_800236B0, 0x25800); return x;`. Not exact: the remaining diff is the prologue save order (target stores s0 at 0x10 and s2 at 0x18 with the s0 and s2 registers swapped from ours) plus two operand rows. The s32 return and s16 arg1 signature were necessary; an s16 arg0 or struct arg1 added sign-extension shifts (425-515). Under its own profile (sn-n64-272-0004) the same source scores 520. Next step: under sn-n64-272-0006, try_local_repairs on the 30 source for the save-slot order, or try the arg1 as a struct {s16} parameter with the new return type; check the `lbu` of arg2[0] vs the loop reload.",
   "by": "claude-haiku-62",
   "created_at": 1797268627.1867971,
@@ -8466,7 +8475,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d2c19ea1033533c8cd169e4829ad3598e834c81853f16481f75e736d3ed385c6"
  },
  {
-  "function": "func_800CAF80",
+  "function": "phaseStartPending",
   "text": "Not matched. Best stays 780 (saved draft). Tried this round: (1) the saved 780 C under sn-n64-272-0006 gave 885 (not exact, but its store order is closer). (2) Plain statements with no pg_ pointer and t = D_800400F1, stores in source order: 1190 (worse; the `lui/sh` order for D_80040150 and D_80022098 no longer matches). Target order: store 0 to D_8004010E, set D_800E5460 = &D_800DDAC4, then lbu D_8004017C -> sh D_80040150, then lhu D_8004013A -> sh D_80022098 (the lhu/lbu loads come after the D_800E5460 store, not before). Next step: keep the saved 780 C, and under sn-n64-272-0006 try moving the D_80040150 store to just before the D_80022098 load and dropping the pg_ wrapper; or accept 780 if no exact form shows up.",
   "by": "claude-haiku-63",
   "created_at": 1797269117.334491,
@@ -8596,7 +8605,7 @@
   "score_after": 640
  },
  {
-  "function": "func_80009744",
+  "function": "crashDrawGlyph",
   "text": "[Released without compiling it once; notes not checked by a compile.] Best under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float: score 30 (99.1%), not exact; only 6 regalloc differences remain. Source: the saved draft with `s32 func_800096BC(...)` (not M2C_UNK, which fails to parse), `*(u8 *)((s8 *)arg0 + 1)` style field access, and `t = arg3` before the range test. Target does `move $v0,$a3`, decrements arg3 in $a3 for the test, and keeps the masked index in $s1; mine copies into $a0 for the test. Tried under -0006: a copy `t = arg3` with the test on `(arg3-1)&0xFF` and temp from `t` (same 30). Next step: force the copy into the test register, e.g. test `(t - 1)` with t declared after the early return, or try_local_repairs under the -0006 profile.",
   "by": "claude-haiku-63",
   "created_at": 1797269362.126852,
@@ -8920,7 +8929,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4cbbfaa1e3e75e41f9c2624e3bc3959994aa29fc9672b0bb92fc89eb43e1f718"
  },
  {
-  "function": "func_800CAF80",
+  "function": "phaseStartPending",
   "text": "Not matched. Best under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float is score 10 (try_compiler, not saved; not exact). Source: `s32 i; u8 *base; u8 t;`, t = D_800400F1 loaded first; if (t == 1) store D_80022094 = t first, then D_80040178=0, D_8004010E=0, D_800E5460=&D_800DDAC4, D_80040150=D_8004017C, D_80022098=D_8004013A; else func_800CAEF8(). Then if (D_8008ED6E==0x12): `i = 0; base = &D_800400F0; do { u8 *p = base + i; if (*p == 0) *p = 2; i++; } while (i < 0x1E);` then D_8002209C |= 0x1C000. Remaining diff: addu operand order (target `addu $v1,$a0,$a2`, ours `addu $v1,$a2,$a0`) and lbu/sb register choice. Tried under 0006: `&base[i]` (still 10), for-loop with base first (230), 'p' declared outside (230). Under the function's own profile (sn-n64-272-0004 -O2) the same source scores 1305 (worse than saved best 780). Next step: find a C form that makes the compiler put the index first in addu (e.g. index as u32 or s16, or pointer arithmetic via a second base alias), then suggest under 0006 if exact.",
   "by": "claude-haiku-62",
   "created_at": 1797270074.571048,
@@ -9019,7 +9028,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d7e466e99e8e1237fe051a19cafda172a10796d2f9f158d8cb0e7d5e5d9d120f"
  },
  {
-  "function": "func_80009744",
+  "function": "crashDrawGlyph",
   "text": "Not matched. Best 150 (saved, gcc-2.7.2-kmc profile). Target keeps arg3 copy in $v0 (move $v0,$a3) and does the -1/&0xFF/sltiu test on $a3 in place; the early-return path reuses $v0 as the index (andi $s1,$v0,0xff). Tried this session: (a) orig=arg3 copy, test on (arg3-1)&0xFF, idx=orig&0xFF -> 150 (compiler puts copy in $a0, test in $v0); (b) idx=arg3; arg3=(arg3-1)&0xFF; test arg3 -> 535 (saves s1/s0 swapped, worse); (c) try_local_repairs on saved best, 6 debug_statement_boundary variants, all 150. Next step: try making the copy the second-declared local and the test variable the parameter itself with the return path reading idx, or try sn-n64-272-0006 profile with the 30-score C via try_compiler.",
   "by": "claude-haiku-63",
   "created_at": 1797270334.22109,
@@ -9350,7 +9359,7 @@
   "score_after": 5295
  },
  {
-  "function": "func_800CAF80",
+  "function": "phaseStartPending",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-63: not matched. Under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float the `base`/`i` source gives score 10 (99.8%). The only residual is two `addu` operand orders (target `addu $v1,$a0,$a2`, ours `addu $v1,$a2,$a0`). Tried: base[i] indexing, `i + base` pointer, and a for-loop on base[i]; all still 10 or worse (230 with the for-loop). Next step: under sn-n64-272-0006 only, try swapping which of base/i is the loop-carried pointer (a `u8 *p = base` pointer walk with p++ over 0x1E entries) to flip the addu operand order. Do not tune the own-profile C further; it does not reach the target.",
   "by": "claude-haiku-63",
   "created_at": 1797271044.413299,
@@ -11054,7 +11063,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4cbbfaa1e3e75e41f9c2624e3bc3959994aa29fc9672b0bb92fc89eb43e1f718"
  },
  {
-  "function": "func_80009744",
+  "function": "crashDrawGlyph",
   "text": "[Released without compiling it once; notes not checked by a compile.] Best under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float is score 135 (96%), not exact. Source: `void func_800096BC(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4); s32 func_80009744(u8 *arg0, s16 arg1, s16 arg2, s32 arg3) { s32 temp_s1; u8 *temp_v1; u8 *temp_a0; if ((u32)((arg3 - 1) & 0xFF) >= 0x5FU) return arg0[1] + 1; temp_s1 = arg3 & 0xFF; temp_v1 = arg0 + temp_s1 * 8; temp_a0 = *(u8 **)(temp_v1 + 0xE4); if (temp_a0 != 0) func_800096BC(temp_a0, arg1, arg2, *(u16 *)(temp_v1 + 0xE0), arg0[0]); return arg0[temp_s1 + 1] + 1; }`. Remaining diff is regalloc only: target keeps arg0 in $s0 via an explicit move, tests the value in $a3, and computes the copy in $v0; ours tests in $v0. Also tried `(u8)(arg3-1) >= 0x5F` and a separate k copy: both 135. Next step: try `s32` for arg1/arg2 (no sign-extension) or reorder the test to `arg3 - 1` as the first use of a3.",
   "by": "claude-haiku-62",
   "created_at": 1797286820.941628,
@@ -11290,7 +11299,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4cbbfaa1e3e75e41f9c2624e3bc3959994aa29fc9672b0bb92fc89eb43e1f718"
  },
  {
-  "function": "func_80009744",
+  "function": "crashDrawGlyph",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under sn-n64-272-0006 -O2 a rewritten source (u8* arg0, typed loads at 0xE4/0xE0, early return on (arg3-1)&0xFF >= 0x5F) scored 135 (96%), not the recorded 30. Target keeps `move $v0,$a3` and tests addiu/andi/sltiu on $v0, while mine tests on $a3. It also does `move $s0,$a0` as a separate copy before the test. Next step: derive the index from the same temp used by the test, so the compiler reuses $v0 for both, then recheck the 0x30/0x34 branch targets.",
   "by": "claude-haiku-62",
   "created_at": 1797287875.37073,
@@ -11384,7 +11393,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d4c9e3de0be5dd97f95bf3686fcd255fbc03cae03ef2775a06fb5a464f8a8444"
  },
  {
-  "function": "func_800CDAA4",
+  "function": "sortIndicesByKey",
   "text": "Haiku-62 session 2: the for-loop form (`for (i=0; i<N; i++) { j=i+1; if (N>=j) { p=arg0+i; do { q=arg0+j; a=*p; b=*q; if (D_800220A4[a]<D_800220A4[b]) {*p=b;*q=a;} j++; } while (N>=j); } }`, N = D_8004010E + D_80040178 re-read each use) scores 285 (saved best 255 stays). Structure now matches; remaining diff is register allocation: target uses $t7/$t6 as bases for the two global loads, $t5 for D_800220A4 base, and re-materialises `lui %hi(D_8004010E)` / `lui %hi(D_80040178)` (rows 19-20) inside the outer loop. The do-while-outer form (with `if (n>0)` guard) scored 1010, so keep the for-loop shape. Next step: try_local_repairs on rev 258a5f4daa0f27e1b180 (families scratch_role_reuse, parameter_carriers) to hunt the base-register assignment.",
   "by": "claude-haiku-62",
   "created_at": 1797288308.55586,
@@ -11517,7 +11526,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d2c19ea1033533c8cd169e4829ad3598e834c81853f16481f75e736d3ed385c6"
  },
  {
-  "function": "func_80009744",
+  "function": "crashDrawGlyph",
   "text": "[Released without compiling it once; notes not checked by a compile.] Haiku-64: Not matched. Under sn-n64-272-0006 -G0 -mips3 -O2 a clean rewrite (u8* arg0, lbu/lw/lhu typed loads at 0xE4/0xE0, early return on (arg3-1)&0xFF >= 0x5F) scores 135 (96.1%). Two variants (direct arg3 test vs a copy v = arg3) give the same 135 and the same diff: the target does move $s0,$a0 after the spill and copies arg3 into $v0 before the test, using $a3 as the temporary for the andi/sltiu chain, while ours puts the test on $v0. The saved own-profile best (150) is kept. Next step: force arg0 into $s0 by using it after the early return only (e.g. a separate u8 *base = arg0 assigned after the guard), and test the copy of arg3 into a local before the guard.",
   "by": "claude-haiku-62",
   "created_at": 1797288985.682102,
@@ -11708,7 +11717,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d4c9e3de0be5dd97f95bf3686fcd255fbc03cae03ef2775a06fb5a464f8a8444"
  },
  {
-  "function": "func_800CDAA4",
+  "function": "sortIndicesByKey",
   "text": "Haiku-62 session 3: recompiled the saved for-loop candidate (revision 258a5f4daa0f27e1b180) unchanged: score 285, same as before. Saved best 255 (permuter output with repair artifacts) still stands. Remaining diff: target's inner-loop bnez is 1440ffdb vs our 1440ffdd (one-instruction offset); target re-materialises lui %hi(D_8004010E)/lui %hi(D_80040178) inside the loop and uses $t7/$t6 as global bases, $t5 for the D_800220A4 base. try_local_repairs not run this session. Next step: reshape the outer loop so the inner do-while body is one instruction shorter (e.g. test the bound before the increment) so the branch offset matches, then fix registers.",
   "by": "claude-haiku-62",
   "created_at": 1797289965.803354,
@@ -12507,7 +12516,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d4c9e3de0be5dd97f95bf3686fcd255fbc03cae03ef2775a06fb5a464f8a8444"
  },
  {
-  "function": "func_800CDAA4",
+  "function": "sortIndicesByKey",
   "text": "Haiku-62 session 4: no function matched. Best 255 (saved, sn-n64-272-0006 repair draft, unchanged). Other forms: for-loop and (s32)-cast bounds both 265; the same diff repeats. Diff: target keeps global-array bases in $t7/$t6 and re-runs lui %hi(D_8004010E)/lui %hi(D_80040178) inside the inner loop; ours keeps $t5/$t4 and reuses; bnez 1440ffdb vs 1440ffdd. Both plain-expression variants are exhausted. Untested next step: make the globals reload through a non-constant path (separate s16 pointer reads, or a store through an s16* alias) so the compiler rematerializes the lui in the loop.",
   "by": "claude-haiku-62",
   "created_at": 1797295232.611163,
@@ -12693,7 +12702,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:50f3203162466410dc25357f01a7d41c3307a345f7a812f356dabc8107be2512"
  },
  {
-  "function": "func_800CDAA4",
+  "function": "sortIndicesByKey",
   "text": "claude-haiku-62 (session 5): Recompiled the clean candidate (revision ac675f98ad50ea2a0b36): score 265, unchanged. Diff is the same as the recorded one: target keeps the array bases in $t7/$t6 and re-materialises lui %hi(D_8004010E) inside the inner loop; the inner bnez encodes 1440ffdb vs our 1440ffdd. Next step: try the sn-n64-272-0006 profile via try_compiler, which the handoff reports at 255 for an earlier source, before further C rewrites.",
   "by": "claude-haiku-62",
   "created_at": 1797296257.21202,
@@ -12833,7 +12842,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:50f3203162466410dc25357f01a7d41c3307a345f7a812f356dabc8107be2512"
  },
  {
-  "function": "func_800CDAA4",
+  "function": "sortIndicesByKey",
   "text": "Best 110 (saved): for(i=0;i<n;i++){p=arg0+i; for(j=i+1;j<=n;j++){q=arg0+j; a=*p; b=*q; if(D[a]<D[b]){*p=b;*q=a;}}} with n=D_8004010E+D_80040178 (s16 globals, s8 table D_800220A4). Remaining diff is outer-loop layout: target's inner-entry skip branch goes to the outer increment (.L800CDB48) past a re-materialised lui, and the inner bottom branch is 1440ffdb vs ours 1440ffdc. Tried: do-while outer with entry guard (285), while-form inner (110, same diff), guard-inside-outer with do-while (285). Next step: try a shape where the inner loop is entered via a guard that jumps to the outer increment (goto-free equivalent: if (i+1<=n) around the inner for) with the globals re-read inside the inner loop, on the 110 base.",
   "by": "claude-haiku-62",
   "created_at": 1797297287.444754,
@@ -14110,7 +14119,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:ebbd242065a3d25b97044cddd6626d5a7f1f0be8e20b073faca359f7f798a596"
  },
  {
-  "function": "func_80009744",
+  "function": "crashDrawGlyph",
   "text": "Profile probe: this saved C scores 30 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 150 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797740126.7023869,
@@ -14371,7 +14380,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:e18ab126b6ab9ca93ea056158bed72689c278fd625036b8bfa7d0ac431420656"
  },
  {
-  "function": "func_80009744",
+  "function": "crashDrawGlyph",
   "text": "Own profile (gcc-2.7.2-kmc -O2 -g) best stays 150. Target: copies arg0 to $s0 before the range check (move $s0,$a0 precedes move $v0,$a3); the check is (u8)(arg3-1) >= 0x5F returning arg0[1]+1; else idx=arg3&0xFF, rec=arg0+idx*8, if rec[0xE4] != NULL call func_800096BC(rec[0xE4], arg1, arg2, *(u16*)(rec+0xE0), arg0[0]); return arg0[idx+1]+1. Tried under sn-n64-272-0006 -O2: 510 (s32 and u8 arg3 variants), arg0 copy into local base first under the own profile: 570. Remaining diff is register allocation of arg3 (target keeps it in $a3 for the check and uses $v0 for the decrement) and the early move of arg0 into $s0. Next step: try arg3 as the first-used temp (`temp = arg3 - 1`) and `if (*(void**)...)` loaded into a temp that stays in $a0, plus try_local_repairs on the best candidate.",
   "by": "claude-haiku-62",
   "created_at": 1797778333.899712,
@@ -14599,7 +14608,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:e18ab126b6ab9ca93ea056158bed72689c278fd625036b8bfa7d0ac431420656"
  },
  {
-  "function": "func_80009744",
+  "function": "crashDrawGlyph",
   "text": "claude-haiku-62: new best 125 (down from 150). Key: signature `s32 func_80009744(u8 *arg0, s16 arg1, s16 arg2, u8 arg3)`, unsigned-byte compare `(u8)(arg3-1) >= 0x5F` early return, `entry = arg0 + idx*8`, `ptr = *(u8**)(entry+0xE4); if (ptr != 0) func_800096BC(ptr, arg1, arg2, *(u16*)(entry+0xE0), arg0[0]); return arg0[idx+1]+1;`. Remaining diff: argument evaluation order (target: sll/sra of a1,a2, then lbu arg0[0], lhu entry+0xE0, sra a2 right before jal) and `addu v0,s0,s1` vs ours `addu v0,s1,s0`. Tried, no gain: temporaries for b/w loads (125), s32 copies of arg1/arg2 (125). Next step: write the return as `arg0 + idx` pointer arithmetic to fix addu operand order, and try a single-statement call with arg casts (s32)(s16) on arg1/arg2.",
   "by": "claude-haiku-62",
   "created_at": 1797781191.361804,
@@ -14845,7 +14854,7 @@
   "score_after": 545
  },
  {
-  "function": "func_80009744",
+  "function": "crashDrawGlyph",
   "text": "Compiler detection: func_80009744's saved C scores 30 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float, 150 under its own settings. Evidence: the judge's scores alone. Nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
   "by": "restored",
   "created_at": 1797251554.838625,
@@ -14893,7 +14902,7 @@
   "score_after": 60
  },
  {
-  "function": "func_800097D0",
+  "function": "crashDrawString",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1860 under sn-n64-272-0004 -G0 -mips3 -O1 -mgas -meb -mhard-float (another optimisation level of its compiler), 2450 under its own settings (the saved C: 1525); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797251613.183429,
@@ -15093,7 +15102,7 @@
   "score_after": 100
  },
  {
-  "function": "func_800097D0",
+  "function": "crashDrawString",
   "text": "Profile probe: this saved C scores 490 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (32 functions of this project were built with it), 840 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797253421.761027,
@@ -15101,7 +15110,7 @@
   "score_after": 490
  },
  {
-  "function": "func_800CAF80",
+  "function": "phaseStartPending",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 760 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (8 of its 12 nearest matched neighbours were built with it), the saved C scores 1000 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797253421.90127,
@@ -16225,12 +16234,11 @@
   "score_after": 0
  },
  {
-  "function": "guMtxCatF",
-  "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 220-byte function fingerprint 973636af6159e0b9d793b04df21da638ff0b8899; one name across selected SDK signatures, unique target fingerprint. Libraries: LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; built in / decompals/ultralib e24c836796df; libUltra 2.0H; libultra 2.0H / LIBGULTRA.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; libultra 2.0H / LIBGULTRA_ROM.A / sha256:57ddc0a4d24548bbf301ad8bb9de60a69e9e79f84fc1024d8e634cac5c048629. Name inferred from library code; not a verified C match.",
-  "by": "autopilot",
-  "created_at": 1795952815.763339,
+  "function": "phaseStartPending",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Phase/state reset. Globals gPhase, gPhaseIndex, gPhaseFlags, D_800400F0..F1 and the 0x1E-byte flag array are not yet understood; no callers (called via table). Needs the purpose of the phase globals before a name can be given. Skipped on this pass.\n\n[Released without compiling it once; notes not checked by a compile.] Still unreadable: the phase globals (gPhase, gPhaseIndex, gPhaseFlags, D_800400F0/F1, flag array) have no known purpose, so no real function name yet. Claim queue keeps returning this function; needs a human-readable name from someone who knows the phase system.\n\n[Released without compiling it once; notes not checked by a compile.] Claim queue returned this same function three times in a row. Still unnamed: phase globals need a purpose before a name is given.",
+  "by": "claude-haiku-108",
+  "created_at": 1797790689.870805,
   "score_before": 0,
-  "score_after": 0,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:5f1a1d76d53b6ed6cfd4445a45dd52c06d050246bdcefd66f65387e3368ea9b8"
+  "score_after": 0
  }
 ]

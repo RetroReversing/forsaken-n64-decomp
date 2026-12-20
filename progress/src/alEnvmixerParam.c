@@ -1,67 +1,51 @@
-/* identical to func_8001C110 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alEnvmixerParam in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alEnvmixerParam in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8000F08C in Donald Duck Goin' Qu (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80072C2C in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alEnvmixerParam in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alEnvmixerParam in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80066C5C in Command&Conquer (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alEnvmixerParam in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alEnvmixerParam in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alEnvmixerParam in CARMAGEDDON64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alEnvmixerParam in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8009F5FC in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alEnvmixerParam in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alEnvmixerParam in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80046BF0 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alEnvmixerParam in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alEnvmixerParam in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alEnvmixerParam in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-s32 alEnvmixerParam(char *arg0, s32 arg1, s32 *arg2)
+/* Sets or forwards a parameter on an envmixer-style object. Codes 1, 3, 4 and 9
+ * store the value or activate the child object; any other code is forwarded to
+ * the child's method table (child at +0, method pointer at +8). */
+s32 alEnvmixerParam(char *self, s32 param, s32 *value)
 {
-    char *temp_v1 = arg0;
-    s32 *temp_a0;
-    s32 *temp_v0;
-    s32 (*var_v0)(s32 *, s32);
+    char *base = self;
+    s32 *target;
+    s32 *slot;
+    s32 (*method)(s32 *, s32);
 
-    switch (arg1) {
+    switch (param) {
     case 1:
-        *(s32 **)arg0 = arg2;
+        *(s32 **)self = value;
         break;
     case 3:
-        temp_v0 = *(s32 **)(arg0 + 0x40);
-        if (temp_v0 != NULL) {
-            *temp_v0 = (s32)arg2;
+        slot = *(s32 **)(self + 0x40);
+        if (slot != NULL) {
+            *slot = (s32)value;
         } else {
-            *(s32 **)(arg0 + 0x3C) = arg2;
+            *(s32 **)(self + 0x3C) = value;
         }
-        *(s32 **)(temp_v1 + 0x40) = arg2;
+        *(s32 **)(base + 0x40) = value;
         break;
     case 4:
-        temp_v1 = *(char **)arg0;
-        *(s32 *)(arg0 + 0x38) = 1;
-        *(s32 *)(arg0 + 0x48) = 0;
-        *(s16 *)(arg0 + 0x1A) = 1;
-        if (temp_v1 != NULL) {
-            temp_a0 = (s32 *)temp_v1;
-            var_v0 = *(s32 (**)(s32 *, s32))((char *)temp_a0 + 8);
-            var_v0(temp_a0, 4);
+        base = *(char **)self;
+        *(s32 *)(self + 0x38) = 1;
+        *(s32 *)(self + 0x48) = 0;
+        *(s16 *)(self + 0x1A) = 1;
+        if (base != NULL) {
+            target = (s32 *)base;
+            method = *(s32 (**)(s32 *, s32))((char *)target + 8);
+            method(target, 4);
         }
         break;
     case 9:
-        temp_v1 = *(char **)arg0;
-        *(s32 *)(arg0 + 0x48) = 1;
-        if (temp_v1 != NULL) {
-            temp_a0 = (s32 *)temp_v1;
-            var_v0 = *(s32 (**)(s32 *, s32))((char *)temp_a0 + 8);
-            var_v0(temp_a0, 9);
+        base = *(char **)self;
+        *(s32 *)(self + 0x48) = 1;
+        if (base != NULL) {
+            target = (s32 *)base;
+            method = *(s32 (**)(s32 *, s32))((char *)target + 8);
+            method(target, 9);
         }
         break;
     default:
-        temp_a0 = *(s32 **)arg0;
-        if (temp_a0 != NULL) {
-            var_v0 = *(s32 (**)(s32 *, s32))((char *)temp_a0 + 8);
-            var_v0(temp_a0, arg1);
+        target = *(s32 **)self;
+        if (target != NULL) {
+            method = *(s32 (**)(s32 *, s32))((char *)target + 8);
+            method(target, param);
         }
         break;
     }

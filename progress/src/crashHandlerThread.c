@@ -6,7 +6,7 @@ s32 osInvalDCache(void *, s32);
 s32 osInvalICache(void *, s32);
 void func_80008C4C(s32);
 void videoResetFramebuffer(void);
-void func_800097D0(s32, s32, void *);
+void crashDrawString(s32, s32, void *);
 s32 func_8000F480(void);
 extern s32 osMemSize;
 extern char gCrashHandlerTitleText[];
@@ -28,7 +28,7 @@ extern char gCrashFramebuffer[];
         videoResetFramebuffer();
         osViSwapBuffer(gFramebuffer);
         osViBlack(0);
-        func_800097D0(0x1E, 0x14, gCrashHandlerTitleText);
+        crashDrawString(0x1E, 0x14, gCrashHandlerTitleText);
         crashCode = func_8000F480();
         D_8007F980 = crashCode;
         if (crashCode != 0) {

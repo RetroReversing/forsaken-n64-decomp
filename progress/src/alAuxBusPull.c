@@ -4212,7 +4212,7 @@ void            func_800978E0 (ALLowPass *lp);
 
 s32 alAuxBusParam(void *filter, s32 paramID, void *param);
 
-Acmd *alAuxBusPull(void *auxBus, s16 *outBuf, s32 outCount, s32 sampleOffset,
+/* Adds the RSP commands that pull one aux bus: two audio-command headers, then each source filter's handler. */ Acmd *alAuxBusPull(void *auxBus, s16 *outBuf, s32 outCount, s32 sampleOffset,
                    Acmd *cmdList)
 {
     Acmd        *cmd = cmdList;
