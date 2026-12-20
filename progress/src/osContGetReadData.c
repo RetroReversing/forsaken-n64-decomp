@@ -18,21 +18,21 @@ extern u8 __osMaxControllers;
 
 /* Copies the button and stick state of each controller out of the PIF RAM read buffer.
  * Channels whose status nibble reports an error are skipped and keep their old values. */
-void osContGetReadData(OSContPad *pad) {
-    u8 *ptr = (u8 *)contPifRam.ramarray;
-    __OSContReadFormat readformat;
+/* Copies the button and stick state of each controller out of the PIF RAM read buffer; channels reporting an error keep their old values. */ void osContGetReadData(OSContPad *pad) {
+    u8 *readPtr = (u8 *)contPifRam.ramarray;
+    __OSContReadFormat readFormat;
     int i;
 
-    for (i = 0; i < __osMaxControllers; i++, ptr += sizeof(__OSContReadFormat), pad++) {
-        readformat = *(__OSContReadFormat *)ptr;
-        pad->errno = ((readformat.rxsize & 0xC0) >> 4);
+    for (i = 0; i < __osMaxControllers; i++, readPtr += sizeof(__OSContReadFormat), pad++) {
+        readFormat = *(__OSContReadFormat *)readPtr;
+        pad->errno = ((readFormat.rxsize & 0xC0) >> 4);
 
         if (pad->errno != 0) {
             continue;
         }
 
-        pad->button = readformat.button;
-        pad->stick_x = readformat.stick_x;
-        pad->stick_y = readformat.stick_y;
+        pad->button = readFormat.button;
+        pad->stick_x = readFormat.stick_x;
+        pad->stick_y = readFormat.stick_y;
     }
 }

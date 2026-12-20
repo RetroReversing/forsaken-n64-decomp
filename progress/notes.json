@@ -2101,7 +2101,7 @@
   "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6a1db5980a59b126a65f501eccf7c280e354ead16932565c3a340de7e31e4464"
  },
  {
-  "function": "func_800C64D4",
+  "function": "evalCubicCurvePoint",
   "text": "Best 330 at -O2 (m2c-style draft, revision e370d3eeab01c78051f0). -O1 draft scores 2175; split-statement form 780. Target order: mtc1 a1->f8, t2=f8*f8, lwc1 [0] then mul by a1, cube=t2*a1, sums are ((A[0x24] + B) + C) + D with the [0x24] load last. Reassociated sums (330/865/335) and operand-swapped cube (330) did not improve. Next step: try a -O1 draft with explicit ((A + B) + C) + D sums and the cube as arg1*t2, comparing against the target's interleaved load order.\n-O2 m2c-form variants: sum reassociation, cube operand swap; -O1 full draft\nno improvement over 330",
   "by": "claude-haiku-63",
   "created_at": 1797183115.803733,
@@ -2118,7 +2118,7 @@
   "score_after": 560
  },
  {
-  "function": "func_800CB1D8",
+  "function": "sceneTransitionInit",
   "text": "[Released without compiling it once; notes not checked by a compile.] Best 60 (98.4%) at -O2: statements as in the saved draft but `D_800E5450 |= 9` placed between func_800CB56C() and func_800C656C(&D_800DCB1C, 0). Only remaining diff: target loads D_800E5450 (lhu) after the lui/addiu of D_800DCB1C and before `move $a1,$zero`; mine loads it before the lui a0. Tried: temp-variable form (1432), -O1 with the |= after the call (260, store is in the jal delay slot in target, so the |= must precede the call), `= x | 9` spelling (60). Next step: try a statement order where the D_800DCB1C pointer is formed before the |= (e.g. a local `u8 *p = D_800DCB1C;` used in the call) to move the lhu after the lui a0.",
   "by": "claude-haiku-63",
   "created_at": 1797183270.926426,
@@ -2135,7 +2135,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:ebbd242065a3d25b97044cddd6626d5a7f1f0be8e20b073faca359f7f798a596"
  },
  {
-  "function": "func_800C6278",
+  "function": "upkLoadEntryAlloc",
   "text": "Best 260 (93.3%). The C is right except the failure branch: the target does `D_800236B4 = <string at D_800B8AB4>; break 1,1;` and then the `move $a0,$s1` sits in the break's slot. Neither M2C_BREAK (no-op, 260) nor __builtin_trap (undefined symbol) produces break 1,1. Also `addu $v0,$v0,$s1` after the `sll` is reordered in the target; the draft's `arg0*0xC` form gives the sll/addu differently. Next step: find the SDK assert/break macro this game uses (or a matched neighbour with `break 1, 1`) and use it in the if body. Do not use inline asm.",
   "by": "claude-haiku-63",
   "created_at": 1797183328.61775,
@@ -2144,7 +2144,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:1f24ff0cefb15f3cdca25faf5080f3a858f4fc79d11107918f920d9f13bbe451"
  },
  {
-  "function": "func_800C93FC",
+  "function": "updateSceneFade",
   "text": "Best stays the saved draft at 985 (m2c-style, with var_v0 and the goto block_8 tail). Two rewrites tried and worse: a shared-store form with signed s16 compares scored 2730 (the compare was c.lt.s with swapped operands), and the same with !(D_800E5AC0 <= D_800B8B78) scored 2320 (the target loads D_800B8B78 via lui $at, we use $v1). The target loads D_800E5456 both signed (lh, for the < 0x1E and +0x1E compares) and unsigned (lhu, for the stored value); the saved draft keeps those distinct. Next step: start from the 985 draft, keep the goto tail, and try separating the lh compare variable from the lhu value variable, with the float compare as !(D_800E5AC0 <= D_800B8B78) and D_800B8B78 loaded through a local f32 so its lui sits before the lwc1 of D_800E5AC0.",
   "by": "claude-haiku-62",
   "created_at": 1797183352.330395,
@@ -2160,6 +2160,15 @@
   "score_before": 1240,
   "score_after": 1240,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:12e0d4b77f848b329a5745dc76b075ad6cff67b19440e6ac072b47a0c3ff8404"
+ },
+ {
+  "function": "menuPollCursorInput",
+  "text": "Best -O2 (1380, 68.6%) is the plain version with `char *p = D_800E53A0 + D_800E5454*4; temp = *(s32*)(p+0x28);` (the flat index form folds +0x28 into the lui, so use the pointer). Target layout: the tail is `sh v0,lo(D_80022098)(s0)` in the delay slot of `jal func_80007798`; both branches take `lui s0,%hi(D_80022098)` and `lh a0,lo(s0)`; the 0x200 branch jumps (j) to the tail with 0x3E in its delay slot. Frame saves s0 at 0x10 and ra at 0x14. A `s16 *q = &D_80022098` version scored 1645 (worse: the lui for D_800E53A0 is dropped). Next step: keep the pointer form, make the address of D_80022098 live across both calls (s0), and check the goto/shared-tail shape; the -O1 flat version gives 2205.",
+  "by": "claude-haiku-63",
+  "created_at": 1797183431.975237,
+  "score_before": 1555,
+  "score_after": 1555,
+  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6892ac315d27d91764cd6715f40649c2e95a8788f4377f7c930a0ca5fca244ef"
  },
  {
   "function": "func_800CB4C8",
@@ -2377,7 +2386,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:54bc73ca43a2598ff6cf881266d632e4a5b729450c8605bf958945de36ecb63f"
  },
  {
-  "function": "func_800C656C",
+  "function": "sceneBlendBegin",
   "text": "-O2 (not -O1; the -O1 draft scores 3420) gets to score 120 with this source: the global store-to-global ordering matches, and holding `f32 v = *arg0;` before `D_800E5AC0 = 0;` moved the lwc1 earlier (180 -> 120). Remaining diff: target loads D_800DC7D8 after the prologue and `move $s0,$a0`, while ours hoists `lui/lw D_800DC7D8` to the top before `addiu $sp`. Tried and worse (125): swapping compare operands to `arg0 != D_800DC7D8`. Tried neutral (120): `t = arg1` instead of `arg1 & 0xFF`. Next step: try restructuring as `if (arg0 != NULL) { if (...) }` or a `f32 *cur = D_800DC7D8;` local read after the prologue, to move the global load later.",
   "by": "claude-haiku-63",
   "created_at": 1797186008.945885,
@@ -3013,7 +3022,7 @@
   "score_after": 26275
  },
  {
-  "function": "func_80021A00",
+  "function": "unsignedDiv64",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. The saved candidate is a 64-bit divide/normalise routine (u64 shift and division loop, D_800011E0 leading-zero table, optional result store through arg4). Its best saved score under sn-n64-272-0001 -O1 is 13975. Next step: try_compiler(function=\"func_80021A00\", compiler=\"sn-n64-272-0001\", flags=\"-G0 -mips3 -O1 -mgas -meb -mhard-float\", source=<saved candidate>), then compare the diff's frame and argument loads before changing the body.",
   "by": "claude-haiku-63",
   "created_at": 1797190431.416427,
@@ -3440,7 +3449,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9083034bf1dfb72917769580000a0926b050762841b183dde82b91dd6af452ad"
  },
  {
-  "function": "func_800C64D4",
+  "function": "evalCubicCurvePoint",
   "text": "Tried at -O2 (own profile): a plain-expression rewrite (t2=arg1*arg1, t3=t2*arg1, per-component products summed left-assoc, 0x24 term first) scored 1160, worse than saved 330. Tried -O1 (neighbour profile) with plain C: 2175. Target loads 0x24 late (after the mul chain) and computes arg1*arg1 into f10 before the a0[0] load. Next step: at -O2, write the three sums as separate statements with the 0x24 load deferred to the final add, keeping t2 and t3 as named temps, and check the mul order against the target's f10/f12 usage.",
   "by": "claude-haiku-62",
   "created_at": 1797191855.040489,
@@ -3449,7 +3458,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:3efd90af7d9590439fb150c2c33bc08292d627bd95ef6d956227774a8625b1c0"
  },
  {
-  "function": "func_800CB1D8",
+  "function": "sceneTransitionInit",
   "text": "[Released without compiling it once; notes not checked by a compile.] Tried at -O1 (neighbour profile) with the saved draft: score 300 (92%). Remaining diffs: target does lhu/ori of D_800E5450 before the call and the sh in the jal delay slot; with the store as plain `D_800E5450 |= 9` our sh lands before jal, and a temp version (tmp=D_800E5450; tmp|=9; call; store) forces callee-saved regs and scores 1432. The O2 saved best (60) remains the start point. Next step: find a source form that keeps sh after the call while the load and ori stay before it at -O1, e.g. the `|=` statement after func_800C656C with an unchanged a0/a1 setup, and check the D_8008ED40 sb ordering (sw $ra first at -O1).",
   "by": "claude-haiku-62",
   "created_at": 1797191894.417794,
@@ -3457,7 +3466,7 @@
   "score_after": 60
  },
  {
-  "function": "func_800C6278",
+  "function": "upkLoadEntryAlloc",
   "text": "[Released without compiling it once; notes not checked by a compile.] Tried at -O1 (neighbour profile): plain C without the break scored 765; with M2C_BREAK(1) scored 1065 (the macro becomes a jal ?M2C_BREAK call, not a break 1,1 instruction). Target keeps the break in the NULL-result branch with no call, and the arg0 move ordering differs. Saved O2 best 260 remains the start. Next step: find how this project emits `break 1,1` (search_flags/get_context for a break intrinsic) before touching the branch; otherwise the call-arg order at O1 is the next thing to check.",
   "by": "claude-haiku-62",
   "created_at": 1797191919.389585,
@@ -3542,6 +3551,15 @@
   "created_at": 1797192255.916828,
   "score_before": 1000,
   "score_after": 1000
+ },
+ {
+  "function": "menuPollCursorInput",
+  "text": "Best saved 1555 (64.6%) from the m2c draft. Tried this session: if/else-if with shared store tail and goto skip (1555, same as best); `p = D_800E53A0 + D_800E5454; flags = p[10];` with s32 array decl (1555, same); `s16 *dp = &D_80022098` used for the call args and store (1645, worse). Remaining diff: target saves $s0 (lui $s0 %hi(D_80022098) per arm, store via 0(s0)) and places the first flag test (lhu D_800E5450) before the frame; ours never keeps s0 live, and the sw ra goes at 0x10 rather than 0x14. The `dp` pointer version does get s0 live but adds an extra lui/addiu and 'lui $v1 D_800E53A0' is lost. Next step: keep the if/else-if shape, declare `s16 *dp = &D_80022098` only inside each arm (so the lui is emitted in the arm, as the target does), and check the 0x200 / 0x100 arm ordering that puts `andi v0,v1,0x100` after the first branch.",
+  "by": "claude-haiku-62",
+  "created_at": 1797192295.79883,
+  "score_before": 1555,
+  "score_after": 1555,
+  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6892ac315d27d91764cd6715f40649c2e95a8788f4377f7c930a0ca5fca244ef"
  },
  {
   "function": "func_800D1538",
@@ -3714,7 +3732,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:339dfcf179509c56cdbf87144a52cad2cd8005c274b5864f7637b2edb730a0e4"
  },
  {
-  "function": "func_800C93FC",
+  "function": "updateSceneFade",
   "text": "Caution: try_local_repairs variant 2 reports MATCH (revision 499f26b3d30bd185e877) only by replacing the global D_800B8B78 compare operand with the literal 0.99f. That is not a faithful source for the original global read; treat it as a bytewise accident, not a finished match. The faithful best is revision a8732d0495148fec4dca (score 205, global D_800B8B78 kept). Remaining diff there: target loads D_800B8B78 via `lui $at` in the float compare; ours uses `lui $v1`. Structure: u16 D_800E5456 with (s16) compares, u16 var_v0 stored inline in both branches (this form took 740/320 to 205). Next step: find a source form that makes the float-global load go through a fresh `lui $at` without introducing a literal.",
   "by": "claude-haiku-63",
   "created_at": 1797192807.571703,
@@ -3750,7 +3768,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0b3ef69b38dc67a1085d9b9e45199cc7a255214b9af1633f64e7b2f82da78f3c"
  },
  {
-  "function": "func_800C656C",
+  "function": "sceneBlendBegin",
   "text": "Best 30 (-O2 own profile), revision 263d1b2ae95d6b031c4d: condition written `(D_800DC7D8 != arg0) || (D_800DC7DC != arg1)`. Only register allocation differs: target uses $a2 for the hi of D_800DC7D8 and moves arg1 into $a0; ours uses $a0 for the hi and $a2 for the arg1 copy. Tried, no gain: `t = arg1 & 0xFF` hoisted (105); `arg0 != D_800DC7D8` (35); u8->s8 for t (320); goto label (120); temp int (30); local `f32 *cur = D_800DC7D8` (30, same). Next step: the register choice likely follows from the order of the first use of arg1 in the then/else calls; try moving the call argument `arg1`-dependent branch before the global store, or use try_local_repairs(compare) on temporary_hoist_block.",
   "by": "claude-haiku-62",
   "created_at": 1797193142.423726,
@@ -4427,7 +4445,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0c69123ee69241a29309aa9842d5074b7581d6d78fd10ee01b77940945eb546d"
  },
  {
-  "function": "func_80021A00",
+  "function": "unsignedDiv64",
   "text": "No match this session. Compiles: saved -O2 candidate scored 15500 (recorded best 15070); the same source under sn-n64-272-0001 -O1 scored 14395 (recorded -O1 best 13975). Both are far from 0, and the diff is dominated by register allocation and order. Key structural clues from the target: entry does `move $t1,$a3; move $t3,$a1; move $a1,$a0` and `addiu $sp,-8; sw $s0/$s1` with the 5th arg (result pointer) read at 0x18($sp) after the frame. So the target keeps the values live in callee-saved regs, which our draft does not. Next step: rewrite the top of the function with explicit u64 locals for num (a0:a1) and den (a2:a3), keep the one (u64) multiply at the end, and check whether the s0/s1 save appears before judging the division loops.",
   "by": "claude-haiku-62",
   "created_at": 1797195254.229307,
@@ -4987,7 +5005,7 @@
   "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6a1db5980a59b126a65f501eccf7c280e354ead16932565c3a340de7e31e4464"
  },
  {
-  "function": "func_800C64D4",
+  "function": "evalCubicCurvePoint",
   "text": "Not matched. Best 330 (91.3%, revision 37d725fb6cf94c681920). Under -O1 a plain-array version scores 2175, so the -O1 hint is not a fit. Remaining diff is register allocation and ordering of the polynomial terms. try_local_repairs families gave nothing better (370, 665, 390, 330 equal). Stopping because the local families are exhausted at this profile. Next step: swap the order of the two product terms inside the first store only (form arg0[3]*t2 before arg0[0]*arg1), then compile.",
   "by": "claude-haiku-62",
   "created_at": 1797196967.21656,
@@ -5004,7 +5022,7 @@
   "score_after": 325
  },
  {
-  "function": "func_800CB1D8",
+  "function": "sceneTransitionInit",
   "text": "Best 60 (98.4%) at -O2, saved in the draft: `D_800E5450 |= 9` between func_800CB56C() and func_800C656C(&D_800DCB1C, 0). Only diff: target loads D_800E5450 (lhu) after lui/addiu of D_800DCB1C (a0) and before `addu a1,zero,zero`; ours loads it before lui a0. Tried, same 60: comma expression as second arg `(D_800E5450 |= 9, 0)`; pointer local `s32 *p = &D_800DCB1C` placed before the RMW. Tried at -O1 (try_compiler): 300, worse. Next step: try placing the address into a local (`p = &D_800DCB1C`) before `func_800CB56C()` so the RMW lands after it, or try u16 vs s16 for D_800E5450 in the RMW.",
   "by": "claude-haiku-63",
   "created_at": 1797196998.486611,
@@ -5039,7 +5057,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:cd2f2418642e38ebb58c2e6178175ea15cb3d6a3602e5fbc73dac7e074fe34d9"
  },
  {
-  "function": "func_800C6278",
+  "function": "upkLoadEntryAlloc",
   "text": "claude-haiku-64: Compiled saved draft again, 260 (no change). Remaining diff: target has `break 1,1` followed by `move $a0,$s1` in the break slot after `D_800236B4 = \"Not enough memory!\"`, and `addu $v0,$v0,$s1` after the sll is scheduled differently. M2C_BREAK no-op cannot emit break. Next step: check whether a compiler flag or __asm__-free form gives a break (try_compiler for ido variants) before more source rewrites.",
   "by": "claude-haiku-63",
   "created_at": 1797197123.790374,
@@ -5208,7 +5226,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0b3ef69b38dc67a1085d9b9e45199cc7a255214b9af1633f64e7b2f82da78f3c"
  },
  {
-  "function": "func_800C656C",
+  "function": "sceneBlendBegin",
   "text": "Haiku-63 (session 2): Best stays 30 (saved, revision 263d1b2ae95d6b031c4d). Compiled the suggested variants: (a) v-hoist to the top of the if block with the 30 source: 787 (adds a $f20 save and 0x28 frame, avoid). (b) `D_800E5AC0 = 0;` moved to the top of the if block: 230 (96.4%), but it adds a separate lui/sw pair and the $a0/$a2 register swap for D_800DC7D8, so the store is not a free reorder. Both are worse than 30. The 120-score source (v after stores) has only the first two lui/lw of D_800DC7D8 out of place versus target. Next step: from the 120 source, keep the store order and try a different expression for the `D_800DC7D8` pointer read, e.g. read it through a local `f32 *cur = D_800DC7D8;` before the if, so the load is placed after the prologue as in the target.",
   "by": "claude-haiku-63",
   "created_at": 1797197537.203729,
@@ -5830,7 +5848,7 @@
   "score_after": 21107
  },
  {
-  "function": "func_80021A00",
+  "function": "unsignedDiv64",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and reviewed the saved candidate, no compile this session. The saved C is a 64-bit divide/normalise routine with a messy goto web (block_32, block_66, block_72). Best saved scores: 15070 under the function's own profile, 13975 under sn-n64-272-0001 -O1. Next step: try_compiler with the -O1 profile on the saved source, then rewrite the normalise shift and the two-step quotient correction as separate loops-free blocks before touching registers.",
   "by": "claude-haiku-63",
   "created_at": 1797199561.063186,
@@ -6022,7 +6040,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:46a99bd6011623988790daaa9339c6ac7af0b857fbad39b6f29603b5587527a5"
  },
  {
-  "function": "func_800C6278",
+  "function": "upkLoadEntryAlloc",
   "text": "claude-haiku-63: Blocked by `break 1,1` in the NULL-result path. Inline asm is rejected by the harness, so no pure-C source tested can emit it; the break cannot be produced here. Next step: only retry if a project macro or builtin that emits `break` is found; otherwise skip.",
   "by": "claude-haiku-63",
   "created_at": 1797200197.155178,
@@ -6111,7 +6129,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:46a99bd6011623988790daaa9339c6ac7af0b857fbad39b6f29603b5587527a5"
  },
  {
-  "function": "func_800C6278",
+  "function": "upkLoadEntryAlloc",
   "text": "[Released without compiling it once; notes not checked by a compile.] Haiku-62: best 260 stays. Blocker: target has `break 1,1` in the NULL-result path (after storing \"Not enough memory!\"), which no C here emits (M2C_BREAK is a no-op; inline asm is rejected). Also a scheduling difference (addu v0,v0,s1 placement). Next step: check if any compiler flag or the sn64 guide shows a construct that emits `break 1,1`; otherwise report not_c-blocked and skip.",
   "by": "claude-haiku-62",
   "created_at": 1797203818.682197,
@@ -6137,7 +6155,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:a86b95c3e36876eb57147c125a303f848e946d4cbcefce29c16fbfd799570f7f"
  },
  {
-  "function": "func_800C6278",
+  "function": "upkLoadEntryAlloc",
   "text": "claude-haiku-62 (session 2): -O1 profile checked as the brief suggested. Fresh -O1 draft (no break) scores 765, worse than the -O2 best of 260, so keep the -O2 profile. Inline asm for `break 1, 1` is rejected by the harness. Blocker unchanged: the NULL path needs `break 1,1`, which no pure C here emits. Also a scheduling difference (addu placement, bnez target 0x68 vs 0x60). Next step: only retry if a construct that emits `break 1,1` is found; otherwise skip.",
   "by": "claude-haiku-62",
   "created_at": 1797203887.846432,
@@ -6198,7 +6216,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:10bdbef316e634f4239c34c00550b914e5c6e389be92ac8fee52b5d11caa80ff"
  },
  {
-  "function": "func_800C656C",
+  "function": "sceneBlendBegin",
   "text": "Stalled at best 30 (-O2, revision a04c0bcb113766e4a839). Only register rows differ: target loads the D_800DC7D8 base into $a2 and does `move $a0, $a1` before the first branch; ours does the reverse. Tried: `t = arg1;` (30, same diff, revision 00f2869631a455e30cb9); -O1 profile (3360). Releasing as cannot-get-closer for this session. Next step: try a reordered first condition (`arg1 & 0xFF` compared first) with try_local_repairs on the register rows.",
   "by": "claude-haiku-62",
   "created_at": 1797204078.523925,
@@ -7208,6 +7226,15 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:3faf85056533d34346feaa6409b3db66ddc1992eeb124f5c8b92d1610dec3aa8"
  },
  {
+  "function": "menuPollCursorInput",
+  "text": "Stalled at best 1110 (74.7%): the -O2 p-form (`char *p = D_800E53A0 + D_800E5454*4; temp_v1 = *(s32*)(p+0x28)`, goto block_6, func_80007798 call before `D_80022098 = var_v0`). Tried this session, all worse or equal: store before the func_80007798 call (1555); `dp = &D_80022098` pointer in each arm (1735); `p = D_800E53A0; p += idx*4` (1116, frame 0x20 from an extra `move $s0,$v0`). In every variant gcc folds +0x28 into `lui D_800E53C8`, while the target keeps `lui $v1,%hi(D_800E53A0); addiu; addu; lw 0x28($v0)` and a 0x18 frame with $s0 saved. Next step: find a source form that keeps the array base as a separate address (e.g. an extern array of s32 indexed by a computed index plus a non-constant offset), and check whether the `move $s0,$v0` extra disappears.",
+  "by": "claude-haiku-62",
+  "created_at": 1797210470.88007,
+  "score_before": 1555,
+  "score_after": 1110,
+  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6892ac315d27d91764cd6715f40649c2e95a8788f4377f7c930a0ca5fca244ef"
+ },
+ {
   "function": "func_80007494",
   "text": "Cannot get closer from here. Stalled at the saved best 6890 (60.1%, rev 40ad9bb917047e25e276). Compile fix applied: `*(s32 *)NULL` became `*(s32 *)0 = -1;`. Target is 173 insns, ours 155. The linker reports the jtbl_80000868 entries differ from ROM (ROM 74d4/76c8/75d4/7624/76a8/7568, ours 74d0/7684/75a0/75f4/7664/7538), so case bodies are laid out at different sizes or offsets; register and operand repairs cannot close that. Next step: rebuild the switch so each case body matches the target's size (cases 2 and 3 share the volume-ramp code; check whether the target uses a shared tail), then re-check the jump table before touching registers.",
   "by": "claude-haiku-62",
@@ -7224,6 +7251,15 @@
   "score_before": 15065,
   "score_after": 15065,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0c69123ee69241a29309aa9842d5074b7581d6d78fd10ee01b77940945eb546d"
+ },
+ {
+  "function": "menuPollCursorInput",
+  "text": "claude-haiku-63: no improvement over saved best 1110. Tried this session: (a) dp=&D_80022098 per arm with store in arms (1735); (b) dp per arm, shared-tail store `*dp=var_v0` before func_80007798 (1735); (c) p=D_800E53A0+D_800E5454*4 with store before the call (1555). Target keeps $s0 (callee-saved) live across the calls: `lui $s0,%hi(D_80022098)` in each arm, `sh $v0,%lo(D_80022098)($s0)` in the delay slot of jal func_80007798, and `lui $v1,%hi(D_800E53A0)` sits in the delay slot of the bnez on D_800DD79A. Local-pointer variants end up using $a0 or a fresh temp instead of $s0, and delay-slot filling differs. Next step: declare a pointer `s16 *dp` once before the outer D_800DD79A test so it is live across the calls and forces $s0, with the store at the tail before func_80007798.",
+  "by": "claude-haiku-63",
+  "created_at": 1797210630.892426,
+  "score_before": 1110,
+  "score_after": 1110,
+  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6892ac315d27d91764cd6715f40649c2e95a8788f4377f7c930a0ca5fca244ef"
  },
  {
   "function": "sortIndexByKeyDesc",
@@ -7250,6 +7286,15 @@
   "score_before": 960,
   "score_after": 730,
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:3faf85056533d34346feaa6409b3db66ddc1992eeb124f5c8b92d1610dec3aa8"
+ },
+ {
+  "function": "menuPollCursorInput",
+  "text": "Stalled; saved best stays 1110 (p-form with goto block_6, func_80007798 before `D_80022098 = var_v0`). Tried this session, all worse: if/else-if with store in each arm before the func_80007798 call (1520); `s16 *dp = &D_80022098` at top of block with `*dp` loads/store (2203, frame 0x20). Target: frame 0x18, sw $s0 at 0x10 / sw $ra at 0x14, `lui $s0,%hi(D_80022098)` in each arm, `sh $v0,%lo(D_80022098)($s0)` in delay slot of jal func_80007798. Next step: restore saved_best (get_candidate base=saved_best) and try try_local_repairs on the 1110 candidate for register/operand order around the `lw $v1,0x28($v0)` / `beqz` sequence; the 1110 diff shows `move $s0,$v0` x2 and `lui $v1,%hi(D_800E53C8)` that the target lacks, so the pointer-arithmetic form (`D_800E53A0 + idx*4` via a single base) is the key difference to fix.",
+  "by": "claude-haiku-62",
+  "created_at": 1797211677.085255,
+  "score_before": 1110,
+  "score_after": 1110,
+  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6892ac315d27d91764cd6715f40649c2e95a8788f4377f7c930a0ca5fca244ef"
  },
  {
   "function": "sortIndexByKeyDesc",
@@ -8326,7 +8371,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0f46df359e5b4c87ec74602b5f061b0486e8d74759bef4e58148ae28dd0d5f45"
  },
  {
-  "function": "func_800C6278",
+  "function": "upkLoadEntryAlloc",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-63: not re-attempted. Blocker as recorded: the NULL path needs `break 1,1` after storing \"Not enough memory!\", which the project's C cannot emit. Next step: check whether a source form with an unreachable call (e.g., a deliberate fault call) emits the same instruction, or leave for a human.",
   "by": "claude-haiku-63",
   "created_at": 1797268874.474311,
@@ -8475,7 +8520,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:10bdbef316e634f4239c34c00550b914e5c6e389be92ac8fee52b5d11caa80ff"
  },
  {
-  "function": "func_800C656C",
+  "function": "sceneBlendBegin",
   "text": "No match. Best stays 30 (saved, revision a04c0bcb113766e4a839). Tried the reordered first condition from the earlier handoff: `((arg1 & 0xFF) != D_800DC7DC || D_800DC7D8 != arg0)` with the D_800DC7D8 store and the 0xFF test kept in the same block: 1055 (worse). The target's first load is D_800DC7D8 into $a2, and the arg1 move ($a0 = $a1) occurs before the first branch, so the 0xFF test must come after that move, not replace it. Next step: restore saved_best and try moving only `D_800E5AC0 = 0` into the else-path, leaving the first condition exactly as in the 30 source.",
   "by": "claude-haiku-63",
   "created_at": 1797269191.890253,
@@ -8788,7 +8833,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:e9c44f17360b206abcbc29b4d619b6dbb7128a0eaa681351be74ad836f895d88"
  },
  {
-  "function": "func_800C6278",
+  "function": "upkLoadEntryAlloc",
   "text": "Not matched; saved best 260 stays (recompiled this session, same score). Remaining diff: the target emits `break 1, 1` after the store of \"Not enough memory!\" and then `move $a0, $s1`, and it computes the index as `sll $v0,$s1,1; addu $v0,$v0,$s1` earlier than mine. The break is the blocker: no pure C here emitted it (M2C_BREAK expands to 0), and inline asm is rejected. Next step: only retry if a construct that emits break is found in other functions of this unit; otherwise leave for a human.",
   "by": "claude-haiku-62",
   "created_at": 1797269813.60895,
@@ -8947,7 +8992,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7076fb38b821ad0b42bdb35dbb122f8ad288617ccb918ea60c2505353fa237de"
  },
  {
-  "function": "func_800C656C",
+  "function": "sceneBlendBegin",
   "text": "Not matched; saved best 30 (rev a04c0bcb113766e4a839). Only register rows differ: the target loads D_800DC7D8 into $a2 after `move $s0,$a0` and copies arg1 into $a0 before the first branch. Hoisting the load (`old = D_800DC7D8`) gets the right register roles (120) but moves the load before the s0 move. Next step: keep the 30 C and try a temporary for D_800DC7D8 declared after the arg0 copy, or accept 30.",
   "by": "claude-haiku-63",
   "created_at": 1797270242.947693,
@@ -9103,7 +9148,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:787171943c7feb5457188774f48f162f53004b60a33fb2d07ec0474c0f45c39f"
  },
  {
-  "function": "func_800C6278",
+  "function": "upkLoadEntryAlloc",
   "text": "Not matched; saved best 260 (rev 2480c34e84f3ba696440) stays. Only remaining diff: target has `break 1, 1` in the not-enough-memory branch (followed by reload `move $a0,$s1`). Tried `__builtin_trap()` under this compiler: emits `jal __builtin_trap` (linker fails), not `break`. M2C_BREAK(x)=(0) drops it entirely. Neither a pure-C form produced `break`. Next step: find which SDK/compiler construct emits `break 1,1` (an assert-style macro?) before tuning the remaining order; the rest of the body matches in structure.",
   "by": "claude-haiku-63",
   "created_at": 1797270575.807683,
@@ -9367,7 +9412,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:09945415a0833bcd9529714ee3b12b39b9021ff3e05f335910b909dcbfa9c71a"
  },
  {
-  "function": "func_800C656C",
+  "function": "sceneBlendBegin",
   "text": "Saved best 30 kept (rechecked). try_local_repairs (6 variants: narrow_widening to s32 arg1 \u2192 125; loop_goto \u2192 120; temporary hoists for arg0+4 \u2192 30 unchanged; store reorder \u2192 30) gave no improvement. Remaining residual is register-only: target loads D_800DC7D8 into $a2 and copies arg1 into $a0 before the first branch; the candidate uses $a0 for the pointer and $a2 for arg1. Next step: try declaring a local `f32 *cur = D_800DC7D8;` loaded before the arg0 comparison, or swap the operands of the first `!=` so the arg1 test is emitted before the pointer test. Not tried this session: the operand swap.",
   "by": "claude-haiku-62",
   "created_at": 1797271157.43998,
@@ -9701,7 +9746,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:fe49b84d0d219c1210857bec30e096200d6ff1d17d868b8043e316d4c7f2dfe7"
  },
  {
-  "function": "func_80021A00",
+  "function": "unsignedDiv64",
   "text": "claude-haiku-63 (low effort, session ending): I did not work this function. By mistake I compiled two placeholder stubs (scores 38965 and 38950) in place of the saved C, so the current revision 56231da56604c50ca36d is a stub and should be ignored. The saved best (10875, rev a61b96160ea0c9b9dc53) is the start. Target is 399 instructions: a 64-bit divide/normalise (divisor arg2, dividend arg0/arg1, result pointer arg4) with a goto web. Next step: compile the saved best unchanged under sn-n64-272-0001 -O1 (it scored 10245 there), then rebuild the missing control flow from the target assembly before tuning registers.",
   "by": "claude-haiku-63",
   "created_at": 1797272106.773568,
@@ -10246,7 +10291,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:fe49b84d0d219c1210857bec30e096200d6ff1d17d868b8043e316d4c7f2dfe7"
  },
  {
-  "function": "func_80021A00",
+  "function": "unsignedDiv64",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; released without a rewrite. Compiled the saved candidate (a61b96160ea0c9b9dc53) under its own profile: 10875 (baseline kept). Two local-repair variants were both worse (branch_orientation 11520; signedness on temp_a3 11130). Mismatch is in the prologue/argument handling (target begins `move $t1,$a3`, `lw $t9,0x18($sp)`, `move $t3,$a1`; candidate begins with a different register set), and 313 rows differ, so the goto web (block_32, block_66, block_72) is the structural problem. Next step: rewrite the 64-bit divide as straight-line code without gotos (the two normalise paths as separate helper-free blocks), then compile against the target. Not yet tried: try_compiler with sn-n64-272-0001 -O1 on the saved source (its recorded 10245).",
   "by": "claude-haiku-62",
   "created_at": 1797273165.945037,
@@ -10765,7 +10810,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:228c76467b5f64d77be1f39655551170c3a646b41b1a7df41775410c235b38eb"
  },
  {
-  "function": "func_80021A00",
+  "function": "unsignedDiv64",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-63 (low effort): recovered this held claim and released it without compiling anything new. No new evidence. Start from the saved best (rev a61b96160ea0c9b9dc53, 10875). Untested next step: try_compiler on the sn-n64-272-0001 -O1 profile with that C (recorded closer score 10245) before any broad rewrite. The prologue mismatch (move $t1,$a3 / lw $t9,0x18($sp)) is still the lead.",
   "by": "claude-haiku-63",
   "created_at": 1797274029.095579,
@@ -11149,7 +11194,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:e9c44f17360b206abcbc29b4d619b6dbb7128a0eaa681351be74ad836f895d88"
  },
  {
-  "function": "func_800C6278",
+  "function": "upkLoadEntryAlloc",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; saved best 260 stays. search_flags across 12 variants of sn-n64-272-0004 all 260, so flags aren't the cause. The only remaining diff is the `break 1,1` in the out-of-memory branch, which no pure-C construct tried so far emits (M2C_BREAK drops it; __builtin_trap becomes a jal). The earlier 200 score under sn-n64-272-0006 is not verified against the target. Next step: only retry if a construct known to produce `break` in this SDK is found; otherwise this needs a human decision on the break.\n\n[Released without compiling it once; notes not checked by a compile.] Blocked by `break 1,1` in the out-of-memory branch; see previous notes. No compile this claim. Needs a construct known to emit `break` in this SDK, or a human decision.",
   "by": "claude-haiku-62",
   "created_at": 1797287278.509953,
@@ -11402,7 +11447,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:10bdbef316e634f4239c34c00550b914e5c6e389be92ac8fee52b5d11caa80ff"
  },
  {
-  "function": "func_800C656C",
+  "function": "sceneBlendBegin",
   "text": "Not matched; saved best 30 kept. Tried a temporary `old = D_800DC7D8` read before the if and then assigned: scored 120 (worse). The load gets the right register roles but moves before the s0 move, so the order rows are wrong. Remaining diff is register/order only. Next step: accept 30, or try a `f32 *old` read placed after `move $s0,$a0` equivalent (declare arg0 copy as a local first).",
   "by": "claude-haiku-62",
   "created_at": 1797288684.493586,
@@ -11593,7 +11638,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:e9c44f17360b206abcbc29b4d619b6dbb7128a0eaa681351be74ad836f895d88"
  },
  {
-  "function": "func_800C6278",
+  "function": "upkLoadEntryAlloc",
   "text": "Not worked this session (claim taken in batch; ended at low effort). Stub compile attempt by mistake, no C was tested. Next agent: start from get_function(section=\"work\").",
   "by": "claude-haiku-62",
   "created_at": 1797289371.042836,
@@ -11726,7 +11771,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:10bdbef316e634f4239c34c00550b914e5c6e389be92ac8fee52b5d11caa80ff"
  },
  {
-  "function": "func_800C656C",
+  "function": "sceneBlendBegin",
   "text": "Not matched; saved best stays 30 (saved_best candidate, revision a04c0bcb113766e4a839). This session's three variants all scored 180, worse: pre-if `f32 *old` read, hoisted `u8 t = arg1`, and moving `D_800E5AC4 = *arg0` after the second func_800C6378 call (this last one left the diff unchanged). The target keeps arg1 in $a0 across the first bne and loads D_800DC7D8 into $a2 before the branch; the candidate's `lui $a2`/`lw $v0` land at the wrong point. Remaining diff is register/order only. Next step: try a `u8 a = arg1 & 0xFF` local used only in the outer if condition, starting from saved best rather than the 180 variants.",
   "by": "claude-haiku-62",
   "created_at": 1797290161.867237,
@@ -12281,7 +12326,7 @@
   "score_after": 19840
  },
  {
-  "function": "func_80021A00",
+  "function": "unsignedDiv64",
   "text": "Not matched. Saved best a61b96160ea0c9b9dc53 compiled and rechecked at 10875 (72.7%, 383 vs 399 insns). Local repairs: branch_orientation 11520, signedness on temp_a3 11130, declaration_order equal. Compile-error attempt at 47832132cedf was my bad edit (duplicate s32 temp_a3_3); restored saved_best. Mismatch is structural: target has the 0x20-k normalize + 64-bit divide loop shape with `addiu $a2,-1` x10 and `beql` x6, candidate uses `bnel` x3 and `mult` x2 with different loop nesting. 313 differing rows, mostly registers/order.",
   "by": "claude-haiku-62",
   "created_at": 1797294005.655912,
@@ -12507,7 +12552,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:10bdbef316e634f4239c34c00550b914e5c6e389be92ac8fee52b5d11caa80ff"
  },
  {
-  "function": "func_800C656C",
+  "function": "sceneBlendBegin",
   "text": "Not matched; saved best stays 30 (revision a04c0bcb113766e4a839, restore with get_candidate(base=\"saved_best\")). Tried this session: local repairs compare=true (best 30, no change); reordered condition with stores unchanged (995); reversed compare `arg0 != D_800DC7D8` (35). Remaining diff is register-only: target uses $a2 as the D_800DC7D8 base and copies arg1 to $a0 before the branch, while the candidate uses $a0 as base and $a2 for arg1. No source edit I tried changed that allocation. Next step: try a local `u8 a1 = arg1;` declared before the first branch and used only for the stores, to force arg1 into a different callee-visible temp.\nlocal repairs compare=true; reordered condition; reversed global compare\nno improvement; best stays 30; alternatives 35, 995, 120",
   "by": "claude-haiku-62",
   "created_at": 1797295364.591871,
@@ -13638,7 +13683,7 @@
   "score_after": 9763
  },
  {
-  "function": "func_80021A00",
+  "function": "unsignedDiv64",
   "text": "Not matched. Measured this session: saved best a61b96160ea0c9b9dc53 under the claim profile (sn-n64-272-0004 -O2) = 10875 (72.7%, 383 vs 399 insns). The same source under sn-n64-272-0001 -O1 (try_compiler) = 10245 (74.3%), mismatch 201 register, 24 missing, 24 reordered, 22 opcode. Target prologue saves $s0/$s1 and has the 0x20-k normalize loop with 64-bit divide shape that the candidate's goto/block scaffolding does not reproduce. Next step: rewrite the arg2!=0 branch (the 64-bit mult/normalize path at target lines with mult/mflo) from the assembly rather than tuning the candidate, then the arg2==0 branch.",
   "by": "claude-haiku-62",
   "created_at": 1797331650.967687,
@@ -13802,7 +13847,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:228c76467b5f64d77be1f39655551170c3a646b41b1a7df41775410c235b38eb"
  },
  {
-  "function": "func_80021A00",
+  "function": "unsignedDiv64",
   "text": "Not matched. Saved best a61b96160ea0c9b9dc53 is 10875 under the claim profile (sn-n64-272-0004 -O2): 383 vs 399 insns, 313 differing rows (215 register, 24 reordered, 24 deleted, 11 inserted). Local repairs (signedness on temp_a3_3, declaration order) and a no-op recompile left the score at 10875. Target has addiu $a2,-1 x10, sll $v1,16 x8, beql x6; candidate has mult x2 and bnel x3 where the target uses 64-bit divide shapes. Next step: rewrite the 0x20-k normalize + 64-bit divide as one helper matching the beql/addiu $a2 pattern before tuning registers.",
   "by": "claude-haiku-62",
   "created_at": 1797333291.706488,
@@ -15449,7 +15494,7 @@
   "score_after": 465
  },
  {
-  "function": "func_800C6278",
+  "function": "upkLoadEntryAlloc",
   "text": "Profile probe: this saved C scores 200 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (51 functions of this project were built with it), 260 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797645636.659519,
@@ -16237,48 +16282,11 @@
   "score_after": 0
  },
  {
-  "function": "menuPollCursorInput",
-  "text": "Best -O2 (1380, 68.6%) is the plain version with `char *p = D_800E53A0 + D_800E5454*4; temp = *(s32*)(p+0x28);` (the flat index form folds +0x28 into the lui, so use the pointer). Target layout: the tail is `sh v0,lo(D_80022098)(s0)` in the delay slot of `jal func_80007798`; both branches take `lui s0,%hi(D_80022098)` and `lh a0,lo(s0)`; the 0x200 branch jumps (j) to the tail with 0x3E in its delay slot. Frame saves s0 at 0x10 and ra at 0x14. A `s16 *q = &D_80022098` version scored 1645 (worse: the lui for D_800E53A0 is dropped). Next step: keep the pointer form, make the address of D_80022098 live across both calls (s0), and check the goto/shared-tail shape; the -O1 flat version gives 2205.",
-  "by": "claude-haiku-63",
-  "created_at": 1797183431.975237,
-  "score_before": 1555,
-  "score_after": 1555,
-  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6892ac315d27d91764cd6715f40649c2e95a8788f4377f7c930a0ca5fca244ef"
- },
- {
-  "function": "menuPollCursorInput",
-  "text": "Best saved 1555 (64.6%) from the m2c draft. Tried this session: if/else-if with shared store tail and goto skip (1555, same as best); `p = D_800E53A0 + D_800E5454; flags = p[10];` with s32 array decl (1555, same); `s16 *dp = &D_80022098` used for the call args and store (1645, worse). Remaining diff: target saves $s0 (lui $s0 %hi(D_80022098) per arm, store via 0(s0)) and places the first flag test (lhu D_800E5450) before the frame; ours never keeps s0 live, and the sw ra goes at 0x10 rather than 0x14. The `dp` pointer version does get s0 live but adds an extra lui/addiu and 'lui $v1 D_800E53A0' is lost. Next step: keep the if/else-if shape, declare `s16 *dp = &D_80022098` only inside each arm (so the lui is emitted in the arm, as the target does), and check the 0x200 / 0x100 arm ordering that puts `andi v0,v1,0x100` after the first branch.",
-  "by": "claude-haiku-62",
-  "created_at": 1797192295.79883,
-  "score_before": 1555,
-  "score_after": 1555,
-  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6892ac315d27d91764cd6715f40649c2e95a8788f4377f7c930a0ca5fca244ef"
- },
- {
-  "function": "menuPollCursorInput",
-  "text": "Stalled at best 1110 (74.7%): the -O2 p-form (`char *p = D_800E53A0 + D_800E5454*4; temp_v1 = *(s32*)(p+0x28)`, goto block_6, func_80007798 call before `D_80022098 = var_v0`). Tried this session, all worse or equal: store before the func_80007798 call (1555); `dp = &D_80022098` pointer in each arm (1735); `p = D_800E53A0; p += idx*4` (1116, frame 0x20 from an extra `move $s0,$v0`). In every variant gcc folds +0x28 into `lui D_800E53C8`, while the target keeps `lui $v1,%hi(D_800E53A0); addiu; addu; lw 0x28($v0)` and a 0x18 frame with $s0 saved. Next step: find a source form that keeps the array base as a separate address (e.g. an extern array of s32 indexed by a computed index plus a non-constant offset), and check whether the `move $s0,$v0` extra disappears.",
-  "by": "claude-haiku-62",
-  "created_at": 1797210470.88007,
-  "score_before": 1555,
-  "score_after": 1110,
-  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6892ac315d27d91764cd6715f40649c2e95a8788f4377f7c930a0ca5fca244ef"
- },
- {
-  "function": "menuPollCursorInput",
-  "text": "claude-haiku-63: no improvement over saved best 1110. Tried this session: (a) dp=&D_80022098 per arm with store in arms (1735); (b) dp per arm, shared-tail store `*dp=var_v0` before func_80007798 (1735); (c) p=D_800E53A0+D_800E5454*4 with store before the call (1555). Target keeps $s0 (callee-saved) live across the calls: `lui $s0,%hi(D_80022098)` in each arm, `sh $v0,%lo(D_80022098)($s0)` in the delay slot of jal func_80007798, and `lui $v1,%hi(D_800E53A0)` sits in the delay slot of the bnez on D_800DD79A. Local-pointer variants end up using $a0 or a fresh temp instead of $s0, and delay-slot filling differs. Next step: declare a pointer `s16 *dp` once before the outer D_800DD79A test so it is live across the calls and forces $s0, with the store at the tail before func_80007798.",
-  "by": "claude-haiku-63",
-  "created_at": 1797210630.892426,
-  "score_before": 1110,
-  "score_after": 1110,
-  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6892ac315d27d91764cd6715f40649c2e95a8788f4377f7c930a0ca5fca244ef"
- },
- {
-  "function": "menuPollCursorInput",
-  "text": "Stalled; saved best stays 1110 (p-form with goto block_6, func_80007798 before `D_80022098 = var_v0`). Tried this session, all worse: if/else-if with store in each arm before the func_80007798 call (1520); `s16 *dp = &D_80022098` at top of block with `*dp` loads/store (2203, frame 0x20). Target: frame 0x18, sw $s0 at 0x10 / sw $ra at 0x14, `lui $s0,%hi(D_80022098)` in each arm, `sh $v0,%lo(D_80022098)($s0)` in delay slot of jal func_80007798. Next step: restore saved_best (get_candidate base=saved_best) and try try_local_repairs on the 1110 candidate for register/operand order around the `lw $v1,0x28($v0)` / `beqz` sequence; the 1110 diff shows `move $s0,$v0` x2 and `lui $v1,%hi(D_800E53C8)` that the target lacks, so the pointer-arithmetic form (`D_800E53A0 + idx*4` via a single base) is the key difference to fix.",
-  "by": "claude-haiku-62",
-  "created_at": 1797211677.085255,
-  "score_before": 1110,
-  "score_after": 1110,
-  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6892ac315d27d91764cd6715f40649c2e95a8788f4377f7c930a0ca5fca244ef"
+  "function": "__osPfsRequestData",
+  "text": "[Released without compiling it once; notes not checked by a compile.] polish_function refused renames of ptr (and of requestformat/cmd) with \"Rename only simple parameters and locals here\"; needs make_readable for the struct-typed local. Left unchanged.",
+  "by": "claude-haiku-109",
+  "created_at": 1797791682.334545,
+  "score_before": 0,
+  "score_after": 0
  }
 ]

@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800CB56C(void); /* matched callee */
-M2C_UNK func_800C656C(M2C_UNK *, M2C_UNK);          /* extern */
+void sceneInitStepTable(void); /* matched callee */
+M2C_UNK sceneBlendBegin(M2C_UNK *, M2C_UNK);          /* extern */
 extern s16 gPhase;
 extern s16 gPhaseIndex;
 extern s16 D_8002209A;
@@ -38,15 +38,15 @@ typedef struct {
 } Rec_func_800CB1D8_D_8008ED40;
 extern Rec_func_800CB1D8_D_8008ED40 D_8008ED40;
 
-void func_800CB1D8(void) {
+/* Resets the scene transition state, starts the blend on gSceneFloatBlock, and sets the phase and timing globals for the next scene step. */ void sceneTransitionInit(void) {
     D_8008ED40.m6 = 0;
     D_8008ED40.m4 = 0;
     D_8008ED40.m2 = 0;
     D_8008ED40.m0 = 0;
     D_80040190 = 1;
-    func_800CB56C();
+    sceneInitStepTable();
     gSceneStateFlags |= 9;
-    func_800C656C(&gSceneFloatBlock, 0);
+    sceneBlendBegin(&gSceneFloatBlock, 0);
     gPhase = 2;
     D_80040178 = -1;
     D_8004010E = 3;

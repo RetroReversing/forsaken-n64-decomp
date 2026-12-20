@@ -27,7 +27,7 @@ extern f32 D_800B8AAC;
 extern f32 D_800B8AB0;
 extern s32 gSceneFrameCounter;
 extern u16 gSceneStateFlags;
-extern s16 gFadeProgress;
+extern s16 gFadeAlpha;
 extern s32 D_800E54C0[][2];
 
 typedef struct {
@@ -98,7 +98,7 @@ void func_800C5D20(s32 *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4, u16 arg5, 
     temp_ft0 = 0.75f;
     temp_ft0 *= arg6;
     if (gSceneStateFlags & 8) {
-        var_s0 = (u16) (s32) ((f32) gFadeProgress * 0.023529414f);
+        var_s0 = (u16) (s32) ((f32) gFadeAlpha * 0.023529414f);
     }
     if ((s16) var_s0 != 6) {
         if ((s16) var_s0 != 0) {

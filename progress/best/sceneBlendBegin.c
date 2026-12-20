@@ -8,7 +8,7 @@ extern s32 gSceneBlendProgress;
 extern f32 gSceneBlendStep;
 void bezierCubicCoeffs(void *, void *, f32 *, f32 *, f32 *);
 
-void func_800C656C(f32 *arg0, u8 arg1) {
+void sceneBlendBegin(f32 *arg0, u8 arg1) {
     u8 t;
     if (((D_800DC7D8 != arg0) || (D_800DC7DC != (arg1 & 0xFF))) && (arg0 != NULL)) {
         D_800DC7DC = arg1;

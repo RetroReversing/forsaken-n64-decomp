@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1797791645.534861,
- "revision": 2566,
+ "saved_at": 1797791782.253188,
+ "revision": 2573,
  "title": "Forsaken",
  "platform": "n64",
  "game": {
@@ -1882,7 +1882,7 @@
   },
   "8467132:2148316524": {
    "vram": 2148316524,
-   "function": "func_800CB56C",
+   "function": "sceneInitStepTable",
    "toolchain": "sn-n64-272-0004",
    "flags": [
     "-G0",
@@ -2142,7 +2142,7 @@
   },
   "8446500:2148295892": {
    "vram": 2148295892,
-   "function": "func_800C64D4",
+   "function": "evalCubicCurvePoint",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -2196,7 +2196,7 @@
   },
   "8445896:2148295288": {
    "vram": 2148295288,
-   "function": "func_800C6278",
+   "function": "upkLoadEntryAlloc",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -2352,7 +2352,7 @@
   },
   "30500:2147511076": {
    "vram": 2147511076,
-   "function": "func_80006B24",
+   "function": "spTaskBegin",
    "toolchain": "sn-n64-272-0004",
    "flags": [
     "-G0",
@@ -2654,7 +2654,7 @@
   },
   "8458572:2148307964": {
    "vram": 2148307964,
-   "function": "func_800C93FC",
+   "function": "updateSceneFade",
    "toolchain": "sn-n64-272-0004",
    "flags": [
     "-G0",
@@ -2745,7 +2745,7 @@
   },
   "8446652:2148296044": {
    "vram": 2148296044,
-   "function": "func_800C656C",
+   "function": "sceneBlendBegin",
    "toolchain": "sn-n64-272-0004",
    "flags": [
     "-G0",
@@ -2903,7 +2903,7 @@
   },
   "8466216:2148315608": {
    "vram": 2148315608,
-   "function": "func_800CB1D8",
+   "function": "sceneTransitionInit",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -3266,8 +3266,7 @@
     "-mgas",
     "-meb",
     "-mhard-float"
-   ],
-   "timeout": 20
+   ]
   },
   "8476008:2148325400": {
    "vram": 2148325400,
@@ -3413,7 +3412,7 @@
   },
   "140800:2147621376": {
    "vram": 2147621376,
-   "function": "func_80021A00",
+   "function": "unsignedDiv64",
    "toolchain": "sn-n64-272-0004",
    "flags": [
     "-G0",
@@ -4847,10 +4846,10 @@
    "matched_by": "claude-haiku-62",
    "readable": true
   },
-  "func_80006B24": {
+  "spTaskBegin": {
    "vram": 2147511076,
    "matched_by": "claude-haiku-62",
-   "readable": false
+   "readable": true
   },
   "func_80006BC0": {
    "vram": 2147511232,
@@ -5210,7 +5209,7 @@
   "guMtxF2L": {
    "vram": 2147535600,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "guMtxL2F": {
    "vram": 2147535752,
@@ -5470,7 +5469,7 @@
   "alCSeqSecToTicks": {
    "vram": 2147548684,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_8000FEAC": {
    "vram": 2147548844,
@@ -5520,7 +5519,7 @@
   "alEvtqNextEvent": {
    "vram": 2147550236,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "alEvtqPostEvent": {
    "vram": 2147550388,
@@ -5805,7 +5804,7 @@
   "_DivS32ByF32": {
    "vram": 2147566140,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "alSndpAllocate": {
    "vram": 2147566304,
@@ -6065,7 +6064,7 @@
   "_filterBuffer": {
    "vram": 2147581196,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "_doModFunc": {
    "vram": 2147581352,
@@ -6095,7 +6094,7 @@
   "alSynFreeVoice": {
    "vram": 2147581904,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "alSynAllocVoice": {
    "vram": 2147582064,
@@ -6340,7 +6339,7 @@
   "osContGetReadData": {
    "vram": 2147589320,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "__osPackReadData": {
    "vram": 2147589476,
@@ -6490,7 +6489,7 @@
   "__osPfsRequestData": {
    "vram": 2147600556,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "__osContGetQueryStatus": {
    "vram": 2147600720,
@@ -6725,7 +6724,7 @@
   "_Ldunscale": {
    "vram": 2147618672,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "formatFloatDigits": {
    "vram": 2147618824,
@@ -6740,7 +6739,7 @@
   "signedDiv64": {
    "vram": 2147620336,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80021690": {
    "vram": 2147620496,
@@ -6762,7 +6761,7 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80021A00": {
+  "unsignedDiv64": {
    "vram": 2147621376,
    "best_score": 8915,
    "best_by": ""
@@ -6997,10 +6996,10 @@
    "best_score": 530,
    "best_by": ""
   },
-  "func_800C6278": {
+  "upkLoadEntryAlloc": {
    "vram": 2148295288,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "func_800C6314": {
    "vram": 2148295444,
@@ -7012,12 +7011,12 @@
    "matched_by": "",
    "readable": true
   },
-  "func_800C64D4": {
+  "evalCubicCurvePoint": {
    "vram": 2148295892,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
-  "func_800C656C": {
+  "sceneBlendBegin": {
    "vram": 2148296044,
    "best_score": 30,
    "best_by": ""
@@ -7132,10 +7131,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_800C93FC": {
+  "updateSceneFade": {
    "vram": 2148307964,
    "matched_by": "claude-haiku-63",
-   "readable": false
+   "readable": true
   },
   "func_800C94A0": {
    "vram": 2148308128,
@@ -7217,10 +7216,10 @@
    "matched_by": "",
    "readable": true
   },
-  "func_800CB1D8": {
+  "sceneTransitionInit": {
    "vram": 2148315608,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "drawFadeOverlay": {
    "vram": 2148315760,
@@ -7242,7 +7241,7 @@
    "best_score": 240,
    "best_by": ""
   },
-  "func_800CB56C": {
+  "sceneInitStepTable": {
    "vram": 2148316524,
    "matched_by": "autopilot",
    "readable": false
@@ -7693,10 +7692,10 @@
   "func_800C5580": "local_source_382252089816",
   "func_800C5A60": "local_source_382252089821",
   "func_800C6044": "local_source_382252089825",
-  "func_800C6278": "local_source_382252089827",
+  "upkLoadEntryAlloc": "local_source_382252089827",
   "func_800C6314": "local_source_382252089828",
   "bezierCubicCoeffs": "local_source_382252089829",
-  "func_800C64D4": "local_source_382252089830",
+  "evalCubicCurvePoint": "local_source_382252089830",
   "sceneBlendUpdate": "local_source_382252089832",
   "queueSpriteDraw": "local_source_382252089838",
   "drawFontChar": "local_source_382252089840",
@@ -7709,7 +7708,7 @@
   "func_800CB098": "local_source_382252089867",
   "func_800CB0BC": "local_source_382252089868",
   "func_800CB0E0": "local_source_382252089869",
-  "func_800CB1D8": "local_source_382252089871",
+  "sceneTransitionInit": "local_source_382252089871",
   "func_800CB384": "local_source_382252089873",
   "menuNextEnabledEntry": "local_source_382252089883",
   "menuPhaseUpdate": "local_source_382252089894",
@@ -7867,7 +7866,7 @@
    "status": "open"
   },
   {
-   "name": "func_80006B24",
+   "name": "spTaskBegin",
    "vram": 2147511076,
    "size": 156,
    "status": "open"
@@ -10359,7 +10358,7 @@
    "status": "open"
   },
   {
-   "name": "func_80021A00",
+   "name": "unsignedDiv64",
    "vram": 2147621376,
    "size": 1596,
    "status": "open"
@@ -10641,7 +10640,7 @@
    "status": "open"
   },
   {
-   "name": "func_800C6278",
+   "name": "upkLoadEntryAlloc",
    "vram": 2148295288,
    "size": 156,
    "status": "open"
@@ -10659,13 +10658,13 @@
    "status": "open"
   },
   {
-   "name": "func_800C64D4",
+   "name": "evalCubicCurvePoint",
    "vram": 2148295892,
    "size": 152,
    "status": "open"
   },
   {
-   "name": "func_800C656C",
+   "name": "sceneBlendBegin",
    "vram": 2148296044,
    "size": 256,
    "status": "open"
@@ -10803,7 +10802,7 @@
    "status": "open"
   },
   {
-   "name": "func_800C93FC",
+   "name": "updateSceneFade",
    "vram": 2148307964,
    "size": 164,
    "status": "open"
@@ -10905,7 +10904,7 @@
    "status": "open"
   },
   {
-   "name": "func_800CB1D8",
+   "name": "sceneTransitionInit",
    "vram": 2148315608,
    "size": 152,
    "status": "open"
@@ -10935,7 +10934,7 @@
    "status": "open"
   },
   {
-   "name": "func_800CB56C",
+   "name": "sceneInitStepTable",
    "vram": 2148316524,
    "size": 40,
    "status": "open"
@@ -12080,6 +12079,12 @@
    "name": "spTaskFinish",
    "address": 2147510772,
    "size": 304,
+   "kind": "func"
+  },
+  {
+   "name": "spTaskBegin",
+   "address": 2147511076,
+   "size": 156,
    "kind": "func"
   },
   {
@@ -13931,6 +13936,12 @@
    "kind": "func"
   },
   {
+   "name": "unsignedDiv64",
+   "address": 2147621376,
+   "size": 1596,
+   "kind": "func"
+  },
+  {
    "name": "unsignedMod64",
    "address": 2147622976,
    "size": 44,
@@ -14321,9 +14332,27 @@
    "kind": "func"
   },
   {
+   "name": "upkLoadEntryAlloc",
+   "address": 2148295288,
+   "size": 156,
+   "kind": "func"
+  },
+  {
    "name": "bezierCubicCoeffs",
    "address": 2148295544,
    "size": 348,
+   "kind": "func"
+  },
+  {
+   "name": "evalCubicCurvePoint",
+   "address": 2148295892,
+   "size": 152,
+   "kind": "func"
+  },
+  {
+   "name": "sceneBlendBegin",
+   "address": 2148296044,
+   "size": 256,
    "kind": "func"
   },
   {
@@ -14345,6 +14374,12 @@
    "kind": "func"
   },
   {
+   "name": "updateSceneFade",
+   "address": 2148307964,
+   "size": 164,
+   "kind": "func"
+  },
+  {
    "name": "phaseStartPending",
    "address": 2148315008,
    "size": 212,
@@ -14357,9 +14392,21 @@
    "kind": "func"
   },
   {
+   "name": "sceneTransitionInit",
+   "address": 2148315608,
+   "size": 152,
+   "kind": "func"
+  },
+  {
    "name": "drawFadeOverlay",
    "address": 2148315760,
    "size": 276,
+   "kind": "func"
+  },
+  {
+   "name": "sceneInitStepTable",
+   "address": 2148316524,
+   "size": 40,
    "kind": "func"
   },
   {
@@ -14873,7 +14920,7 @@
    "kind": "data"
   },
   {
-   "name": "gFadeProgress",
+   "name": "gFadeAlpha",
    "address": 2148422742,
    "size": 2,
    "kind": "data"
@@ -15338,8 +15385,8 @@
   },
   {
    "address": 2147485660,
-   "type": "char[36]",
-   "source": "agent"
+   "type": "s32",
+   "source": "match"
   },
   {
    "address": 2147485696,
@@ -15908,7 +15955,7 @@
   },
   {
    "address": 2147628724,
-   "type": "char *",
+   "type": "s32 *",
    "source": "match"
   },
   {

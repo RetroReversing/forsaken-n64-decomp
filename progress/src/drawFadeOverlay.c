@@ -5,7 +5,7 @@ extern f32 D_800B8D7C;
 extern f32 D_800B8D80;
 extern f32 D_800DCF00;
 extern f32 D_800DCF04;
-extern u16 gFadeProgress;
+extern u16 gFadeAlpha;
 extern s32 gFadeOverlayParam;
 
 typedef struct {
@@ -20,8 +20,8 @@ extern Rec_D_8008ED60 D_8008ED60;
 void func_8000BF9C(void);
 void func_800C67BC(f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
-/* Draws the 320x96 fade band at the top of the screen, with opacity set by gFadeProgress, then advances the transition; when the transition reaches state 0x12 it sets the done flags. */ void drawFadeOverlay(void) {
-    func_800C67BC(0.0f, D_800DCF04, 320.0f + D_800DCF00, D_800DCF04 + 96.0f, 1.0f, gFadeOverlayParam, 0x140, 0x60, 0, 2, 0xFF, 0xFF, 0xFF, (s32)(s16)(0xFF - gFadeProgress));
+/* Draws the 320x96 fade band at the top of the screen, with opacity set by gFadeAlpha, then advances the transition; when the transition reaches state 0x12 it sets the done flags. */ void drawFadeOverlay(void) {
+    func_800C67BC(0.0f, D_800DCF04, 320.0f + D_800DCF00, D_800DCF04 + 96.0f, 1.0f, gFadeOverlayParam, 0x140, 0x60, 0, 2, 0xFF, 0xFF, 0xFF, (s32)(s16)(0xFF - gFadeAlpha));
     func_8000BF9C();
     if (D_8008ED60.mF == 0x12) {
         D_8008ED60.mE = 0x12;

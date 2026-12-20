@@ -3,7 +3,7 @@ s32 func_800C88B0();
 extern f32 D_800B8B5C;
 extern f32 D_800B8B60;
 extern u16 gSceneStateFlags;
-extern s16 gFadeProgress;
+extern s16 gFadeAlpha;
 extern void *gDisplayListWritePtr;
 
 void func_800C8BE0(u8 *arg0, void *arg1, u16 arg2, s16 arg3_in, u16 arg4, u8 arg5, u8 arg6, u8 arg7, s32 arg8) {
@@ -21,10 +21,10 @@ void func_800C8BE0(u8 *arg0, void *arg1, u16 arg2, s16 arg3_in, u16 arg4, u8 arg
     var_s3 = arg2;
   arg3 = arg3_in;
     sp18 = arg2;
-    if ((arg8 & 0xFF) <= gFadeProgress) {
+    if ((arg8 & 0xFF) <= gFadeAlpha) {
         a1 = 0;
     } else {
-        a1 = arg8 - ((u8 *)&gFadeProgress)[1];
+        a1 = arg8 - ((u8 *)&gFadeAlpha)[1];
     }
     if (gSceneStateFlags & 8) {
 void *p;
@@ -61,8 +61,8 @@ void *p;
             idx = (s32)c - 0x20;
             if (gSceneStateFlags & 8) {
                 { long long phantom_wide = arg2; }
-                do { do { do { do { func_800C88B0(arg1, (u8) (idx & 0xFF), (s16)(var_s3 - (gFadeProgress / 30)), arg3, (s32)(s16)arg4); } while (0); } while (0); } while (0); } while (0);
-                func_800C88B0(arg1, (u8) (idx & 0xFF), (s16) (var_s3 + (gFadeProgress / 30)), arg3);
+                do { do { do { do { func_800C88B0(arg1, (u8) (idx & 0xFF), (s16)(var_s3 - (gFadeAlpha / 30)), arg3, (s32)(s16)arg4); } while (0); } while (0); } while (0); } while (0);
+                func_800C88B0(arg1, (u8) (idx & 0xFF), (s16) (var_s3 + (gFadeAlpha / 30)), arg3);
             } else {
                 func_800C88B0(arg1, (u8) (idx & 0xFF), (s16)var_s3, arg3);
             }

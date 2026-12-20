@@ -1,23 +1,23 @@
-void alSynFreeVoice(ALSynth *drvr, ALVoice *voice)
+/* Releases a voice's physical voice: a stolen voice gets a free-voice message to its channel filter, otherwise the pvoice is freed directly. */ void alSynFreeVoice(ALSynth *drvr, ALVoice *voice)
 {
-    ALFilter *f;
-    ALFreeParam *update;
+    ALFilter *filter;
+    ALFreeParam *freeParam;
 
     if (voice->pvoice) {
 
         if (voice->pvoice->offset) { /* if voice was stolen */
-            update = (ALFreeParam *)__allocParam();
-            ALFailIf(update == 0, ERR_ALSYN_NO_UPDATE);
+            freeParam = (ALFreeParam *)__allocParam();
+            ALFailIf(freeParam == 0, ERR_ALSYN_NO_UPDATE);
 
             /*
              * set voice data
              */
-            update->delta  = drvr->paramSamples + voice->pvoice->offset;
-            update->type   = AL_FILTER_FREE_VOICE;
-            update->pvoice = voice->pvoice;
+            freeParam->delta  = drvr->paramSamples + voice->pvoice->offset;
+            freeParam->type   = AL_FILTER_FREE_VOICE;
+            freeParam->pvoice = voice->pvoice;
 
-            f = voice->pvoice->channelKnob;
-            (*f->setParam)(f, AL_FILTER_ADD_UPDATE, update);
+            filter = voice->pvoice->channelKnob;
+            (*filter->setParam)(filter, AL_FILTER_ADD_UPDATE, freeParam);
         } else {
             _freePVoice(drvr, voice->pvoice);
         }

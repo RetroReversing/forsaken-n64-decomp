@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 func_800C5AE8();                                /* extern */
-M2C_UNK func_800C64D4(M2C_UNK *, f32, M2C_UNK *);   /* extern */
+M2C_UNK evalCubicCurvePoint(M2C_UNK *, f32, M2C_UNK *);   /* extern */
 M2C_UNK guLookAtF(M2C_UNK *, s32, f32, s32, f32, f32, f32, s32, f32, s32); /* extern */
 M2C_UNK guMtxCatF(M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
 M2C_UNK guMtxF2L(M2C_UNK *, s32);                   /* extern */
@@ -25,7 +25,7 @@ extern f32 D_800B8AD0;
 extern M2C_UNK gSceneBlendVecA;
 extern M2C_UNK gSceneBlendVecB;
 extern u16 gSceneStateFlags;
-extern s16 gFadeProgress;
+extern s16 gFadeAlpha;
 extern M2C_UNK gSceneTransformMtxF;
 extern M2C_UNK gSceneBlendSrcA;
 extern M2C_UNK gSceneBlendSrcB;
@@ -39,13 +39,13 @@ extern f32 gSceneBlendStep;
     s32 mtxHandle;
 
     mtxHandle = func_800C5AE8();
-    func_800C64D4(&gSceneBlendSrcA, gSceneBlendProgress, &gSceneBlendVecA);
-    func_800C64D4(&gSceneBlendSrcB, gSceneBlendProgress, &gSceneBlendVecB);
+    evalCubicCurvePoint(&gSceneBlendSrcA, gSceneBlendProgress, &gSceneBlendVecA);
+    evalCubicCurvePoint(&gSceneBlendSrcB, gSceneBlendProgress, &gSceneBlendVecB);
     one = 1.0f;
     guLookAtF(viewMtx, M2C_FIELD(&gSceneBlendVecA, s32 *, 0), -M2C_FIELD(&gSceneBlendVecA, f32 *, 4), M2C_FIELD(&gSceneBlendVecA, s32 *, 8), M2C_FIELD(&gSceneBlendVecB, f32 *, 0), -M2C_FIELD(&gSceneBlendVecB, f32 *, 4), M2C_FIELD(&gSceneBlendVecB, f32 *, 8), 0, one, 0);
     guMtxCatF(viewMtx, &gSceneTransformMtxF, viewMtx);
     guMtxF2L(viewMtx, mtxHandle);
-    if (((gSceneStateFlags & 0x18) == 0x18) || (gFadeProgress == 0xFF)) {
+    if (((gSceneStateFlags & 0x18) == 0x18) || (gFadeAlpha == 0xFF)) {
         nextProgress = gSceneBlendProgress + gSceneBlendStep;
         gSceneBlendProgress = nextProgress;
         if (one < nextProgress) {

@@ -1,6 +1,6 @@
 void spTaskQueueAdvance(void);
 void spTaskFinish(void *);
-void func_80006B24(unsigned char *);
+void spTaskBegin(unsigned char *);
 void func_80018D80(void);
 int osRecvMesg(void *, void *, int);
 void osSetEventMesg(int, int, int);
@@ -72,7 +72,7 @@ void func_800065D8(void) {
             spTaskFinish(*(void **)sum_arm);
             continue;
         case 1:
-            func_80006B24(*(unsigned char **)(spTaskQueue + 4));
+            spTaskBegin(*(unsigned char **)(spTaskQueue + 4));
             continue;
         case 3:
             do { do { D_800233B8++; } while (0); } while (0);

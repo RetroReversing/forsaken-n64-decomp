@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 extern M2C_UNK D_80040150;
 
-void func_800CB56C(void) {
+void sceneInitStepTable(void) {
     M2C_FIELD(&D_80040150, s16 *, 0) = 0;
     M2C_FIELD(&D_80040150, s16 *, 2) = 1;
     M2C_FIELD(&D_80040150, s16 *, 4) = 2;

@@ -20,9 +20,9 @@ M2C_UNK debugPrintf(); /* extern */
 M2C_UNK func_8000BD88(); /* extern */
 M2C_UNK func_8000DAB0();                            /* extern */
 s32 pakCheckSaveFiles();                                /* extern */
-s32 func_800C6278(s16, M2C_UNK *);                  /* extern */
+s32 upkLoadEntryAlloc(s16, M2C_UNK *);                  /* extern */
 s32 func_800C6314(s32, s32, M2C_UNK);               /* extern */
-M2C_UNK func_800C656C(M2C_UNK *, M2C_UNK);          /* extern */
+M2C_UNK sceneBlendBegin(M2C_UNK *, M2C_UNK);          /* extern */
 M2C_UNK func_800CAEF8();                            /* extern */
 M2C_UNK func_800CE448();                            /* extern */
 extern s16 gPhase;
@@ -65,7 +65,7 @@ extern M2C_UNK gSelectionMenuRecord;
 extern u16 gActiveRecordIndex;
 extern M2C_UNK D_800E5400;
 extern s16 gActiveSlotIndex;
-extern s16 gFadeProgress;
+extern s16 gFadeAlpha;
 extern s16 gSceneTransitionTimer;
 extern M2C_UNK *gCurrentMenuPtr;
 extern M2C_UNK D_800E54C0;
@@ -268,7 +268,7 @@ __repair_addr = (char *)((&D_800E54C0 + 0x24));
     var_s2 = 0;
     do {
         temp_s0_2 = var_s2;
-        temp_v0_3 = func_800C6278(M2C_FIELD(&(&sp10[0])[temp_s0_2], s16 *, 0x158), &D_80040128);
+        temp_v0_3 = upkLoadEntryAlloc(M2C_FIELD(&(&sp10[0])[temp_s0_2], s16 *, 0x158), &D_80040128);
         temp_v1 = var_s2 + 1;
         var_s2 = temp_v1;
         *(s32 *)((temp_s0_2 * 4) + &gFadeOverlayParam) = temp_v0_3;
@@ -287,7 +287,7 @@ __repair_addr = (char *)((&D_800E54C0 + 0x24));
     gSceneFillR = 8;
     gSceneFillG = 8;
     gSceneFillB = 8;
-    gFadeProgress = 0xFF;
+    gFadeAlpha = 0xFF;
     gSceneTransitionTimer = 0;
     gActiveRecordIndex = 0;
     gActiveSlotIndex = 0;
@@ -500,5 +500,5 @@ block_54:
         }
         goto block_69;
     }
-    func_800C656C(var_a0, 1);
+    sceneBlendBegin(var_a0, 1);
 }

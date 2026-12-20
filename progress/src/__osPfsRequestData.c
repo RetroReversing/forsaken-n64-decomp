@@ -682,41 +682,23 @@ s32 func_80064730(OSMesgQueue* mq, u8* pattern) ;
                     
                
  
-void __osPfsRequestData(u8 cmd) {
-    u8* ptr = (u8*)&contRamReadCmds;
-    __OSContRequesFormat requestformat;
+/* Fills the controller RAM read command buffer with one read request per controller, then writes the end-of-list marker (0xFE). */ void __osPfsRequestData(u8 cmd) {
+    u8* cursor = (u8*)&contRamReadCmds;
+    __OSContRequesFormat requestFormat;
     int i;
     contRamReadPending = cmd;
     contRamReadCmds.pifstatus = 1;
-    requestformat.dummy = 0xff;
-    requestformat.txsize = 1;
-    requestformat.rxsize = 3;
-    requestformat.cmd = cmd;
-    requestformat.typeh = 0xff;
-    requestformat.typel = 0xff;
-    requestformat.status = 0xff;
-    requestformat.dummy1 = 0xff;
+    requestFormat.dummy = 0xff;
+    requestFormat.txsize = 1;
+    requestFormat.rxsize = 3;
+    requestFormat.cmd = cmd;
+    requestFormat.typeh = 0xff;
+    requestFormat.typel = 0xff;
+    requestFormat.status = 0xff;
+    requestFormat.dummy1 = 0xff;
     for (i = 0; i < __osMaxControllers; i++) {
-        *((__OSContRequesFormat*)ptr) = requestformat;
-        ptr += sizeof(__OSContRequesFormat);
+        *((__OSContRequesFormat*)cursor) = requestFormat;
+        cursor += sizeof(__OSContRequesFormat);
     }
-    *ptr = 0xfe;
+    *cursor = 0xfe;
 }
-void func_80064950(u8* pattern, OSContStatus* data) ;
-            
-                                       
-          
-                
-                           
-                                                                            
-                                                      
-                                                             
-                               
-                     
-         
-                                                                        
-                                            
-                         
-     
-                    
- 

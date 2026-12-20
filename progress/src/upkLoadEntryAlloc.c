@@ -22,14 +22,14 @@ s32 func_800C49E8(s32, M2C_UNK);                    /* extern */
 extern M2C_UNK *pfsErrorMsg;
 extern M2C_UNK D_80089FD0;
 
-s32 func_800C6278(s32 arg0, s32 *arg1) {
-    s32 temp_v0;
+/* Allocates a buffer sized for UPK table entry index, DMAs that entry in from ROM, and returns the buffer. */ s32 upkLoadEntryAlloc(s32 index, s32 *table) {
+    s32 buf;
 
-    temp_v0 = func_800C49E8(romReadWord(*arg1 + (arg0 * 0xC) + 4), 4);
-    if (temp_v0 == 0) {
+    buf = func_800C49E8(romReadWord(*table + (index * 0xC) + 4), 4);
+    if (buf == 0) {
         pfsErrorMsg = "Not enough memory!";
         __builtin_mips_debug_break_1_1();
     }
-    upkLoadEntry(arg0, temp_v0, arg1, (s32) &D_80089FD0);
-    return temp_v0;
+    upkLoadEntry(index, buf, table, (s32) &D_80089FD0);
+    return buf;
 }

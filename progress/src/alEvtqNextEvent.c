@@ -1,37 +1,25 @@
-/* identical to func_8001110C in CAL SPEED (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80064ECC in SPACE INVADERS (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8000F8EC in Donald Duck Goin' Qu (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alEvtqNextEvent in PGA European Tour (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8006B71C in Monaco Grand Prix (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8009096C in RALLY CHALLENGE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8000F84C in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8009563C in RAZOR FREESTYLE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8009E7EC in MarioParty2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alEvtqNextEvent in SCARS (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80035DDC in Waialae Country Club (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alEvtqNextEvent in Iggy's Reckin' Balls (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alEvtqNextEvent in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 s32 osSetIntMask(s32);
 s32 alLink(void *, void *);
 s32 alUnlink(void *);
 s32 alCopy(void *, s16 *, s32);
 
-s32 alEvtqNextEvent(void *arg0, s16 *arg1) {
-    s32 temp_s3;
-    s32 var_s0;
-    s32 *temp_s0;
+/* Pops the first event off the queue's list into msg and returns its delta time, relinking the node onto the queue; when the list is empty msg's type is set to -1 and 0 is returned. */
+s32 alEvtqNextEvent(void *evtq, s16 *msg) {
+    s32 intMask;
+    s32 delta;
+    s32 *node;
 
-    temp_s3 = osSetIntMask(1);
-    temp_s0 = *(s32 **)((s8 *)arg0 + 8);
-    if (temp_s0 != NULL) {
-        alUnlink(temp_s0);
-        alCopy((s8 *)temp_s0 + 0xC, arg1, 0x10);
-        alLink(temp_s0, arg0);
-        var_s0 = *(s32 *)((s8 *)temp_s0 + 8);
+    intMask = osSetIntMask(1);
+    node = *(s32 **)((s8 *)evtq + 8);
+    if (node != NULL) {
+        alUnlink(node);
+        alCopy((s8 *)node + 0xC, msg, 0x10);
+        alLink(node, evtq);
+        delta = *(s32 *)((s8 *)node + 8);
     } else {
-        *arg1 = -1;
-        var_s0 = 0;
+        *msg = -1;
+        delta = 0;
     }
-    osSetIntMask(temp_s3);
-    return var_s0;
+    osSetIntMask(intMask);
+    return delta;
 }

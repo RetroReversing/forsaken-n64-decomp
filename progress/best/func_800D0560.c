@@ -19,7 +19,7 @@ extern s16 D_800E4BCE;
 extern u8 gSaveSlotTable[];
 extern u16 gSceneStateFlags;
 extern s16 gActiveSlotIndex;
-extern s16 gFadeProgress;
+extern s16 gFadeAlpha;
 extern u8 *gCurrentMenuPtr;
 extern s32 D_800E5A40;
 extern s32 gStorageFreeSpace;
@@ -103,17 +103,17 @@ s32 __cmp_global_0;
         v = (u32)((s32)(fv - 2147483600.0f) | 0x80000000);
     }
     v += 0xB4;
-    if ((__cmp_global_0 = gFadeProgress) < v) {
-        v = v - gFadeProgress;
+    if ((__cmp_global_0 = gFadeAlpha) < v) {
+        v = v - gFadeAlpha;
     } else {
         v = 0;
     }
     if (gMenuRowBase > 0) {
-        if ((__cmp_global_0 = gFadeProgress) >= v) {
+        if ((__cmp_global_0 = gFadeAlpha) >= v) {
             queueSpriteDraw(D_800E4BC8, D_800E4BCA, 0x20, 0x10, D_800E5628, 0, 3, 0xFF, 0xFF, 0xFF, 0, 0);
             v = 0;
         } else {
-            v -= gFadeProgress;
+            v -= gFadeAlpha;
             {
             s32 loopConst = 0xFF;
             do { {
@@ -126,7 +126,7 @@ s32 __cmp_global_0;
         }
     }
     if ((gMenuRowBase + 5) < 0x10) {
-        queueSpriteDraw(D_800E4BCC, D_800E4BCE, 0x20, 0x10, D_800E5624, 0, 3, 0xFF, 0xFF, 0xFF, (__cmp_global_0 = gFadeProgress) < v ? v & 0xFF : 0, 0);
+        queueSpriteDraw(D_800E4BCC, D_800E4BCE, 0x20, 0x10, D_800E5624, 0, 3, 0xFF, 0xFF, 0xFF, (__cmp_global_0 = gFadeAlpha) < v ? v & 0xFF : 0, 0);
     }
     if (!(gSceneStateFlags & 8)) {
         s16 *st = (s16 *)gCurrentMenuPtr;

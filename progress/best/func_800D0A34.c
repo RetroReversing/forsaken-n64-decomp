@@ -15,7 +15,7 @@ extern short D_800E4BDE;
 extern char gSaveSlotTable[];
 extern unsigned short gSceneStateFlags;
 extern short gActiveSlotIndex;
-extern short gFadeProgress;
+extern short gFadeAlpha;
 extern int gMatchingSaveFileCount;
 extern int gMenuRowBase;
 unsigned char *func_80002F08(unsigned char *);
@@ -107,18 +107,18 @@ void func_800D0A34(void) {
         var_v0 = (u32)((int) (temp_fv1 - 2147483600.0f) | 0x80000000);
     }
     temp_v1_2 = var_v0 + 0xB4;
-    if ((__cmp_global_0 = gFadeProgress) >= temp_v1_2)
+    if ((__cmp_global_0 = gFadeAlpha) >= temp_v1_2)
     {
         var_s0_2 = 0;
     }
     else
     {
-      var_s0_2 = temp_v1_2 - gFadeProgress;
+      var_s0_2 = temp_v1_2 - gFadeAlpha;
     }
     if (gMenuRowBase > 0)
     {
-        temp_v1_2 = gFadeProgress < var_s0_2;
-        var_s0_2 -= gFadeProgress;
+        temp_v1_2 = gFadeAlpha < var_s0_2;
+        var_s0_2 -= gFadeAlpha;
         if (temp_v1_2 == 0)
         {
             queueSpriteDraw(D_800E4BD8, D_800E4BDA, 0x20, 0x10, 0, 0);
@@ -131,7 +131,7 @@ void func_800D0A34(void) {
     }
     if ((gMenuRowBase + 7) < gMatchingSaveFileCount)
     {
-        queueSpriteDraw(D_800E4BDC, D_800E4BDE, 0x20, 0x10, (__cmp_global_0 = gFadeProgress) >= var_s0_2 ? 0 : (var_s0_2 - gFadeProgress) & 0xFF, 0);
+        queueSpriteDraw(D_800E4BDC, D_800E4BDE, 0x20, 0x10, (__cmp_global_0 = gFadeAlpha) >= var_s0_2 ? 0 : (var_s0_2 - gFadeAlpha) & 0xFF, 0);
     }
     if (!(gSceneStateFlags & 8))
     {

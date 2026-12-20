@@ -1,6 +1,6 @@
 typedef struct { char b[8]; } Blob8;
 extern struct { u32 * value; } D_8004011C;
-extern s16 gFadeProgress;
+extern s16 gFadeAlpha;
 extern Blob8 D_800B8AD4;
 void func_800C6B0C(f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
 
@@ -23,10 +23,10 @@ void func_800C67BC(f32 arg0_in, f32 arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5
     *(Blob8 *)&sp28[0] = D_800B8AD4;
     fa1 = arg1;
     s3 = arg5;
-    if ((s16) arg13 <= gFadeProgress) {
+    if ((s16) arg13 <= gFadeAlpha) {
         fv1 = 0;
     } else {
-        fv1 = arg13 - (u16) gFadeProgress;
+        fv1 = arg13 - (u16) gFadeAlpha;
     }
     v0b = D_8004011C.value + 2;
     D_8004011C.value[2] = 0xBA001301;

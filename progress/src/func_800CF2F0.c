@@ -1,4 +1,4 @@
-s32 func_800C656C();
+s32 sceneBlendBegin();
 extern char gSceneFloatBlock[];
 extern char gSaveSlotTable[];
 extern u16 gSceneStateFlags;
@@ -15,7 +15,7 @@ char *__repair_addr;
 
         if (*(s32 *)(__repair_addr) & 0x8000) {
             gSceneStateFlags |= 9;
-            func_800C656C(gSceneFloatBlock, 0);
+            sceneBlendBegin(gSceneFloatBlock, 0);
         }
     }
 }

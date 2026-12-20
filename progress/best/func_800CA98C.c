@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 void guScaleF(void *, f32, f32, f32); /* matched callee */
 s32 osRecvMesg(void *, void *, s32); /* matched callee */
-M2C_UNK func_800C656C(s32, M2C_UNK);                /* extern */
+M2C_UNK sceneBlendBegin(s32, M2C_UNK);                /* extern */
 M2C_UNK func_800C9F64(M2C_UNK *);                   /* extern */
 M2C_UNK func_800CAC18();                            /* extern */
 M2C_UNK guPerspective(M2C_UNK *, M2C_UNK *, f32, f32, f32, f32, f32); /* extern */
@@ -102,7 +102,7 @@ void func_800CA98C(void) {
                       var_a1 = 0;
                   }
               }
-              func_800C656C(var_a0, var_a1);
+              sceneBlendBegin(var_a0, var_a1);
               if (gActiveRecordIndex > 0) {
                   temp_v0_3 = (u16) gActiveRecordIndex - 1;
                   gCurrentMenuPtr = *(s32 *)(((s32) (temp_v0_3 << 0x10) >> 0xE) + (u8 *)&D_800E5400);
@@ -119,9 +119,9 @@ void func_800CA98C(void) {
               gCurrentMenuPtr = gActiveDataPtr;
               (((Rec_func_800CA98C_D_800E5460 *) gActiveDataPtr)->m6) = 0;
               if ((((Rec_func_800CA98C_D_800E5460 *) gActiveDataPtr)->mC) & 0x20) {
-                  func_800C656C((((Rec_func_800CA98C_D_800E5460 *) gActiveDataPtr)->m1C), 0);
+                  sceneBlendBegin((((Rec_func_800CA98C_D_800E5460 *) gActiveDataPtr)->m1C), 0);
               } else {
-                  func_800C656C((((Rec_func_800CA98C_D_800E5460 *) gActiveDataPtr)->m1C), 1);
+                  sceneBlendBegin((((Rec_func_800CA98C_D_800E5460 *) gActiveDataPtr)->m1C), 1);
               }
           }
       }

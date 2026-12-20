@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void func_800C93C4(void); /* matched callee */
-void func_800C93FC(void); /* matched callee */
+void updateSceneFade(void); /* matched callee */
 void func_800D18C4(void); /* matched callee */
 u32 guRandom(void); /* matched callee */
 s32 sceneBlendUpdate();                                /* extern */
@@ -147,7 +147,7 @@ loop_4:
     if (!(gSceneStateFlags & 8)) {
         goto block_6;
     }
-    func_800C93FC();
+    updateSceneFade();
 block_6:
     temp_v0_2 = sceneBlendUpdate();
     {

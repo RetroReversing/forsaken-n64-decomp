@@ -34,7 +34,7 @@ extern u16 D_800E5396;
 extern char gSaveSlotTable[];
 extern u16 gSceneStateFlags;
 extern s16 gActiveSlotIndex;
-extern u16 gFadeProgress;
+extern u16 gFadeAlpha;
 extern s32 *gActiveDataPtr;
 extern void *D_80176318;
 extern u16 gListSelectedIndex;
@@ -86,7 +86,7 @@ void func_800CE6AC(void) {
   s32 __repair_narrow_D_800E5456;
 
     guard_value = (gListSelectedIndex * 0x30); temp_s1 = (((Rec_func_800CE6AC_p80176318 *) D_80176318)->m0) + guard_value;
-    temp_s7 = gFadeProgress;
+    temp_s7 = gFadeAlpha;
     if (!(gSceneStateFlags & 8))
     {
         if (D_800E286C == 0)
@@ -162,7 +162,7 @@ block_20:
                 D_800E286E = var_v0;
             }
         }
-        gFadeProgress = (u16) D_800E286E;
+        gFadeAlpha = (u16) D_800E286E;
         if (M2C_FIELD((((s16) D_800E5396 * 0x30) + (((Rec_func_800CE6AC_p80176318 *) D_80176318)->m0)), s16 *, 6) != M2C_FIELD((((s16) D_800E5394 * 0x30) + (((Rec_func_800CE6AC_p80176318 *) D_80176318)->m0)), s16 *, 6))
         {
             var_s4 = (s32) ((f32) (s16) (u16) D_800E286E * 0.023529414f);
@@ -200,7 +200,7 @@ block_32:
         func_800C5D20(&sp30, (((Rec_func_800CE6AC_temp_s1 *) temp_s1)->mC), (((Rec_func_800CE6AC_temp_s1 *) temp_s1)->m10), (((Rec_func_800CE6AC_temp_s1 *) temp_s1)->m14), (s32) (((Rec_func_800CE6AC_temp_s1 *) temp_s1)->m6), var_v0_2 >> 0x10, (((Rec_func_800CE6AC_temp_s1 *) temp_s1)->m8), 2);
     }
     temp_fa0 = D_800E2870 + D_800E2874;
-    gFadeProgress = temp_s7;
+    gFadeAlpha = temp_s7;
     D_800E2870 = temp_fa0;
     temp_fv1 = cosf(temp_fa0) * 64.0f;
     if (!(2147483600.0f <= temp_fv1))
@@ -214,7 +214,7 @@ block_32:
     }
     var_v0_2 &= 0xFF;
     var_v0_2 = var_v0_2 + 0xB4;
-    __repair_narrow_D_800E5456 = (s16) gFadeProgress;
+    __repair_narrow_D_800E5456 = (s16) gFadeAlpha;
     guard_value = ((__repair_narrow_D_800E5456) >= var_v0_2);
     var_s0 = 0;
     if (guard_value)
@@ -222,11 +222,11 @@ block_32:
     }
     else
     {
-      var_s0 = var_v0_2 - gFadeProgress;
+      var_s0 = var_v0_2 - gFadeAlpha;
     }
     if ((s32) gListSelectedIndex < ((((Rec_func_800CE6AC_D_80176318 *) D_80176318)->m4) - 1))
     {
-        temp_v0_2 = var_s0 - gFadeProgress;
+        temp_v0_2 = var_s0 - gFadeAlpha;
         if ((__repair_narrow_D_800E5456) >= var_s0)
         {
             var_s0 = 0;
@@ -240,11 +240,11 @@ block_32:
     }
     if (gListSelectedIndex != 0)
     {
-        if ((s16) gFadeProgress >= var_s0)
+        if ((s16) gFadeAlpha >= var_s0)
         {
             queueSpriteDraw(0x3C, 0x6A, 0x20, 0x10, 0, 0);
             return;
         }
-        queueSpriteDraw(0x3C, 0x6A, 0x20, 0x10, (unsigned char)(var_s0 - gFadeProgress), 0);
+        queueSpriteDraw(0x3C, 0x6A, 0x20, 0x10, (unsigned char)(var_s0 - gFadeAlpha), 0);
     }
 }

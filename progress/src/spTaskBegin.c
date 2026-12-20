@@ -7,17 +7,18 @@ s32 func_800063D0(void *);
 void spTaskQueueAdvance(void);
 void func_8000AD90(s32 *, s32);
 
-void func_80006B24(u8 *arg0) {
-    if (arg0 == NULL) {
+/* Begins an SP task: clears its flag bit 0x02, optionally calls func_8000AD90 for a kind-1 task, then advances the queue when func_800063D0 reports it cannot start. */
+void spTaskBegin(u8 *task) {
+    if (task == NULL) {
         pfsErrorMsg = &gDpTaskNoTaskErrorText;
-        *(s32 *)arg0 = -1;
+        *(s32 *)task = -1;
     }
     D_800401F4 = 0;
-    arg0[0] = arg0[0] & 0xFD;
-    if (D_800233B4 != 0 && **(s32 ***)(arg0 + 0xC) == 1) {
+    task[0] = task[0] & 0xFD;
+    if (D_800233B4 != 0 && **(s32 ***)(task + 0xC) == 1) {
         func_8000AD90(&D_80137678, 0);
     }
-    if (func_800063D0(arg0) != 0) {
+    if (func_800063D0(task) != 0) {
         spTaskQueueAdvance();
     }
 }

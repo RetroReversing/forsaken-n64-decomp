@@ -19,18 +19,18 @@ extern M2C_UNK D_800016D0;
 extern M2C_UNK D_800016D4;
 extern f64 D_800016E0;
 
-s32 _DivS32ByF32(s32 arg0, f32 arg1) {
-    f64 temp_ft0;
-    s32 var_v1;
+/* Divides an s32 by a float divisor (asserting it is nonzero), clamping the result to 0x7FFFFFFF when it is too large. */ s32 _DivS32ByF32(s32 value, f32 divisor) {
+    f64 quotient;
+    s32 result;
 
-    if (arg1 == 0.0f) {
+    if (divisor == 0.0f) {
         alAssert(&D_800016D0, &D_800016D4, 0x11D);
     }
-    temp_ft0 = (f64) ((f32) arg0 / arg1);
-    if (D_800016E0 < temp_ft0) {
-        var_v1 = 0x7FFFFFFF;
+    quotient = (f64) ((f32) value / divisor);
+    if (D_800016E0 < quotient) {
+        result = 0x7FFFFFFF;
     } else {
-        var_v1 = (s32) temp_ft0;
+        result = (s32) quotient;
     }
-    return var_v1;
+    return result;
 }

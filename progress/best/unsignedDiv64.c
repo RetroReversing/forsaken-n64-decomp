@@ -1,7 +1,7 @@
 /* Partial candidate from function #1236950582118 in project #288; rechecked locally. */
 extern u8 D_800011E0[];
 
-s32 func_80021A00(u32 arg0, u32 arg1, u32 arg2, u32 arg3, void *arg4) {
+s32 unsignedDiv64(u32 arg0, u32 arg1, u32 arg2, u32 arg3, void *arg4) {
     void *arg4_2 = arg4;
     u16 temp_a3;
     s32 temp_a3_3;
