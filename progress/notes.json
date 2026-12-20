@@ -1887,15 +1887,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:eae479ad56ce976b2c84effdc03e90ac91e6ecb23e32f5d8a9a1c9dd986d7b0a"
  },
  {
-  "function": "menuTransitionInit",
-  "text": "Best 60 (96%, revision 8c622cf52e44eb00ae68): `if (D_80022096 == 0) { D_800DDD20 = 0; D_800DDD22 = 1; } else { D_800DDD20 = 1; D_800DDD22 = 4; }` (sn-n64-272-0004 -O2). Only difference: the target's `sh $zero,%lo(D_800DDD20)` comes after the `lui` pair, while mine is emitted before the second lui. -O1 gives 620, the draft gives 620, and the store-order swap gives 1010. Next step: try a `s16` temporary for the 0 value, or split the branches so the D_800DDD20 store is in its own statement after the D_800DDD22 one in the then-branch only.",
-  "by": "claude-haiku-63",
-  "created_at": 1797181417.667052,
-  "score_before": 620,
-  "score_after": 60,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:440124ffbc86fd443d53e591777c80cb751ebf52de5153a61ac10ffab0474430"
- },
- {
   "function": "phaseStateReset",
   "text": "Best 210 (83.8%) with a temp for the D_800E35A6 read: `u16 t; D_80040178 = 0; D_80022098 = 0x1B; D_800E3CEC = 0; t = D_800E35A6; D_8004010E = t + 1;`. Remaining diff: target hoists both the D_80040178 and D_80022098 lui's to the top (lui v0 40178; lui v1 22098; sh; addiu; sh), while the compiler emits each lui just before its store. Tried: plain form at -O1 and -O2 (420, same as saved); swapping first two stores (290, worse). Next step: find a source form that makes the D_80022098 address live across the first store (e.g. a local pointer `s16 *p = &D_80022098` taken before the first store), untested.",
   "by": "claude-haiku-62",
@@ -16645,5 +16636,14 @@
   "score_before": 4825,
   "score_after": 3935,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:228c76467b5f64d77be1f39655551170c3a646b41b1a7df41775410c235b38eb"
+ },
+ {
+  "function": "menuTransitionInit",
+  "text": "Best 60 (96%, revision 8c622cf52e44eb00ae68): `if (D_80022096 == 0) { D_800DDD20 = 0; D_800DDD22 = 1; } else { D_800DDD20 = 1; D_800DDD22 = 4; }` (sn-n64-272-0004 -O2). Only difference: the target's `sh $zero,%lo(D_800DDD20)` comes after the `lui` pair, while mine is emitted before the second lui. -O1 gives 620, the draft gives 620, and the store-order swap gives 1010. Next step: try a `s16` temporary for the 0 value, or split the branches so the D_800DDD20 store is in its own statement after the D_800DDD22 one in the then-branch only.",
+  "by": "claude-haiku-63",
+  "created_at": 1797181417.667052,
+  "score_before": 620,
+  "score_after": 60,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:440124ffbc86fd443d53e591777c80cb751ebf52de5153a61ac10ffab0474430"
  }
 ]
