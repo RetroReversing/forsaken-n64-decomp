@@ -13,7 +13,7 @@ extern char slotStates[];
 extern char D_8004013C[];
 extern u8 D_80040151;
 extern u16 gSlotCountdown;
-extern u16 slotCounter;
+extern u16 slotFrameCount;
 extern char D_800C4474[];
 extern char D_800C4490[];
 extern s8 gSaveFileMissingFlag;
@@ -107,7 +107,7 @@ void func_800CFB54(void) {
     sp50 = D_800220C0;
     sp54 = D_800220BC;
     sp60 = gSlotCountdown;
-    sp62 = slotCounter;
+    sp62 = slotFrameCount;
     do {
         temp_v0_3 = *(u8 *)var_t5;
         var_t5 += 1;

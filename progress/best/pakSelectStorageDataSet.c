@@ -1,5 +1,5 @@
 s32 pakCheckSaveFiles();
-s32 func_800CF87C(s32, void *);
+s32 sceneLoadActiveRecord(s32, void *);
 extern s8 D_800220AD;
 extern char gPakFallbackDataSet[];
 extern char gStorageDataSet[];
@@ -39,7 +39,7 @@ notA:
     { { void *__fence_p; do { __fence_p = p; } while (0); gActiveDataPtr = __fence_p; }
     gSceneStateFlags |= 0xA; return; }
 call:
-    func_800CF87C(t, &gActiveDataPtr);
+    sceneLoadActiveRecord(t, &gActiveDataPtr);
     D_800220AD = 1;
     return;
     { void *__fence_p; do { __fence_p = p; } while (0); gActiveDataPtr = __fence_p; }

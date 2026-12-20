@@ -1,16 +1,16 @@
 extern s32 D_800220B4;
 
-void recordStoreSlotWords(s32 *arg0, char *arg1, s32 arg2) {
+/* Writes count words from values into the current slot field of consecutive 0x24-byte records. */ void recordStoreSlotWords(s32 *values, char *records, s32 count) {
     s32 i;
-    u32 off;
+    u32 slotOffset;
 
     i = 0;
-    if (arg2 > 0) {
-        off = (u32)(D_800220B4 * 4);
+    if (count > 0) {
+        slotOffset = (u32)(D_800220B4 * 4);
         do {
-            *(s32 *)(off + (u32)arg1) = arg0[i];
+            *(s32 *)(slotOffset + (u32)records) = values[i];
             i++;
-            arg1 += 0x24;
-        } while (i < arg2);
+            records += 0x24;
+        } while (i < count);
     }
 }

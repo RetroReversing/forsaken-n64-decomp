@@ -24,19 +24,19 @@ s32 upkLoadEntryAlloc(s16, M2C_UNK *);                  /* extern */
 s32 upkLoadEntryBuffer(s32, s32, M2C_UNK);               /* extern */
 M2C_UNK sceneBlendBegin(M2C_UNK *, M2C_UNK);          /* extern */
 M2C_UNK resetPhaseState();                            /* extern */
-M2C_UNK func_800CE448();                            /* extern */
+M2C_UNK menuTransitionInit();                            /* extern */
 extern s16 gPhase;
 extern s16 gPhaseArg;
 extern s16 gPhaseIndex;
 extern s8 D_800220A4;
-extern u8 D_800220AC;
+extern u8 gSlotCountdownEnabled;
 extern u8 D_800220AD;
 extern s32 D_800220B4;
 extern s32 D_800287B8;
 extern u8 slotStates[];
 extern M2C_UNK D_80040128;
 extern s16 gSlotCountdown;
-extern s16 slotCounter;
+extern s16 slotFrameCount;
 extern u8 D_8008E70B;
 extern u16 D_8008ED48;
 extern M2C_UNK D_800B8B8C;
@@ -325,12 +325,12 @@ __repair_addr = (char *)((&D_800E54C0 + 0x24));
             *var_a0_2 = &gSceneMenuRecord;
             if (staged_field_global0 != 0) {
                 var_a0_2 = &gMenuItemStateTable;
-                if (!(*(s32 *)((gSlotCountdown * 2) + (((slotCounter + (slotCounter << 1)) << 1) + &gMenuItemStateTable)) & 0x100)) {
+                if (!(*(s32 *)((gSlotCountdown * 2) + (((slotFrameCount + (slotFrameCount << 1)) << 1) + &gMenuItemStateTable)) & 0x100)) {
                     var_v0 = temp_a1_2 + 3;
                     if (gPhaseIndex == 8) {
                         u16 var_v0_a1;
                         var_v0_a1 = temp_a1_2 + 3;
-                        if (D_800220AC != 0) {
+                        if (gSlotCountdownEnabled != 0) {
                             gActiveRecordIndex = var_v0_a1; goto block_22;
                         }
                     }
@@ -347,7 +347,7 @@ block_22:
             if (temp_v0_6 != NULL) {
                 temp_v0_6();
             }
-            temp_v0_7 = M2C_FIELD(((gSlotCountdown * 4) + (((slotCounter + (slotCounter << 1)) << 2) + &slotTable)), u16 *, 2);
+            temp_v0_7 = M2C_FIELD(((gSlotCountdown * 4) + (((slotFrameCount + (slotFrameCount << 1)) << 2) + &slotTable)), u16 *, 2);
             gPhaseIndex = (s16) temp_v0_7;
             temp_v1_4 = (s16) temp_v0_7 + slotStates;
             var_a0 = temp_s0_5;
@@ -449,7 +449,7 @@ block_62:
             var_v0_3 = &D_800DDCB0;
             goto block_62;
         }
-        func_800CE448();
+        menuTransitionInit();
         temp_a1_3 = gActiveRecordIndex;
         temp_v1_6 = temp_a1_3 << 0x10;
         gActiveRecordIndex = temp_a1_3 + 1;

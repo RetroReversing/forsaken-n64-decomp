@@ -2,7 +2,7 @@ extern s16 gPhaseArg;
 extern s16 gMenuTransitionStep;
 extern s16 gMenuTransitionTargetStep;
 
-void func_800CE448(void) {
+/* Starts the menu transition: when gPhaseArg is 0 it runs steps 0 to 1, otherwise steps 1 to 4. */ void menuTransitionInit(void) {
     if (gPhaseArg == 0) {
         gMenuTransitionStep = 0;
         gMenuTransitionTargetStep = 1;

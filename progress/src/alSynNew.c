@@ -4093,7 +4093,7 @@ typedef struct ALMainBus_s {
 
 void    alMainBusNew(ALMainBus *m, void *ptr, s32 len);
 Acmd    *alMainBusPull(void *f, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p);
-s32     func_80016F80(void *filter, s32 paramID, void *param);
+s32     audioPoolCommand(void *filter, s32 paramID, void *param);
 
 
 
@@ -4107,7 +4107,7 @@ typedef struct ALAuxBus_s {
 
 void    alAuxBusNew(ALAuxBus *m, void *ptr, s32 len);
 Acmd    *alAuxBusPull(void *f, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p);
-s32     func_800160BC(void *filter, s32 paramID, void *param);
+s32     synAppendWord(void *filter, s32 paramID, void *param);
 
 void    alResampleNew(ALResampler *r, ALHeap *hp);
 Acmd    *alResamplePull(void *f, s16 *outp, s32 out, s32 sampleOffset, Acmd *p);
@@ -4282,7 +4282,7 @@ s32 _timeToSamples(ALSynth *synth, s32 micros);
     if (config->fxType != 0) {
         alSynAllocFX(drvr, 0, config, heap);
     } else
-        func_80016F80(drvr->mainBus, AL_FILTER_ADD_SOURCE, &drvr->auxBus[0]);
+        audioPoolCommand(drvr->mainBus, AL_FILTER_ADD_SOURCE, &drvr->auxBus[0]);
 
     drvr->pFreeList.next = 0;
     drvr->pFreeList.prev = 0;
@@ -4306,7 +4306,7 @@ s32 _timeToSamples(ALSynth *synth, s32 micros);
         alEnvmixerNew(&pv->envmixer, heap);
         alEnvmixerParam(&pv->envmixer, AL_FILTER_SET_SOURCE, &pv->resampler);
 
-        func_800160BC(drvr->auxBus, AL_FILTER_ADD_SOURCE, &pv->envmixer);
+        synAppendWord(drvr->auxBus, AL_FILTER_ADD_SOURCE, &pv->envmixer);
 
         pv->channelKnob = (ALFilter *)&pv->envmixer;
     }

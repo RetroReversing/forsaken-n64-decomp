@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800C93C4(void); /* matched callee */
+void sceneTransitionTimerTick(void); /* matched callee */
 void updateSceneFade(void); /* matched callee */
 void gfxEndFrame(void); /* matched callee */
 u32 guRandom(void); /* matched callee */
@@ -193,7 +193,7 @@ block_14:
     func_800C9CE0(gCurrentMenuPtr);
     func_800C7A2C();
     gfxEndFrame();
-    func_800C93C4();
+    sceneTransitionTimerTick();
     gSceneFrameCounter += 1;
     D_800400C0 += guRandom();
     var_a0 = gSceneStateFlags;

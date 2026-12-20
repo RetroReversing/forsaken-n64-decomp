@@ -6,7 +6,7 @@ extern s8 slotStates;
 extern s8 D_800400F1;
 extern s8 D_8004013C[];
 extern s16 gSlotCountdown;
-extern s16 slotCounter;
+extern s16 slotFrameCount;
 
 /* Resets phase state: sets gPhase and gPhaseIndex to 1, clears the phase flag bits in gPhaseFlags, zeroes the 30-byte state block at slotStates, and sets the menu/phase bytes to their start values. */ void resetPhaseState(void) {
     s32 flagClearMask;
@@ -32,7 +32,7 @@ extern s16 slotCounter;
         p -= 1;
     } while (idx >= 0);
     gSlotCountdown = 1;
-    slotCounter = 0;
+    slotFrameCount = 0;
     D_800400F1 = 2; } while (0);
     D_800220AB = 0;
 }

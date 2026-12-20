@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1797795203.323418,
- "revision": 2645,
+ "saved_at": 1797795696.481523,
+ "revision": 2666,
  "title": "Forsaken",
  "platform": "n64",
  "game": {
@@ -1466,7 +1466,7 @@
   },
   "8457268:2148306660": {
    "vram": 2148306660,
-   "function": "func_800C8EE4",
+   "function": "objectSlotClearAll",
    "toolchain": "sn-n64-272-0004",
    "flags": [
     "-G0",
@@ -1505,7 +1505,7 @@
   },
   "13548:2147494124": {
    "vram": 2147494124,
-   "function": "func_800028EC",
+   "function": "copyFourShorts",
    "toolchain": "sn-n64-272-0004",
    "flags": [
     "-G0",
@@ -1518,7 +1518,7 @@
   },
   "13604:2147494180": {
    "vram": 2147494180,
-   "function": "func_80002924",
+   "function": "copyFourShortsToWork",
    "toolchain": "sn-n64-272-0004",
    "flags": [
     "-G0",
@@ -2051,7 +2051,7 @@
   },
   "8465968:2148315360": {
    "vram": 2148315360,
-   "function": "func_800CB0E0",
+   "function": "sceneBlendStart",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -2404,7 +2404,7 @@
   },
   "8441608:2148291000": {
    "vram": 2148291000,
-   "function": "func_800C51B8",
+   "function": "slotCountersTick",
    "toolchain": "sn-n64-272-0004",
    "flags": [
     "-G0",
@@ -2573,7 +2573,7 @@
   },
   "8458516:2148307908": {
    "vram": 2148307908,
-   "function": "func_800C93C4",
+   "function": "sceneTransitionTimerTick",
    "toolchain": "sn-n64-272-0004",
    "flags": [
     "-G0",
@@ -3007,7 +3007,7 @@
   },
   "36228:2147516804": {
    "vram": 2147516804,
-   "function": "func_80008184",
+   "function": "audioNodeListInit",
    "toolchain": "sn-n64-272-0004",
    "flags": [
     "-G0",
@@ -3087,7 +3087,7 @@
   },
   "8483012:2148332404": {
    "vram": 2148332404,
-   "function": "func_800CF374",
+   "function": "phaseStateReset",
    "toolchain": "sn-n64-272-0004",
    "flags": [
     "-G0",
@@ -3438,7 +3438,7 @@
   },
   "8479128:2148328520": {
    "vram": 2148328520,
-   "function": "func_800CE448",
+   "function": "menuTransitionInit",
    "toolchain": "sn-n64-272-0004",
    "flags": [
     "-G0",
@@ -3530,7 +3530,7 @@
   },
   "8484300:2148333692": {
    "vram": 2148333692,
-   "function": "func_800CF87C",
+   "function": "sceneLoadActiveRecord",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -4766,15 +4766,15 @@
    "matched_by": "claude-haiku-62",
    "readable": true
   },
-  "func_800028EC": {
+  "copyFourShorts": {
    "vram": 2147494124,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "func_80002924": {
+  "copyFourShortsToWork": {
    "vram": 2147494180,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_8000295C": {
    "vram": 2147494236,
@@ -4916,10 +4916,10 @@
    "best_score": 1125,
    "best_by": ""
   },
-  "func_80008184": {
+  "audioNodeListInit": {
    "vram": 2147516804,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "audioReclaimIdleVoices": {
    "vram": 2147516860,
@@ -5084,7 +5084,7 @@
   "checksumBytes": {
    "vram": 2147524788,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "romReadWord": {
    "vram": 2147524836,
@@ -5349,7 +5349,7 @@
   "__osDequeueThread": {
    "vram": 2147545104,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "__osTimerServicesInit": {
    "vram": 2147545168,
@@ -5419,7 +5419,7 @@
   "alClose": {
    "vram": 2147547020,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "alLink": {
    "vram": 2147547068,
@@ -5429,12 +5429,12 @@
   "alUnlink": {
    "vram": 2147547100,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "alHeapInit": {
    "vram": 2147547152,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "alHeapDBAlloc": {
    "vram": 2147547216,
@@ -5539,27 +5539,27 @@
   "alCopy": {
    "vram": 2147550960,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "alSeqpSetBank": {
    "vram": 2147551024,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "cspPostChannelEvent": {
    "vram": 2147551072,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "alSeqpSetSeq": {
    "vram": 2147551136,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "alSeqpSetVol": {
    "vram": 2147551184,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "alSeqpStop": {
    "vram": 2147551232,
@@ -5601,10 +5601,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80011B18": {
+  "setUsptFromTempo": {
    "vram": 2147556120,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "alAssert": {
    "vram": 2147556176,
@@ -5714,7 +5714,7 @@
   "__setUsptFromTempo": {
    "vram": 2147562848,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "alSeqNew": {
    "vram": 2147562912,
@@ -5769,7 +5769,7 @@
   "read16": {
    "vram": 2147564216,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "readBigEndian32": {
    "vram": 2147564264,
@@ -5966,7 +5966,7 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_800160BC": {
+  "synAppendWord": {
    "vram": 2147573948,
    "matched_by": "autopilot",
    "readable": false
@@ -6016,7 +6016,7 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80016F80": {
+  "audioPoolCommand": {
    "vram": 2147577728,
    "matched_by": "autopilot",
    "readable": false
@@ -6404,7 +6404,7 @@
   "__osSumcalc": {
    "vram": 2147593264,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "__osIdCheckSum": {
    "vram": 2147593320,
@@ -6669,7 +6669,7 @@
   "strchr": {
    "vram": 2147613648,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_8001FC08": {
    "vram": 2147613704,
@@ -6686,10 +6686,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_8001FCB8": {
+  "copyBytesAdvance": {
    "vram": 2147613880,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "_Printf": {
    "vram": 2147613936,
@@ -6831,10 +6831,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_800C51B8": {
+  "slotCountersTick": {
    "vram": 2148291000,
    "matched_by": "claude-haiku-63",
-   "readable": false
+   "readable": true
   },
   "func_800C51EC": {
    "vram": 2148291052,
@@ -6964,7 +6964,7 @@
   "recordStoreSlotWords": {
    "vram": 2148293156,
    "matched_by": "claude-haiku-63",
-   "readable": false
+   "readable": true
   },
   "matrixTransposeRotation": {
    "vram": 2148293216,
@@ -7101,10 +7101,10 @@
    "matched_by": "",
    "readable": true
   },
-  "func_800C8EE4": {
+  "objectSlotClearAll": {
    "vram": 2148306660,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_800C8F18": {
    "vram": 2148306712,
@@ -7126,10 +7126,10 @@
    "best_score": 7076,
    "best_by": ""
   },
-  "func_800C93C4": {
+  "sceneTransitionTimerTick": {
    "vram": 2148307908,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "updateSceneFade": {
    "vram": 2148307964,
@@ -7206,10 +7206,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_800CB0E0": {
+  "sceneBlendStart": {
    "vram": 2148315360,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "sceneReset": {
    "vram": 2148315416,
@@ -7381,10 +7381,10 @@
    "matched_by": "",
    "readable": false
   },
-  "func_800CE448": {
+  "menuTransitionInit": {
    "vram": 2148328520,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_800CE484": {
    "vram": 2148328580,
@@ -7436,10 +7436,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_800CF374": {
+  "phaseStateReset": {
    "vram": 2148332404,
    "matched_by": "claude-haiku-63",
-   "readable": false
+   "readable": true
   },
   "menuApplyPhaseFlagEnables": {
    "vram": 2148332456,
@@ -7481,10 +7481,10 @@
    "matched_by": "",
    "readable": true
   },
-  "func_800CF87C": {
+  "sceneLoadActiveRecord": {
    "vram": 2148333692,
    "matched_by": "claude-haiku-62",
-   "readable": false
+   "readable": true
   },
   "func_800CF8B8": {
    "vram": 2148333752,
@@ -7701,13 +7701,13 @@
   "drawFontChar": "local_source_382252089840",
   "func_800C8878": "local_source_382252089843",
   "fontStringWidth": "local_source_382252089847",
-  "func_800C93C4": "local_source_382252089853",
+  "sceneTransitionTimerTick": "local_source_382252089853",
   "resetPhaseState": "local_source_382252089863",
   "phaseStartPending": "local_source_382252089864",
   "func_800CB074": "local_source_382252089866",
   "func_800CB098": "local_source_382252089867",
   "func_800CB0BC": "local_source_382252089868",
-  "func_800CB0E0": "local_source_382252089869",
+  "sceneBlendStart": "local_source_382252089869",
   "sceneTransitionInit": "local_source_382252089871",
   "syncSaveStatusFlags": "local_source_382252089873",
   "menuNextEnabledEntry": "local_source_382252089883",
@@ -7718,17 +7718,17 @@
   "sceneUseDefaultFloatsOnMenu": "local_source_382252089901",
   "sceneSlotUnlockSfx": "local_source_382252089902",
   "func_800CE428": "local_source_382252089903",
-  "func_800CE448": "local_source_382252089904",
+  "menuTransitionInit": "local_source_382252089904",
   "optionsUpdateVolumeRows": "local_source_382252089909",
   "optionsRefreshLabels": "local_source_382252089910",
   "sceneCheckSlotEventBlend": "local_source_382252089913",
-  "func_800CF374": "local_source_382252089915",
+  "phaseStateReset": "local_source_382252089915",
   "menuApplyPhaseFlagEnables": "local_source_382252089916",
   "sceneSlotUnlockSfx2": "local_source_382252089918",
   "func_800CF6C8": "local_source_382252089920",
   "sceneSelectFloatData": "local_source_382252089921",
   "pakResolveActiveDataSet": "local_source_382252089923",
-  "func_800CF87C": "local_source_382252089924",
+  "sceneLoadActiveRecord": "local_source_382252089924",
   "func_800CF8B8": "local_source_382252089925",
   "func_800D0424": "local_source_382252089935",
   "func_800D053C": "local_source_382252089937",
@@ -7769,13 +7769,13 @@
    "status": "open"
   },
   {
-   "name": "func_800028EC",
+   "name": "copyFourShorts",
    "vram": 2147494124,
    "size": 56,
    "status": "open"
   },
   {
-   "name": "func_80002924",
+   "name": "copyFourShortsToWork",
    "vram": 2147494180,
    "size": 56,
    "status": "open"
@@ -7950,7 +7950,7 @@
    "status": "open"
   },
   {
-   "name": "func_80008184",
+   "name": "audioNodeListInit",
    "vram": 2147516804,
    "size": 56,
    "status": "open"
@@ -8954,7 +8954,7 @@
    "status": "open"
   },
   {
-   "name": "func_80011B18",
+   "name": "setUsptFromTempo",
    "vram": 2147556120,
    "size": 52,
    "status": "open"
@@ -9392,7 +9392,7 @@
    "status": "open"
   },
   {
-   "name": "func_800160BC",
+   "name": "synAppendWord",
    "vram": 2147573948,
    "size": 48,
    "status": "open"
@@ -9452,7 +9452,7 @@
    "status": "open"
   },
   {
-   "name": "func_80016F80",
+   "name": "audioPoolCommand",
    "vram": 2147577728,
    "size": 48,
    "status": "open"
@@ -10268,7 +10268,7 @@
    "status": "open"
   },
   {
-   "name": "func_8001FCB8",
+   "name": "copyBytesAdvance",
    "vram": 2147613880,
    "size": 52,
    "status": "open"
@@ -10442,7 +10442,7 @@
    "status": "open"
   },
   {
-   "name": "func_800C51B8",
+   "name": "slotCountersTick",
    "vram": 2148291000,
    "size": 52,
    "status": "open"
@@ -10766,7 +10766,7 @@
    "status": "open"
   },
   {
-   "name": "func_800C8EE4",
+   "name": "objectSlotClearAll",
    "vram": 2148306660,
    "size": 52,
    "status": "open"
@@ -10796,7 +10796,7 @@
    "status": "open"
   },
   {
-   "name": "func_800C93C4",
+   "name": "sceneTransitionTimerTick",
    "vram": 2148307908,
    "size": 56,
    "status": "open"
@@ -10892,7 +10892,7 @@
    "status": "open"
   },
   {
-   "name": "func_800CB0E0",
+   "name": "sceneBlendStart",
    "vram": 2148315360,
    "size": 56,
    "status": "open"
@@ -11102,7 +11102,7 @@
    "status": "open"
   },
   {
-   "name": "func_800CE448",
+   "name": "menuTransitionInit",
    "vram": 2148328520,
    "size": 60,
    "status": "open"
@@ -11168,7 +11168,7 @@
    "status": "open"
   },
   {
-   "name": "func_800CF374",
+   "name": "phaseStateReset",
    "vram": 2148332404,
    "size": 52,
    "status": "open"
@@ -11222,7 +11222,7 @@
    "status": "open"
   },
   {
-   "name": "func_800CF87C",
+   "name": "sceneLoadActiveRecord",
    "vram": 2148333692,
    "size": 60,
    "status": "open"
@@ -12058,6 +12058,18 @@
    "kind": "func"
   },
   {
+   "name": "copyFourShorts",
+   "address": 2147494124,
+   "size": 56,
+   "kind": "func"
+  },
+  {
+   "name": "copyFourShortsToWork",
+   "address": 2147494180,
+   "size": 56,
+   "kind": "func"
+  },
+  {
    "name": "assetTableInit",
    "address": 2147495052,
    "size": 316,
@@ -12127,6 +12139,12 @@
    "name": "sfxStart",
    "address": 2147514264,
    "size": 292,
+   "kind": "func"
+  },
+  {
+   "name": "audioNodeListInit",
+   "address": 2147516804,
+   "size": 56,
    "kind": "func"
   },
   {
@@ -12880,6 +12898,12 @@
    "kind": "func"
   },
   {
+   "name": "setUsptFromTempo",
+   "address": 2147556120,
+   "size": 52,
+   "kind": "func"
+  },
+  {
    "name": "alAssert",
    "address": 2147556176,
    "size": 8,
@@ -13270,6 +13294,12 @@
    "kind": "func"
   },
   {
+   "name": "synAppendWord",
+   "address": 2147573948,
+   "size": 48,
+   "kind": "func"
+  },
+  {
    "name": "alEnvmixerPull",
    "address": 2147574000,
    "size": 1356,
@@ -13321,6 +13351,12 @@
    "name": "alMainBusPull",
    "address": 2147577408,
    "size": 320,
+   "kind": "func"
+  },
+  {
+   "name": "audioPoolCommand",
+   "address": 2147577728,
+   "size": 48,
    "kind": "func"
   },
   {
@@ -14080,6 +14116,12 @@
    "kind": "func"
   },
   {
+   "name": "copyBytesAdvance",
+   "address": 2147613880,
+   "size": 52,
+   "kind": "func"
+  },
+  {
    "name": "_Printf",
    "address": 2147613936,
    "size": 1392,
@@ -14185,6 +14227,12 @@
    "name": "gPhaseFlags",
    "address": 2147623068,
    "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gSlotCountdownEnabled",
+   "address": 2147623084,
+   "size": 1,
    "kind": "data"
   },
   {
@@ -14362,7 +14410,7 @@
    "kind": "data"
   },
   {
-   "name": "slotCounter",
+   "name": "slotFrameCount",
    "address": 2147746138,
    "size": 2,
    "kind": "data"
@@ -14710,6 +14758,12 @@
    "kind": "func"
   },
   {
+   "name": "slotCountersTick",
+   "address": 2148291000,
+   "size": 52,
+   "kind": "func"
+  },
+  {
    "name": "phaseCycle",
    "address": 2148291152,
    "size": 72,
@@ -14836,9 +14890,21 @@
    "kind": "func"
   },
   {
+   "name": "objectSlotClearAll",
+   "address": 2148306660,
+   "size": 52,
+   "kind": "func"
+  },
+  {
    "name": "objectSlotFindFree",
    "address": 2148306736,
    "size": 68,
+   "kind": "func"
+  },
+  {
+   "name": "sceneTransitionTimerTick",
+   "address": 2148307908,
+   "size": 56,
    "kind": "func"
   },
   {
@@ -14857,6 +14923,12 @@
    "name": "phaseStartPending",
    "address": 2148315008,
    "size": 212,
+   "kind": "func"
+  },
+  {
+   "name": "sceneBlendStart",
+   "address": 2148315360,
+   "size": 56,
    "kind": "func"
   },
   {
@@ -14956,6 +15028,12 @@
    "kind": "func"
   },
   {
+   "name": "menuTransitionInit",
+   "address": 2148328520,
+   "size": 60,
+   "kind": "func"
+  },
+  {
    "name": "optionsUpdateVolumeRows",
    "address": 2148330908,
    "size": 320,
@@ -14971,6 +15049,12 @@
    "name": "sceneCheckSlotEventBlend",
    "address": 2148332272,
    "size": 100,
+   "kind": "func"
+  },
+  {
+   "name": "phaseStateReset",
+   "address": 2148332404,
+   "size": 52,
    "kind": "func"
   },
   {
@@ -15001,6 +15085,12 @@
    "name": "pakResolveActiveDataSet",
    "address": 2148333472,
    "size": 220,
+   "kind": "func"
+  },
+  {
+   "name": "sceneLoadActiveRecord",
+   "address": 2148333692,
+   "size": 60,
    "kind": "func"
   },
   {
@@ -16556,6 +16646,11 @@
    "source": "match"
   },
   {
+   "address": 2147623084,
+   "type": "u8",
+   "source": "match"
+  },
+  {
    "address": 2147623088,
    "type": "s32",
    "source": "match"
@@ -16697,12 +16792,12 @@
   },
   {
    "address": 2147746136,
-   "type": "s16",
+   "type": "u16",
    "source": "match"
   },
   {
    "address": 2147746138,
-   "type": "s16",
+   "type": "u16",
    "source": "match"
   },
   {
@@ -17442,7 +17537,7 @@
   },
   {
    "address": 2148422652,
-   "type": "s32[]",
+   "type": "char[]",
    "source": "match"
   },
   {
@@ -17482,7 +17577,7 @@
   },
   {
    "address": 2148422756,
-   "type": "s32 *",
+   "type": "s32",
    "source": "match"
   },
   {

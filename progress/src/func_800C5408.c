@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u16 slotCounter;
+extern u16 slotFrameCount;
 
 void func_800C5408(void) {
-    slotCounter += 1;
+    slotFrameCount += 1;
 }

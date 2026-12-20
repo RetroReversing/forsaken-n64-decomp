@@ -20,7 +20,7 @@ M2C_UNK sceneBlendBegin(M2C_UNK *, M2C_UNK);          /* extern */
 extern M2C_UNK gSceneFloatBlock;
 extern u16 gSceneStateFlags;
 
-void func_800CB0E0(void) {
+/* Sets scene state flags 0x9 and starts the scene blend on gSceneFloatBlock with mode 0. */ void sceneBlendStart(void) {
     gSceneStateFlags |= 9;
     sceneBlendBegin(&gSceneFloatBlock, 0);
 }

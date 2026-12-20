@@ -32,7 +32,7 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
 #endif
 extern Gfx *D_8004011C;
 extern s16 gSlotCountdown;
-extern s16 slotCounter;
+extern s16 slotFrameCount;
 extern M2C_UNK slotTable;
 extern f32 gMenuCellScale;
 extern f32 gMenuGridBaseX;
@@ -73,11 +73,11 @@ char *__repair_addr;
   do { do { arg0_in = 0; } while (0); } while (0);
 
     temp_s4 = gSlotCountdown;
-    temp_s5 = slotCounter;
+    temp_s5 = slotFrameCount;
     temp_s6 = gPhaseIndex;
     if ((func_800CC084(1, arg1, 0, 0) != 0) || (arg0 == 0))
     {
-        temp_t3 = slotCounter * 3;
+        temp_t3 = slotFrameCount * 3;
         if (arg0 == 0)
         {
             var_s0 = 0xFF;
@@ -138,17 +138,17 @@ block_12:
                     *var_v1 = var_v0;
                 }
             }
-            var_s0 = *(s32 *)((slotCounter + (slotCounter << 1)) + &gMenuCellFadeLevels + gSlotCountdown);
+            var_s0 = *(s32 *)((slotFrameCount + (slotFrameCount << 1)) + &gMenuCellFadeLevels + gSlotCountdown);
         }
         do { do { do { gRawWords(D_8004011C++, 0xFA000000, var_s0 | ~0xFF);
-__repair_addr = (char *)((gSlotCountdown * 4) + ((((slotCounter * 3) << 2)) + &slotTable));
+__repair_addr = (char *)((gSlotCountdown * 4) + ((((slotFrameCount * 3) << 2)) + &slotTable));
 
-        func_800C5B4C(arg1, gMenuGridBaseX + ((f32) gSlotCountdown * gMenuCellColumnStep), gMenuCellFixedCoord, (gMenuCarouselBaseOffset + ((f32) slotCounter * gMenuAnglePerSlot)) - arg2, (s32) *(*(s32 *)(__repair_addr) + D_800DD484), 0, gMenuCellScale); } while (0); } while (0); } while (0);
-        *(s8 *)((slotCounter * 3) + &gMenuCellFadeLevels + gSlotCountdown) = var_s0;
+        func_800C5B4C(arg1, gMenuGridBaseX + ((f32) gSlotCountdown * gMenuCellColumnStep), gMenuCellFixedCoord, (gMenuCarouselBaseOffset + ((f32) slotFrameCount * gMenuAnglePerSlot)) - arg2, (s32) *(*(s32 *)(__repair_addr) + D_800DD484), 0, gMenuCellScale); } while (0); } while (0); } while (0);
+        *(s8 *)((slotFrameCount * 3) + &gMenuCellFadeLevels + gSlotCountdown) = var_s0;
         __base_D_800DD4A4 = D_800DD4A4;
-        *(s8 *)((slotCounter * 3) + __base_D_800DD4A4 + gSlotCountdown) = 1;
+        *(s8 *)((slotFrameCount * 3) + __base_D_800DD4A4 + gSlotCountdown) = 1;
         gSlotCountdown = temp_s4;
-        slotCounter = temp_s5;
+        slotFrameCount = temp_s5;
         gPhaseIndex = temp_s6;
     }
 }

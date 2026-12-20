@@ -34,7 +34,7 @@ extern s16 gPhaseIndex[];
 extern s32 D_800220B4[];
 extern u8 slotStates[];
 extern void *D_8004011C;
-extern s16 slotCounter;
+extern s16 slotFrameCount;
 extern char gMissionTitleFmtSpanish[];
 extern f32 D_800B94D0;
 extern f32 D_800B94D4;
@@ -228,7 +228,7 @@ loop_2:
     sprintf(D_800DD378[3], "ESTADO : %s", gMissionStatusStrTable[slotStates[gPhaseIndex[0]]][D_800220B4[0]], temp_a3_2);
     sprintf(D_800DD378[4], temp_s3, gMissionStatusStrTable[slotStates[gPhaseIndex[0]]][D_800220B4[0]], temp_a3_2);
     if (!(gSceneStateFlags & 8)) {
-        temp_fv1_3 = gMenuAnglePerSlot * (f32) slotCounter;
+        temp_fv1_3 = gMenuAnglePerSlot * (f32) slotFrameCount;
         if (gMenuCarouselAngle < temp_fv1_3) {
             gMenuCarouselAngle += D_800B94D8;
             return;

@@ -1,6 +1,6 @@
 s32 getPhaseCode(void);
-void func_800028EC(void);
-void func_80002924(void);
+void copyFourShorts(void);
+void copyFourShortsToWork(void);
 void sndSilenceAndRestoreLevel(void);
 void pfsThreadStart(void);
 s32 func_80002064(s32, s32, s32, s32, s32);
@@ -85,7 +85,7 @@ void func_8000295C(void) {
             D_8004017A = D_8004010E;
         }
         D_80040148 = 0;
-        func_800028EC();
+        copyFourShorts();
         if (D_80040148 == 0) {
             s32 i_a2;
             do {
@@ -107,7 +107,7 @@ void func_8000295C(void) {
                 }
             } while ((*(s32 *)((char *)D_8004013C + 0xc)) == 0);
         }
-        func_80002924();
+        copyFourShortsToWork();
         if (D_800220B8 == cap) {
             D_800220B8 = 0;
             for (i_b1 = 0; i_b1 < 4; i_b1++) {

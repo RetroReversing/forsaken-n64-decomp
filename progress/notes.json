@@ -1878,7 +1878,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9af33e6c5207dafbf92505b67a0fc7dbf4f2484edc567cbf8f292dd9d64f2bad"
  },
  {
-  "function": "func_800C51B8",
+  "function": "slotCountersTick",
   "text": "Best 40 (96.9%): `u8 f = D_800220AC; D_8004015A = D_8004015A + 1; if (f != 0) D_80040158 = D_80040158 + 1;`. Only remaining diff is register assignment for the two lui's: target uses $a0 for D_8004015A and $v1 for the flag D_800220AC; candidate swaps them, so the lhu/sh/lbu/beqz registers follow. Tried: -O1 (485, worse); store-first variants (210, 720); s32 flag (40, same diff); temp `v` (210). The source-order changes only flip between these two patterns, so I could not reach the target's allocation. Next step: try a flag read directly in the if condition after the store, or try the lbu via a bool expression `(D_800220AC != 0)` stored in a local, to force $v1 for the flag.",
   "by": "claude-haiku-62",
   "created_at": 1797181391.419279,
@@ -1887,7 +1887,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:eae479ad56ce976b2c84effdc03e90ac91e6ecb23e32f5d8a9a1c9dd986d7b0a"
  },
  {
-  "function": "func_800CE448",
+  "function": "menuTransitionInit",
   "text": "Best 60 (96%, revision 8c622cf52e44eb00ae68): `if (D_80022096 == 0) { D_800DDD20 = 0; D_800DDD22 = 1; } else { D_800DDD20 = 1; D_800DDD22 = 4; }` (sn-n64-272-0004 -O2). Only difference: the target's `sh $zero,%lo(D_800DDD20)` comes after the `lui` pair, while mine is emitted before the second lui. -O1 gives 620, the draft gives 620, and the store-order swap gives 1010. Next step: try a `s16` temporary for the 0 value, or split the branches so the D_800DDD20 store is in its own statement after the D_800DDD22 one in the then-branch only.",
   "by": "claude-haiku-63",
   "created_at": 1797181417.667052,
@@ -1896,7 +1896,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:440124ffbc86fd443d53e591777c80cb751ebf52de5153a61ac10ffab0474430"
  },
  {
-  "function": "func_800CF374",
+  "function": "phaseStateReset",
   "text": "Best 210 (83.8%) with a temp for the D_800E35A6 read: `u16 t; D_80040178 = 0; D_80022098 = 0x1B; D_800E3CEC = 0; t = D_800E35A6; D_8004010E = t + 1;`. Remaining diff: target hoists both the D_80040178 and D_80022098 lui's to the top (lui v0 40178; lui v1 22098; sh; addiu; sh), while the compiler emits each lui just before its store. Tried: plain form at -O1 and -O2 (420, same as saved); swapping first two stores (290, worse). Next step: find a source form that makes the D_80022098 address live across the first store (e.g. a local pointer `s16 *p = &D_80022098` taken before the first store), untested.",
   "by": "claude-haiku-62",
   "created_at": 1797181453.894869,
@@ -1905,7 +1905,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d47561fa2089acc7f313389808d2f059a7ab72e31d1734e4568ae87e8a594058"
  },
  {
-  "function": "func_800C93C4",
+  "function": "sceneTransitionTimerTick",
   "text": "Best 60 (95.7%): `s16 cur = D_800E5458; u16 ucur = D_800E5458; if (cur != 0) { s16 n = (s16)(ucur - 1); D_800E5458 = n; if (n <= 0) D_800E5450 &= 0xFFE7; }`. Remaining diff: target loads D_800E5458 with lh then lhu (lhu after lh, before beqz); the compiler emits lhu first and then lh. Tried: declaration order swap (60, no change); the ucur-inside-test variant (60). Next step: force lh before lhu, e.g. read via a volatile-free separate statement order or derive `cur` from `ucur` as `(s16)ucur` so only one load is emitted.",
   "by": "claude-haiku-62",
   "created_at": 1797181510.608655,
@@ -1914,7 +1914,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:67cd7cfd70f5257eb4fe74927cf06d76c95b6b3b362c49a197f003391dbbfba2"
  },
  {
-  "function": "func_800CB0E0",
+  "function": "sceneBlendStart",
   "text": "Best 60 (95.7%): `extern s32 func_800C656C(void *, s32); extern s32 D_800DCB1C; extern u16 D_800E5450; void func_800CB0E0(void) { D_800E5450 |= 9; func_800C656C(&D_800DCB1C, 0); }`. Remaining diff: target computes the call's argument address (lui a0/addiu) before the lhu of D_800E5450; the compiler schedules lhu right after lui v0. Tried: -O1 profile (300, worse; the frame/ra store moves); `u16 t` temp (60); pointer local `void *p = &D_800DCB1C` before the or (60, same diff). Next step: try a local `u16 t = D_800E5450` read placed after taking the address, or a `s32 zero` arg-variable, to keep the lhu after the a0 setup.",
   "by": "claude-haiku-62",
   "created_at": 1797181564.724338,
@@ -1923,7 +1923,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d802019a9cd495f5dba3df81b9c758ca2c2c59d2f27f95980fb0dad1056735a4"
  },
  {
-  "function": "func_800CF87C",
+  "function": "sceneLoadActiveRecord",
   "text": "Best 440 (sn-n64-272-0004 -O2, revision ac4ae845f72c4e9e0f49): `s32 *p; p = ((s32 **)D_800E53FC)[D_800E53F8]; D_800E5450 |= 0x6E; D_800E5464 = p[7];`. Target order: `lui $a0,%hi(D_800E5450)` first, then `lui $v1,%hi(D_800E53F8)`, `lh $v1`, the index `sll`/`addu` with the `addiu` of D_800E53FC, `lw` the pointer, `lhu` from $a0, `lw 0x1c`, `sh`, then `lui $v0` for D_800E5464 and `sw`. Mine reloads the D_800E5450 hi after the pointer load. Statement order (E5450 first) gave the same 440, and the struct-cast form gave 485. Stopping because the remaining difference is the compiler's lui hoisting, which none of the three forms moved. Next step: force the D_800E5450 address into a shared pointer local at the top and see whether the lui hoists.",
   "by": "claude-haiku-63",
   "created_at": 1797181609.444497,
@@ -3332,7 +3332,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:f76b7103539fb004b64daa33d07718cd09894216e9d8ecb8943a263eab59eb0c"
  },
  {
-  "function": "func_800CF87C",
+  "function": "sceneLoadActiveRecord",
   "text": "Best 440 (70.6%): `s32 *p = ((s32 **)D_800E53FC)[D_800E53F8]; D_800E5450 |= 0x6E; D_800E5464 = p[7];`. Tried: store-first reordering, separate `s16 *idx` / `s32 **tab` pointers. All 440, same diff. Target emits a separate lui for each of D_800E5450, D_800E53F8 and D_800E53FC (same hi 0x800E5); ours shares one $v0 hi for the array and index. Next step: a different hypothesis, e.g. declaring D_800E53FC as a different type (s32 *tab[]) so the array base is not an address-of-char, or accept as near-miss.",
   "by": "claude-haiku-62",
   "created_at": 1797191497.005076,
@@ -3519,7 +3519,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9b9764884fb100255cb270aed64307ed78cafe8bbcc6c95baeac0c3328347eee"
  },
  {
-  "function": "func_800C51B8",
+  "function": "slotCountersTick",
   "text": "Saved best 20 (-O2). Only remaining diff is register choice: target loads %hi(D_8004015A) into a0 first and %hi(D_800220AC) into v1; the candidate swaps them. Tried at -O2: `u8 f` temp before the increment (40), pointer `u16 *p` + increment before the flag read (210), flag read inline (485 at -O1). At -O1 the temp form scores 235. Next step: try a `u16` temp or a `volatile`-free mask on the flag (`(u8)(D_800220AC) != 0`) so the flag hi is computed second.",
   "by": "claude-haiku-63",
   "created_at": 1797192126.977419,
@@ -3528,7 +3528,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:eae479ad56ce976b2c84effdc03e90ac91e6ecb23e32f5d8a9a1c9dd986d7b0a"
  },
  {
-  "function": "func_800CB0E0",
+  "function": "sceneBlendStart",
   "text": "[Released without compiling it once; notes not checked by a compile.] -O1 (neighbour profile) tried: plain `D_800E5450 |= 9; func_800C656C(D_800DCB1C, 0);` gives 300 (the RMW of D_800E5450 is scheduled before the lui a0/addiu arg setup, target does the arg setup first and then the lhu/ori/sh before jal); a temp for the RMW gives 740. -O2 best stays 60. Next step: at -O1 try `func_800C656C(&D_800DCB1C[0], 0)` with the RMW placed after a dummy pointer use, or a u16 temp `t = D_800E5450` read after `p = &D_800DCB1C`.",
   "by": "claude-haiku-63",
   "created_at": 1797192227.530563,
@@ -4561,7 +4561,7 @@
   "score_after": 220
  },
  {
-  "function": "func_800CB0E0",
+  "function": "sceneBlendStart",
   "text": "Best 60 (95.7%): `s32 func_800C656C(s32 *, s32); extern s32 D_800DCB1C; extern u16 D_800E5450; void func_800CB0E0(void){ D_800E5450 |= 9; func_800C656C(&D_800DCB1C, 0); }`. Only diff: target loads `lhu $v1` right after `lui $v0,%hi(D_800E5450)` and before the `&D_800DCB1C` lui/addiu pair, then `addu $a1,$zero,$zero`; ours emits lhu after the address computation. Tried, same score 60 (no change): local `s32 *p = &D_800DCB1C` before the |= ; `u16 t = D_800E5450; D_800E5450 = t|9` with p declared first. Next step: try `u16 t = D_800E5450;` followed by `func_800C656C(&D_800DCB1C, 0)` with the store `D_800E5450 = t | 9` placed after the call's argument setup, or compile with the address taken from a second extern pointer. Untested.",
   "by": "claude-haiku-62",
   "created_at": 1797195608.34455,
@@ -4570,7 +4570,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d802019a9cd495f5dba3df81b9c758ca2c2c59d2f27f95980fb0dad1056735a4"
  },
  {
-  "function": "func_800CF87C",
+  "function": "sceneLoadActiveRecord",
   "text": "Best 440 (70.6%): `s32 *p = *(s32 **)(D_800E53FC + D_800E53F8 * 4); D_800E5450 |= 0x6E; D_800E5464 = p[7];` Target uses a separate `lui` for D_800E53F8 and D_800E53FC (lh from its own base, then addiu for the 53FC address), and emits `lui $a0,%hi(D_800E5450)` first. Ours shares one lui for 53FC and reuses it for lh. Tried, no change: `u16 *q=&D_800E5450` with `*q |= ...` (440). Next step: try indexing through the s16 directly as `((s32 **)D_800E53FC)[D_800E53F8]` with the store to D_800E5450 placed before the index read, or split into two statements; untested.",
   "by": "claude-haiku-62",
   "created_at": 1797195632.764424,
@@ -7686,7 +7686,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:339dfcf179509c56cdbf87144a52cad2cd8005c274b5864f7637b2edb730a0e4"
  },
  {
-  "function": "func_800CF87C",
+  "function": "sceneLoadActiveRecord",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-63 (this session): saved best stays 275 (candidate untouched). Fresh tries at -O2 gave 440 at best: u16* q=&D_800E5450 with |= or *q=*q|; D_800E5450 = D_800E5450|0x6E; s32* array declaration. At -O1 best 640; swapping store order gives 1090. Diff is the same every time: target emits lui $a0,%hi(D_800E5450) first and keeps the pointer in $v1 (lw $v1,($v1); lhu from $a0; lw $v1,0x1c($v1)); ours loads the pointer into $a0. Next step: try a source where the 5450 address is CSE'd early (e.g. the 0x1c load folded into the pointer chain), or compare against the -O1 neighbour profile with a fresh draft.",
   "by": "claude-haiku-63",
   "created_at": 1797218734.291403,
@@ -7694,7 +7694,7 @@
   "score_after": 275
  },
  {
-  "function": "func_800CF87C",
+  "function": "sceneLoadActiveRecord",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under sn-n64-272-0004 -G0 -mips3 -O1 (neighbours' profile) the best is 225 (85%), via try_compiler: `u16 *q = &D_800E5450; s32 *p; s32 t; u16 v; p = D_800E53FC[D_800E53F8]; v = *q; t = p[7]; *q = v | 0x6E; D_800E5464 = t;` with `extern s16 D_800E53F8; extern s32 *D_800E53FC[];`. Remaining diff: target uses $v1 for the lui/lh of D_800E53F8 and computes lui $a0 (E5450) first; mine uses $v0 for the 53F8 lui and reuses $v0 for 53FC. Tried without success: direct D_800E5450 |= 0x6E at -O1 (640), index via s32 temp (225, same), load reordering (430-895). Next step: try_local_repairs on the 225 candidate for register assignment of the D_800E53F8 base (e.g. declare D_800E53F8 as u16 or index via unsigned).",
   "by": "claude-haiku-62",
   "created_at": 1797218826.489938,
@@ -7720,7 +7720,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:339dfcf179509c56cdbf87144a52cad2cd8005c274b5864f7637b2edb730a0e4"
  },
  {
-  "function": "func_800CF87C",
+  "function": "sceneLoadActiveRecord",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-63 (session 2): best stays 275 (rev 3e9e64461343f7fc87ab, untouched). Re-checked the 225 -O1 source via try_compiler: 225 confirmed. Diff: target loads the 53F8 hi into $v1 and the 53FC hi into $v0 BEFORE the lh, then addiu v0 53FC; ours emits lui 53FC after the lh (extra lui, regalloc shift). Variants tried at -O1: `s32 **arr = D_800E53FC; p = arr[...]` = 460; declaring q after p-load with t=D_800E53F8 first = 255. Next step: try making the index a separate s16 read with the 53FC base as a `s32 **` local assigned before the index read, or accept 225 as the closest; the target's lui a0 5450 is emitted first, so keep q's address first.",
   "by": "claude-haiku-63",
   "created_at": 1797219671.258988,
@@ -8191,7 +8191,7 @@
   "score_after": 250
  },
  {
-  "function": "func_800CF87C",
+  "function": "sceneLoadActiveRecord",
   "text": "Target: lui a0 for D_800E5450 is scheduled first, then lui v1 for D_800E53F8 and lui v0 for D_800E53FC; the chain is D_800E53FC[D_800E53F8] (lw) then ->0x1C, the 0x6E OR on D_800E5450 is between them. Tried: array-of-pointer global with |= (440), local u16* base + p[7] (440), char array with explicit s32** cast (440). Ordering of the 5450 address load never changed. Next step: try a local s32 *p declared before the u16 pointer with the |= done via a temp, or compile_variants on the statement order.",
   "by": "claude-haiku-62",
   "created_at": 1797267824.5479949,
@@ -11027,7 +11027,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:507100467f05f7cd6cc7c868b6c48b38a395132328803d19d0caef22ffa51b8c"
  },
  {
-  "function": "func_800CF87C",
+  "function": "sceneLoadActiveRecord",
   "text": "Target: lw from table[D_800E53F8] (index is s16, read with lh), lhu/ori/sh on D_800E5450, then lw p[7] into D_800E5464. Saved best 205 (the candidate with `u16` index is worse at 445, `s16` index 440). Tried this session: s16 index with `D_800E5450 = D_800E5450 | 0x6E` (440); pointer `q = &D_800E5450` hoisted (440, same diff). Target hoists lui of D_800E5450 and D_800E53F8 before the loads, which none of these forms did. Next step: write the index load and the 0x6E update as one expression so the compiler hoists the two %hi addresses first; the lui $v0 for D_800E53FC comes after.",
   "by": "claude-haiku-62",
   "created_at": 1797286622.267922,
@@ -14814,7 +14814,7 @@
   "score_after": 10
  },
  {
-  "function": "func_800CF87C",
+  "function": "sceneLoadActiveRecord",
   "text": "Profile probe: this saved C scores 205 under sn-n64-272-0004 -G0 -mips3 -O1 -mgas -meb -mhard-float (another optimisation level of its compiler), 275 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797251522.2031538,
@@ -15030,7 +15030,7 @@
   "score_after": 20
  },
  {
-  "function": "func_800CF87C",
+  "function": "sceneLoadActiveRecord",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 650 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (26 functions of this project were built with it), 840 under its own settings (the saved C: 205); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797253400.317893,

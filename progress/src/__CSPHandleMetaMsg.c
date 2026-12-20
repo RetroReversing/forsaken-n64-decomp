@@ -8,7 +8,7 @@ typedef struct CSPNode
 void __CSPRepostEvent(void *, void *);
 void alLink(void *, void *);
 void alUnlink(void *);
-void func_80011B18(void *, f32);
+void setUsptFromTempo(void *, f32);
 
 /* Handles a MIDI tempo meta event (FF 51) for a sequence player: sets the new tempo, moves the
    tempo-change nodes to the front and rescales the delta times of the pending events to the
@@ -31,7 +31,7 @@ void __CSPHandleMetaMsg(void *arg0, void *arg1)
   if ((meta[8] == 0xFF) && (meta[9] == 0x51))
   {
     prevTempo = *((s32 *) (arg0 + 0x24));
-    func_80011B18(arg0, (f32) (((meta[0xB] << 16) | (meta[0xC] << 8)) | meta[0xD]));
+    setUsptFromTempo(arg0, (f32) (((meta[0xB] << 16) | (meta[0xC] << 8)) | meta[0xD]));
     node = *((CSPNode **) (arg0 + 0x50));
     if (node != NULL)
     {

@@ -66,7 +66,7 @@ extern f32 D_8007B1B8;
 extern s32 data_8007B1C0;
 extern s32 D_8007B1C0;
 extern s32 D_80089FE8;
-extern s32 func_80008184;
+extern s32 audioNodeListInit;
 
 typedef struct {
     s32 m0;
@@ -196,7 +196,7 @@ void func_80006BC0(void) {
     D_80048000.m0 = 0x20;
     D_80048000.m4 = 0x20;
     D_80048000.m8 = 0x100;
-    D_80048000.m10 = &func_80008184;
+    D_80048000.m10 = &audioNodeListInit;
     D_80048000.m1C = 0;
     D_80048000.m14 = D_80048170;
     D_80048000.m20 = 0;

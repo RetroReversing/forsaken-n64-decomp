@@ -6,7 +6,7 @@ extern s32 gPhaseFlags;
 extern s32 D_800220B4;
 extern u8 slotStates[];
 extern s16 gSlotCountdown;
-extern s16 slotCounter;
+extern s16 slotFrameCount;
 extern char gMissionTitleFmt[];
 extern char gMissionTitleFmtAlt[];
 extern char gMissionTitleFmtSpanish[];
@@ -51,7 +51,7 @@ void func_800CC32C(void) {
   }
   gPhaseFlags |= 0x2000;
   __base_D_800DC724 = slotTable;
-  temp = __base_D_800DC724 + slotCounter * 12;
+  temp = __base_D_800DC724 + slotFrameCount * 12;
   gPhaseIndex = *(u16 *)(((char *)((temp + gSlotCountdown * 4) + 2)));
   for (i = 0; i < 30; i++)
   {
@@ -68,6 +68,6 @@ void func_800CC32C(void) {
   sprintf(gMissionBriefingTextSlots[11], gStatusLineFmt, gMissionStatusStrTable[slotStates[(s16)gPhaseIndex]][D_800220B4]);
   sprintf(gMissionBriefingTextSlots[12], gStatusLineFmtSpanish, gMissionStatusStrTable[slotStates[(s16)gPhaseIndex]][D_800220B4]);
   sprintf(gMissionBriefingTextSlots[13], gStatusLineFmt, gMissionStatusStrTable[slotStates[(s16)gPhaseIndex]][D_800220B4]);
-  gMenuCarouselAngle = gMenuAnglePerSlot * (f32)slotCounter;
+  gMenuCarouselAngle = gMenuAnglePerSlot * (f32)slotFrameCount;
 }
 

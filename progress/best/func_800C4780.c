@@ -10,7 +10,7 @@ extern u16 gPhaseIndex;
 extern s32 gPhaseFlags;
 extern s8 D_800220A4;
 extern u8 D_800220AB;
-extern s8 D_800220AC;
+extern s8 gSlotCountdownEnabled;
 extern s32 phaseState;
 extern s8 D_8004013C;
 extern char D_800DBAA0[];
@@ -61,5 +61,5 @@ tail:
     func_80002E80(gCrashFramebuffer, 0, 0x25800);
     func_80002E80(D_803B5000, 0, 0x25800);
     func_80002E80(D_803DA800, 0, 0x25800);
-    D_800220AC = 0;
+    gSlotCountdownEnabled = 0;
 }

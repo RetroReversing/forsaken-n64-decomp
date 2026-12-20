@@ -25,4 +25,4 @@
 /* identical to __osDequeueThread in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osDequeueThread in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 /* Remove thread from its queue. */
-void __osDequeueThread(void **queue, void *thread) { void *cur = *queue; while (cur) { if (cur == thread) { *queue = *(void **)cur; return; } queue = cur; cur = *(void **)cur; } }
+/* Unlinks thread from the singly linked queue headed by *queue; does nothing if it is not queued. */ void __osDequeueThread(void **queue, void *thread) { void *node = *queue; while (node) { if (node == thread) { *queue = *(void **)node; return; } queue = node; node = *(void **)node; } }

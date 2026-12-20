@@ -13,11 +13,11 @@ typedef struct {
     s32 arg;
 } SeqpEvt;
 
-void alSeqpSetSeq(s32 arg0, s32 arg1) {
+/* Posts a sequence-set event (type 0xD) carrying seq to the sequence player's event queue at +0x48. */ void alSeqpSetSeq(s32 seqp, s32 seq) {
     SeqpEvt ev;
     s32 pad[2];
 
-    ev.arg = arg1;
+    ev.arg = seq;
     ev.type = 0xD;
-    alEvtqPostEvent(arg0 + 0x48, &ev, 0);
+    alEvtqPostEvent(seqp + 0x48, &ev, 0);
 }

@@ -27,14 +27,14 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 _Printf();
-extern s32 func_8001FCB8;
+extern s32 copyBytesAdvance;
 
 /* Formats into buf like sprintf, nul-terminates it and returns the character count. */ s32 sprintf(s32 buf, s32 fmt, ...) {
     char *__repair_ap;
     s32 written;
 
     __repair_ap = (char *) __builtin_next_arg(fmt);
-    written = _Printf(&func_8001FCB8, buf, fmt, __repair_ap);
+    written = _Printf(&copyBytesAdvance, buf, fmt, __repair_ap);
     if (written >= 0) {
         *(s8 *)(buf + written) = 0;
     }

@@ -31,10 +31,10 @@ typedef s32 M2C_UNK32;
 
 s32 alSaveInit();
 extern s32 alAuxBusPull;
-extern s32 func_800160BC;
+extern s32 synAppendWord;
 
 /* Initialises an aux sound bus and stores its id and output id. */ void alAuxBusNew(void *bus, s32 id, s32 outId) {
-    alSaveInit(bus, &alAuxBusPull, &func_800160BC, 6);
+    alSaveInit(bus, &alAuxBusPull, &synAppendWord, 6);
     M2C_FIELD(bus, s32 *, 0x14) = 0;
     M2C_FIELD(bus, s32 *, 0x18) = outId;
     M2C_FIELD(bus, s32 *, 0x1C) = id;

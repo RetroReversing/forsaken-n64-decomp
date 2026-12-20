@@ -16,10 +16,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u8 D_800220AC;
+extern u8 gSlotCountdownEnabled;
 extern u8 slotStates[];
 extern u16 gSlotCountdown;
-extern u16 slotCounter;
+extern u16 slotFrameCount;
 extern M2C_UNK slotTable;
 
 /* Advances the slot counter (wrapping u16), counts it when slot stats are on, and marks the state of the slot the counter now points at in slotTable as 2. */ void advanceSlotMark(void) {
@@ -28,9 +28,9 @@ char *__repair_addr;
 
     u16 seq;
 
-    seq = slotCounter + 1;
-    slotCounter = seq;
-    if (D_800220AC != 0) {
+    seq = slotFrameCount + 1;
+    slotFrameCount = seq;
+    if (gSlotCountdownEnabled != 0) {
         gSlotCountdown += 1;
     }
 __base_D_800DC724 = &slotTable;

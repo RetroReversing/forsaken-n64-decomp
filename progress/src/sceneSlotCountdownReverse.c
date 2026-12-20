@@ -1,16 +1,16 @@
-extern u8 D_800220AC;
+extern u8 gSlotCountdownEnabled;
 extern u16 gSlotCountdown;
-extern u16 slotCounter;
+extern u16 slotFrameCount;
 
-/* Per-tick step: when the flag D_800220AC is set, steps slotCounter back and advances gSlotCountdown; otherwise just advances slotCounter. */ void sceneSlotCountdownReverse(void) {
-    if (D_800220AC != 0) {
-        u16 counter = slotCounter;
+/* Per-tick step: when the flag gSlotCountdownEnabled is set, steps slotFrameCount back and advances gSlotCountdown; otherwise just advances slotFrameCount. */ void sceneSlotCountdownReverse(void) {
+    if (gSlotCountdownEnabled != 0) {
+        u16 counter = slotFrameCount;
         u16 countdown = gSlotCountdown;
         int nextCounter;
         nextCounter = counter - 1;
-        slotCounter = nextCounter;
+        slotFrameCount = nextCounter;
         gSlotCountdown = countdown + 1;
         return;
     }
-    slotCounter += 1;
+    slotFrameCount += 1;
 }
