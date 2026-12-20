@@ -25,22 +25,22 @@ extern s32 gCurrentSceneDataPtr;
 extern s32 gCurrentDataSet;
 extern s32 gSavedSceneDataPtr;
 
-void func_800D1160(void) {
-    M2C_UNK *__base_D_800E53A0;
-    s32 temp;
+/* Checks the active slot's flags word: 0x8000 starts one transition sound and sets scene-state bits 0x2 and 0x8, 0x4000 starts another and copies the saved scene data pointer. Does nothing while scene-state bit 0x8 is set. */ void sceneCheckSlotTransition(void) {
+    M2C_UNK *slotBase;
+    s32 slotFlags;
     s32 temp_v1;
 
     if (!(gSceneStateFlags & 8)) {
-        __base_D_800E53A0 = &gSaveSlotTable;
-        temp = M2C_FIELD((((gActiveSlotIndex) + __base_D_800E53A0)), s32 *, 0x28);
-        temp = temp;
-        if (temp & 0x8000) {
+        slotBase = &gSaveSlotTable;
+        slotFlags = M2C_FIELD((((gActiveSlotIndex) + slotBase)), s32 *, 0x28);
+        slotFlags = slotFlags;
+        if (slotFlags & 0x8000) {
             sfxStart(0x3E, 0, 1.0f);
             gActiveDataPtr = gCurrentDataSet;
             gSceneStateFlags |= 0xA;
             return;
         }
-        if (temp & 0x4000) {
+        if (slotFlags & 0x4000) {
             sfxStart(0x2E, 0, 1.0f);
             gSceneStateFlags |= 0x2E;
             gCurrentSceneDataPtr = gSavedSceneDataPtr;

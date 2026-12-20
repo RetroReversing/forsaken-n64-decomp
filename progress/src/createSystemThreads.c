@@ -1,5 +1,5 @@
 s32 func_80006BC0();
-s32 func_80008800();
+s32 threadStackBind();
 void osCreateMesgQueue();
 void osCreateThread();
 void osStartThread();
@@ -26,6 +26,6 @@ extern s32 func_800065D8;
     stack5 = data_80042208;
     osCreateThread(D_80042208, 5, &func_800065D8, 0, stack5, 0x7F);
     osStartThread(D_80042208);
-    func_80008800(stack4 - 0x4000, 4);
-    func_80008800(stack5 - 0x2000, 5);
+    threadStackBind(stack4 - 0x4000, 4);
+    threadStackBind(stack5 - 0x2000, 5);
 }

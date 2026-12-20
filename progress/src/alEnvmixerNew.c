@@ -1,20 +1,3 @@
-/* identical to func_8001ACFC in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alEnvmixerNew in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alEnvmixerNew in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8000DC2C in Donald Duck Goin' Qu (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alEnvmixerNew in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alEnvmixerNew in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alEnvmixerNew in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8006630C in Command&Conquer (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alEnvmixerNew in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alEnvmixerNew in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alEnvmixerNew in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alEnvmixerNew in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alEnvmixerNew in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alEnvmixerNew in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800457DC in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alEnvmixerNew in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alEnvmixerNew in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -34,26 +17,28 @@ s32 alHeapDBAlloc();
 extern s32 alEnvmixerPull;
 extern s32 alEnvmixerParam;
 
-void alEnvmixerNew(void *arg0, s32 arg1) {
-    func_80016E20(arg0, &alEnvmixerPull, &alEnvmixerParam, 4);
-    M2C_FIELD(arg0, s32 *, 0x14) = alHeapDBAlloc(0, 0, arg1, 1, 0x50);
-    M2C_FIELD(arg0, s32 *, 0x38) = 1;
-    M2C_FIELD(arg0, s32 *, 0x48) = 0;
-    M2C_FIELD(arg0, s16 *, 0x1A) = 1;
-    M2C_FIELD(arg0, s16 *, 0x28) = 1;
-    M2C_FIELD(arg0, s16 *, 0x2E) = 1;
-    M2C_FIELD(arg0, s16 *, 0x1C) = 1;
-    M2C_FIELD(arg0, s16 *, 0x1E) = 1;
-    M2C_FIELD(arg0, s16 *, 0x20) = 0;
-    M2C_FIELD(arg0, s16 *, 0x22) = 0;
-    M2C_FIELD(arg0, s16 *, 0x26) = 1;
-    M2C_FIELD(arg0, s16 *, 0x24) = 0;
-    M2C_FIELD(arg0, s16 *, 0x26) = 1;
-    M2C_FIELD(arg0, s16 *, 0x24) = 0;
-    M2C_FIELD(arg0, s32 *, 0x30) = 0;
-    M2C_FIELD(arg0, s32 *, 0x34) = 0;
-    M2C_FIELD(arg0, s16 *, 0x18) = 0;
-    M2C_FIELD(arg0, s32 *, 0x3C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x40) = 0;
-    M2C_FIELD(arg0, s32 *, 0x44) = 0;
+/* Initialises an envmixer object: sets up its base, allocates its buffer from
+ * the heap and resets the mixing state to defaults. */
+void alEnvmixerNew(AlEnvmixer *envmixer, s32 heap) {
+    func_80016E20(envmixer, &alEnvmixerPull, &alEnvmixerParam, 4);
+    envmixer->buffer = alHeapDBAlloc(0, 0, heap, 1, 0x50);
+    envmixer->unk38 = 1;
+    envmixer->unk48 = 0;
+    envmixer->unk1A = 1;
+    envmixer->unk28 = 1;
+    envmixer->unk2E = 1;
+    envmixer->unk1C = 1;
+    envmixer->unk1E = 1;
+    envmixer->unk20 = 0;
+    envmixer->unk22 = 0;
+    envmixer->unk26 = 1;
+    envmixer->unk24 = 0;
+    envmixer->unk26 = 1;
+    envmixer->unk24 = 0;
+    envmixer->unk30 = 0;
+    envmixer->unk34 = 0;
+    envmixer->unk18 = 0;
+    envmixer->unk3C = 0;
+    envmixer->unk40 = 0;
+    envmixer->unk44 = 0;
 }

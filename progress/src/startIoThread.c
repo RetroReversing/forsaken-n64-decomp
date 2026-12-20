@@ -1,4 +1,4 @@
-s32 func_80008800();
+s32 threadStackBind();
 s32 osCreateThread();
 s32 osStartThread();
 extern char D_80081BBF[];
@@ -14,7 +14,7 @@ extern s32 func_80009960;
     osStartThread(data_8008C040);
     D_80089FC8 = ((u32) &D_80081BBF >> 4) * 0x10;
     D_80089FCC = ((u32) &D_80085DCF >> 4) * 0x10;
-    func_80008800(D_8008C040 - 0x2000, 3);
-    func_80008800(D_80089FC8 + 0x4200, 3);
-    func_80008800(D_80089FCC + 0x4200, 3);
+    threadStackBind(D_8008C040 - 0x2000, 3);
+    threadStackBind(D_80089FC8 + 0x4200, 3);
+    threadStackBind(D_80089FCC + 0x4200, 3);
 }

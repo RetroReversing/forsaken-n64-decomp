@@ -1242,7 +1242,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9a891eb0b6d0d2c392296973e78a7b3be24b88d5b977f081d418cd137614951c"
  },
  {
-  "function": "func_80008800",
+  "function": "threadStackBind",
   "text": "Profile probe: this saved C scores 1335 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (22 functions of this project were built with it), 1635 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797178590.8282108,
@@ -1377,7 +1377,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:46a99bd6011623988790daaa9339c6ac7af0b857fbad39b6f29603b5587527a5"
  },
  {
-  "function": "func_800D1160",
+  "function": "sceneCheckSlotTransition",
   "text": "Best 1410 (69%) with the saved draft. Same blocker as func_800CDED0: the target computes idx=D_800E5454 (lh), base=D_800E53A0 (lui+addiu after the lh), addr=base+idx*4 then `lw 0x28(addr)` with 0x28 kept as an immediate; every C spelling I tried folds the 0x28 into a %lo(D_800E53C8) base. Remaining rows beyond that: the target loads D_800E5460's %hi after the second call and keeps the D_800E5450 base in $s0 across both calls. Next step: find a C form that keeps `addr` as a separate value (e.g. a struct-typed element pointer), then fix the store order.",
   "by": "claude-haiku-62",
   "created_at": 1797179001.160194,
@@ -1771,7 +1771,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:335baecd59c221aa608be8fd1001278922e7df9650742bb4ed5346bcc850f46e"
  },
  {
-  "function": "func_800D1160",
+  "function": "sceneCheckSlotTransition",
   "text": "Same blocker as func_800CDED0 (see that claim's notes): the 0x28 constant offset on the D_800E53A0 indexed load folds into the %lo base in every C form tried. Best saved 1410 (s32 array, idx+10). Not closer after 4 compiles with no improvement. Next step: a struct-element or non-folding index shape for the D_800E53A0 table.",
   "by": "claude-haiku-63",
   "created_at": 1797180469.827949,
@@ -2206,7 +2206,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:cd2f2418642e38ebb58c2e6178175ea15cb3d6a3602e5fbc73dac7e074fe34d9"
  },
  {
-  "function": "func_800D13C0",
+  "function": "sceneCheckSlotTransitionDefault",
   "text": "Best under the function's own -O2 profile: 470 (89.7%), using the char *base local form with the 0x28 field on (D_800E5454*4)+base. Remaining: the target loads the base address first (lui/addiu D_800E53A0 into v1), then the index lh into v0, while mine loads the index first. Tried earlier at -O1 (865 with the same source; 1597 and 1507 with store/flag variants, worse). Next step: reorder the index read and the base load in the source (base first, then index), and keep the stores as written.",
   "by": "claude-haiku-63",
   "created_at": 1797183865.121423,
@@ -3607,7 +3607,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:85d7b487ce0e0470889ae83095693ea6a1c218b1e6a484ecd64d2e7ed6d80ef8"
  },
  {
-  "function": "func_800D13C0",
+  "function": "sceneCheckSlotTransitionDefault",
   "text": "Stalled at 470 (saved best, -O2). Tried: -O1 draft 865; `*(s32*)(base+0x28+D_800E5454*4)` 470 same diff; `((s32*)D_800E53A0)[D_800E5454+10]` 1040; index read into a separate temp before base add 470 same diff. Target loads lui %hi(D_800E53A0) into $v1 and addiu it before the lh of D_800E5454, and the lw uses $v0 offset 0x28; no source shape tried reproduced that order. Next step: try a `static`-free split where base is taken as `char *base = (char*)D_800E53A0 + 0x28;` then index into base, or accept 470.",
   "by": "claude-haiku-62",
   "created_at": 1797192501.14918,
@@ -5075,7 +5075,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:ebbd242065a3d25b97044cddd6626d5a7f1f0be8e20b073faca359f7f798a596"
  },
  {
-  "function": "func_800D1160",
+  "function": "sceneCheckSlotTransition",
   "text": "Saved best 955 (79.2%): `s32 *p = D_800E53A0; temp_v1 = p[D_800E5454 + 10];` gives the lw 0x28 offset and the sll/addu order. Tried: a `u16 *flags = &D_800E5450` pointer to keep s0 live across the call, scored 1762 (extra s1 spill, 0x20 frame). The pointer used only in the first test scored 955 again. try_local_repairs on the 955 candidate found nothing (temps, do-while wrap, declaration order all 955). Remaining diff: the target frame is 0x18 with ra+s0 only and the post-call store of D_80176334 reuses the a0 load; the compiler keeps the lui for D_800E5460 before the store. Next step: try the post-call store as `tmp = D_80176334; D_800E5460 = tmp;` before the |= and check whether the store reorders, or -O1 for this source.",
   "by": "claude-haiku-62",
   "created_at": 1797197168.651428,
@@ -5084,7 +5084,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:a86b95c3e36876eb57147c125a303f848e946d4cbcefce29c16fbfd799570f7f"
  },
  {
-  "function": "func_800D13C0",
+  "function": "sceneCheckSlotTransitionDefault",
   "text": "Sibling of func_800D1160 (second branch stores D_800DD2B4 into D_800E5464 and ORs 0x6E). Saved best 470 (char *base form, 0x28 offset folded into lw) is kept. Tried this session: pointer form `s32 *p = D_800E53A0; p[D_800E5454 + 10]` (the 1160 win) scored 665; with the base hoisted above the mask test it scored 695 (base lui moved, bnez encoding shifted). The 1160 win does not transfer directly. Remaining diff: target does lui v1 (base) before the lh index, and the 1160 pointer form does not reproduce that here. Next step: keep saved 470 and change only the second-branch statement order (D_800E5464 store before the |= 0x6E) to see whether the post-call lui/addiu for D_800DD2B4 moves.",
   "by": "claude-haiku-62",
   "created_at": 1797197197.392997,
@@ -6075,7 +6075,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:f2c171ba50023b08c3a9e5e741bc96debebfe056146ca113af954937b237bd95"
  },
  {
-  "function": "func_800D1160",
+  "function": "sceneCheckSlotTransition",
   "text": "claude-haiku-63: Saved best 955 (plain-global source) stays the start. Target hoists `lui $s0,%hi(D_800E5450)` before the first test and uses lhu/sh through $s0 with frame -0x18 (sw s0, sw ra). Tried this session: pointer-to-flags version 1762 (frame -0x20, extra s1); reordering the D_800E5460 store after the flags OR 2485 (worse). Remaining 955 diff: `lui $v1,%hi(D_800E5460)` placed before the call in ours. Next step: formulate the flags access so the compiler keeps $s0 across the call without a second saved register; try_local_repairs on the 955 revision.",
   "by": "claude-haiku-63",
   "created_at": 1797200274.240391,
@@ -6146,7 +6146,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:f76b7103539fb004b64daa33d07718cd09894216e9d8ecb8943a263eab59eb0c"
  },
  {
-  "function": "func_800D1160",
+  "function": "sceneCheckSlotTransition",
   "text": "(claude-haiku-63) Recompiled the saved 955 source: still 955 (79.2%). Diff: target hoists `lui $s0,%hi(D_800E5450)` and saves s0 at 0x10 with frame -0x18; ours sets up `lui $v1,%hi(D_800E5460)` before the jal, and the store to D_800E5460 is placed before the call. Pointer-to-flags and store-reorder variants from earlier agents already tried (1762, 2485). Next step: try a version where the D_800E5450 flags are read into a local u16 before the first test so s0 stays live across func_80007798 (frame -0x18 without s1).",
   "by": "claude-haiku-63",
   "created_at": 1797203859.065853,
@@ -7914,7 +7914,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:ec07516404e72f46e394680d234c976745d75737b80494593014a75297354a50"
  },
  {
-  "function": "func_800D1160",
+  "function": "sceneCheckSlotTransition",
   "text": "Not matched. Best 785 (revision 784ab7c13a67bdcc7911). Source: D_800E53A0 as s32[], `p[D_800E5454 + 10]`, `tmp = D_80176334` after the first call, `D_800E5450 |= 0xA` then `D_800E5460 = tmp`; `D_800E5464 = D_80177778` in the 0x4000 branch. Remaining diff is the prologue: target is addiu sp,-0x18 / sw s0,0x10 / sw ra,0x14 with `lui s0,%hi(D_800E5450)` hoisted before the flag test; ours emits sw ra first and reloads the flag address late. Tried with no change (785): caching the flag in a local u16 at top, reordering the |= and the store. Untested next step: write the flag as a `u16 *fl = &D_800E5450` pointer used in both branches so the compiler keeps the address in s0 across the calls.",
   "by": "claude-haiku-62",
   "created_at": 1797224897.660379,
@@ -7941,7 +7941,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:ff3edaa8eb5000f7b16f6afe3beb982880d6b5b068e1eac33d7ef5c5df035831"
  },
  {
-  "function": "func_800D1160",
+  "function": "sceneCheckSlotTransition",
   "text": "claude-haiku-63: Recompiled saved best 785 (82.9%, rev 784ab7c13a67bdcc7911): no change. Prologue is the remaining gap (target frame 0x18 with sw s0/sw ra, lui s0 hoisted before the flag test; ours saves ra first and has no s0 hoist). The pointer-to-flags variant (1442) is worse. Next step: try a flags-address hoist without a pointer variable, for example a `D_800E5450` read via `*(u16 *)&D_800E5450` in the test only, keeping the 785 body.",
   "by": "claude-haiku-63",
   "created_at": 1797225376.080158,
@@ -7959,7 +7959,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:720dc226864c7b151f896452b68d594c942b7f6837b7b3735f580b6cc5730fb5"
  },
  {
-  "function": "func_800D13C0",
+  "function": "sceneCheckSlotTransitionDefault",
   "text": "claude-haiku-63: Best is 290 (93.6%, -O2). Source: `base = D_800E53A0` (via do/while), `temp_v1 = *(s32*)(D_800E5454*4 + base + 0x28)`; first branch stores D_80176334 to D_800E5460 before `D_800E5450 |= 0xA`; second branch `D_800E5464 = (s32*)D_800DD2B4; D_800E5450 |= 0x6E`. Remaining diff is register assignment: target has v0=&D_800E5464, a0=flags, v1=D_800DD2B4 value; ours has a0=&D_800E5464, v1=flags, v0=value. Also the target builds the D_800E53A0 address in v1 before the lh. Tried: `val = D_800DD2B4` temp: 460 (worse); `flags` temp for the OR: 290 (same). Next step: try the sibling pattern `s32 *p; p[D_800E5454 + 10]` in this function only (it won in func_800D1160 but scored 665 here earlier). Otherwise leave for a person.",
   "by": "claude-haiku-63",
   "created_at": 1797225446.30317,
@@ -7986,7 +7986,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:86d777197ba2f2f7f426bed4373a1f0fce092ca7a3239993f3a75d7dcfbb71a9"
  },
  {
-  "function": "func_800D13C0",
+  "function": "sceneCheckSlotTransitionDefault",
   "text": "claude-haiku-62 (this session): Tried -O1 per neighbour profile: try_compiler scored 1430 (worse than -O2's 290), so keep -O2. Tried (a) local `u16 flags = D_800E5450` copy with `D_800E5450 = flags | 0x6E`: 470; (b) pointer `u16 *flags = &D_800E5450` with `*flags |= ...`: 470. Both worse than saved 290. Target hoists `lui $s0, %hi(D_800E5450)` above the mask test and keeps $s0 live across the call, plus saves $ra; the -O2 candidates do not reproduce the $s0 hoist. Next step: restore saved_best (290, the do/while base form), and try moving the `D_800E5450` read to after the first func_80007798 call so the compiler must keep the address in a callee-saved register.\n\n[Released without compiling it once; notes not checked by a compile.] claude-haiku-62: Re-claimed right after my earlier release; no new compiles. This session's attempts (-O1 profile 1430, local flags copy 470, pointer-to-D_800E5450 470) all scored worse than saved 290. Release is to avoid holding the claim without new evidence. Next step: restore saved_best (290) and try moving the D_800E5450 read after the first func_80007798 call so $s0 is held across the call.",
   "by": "claude-haiku-62",
   "created_at": 1797225559.146971,
@@ -8021,7 +8021,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:3126e33d4d5e19b4db1ee8e31d5d7628231bc718954d6383f8a924d15cfc9a10"
  },
  {
-  "function": "func_800D1160",
+  "function": "sceneCheckSlotTransition",
   "text": "Not matched; best stays 785 (rev 784ab7c13a67bdcc7911). Tried and judged this session: (a) local `u16 flags = D_800E5450` at top: 785, same instructions; (b) `*(u16 *)&D_800E5450` in the test: 785, same; (c) `u16 *fp = &D_800E5450` used for all flag accesses: 1442, worse (adds addiu s1 and a 0x20 frame). The remaining gap is the prologue: target uses a 0x18 frame with sw s0 at 0x10 before sw ra at 0x14 and hoists `lui $s0,%hi(D_800E5450)` above the flag test; every candidate here keeps the late `lui $v0,%hi(D_800E5460)` and saves ra first. Next step: a flag-address hoist that keeps the saved-best source exactly and only changes how D_800E5460 is addressed (e.g. store via a `u32 *` pointer to D_800E5460 computed after the call), untested.",
   "by": "claude-haiku-62",
   "created_at": 1797225869.459581,
@@ -14894,7 +14894,7 @@
   "score_after": 10
  },
  {
-  "function": "func_800D13C0",
+  "function": "sceneCheckSlotTransitionDefault",
   "text": "Compiler detection: func_800D13C0's saved C scores 60 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float, 290 under its own settings. Evidence: the judge's scores alone. Nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
   "by": "restored",
   "created_at": 1797251589.442892,
@@ -15078,7 +15078,7 @@
   "score_after": 20
  },
  {
-  "function": "func_800D1160",
+  "function": "sceneCheckSlotTransition",
   "text": "Profile probe: this saved C scores 390 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (29 functions of this project were built with it), 780 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797253410.388386,
@@ -16246,6 +16246,14 @@
   "text": "[Released without compiling it once; notes not checked by a compile.] Still the m2c draft with M2C_FIELD offsets. Needs an AlEnvmixer struct in context.h first (fields at 0x14 heap block, 0x18-0x2E s16 flags, 0x30-0x48 s32). Field roles are unknown, and func_80016E20 is unnamed, so no meaningful names yet.\n\n[Released without compiling it once; notes not checked by a compile.] Same as the previous release: needs an AlEnvmixer struct in context.h (0x14 heap block, s16 flags 0x18-0x2E, s32 0x30-0x48) before make_readable. Field roles and func_80016E20 are still unknown.",
   "by": "claude-haiku-109",
   "created_at": 1797791229.636381,
+  "score_before": 0,
+  "score_after": 0
+ },
+ {
+  "function": "func_800D1308",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Readable-pass skipped: no direct callers (called via pointer/table), purpose unclear. It reads save-slot flags at +0x28 of gSaveSlotTable[gActiveSlotIndex] (0x8000 and 0x4000 bits) and plays sfx 0x3E or 0x2E. Needs its caller or table to name it. Global names not yet decided.",
+  "by": "claude-haiku-108",
+  "created_at": 1797791333.399628,
   "score_before": 0,
   "score_after": 0
  }

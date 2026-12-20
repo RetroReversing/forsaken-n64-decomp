@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80008800(s32 *, s32); /* matched callee */
+void threadStackBind(s32 *, s32); /* matched callee */
 void func_8000BEF0(void); /* matched callee */
 void osStartThread(void *); /* matched callee */
 M2C_UNK osCreateThread(M2C_UNK *, M2C_UNK, M2C_UNK *, M2C_UNK, s32 *, s32); /* extern */
@@ -51,8 +51,8 @@ extern M2C_UNK systemInitThread;
     } else {
         M2C_FIELD(D_800220C4, s32 *, 0x14) = 0;
     }
-    func_80008800(D_80039ED0, 1);
-    func_80008800(&D_8003C0C0, 2);
+    threadStackBind(D_80039ED0, 1);
+    threadStackBind(&D_8003C0C0, 2);
     osCreateThread(&D_80039D20, 1, &systemInitThread, 0, D_80039ED0 + 0x2000, 0xA);
     osStartThread(&D_80039D20);
 loop_5:

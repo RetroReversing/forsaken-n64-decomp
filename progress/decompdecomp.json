@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1797791261.938339,
- "revision": 2548,
+ "saved_at": 1797791371.899669,
+ "revision": 2553,
  "title": "Forsaken",
  "platform": "n64",
  "game": {
@@ -2851,7 +2851,7 @@
   },
   "8491280:2148340672": {
    "vram": 2148340672,
-   "function": "func_800D13C0",
+   "function": "sceneCheckSlotTransitionDefault",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -3048,7 +3048,7 @@
   },
   "8490672:2148340064": {
    "vram": 2148340064,
-   "function": "func_800D1160",
+   "function": "sceneCheckSlotTransition",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -4644,19 +4644,6 @@
     "-fno-builtin"
    ],
    "reason": "Preserve calls after builtin symbol rename: cosf"
-  },
-  "114384:2147594960": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "__osCheckId",
-   "vram": 2147594960
   }
  },
  "instructions": "",
@@ -4750,8 +4737,7 @@
   "local_source_382252089941": "common_local_source_382252089941.h",
   "local_source_382252089943": "common_local_source_382252089943.h",
   "local_source_382252089945": "common_local_source_382252089945.h",
-  "local_source_382252089946": "common_local_source_382252089946.h",
-  "code_80006250": "common_code_80006250.h"
+  "local_source_382252089946": "common_local_source_382252089946.h"
  },
  "functions": {
   "main": {
@@ -4984,10 +4970,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80008800": {
+  "threadStackBind": {
    "vram": 2147518464,
    "matched_by": "claude-haiku-63",
-   "readable": false
+   "readable": true
   },
   "func_800088B4": {
    "vram": 2147518644,
@@ -5927,7 +5913,7 @@
   "alEnvmixerNew": {
    "vram": 2147570140,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "alLoadNew": {
    "vram": 2147570324,
@@ -6327,7 +6313,7 @@
   "__osSiRawStartDma": {
    "vram": 2147588752,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80019B50": {
    "vram": 2147588944,
@@ -6357,14 +6343,14 @@
   "__osPackReadData": {
    "vram": 2147589476,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "osContInit": {
    "vram": 2147589664,
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80019FBC": {
+  "__osContGetInitData": {
    "vram": 2147590076,
    "matched_by": "autopilot",
    "readable": false
@@ -7589,10 +7575,10 @@
    "best_score": 1650,
    "best_by": ""
   },
-  "func_800D1160": {
+  "sceneCheckSlotTransition": {
    "vram": 2148340064,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "func_800D1218": {
    "vram": 2148340248,
@@ -7604,10 +7590,10 @@
    "matched_by": "",
    "readable": false
   },
-  "func_800D13C0": {
+  "sceneCheckSlotTransitionDefault": {
    "vram": 2148340672,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "func_800D1478": {
    "vram": 2148340856,
@@ -7745,9 +7731,9 @@
   "func_800D0424": "local_source_382252089935",
   "func_800D053C": "local_source_382252089937",
   "updateSceneSlotEvents": "local_source_382252089941",
-  "func_800D1160": "local_source_382252089943",
+  "sceneCheckSlotTransition": "local_source_382252089943",
   "func_800D1308": "local_source_382252089945",
-  "func_800D13C0": "local_source_382252089946"
+  "sceneCheckSlotTransitionDefault": "local_source_382252089946"
  },
  "layout": [
   {
@@ -8035,7 +8021,7 @@
    "status": "open"
   },
   {
-   "name": "func_80008800",
+   "name": "threadStackBind",
    "vram": 2147518464,
    "size": 180,
    "status": "open"
@@ -9866,7 +9852,7 @@
    "status": "open"
   },
   {
-   "name": "func_80019FBC",
+   "name": "__osContGetInitData",
    "vram": 2147590076,
    "size": 180,
    "status": "open"
@@ -11348,7 +11334,7 @@
    "status": "open"
   },
   {
-   "name": "func_800D1160",
+   "name": "sceneCheckSlotTransition",
    "vram": 2148340064,
    "size": 184,
    "status": "open"
@@ -11366,7 +11352,7 @@
    "status": "open"
   },
   {
-   "name": "func_800D13C0",
+   "name": "sceneCheckSlotTransitionDefault",
    "vram": 2148340672,
    "size": 184,
    "status": "open"
@@ -12121,6 +12107,12 @@
    "name": "checkThreadStacks",
    "address": 2147518136,
    "size": 252,
+   "kind": "func"
+  },
+  {
+   "name": "threadStackBind",
+   "address": 2147518464,
+   "size": 180,
    "kind": "func"
   },
   {
@@ -13498,6 +13490,12 @@
    "kind": "func"
   },
   {
+   "name": "__osContGetInitData",
+   "address": 2147590076,
+   "size": 180,
+   "kind": "func"
+  },
+  {
    "name": "__osPackRequestData",
    "address": 2147590256,
    "size": 188,
@@ -14395,6 +14393,18 @@
    "name": "updateSceneSlotEvents",
    "address": 2148339424,
    "size": 264,
+   "kind": "func"
+  },
+  {
+   "name": "sceneCheckSlotTransition",
+   "address": 2148340064,
+   "size": 184,
+   "kind": "func"
+  },
+  {
+   "name": "sceneCheckSlotTransitionDefault",
+   "address": 2148340672,
+   "size": 184,
    "kind": "func"
   },
   {
@@ -16290,7 +16300,7 @@
   },
   {
    "address": 2148389556,
-   "type": "s32",
+   "type": "char[]",
    "source": "match"
   },
   {
@@ -16630,7 +16640,7 @@
   },
   {
    "address": 2148422752,
-   "type": "s32 *",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -16870,7 +16880,7 @@
   },
   {
    "address": 2149016372,
-   "type": "s32 *",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -16880,7 +16890,7 @@
   },
   {
    "address": 2149021560,
-   "type": "s32 *",
+   "type": "s32",
    "source": "match"
   },
   {

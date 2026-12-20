@@ -29,7 +29,7 @@ typedef struct {
 extern u32 contPifRam[16];
 extern u8 __osMaxControllers;
 
-void func_80019FBC(u8 *pattern, OSContStatus *data) {
+void __osContGetInitData(u8 *pattern, OSContStatus *data) {
     u8 *pifEntry;
     __OSContRequesFormat resp;
     int i;
