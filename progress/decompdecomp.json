@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1797793568.646842,
- "revision": 2617,
+ "saved_at": 1797793622.595869,
+ "revision": 2619,
  "title": "Forsaken",
  "platform": "n64",
  "game": {
@@ -1895,7 +1895,7 @@
   },
   "8440964:2148290356": {
    "vram": 2148290356,
-   "function": "func_800C4F34",
+   "function": "memBlockUnlink",
    "toolchain": "sn-n64-272-0004",
    "flags": [
     "-G0",
@@ -5404,7 +5404,7 @@
   "patchBankSound": {
    "vram": 2147546788,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "bnkfPatchWaveTable": {
    "vram": 2147546876,
@@ -6254,7 +6254,7 @@
   "osViSetEvent": {
    "vram": 2147586752,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "osViSetMode": {
    "vram": 2147586848,
@@ -6284,7 +6284,7 @@
   "osViBlack": {
    "vram": 2147588208,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "siRawReadWord": {
    "vram": 2147588304,
@@ -6684,7 +6684,7 @@
   "sprintf": {
    "vram": 2147613792,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_8001FCB8": {
    "vram": 2147613880,
@@ -6806,10 +6806,10 @@
    "matched_by": "claude-haiku-63",
    "readable": true
   },
-  "func_800C4F34": {
+  "memBlockUnlink": {
    "vram": 2148290356,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_800C4F90": {
    "vram": 2148290448,
@@ -10412,7 +10412,7 @@
    "status": "open"
   },
   {
-   "name": "func_800C4F34",
+   "name": "memBlockUnlink",
    "vram": 2148290356,
    "size": 92,
    "status": "open"
@@ -14542,6 +14542,12 @@
    "kind": "func"
   },
   {
+   "name": "memBlockUnlink",
+   "address": 2148290356,
+   "size": 92,
+   "kind": "func"
+  },
+  {
    "name": "advanceSlotMark",
    "address": 2148291224,
    "size": 104,
@@ -15238,7 +15244,7 @@
    "kind": "data"
   },
   {
-   "name": "gMemBlockListHead",
+   "name": "gMemBlockList",
    "address": 2148422528,
    "size": 4,
    "kind": "data"

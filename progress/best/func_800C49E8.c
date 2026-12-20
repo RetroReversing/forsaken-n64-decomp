@@ -11,7 +11,7 @@ typedef struct {
     Blk *second;
 } Head;
 
-extern Head gMemBlockListHead;
+extern Head gMemBlockList;
 extern s32 D_800DBAB0[];
 
 Blk *memBlockAlloc(void);
@@ -30,7 +30,7 @@ s32 func_800C49E8(s32 arg0, u32 arg1) {
     s1 = (arg0 + 7) & ~7;
     if (s1 != 0) {
         if (arg1 < 0x81U) {
-            s0 = gMemBlockListHead.head;
+            s0 = gMemBlockList.head;
             if (s0 != NULL) {
                 do {
                     if (s0->size >= s1) {
@@ -40,10 +40,10 @@ s32 func_800C49E8(s32 arg0, u32 arg1) {
                         { { s5 = (s3 + v) & -v; } }
                         s4 = s5 - s3;
                         if (s0->size >= s1 + s4) {
-                            if (gMemBlockListHead.second != NULL) {
-                                func_800C4F90(s2, gMemBlockListHead.second);
+                            if (gMemBlockList.second != NULL) {
+                                func_800C4F90(s2, gMemBlockList.second);
                             } else {
-                                gMemBlockListHead.second = s2;
+                                gMemBlockList.second = s2;
                             }
                             s1 += s4;
                             s2->f8 = s3;

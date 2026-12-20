@@ -17,18 +17,18 @@ extern u16 *__osViCurr;
 
 /* Turns the VI blank bit (0x20 in the VI control word at __osViCurr) on when
  * active is non-zero, off otherwise. Interrupts are disabled around the update. */
-void osViBlack(s32 active)
+/* Sets or clears the VI blank bit in the current VI control word, with interrupts disabled. */ void osViBlack(s32 black)
 {
-    s32 saved_int;
-    u16 *ctrl;
+    s32 intState;
+    u16 *viCtrl;
 
-    saved_int = __osDisableInt(active);
-    if (active & 0xFF) {
-        ctrl = __osViCurr;
-        *ctrl = *ctrl | 0x20;
+    intState = __osDisableInt(black);
+    if (black & 0xFF) {
+        viCtrl = __osViCurr;
+        *viCtrl = *viCtrl | 0x20;
     } else {
-        ctrl = __osViCurr;
-        *ctrl = *ctrl & 0xFFDF;
+        viCtrl = __osViCurr;
+        *viCtrl = *viCtrl & 0xFFDF;
     }
-    __osRestoreInt(saved_int);
+    __osRestoreInt(intState);
 }

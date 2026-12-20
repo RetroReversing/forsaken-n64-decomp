@@ -21,7 +21,7 @@ extern u32 osMemSize;
 extern s32 D_80022070;
 extern const s32 D_80022078;
 extern u8 gMemBlockPool[];
-extern M2C_UNK gMemBlockListHead;
+extern M2C_UNK gMemBlockList;
 
 /* Builds the 64-entry block pool and the free list over the heap range; with more than 4 MB of RAM it also adds the RAM above 0x80400000. */ void memBlockPoolInit(void) {
     s16 nextIndex;
@@ -38,8 +38,8 @@ extern M2C_UNK gMemBlockListHead;
         i = nextIndex;
     } while (nextIndex < 0x40);
     node = memBlockAlloc();
-    { void **__fence_temp_v0_2; do { __fence_temp_v0_2 = node; } while (0); M2C_FIELD(&gMemBlockListHead, void ***, 0) = __fence_temp_v0_2; }
-    M2C_FIELD(&gMemBlockListHead, s32 *, 4) = 0;
+    { void **__fence_temp_v0_2; do { __fence_temp_v0_2 = node; } while (0); M2C_FIELD(&gMemBlockList, void ***, 0) = __fence_temp_v0_2; }
+    M2C_FIELD(&gMemBlockList, s32 *, 4) = 0;
     M2C_FIELD(node, s32 *, 8) = (s32) D_80022070;
     M2C_FIELD(node, s32 *, 0xC) = (s32) D_80022070;
     M2C_FIELD(node, s32 *, 0x10) = (s32) (D_80022078 - D_80022070);
@@ -47,7 +47,7 @@ extern M2C_UNK gMemBlockListHead;
         expansionNode = memBlockAlloc();
         M2C_FIELD(expansionNode, s32 *, 8) = 0x80400000;
         M2C_FIELD(expansionNode, s32 *, 0x10) = (s32) (osMemSize - 0x400000);
-        M2C_FIELD(expansionNode, void ***, 4) = (void **) M2C_FIELD(&gMemBlockListHead, void ***, 0);
-        *M2C_FIELD(&gMemBlockListHead, void ***, 0) = expansionNode;
+        M2C_FIELD(expansionNode, void ***, 4) = (void **) M2C_FIELD(&gMemBlockList, void ***, 0);
+        *M2C_FIELD(&gMemBlockList, void ***, 0) = expansionNode;
     }
 }

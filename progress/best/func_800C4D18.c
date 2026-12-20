@@ -6,8 +6,8 @@ typedef struct Node {
     s32 size;
 } Node;
 
-void func_800C4F34(void *arg0);
-extern Node *gMemBlockListHead;
+void memBlockUnlink(void *arg0);
+extern Node *gMemBlockList;
 
 void func_800C4D18(void) {
     Node *arr[64];
@@ -18,16 +18,16 @@ void func_800C4D18(void) {
     s16 j;
   s32 n_copy;
 
-    if (gMemBlockListHead != NULL) {
-        p = gMemBlockListHead;
+    if (gMemBlockList != NULL) {
+        p = gMemBlockList;
         do {
             if (p->size == 0) {
-                func_800C4F34(p);
+                memBlockUnlink(p);
             }
             p = p->next;
         } while (p != NULL);
 
-        p = gMemBlockListHead;
+        p = gMemBlockList;
         do { n = 0; } while (0);
         if (p != NULL) {
             do {
@@ -54,7 +54,7 @@ void func_800C4D18(void) {
             if (p->key + p->size == q->key) {
                 p->size = p->size + q->size;
                 do { n -= 1; } while (0);
-                func_800C4F34(q);
+                memBlockUnlink(q);
                 i = 0;
             } else {
                 i += 1;

@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 M2C_UNK debugPrintf();         /* extern */
 extern M2C_UNK D_800B82C0;
 extern M2C_UNK D_800B82DC;
-extern void *gMemBlockListHead;
+extern void *gMemBlockList;
 extern void *D_800E5384;
 
 void func_800C4FC0(void) {
@@ -33,7 +33,7 @@ void func_800C4FC0(void) {
 
     var_a2 = 0;
     var_a1 = 0;
-    var_v1 = gMemBlockListHead;
+    var_v1 = gMemBlockList;
     var_a0 = NULL;
     if (var_v1 != NULL) {
         do {
