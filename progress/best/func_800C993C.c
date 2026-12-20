@@ -35,9 +35,9 @@ s32 func_800C8BE0();
 s32 func_800C8EA4();
 extern s32 D_800220B4;
 extern f32 D_800B8B80;
-extern char D_800DC7B0[];
+extern char gCspBankPtrs[];
 extern u16 D_800DCDD4[];
-extern f32 D_800E4CF4;
+extern f32 gTimerDecrementPerFrame;
 
 void func_800C993C(Ctx *arg0_in) {
   Ctx * arg0;
@@ -61,7 +61,7 @@ void func_800C993C(Ctx *arg0_in) {
     s1u = arg0->base;
     s4 = 0;
     fp = (fv < 0.0f) ? (s32) -fv : (s32) fv;
-    do { a1 = D_800DCDD4[0] - (s32) D_800E4CF4; } while (0);
+    do { a1 = D_800DCDD4[0] - (s32) gTimerDecrementPerFrame; } while (0);
     do { do { D_800DCDD4[0] = a1; } while (0); } while (0);
     sp2E = (u16) ((s16 *)arg0->view)[0x30 / 2] + (((s16 *)arg0->view)[0x34 / 2] - ((s16 *)arg0->view)[0x30 / 2]) / 2;
     if ((s16) a1 < 0)
@@ -113,18 +113,18 @@ do {
                 {
                     if (a1 & 1)
                     {
-                        a2 = e->w1C - (func_800C8EA4(*(s32 *)((char *)e + 4 + D_800220B4 * 4), *(s32 *)(D_800DC7B0 + e->idx * 4)) >> 1);
+                        a2 = e->w1C - (func_800C8EA4(*(s32 *)((char *)e + 4 + D_800220B4 * 4), *(s32 *)(gCspBankPtrs + e->idx * 4)) >> 1);
                     }
                     else
                     {
-                        a2 = sp2E - (func_800C8EA4(*(s32 *)((char *)e + 4 + D_800220B4 * 4), *(s32 *)(D_800DC7B0 + e->idx * 4)) >> 1);
+                        a2 = sp2E - (func_800C8EA4(*(s32 *)((char *)e + 4 + D_800220B4 * 4), *(s32 *)(gCspBankPtrs + e->idx * 4)) >> 1);
                     }
                 }
                 else
                 {
                     a2 = s4 + arg0->flags;
                 }/*__repair_call_balance*/fr_c21 = e->c21;
-                func_800C8418(*(s32 *)(D_800DC7B0 + e->idx * 4), *(s32 *)((char *)e + 4 + D_800220B4 * 4), a2, s1, e->c20, fr_c21, e->c22, e->c23);
+                func_800C8418(*(s32 *)(gCspBankPtrs + e->idx * 4), *(s32 *)((char *)e + 4 + D_800220B4 * 4), a2, s1, e->c20, fr_c21, e->c22, e->c23);
             }
             else
             {
@@ -132,11 +132,11 @@ do {
                 {
                     if (a1 & 1)
                     {
-                        a2 = e->w1C - (func_800C8EA4(*(s32 *)((char *)e + 4 + D_800220B4 * 4), *(s32 *)(D_800DC7B0 + e->idx * 4)) >> 1);
+                        a2 = e->w1C - (func_800C8EA4(*(s32 *)((char *)e + 4 + D_800220B4 * 4), *(s32 *)(gCspBankPtrs + e->idx * 4)) >> 1);
                     }
                     else
                     {
-                        do { do { a2 = fp - (func_800C8EA4(*(s32 *)((char *)e + 4 + D_800220B4 * 4), *(s32 *)(D_800DC7B0 + e->idx * 4)) >> 1); } while (0); } while (0);
+                        do { do { a2 = fp - (func_800C8EA4(*(s32 *)((char *)e + 4 + D_800220B4 * 4), *(s32 *)(gCspBankPtrs + e->idx * 4)) >> 1); } while (0); } while (0);
                     }
                 }
                 else
@@ -144,11 +144,11 @@ do {
                     a2 = s4 + arg0->flags;
                 }
                 fr_c21 = e->c21;
-                func_800C8BE0(*(s32 *)((char *)e + 4 + D_800220B4 * 4), *(s32 *)(D_800DC7B0 + e->idx * 4), a2, s1, 0, e->c20, fr_c21, e->c22, e->c23);
+                func_800C8BE0(*(s32 *)((char *)e + 4 + D_800220B4 * 4), *(s32 *)(gCspBankPtrs + e->idx * 4), a2, s1, 0, e->c20, fr_c21, e->c22, e->c23);
             }
             do { s4 = e->idx; } while (0);
             s2++;
-            s1u = s1 + *(u8 *)*(s32 *)(D_800DC7B0 + s4 * 4);
+            s1u = s1 + *(u8 *)*(s32 *)(gCspBankPtrs + s4 * 4);
         } while (s2 < arg0->count);
     }
 }

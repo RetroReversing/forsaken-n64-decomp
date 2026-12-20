@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_800B5D30;
+extern M2C_UNK contRamReadCmds;
 
 void func_8001D730(s32 arg0, void *arg1) {
     struct { u8 bytes[6]; } __repair_channel;
@@ -20,7 +20,7 @@ void func_8001D730(s32 arg0, void *arg1) {
     s32 var_v1;
     u32 temp_v0;
 
-    var_a2 = (u8 *)&D_800B5D30;
+    var_a2 = (u8 *)&contRamReadCmds;
     for (var_v1 = 0; var_v1 < arg0; var_v1++) {
         var_a2++;
     }

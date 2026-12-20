@@ -16,12 +16,12 @@ extern u16 D_80040158;
 extern u16 D_8004015A;
 extern char D_800C4474[];
 extern char D_800C4490[];
-extern s8 D_800E3D18;
-extern char D_800E4224[];
-extern u16 D_800E5450;
-extern s32 *D_800E5460;
+extern s8 gSaveFileMissingFlag;
+extern char gSaveStatusMenuRecord[];
+extern u16 gSceneStateFlags;
+extern s32 *gActiveDataPtr;
 extern char D_800E5650[];
-extern char D_800E5A44[];
+extern char gSaveFileTagStr[];
 
 void func_800CFB54(void) {
     char sp28[0x1E];
@@ -75,7 +75,7 @@ void func_800CFB54(void) {
         var_v0_2 -= 1;
     } while (var_t4_2 >= 0);
     func_800C5580("FORSAKEN", sp128);
-    func_800C5580(D_800E5A44, sp140);
+    func_800C5580(gSaveFileTagStr, sp140);
     var_t7 = func_8000BDE4(0x10, D_800E5650, 0x3531, 0x4E464F45, sp128, sp140, (u8 *)0x100, &sp148, 0);
     var_t4_3 = 0;
     var_v1 = sp28;
@@ -121,13 +121,13 @@ void func_800CFB54(void) {
             var_a0 = D_800C4474;
             goto block_15;
         }
-        D_800E3D18 = 1;
+        gSaveFileMissingFlag = 1;
         return;
     }
     var_a0 = D_800C4490;
 block_15:
     func_80002E50(var_a0, var_t7);
-    D_800E5460 = D_800E4224;
-    D_800E3D18 = 0;
-    D_800E5450 |= 0xA;
+    gActiveDataPtr = gSaveStatusMenuRecord;
+    gSaveFileMissingFlag = 0;
+    gSceneStateFlags |= 0xA;
 }

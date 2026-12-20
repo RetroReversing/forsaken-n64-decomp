@@ -16,14 +16,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_800DC8C4;
+extern M2C_UNK gObjectSlotPool;
 
 void func_800C8EE4(void) {
     M2C_UNK *var_v1;
     s16 temp_v0;
     s16 var_a0;
 
-    var_v1 = &D_800DC8C4;
+    var_v1 = &gObjectSlotPool;
     var_a0 = 0;
     do {
         M2C_FIELD(var_v1, s8 *, 0x13) = 0;

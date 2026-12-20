@@ -2,15 +2,15 @@ s32 func_800C5B4C(s32, f32, f32, f32, s32, s32);
 extern u8 D_800400F0[];
 extern u32 *D_8004011C;
 extern u8 D_800DC724[];
-extern f32 D_800DD46C;
-extern f32 D_800DD470;
-extern f32 D_800DD474;
-extern f32 D_800DD478;
-extern f32 D_800DD47C;
-extern f32 D_800DD480;
+extern f32 gMenuCellScale;
+extern f32 gMenuGridBaseX;
+extern f32 gMenuCellFixedCoord;
+extern f32 gMenuCarouselBaseOffset;
+extern f32 gMenuCellColumnStep;
+extern f32 gMenuAnglePerSlot;
 extern u8 D_800DD484[];
 extern u8 D_800DD4A4[];
-extern u8 D_800DD4C4[];
+extern u8 gMenuCellFadeLevels[];
 
 void func_800CCBDC(s32 arg0, f32 arg1) {
     u32 lc0_;
@@ -20,7 +20,7 @@ f32 __repair_operand;
     s32 i;
     s32 j = 0;
     s32 t1 = 0;
-    u8 *fp = D_800DD4C4;
+    u8 *fp = gMenuCellFadeLevels;
     u8 *s7 = D_800DD4A4;
     u8 *s1;
     u16 v;
@@ -54,9 +54,9 @@ f32 __repair_operand;
                 D_8004011C[0] = lc0_;
                 D_8004011C += 2;
                 D_8004011C[1] = 0;
-                __repair_operand = D_800DD470;
-                x = __repair_operand + temp2 * D_800DD47C;
-                y = D_800DD478 + temp * D_800DD480 - arg1;
+                __repair_operand = gMenuGridBaseX;
+                x = __repair_operand + temp2 * gMenuCellColumnStep;
+                y = gMenuCarouselBaseOffset + temp * gMenuAnglePerSlot - arg1;
                 __base_D_800DC724 = D_800DC724;
                 idx = *(u32 *)(__base_D_800DC724 + t1 + i * 4);
                 t0 = D_800DD484[idx];
@@ -88,7 +88,7 @@ f32 __repair_operand;
                   D_8004011C += 2;
                   D_8004011C[1] = callArg;
                 }
-                func_800C5B4C(arg0, x, D_800DD474, y, t0, 0);
+                func_800C5B4C(arg0, x, gMenuCellFixedCoord, y, t0, 0);
             }
             s1++;
         }

@@ -17,10 +17,10 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_800C656C(M2C_UNK *, M2C_UNK);          /* extern */
-extern M2C_UNK D_800DCB1C;
-extern u16 D_800E5450;
+extern M2C_UNK gSceneFloatBlock;
+extern u16 gSceneStateFlags;
 
 void func_800CB0E0(void) {
-    D_800E5450 |= 9;
-    func_800C656C(&D_800DCB1C, 0);
+    gSceneStateFlags |= 9;
+    func_800C656C(&gSceneFloatBlock, 0);
 }

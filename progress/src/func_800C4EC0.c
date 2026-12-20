@@ -1,4 +1,4 @@
-extern char D_800E4D80[];
+extern char gMemBlockPool[];
 
 void *func_800C4EC0(void) {
     s16 i;
@@ -7,7 +7,7 @@ void *func_800C4EC0(void) {
 
     i = 0;
     while (1) {
-        p = D_800E4D80 + (s16)i * 24;
+        p = gMemBlockPool + (s16)i * 24;
         if (*(s32 *)(p + 0x14) != 0) {
             i = i + 1;
             if (i >= 0x40) {

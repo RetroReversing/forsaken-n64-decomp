@@ -4,10 +4,10 @@ extern s32 D_80040138;
 extern u8 D_80040151;
 extern u8 D_8004017C;
 extern u16 D_800DCF6C[];
-extern s32 D_800E5A50;
+extern s32 gMatchingSaveFileCount;
 
 void func_800CB384(void) {
-    if (D_800E5A50 != 0) {
+    if (gMatchingSaveFileCount != 0) {
         D_800DCF6C[0x4E] = D_800DCF6C[0x4E] & 0xFFFE;
     } else {
         D_800DCF6C[0x4E] = D_800DCF6C[0x4E] | 1;

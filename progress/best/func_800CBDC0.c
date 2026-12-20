@@ -21,7 +21,7 @@ extern u8 D_8002208C[];
 extern s8 *D_800DD1C0;
 extern u8 D_800DD1E4[];
 extern u8 D_800E53A0[];
-extern s8 D_80176316;
+extern s8 gPlayerSelectAvailableCount;
 
 void func_800CBDC0(void) {
 char *__repair_addr;
@@ -37,15 +37,15 @@ char *__repair_addr;
     u8 *temp_v0_3;
     void *temp_s0;
 
-    var_s3 = D_80176316 = 0;
+    var_s3 = gPlayerSelectAvailableCount = 0;
 do
 {
 __repair_addr = (char *)((((var_s3 << 0x18) >> 0x16) + D_800E53A0));
 
         if (M2C_FIELD(__repair_addr, u8 *, 3) != 8)
         {
-            *(s8 *)(D_80176316 + D_8002208C) = var_s3;
-            D_80176316 = (u8) D_80176316 + 1;
+            *(s8 *)(gPlayerSelectAvailableCount + D_8002208C) = var_s3;
+            gPlayerSelectAvailableCount = (u8) gPlayerSelectAvailableCount + 1;
         }
         var_v0_2 = var_s3 + 1;
         do { var_s3 = var_v0_2; } while (0);
@@ -53,13 +53,13 @@ __repair_addr = (char *)((((var_s3 << 0x18) >> 0x16) + D_800E53A0));
     var_s3 = 2;
     do
     {
-        if ((var_s3 - (u8) D_80176316) & 0x80)
+        if ((var_s3 - (u8) gPlayerSelectAvailableCount) & 0x80)
         {
             var_s1 = 0;
         }
         else
         {
-          var_s1 = (var_s3 - (u8) D_80176316);
+          var_s1 = (var_s3 - (u8) gPlayerSelectAvailableCount);
         }
         temp_s0 = ((var_s3 - 2) * 0x34) + D_800DD1E4;
         sprintf(M2C_FIELD(temp_s0, s32 *, 4), "%d PLAYERS %d CPU", var_s3, var_s1);
@@ -72,7 +72,7 @@ __repair_addr = (char *)((((var_s3 << 0x18) >> 0x16) + D_800E53A0));
     } while (temp_v0 < 5);
     var_a0 = D_800DD1C0;
     var_s3 = 0;
-    if (D_80176316 > 0)
+    if (gPlayerSelectAvailableCount > 0)
     {
         do
         {
@@ -82,7 +82,7 @@ __repair_addr = (char *)((((var_s3 << 0x18) >> 0x16) + D_800E53A0));
             M2C_FIELD(var_a0, s8 *, 0) = *temp_v0_3 + 0x31;
             M2C_FIELD(var_a0, s8 *, 1) = 0x20;
             var_a0 = var_a0 + 1 + 1;
-        } while (temp_v1 < D_80176316);
+        } while (temp_v1 < gPlayerSelectAvailableCount);
     }
     *var_a0 = 0;
 }

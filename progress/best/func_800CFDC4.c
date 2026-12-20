@@ -15,13 +15,13 @@ extern s16 D_80040150;
 extern u16 D_80040158;
 extern u16 D_8004015A;
 extern s16 D_80040178;
-extern s32 D_800DD39C;
+extern s32 gSceneMenuRecord;
 extern s32 D_800E4494;
-extern u16 D_800E5450;
-extern s32 *D_800E5460;
+extern u16 gSceneStateFlags;
+extern s32 *gActiveDataPtr;
 extern s32 D_800E5650;
 extern u8 D_800E56C0;
-extern s32 D_80176328;
+extern s32 gCurrentRecordIndex;
 
 struct un4 { u8 b[4]; };
 
@@ -32,7 +32,7 @@ void func_800CFDC4(void) {
     s32 i;
     u8 *p;
 
-    { var_a3 = func_8000BDE4(0xF, &D_800E5650, ((struct { u8 p[0x35]; u8 b; u8 r[2]; } *)&D_800E56C0)[D_80176328].b, 0, 0, 0x100, sp28, 0, 0);
+    { var_a3 = func_8000BDE4(0xF, &D_800E5650, ((struct { u8 p[0x35]; u8 b; u8 r[2]; } *)&D_800E56C0)[gCurrentRecordIndex].b, 0, 0, 0x100, sp28, 0, 0);
     if (var_a3 == 0) {
         p = sp28;
         var_a1 = 0;
@@ -73,9 +73,9 @@ void func_800CFDC4(void) {
         }
     }
     if (var_a3 != 0) {
-        D_800E5460 = &D_800E4494;
+        gActiveDataPtr = &D_800E4494;
     } else {
-        D_800E5460 = &D_800DD39C;
+        gActiveDataPtr = &gSceneMenuRecord;
     } }
-    D_800E5450 |= 0xA;
+    gSceneStateFlags |= 0xA;
 }

@@ -3,7 +3,7 @@ s32 func_800C8BE0();
 s32 func_800C8EA4();
 extern s32 D_800220B4;
 extern f32 D_800B8B7C;
-extern char D_800DC7B0[];
+extern char gCspBankPtrs[];
 
 typedef struct Rec {
     s16 dx;
@@ -42,7 +42,7 @@ void func_800C94A0(void *arg0, s32 arg1, u16 arg2, s16 arg3, s32 arg4) {
     Rec *var_s0;
     char *__base_D_800DC7B0;
 
-    { do { __base_D_800DC7B0 = D_800DC7B0; } while (0); }
+    { do { __base_D_800DC7B0 = gCspBankPtrs; } while (0); }
     arg0_2 = arg0;
 
     do { var_s5 = arg3; } while (0);

@@ -20,7 +20,7 @@ void func_800C93C4(void); /* matched callee */
 void func_800C93FC(void); /* matched callee */
 void func_800D18C4(void); /* matched callee */
 u32 guRandom(void); /* matched callee */
-s32 func_800C666C();                                /* extern */
+s32 sceneBlendUpdate();                                /* extern */
 M2C_UNK func_800C70E8(void);                      /* extern */
 M2C_UNK func_800C7790();                            /* extern */
 M2C_UNK func_800C7A2C();                            /* extern */
@@ -34,19 +34,19 @@ M2C_UNK func_800D1538(void);                         /* extern */
 extern s32 D_800400C0;
 extern void *D_8004011C;
 extern f32 D_800B8D5C;
-extern s32 D_800DC8C0;
+extern s32 gSceneFrameCounter;
 extern M2C_UNK D_800DCBF8;
 extern M2C_UNK D_800DCCA0;
 extern M2C_UNK D_800DCD00;
-extern s16 D_800E4CF0;
-extern f32 D_800E4CF4;
-extern u16 D_800E5450;
-extern s16 D_800E5452;
-extern void *D_800E545C;
-extern s16 D_800E5468;
-extern u16 D_800E54B0;
+extern s16 gActiveBufferIndex;
+extern f32 gTimerDecrementPerFrame;
+extern u16 gSceneStateFlags;
+extern s16 gMenuCachedValue;
+extern void *gCurrentMenuPtr;
+extern s16 gBufferSlotIndex;
+extern u16 gPerspectiveMtx;
 extern M2C_UNK D_800E54C0;
-extern f32 D_800E5AC0;
+extern f32 gSceneBlendProgress;
 
 typedef struct {
     s32 m0;
@@ -102,7 +102,7 @@ void func_800CAC18(u16 arg0) {
     loop_goto_1:
     {
  var_a0 = arg0;
-    if (!(D_800E5450 & 7)) {
+    if (!(gSceneStateFlags & 7)) {
         goto loop_4;
     }
     }
@@ -110,25 +110,25 @@ void func_800CAC18(u16 arg0) {
     {
         goto loop_goto_1;
     }
-    if (D_800E5450 & 8) {
+    if (gSceneStateFlags & 8) {
         goto loop_4;
     }
-    if (!(D_800E5450 & 1)) {
+    if (!(gSceneStateFlags & 1)) {
         goto block_17;
     }
 block_3:
-    if (!(D_800E5AC0 < 0.99f)) {
+    if (!(gSceneBlendProgress < 0.99f)) {
         goto block_17;
     }
 loop_4:
     func_800D1538();
     func_800C7790();
-    D_800E5468 = 0;
+    gBufferSlotIndex = 0;
     func_800C70E8();
     p8004011C = D_8004011C;
     temp_v1 = p8004011C + 8;
     p8004011C = D_8004011C;
-    (((Rec_func_800CAC18_D_8004011C *) p8004011C)->m4) = (s32) D_800E54B0;
+    (((Rec_func_800CAC18_D_8004011C *) p8004011C)->m4) = (s32) gPerspectiveMtx;
     temp_v0 = temp_v1 + 8;
     p8004011C = D_8004011C;
     (((Rec_func_800CAC18_D_8004011C *) p8004011C)->m0) = 0xBC00000E;
@@ -144,12 +144,12 @@ loop_4:
     (((Rec_func_800CAC18_temp_v1 *) temp_v1)->m10) = 0x06000000;
     D_8004011C = temp_v1 + 0x18;
     (((Rec_func_800CAC18_temp_a0 *) temp_a0)->m4) = &D_800DCD00;
-    if (!(D_800E5450 & 8)) {
+    if (!(gSceneStateFlags & 8)) {
         goto block_6;
     }
     func_800C93FC();
 block_6:
-    temp_v0_2 = func_800C666C();
+    temp_v0_2 = sceneBlendUpdate();
     {
         __typeof__((((Rec_func_800CAC18_D_8004011C *) D_8004011C)->m0)) *storeView = &(((Rec_func_800CAC18_D_8004011C *) D_8004011C)->m0);
         storeView[0] = 0x01020040;
@@ -157,46 +157,46 @@ block_6:
     }
     temp_a0_1 = D_8004011C + 8;
     D_8004011C = temp_a0_1;
-    func_800C8734((((Rec_func_800CAC18_D_800E545C *) D_800E545C)->m20), temp_a0_1);
-    if ((((Rec_func_800CAC18_D_800E545C *) D_800E545C)->mC) & 1) {
+    func_800C8734((((Rec_func_800CAC18_D_800E545C *) gCurrentMenuPtr)->m20), temp_a0_1);
+    if ((((Rec_func_800CAC18_D_800E545C *) gCurrentMenuPtr)->mC) & 1) {
         goto block_8;
     }
     func_800C8F7C(0x12, 0);
     temp_a0 = D_8004011C;
     (((Rec_func_800CAC18_temp_a1_2 *) temp_a0)->m0) = 0x06000000;
     D_8004011C += 8;
-    (((Rec_func_800CAC18_temp_a1_2 *) temp_a0)->m4) = (s32) *M2C_FIELD(((D_800E4CF0) + &D_800E54C0), s32 **, 0x90);
-    func_800C9E94(D_800E545C);
+    (((Rec_func_800CAC18_temp_a1_2 *) temp_a0)->m4) = (s32) *M2C_FIELD(((gActiveBufferIndex) + &D_800E54C0), s32 **, 0x90);
+    func_800C9E94(gCurrentMenuPtr);
 block_8:
-    if (D_800E5452 <= 0) {
+    if (gMenuCachedValue <= 0) {
         goto block_12;
     }
-    temp_fv1 = (s32) ((f32) D_800E5452 - D_800E4CF4);
-    D_800E5452 = (s16) temp_fv1;
+    temp_fv1 = (s32) ((f32) gMenuCachedValue - gTimerDecrementPerFrame);
+    gMenuCachedValue = (s16) temp_fv1;
     if ((temp_fv1 << 0x10) > 0) {
         goto block_12;
     }
-    temp_v0_3 = M2C_FIELD(D_800E545C, M2C_UNK (**)(), 0x18);
+    temp_v0_3 = M2C_FIELD(gCurrentMenuPtr, M2C_UNK (**)(), 0x18);
     if (temp_v0_3 == NULL) {
         goto block_12;
     }
     temp_v0_3();
 block_12:
-    temp_v0_4 = M2C_FIELD(D_800E545C, M2C_UNK (**)(), 0x2C);
+    temp_v0_4 = M2C_FIELD(gCurrentMenuPtr, M2C_UNK (**)(), 0x2C);
     if (temp_v0_4 == NULL) {
         goto block_14;
     }
     temp_v0_4();
 block_14:
-    func_800C94A0((((Rec_func_800CAC18_D_800E545C *) D_800E545C)->m20), (((Rec_func_800CAC18_D_800E545C *) D_800E545C)->m10), (((Rec_func_800CAC18_D_800E545C *) D_800E545C)->mE), (((Rec_func_800CAC18_D_800E545C *) D_800E545C)->m0), (s32) (((Rec_func_800CAC18_D_800E545C *) D_800E545C)->m2));
-    func_800C993C(D_800E545C);
-    func_800C9CE0(D_800E545C);
+    func_800C94A0((((Rec_func_800CAC18_D_800E545C *) gCurrentMenuPtr)->m20), (((Rec_func_800CAC18_D_800E545C *) gCurrentMenuPtr)->m10), (((Rec_func_800CAC18_D_800E545C *) gCurrentMenuPtr)->mE), (((Rec_func_800CAC18_D_800E545C *) gCurrentMenuPtr)->m0), (s32) (((Rec_func_800CAC18_D_800E545C *) gCurrentMenuPtr)->m2));
+    func_800C993C(gCurrentMenuPtr);
+    func_800C9CE0(gCurrentMenuPtr);
     func_800C7A2C();
     func_800D18C4();
     func_800C93C4();
-    D_800DC8C0 += 1;
+    gSceneFrameCounter += 1;
     D_800400C0 += guRandom();
-    var_a0 = D_800E5450;
+    var_a0 = gSceneStateFlags;
     temp = var_a0 & 8;
     if (!(var_a0 & 7)) {
         goto loop_4;

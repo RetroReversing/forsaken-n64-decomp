@@ -16,7 +16,7 @@ extern s16 D_80022098;
 extern u8 D_800220A4[];
 extern s32 D_800220B0;
 extern s32 D_800220B8;
-extern u32 *D_800236B4;
+extern u32 *pfsErrorMsg;
 extern f32 D_800400D8[];
 extern u8 D_800400F0[];
 extern u16 D_8004010E;
@@ -37,7 +37,7 @@ void func_8000295C(void) {
     s32 saved;
     s32 cap = 1;
     if ((D_800B4780 & 0xFFF00000) != ((s32)D_800B4580 & 0xFFF00000)) {
-        D_800236B4 = (u32 *)&D_80000708;
+        pfsErrorMsg = (u32 *)&D_80000708;
         *(s32 *)0 = -1;
     }
     {

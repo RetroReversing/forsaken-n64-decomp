@@ -5,18 +5,18 @@ void func_800CD5B0(void);
 extern s16 D_80022098;
 extern s16 D_800DD79A;
 extern char D_800E53A0[];
-extern u16 D_800E5450;
-extern s16 D_800E5454;
+extern u16 gSceneStateFlags;
+extern s16 gActiveSlotIndex;
 
 void func_800CD91C(void) {
     char *base;
     s32 *p;
     s16 r;
 
-    if (!(D_800E5450 & 8)) {
+    if (!(gSceneStateFlags & 8)) {
         if (D_800DD79A == 0) {
             base = D_800E53A0;
-            p = (s32 *)(base + (D_800E5454 << 2));
+            p = (s32 *)(base + (gActiveSlotIndex << 2));
             if (p[10] & 0x200) {
                 r = func_800CBFF8(D_80022098);
                 D_80022098 = r;

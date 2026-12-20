@@ -1,7 +1,7 @@
 s32 func_80009A20();
 s32 func_8000A0E4();
-extern char D_80000F40[];
-extern s32 *D_800236B4;
+extern char gUpkRangeErrorMsg[];
+extern s32 *pfsErrorMsg;
 
 void func_80009F0C(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
     s32 temp_s0;
@@ -10,7 +10,7 @@ void func_80009F0C(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
     s32 temp_v1;
 
     if ((arg0 < 0) || ((u32) arg0 >= (u32) arg2[1])) {
-        D_800236B4 = (s32 *) D_80000F40;
+        pfsErrorMsg = (s32 *) gUpkRangeErrorMsg;
         *(s32 *) 0 = -1;
     }
     do { temp_s0 = arg0 * 3; } while (0);

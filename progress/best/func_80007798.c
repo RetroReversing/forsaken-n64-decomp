@@ -16,7 +16,7 @@ extern f32 D_80000894;
 extern f32 D_80000898;
 extern f32 D_8000089C;
 extern u32 D_80000880;
-extern void *D_800236B4;
+extern void *pfsErrorMsg;
 extern u32 D_80047DE0;
 extern s32 osSendMesg(void *mq, void *msg, s32 flag);
 
@@ -37,7 +37,7 @@ void func_80007798(u32 arg0, void (*arg1)(u32, Slot *, s32), f32 arg2) {
 
     if ((s16) D_800233B2 == 0) {
         if (arg0 >= 0x87U) {
-            D_800236B4 = &D_80000880;
+            pfsErrorMsg = &D_80000880;
             *(s32 *) (s16) D_800233B2 = -1;
         }
         do { do { slot = D_80047E40; } while (0); } while (0);

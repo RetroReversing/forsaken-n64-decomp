@@ -9,7 +9,7 @@
 extern char D_80001940[];
 extern char D_80001944[];
 
-void func_80011B50(char *, char *, s32);
+void alAssert(char *, char *, s32);
 s32 func_80019960(void);
 
 /* Reads one 32-bit word from a physical address through the uncached segment, once the
@@ -19,10 +19,10 @@ s32 func_800198D0(s32 addr, s32 *out) {
     s32 val;
 
     if (addr & 3) {
-        func_80011B50(D_80001940, D_80001944, 0x33);
+        alAssert(D_80001940, D_80001944, 0x33);
     }
     if (out == NULL) {
-        func_80011B50(D_80001940, D_80001944, 0x34);
+        alAssert(D_80001940, D_80001944, 0x34);
     }
     if (func_80019960() != 0) {
         return -1;

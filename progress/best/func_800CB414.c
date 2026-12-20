@@ -1,6 +1,6 @@
 /* machine draft (m2c) for sn-n64-272-0004 -G0 -mips3 -O1 -mgas -meb -mhard-float, tried by autopilot */
 extern char D_80040150[];
-extern s16 D_8017630C;
+extern s16 gPlayerSelectIndex;
 
 s16 func_800CB414(s32 arg0) {
     s16 temp_a0;
@@ -15,7 +15,7 @@ s16 func_800CB414(s32 arg0) {
     if (temp_a0 >= 8) var_a1 = temp_a0 = 0; else var_a1 = temp_a0;
     do {
         var_a0 = 0;
-        if (D_8017630C != 0) {
+        if (gPlayerSelectIndex != 0) {
             var_v0_2 = 0 << 0x10;
 loop_5:
             temp_v0 = var_a0 + 1;
@@ -30,7 +30,7 @@ loop_5:
             } else {
                 var_a0 = temp_v0;
                 var_v0_2 = var_a0 << 0x10;
-                if (temp_v0 >= D_8017630C) {
+                if (temp_v0 >= gPlayerSelectIndex) {
                     goto block_11;
                 }
                 goto loop_5;
@@ -39,6 +39,6 @@ loop_5:
 block_11:
             var_v0 = var_a0 << 0x10;
         }
-    } while ((var_v0 >> 0x10) != D_8017630C);
+    } while ((var_v0 >> 0x10) != gPlayerSelectIndex);
     return var_a1;
 }

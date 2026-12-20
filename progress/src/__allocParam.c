@@ -23,17 +23,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_80028AB0;
+extern void *alSynth;
 
 M2C_UNK *__allocParam(void) {
     M2C_UNK *temp_v0;
     M2C_UNK *var_v1;
 
-    temp_v0 = M2C_FIELD(D_80028AB0, M2C_UNK **, 0x2C);
+    temp_v0 = M2C_FIELD(alSynth, M2C_UNK **, 0x2C);
     var_v1 = NULL;
     if (temp_v0 != NULL) {
         var_v1 = temp_v0;
-        M2C_FIELD(D_80028AB0, M2C_UNK **, 0x2C) = (M2C_UNK *) *var_v1;
+        M2C_FIELD(alSynth, M2C_UNK **, 0x2C) = (M2C_UNK *) *var_v1;
         *var_v1 = NULL;
     }
     return var_v1;

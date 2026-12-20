@@ -1,3 +1,15 @@
+#define CONT_CMD_REQUEST_STATUS 0
+void __osContGetInitData(u8 *pattern, OSContStatus *data);
+void __osPackRequestData(u8 cmd);
+extern u8 contRamReadPending;
+extern OSMesg contMesgBuf;
+extern OSMesgQueue contMesgQueue;
+extern u8 __osMaxControllers;
+void func_80019B50(void);
+
+/* Initializes the controller subsystem once: waits 500 ms after power-up if needed, sends a
+   status request over the PIF, fills in the initial status data and sets up the reply queue.
+   Returns 0 if already initialized, or the last DMA result. */
 s32 osContInit(OSMesgQueue* mq, u8* bitpattern, OSContStatus* data) {
     OSMesg dummy;
     s32 ret = 0;
@@ -18,20 +30,20 @@ s32 osContInit(OSMesgQueue* mq, u8* bitpattern, OSContStatus* data) {
         osRecvMesg(&timerMesgQueue, &dummy, OS_MESG_BLOCK);
     }
 
-    D_800B5CDC = 4;
+    __osMaxControllers = 4;
 
     __osPackRequestData(CONT_CMD_REQUEST_STATUS);
 
-    ret = __osSiRawStartDma(OS_WRITE, D_800B5CE0.ramarray);
+    ret = __osSiRawStartDma(OS_WRITE, contPifRam.ramarray);
     osRecvMesg(mq, &dummy, OS_MESG_BLOCK);
 
-    ret = __osSiRawStartDma(OS_READ, D_800B5CE0.ramarray);
+    ret = __osSiRawStartDma(OS_READ, contPifRam.ramarray);
     osRecvMesg(mq, &dummy, OS_MESG_BLOCK);
 
     __osContGetInitData(bitpattern, data);
-    D_800B5D20 = CONT_CMD_REQUEST_STATUS;
+    contRamReadPending = CONT_CMD_REQUEST_STATUS;
     func_80019B50();
-    osCreateMesgQueue(&D_800B5CC0, &D_800B5CD8, 1);
+    osCreateMesgQueue(&contMesgQueue, &contMesgBuf, 1);
 
     return ret;
 }

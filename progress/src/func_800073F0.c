@@ -9,11 +9,11 @@ typedef struct {
 
 extern volatile SndReq D_8007B9A0;
 extern char D_80000838[];
-extern s32 *D_800236B4;
+extern s32 *pfsErrorMsg;
 
 void func_800073F0(s32 arg0, s16 arg1) {
     if ((u32)(arg0 + 1) >= 9U) {
-        D_800236B4 = (s32 *)D_80000838;
+        pfsErrorMsg = (s32 *)D_80000838;
         *(s32 *)0 = -1;
     }
     if (D_8007B9A0.state == 5) {

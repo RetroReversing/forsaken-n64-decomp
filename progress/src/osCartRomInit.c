@@ -491,8 +491,8 @@ extern void __osSetConfig(u32);
 extern void __osSetCount(u32);
 extern u32 func_8005DCF0(void);
 extern void func_8005DEB0(u32);
-extern u32 func_8000E530(void);
-extern void func_8000E550(u32);
+extern u32 __osDisableInt(void);
+extern void __osRestoreInt(u32);
 extern u32 __osGetWatchLo(void);
 extern void __osSetWatchLo(u32);
 extern u32 func_8005DEA0(u32);
@@ -562,9 +562,9 @@ OSPiHandle* osCartRomInit(void) {
     D_800B7180.domain = 0;
     D_800B7180.speed = 0;
     bzero(&D_800B7180.transferInfo, sizeof(__OSTranxInfo));
-    saveMask = func_8000E530();
+    saveMask = __osDisableInt();
     D_800B7180.D_800B83A0 = D_80029C6C;
     D_80029C6C = &D_800B7180;
-    func_8000E550(saveMask);
+    __osRestoreInt(saveMask);
     return &D_800B7180;
 }

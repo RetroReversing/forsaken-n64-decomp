@@ -18,20 +18,20 @@ extern f32 m2c_fbits;
 
 void osCreateMesgQueue(void *, s32, s32); /* matched callee */
 s32 func_800C49E8(M2C_UNK, M2C_UNK);                /* extern */
-extern M2C_UNK D_800E4CF8;
-extern M2C_UNK D_801777A8;
+extern M2C_UNK gFrameBufferRecords;
+extern M2C_UNK gFrameSyncMesgQueue;
 extern M2C_UNK D_80178810;
 
 void func_800D14D0(void) {
     s32 temp_v0;
 
-    osCreateMesgQueue(&D_801777A8, (s32) &D_80178810, 3);
+    osCreateMesgQueue(&gFrameSyncMesgQueue, (s32) &D_80178810, 3);
     temp_v0 = ((u32) (func_800C49E8(0x10400, 0x10) + 0xF) >> 4) * 0x10;
     
     do { {
         u8 *base;
         s32 temp;
-        do { base = (u8 *) &D_800E4CF8; } while (0);
+        do { base = (u8 *) &gFrameBufferRecords; } while (0);
     temp = temp_v0 + 0x10000;
     M2C_FIELD(base, s32 *, 0x28) = temp_v0;
     M2C_FIELD(base, s32 *, 0x2C) = temp;

@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s8 D_80176314;
+extern s8 gPlayerSelectDoneFlag;
 
 void func_800CB6FC(void) {
-    D_80176314 = 1;
+    gPlayerSelectDoneFlag = 1;
 }

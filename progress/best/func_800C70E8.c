@@ -7,11 +7,11 @@ s32 func_8000BD88();
 extern char D_8008E708[];
 extern char D_8008ED48[];
 extern char D_800E53A0[];
-extern u16 D_800E5450;
-extern u16 D_800E5452;
-extern s16 D_800E5454;
-extern void *D_800E545C;
-extern s32 D_800E5460;
+extern u16 gSceneStateFlags;
+extern u16 gMenuCachedValue;
+extern s16 gActiveSlotIndex;
+extern void *gCurrentMenuPtr;
+extern s32 gActiveDataPtr;
 
 typedef struct { int value; } __repair_field_0;
 struct __rows_D_800E53A0_4 { char pad[0x28]; struct { s32 m0; } e[1]; };
@@ -66,7 +66,7 @@ int __repair_literal;
 __repair_literal = 4;
 
         ((__repair_field_0 *)var_s0)->value = UNAL32((var_s5 * __repair_literal) + D_8008E708);
-        if ((D_800E5450 & 0xF) || (M2C_FIELD(var_s0, u8 *, 3) & 8)) {
+        if ((gSceneStateFlags & 0xF) || (M2C_FIELD(var_s0, u8 *, 3) & 8)) {
             M2C_FIELD(var_s0, s32 *, 0x38) = 0;
             M2C_FIELD(var_s0, s32 *, 0x28) = 0;
             M2C_FIELD(var_s0, s32 *, 0x48) = 0;
@@ -88,42 +88,42 @@ __repair_literal = 4;
             temp_a0 = M2C_FIELD(var_s0, s32 *, 0x48);
             M2C_FIELD(var_s0, s32 *, 0x28) = (s32) (temp_a0 & ~M2C_FIELD(var_s0, s32 *, 0x38));
             M2C_FIELD(var_s0, s32 *, 0x38) = temp_a0;
-            if (D_800E5454 == var_s5) {
-                if (M2C_FIELD(D_800E545C, s16 *, 4) != 0) {
+            if (gActiveSlotIndex == var_s5) {
+                if (M2C_FIELD(gCurrentMenuPtr, s16 *, 4) != 0) {
                     temp_a0_b1 = M2C_FIELD(var_s0, s32 *, 0x28);
                     if (temp_a0_b1 & 0x800) {
-                        if (!(*(s32 *)((M2C_FIELD(D_800E545C, s16 *, 6) * 0x34) + temp_s1) & 0x80)) {
-                            temp_v0_3 = (u16) M2C_FIELD(D_800E545C, s16 *, 6) - 1;
-                            M2C_FIELD(D_800E545C, s16 *, 6) = temp_v0_3;
+                        if (!(*(s32 *)((M2C_FIELD(gCurrentMenuPtr, s16 *, 6) * 0x34) + temp_s1) & 0x80)) {
+                            temp_v0_3 = (u16) M2C_FIELD(gCurrentMenuPtr, s16 *, 6) - 1;
+                            M2C_FIELD(gCurrentMenuPtr, s16 *, 6) = temp_v0_3;
                             if ((s16) temp_v0_3 < 0) {
-                                M2C_FIELD(D_800E545C, s16 *, 6) = (s16) ((u16) M2C_FIELD(D_800E545C, s16 *, 4) - 1);
+                                M2C_FIELD(gCurrentMenuPtr, s16 *, 6) = (s16) ((u16) M2C_FIELD(gCurrentMenuPtr, s16 *, 4) - 1);
                             }
                             goto block_24;
                         }
                         goto block_20;
                     }
                     if (temp_a0_b1 & 0x400) {
-                        if (*(s32 *)((M2C_FIELD(D_800E545C, s16 *, 6) * 0x34) + temp_s1) & 0x40) {
+                        if (*(s32 *)((M2C_FIELD(gCurrentMenuPtr, s16 *, 6) * 0x34) + temp_s1) & 0x40) {
 block_20:
-                            D_800E5452 = M2C_FIELD(D_800E545C, u16 *, 0x16);
-                            M2C_FIELD(D_800E545C, s16 *, 6) = (s16) M2C_FIELD(((M2C_FIELD(D_800E545C, s16 *, 6) * 0x34) + temp_s1), u16 *, 0x32);
-                            func_80007798(0x3E, 0, 0x3F800000, D_800E545C);
+                            gMenuCachedValue = M2C_FIELD(gCurrentMenuPtr, u16 *, 0x16);
+                            M2C_FIELD(gCurrentMenuPtr, s16 *, 6) = (s16) M2C_FIELD(((M2C_FIELD(gCurrentMenuPtr, s16 *, 6) * 0x34) + temp_s1), u16 *, 0x32);
+                            func_80007798(0x3E, 0, 0x3F800000, gCurrentMenuPtr);
                         } else {
-                            temp_v0_4 = (u16) M2C_FIELD(D_800E545C, s16 *, 6) + 1;
-                            M2C_FIELD(D_800E545C, s16 *, 6) = temp_v0_4;
-                            if (temp_v0_4 >= M2C_FIELD(D_800E545C, s16 *, 4)) {
-                                M2C_FIELD(D_800E545C, s16 *, 6) = 0;
+                            temp_v0_4 = (u16) M2C_FIELD(gCurrentMenuPtr, s16 *, 6) + 1;
+                            M2C_FIELD(gCurrentMenuPtr, s16 *, 6) = temp_v0_4;
+                            if (temp_v0_4 >= M2C_FIELD(gCurrentMenuPtr, s16 *, 4)) {
+                                M2C_FIELD(gCurrentMenuPtr, s16 *, 6) = 0;
                             }
 block_24:
-                            func_80007798(0x3E, 0, 0x3F800000, D_800E545C);
-                            D_800E5452 = M2C_FIELD(D_800E545C, u16 *, 0x16);
+                            func_80007798(0x3E, 0, 0x3F800000, gCurrentMenuPtr);
+                            gMenuCachedValue = M2C_FIELD(gCurrentMenuPtr, u16 *, 0x16);
                         }
                     }
                     temp_v1_3 = (M2C_FIELD(arg0, s16 *, 6) * 0x34) + temp_s1;
                     if (M2C_FIELD(temp_v1_3, u16 *, 0) & 8) {
                         temp_v1_4 = M2C_FIELD(temp_v1_3, s32 **, 0x30);
                         if (((__repair_field_0 *)temp_v1_4)->value & 4) {
-                            temp_a0 = M2C_FIELD(((D_800E5454 * 4) + D_800E53A0), s32 *, 0x48);
+                            temp_a0 = M2C_FIELD(((gActiveSlotIndex * 4) + D_800E53A0), s32 *, 0x48);
                             if (temp_a0 & 0x200) {
                                 goto block_28;
                             }
@@ -141,7 +141,7 @@ block_24:
                                 }
                             }
                         } else {
-                            temp_a0 = (((struct __rows_D_800E53A0_4 *)D_800E53A0)->e[D_800E5454].m0);
+                            temp_a0 = (((struct __rows_D_800E53A0_4 *)D_800E53A0)->e[gActiveSlotIndex].m0);
                             if (!(temp_a0 & 0x200)) {
                                 if (temp_a0 & 0x100) {
                                     temp_fv0_2 = M2C_FIELD(temp_v1_4, f32 *, 4) + M2C_FIELD(temp_v1_4, f32 *, 8);
@@ -178,13 +178,13 @@ block_44:
                     temp_v1_5 = (M2C_FIELD(arg0, s16 *, 6) * 0x34) + temp_s1;
                     temp_a0_3 = M2C_FIELD(temp_v1_5, u16 *, 0);
                     do { if (temp_a0_3 & 4) {
-                        if ((((struct __rows_D_800E53A0_4 *)D_800E53A0)->e[D_800E5454].m0) & 0x1000) {
+                        if ((((struct __rows_D_800E53A0_4 *)D_800E53A0)->e[gActiveSlotIndex].m0) & 0x1000) {
                             func_80007798(0x3E, 0, 0x3F800000);
-                            do { D_800E5450 |= 0xA; } while (0);
-                            D_800E5460 = M2C_FIELD(((M2C_FIELD(arg0, s16 *, 6) * 0x34) + temp_s1), s32 *, 0x28);
-                            D_800E5452 = M2C_FIELD(D_800E545C, u16 *, 0x16);
+                            do { gSceneStateFlags |= 0xA; } while (0);
+                            gActiveDataPtr = M2C_FIELD(((M2C_FIELD(arg0, s16 *, 6) * 0x34) + temp_s1), s32 *, 0x28);
+                            gMenuCachedValue = M2C_FIELD(gCurrentMenuPtr, u16 *, 0x16);
                         }
-                    } else if (((((struct __rows_D_800E53A0_4 *)D_800E53A0)->e[D_800E5454].m0) & 0x8000) && !(temp_a0_3 & 1)) {
+                    } else if (((((struct __rows_D_800E53A0_4 *)D_800E53A0)->e[gActiveSlotIndex].m0) & 0x8000) && !(temp_a0_3 & 1)) {
                         if (temp_a0_3 & 0x10) {
                             if (M2C_FIELD(temp_v1_5, s32 *, 0x2C) != 0) {
                                 func_80007798(0x3E, 0, 0x3F800000);
@@ -196,13 +196,13 @@ block_44:
                             if (temp_v0_5 != NULL) {
                                 temp_v0_5();
                             }
-                            D_800E5450 |= 0xE;
+                            gSceneStateFlags |= 0xE;
                         } else {
                             func_80007798(0x3E, 0, 0x3F800000);
                             temp_v1_6 = (M2C_FIELD(arg0, s16 *, 6) * 0x34) + temp_s1;
                             if (!(M2C_FIELD(temp_v1_6, u16 *, 0) & 0x100)) {
-                                D_800E5460 = M2C_FIELD(temp_v1_6, s32 *, 0x28);
-                                D_800E5450 |= 0xA;
+                                gActiveDataPtr = M2C_FIELD(temp_v1_6, s32 *, 0x28);
+                                gSceneStateFlags |= 0xA;
                             }
                             temp_v0_6 = M2C_FIELD(((M2C_FIELD(arg0, s16 *, 6) * 0x34) + temp_s1), s32 (**)(), 0x2C);
                             if (temp_v0_6 != NULL) {
@@ -210,14 +210,14 @@ block_44:
                             }
                         }
                     } } while (0);
-                } else if ((M2C_FIELD(D_800E545C, u16 *, 0xC) & 0x10) && (M2C_FIELD(var_s0, s32 *, 0x28) & 0x8000)) {
-                    func_80007798(0x3E, 0, 0x3F800000, D_800E545C);
-                    D_800E5450 |= 0xA;
-                    D_800E5460 = M2C_FIELD(D_800E545C, s32 *, 0x30);
+                } else if ((M2C_FIELD(gCurrentMenuPtr, u16 *, 0xC) & 0x10) && (M2C_FIELD(var_s0, s32 *, 0x28) & 0x8000)) {
+                    func_80007798(0x3E, 0, 0x3F800000, gCurrentMenuPtr);
+                    gSceneStateFlags |= 0xA;
+                    gActiveDataPtr = M2C_FIELD(gCurrentMenuPtr, s32 *, 0x30);
                 }
-                if (((((struct __rows_D_800E53A0_4 *)D_800E53A0)->e[D_800E5454].m0) & 0x4000) && !(M2C_FIELD(arg0, u16 *, 0xC) & 2)) {
+                if (((((struct __rows_D_800E53A0_4 *)D_800E53A0)->e[gActiveSlotIndex].m0) & 0x4000) && !(M2C_FIELD(arg0, u16 *, 0xC) & 2)) {
                     func_80007798(0x2E, 0, 0x3F800000);
-                    D_800E5450 |= 0xE;
+                    gSceneStateFlags |= 0xE;
                 }
             }
         }

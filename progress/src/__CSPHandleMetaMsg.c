@@ -1,8 +1,3 @@
-/* identical to __CSPHandleMetaMsg in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __CSPHandleMetaMsg in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __CSPHandleMetaMsg in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80042048 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __CSPHandleMetaMsg in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 typedef struct CSPNode
 {
   struct CSPNode *next;
@@ -14,24 +9,29 @@ void __CSPRepostEvent(void *, void *);
 void alLink(void *, void *);
 void alUnlink(void *);
 void func_80011B18(void *, f32);
+
+/* Handles a MIDI tempo meta event (FF 51) for a sequence player: sets the new tempo, moves the
+   tempo-change nodes to the front and rescales the delta times of the pending events to the
+   new tempo, then reposts the rescaled events to the player's event queue. */
 void __CSPHandleMetaMsg(void *arg0, void *arg1)
 {
   char *a = arg0;
-  u8 *m = arg1;
+  u8 *meta = arg1;
   s32 total;
-  CSPNode *matched;
-  s32 div;
+  CSPNode *tempoList;
+  s32 prevTempo;
   CSPNode *node;
   CSPNode *next;
-  s32 tmp;
-  s32 v;
+  s32 savedTotal;
+  s32 delta;
   s32 pad[4];
+
   total = 0;
- do { matched = NULL; } while (0);
-  if ((m[8] == 0xFF) && (m[9] == 0x51))
+  do { tempoList = NULL; } while (0);
+  if ((meta[8] == 0xFF) && (meta[9] == 0x51))
   {
-    div = *((s32 *) (arg0 + 0x24));
-    func_80011B18(arg0, (f32) (((m[0xB] << 16) | (m[0xC] << 8)) | m[0xD]));
+    prevTempo = *((s32 *) (arg0 + 0x24));
+    func_80011B18(arg0, (f32) (((meta[0xB] << 16) | (meta[0xC] << 8)) | meta[0xD]));
     node = *((CSPNode **) (arg0 + 0x50));
     if (node != NULL)
     {
@@ -42,36 +42,36 @@ void __CSPHandleMetaMsg(void *arg0, void *arg1)
         if (node->fC == 0x15)
         {
           alUnlink(node);
-          if (matched != NULL)
+          if (tempoList != NULL)
           {
-            alLink(node, matched);
+            alLink(node, tempoList);
           }
           else
           {
-            matched = node;
+            tempoList = node;
             node->next = NULL;
             node->f4 = 0;
           }
-          tmp = total;
+          savedTotal = total;
           if (next != NULL)
           {
-            v = node->f8;
-            total = tmp - v;
-            next->f8 += v;
+            delta = node->f8;
+            total = savedTotal - delta;
+            next->f8 += delta;
           }
-          node->f8 = tmp;
+          node->f8 = savedTotal;
         }
         node = next;
       }
       while (node != NULL);
     }
-    node = matched;
+    node = tempoList;
     if (node != NULL)
     {
       do
       {
         next = node->next;
-        node->f8 = (node->f8 / div) * (*((s32 *) (arg0 + 0x24)));
+        node->f8 = (node->f8 / prevTempo) * (*((s32 *) (arg0 + 0x24)));
         __CSPRepostEvent(arg0 + 0x48, node);
         node = next;
       }

@@ -25,10 +25,10 @@ extern M2C_UNK D_800B8A84;
 extern M2C_UNK D_800E5650;
 extern M2C_UNK D_800E56C0;
 extern s32 D_800E5A40;
-extern M2C_UNK D_800E5A44;
-extern M2C_UNK D_800E5A48;
-extern s32 D_800E5A4C;
-extern s32 D_800E5A50;
+extern M2C_UNK gSaveFileTagStr;
+extern M2C_UNK gStorageFreeSpace;
+extern s32 gSaveFileSizeTotal;
+extern s32 gMatchingSaveFileCount;
 
 int func_800C56B8(void) {
     u16 size;
@@ -53,13 +53,13 @@ int func_800C56B8(void) {
     do {
 D_800E5A40 = 0;
 loop_1:
-    D_800E5A4C = 0;
+    gSaveFileSizeTotal = 0;
     { M2C_UNK *__fence_var_s0; { __fence_var_s0 = var_s0; } temp_v0 = func_8000BDE4(0x12, &D_800E5650, var_s2, __fence_var_s0, 0, 0, 0, 0, 0); }
     if (temp_v0 == 0) {
         if (func_800C55F8(var_s0, var_s3) & 0xFF) {
             sprintf(var_s3, "OTHER-GAME");
         }
-        D_800E5A4C += M2C_FIELD(var_s0, s32 *, 0);
+        gSaveFileSizeTotal += M2C_FIELD(var_s0, s32 *, 0);
         M2C_FIELD(var_s0, s8 *, 0x35) = var_s2;
         D_800E5A40 += 1;
         goto block_7;
@@ -77,10 +77,10 @@ block_7:
         var_s2--;
         if (var_s2 >= 0x10) {
             int var_s2_a1;
-            var_s2_a1 = func_8000BDE4(0x13, &D_800E5650, &D_800E5A48, NULL, 0, 0, 0, 0, 0);
+            var_s2_a1 = func_8000BDE4(0x13, &D_800E5650, &gStorageFreeSpace, NULL, 0, 0, 0, 0, 0);
             if (var_s2_a1 == 0) {
                 var_s1 = 0;
-                D_800E5A50 = 0;
+                gMatchingSaveFileCount = 0;
                 var_s2_2 = 0;
                 var_s0 = &D_800E56C0;
                 do {
@@ -90,18 +90,18 @@ block_7:
                         var_s2_2 += 1;
                         lit_4E464F45_b1 = 0x4E464F45;
                         if ((M2C_FIELD(var_s0, s32 *, 4) == lit_4E464F45_b1) && (M2C_FIELD(var_s0, u16 *, 8) == 0x3531)) {
-                            D_800E5A50 += 1;
+                            gMatchingSaveFileCount += 1;
                             M2C_FIELD(var_s0, s8 *, 0x37) = 1;
                         }
                     } } while (0); } while (0); } while (0);
                     { s32 old, add, sum; do { do { do { do { old = var_s0; } while (0); } while (0); } while (0); } while (0);add = 14;sum = old + add;do { do { var_s0 = sum; } while (0); } while (0); }
                 } while (var_s2_2 < 0x10);
                 do { size = 0x41; } while (0);
-                M2C_FIELD(&D_800E5A44, u8 *, 0) = size;
-                M2C_FIELD(&D_800E5A44, s8 *, 3) = 0;
-                M2C_FIELD(&D_800E5A44, s8 *, 2) = 0;
-                M2C_FIELD(&D_800E5A44, s8 *, 1) = 0;
-                M2C_FIELD(&D_800E5A44, u8 *, 0) = size;
+                M2C_FIELD(&gSaveFileTagStr, u8 *, 0) = size;
+                M2C_FIELD(&gSaveFileTagStr, s8 *, 3) = 0;
+                M2C_FIELD(&gSaveFileTagStr, s8 *, 2) = 0;
+                M2C_FIELD(&gSaveFileTagStr, s8 *, 1) = 0;
+                M2C_FIELD(&gSaveFileTagStr, u8 *, 0) = size;
                 for (;;) {
                     do { var_s0_2 = &D_800E56C0; } while (0);
 loop_23:
@@ -129,7 +129,7 @@ loop_23:
                         } else {
                             goto loop_23;
                         }
-                    } else if (((func_800C5498(M2C_FIELD(var_s0_2, u8 *, 0xA)) & 0xFF) != M2C_FIELD(&D_800E5A44, u8 *, 0))) {
+                    } else if (((func_800C5498(M2C_FIELD(var_s0_2, u8 *, 0xA)) & 0xFF) != M2C_FIELD(&gSaveFileTagStr, u8 *, 0))) {
                         var_s1 += 1;
                         do { var_s0_2 += 14; } while (0);
                         if (var_s1 >= 0x10) {
@@ -139,8 +139,8 @@ loop_23:
                         }
                     }
                     if (var_s1 != 0x10) {
-                        temp_v0_3 = M2C_FIELD(&D_800E5A44, u8 *, 0) + 1;
-                        M2C_FIELD(&D_800E5A44, u8 *, 0) = temp_v0_3;
+                        temp_v0_3 = M2C_FIELD(&gSaveFileTagStr, u8 *, 0) + 1;
+                        M2C_FIELD(&gSaveFileTagStr, u8 *, 0) = temp_v0_3;
                         var_s1 = 0;
                         if ((u32) (temp_v0_3 & 0xFF) >= 0x5BU) {
 

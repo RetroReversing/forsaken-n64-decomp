@@ -1,13 +1,13 @@
-extern char D_800DD2B4[];
-extern char D_800DD39C[];
-extern s16 D_800E53F8;
-extern s32 D_800E53FC[];
-extern u16 D_800E5450;
-extern s32 *D_800E5464;
+extern char gSceneDefaultFloatData[];
+extern char gSceneMenuRecord[];
+extern s16 gActiveRecordIndex;
+extern s32 gMenuRecordStack[];
+extern u16 gSceneStateFlags;
+extern s32 *gCurrentSceneDataPtr;
 
 void func_800CE368(void) {
-    if (D_800E53FC[D_800E53F8] == (s32)D_800DD39C) {
-        D_800E5450 |= 0x60;
-        D_800E5464 = (s32 *)D_800DD2B4;
+    if (gMenuRecordStack[gActiveRecordIndex] == (s32)gSceneMenuRecord) {
+        gSceneStateFlags |= 0x60;
+        gCurrentSceneDataPtr = (s32 *)gSceneDefaultFloatData;
     }
 }

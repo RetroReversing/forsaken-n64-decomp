@@ -123,7 +123,7 @@ void _Ldtob(_Pft* args, char type);
 #ident "$Revision: 1.23 $"
 static char D_8007A7D0[] = "                                ";
 static char D_7FFFCF44[] = "00000000000000000000000000000000";
-static void _Putfld(_Pft *px, va_list *pap, char code, char *ac);
+static void printfFormatField(_Pft *px, va_list *pap, char code, char *ac);
 int func_80065900(void* pfn(void*,const char*,size_t), void *arg, const char *fmt, va_list ap) {
     _Pft x;
     x.nchar = 0;
@@ -170,7 +170,7 @@ int func_80065900(void* pfn(void*,const char*,size_t), void *arg, const char *fm
             x.qual = 'L';
             ++s;
         }
-        _Putfld(&x, &ap, *s, ac);
+        printfFormatField(&x, &ap, *s, ac);
         x.width -= x.n0 + x.nz0 + x.n1 + x.nz1 + x.n2 + x.nz2;
        {
             if (!(x.flags & 4)) {
@@ -199,7 +199,7 @@ int func_80065900(void* pfn(void*,const char*,size_t), void *arg, const char *fm
     }
     return 0;
 }
-static void _Putfld(_Pft *px, va_list *pap, char code, char *ac) {
+/* Formats one printf conversion: fetches the next va_arg, writes sign/prefix into the buffer, and hands digits to _Litob or _Ldtob. */ static void printfFormatField(_Pft *px, va_list *pap, char code, char *ac) {
     px->n0 = px->nz0 = px->n1 = px->nz1 = px->n2 =
         px->nz2 = 0;
     switch (code) {

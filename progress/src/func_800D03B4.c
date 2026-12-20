@@ -1,7 +1,7 @@
-extern s16 *D_800E545C;
+extern s16 *gCurrentMenuPtr;
 extern char D_800E56C0[];
-extern s32 D_80176324;
-extern s32 D_80176330;
+extern s32 gMenuMode;
+extern s32 gMenuSavedCursor;
 
 void func_800D03B4(void) {
     s32 i;
@@ -12,11 +12,11 @@ void func_800D03B4(void) {
 
     i = 0;
     p = (u8 *)D_800E56C0;
-    t = D_800E545C;
-    D_80176324 = 0;
+    t = gCurrentMenuPtr;
+    gMenuMode = 0;
     q = t;
     v = q[3];
-    D_80176330 = v;
+    gMenuSavedCursor = v;
     for (; i < 16; i++, p += 0x38) {
         if (p[0x36] != 0) {
             q[3] = i + 3;
@@ -24,6 +24,6 @@ void func_800D03B4(void) {
         }
     }
     if (i == 16) {
-        D_800E545C[3] = 3;
+        gCurrentMenuPtr[3] = 3;
     }
 }

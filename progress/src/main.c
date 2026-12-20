@@ -33,9 +33,9 @@ extern u8 D_80039ED0[];
 extern s32 D_8003C0C0;
 extern M2C_UNK D_8008EE7F;
 extern s32 D_800B4780;
-extern M2C_UNK func_80001CFC;
+extern M2C_UNK systemInitThread;
 
-void main(void) {
+/* Entry point: initialises libultra, sets up the heap start and dev-boot header, then creates and starts the main thread with an 8 KB stack. */ void main(void) {
     osInitialize();
     D_800B4780 = (s32) &D_8008EE7F & ~0xFF;
     func_8000BEF0();
@@ -53,7 +53,7 @@ void main(void) {
     }
     func_80008800(D_80039ED0, 1);
     func_80008800(&D_8003C0C0, 2);
-    osCreateThread(&D_80039D20, 1, &func_80001CFC, 0, D_80039ED0 + 0x2000, 0xA);
+    osCreateThread(&D_80039D20, 1, &systemInitThread, 0, D_80039ED0 + 0x2000, 0xA);
     osStartThread(&D_80039D20);
 loop_5:
     goto loop_5;

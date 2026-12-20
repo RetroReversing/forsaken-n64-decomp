@@ -53,13 +53,13 @@ typedef struct {
 
 extern char D_800018A0[];
 extern char D_800018A4[];
-void func_80011B50(char *, char *, s32);
+void alAssert(char *, char *, s32);
 Acmd *_saveBuffer(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
-Acmd *_loadBuffer(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
+Acmd *loadFxBufferCmds(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
 Acmd *_loadOutputBuffer(ALFx *r, ALDelay *d, s32 buff, s32 incount, Acmd *p);
 Acmd *_filterBuffer(void *lp, s32 buff, s32 count, Acmd *p);
 
-Acmd *alFxPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p)
+/* Reverb/FX pull step: runs the source filter, then mixes each delay section's feedforward and feedback paths into the output buffer, and advances the delay line. */ Acmd *alFxPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p)
 {
     Acmd *ptr = p;
     ALFx *r = (ALFx *)filter;
@@ -69,7 +69,7 @@ Acmd *alFxPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p)
     ALDelay *d;
 
     if (!source) {
-        func_80011B50(D_800018A0, D_800018A4, 0x4B);
+        alAssert(D_800018A0, D_800018A4, 0x4B);
     }
     ptr = (*source->handler)(source, outp, outCount, sampleOffset, p);
 
@@ -94,7 +94,7 @@ Acmd *alFxPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p)
             buff2 = buff1;
             buff1 = tmp;
         } else {
-            ptr = _loadBuffer(r, in_ptr, buff1, outCount, ptr);
+            ptr = loadFxBufferCmds(r, in_ptr, buff1, outCount, ptr);
         }
         ptr = _loadOutputBuffer(r, d, buff2, outCount, ptr);
 

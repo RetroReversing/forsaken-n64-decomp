@@ -12,7 +12,7 @@ extern s32 D_800233D4;
 extern s32 D_800233E0;
 extern f32 D_800233FC;
 extern u8 D_80023400;
-extern s32 *D_800236B4;
+extern s32 *pfsErrorMsg;
 extern s32 D_80046728;
 extern char D_80089FE8[];
 s32 func_80009FE0();
@@ -36,10 +36,10 @@ void func_80007494(void) {
             D_8007B9A0.state = 5; D_8007B9A0.idx = D_8007B9A0.req;
             D_8007B9A0.req = -1;
             if (D_8007B9A0.idx < 0) {
-                D_800236B4 = (s32 *)D_8000084C;
+                pfsErrorMsg = (s32 *)D_8000084C;
                 *(s32 *)NULL = -1;
             } else if (D_8007B9A0.idx >= 8) {
-                D_800236B4 = (s32 *)D_8000084C;
+                pfsErrorMsg = (s32 *)D_8000084C;
                 *(s32 *)NULL = -1;
             }
             func_8000DAB0(-1, &D_8007B9A0.state);

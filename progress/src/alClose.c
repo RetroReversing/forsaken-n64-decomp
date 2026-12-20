@@ -23,11 +23,11 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80017F70();                            /* extern */
-extern s32 D_80028AB0;
+extern s32 alSynth;
 
 void alClose(void) {
-    if (D_80028AB0 != 0) {
+    if (alSynth != 0) {
         func_80017F70();
-        D_80028AB0 = 0;
+        alSynth = 0;
     }
 }

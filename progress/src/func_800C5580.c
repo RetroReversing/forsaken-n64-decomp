@@ -1,4 +1,4 @@
-extern s32 *D_800236B4;
+extern s32 *pfsErrorMsg;
 extern char D_800B8A48[];
 extern u8 D_800DCD40[];
 
@@ -19,7 +19,7 @@ void func_800C5580(u8 *arg0, u8 *arg1) {
             }
         }
         if (i == 0x41) {
-            D_800236B4 = (s32 *)D_800B8A48;
+            pfsErrorMsg = (s32 *)D_800B8A48;
             __builtin_mips_debug_break_1_1();
         }
         arg0++;

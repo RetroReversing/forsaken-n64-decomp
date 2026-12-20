@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1797740152.041072,
- "revision": 2397,
+ "saved_at": 1797781009.44665,
+ "revision": 2484,
  "title": "Forsaken",
  "platform": "n64",
  "game": {
@@ -1320,7 +1320,7 @@
  ],
  "function_compilers": {
   "108452:2147589028": {
-   "function": "func_80019BA4",
+   "function": "__osSiGetAccess",
    "vram": 2147589028,
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
@@ -1934,7 +1934,7 @@
   },
   "51176:2147531752": {
    "vram": 2147531752,
-   "function": "func_8000BBE8",
+   "function": "pfsHandleRequest",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -2261,7 +2261,7 @@
   },
   "8446908:2148296300": {
    "vram": 2148296300,
-   "function": "func_800C666C",
+   "function": "sceneBlendUpdate",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -2287,7 +2287,7 @@
   },
   "10492:2147491068": {
    "vram": 2147491068,
-   "function": "func_80001CFC",
+   "function": "systemInitThread",
    "toolchain": "sn-n64-272-0004",
    "flags": [
     "-G0",
@@ -2994,7 +2994,7 @@
   },
   "30196:2147510772": {
    "vram": 2147510772,
-   "function": "func_800069F4",
+   "function": "spTaskFinish",
    "toolchain": "sn-n64-272-0004",
    "flags": [
     "-G0",
@@ -3569,7 +3569,7 @@
   },
   "8481516:2148330908": {
    "vram": 2148330908,
-   "function": "func_800CED9C",
+   "function": "optionsUpdateVolumeRows",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -3986,7 +3986,7 @@
   },
   "8484644:2148334036": {
    "vram": 2148334036,
-   "function": "func_800CF9D4",
+   "function": "controllerPakMenuInit",
    "toolchain": "sn-n64-272-0004",
    "flags": [
     "-G0",
@@ -4193,7 +4193,7 @@
   },
   "8467180:2148316572": {
    "vram": 2148316572,
-   "function": "func_800CB59C",
+   "function": "playerSelectReset",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -4413,7 +4413,7 @@
    ]
   },
   "138248:2147618824": {
-   "function": "_Genld",
+   "function": "formatFloatDigits",
    "vram": 2147618824,
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
@@ -4452,7 +4452,7 @@
    ]
   },
   "134752:2147615328": {
-   "function": "_Putfld",
+   "function": "printfFormatField",
    "vram": 2147615328,
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
@@ -4542,7 +4542,7 @@
   },
   "8446152:2148295544": {
    "vram": 2148295544,
-   "function": "func_800C6378",
+   "function": "bezierCubicCoeffs",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -4630,6 +4630,20 @@
     "-meb",
     "-mhard-float"
    ]
+  },
+  "56064:2147536640": {
+   "function": "guPerspectiveF",
+   "vram": 2147536640,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2",
+    "-fno-builtin"
+   ],
+   "reason": "Preserve calls after builtin symbol rename: cosf"
   }
  },
  "instructions": "",
@@ -4729,12 +4743,12 @@
   "main": {
    "vram": 2147490752,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "func_80001CFC": {
+  "systemInitThread": {
    "vram": 2147491068,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "func_80001E34": {
    "vram": 2147491380,
@@ -4766,10 +4780,10 @@
    "best_score": 1565,
    "best_by": ""
   },
-  "func_80002C8C": {
+  "assetTableInit": {
    "vram": 2147495052,
    "matched_by": "claude-haiku-62",
-   "readable": false
+   "readable": true
   },
   "func_80002DC8": {
    "vram": 2147495368,
@@ -4816,17 +4830,17 @@
    "best_score": 200,
    "best_by": ""
   },
-  "func_8000647C": {
+  "spTaskQueueAdvance": {
    "vram": 2147509372,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "func_800065D8": {
    "vram": 2147509720,
    "best_score": 11625,
    "best_by": ""
   },
-  "func_800069F4": {
+  "spTaskFinish": {
    "vram": 2147510772,
    "matched_by": "claude-haiku-62",
    "readable": false
@@ -4938,7 +4952,7 @@
   },
   "func_8000858C": {
    "vram": 2147517836,
-   "best_score": 201,
+   "best_score": 100,
    "best_by": "claude-haiku-63"
   },
   "func_800085B0": {
@@ -5133,7 +5147,7 @@
   },
   "func_8000B5D0": {
    "vram": 2147530192,
-   "best_score": 846,
+   "best_score": 2173,
    "best_by": ""
   },
   "func_8000B698": {
@@ -5141,10 +5155,10 @@
    "best_score": 22434,
    "best_by": "permuter"
   },
-  "func_8000BBE8": {
+  "pfsHandleRequest": {
    "vram": 2147531752,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "func_8000BD88": {
    "vram": 2147532168,
@@ -5171,15 +5185,15 @@
    "best_score": 2950,
    "best_by": ""
   },
-  "func_8000C280": {
+  "cosf": {
    "vram": 2147533440,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "guLookAtF": {
    "vram": 2147533776,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "guLookAt": {
    "vram": 2147534672,
@@ -5224,7 +5238,7 @@
   "guPerspectiveF": {
    "vram": 2147536640,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "guPerspective": {
    "vram": 2147537072,
@@ -5234,7 +5248,7 @@
   "guRotateRPYF": {
    "vram": 2147537536,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "guRotateRPY": {
    "vram": 2147537928,
@@ -5251,10 +5265,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8000D680": {
+  "libmSinf": {
    "vram": 2147538560,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "guTranslateF": {
    "vram": 2147538976,
@@ -5309,7 +5323,7 @@
   "osSendMesg": {
    "vram": 2147544016,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "osSetEventMesg": {
    "vram": 2147544320,
@@ -5344,7 +5358,7 @@
   "__osTimerInterrupt": {
    "vram": 2147545252,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "__osSetTimerIntr": {
    "vram": 2147545568,
@@ -5579,7 +5593,7 @@
   "__CSPHandleMetaMsg": {
    "vram": 2147555576,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "__CSPRepostEvent": {
    "vram": 2147555976,
@@ -5591,7 +5605,7 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80011B50": {
+  "alAssert": {
    "vram": 2147556176,
    "matched_by": "autopilot",
    "readable": false
@@ -5644,7 +5658,7 @@
   "__lookupSoundQuick": {
    "vram": 2147561064,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "__vsVol": {
    "vram": 2147561368,
@@ -5709,7 +5723,7 @@
   "alSeqNextEvent": {
    "vram": 2147563144,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "__alSeqNextDelta": {
    "vram": 2147563504,
@@ -5746,7 +5760,7 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80013AA4": {
+  "seqReadByte": {
    "vram": 2147564196,
    "matched_by": "autopilot",
    "readable": false
@@ -5844,19 +5858,19 @@
   "alSynNew": {
    "vram": 2147567120,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "alAudioFrame": {
    "vram": 2147567836,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "__allocParam": {
    "vram": 2147568268,
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80014AB8": {
+  "alParamFree": {
    "vram": 2147568312,
    "matched_by": "autopilot",
    "readable": false
@@ -5894,7 +5908,7 @@
   "alFxNew": {
    "vram": 2147568964,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "alEnvmixerNew": {
    "vram": 2147570140,
@@ -5929,22 +5943,22 @@
   "alAdpcmPull": {
    "vram": 2147570896,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "alRaw16Pull": {
    "vram": 2147571988,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "alLoadParam": {
    "vram": 2147572912,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "_decodeChunk": {
+  "decodeAdpcmChunk": {
    "vram": 2147573340,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "alAuxBusPull": {
    "vram": 2147573728,
@@ -5959,7 +5973,7 @@
   "alEnvmixerPull": {
    "vram": 2147574000,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "alEnvmixerParam": {
    "vram": 2147575356,
@@ -5969,7 +5983,7 @@
   "_pullSubFrame": {
    "vram": 2147575568,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "_frexpf": {
    "vram": 2147576336,
@@ -5981,10 +5995,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "_getRate": {
+  "getRampRate": {
    "vram": 2147576596,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "_getVol": {
    "vram": 2147577236,
@@ -5999,7 +6013,7 @@
   "alMainBusPull": {
    "vram": 2147577408,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80016F80": {
    "vram": 2147577728,
@@ -6009,7 +6023,7 @@
   "alResamplePull": {
    "vram": 2147577776,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "alResampleParam": {
    "vram": 2147578268,
@@ -6019,7 +6033,7 @@
   "alFxPull": {
    "vram": 2147578464,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80017610": {
    "vram": 2147579408,
@@ -6029,22 +6043,22 @@
   "alFxParamHdl": {
    "vram": 2147579428,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "_loadOutputBuffer": {
    "vram": 2147579924,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "_loadBuffer": {
+  "loadFxBufferCmds": {
    "vram": 2147580460,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "_saveBuffer": {
    "vram": 2147580828,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "_filterBuffer": {
    "vram": 2147581196,
@@ -6159,19 +6173,19 @@
   "osSpTaskLoad": {
    "vram": 2147584480,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "osSpTaskStartGo": {
    "vram": 2147585004,
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80018C20": {
+  "__osSpDeviceBusy": {
    "vram": 2147585056,
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80018C40": {
+  "__osSpSetStatus": {
    "vram": 2147585088,
    "matched_by": "autopilot",
    "readable": false
@@ -6219,12 +6233,12 @@
   "osCreateViManager": {
    "vram": 2147585888,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "viMgrMain": {
    "vram": 2147586296,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80019290": {
    "vram": 2147586704,
@@ -6249,7 +6263,7 @@
   "osViSetSpecialFeatures": {
    "vram": 2147586928,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "osViSetYScale": {
    "vram": 2147587296,
@@ -6264,7 +6278,7 @@
   "__osViSwapContext": {
    "vram": 2147587456,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "osViBlack": {
    "vram": 2147588208,
@@ -6306,12 +6320,12 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80019BA4": {
+  "__osSiGetAccess": {
    "vram": 2147589028,
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80019C10": {
+  "__osSiRelAccess": {
    "vram": 2147589136,
    "matched_by": "autopilot",
    "readable": false
@@ -6334,7 +6348,7 @@
   "osContInit": {
    "vram": 2147589664,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80019FBC": {
    "vram": 2147590076,
@@ -6354,12 +6368,12 @@
   "osPfsAllocateFile": {
    "vram": 2147590608,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "__osPfsDeclearPage": {
    "vram": 2147591520,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "__osClearPage": {
    "vram": 2147591980,
@@ -6369,12 +6383,12 @@
   "__osContRamWrite": {
    "vram": 2147592128,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "__osPackRamWriteData": {
    "vram": 2147592672,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "__osContAddressCrc": {
    "vram": 2147593088,
@@ -6399,17 +6413,17 @@
   "__osRepairPackId": {
    "vram": 2147593388,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "__osCheckPackId": {
    "vram": 2147594124,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "__osGetId": {
    "vram": 2147594480,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "__osCheckId": {
    "vram": 2147594960,
@@ -6419,7 +6433,7 @@
   "__osPfsRWInode": {
    "vram": 2147595156,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "__osPfsSelectBank": {
    "vram": 2147595884,
@@ -6429,22 +6443,22 @@
   "__osContRamRead": {
    "vram": 2147595968,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "__osPackRamReadData": {
    "vram": 2147596532,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "osPfsDeleteFile": {
    "vram": 2147596944,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "__osPfsReleasePages": {
    "vram": 2147597500,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "__osBlockSum": {
    "vram": 2147597916,
@@ -6454,22 +6468,22 @@
   "osPfsReadWriteFile": {
    "vram": 2147598128,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "osPfsFileState": {
    "vram": 2147599200,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "osPfsFindFile": {
    "vram": 2147599776,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "osPfsIsPlug": {
    "vram": 2147600176,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "__osPfsRequestData": {
    "vram": 2147600556,
@@ -6489,27 +6503,27 @@
   "osPfsInitPak": {
    "vram": 2147601184,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "osPfsChecker": {
    "vram": 2147601648,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "func_8001D13C": {
+  "pfsBuildInodeCache": {
    "vram": 2147602748,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "func_8001D294": {
+  "pfsCountInodeHits": {
    "vram": 2147603092,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "osPfsRepairId": {
    "vram": 2147603456,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "__osPfsGetStatus": {
    "vram": 2147603904,
@@ -6526,20 +6540,20 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8001D7B0": {
+  "osMotorCheck": {
    "vram": 2147604400,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "func_8001D970": {
+  "rumblePakReadState": {
    "vram": 2147604848,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "osMotorInit": {
    "vram": 2147605296,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "osPiRawReadIo": {
    "vram": 2147606528,
@@ -6556,10 +6570,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8001E300": {
+  "piStartDma": {
    "vram": 2147607296,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "osCartRomInit": {
    "vram": 2147607760,
@@ -6574,7 +6588,7 @@
   "__osLeoInterrupt": {
    "vram": 2147608240,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "__osLeoAbnormalResume": {
    "vram": 2147609532,
@@ -6589,7 +6603,7 @@
   "__osDevMgrMain": {
    "vram": 2147609920,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_8001F100": {
    "vram": 2147610880,
@@ -6606,15 +6620,15 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8001F1E0": {
+  "osEpiReadIo": {
    "vram": 2147611104,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "func_8001F370": {
+  "osEpiWriteIo": {
    "vram": 2147611504,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_8001F4C0": {
    "vram": 2147611840,
@@ -6644,7 +6658,7 @@
   "osJamMesg": {
    "vram": 2147612336,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_8001F7F0": {
    "vram": 2147612656,
@@ -6681,10 +6695,10 @@
    "best_score": 8757,
    "best_by": "autopilot"
   },
-  "_Putfld": {
+  "printfFormatField": {
    "vram": 2147615328,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "_Litob": {
    "vram": 2147616544,
@@ -6699,7 +6713,7 @@
   "lldiv": {
    "vram": 2147617268,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "_Ldtob": {
    "vram": 2147617584,
@@ -6711,10 +6725,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "_Genld": {
+  "formatFloatDigits": {
    "vram": 2147618824,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_800215B0": {
    "vram": 2147620272,
@@ -6991,10 +7005,10 @@
    "matched_by": "",
    "readable": false
   },
-  "func_800C6378": {
+  "bezierCubicCoeffs": {
    "vram": 2148295544,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "func_800C64D4": {
    "vram": 2148295892,
@@ -7006,10 +7020,10 @@
    "best_score": 30,
    "best_by": ""
   },
-  "func_800C666C": {
+  "sceneBlendUpdate": {
    "vram": 2148296300,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "func_800C67BC": {
    "vram": 2148296636,
@@ -7236,10 +7250,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_800CB59C": {
+  "playerSelectReset": {
    "vram": 2148316572,
    "matched_by": "claude-haiku-62",
-   "readable": false
+   "readable": true
   },
   "func_800CB6FC": {
    "vram": 2148316924,
@@ -7391,10 +7405,10 @@
    "best_score": 1575,
    "best_by": ""
   },
-  "func_800CED9C": {
+  "optionsUpdateVolumeRows": {
    "vram": 2148330908,
    "matched_by": "claude-haiku-62",
-   "readable": false
+   "readable": true
   },
   "func_800CEEDC": {
    "vram": 2148331228,
@@ -7481,10 +7495,10 @@
    "best_score": 1800,
    "best_by": ""
   },
-  "func_800CF9D4": {
+  "controllerPakMenuInit": {
    "vram": 2148334036,
    "matched_by": "claude-haiku-63",
-   "readable": false
+   "readable": true
   },
   "func_800CFB10": {
    "vram": 2148334352,
@@ -7650,7 +7664,7 @@
   "func_8000B278": "local_source_382252089429",
   "func_8000B2F4": "local_source_382252089430",
   "func_8000B45C": "local_source_382252089432",
-  "func_8000BBE8": "local_source_382252089438",
+  "pfsHandleRequest": "local_source_382252089438",
   "func_8000BDE4": "local_source_382252089440",
   "alEvtqPostEvent": "exact_match_382252089530_2",
   "alSeqNewMarker": "exact_match_382252089574_3",
@@ -7678,9 +7692,9 @@
   "func_800C6044": "local_source_382252089825",
   "func_800C6278": "local_source_382252089827",
   "func_800C6314": "local_source_382252089828",
-  "func_800C6378": "local_source_382252089829",
+  "bezierCubicCoeffs": "local_source_382252089829",
   "func_800C64D4": "local_source_382252089830",
-  "func_800C666C": "local_source_382252089832",
+  "sceneBlendUpdate": "local_source_382252089832",
   "func_800C82EC": "local_source_382252089838",
   "func_800C8684": "local_source_382252089840",
   "func_800C8878": "local_source_382252089843",
@@ -7703,7 +7717,7 @@
   "func_800CE3B8": "local_source_382252089902",
   "func_800CE428": "local_source_382252089903",
   "func_800CE448": "local_source_382252089904",
-  "func_800CED9C": "local_source_382252089909",
+  "optionsUpdateVolumeRows": "local_source_382252089909",
   "func_800CEEDC": "local_source_382252089910",
   "func_800CF2F0": "local_source_382252089913",
   "func_800CF374": "local_source_382252089915",
@@ -7729,7 +7743,7 @@
    "status": "open"
   },
   {
-   "name": "func_80001CFC",
+   "name": "systemInitThread",
    "vram": 2147491068,
    "size": 312,
    "status": "open"
@@ -7771,7 +7785,7 @@
    "status": "open"
   },
   {
-   "name": "func_80002C8C",
+   "name": "assetTableInit",
    "vram": 2147495052,
    "size": 316,
    "status": "open"
@@ -7832,7 +7846,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000647C",
+   "name": "spTaskQueueAdvance",
    "vram": 2147509372,
    "size": 348,
    "status": "open"
@@ -7844,7 +7858,7 @@
    "status": "open"
   },
   {
-   "name": "func_800069F4",
+   "name": "spTaskFinish",
    "vram": 2147510772,
    "size": 304,
    "status": "open"
@@ -8290,7 +8304,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000BBE8",
+   "name": "pfsHandleRequest",
    "vram": 2147531752,
    "size": 416,
    "status": "open"
@@ -8326,7 +8340,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000C280",
+   "name": "cosf",
    "vram": 2147533440,
    "size": 336,
    "status": "open"
@@ -8422,7 +8436,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000D680",
+   "name": "libmSinf",
    "vram": 2147538560,
    "size": 416,
    "status": "open"
@@ -8488,7 +8502,7 @@
    "status": "asm"
   },
   {
-   "name": "func_8000E244",
+   "name": "__osEnqueueAndYield",
    "vram": 2147541572,
    "size": 264,
    "status": "asm"
@@ -8512,13 +8526,13 @@
    "status": "asm"
   },
   {
-   "name": "func_8000E530",
+   "name": "__osDisableInt",
    "vram": 2147542320,
    "size": 32,
    "status": "asm"
   },
   {
-   "name": "func_8000E550",
+   "name": "__osRestoreInt",
    "vram": 2147542352,
    "size": 28,
    "status": "asm"
@@ -8542,7 +8556,7 @@
    "status": "asm"
   },
   {
-   "name": "func_8000E770",
+   "name": "osGetCount",
    "vram": 2147542896,
    "size": 12,
    "status": "asm"
@@ -8650,7 +8664,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000F350",
+   "name": "__osSetCompare",
    "vram": 2147545936,
    "size": 12,
    "status": "asm"
@@ -8944,7 +8958,7 @@
    "status": "open"
   },
   {
-   "name": "func_80011B50",
+   "name": "alAssert",
    "vram": 2147556176,
    "size": 8,
    "status": "open"
@@ -9130,7 +9144,7 @@
    "status": "open"
   },
   {
-   "name": "func_80013AA4",
+   "name": "seqReadByte",
    "vram": 2147564196,
    "size": 20,
    "status": "open"
@@ -9262,7 +9276,7 @@
    "status": "open"
   },
   {
-   "name": "func_80014AB8",
+   "name": "alParamFree",
    "vram": 2147568312,
    "size": 24,
    "status": "open"
@@ -9364,7 +9378,7 @@
    "status": "open"
   },
   {
-   "name": "_decodeChunk",
+   "name": "decodeAdpcmChunk",
    "vram": 2147573340,
    "size": 376,
    "status": "open"
@@ -9412,7 +9426,7 @@
    "status": "open"
   },
   {
-   "name": "_getRate",
+   "name": "getRampRate",
    "vram": 2147576596,
    "size": 640,
    "status": "open"
@@ -9478,7 +9492,7 @@
    "status": "open"
   },
   {
-   "name": "_loadBuffer",
+   "name": "loadFxBufferCmds",
    "vram": 2147580460,
    "size": 368,
    "status": "open"
@@ -9634,13 +9648,13 @@
    "status": "open"
   },
   {
-   "name": "func_80018C20",
+   "name": "__osSpDeviceBusy",
    "vram": 2147585056,
    "size": 24,
    "status": "open"
   },
   {
-   "name": "func_80018C40",
+   "name": "__osSpSetStatus",
    "vram": 2147585088,
    "size": 16,
    "status": "open"
@@ -9802,13 +9816,13 @@
    "status": "open"
   },
   {
-   "name": "func_80019BA4",
+   "name": "__osSiGetAccess",
    "vram": 2147589028,
    "size": 108,
    "status": "open"
   },
   {
-   "name": "func_80019C10",
+   "name": "__osSiRelAccess",
    "vram": 2147589136,
    "size": 40,
    "status": "open"
@@ -10030,13 +10044,13 @@
    "status": "open"
   },
   {
-   "name": "func_8001D13C",
+   "name": "pfsBuildInodeCache",
    "vram": 2147602748,
    "size": 344,
    "status": "open"
   },
   {
-   "name": "func_8001D294",
+   "name": "pfsCountInodeHits",
    "vram": 2147603092,
    "size": 360,
    "status": "open"
@@ -10066,13 +10080,13 @@
    "status": "open"
   },
   {
-   "name": "func_8001D7B0",
+   "name": "osMotorCheck",
    "vram": 2147604400,
    "size": 448,
    "status": "open"
   },
   {
-   "name": "func_8001D970",
+   "name": "rumblePakReadState",
    "vram": 2147604848,
    "size": 448,
    "status": "open"
@@ -10102,7 +10116,7 @@
    "status": "open"
   },
   {
-   "name": "func_8001E300",
+   "name": "piStartDma",
    "vram": 2147607296,
    "size": 460,
    "status": "open"
@@ -10162,13 +10176,13 @@
    "status": "open"
   },
   {
-   "name": "func_8001F1E0",
+   "name": "osEpiReadIo",
    "vram": 2147611104,
    "size": 400,
    "status": "open"
   },
   {
-   "name": "func_8001F370",
+   "name": "osEpiWriteIo",
    "vram": 2147611504,
    "size": 324,
    "status": "open"
@@ -10264,7 +10278,7 @@
    "status": "asm"
   },
   {
-   "name": "_Putfld",
+   "name": "printfFormatField",
    "vram": 2147615328,
    "size": 1212,
    "status": "open"
@@ -10300,7 +10314,7 @@
    "status": "open"
   },
   {
-   "name": "_Genld",
+   "name": "formatFloatDigits",
    "vram": 2147618824,
    "size": 1440,
    "status": "open"
@@ -10636,7 +10650,7 @@
    "status": "open"
   },
   {
-   "name": "func_800C6378",
+   "name": "bezierCubicCoeffs",
    "vram": 2148295544,
    "size": 348,
    "status": "open"
@@ -10654,7 +10668,7 @@
    "status": "open"
   },
   {
-   "name": "func_800C666C",
+   "name": "sceneBlendUpdate",
    "vram": 2148296300,
    "size": 336,
    "status": "open"
@@ -10930,7 +10944,7 @@
    "status": "open"
   },
   {
-   "name": "func_800CB59C",
+   "name": "playerSelectReset",
    "vram": 2148316572,
    "size": 352,
    "status": "open"
@@ -11116,7 +11130,7 @@
    "status": "open"
   },
   {
-   "name": "func_800CED9C",
+   "name": "optionsUpdateVolumeRows",
    "vram": 2148330908,
    "size": 320,
    "status": "open"
@@ -11224,7 +11238,7 @@
    "status": "open"
   },
   {
-   "name": "func_800CF9D4",
+   "name": "controllerPakMenuInit",
    "vram": 2148334036,
    "size": 316,
    "status": "open"
@@ -11418,9 +11432,177 @@
    "kind": "func"
   },
   {
+   "name": "gFloatConstOne",
+   "address": 2147484768,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gN64InfoBannerText",
+   "address": 2147484772,
+   "size": 16,
+   "kind": "data"
+  },
+  {
+   "name": "gReleaseVersionFormat",
+   "address": 2147484788,
+   "size": 28,
+   "kind": "data"
+  },
+  {
+   "name": "gRcpVersion1StrText",
+   "address": 2147484816,
+   "size": 20,
+   "kind": "data"
+  },
+  {
+   "name": "gRcpVersion2StrText",
+   "address": 2147484836,
+   "size": 20,
+   "kind": "data"
+  },
+  {
+   "name": "gIoVersionFmtText",
+   "address": 2147484856,
+   "size": 20,
+   "kind": "data"
+  },
+  {
+   "name": "gRacVersionFmtText",
+   "address": 2147484876,
+   "size": 20,
+   "kind": "data"
+  },
+  {
+   "name": "gRdpVersionFmtText",
+   "address": 2147484896,
+   "size": 20,
+   "kind": "data"
+  },
+  {
+   "name": "gRspVersionFmtText",
+   "address": 2147484916,
+   "size": 20,
+   "kind": "data"
+  },
+  {
+   "name": "gPifVersionFmtText",
+   "address": 2147484936,
+   "size": 16,
+   "kind": "data"
+  },
+  {
+   "name": "gDramSizeFmtText",
+   "address": 2147484952,
+   "size": 16,
+   "kind": "data"
+  },
+  {
+   "name": "gVideoModePalText",
+   "address": 2147484968,
+   "size": 20,
+   "kind": "data"
+  },
+  {
+   "name": "gUpkRangeErrorMsg",
+   "address": 2147487552,
+   "size": 24,
+   "kind": "data"
+  },
+  {
+   "name": "pfsUnknownMsgStr",
+   "address": 2147487768,
+   "size": 24,
+   "kind": "data"
+  },
+  {
+   "name": "gLibmErrorFloat",
+   "address": 2147488576,
+   "size": 16,
+   "kind": "data"
+  },
+  {
+   "name": "sMiIntrMaskTable",
+   "address": 2147488864,
+   "size": 128,
+   "kind": "data"
+  },
+  {
+   "name": "gCspDebugTag",
+   "address": 2147489088,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "sCspPlayerSourceName",
+   "address": 2147489092,
+   "size": 12,
+   "kind": "data"
+  },
+  {
+   "name": "gSeqPlayerFileName",
+   "address": 2147489284,
+   "size": 12,
+   "kind": "data"
+  },
+  {
+   "name": "gAudioAssertTag",
+   "address": 2147489648,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gAudioAssertFile",
+   "address": 2147489652,
+   "size": 12,
+   "kind": "data"
+  },
+  {
    "name": "main",
    "address": 2147490752,
    "size": 316,
+   "kind": "func"
+  },
+  {
+   "name": "systemInitThread",
+   "address": 2147491068,
+   "size": 312,
+   "kind": "func"
+  },
+  {
+   "name": "assetTableInit",
+   "address": 2147495052,
+   "size": 316,
+   "kind": "func"
+  },
+  {
+   "name": "sRspUcodeDataStart",
+   "address": 2147495952,
+   "size": 352,
+   "kind": "data"
+  },
+  {
+   "name": "spTaskQueueAdvance",
+   "address": 2147509372,
+   "size": 348,
+   "kind": "func"
+  },
+  {
+   "name": "spTaskFinish",
+   "address": 2147510772,
+   "size": 304,
+   "kind": "func"
+  },
+  {
+   "name": "pfsHandleRequest",
+   "address": 2147531752,
+   "size": 416,
+   "kind": "func"
+  },
+  {
+   "name": "cosf",
+   "address": 2147533440,
+   "size": 336,
    "kind": "func"
   },
   {
@@ -11508,6 +11690,12 @@
    "kind": "func"
   },
   {
+   "name": "libmSinf",
+   "address": 2147538560,
+   "size": 416,
+   "kind": "func"
+  },
+  {
    "name": "guTranslateF",
    "address": 2147538976,
    "size": 84,
@@ -11550,6 +11738,12 @@
    "kind": "func"
   },
   {
+   "name": "__osEnqueueAndYield",
+   "address": 2147541572,
+   "size": 264,
+   "kind": "func"
+  },
+  {
    "name": "__osEnqueueThread",
    "address": 2147541836,
    "size": 72,
@@ -11562,6 +11756,18 @@
    "kind": "func"
   },
   {
+   "name": "__osDisableInt",
+   "address": 2147542320,
+   "size": 32,
+   "kind": "func"
+  },
+  {
+   "name": "__osRestoreInt",
+   "address": 2147542352,
+   "size": 28,
+   "kind": "func"
+  },
+  {
    "name": "osDestroyThread",
    "address": 2147542544,
    "size": 204,
@@ -11571,6 +11777,12 @@
    "name": "osGetTime",
    "address": 2147542752,
    "size": 132,
+   "kind": "func"
+  },
+  {
+   "name": "osGetCount",
+   "address": 2147542896,
+   "size": 12,
    "kind": "func"
   },
   {
@@ -11649,6 +11861,12 @@
    "name": "__osInsertTimer",
    "address": 2147545664,
    "size": 264,
+   "kind": "func"
+  },
+  {
+   "name": "__osSetCompare",
+   "address": 2147545936,
+   "size": 12,
    "kind": "func"
   },
   {
@@ -11910,6 +12128,12 @@
    "kind": "func"
   },
   {
+   "name": "alAssert",
+   "address": 2147556176,
+   "size": 8,
+   "kind": "func"
+  },
+  {
    "name": "alSeqpNew",
    "address": 2147556192,
    "size": 388,
@@ -12060,6 +12284,12 @@
    "kind": "func"
   },
   {
+   "name": "seqReadByte",
+   "address": 2147564196,
+   "size": 20,
+   "kind": "func"
+  },
+  {
    "name": "read16",
    "address": 2147564216,
    "size": 48,
@@ -12174,6 +12404,12 @@
    "kind": "func"
   },
   {
+   "name": "alParamFree",
+   "address": 2147568312,
+   "size": 24,
+   "kind": "func"
+  },
+  {
    "name": "_collectPVoices",
    "address": 2147568336,
    "size": 84,
@@ -12264,7 +12500,7 @@
    "kind": "func"
   },
   {
-   "name": "_decodeChunk",
+   "name": "decodeAdpcmChunk",
    "address": 2147573340,
    "size": 376,
    "kind": "func"
@@ -12306,7 +12542,7 @@
    "kind": "func"
   },
   {
-   "name": "_getRate",
+   "name": "getRampRate",
    "address": 2147576596,
    "size": 640,
    "kind": "func"
@@ -12354,7 +12590,7 @@
    "kind": "func"
   },
   {
-   "name": "_loadBuffer",
+   "name": "loadFxBufferCmds",
    "address": 2147580460,
    "size": 368,
    "kind": "func"
@@ -12486,6 +12722,18 @@
    "kind": "func"
   },
   {
+   "name": "__osSpDeviceBusy",
+   "address": 2147585056,
+   "size": 24,
+   "kind": "func"
+  },
+  {
+   "name": "__osSpSetStatus",
+   "address": 2147585088,
+   "size": 16,
+   "kind": "func"
+  },
+  {
    "name": "__osSpSetPc",
    "address": 2147585104,
    "size": 48,
@@ -12591,6 +12839,18 @@
    "name": "__osSiRawStartDma",
    "address": 2147588752,
    "size": 184,
+   "kind": "func"
+  },
+  {
+   "name": "__osSiGetAccess",
+   "address": 2147589028,
+   "size": 108,
+   "kind": "func"
+  },
+  {
+   "name": "__osSiRelAccess",
+   "address": 2147589136,
+   "size": 40,
    "kind": "func"
   },
   {
@@ -12798,6 +13058,18 @@
    "kind": "func"
   },
   {
+   "name": "pfsBuildInodeCache",
+   "address": 2147602748,
+   "size": 344,
+   "kind": "func"
+  },
+  {
+   "name": "pfsCountInodeHits",
+   "address": 2147603092,
+   "size": 360,
+   "kind": "func"
+  },
+  {
    "name": "osPfsRepairId",
    "address": 2147603456,
    "size": 436,
@@ -12807,6 +13079,18 @@
    "name": "__osPfsGetStatus",
    "address": 2147603904,
    "size": 224,
+   "kind": "func"
+  },
+  {
+   "name": "osMotorCheck",
+   "address": 2147604400,
+   "size": 448,
+   "kind": "func"
+  },
+  {
+   "name": "rumblePakReadState",
+   "address": 2147604848,
+   "size": 448,
    "kind": "func"
   },
   {
@@ -12825,6 +13109,12 @@
    "name": "osCreatePiManager",
    "address": 2147606688,
    "size": 400,
+   "kind": "func"
+  },
+  {
+   "name": "piStartDma",
+   "address": 2147607296,
+   "size": 460,
    "kind": "func"
   },
   {
@@ -12867,6 +13157,18 @@
    "name": "osYieldThread",
    "address": 2147611024,
    "size": 72,
+   "kind": "func"
+  },
+  {
+   "name": "osEpiReadIo",
+   "address": 2147611104,
+   "size": 400,
+   "kind": "func"
+  },
+  {
+   "name": "osEpiWriteIo",
+   "address": 2147611504,
+   "size": 324,
    "kind": "func"
   },
   {
@@ -12918,7 +13220,7 @@
    "kind": "func"
   },
   {
-   "name": "_Putfld",
+   "name": "printfFormatField",
    "address": 2147615328,
    "size": 1212,
    "kind": "func"
@@ -12948,7 +13250,7 @@
    "kind": "func"
   },
   {
-   "name": "_Genld",
+   "name": "formatFloatDigits",
    "address": 2147618824,
    "size": 1440,
    "kind": "func"
@@ -12970,13 +13272,1016 @@
    "address": 2147622976,
    "size": 44,
    "kind": "func"
+  },
+  {
+   "name": "pfsErrorMsg",
+   "address": 2147628724,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "__osRunningThread",
+   "address": 2147650192,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "__osTimerList",
+   "address": 2147650208,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "alSynth",
+   "address": 2147650224,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "alPanCurve",
+   "address": 2147650640,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "__osViNext",
+   "address": 2147651040,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "__osViCurr",
+   "address": 2147651044,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "rumbleMade",
+   "address": 2147654480,
+   "size": 16,
+   "kind": "data"
+  },
+  {
+   "name": "piLastDmaRec",
+   "address": 2147654768,
+   "size": 16,
+   "kind": "data"
+  },
+  {
+   "name": "spTaskQueue",
+   "address": 2147746288,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "pfsStates",
+   "address": 2148066816,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "pfsReplyQueue",
+   "address": 2148066928,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "viLastCount",
+   "address": 2148223440,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "viRetraceCount",
+   "address": 2148223444,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "viCounterTotal",
+   "address": 2148223448,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "__osLastCount",
+   "address": 2148223456,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "rspTaskBuffer",
+   "address": 2148223504,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "viRetraceCountdown",
+   "address": 2148223568,
+   "size": 2,
+   "kind": "data"
+  },
+  {
+   "name": "contMesgQueue",
+   "address": 2148228288,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "contMesgBuf",
+   "address": 2148228312,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "__osMaxControllers",
+   "address": 2148228316,
+   "size": 1,
+   "kind": "data"
+  },
+  {
+   "name": "contPifRam",
+   "address": 2148228320,
+   "size": 64,
+   "kind": "data"
+  },
+  {
+   "name": "contRamReadPending",
+   "address": 2148228384,
+   "size": 1,
+   "kind": "data"
+  },
+  {
+   "name": "contRamReadCmds",
+   "address": 2148228400,
+   "size": 64,
+   "kind": "data"
+  },
+  {
+   "name": "rumbleOnBlocks",
+   "address": 2148228464,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "rumbleOnBlock",
+   "address": 2148228720,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "motorOffData",
+   "address": 2148228752,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "motorOffBlock",
+   "address": 2148229008,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "sUnusedRoutineMsg",
+   "address": 2148240200,
+   "size": 18,
+   "kind": "string"
+  },
+  {
+   "name": "gMissionTitleFmt",
+   "address": 2148242544,
+   "size": 13,
+   "kind": "string"
+  },
+  {
+   "name": "gMissionTitleFmtAlt",
+   "address": 2148242560,
+   "size": 13,
+   "kind": "string"
+  },
+  {
+   "name": "gMissionTitleFmtSpanish",
+   "address": 2148242576,
+   "size": 12,
+   "kind": "data"
+  },
+  {
+   "name": "gMissionTitleFmtItalian",
+   "address": 2148242588,
+   "size": 14,
+   "kind": "string"
+  },
+  {
+   "name": "gStatusLineFmt",
+   "address": 2148242604,
+   "size": 12,
+   "kind": "string"
+  },
+  {
+   "name": "gStatusLineFmtFrench",
+   "address": 2148242616,
+   "size": 12,
+   "kind": "string"
+  },
+  {
+   "name": "gStatusLineFmtSpanish",
+   "address": 2148242628,
+   "size": 12,
+   "kind": "string"
+  },
+  {
+   "name": "gLabelValueFmt",
+   "address": 2148243928,
+   "size": 5,
+   "kind": "string"
+  },
+  {
+   "name": "gNameValueFmt",
+   "address": 2148271368,
+   "size": 11,
+   "kind": "string"
+  },
+  {
+   "name": "gNameValueFmtAlt",
+   "address": 2148271380,
+   "size": 11,
+   "kind": "string"
+  },
+  {
+   "name": "gLabelIntFmt",
+   "address": 2148273852,
+   "size": 9,
+   "kind": "string"
+  },
+  {
+   "name": "gLabelFloatFmt",
+   "address": 2148273864,
+   "size": 9,
+   "kind": "string"
+  },
+  {
+   "name": "bezierCubicCoeffs",
+   "address": 2148295544,
+   "size": 348,
+   "kind": "func"
+  },
+  {
+   "name": "sceneBlendUpdate",
+   "address": 2148296300,
+   "size": 336,
+   "kind": "func"
+  },
+  {
+   "name": "playerSelectReset",
+   "address": 2148316572,
+   "size": 352,
+   "kind": "func"
+  },
+  {
+   "name": "optionsUpdateVolumeRows",
+   "address": 2148330908,
+   "size": 320,
+   "kind": "func"
+  },
+  {
+   "name": "controllerPakMenuInit",
+   "address": 2148334036,
+   "size": 316,
+   "kind": "func"
+  },
+  {
+   "name": "gMissionNameTable",
+   "address": 2148385808,
+   "size": 600,
+   "kind": "data"
+  },
+  {
+   "name": "gSelectNamePtrTable",
+   "address": 2148386408,
+   "size": 64,
+   "kind": "data"
+  },
+  {
+   "name": "gMenuItemStateTable",
+   "address": 2148386536,
+   "size": 60,
+   "kind": "data"
+  },
+  {
+   "name": "gCspBankPtrs",
+   "address": 2148386736,
+   "size": 40,
+   "kind": "data"
+  },
+  {
+   "name": "gSceneFrameCounter",
+   "address": 2148387008,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gObjectSlotPool",
+   "address": 2148387012,
+   "size": 600,
+   "kind": "data"
+  },
+  {
+   "name": "gSceneFloatBlock",
+   "address": 2148387612,
+   "size": 100,
+   "kind": "data"
+  },
+  {
+   "name": "gSceneBlendVecA",
+   "address": 2148388284,
+   "size": 12,
+   "kind": "data"
+  },
+  {
+   "name": "gSceneBlendVecB",
+   "address": 2148388296,
+   "size": 12,
+   "kind": "data"
+  },
+  {
+   "name": "gSceneParamTable",
+   "address": 2148389028,
+   "size": 100,
+   "kind": "data"
+  },
+  {
+   "name": "gPlayerLabelTable",
+   "address": 2148389128,
+   "size": 72,
+   "kind": "data"
+  },
+  {
+   "name": "gPlayerSelectMenuRecord",
+   "address": 2148389200,
+   "size": 52,
+   "kind": "data"
+  },
+  {
+   "name": "gSceneDefaultFloatData",
+   "address": 2148389556,
+   "size": 100,
+   "kind": "data"
+  },
+  {
+   "name": "gMissionStatusStrTable",
+   "address": 2148389656,
+   "size": 60,
+   "kind": "data"
+  },
+  {
+   "name": "gMissionBriefingTextSlots",
+   "address": 2148389716,
+   "size": 72,
+   "kind": "data"
+  },
+  {
+   "name": "gSceneMenuRecord",
+   "address": 2148389788,
+   "size": 52,
+   "kind": "data"
+  },
+  {
+   "name": "gEntryEnabledFlags",
+   "address": 2148389840,
+   "size": 152,
+   "kind": "data"
+  },
+  {
+   "name": "gMenuCarouselAngle",
+   "address": 2148389992,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gMenuCellScale",
+   "address": 2148389996,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gMenuGridBaseX",
+   "address": 2148390000,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gMenuCellFixedCoord",
+   "address": 2148390004,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gMenuCarouselBaseOffset",
+   "address": 2148390008,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gMenuCellColumnStep",
+   "address": 2148390012,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gMenuAnglePerSlot",
+   "address": 2148390016,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gMenuCellFadeLevels",
+   "address": 2148390084,
+   "size": 12,
+   "kind": "data"
+  },
+  {
+   "name": "gMatchResultsMenuRecord",
+   "address": 2148391428,
+   "size": 52,
+   "kind": "data"
+  },
+  {
+   "name": "gFallbackMenuRecord",
+   "address": 2148392164,
+   "size": 52,
+   "kind": "data"
+  },
+  {
+   "name": "gMenuTransitionStep",
+   "address": 2148392224,
+   "size": 2,
+   "kind": "data"
+  },
+  {
+   "name": "gMenuTransitionTargetStep",
+   "address": 2148392226,
+   "size": 2,
+   "kind": "data"
+  },
+  {
+   "name": "gMenuTransitionTimer",
+   "address": 2148392228,
+   "size": 12,
+   "kind": "data"
+  },
+  {
+   "name": "gOptionRowTable",
+   "address": 2148411608,
+   "size": 208,
+   "kind": "data"
+  },
+  {
+   "name": "gSfxVolumeLabels",
+   "address": 2148411868,
+   "size": 20,
+   "kind": "data"
+  },
+  {
+   "name": "gMusicVolumeLabels",
+   "address": 2148411888,
+   "size": 20,
+   "kind": "data"
+  },
+  {
+   "name": "gLivesLabelByLanguage",
+   "address": 2148411908,
+   "size": 20,
+   "kind": "data"
+  },
+  {
+   "name": "gOptionsSelectedRow",
+   "address": 2148412956,
+   "size": 16,
+   "kind": "data"
+  },
+  {
+   "name": "gOptionsSubRowTable",
+   "address": 2148413028,
+   "size": 104,
+   "kind": "data"
+  },
+  {
+   "name": "gPlayerLabelByLanguage",
+   "address": 2148413184,
+   "size": 20,
+   "kind": "data"
+  },
+  {
+   "name": "gOptionsStyleLabels",
+   "address": 2148413204,
+   "size": 20,
+   "kind": "data"
+  },
+  {
+   "name": "gMenuScreenDesc",
+   "address": 2148413368,
+   "size": 52,
+   "kind": "data"
+  },
+  {
+   "name": "gModeMenuRecord",
+   "address": 2148414032,
+   "size": 52,
+   "kind": "data"
+  },
+  {
+   "name": "gMissionEntryTable",
+   "address": 2148415684,
+   "size": 640,
+   "kind": "data"
+  },
+  {
+   "name": "gSaveFileMissingFlag",
+   "address": 2148416792,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gStorageDataSet",
+   "address": 2148417536,
+   "size": 52,
+   "kind": "data"
+  },
+  {
+   "name": "gNoStorageDataSet",
+   "address": 2148417852,
+   "size": 52,
+   "kind": "data"
+  },
+  {
+   "name": "gSaveStatusMenuRecord",
+   "address": 2148418084,
+   "size": 52,
+   "kind": "data"
+  },
+  {
+   "name": "gDefaultMenuItems",
+   "address": 2148418136,
+   "size": 180,
+   "kind": "data"
+  },
+  {
+   "name": "gDefaultMenuRecord",
+   "address": 2148418316,
+   "size": 52,
+   "kind": "data"
+  },
+  {
+   "name": "gControllerPakMenuStrings",
+   "address": 2148419152,
+   "size": 216,
+   "kind": "data"
+  },
+  {
+   "name": "gSelectionMenuLayout",
+   "address": 2148419368,
+   "size": 416,
+   "kind": "data"
+  },
+  {
+   "name": "gDefaultDataSet",
+   "address": 2148419784,
+   "size": 52,
+   "kind": "data"
+  },
+  {
+   "name": "gSelectionMenuRecord",
+   "address": 2148419836,
+   "size": 52,
+   "kind": "data"
+  },
+  {
+   "name": "gMenuPageInfo",
+   "address": 2148420392,
+   "size": 52,
+   "kind": "data"
+  },
+  {
+   "name": "gActiveBufferIndex",
+   "address": 2148420848,
+   "size": 2,
+   "kind": "data"
+  },
+  {
+   "name": "gRasterBarEnabled",
+   "address": 2148420850,
+   "size": 2,
+   "kind": "data"
+  },
+  {
+   "name": "gTimerDecrementPerFrame",
+   "address": 2148420852,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gFrameBufferRecords",
+   "address": 2148420856,
+   "size": 128,
+   "kind": "data"
+  },
+  {
+   "name": "gMemBlockPool",
+   "address": 2148420992,
+   "size": 1536,
+   "kind": "data"
+  },
+  {
+   "name": "gMemBlockListHead",
+   "address": 2148422528,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gActiveRecordIndex",
+   "address": 2148422648,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gMenuRecordStack",
+   "address": 2148422652,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gSceneStateFlags",
+   "address": 2148422736,
+   "size": 2,
+   "kind": "data"
+  },
+  {
+   "name": "gMenuCachedValue",
+   "address": 2148422738,
+   "size": 2,
+   "kind": "data"
+  },
+  {
+   "name": "gActiveSlotIndex",
+   "address": 2148422740,
+   "size": 2,
+   "kind": "data"
+  },
+  {
+   "name": "gFadeProgress",
+   "address": 2148422742,
+   "size": 2,
+   "kind": "data"
+  },
+  {
+   "name": "gSceneTransitionTimer",
+   "address": 2148422744,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gCurrentMenuPtr",
+   "address": 2148422748,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gActiveDataPtr",
+   "address": 2148422752,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gCurrentSceneDataPtr",
+   "address": 2148422756,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gBufferSlotIndex",
+   "address": 2148422760,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "gSceneTransformMtxF",
+   "address": 2148422768,
+   "size": 64,
+   "kind": "data"
+  },
+  {
+   "name": "gPerspectiveMtx",
+   "address": 2148422832,
+   "size": 16,
+   "kind": "data"
+  },
+  {
+   "name": "gFadeOverlayParam",
+   "address": 2148423200,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gSceneFillR",
+   "address": 2148423228,
+   "size": 1,
+   "kind": "data"
+  },
+  {
+   "name": "gSceneFillG",
+   "address": 2148423229,
+   "size": 1,
+   "kind": "data"
+  },
+  {
+   "name": "gSceneFillB",
+   "address": 2148423230,
+   "size": 2,
+   "kind": "data"
+  },
+  {
+   "name": "gSceneTimerSeconds",
+   "address": 2148423232,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gSaveFileTagStr",
+   "address": 2148424260,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gStorageFreeSpace",
+   "address": 2148424264,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gSaveFileSizeTotal",
+   "address": 2148424268,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gMatchingSaveFileCount",
+   "address": 2148424272,
+   "size": 16,
+   "kind": "data"
+  },
+  {
+   "name": "gSceneBlendSrcA",
+   "address": 2148424288,
+   "size": 48,
+   "kind": "data"
+  },
+  {
+   "name": "gSceneBlendSrcB",
+   "address": 2148424336,
+   "size": 48,
+   "kind": "data"
+  },
+  {
+   "name": "gSceneBlendProgress",
+   "address": 2148424384,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gSceneBlendStep",
+   "address": 2148424388,
+   "size": 12,
+   "kind": "data"
+  },
+  {
+   "name": "gRdpStaticCmdBuf",
+   "address": 2148425680,
+   "size": 320,
+   "kind": "data"
+  },
+  {
+   "name": "gRdpListState",
+   "address": 2148426004,
+   "size": 12,
+   "kind": "data"
+  },
+  {
+   "name": "gFullscreenBuffer",
+   "address": 2148426016,
+   "size": 76800,
+   "kind": "data"
+  },
+  {
+   "name": "gMainDisplayListBuf",
+   "address": 2148502816,
+   "size": 74788,
+   "kind": "data"
+  },
+  {
+   "name": "gCurrentFrameBufferPtr",
+   "address": 2148647568,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gDisplayListWritePtr",
+   "address": 2148647572,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gFullscreenStripCursor",
+   "address": 2148647576,
+   "size": 2,
+   "kind": "data"
+  },
+  {
+   "name": "gDrawQueue",
+   "address": 2148647584,
+   "size": 40960,
+   "kind": "data"
+  },
+  {
+   "name": "gRdpMainCmdBuf",
+   "address": 2148688544,
+   "size": 31264,
+   "kind": "data"
+  },
+  {
+   "name": "gDrawListWritePtr",
+   "address": 2149016320,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gDrawQueueCount",
+   "address": 2149016324,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gPlayerSelectIndex",
+   "address": 2149016332,
+   "size": 2,
+   "kind": "data"
+  },
+  {
+   "name": "gPlayerSelectChoice",
+   "address": 2149016334,
+   "size": 2,
+   "kind": "data"
+  },
+  {
+   "name": "gPlayerSelectNumber",
+   "address": 2149016336,
+   "size": 2,
+   "kind": "data"
+  },
+  {
+   "name": "gPlayerSelectFeedbackActive",
+   "address": 2149016338,
+   "size": 1,
+   "kind": "data"
+  },
+  {
+   "name": "gPlayerSelectFeedbackFrame",
+   "address": 2149016339,
+   "size": 1,
+   "kind": "data"
+  },
+  {
+   "name": "gPlayerSelectDoneFlag",
+   "address": 2149016340,
+   "size": 1,
+   "kind": "data"
+  },
+  {
+   "name": "gPlayerSelectLocked",
+   "address": 2149016341,
+   "size": 1,
+   "kind": "data"
+  },
+  {
+   "name": "gPlayerSelectAvailableCount",
+   "address": 2149016342,
+   "size": 2,
+   "kind": "data"
+  },
+  {
+   "name": "gListSelectedIndex",
+   "address": 2149016348,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gMenuMode",
+   "address": 2149016356,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gCurrentRecordIndex",
+   "address": 2149016360,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gMenuRowBase",
+   "address": 2149016364,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gMenuSavedCursor",
+   "address": 2149016368,
+   "size": 2,
+   "kind": "data"
+  },
+  {
+   "name": "gCurrentDataSet",
+   "address": 2149016372,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gSavedSceneDataPtr",
+   "address": 2149021560,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "gFrameSyncMesgQueue",
+   "address": 2149021608,
+   "size": 39,
+   "kind": "data"
+  },
+  {
+   "name": "gFrameDisplayListBuffers",
+   "address": 2149026024,
+   "size": 32784,
+   "kind": "data"
   }
  ],
  "global_types": [
   {
    "address": 2147484768,
    "type": "f32",
-   "source": "match"
+   "source": "agent"
+  },
+  {
+   "address": 2147484772,
+   "type": "char[16]",
+   "source": "agent"
+  },
+  {
+   "address": 2147484788,
+   "type": "char[28]",
+   "source": "agent"
+  },
+  {
+   "address": 2147484816,
+   "type": "char[20]",
+   "source": "agent"
+  },
+  {
+   "address": 2147484836,
+   "type": "char[20]",
+   "source": "agent"
+  },
+  {
+   "address": 2147484856,
+   "type": "char[20]",
+   "source": "agent"
+  },
+  {
+   "address": 2147484876,
+   "type": "char[20]",
+   "source": "agent"
+  },
+  {
+   "address": 2147484896,
+   "type": "char[20]",
+   "source": "agent"
+  },
+  {
+   "address": 2147484916,
+   "type": "char[20]",
+   "source": "agent"
+  },
+  {
+   "address": 2147484936,
+   "type": "char[16]",
+   "source": "agent"
+  },
+  {
+   "address": 2147484952,
+   "type": "char[16]",
+   "source": "agent"
+  },
+  {
+   "address": 2147484968,
+   "type": "char[20]",
+   "source": "agent"
   },
   {
    "address": 2147485284,
@@ -13089,8 +14394,98 @@
    "source": "match"
   },
   {
+   "address": 2147488576,
+   "type": "float",
+   "source": "match"
+  },
+  {
+   "address": 2147488864,
+   "type": "u16[64]",
+   "source": "agent"
+  },
+  {
+   "address": 2147488992,
+   "type": "f64",
+   "source": "match"
+  },
+  {
+   "address": 2147489000,
+   "type": "f64",
+   "source": "match"
+  },
+  {
+   "address": 2147489088,
+   "type": "char[4]",
+   "source": "agent"
+  },
+  {
+   "address": 2147489092,
+   "type": "char[12]",
+   "source": "agent"
+  },
+  {
+   "address": 2147489280,
+   "type": "char[]",
+   "source": "match"
+  },
+  {
+   "address": 2147489284,
+   "type": "char[]",
+   "source": "match"
+  },
+  {
+   "address": 2147489392,
+   "type": "f64",
+   "source": "match"
+  },
+  {
+   "address": 2147489504,
+   "type": "f64",
+   "source": "match"
+  },
+  {
+   "address": 2147489520,
+   "type": "f64",
+   "source": "match"
+  },
+  {
+   "address": 2147489528,
+   "type": "f64",
+   "source": "match"
+  },
+  {
+   "address": 2147489536,
+   "type": "f64",
+   "source": "match"
+  },
+  {
+   "address": 2147489544,
+   "type": "f64",
+   "source": "match"
+  },
+  {
+   "address": 2147489648,
+   "type": "u8[]",
+   "source": "match"
+  },
+  {
+   "address": 2147489652,
+   "type": "u8[]",
+   "source": "match"
+  },
+  {
    "address": 2147489760,
    "type": "double[8]",
+   "source": "match"
+  },
+  {
+   "address": 2147489952,
+   "type": "char[]",
+   "source": "match"
+  },
+  {
+   "address": 2147489956,
+   "type": "char[]",
    "source": "match"
   },
   {
@@ -13104,6 +14499,41 @@
    "source": "match"
   },
   {
+   "address": 2147490024,
+   "type": "f64",
+   "source": "match"
+  },
+  {
+   "address": 2147490032,
+   "type": "f64",
+   "source": "match"
+  },
+  {
+   "address": 2147490040,
+   "type": "f64",
+   "source": "match"
+  },
+  {
+   "address": 2147490080,
+   "type": "char[]",
+   "source": "match"
+  },
+  {
+   "address": 2147490084,
+   "type": "char[]",
+   "source": "match"
+  },
+  {
+   "address": 2147490112,
+   "type": "char[]",
+   "source": "match"
+  },
+  {
+   "address": 2147490116,
+   "type": "char[]",
+   "source": "match"
+  },
+  {
    "address": 2147490160,
    "type": "s32",
    "source": "match"
@@ -13111,6 +14541,171 @@
   {
    "address": 2147490164,
    "type": "s32",
+   "source": "match"
+  },
+  {
+   "address": 2147490176,
+   "type": "char[]",
+   "source": "match"
+  },
+  {
+   "address": 2147490180,
+   "type": "char[]",
+   "source": "match"
+  },
+  {
+   "address": 2147490224,
+   "type": "u8",
+   "source": "match"
+  },
+  {
+   "address": 2147490228,
+   "type": "u8",
+   "source": "match"
+  },
+  {
+   "address": 2147495952,
+   "type": "u8[352]",
+   "source": "agent"
+  },
+  {
+   "address": 2147628724,
+   "type": "s32 *",
+   "source": "match"
+  },
+  {
+   "address": 2147650192,
+   "type": "OSThread *",
+   "source": "sdk"
+  },
+  {
+   "address": 2147650208,
+   "type": "OSTimer *",
+   "source": "sdk"
+  },
+  {
+   "address": 2147650224,
+   "type": "ALGlobals *",
+   "source": "sdk"
+  },
+  {
+   "address": 2147650640,
+   "type": "s16[]",
+   "source": "match"
+  },
+  {
+   "address": 2147651040,
+   "type": "__OSViContext *",
+   "source": "sdk"
+  },
+  {
+   "address": 2147651044,
+   "type": "__OSViContext *",
+   "source": "sdk"
+  },
+  {
+   "address": 2147654480,
+   "type": "u32[4]",
+   "source": "match"
+  },
+  {
+   "address": 2147654768,
+   "type": "PiDevCfg *[4]",
+   "source": "match"
+  },
+  {
+   "address": 2147746288,
+   "type": "Q",
+   "source": "match"
+  },
+  {
+   "address": 2148066816,
+   "type": "char[]",
+   "source": "match"
+  },
+  {
+   "address": 2148066928,
+   "type": "char[]",
+   "source": "match"
+  },
+  {
+   "address": 2148223440,
+   "type": "u32",
+   "source": "sdk"
+  },
+  {
+   "address": 2148223444,
+   "type": "u32",
+   "source": "sdk"
+  },
+  {
+   "address": 2148223448,
+   "type": "OSTime",
+   "source": "sdk"
+  },
+  {
+   "address": 2148223456,
+   "type": "u32",
+   "source": "match"
+  },
+  {
+   "address": 2148223504,
+   "type": "RspTask",
+   "source": "match"
+  },
+  {
+   "address": 2148223568,
+   "type": "u16",
+   "source": "match"
+  },
+  {
+   "address": 2148228288,
+   "type": "OSMesgQueue",
+   "source": "match"
+  },
+  {
+   "address": 2148228312,
+   "type": "OSMesg",
+   "source": "match"
+  },
+  {
+   "address": 2148228316,
+   "type": "u8",
+   "source": "sdk"
+  },
+  {
+   "address": 2148228320,
+   "type": "OSPifRam",
+   "source": "sdk"
+  },
+  {
+   "address": 2148228384,
+   "type": "u8",
+   "source": "sdk"
+  },
+  {
+   "address": 2148228400,
+   "type": "OSPifRam",
+   "source": "sdk"
+  },
+  {
+   "address": 2148228464,
+   "type": "u8[]",
+   "source": "match"
+  },
+  {
+   "address": 2148228720,
+   "type": "u8[]",
+   "source": "match"
+  },
+  {
+   "address": 2148228752,
+   "type": "u8[]",
+   "source": "match"
+  },
+  {
+   "address": 2148229008,
+   "type": "u8[]",
    "source": "match"
   },
   {
@@ -13154,6 +14749,11 @@
    "source": "match"
   },
   {
+   "address": 2148240200,
+   "type": "char[18]",
+   "source": "agent"
+  },
+  {
    "address": 2148240248,
    "type": "f32",
    "source": "match"
@@ -13172,6 +14772,46 @@
    "address": 2148240768,
    "type": "f32",
    "source": "match"
+  },
+  {
+   "address": 2148242544,
+   "type": "char[13]",
+   "source": "agent"
+  },
+  {
+   "address": 2148242560,
+   "type": "char[13]",
+   "source": "agent"
+  },
+  {
+   "address": 2148242576,
+   "type": "char[12]",
+   "source": "agent"
+  },
+  {
+   "address": 2148242588,
+   "type": "char[14]",
+   "source": "agent"
+  },
+  {
+   "address": 2148242604,
+   "type": "char[12]",
+   "source": "agent"
+  },
+  {
+   "address": 2148242616,
+   "type": "char[12]",
+   "source": "agent"
+  },
+  {
+   "address": 2148242628,
+   "type": "char[12]",
+   "source": "agent"
+  },
+  {
+   "address": 2148243928,
+   "type": "char[5]",
+   "source": "agent"
   },
   {
    "address": 2148243948,
@@ -13197,6 +14837,16 @@
    "address": 2148271396,
    "type": "f32",
    "source": "match"
+  },
+  {
+   "address": 2148273852,
+   "type": "char[9]",
+   "source": "agent"
+  },
+  {
+   "address": 2148273864,
+   "type": "char[9]",
+   "source": "agent"
   },
   {
    "address": 2148273876,
@@ -13234,9 +14884,29 @@
    "source": "match"
   },
   {
+   "address": 2148385808,
+   "type": "char *[30][5]",
+   "source": "agent"
+  },
+  {
    "address": 2148386408,
    "type": "s32[]",
    "source": "match"
+  },
+  {
+   "address": 2148386536,
+   "type": "u8[60]",
+   "source": "agent"
+  },
+  {
+   "address": 2148386736,
+   "type": "void *[10]",
+   "source": "agent"
+  },
+  {
+   "address": 2148387008,
+   "type": "u32",
+   "source": "agent"
   },
   {
    "address": 2148387012,
@@ -13264,6 +14934,16 @@
    "source": "match"
   },
   {
+   "address": 2148388284,
+   "type": "f32[3]",
+   "source": "agent"
+  },
+  {
+   "address": 2148388296,
+   "type": "f32[3]",
+   "source": "agent"
+  },
+  {
    "address": 2148388608,
    "type": "f32",
    "source": "match"
@@ -13279,14 +14959,34 @@
    "source": "match"
   },
   {
+   "address": 2148389028,
+   "type": "f32[25]",
+   "source": "agent"
+  },
+  {
    "address": 2148389128,
    "type": "s32[]",
    "source": "match"
   },
   {
+   "address": 2148389200,
+   "type": "u8[52]",
+   "source": "agent"
+  },
+  {
    "address": 2148389556,
-   "type": "char[]",
+   "type": "s32",
    "source": "match"
+  },
+  {
+   "address": 2148389656,
+   "type": "char *[3][5]",
+   "source": "agent"
+  },
+  {
+   "address": 2148389716,
+   "type": "s32[18]",
+   "source": "agent"
   },
   {
    "address": 2148389788,
@@ -13297,6 +14997,46 @@
    "address": 2148389840,
    "type": "u8[]",
    "source": "match"
+  },
+  {
+   "address": 2148389992,
+   "type": "f32",
+   "source": "agent"
+  },
+  {
+   "address": 2148389996,
+   "type": "f32",
+   "source": "agent"
+  },
+  {
+   "address": 2148390000,
+   "type": "f32",
+   "source": "agent"
+  },
+  {
+   "address": 2148390004,
+   "type": "f32",
+   "source": "agent"
+  },
+  {
+   "address": 2148390008,
+   "type": "f32",
+   "source": "agent"
+  },
+  {
+   "address": 2148390012,
+   "type": "f32",
+   "source": "agent"
+  },
+  {
+   "address": 2148390016,
+   "type": "f32",
+   "source": "agent"
+  },
+  {
+   "address": 2148390084,
+   "type": "u8[12]",
+   "source": "agent"
   },
   {
    "address": 2148390336,
@@ -13324,6 +15064,11 @@
    "source": "match"
   },
   {
+   "address": 2148391428,
+   "type": "u8[52]",
+   "source": "agent"
+  },
+  {
    "address": 2148391620,
    "type": "s32",
    "source": "match"
@@ -13334,19 +15079,24 @@
    "source": "match"
   },
   {
+   "address": 2148392164,
+   "type": "u8[52]",
+   "source": "agent"
+  },
+  {
    "address": 2148392224,
-   "type": "u16",
+   "type": "s16",
    "source": "match"
   },
   {
    "address": 2148392226,
    "type": "s16",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148392228,
    "type": "s32",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148411608,
@@ -13371,7 +15121,7 @@
   {
    "address": 2148412956,
    "type": "f32",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148412972,
@@ -13380,18 +15130,28 @@
   },
   {
    "address": 2148413028,
-   "type": "char *[]",
-   "source": "match"
+   "type": "u8[104]",
+   "source": "agent"
   },
   {
    "address": 2148413184,
-   "type": "char *[]",
-   "source": "match"
+   "type": "char *[5]",
+   "source": "agent"
   },
   {
    "address": 2148413204,
-   "type": "char *[]",
-   "source": "match"
+   "type": "char *[5]",
+   "source": "agent"
+  },
+  {
+   "address": 2148413368,
+   "type": "u8[52]",
+   "source": "agent"
+  },
+  {
+   "address": 2148414032,
+   "type": "u8[52]",
+   "source": "agent"
   },
   {
    "address": 2148414724,
@@ -13404,6 +15164,11 @@
    "source": "match"
   },
   {
+   "address": 2148415684,
+   "type": "u8[640]",
+   "source": "agent"
+  },
+  {
    "address": 2148416748,
    "type": "s32",
    "source": "match"
@@ -13411,7 +15176,7 @@
   {
    "address": 2148416792,
    "type": "u8",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148417272,
@@ -13424,9 +15189,19 @@
    "source": "match"
   },
   {
+   "address": 2148417852,
+   "type": "u8[52]",
+   "source": "agent"
+  },
+  {
+   "address": 2148418084,
+   "type": "u8[52]",
+   "source": "agent"
+  },
+  {
    "address": 2148418136,
-   "type": "s32",
-   "source": "match"
+   "type": "u8[180]",
+   "source": "agent"
   },
   {
    "address": 2148418316,
@@ -13454,14 +15229,29 @@
    "source": "match"
   },
   {
+   "address": 2148420392,
+   "type": "u8[52]",
+   "source": "agent"
+  },
+  {
    "address": 2148420848,
-   "type": "s16",
+   "type": "u16",
    "source": "match"
   },
   {
    "address": 2148420850,
    "type": "u8",
-   "source": "match"
+   "source": "agent"
+  },
+  {
+   "address": 2148420852,
+   "type": "f32",
+   "source": "agent"
+  },
+  {
+   "address": 2148420856,
+   "type": "u8[128]",
+   "source": "agent"
   },
   {
    "address": 2148420984,
@@ -13470,13 +15260,13 @@
   },
   {
    "address": 2148420992,
-   "type": "u8[]",
-   "source": "match"
+   "type": "u8[1536]",
+   "source": "agent"
   },
   {
    "address": 2148422528,
-   "type": "M2C_UNK",
-   "source": "match"
+   "type": "void *",
+   "source": "agent"
   },
   {
    "address": 2148422560,
@@ -13490,13 +15280,18 @@
   },
   {
    "address": 2148422652,
-   "type": "char[]",
-   "source": "match"
+   "type": "void *[21]",
+   "source": "agent"
   },
   {
    "address": 2148422736,
    "type": "u16",
    "source": "match"
+  },
+  {
+   "address": 2148422738,
+   "type": "u16",
+   "source": "agent"
   },
   {
    "address": 2148422740,
@@ -13525,18 +15320,48 @@
   },
   {
    "address": 2148422756,
-   "type": "s32",
+   "type": "s32 *",
    "source": "match"
   },
   {
    "address": 2148422760,
    "type": "u16",
-   "source": "match"
+   "source": "agent"
+  },
+  {
+   "address": 2148422768,
+   "type": "f32[4][4]",
+   "source": "agent"
+  },
+  {
+   "address": 2148422832,
+   "type": "Mtx",
+   "source": "agent"
   },
   {
    "address": 2148423200,
    "type": "s32",
    "source": "match"
+  },
+  {
+   "address": 2148423228,
+   "type": "u8",
+   "source": "agent"
+  },
+  {
+   "address": 2148423229,
+   "type": "u8",
+   "source": "agent"
+  },
+  {
+   "address": 2148423230,
+   "type": "u8",
+   "source": "agent"
+  },
+  {
+   "address": 2148423232,
+   "type": "f32",
+   "source": "agent"
   },
   {
    "address": 2148423236,
@@ -13559,14 +15384,34 @@
    "source": "match"
   },
   {
+   "address": 2148424260,
+   "type": "char[4]",
+   "source": "agent"
+  },
+  {
    "address": 2148424264,
    "type": "s32",
    "source": "match"
   },
   {
+   "address": 2148424268,
+   "type": "s32",
+   "source": "agent"
+  },
+  {
    "address": 2148424272,
    "type": "s32",
    "source": "match"
+  },
+  {
+   "address": 2148424288,
+   "type": "f32[12]",
+   "source": "agent"
+  },
+  {
+   "address": 2148424336,
+   "type": "f32[12]",
+   "source": "agent"
   },
   {
    "address": 2148424384,
@@ -13576,12 +15421,52 @@
   {
    "address": 2148424388,
    "type": "f32",
-   "source": "match"
+   "source": "agent"
+  },
+  {
+   "address": 2148425680,
+   "type": "u32[80]",
+   "source": "agent"
+  },
+  {
+   "address": 2148426004,
+   "type": "u32[3]",
+   "source": "agent"
+  },
+  {
+   "address": 2148426016,
+   "type": "u8[76800]",
+   "source": "agent"
+  },
+  {
+   "address": 2148502816,
+   "type": "u8[74788]",
+   "source": "agent"
+  },
+  {
+   "address": 2148647568,
+   "type": "void *",
+   "source": "agent"
+  },
+  {
+   "address": 2148647572,
+   "type": "void *",
+   "source": "agent"
+  },
+  {
+   "address": 2148647576,
+   "type": "u16",
+   "source": "agent"
   },
   {
    "address": 2148647584,
-   "type": "char[]",
-   "source": "match"
+   "type": "u8[40960]",
+   "source": "agent"
+  },
+  {
+   "address": 2148688544,
+   "type": "u32[7816]",
+   "source": "agent"
   },
   {
    "address": 2148759156,
@@ -13592,6 +15477,11 @@
    "address": 2148759160,
    "type": "s32",
    "source": "match"
+  },
+  {
+   "address": 2149016320,
+   "type": "void *",
+   "source": "agent"
   },
   {
    "address": 2149016324,
@@ -13606,22 +15496,22 @@
   {
    "address": 2149016334,
    "type": "s16",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2149016336,
    "type": "u16",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2149016338,
    "type": "u8",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2149016339,
    "type": "u8",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2149016340,
@@ -13631,7 +15521,17 @@
   {
    "address": 2149016341,
    "type": "u8",
-   "source": "match"
+   "source": "agent"
+  },
+  {
+   "address": 2149016342,
+   "type": "u8",
+   "source": "agent"
+  },
+  {
+   "address": 2149016348,
+   "type": "u16",
+   "source": "agent"
   },
   {
    "address": 2149016356,
@@ -13665,13 +15565,810 @@
   },
   {
    "address": 2149021560,
-   "type": "s32",
+   "type": "s32 *",
    "source": "match"
   },
   {
    "address": 2149021608,
    "type": "char[]",
    "source": "match"
+  },
+  {
+   "address": 2149026024,
+   "type": "u8[32784]",
+   "source": "agent"
+  }
+ ],
+ "global_descriptions": [
+  {
+   "address": 2147484768,
+   "description": "Constant float 1.0f (bytes 3F 80 00 00) stored in the boot data section. Never written at runtime; a literal-pool value read as a float, not game state. Its matched use in systemInitThread passes 1.0f directly.",
+   "polished": true
+  },
+  {
+   "address": 2147484772,
+   "description": "Read-only debug string literal \"--N64info--\\n\" (16-byte slot, NUL padded). It is the header line printed by func_80001E34, the boot-time hardware info dump that reports the release version, RCP/RAC/RDP/RSP/PIF/IO versions, DRAM size and video/ROM/reset types. Constant data only: never written at runtime, not game state.",
+   "polished": true
+  },
+  {
+   "address": 2147484788,
+   "description": "Read-only printf format string \"Release Version %d.%d%c\\n\" (NUL-terminated, padded to 28 bytes). Filled in with major, minor and a revision character by func_80001E34 to print the build/version banner. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147484816,
+   "description": "Read-only debug string literal \"RCP Version 1.0\\n\" (20-byte slot). Printed by func_80001E34 when the RCP version word reads 0x01010101 (the RCP 1.0 identification). Constant data only, never written at runtime, not game state.",
+   "polished": true
+  },
+  {
+   "address": 2147484836,
+   "description": "Read-only debug string \"RCP Version 2.0\\n\" (NUL-terminated, 20-byte slot). Printed by func_80001E34 as the RCP (graphics processor) version line in the boot info banner, alongside the sibling gRcpVersion1StrText. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147484856,
+   "description": "Read-only printf format string \"IO Version %d.0\\n\" (20-byte slot). func_80001E34 passes it the low byte of the hardware version word at 0xA4300004 when that word is not one of the known RCP 1.0/2.0 values. Constant data only, never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147484876,
+   "description": "Read-only printf format string \"RAC Version %d.0\\n\" (20-byte slot). func_80001E34 passes it the second byte of the hardware version word at 0xA4300004 on the non-RCP-1.0/2.0 path. Constant data only, never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147484896,
+   "description": "Read-only printf format string \"RDP Version %d.0\\n\" (20-byte slot). Used by the boot info banner in func_80001E34 to print the RDP (rasterizer) version, with the version number filled in at print time. Constant data only, never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147484916,
+   "description": "Read-only printf format string \"RSP Version %d.0\\n\" (20-byte slot). func_80001E34 passes it the top byte of the hardware version word at 0xA4300004 on the non-RCP-1.0/2.0 path. Constant data only, never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147484936,
+   "description": "Read-only printf format string \"PIF Version %d\\n\" (16-byte slot). Used by the boot info banner in func_80001E34 to print the PIF (controller/boot chip) version number. Constant data only, never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147484952,
+   "description": "Read-only printf format string \"DRAM size %dk\\n\" (16-byte slot). Used by the boot info banner in func_80001E34 to print the detected RDRAM size in kilobytes. Constant data only, never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147484968,
+   "description": "Read-only debug string \"Video Mode is PAL \\n\" (20-byte slot). func_80001E34 prints it when the video-mode value at D_80000300 is 0 (PAL). The other choices are gVideoModeNtscText and the unknown-mode error string. Constant data only, never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147487552,
+   "description": "Read-only ASCII error text \"UPK_File:Range error\\n\" (NUL-padded to 24 bytes) for the UPK file loader. When func_80009F0C or func_80009FE0 gets an index that is negative or at/above the entry count stored in the file table, they point D_800236B4 at this string as the error message, then deliberately write to address 0 to halt. Constant in ROM; never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147488576,
+   "description": "Read-only 4-byte float constant at the start of a 16-byte block. Its bit pattern 0x7F810000 decodes as a NaN (exponent all ones, nonzero mantissa), so it works as a sentinel. The shared math routines func_8000C280 and func_8000D680 (library code copied from other builds) return it as their float result on an error path. Bytes 4-15 of the block are zero and unused here. Constant in ROM; never written at runtime. The exact error condition is inferred from the return path, not confirmed.",
+   "polished": true
+  },
+  {
+   "address": 2147488864,
+   "description": "Read-only 64-entry lookup table of 16-bit values (128 bytes, constant ROM data). Maps a 6-bit interrupt-enable pattern to the value written to the N64 MI_INTR_MASK register (0xA430000C). Index bit 0 = SP, 1 = SI, 2 = AI, 3 = VI, 4 = PI, 5 = DP. Each 2-bit field of the entry is a set/clear pair: even bit clears that source's mask, odd bit sets it (e.g. 0x0555 = clear all six, 0x0556 = set SP only). Used by the thread-restore path (func_8000E3A4) to apply the running thread's interrupt mask. Never",
+   "polished": true
+  },
+  {
+   "address": 2147489088,
+   "description": "4-byte NUL-padded debug tag string \"EX\" (bytes 45 58 00 00). It is the first of two adjacent debug strings in the CSP sound player: the source-file name \"csplayer.c\" follows at 0x80001544 (D_80001544). The tag is used as a diagnostic/assert prefix. Read-only; never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147489092,
+   "description": "Read-only string literal \"csplayer.c\" (10 characters plus NUL, padded to 12 bytes). It is the source-file name from the sound library's CSP player module, referenced by the CSP player's sound routines (__CSPVoiceHandler, __CSPHandleMIDIMsg, __CSPHandleNextSeqEvent). Used only as a file-name argument for debug/assert-style reporting; it never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147489284,
+   "description": "Read-only source-file name string \"seqplayer.c\" (11 characters plus NUL). The audio library's sequence player passes it as the file argument to alAssert() in __lookupSoundQuick, together with the condition string at D_80001600 and line 886. It is only read when an assert fails and never changes at runtime. Not game state.",
+   "polished": true
+  },
+  {
+   "address": 2147489648,
+   "description": "Read-only 4-byte ASCII tag \"EX\" (NUL-padded), the first of two strings passed to alAssert in the audio library (alEnvmixerPull and _pullSubFrame). The second string, at 0x80001774, is the source file name \"env.c\". Together they form the failure message when an audio assertion fires. Constant in ROM; never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147489652,
+   "description": "Read-only source-file name string \"env.c\" (NUL-padded to 12 bytes), passed as the file argument to alAssert in the audio envelope mixer (alEnvmixerPull) and in _pullSubFrame. It goes with the tag at gAudioAssertTag to name where an audio assertion failed. Constant in ROM; never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147495952,
+   "description": "Start of the RSP microcode data section for the task ucode, 352 bytes of constant ROM data (RSP instructions/tables, not game state). Its address is the task's ucode_data pointer, and D_80002F40 is the matching ucode text start; the text size is computed as (D_80003010 - D_80002F40) = 208 bytes. Used by both the graphics task builder (func_800D16B0) and the audio task builder (func_800070D0). Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147650192,
+   "description": "Pointer to the libultra OSThread currently executing on the CPU.",
+   "polished": true
+  },
+  {
+   "address": 2147650208,
+   "description": "Head of the circular linked list of active libultra OSTimer objects.",
+   "polished": true
+  },
+  {
+   "address": 2147650224,
+   "description": "Pointer to the libultra audio library ALGlobals singleton (synthesizer & driver state).",
+   "polished": true
+  },
+  {
+   "address": 2147651040,
+   "description": "Pointer to the pending libultra VI context swapped in on the next vertical retrace.",
+   "polished": true
+  },
+  {
+   "address": 2147651044,
+   "description": "Pointer to the active libultra VI context currently being scanned out.",
+   "polished": true
+  },
+  {
+   "address": 2148223440,
+   "description": "CP0 Count register snapshot from the last libultra time update.",
+   "polished": true
+  },
+  {
+   "address": 2148223444,
+   "description": "Count of vertical retrace (VI) interrupts since boot.",
+   "polished": true
+  },
+  {
+   "address": 2148223448,
+   "description": "Cumulative 64-bit CPU tick counter maintained by osGetTime().",
+   "polished": true
+  },
+  {
+   "address": 2148228316,
+   "description": "Maximum number of controller channels polled by libultra (typically 4).",
+   "polished": true
+  },
+  {
+   "address": 2148228320,
+   "description": "64-byte PIF RAM command/response buffer used for controller polling.",
+   "polished": true
+  },
+  {
+   "address": 2148228384,
+   "description": "Last controller/PIF command byte sent by libultra (used to skip rebuilding PIF RAM).",
+   "polished": true
+  },
+  {
+   "address": 2148228400,
+   "description": "64-byte PIF RAM command/response buffer used for Controller Pak (PFS) I/O.",
+   "polished": true
+  },
+  {
+   "address": 2148240200,
+   "description": "Read-only debug string \"Unused routine!!\\n\" (17 characters plus NUL, 18 bytes). Three placeholder stub routines (func_800C885C, func_800C8878, func_800C8894) store its address in the debug-message pointer D_800236B4 and then hit a debug break. It marks a code path that should never run; it never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148242544,
+   "description": "Read-only printf-style format string \"MISSION : %s\" (NUL-terminated, 13 bytes). func_800CC32C and func_800CCEBC pass it to the sprintf-style formatter to build the mission-name label on the mission/briefing screen, with %s replaced by the mission name. Constant in ROM; never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148242560,
+   "description": "Read-only printf-style format string \"EINSATZ : %s\" (German for \"MISSION : %s\"), NUL-terminated, 13 bytes. It sits right after gMissionTitleFmt and has the same shape, so it is probably the German-language variant of the mission-title label. Used the same way as the English string by func_800CC32C and func_800CCEBC, with %s replaced by the mission name. Constant in ROM; never written at runtime. Which language table picks it is not confirmed.",
+   "polished": true
+  },
+  {
+   "address": 2148242576,
+   "description": "Read-only printf-style format string \"MISI\u00d3N : %s\" (Latin-1 byte 0xD3 is the accented \u00d3), NUL-terminated, 12 bytes. It is the third language variant of the mission-title label, after gMissionTitleFmt (English) and gMissionTitleFmtAlt (German). The string table layout suggests it is the Spanish version. Same use as the others: func_800CC32C or func_800CCEBC fills %s with the mission name. Constant in ROM; never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148242588,
+   "description": "Read-only printf format string \"MISSIONE : %s\" (Italian, 13 characters plus NUL = 14 bytes). It is one of four per-language mission-title formats (English gMissionTitleFmt, German gMissionTitleFmtAlt, Spanish gMissionTitleFmtSpanish, this Italian one). func_800CC32C picks the format for each mission-name row in the briefing/menu text and passes it to sprintf with the mission name. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148242604,
+   "description": "Read-only printf format string \"STATUS : %s\" (English, NUL-terminated, 12 bytes including the NUL). The mission-briefing text routine func_800CC32C (and func_800CCEBC) passes it to sprintf with a per-mission status string as the %s argument to build the status line shown in the briefing. Never written at runtime; the text is constant for the English build.",
+   "polished": true
+  },
+  {
+   "address": 2148242616,
+   "description": "Read-only printf format string \"STATUT : %s\" (French, NUL-terminated, 12 bytes including the NUL). French counterpart of gStatusLineFmt (\"STATUS : %s\"). Used by the mission-briefing routine func_800CC32C, which passes it to sprintf with a per-mission status string as the %s argument. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148242628,
+   "description": "Read-only printf format string \"ESTADO : %s\" (Spanish, 11 characters plus NUL = 12 bytes). The Spanish counterpart of gStatusLineFmt (\"STATUS : %s\"), alongside gStatusLineFmtFrench. Used by the mission-briefing text routine func_800CC32C, which passes it to sprintf with a per-mission status value. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148243928,
+   "description": "Read-only printf format string \"%s%s\" (4 bytes plus NUL). It is not a standalone message: the mission-info routines (func_800CD5B0, func_800CF454) use it with sprintf to glue two strings together, a label string from a per-language table followed by a value string (such as a mission name, rating or stat text), to build the info-screen lines. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148271368,
+   "description": "Read-only printf format string \"%s - %2.0f\" (10 characters plus NUL = 11 bytes). Takes a string (a label looked up from a table, e.g. an entry name) and a float shown with zero decimals, separated by \" - \". The matched caller func_800CED9C passes it to sprintf with a per-entry label and a value read from a struct float field (+4 of the pointer at +0x30). Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148271380,
+   "description": "Read-only printf format string \"%s - %1.0f\" (10 characters plus NUL, 11 bytes). Takes a label string and a float value and prints the value with no leading-width padding (minimum width 1). It is the second variant of the pair with gNameValueFmt (\"%s - %2.0f\"), used by func_800CED9C (and func_800CEC64) to format per-entry info-screen lines from a struct float field. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148273852,
+   "description": "Read-only printf format string \"%s %1.0f\" (8 characters plus NUL = 9 bytes). Takes a string label and a float shown with zero decimals, separated by a single space (no dash, unlike gNameValueFmt). Used by the matched routine func_800CEEDC for on-screen labels with a numeric value. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148273864,
+   "description": "Read-only printf format string \"%s %2.0f\" (8 characters plus NUL, 9 bytes). Takes a label string and a float and prints the number rounded to a whole value, padded to a minimum width of 2. Used by func_800CEEDC (matched) and func_800CF16C to format info-screen lines where a label is followed by a float stat, such as a rating or count. Sibling of gNameValueFmt (\"%s - %2.0f\") which uses a dash separator. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148385808,
+   "description": "Table of 150 string pointers (600 bytes), laid out as [mission index 0..29][language index 0..4]. Each entry points to a mission name string in ROM, and the menu code reads it as the %s argument in the mission info text (func_800CC32C). The language index is the display language (the matched code uses D_800220B4 as the language selector; the label text in the same function is English, German, French or Italian, and Spanish). The mission index is gSelected row from D_800022098. Read-only; the poi",
+   "polished": true
+  },
+  {
+   "address": 2148386408,
+   "description": "Read-only table of 16 pointers (4 bytes each, 64 bytes) to name strings in ROM, such as \"BEARD\" (the entries point into the same ROM string block as the per-selection record data). Indexed by the current player-select index (D_8017630E, which is loaded from the D_80040150 selection array). func_800CB59C reads the entry for the chosen index into a temp and copies it into the player-select display slots D_800DD108[9..13]. Read-only; never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148386536,
+   "description": "60-byte ROM table of 16-bit fields that holds per-item menu state, consulted by func_800CA024 (the menu/state builder). Its byte offset is computed from two cursor values: D_8004015A (row, scaled by 6) and D_80040158 (column, scaled by 2), and the code tests a 0x100 bit in the value read there to decide whether an option is available or enabled. Rows appear to be 6 bytes (10 rows). The exact field layout and bit meanings were not confirmed, so treat this as a read-only table with a flag bit at 0",
+   "polished": true
+  },
+  {
+   "address": 2148386736,
+   "description": "Table of 10 32-bit pointers used by the CSP sound player's sequence/MIDI event handlers (func_800C94A0 and neighbours). Code indexes it as (id * 4) + base, where id comes from the event data, so entries are looked up per voice/bank id. In the ROM the first four entries are pre-set to data blocks at 0x800D4D70, 0x800D84A8, 0x800DB2C0 and 0x80027FD8; entries 4-9 are zero in the ROM image and are expected to be filled at runtime. Written during sound setup, read during playback.",
+   "polished": true
+  },
+  {
+   "address": 2148387008,
+   "description": "32-bit counter (zero in the ROM image) that is incremented by 1 once per pass of the scene update loop in func_800CAC18, right after the per-frame draw/update calls. It counts elapsed scene frames since the counter was last reset. It is also referenced by func_800C5D20, whose use was not verified here, so the reset site is not yet confirmed. Useful for frame-based timing in porting and tests.",
+   "polished": true
+  },
+  {
+   "address": 2148387012,
+   "description": "Pool of 10 fixed-size runtime slots, each 0x3C (60) bytes. func_800C8F30 returns the first slot whose byte at +0x13 is 0, so that byte is the in-use flag (0 = free). Slots hold float fields, e.g. f32 values at +0x04, +0x0C and +0x14-ish (observed values around -125.1, 26308.8 and 298.9 in the first two slots) plus small integer fields. Written by the object/effect setup code and read by the matched callers func_800C8EE4 and func_800C8F30. Treat it as an array of 10 slots with stride 0x3C; the pe",
+   "polished": true
+  },
+  {
+   "address": 2148387612,
+   "description": "100-byte block of 25 float (f32) parameters for the current scene, passed as the source to func_800C656C with arg1 = 0 whenever the scene flags are updated (gSceneStateFlags |= 9). Element 0 is a scalar (default 0.02) that func_800C656C copies into D_800E5AC4. Elements 1-24 form eight 3-float groups (world-space-scale values; default numbers are in the thousands, e.g. 2654.6, 238.9, 1297.0). func_800C656C copies these into the working tables at D_800E5A60 and D_800E5A90, using either the forward",
+   "polished": true
+  },
+  {
+   "address": 2148388284,
+   "description": "Output vector (3 floats, 12 bytes: x, y, z) for the scene transition. Each frame func_800C666C calls func_800C64D4 to evaluate a cubic curve, using the coefficient block at D_800E5A60 and the current gSceneBlendProgress (0.0 to 1.0) as t, and writes the resulting point here. It is recomputed every frame while the transition runs. Its companion gSceneBlendVecB (D_800DCDC8) is the same computation on the table at D_800E5A90. Which on-screen quantity it drives (camera eye, look-at point, etc.) was ",
+   "polished": true
+  },
+  {
+   "address": 2148388296,
+   "description": "Output vector (3 floats, 12 bytes: x, y, z) for the scene transition, the second of the pair with gSceneBlendVecA. Each frame func_800C666C calls func_800C64D4 to evaluate a cubic curve on the coefficient block at D_800E5A90, using gSceneBlendProgress (0.0 to 1.0) as t, and stores the point here. Recomputed every frame during the transition. Which on-screen quantity it drives (for example the paired eye/target point) was not confirmed from the callers.",
+   "polished": true
+  },
+  {
+   "address": 2148389028,
+   "description": "A 100-byte (25 x 32-bit) block of build-time scene parameters, mostly big-endian f32 values. The first entry, 0.02, looks like a per-frame time step; many others are large magnitudes (hundreds to thousands), suggesting positions or transform/camera values, but the per-field meaning is not confirmed. Its address is stored as the current scene data pointer (gCurrentSceneDataPtr) in func_800CCEBC when a menu slot with flag bit 0x4000 is confirmed, and func_800CA024 uses its address as a menu-slot d",
+   "polished": true
+  },
+  {
+   "address": 2148389128,
+   "description": "An 18-word (72-byte) table of pointers used by the player-select screen. Words 0-4 point to five text buffers, one per language, which func_800CB59C fills with sprintf as \"PLAYER 1\", \"JOUEUR 1\", \"SPIELER 1\", \"JUGADOR 1\" and \"GIOCATORE 1\". Words 9-13 are set to the chosen player-name string pointer, read from gSelectNamePtrTable[D_8017630E], each time the player-select screen is entered. The remaining words are zero or not decoded. These are pointers, not characters; the table is rewritten on eac",
+   "polished": true
+  },
+  {
+   "address": 2148389200,
+   "description": "52-byte menu descriptor record for the player-select screen, same layout family as gSceneMenuRecord (D_800DD39C) and D_800DD070. Pushed onto the menu stack (D_800E5400) by func_800CA024 and made the current menu. Known fields: +0x0C u16 flags (bit 0x4 is set when player select finishes in scene mode 1 and cleared on entry; func_800CB70C clears it on confirm), +0x0E s16 (2 here), +0x10 pointer to the player-name display rows (D_800DD108), +0x1C pointer to a data block (gSceneParamTable), +0x24/+0",
+   "polished": true
+  },
+  {
+   "address": 2148389556,
+   "description": "Default scene parameter table: 25 big-endian f32 values (100 bytes) that act as the fallback scene data block. gCurrentSceneDataPtr and gSavedSceneDataPtr are pointed here by func_800CE368, func_800CF6EC, func_800D0450, func_800D053C and func_800D13C0 when a scene has no data of its own (flag paths in gSceneStateFlags such as 0x60 / 0x6E). Read-only at runtime; never written in place. Example values: [0]=0.02, [1]=5.88, [2]=-124.37, [3]=-739.93, [4]=924.8, [5]=-197.98, [6]=269.47, [7]=-70.86. Pe",
+   "polished": true
+  },
+  {
+   "address": 2148389656,
+   "description": "A read-only 15-entry table of pointers to ROM status strings, shaped [3][5]: the first index is a status row (0-2, taken from D_800400F0 for the selected mission) and the second is the display language (0-4, the same selector as D_800220B4). Each pointer is the %s value for the \"STATUS : %s\" line in the mission briefing; the five languages are English, French, German, Spanish and Italian in column order. The 3-row shape is inferred from the 60-byte size and the callers, not confirmed by string c",
+   "polished": true
+  },
+  {
+   "address": 2148389716,
+   "description": "72-byte table of 18 word slots used by the mission-briefing text builder func_800CC32C (and drawn by func_800CCEBC). Slots 0-4 (+0x00..+0x10) hold the mission-title label text for the five languages (English/German/Spanish/Italian style \"MISSION : %s\" variants, in the same order as the format strings), each filled by sprintf with the selected mission name. Slots 9-13 (+0x24..+0x34) hold the \"STATUS : %s\" style status line for the selected mission, filled by sprintf with the mission status string",
+   "polished": true
+  },
+  {
+   "address": 2148389788,
+   "description": "52-byte menu descriptor record, same layout family as gDefaultMenuRecord. Its identity is used as a key in the menu stack: func_800CE368 compares the top of the stack (D_800E53FC[D_800E53F8]) with its address, and func_800CA024 pushes it into the stack at D_800E5400 and sets gCurrentMenuPtr to it for the scene menu. The data pointer at +0x1C points to gSceneDefaultFloatData (the default scene block), and the callback slots at +0x24, +0x28 and +0x2C point to func_800CC32C, func_800CC6F8 and func_",
+   "polished": true
+  },
+  {
+   "address": 2148389840,
+   "description": "Per-entry enabled flag array; 150 entries (indices 0-149, the code wraps at 0x96) with one byte each, 0 = disabled and nonzero = enabled. Entries 0-2 start as 1 in the ROM copy. func_800CBFC8 and func_800CBFF8 step forward from a given index, wrapping at 150, until they reach an enabled entry, and return that index. func_800CD818 checks the flag for the current index (D_80022098) and calls func_800CBFC8 when it is 0. The entry type (for example menu option, level or track) was not confirmed; the",
+   "polished": true
+  },
+  {
+   "address": 2148389992,
+   "description": "The current rotation angle, in degrees, of the menu carousel (the rotating mission/option view). It starts at 0.0 at boot. Each frame in func_800CCEBC it moves toward the target angle, gMenuAnglePerSlot (-90.0) times the selected slot index D_8004015A, by a fixed step up or down, and it is passed as the angle argument to the display-list drawing helper func_800CC7E0. It changes only while the carousel is animating; when the angle reaches the target, the carousel stops and the slot's action is ha",
+   "polished": true
+  },
+  {
+   "address": 2148389996,
+   "description": "A constant 0.3 (0x3E99999A) used as the scale factor for each menu-carousel cell. func_800CC7E0 and func_800CCBDC pass it as the last (float) argument to the cell-drawing helper func_800C5B4C, once per visible cell, so every cell is drawn at 30 percent of its base size. Set at build time and never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148390000,
+   "description": "Constant float 35.0 (0x420C0000), set at build time and never written at runtime. It is the base coordinate of the first column of the menu carousel's 3x4 cell grid. func_800CC7E0 and func_800CCBDC compute each cell's coordinate as gMenuGridBaseX + column * gMenuGridColumnSpacing (column is the s16 at D_80040158), and pass it to the cell-draw helper func_800C5B4C as the position argument. Units are the same world/screen units the draw helper uses; the axis is probably horizontal, since the spaci",
+   "polished": true
+  },
+  {
+   "address": 2148390004,
+   "description": "A constant 500.0 used as a fixed position component when the menu-carousel cells are drawn. Both func_800CC7E0 and func_800CCBDC pass it as the second positional argument to the cell-draw helper func_800C5B4C, while the cell's varying position is passed in the first (x) and fourth (y) slots. Which world axis it is (likely vertical height or depth) is not confirmed. Set at build time and never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148390008,
+   "description": "A constant 700.0 that is the base value of the menu carousel's angle-based position term. In both func_800CC7E0 and func_800CCBDC, the value passed to the cell-draw helper func_800C5B4C is 700.0 + selected_row * gMenuAnglePerSlot (-90.0 per row) minus the current carousel angle gMenuCarouselAngle. So it is the rest offset of the ring of cells, with each row placed at its own angle step. Which axis it is, and the exact geometry, is not confirmed. Set at build time and never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148390012,
+   "description": "A constant -80.0, the horizontal step between menu-grid columns. In func_800CC7E0 and func_800CCBDC the cell's first position argument is gMenuCarouselBaseOffset-independent: 35.0 (D_800DD470) plus column index times -80.0, so each column moves 80 units left. Set at build time and never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148390016,
+   "description": "Constant float -90.0 used as the angle step (in degrees) for the menu's rotating carousel view. The target angle is gMenuAngleTarget = gMenuAnglePerSlot * D_8004015A (the currently selected slot index, an s16). func_800CC32C sets the target, and func_800CCEBC eases the current angle toward it by fixed steps each frame. Read-only at runtime; the value is set at build time.",
+   "polished": true
+  },
+  {
+   "address": 2148390084,
+   "description": "12-byte RAM array of per-cell level values for the menu grid, indexed as row * 3 + column, where column is D_80040158 and row is D_8004015A (a 3-wide by 4-tall grid). func_800CC7E0 steps each cell's value up by 0x0A per frame toward a cap (0x76 or 0x80 for the selected cell, 0x50 for the others) and writes 0xFF-based alpha into the draw command. The byte is zero at boot, and it is named after its behaviour (a fade/highlight level); the exact unit is 0-0x80 (an alpha-like value), and the parallel",
+   "polished": true
+  },
+  {
+   "address": 2148391428,
+   "description": "52-byte menu descriptor record (same layout family as gSceneMenuRecord and gPlayerSelectMenuRecord) for the results/stats screen shown in game modes 4, 5 and 6. func_800CA024 pushes it onto the menu stack with five entries (D_800DD070, D_800DD8B8, D_800DD280, gPlayerSelectMenuRecord, D_800DD794) and makes it the current menu. Known fields: +0x0C u16 flags (value 2 at build time), +0x0E u16 item/row count, which func_800CDB70 rewrites at runtime as (count - 3 + number of players) so the list fits",
+   "polished": true
+  },
+  {
+   "address": 2148392164,
+   "description": "A 52-byte menu descriptor record in the same layout family as gSceneMenuRecord and the other menu records. Decoded halfwords: +0x00 = 20 and +0x02 = 20 (probably size or position values), +0x0C = 7 (probably a mode or item-count value), others zero. Its address is pushed onto the menu stack (D_800E5400) by func_800CA024 in the default state branch, and it becomes the current menu when D_80022096 is nonzero; the pointer at +0x1C is its item data. The field meanings are inferred from sibling recor",
+   "polished": true
+  },
+  {
+   "address": 2148392224,
+   "description": "Step counter for the menu transition/timing sequence. func_800CE448 resets it to 0 (and sets the paired flag D_800DDD22 to 1) when D_80022096 is 0, which is the start of a new menu state. func_800CE428 increments it once per step and reloads the paired timer D_800DDD24 with 0xB4 (180), so it counts frames or steps since the state began. Read by func_800CE484 (8 uses). The unit (frames vs steps) is inferred from the 180-count reload, not confirmed by a runtime watch.",
+   "polished": true
+  },
+  {
+   "address": 2148392226,
+   "description": "Target value for the menu transition step counter gMenuTransitionStep. func_800CE448 sets it when a new menu state begins: 1 for the normal case (D_80022096 == 0), or 4 otherwise, and it also resets gMenuTransitionStep to 0 or 1 respectively. func_800CE484 compares (gMenuTransitionStep + 1) against it each frame when the transition timer D_800DDD24 expires; equal values trigger the next transition action, and unequal values fall through to a fallback menu record. Changes only in func_800CE448, a",
+   "polished": true
+  },
+  {
+   "address": 2148392228,
+   "description": "Countdown timer for the menu transition sequence, in frames. func_800CE428 reloads it to 180 (0xB4, about 3 seconds at 60 fps) each time gMenuTransitionStep advances. func_800CE484 subtracts gTimerDecrementPerFrame (1.0) from it every update while the menu-transition system is active (scene state bit 0x8 clear). When it reaches zero or below, the step handler runs and the timer is cleared to 0. It is read as an integer (cvt.s.w in the code). It is not decremented while the menu is paused in the ",
+   "polished": true
+  },
+  {
+   "address": 2148411608,
+   "description": "Options/settings screen row table: 4 records of 0x34 bytes (52) each, byte-level layout. Record fields (offset within record): +0x00 u32 flags (0x001A0000 for rows 0-2, 0x00020000 for row 3); +0x04, +0x08, +0x0C, +0x10 char* text buffers, one per selectable choice index (D_800220B4 * 4 picks which one is written); +0x14 char* spare buffer pointer (unused by the two option functions); +0x18 u32 zero; +0x1C u32 0x37 (display/limit value); +0x20 u32 -1 sentinel; +0x24 u32 0x00040000; +0x28/+0x2C u3",
+   "polished": true
+  },
+  {
+   "address": 2148411868,
+   "description": "Table of five char* pointers to the sound-effects volume row labels on the options screen, one per language (English \"SFX VOL\", French \"VOL. EFF. SON\", Spanish \"VOL EFECTOS\", plus two more). func_800CED9C and func_800CEC64 index it by D_800220B4 * 4 and pass the string to sprintf with the format gNameValueFmt (\"%s - %2.0f\") to build the line showing the current SFX volume. D_800220B4 appears to be the language index (0..4), since it selects the same slot in the other language tables, but that is",
+   "polished": true
+  },
+  {
+   "address": 2148411888,
+   "description": "Table of five char* pointers to the music volume row labels on the options screen, one per language, paired with gSfxVolumeLabels (same layout, same index). Examples in ROM: French \"VOL. MUSIQUE\", German \"MUSIK\", Spanish \"VOL M\u00daSICA\" and \"MUSICA\". func_800CED9C and func_800CEC64 index it by D_800220B4 * 4 and pass the string to sprintf with gNameValueFmt (\"%s - %2.0f\") to show the current music volume. The language index inference is the same as for gSfxVolumeLabels. Read-only at runtime; the st",
+   "polished": true
+  },
+  {
+   "address": 2148411908,
+   "description": "Five char* pointers to the \"LIVES\" row label string, one per language (index = D_800220B4, the selected language 0-4). Used by the status/pause display as the format argument for the lives row, printed with gNameValueFmtAlt (\"%s - %1.0f\") next to the lives count in D_8004013E. The pointed-to strings are ROM text, read-only; the table itself is constant.",
+   "polished": true
+  },
+  {
+   "address": 2148412956,
+   "description": "Zero-based index of the currently selected row on the options/settings screen, stored as a float (the code casts it to an integer when indexing). Boot value 0.0. func_800CEEDC and func_800CF16C use it as an index into D_80022090, the s8 settings-value array (the value of the selected row is copied into D_800E2E30 and back), and draw the row label with (index + 1) so the displayed row number is one-based. Its value is updated when the menu cursor moves; the exact writer was not identified, so the",
+   "polished": true
+  },
+  {
+   "address": 2148413028,
+   "description": "Second options-screen row table: 2 records of 0x34 bytes (52) each, same record layout as gOptionRowTable. Record 0 (offset 0x00): u32 flags 0x001A0000, five char* text buffers at +0x04..+0x14 (the buffer used is chosen by D_800220B4 * 4 as an index, so one buffer per index 0-4), u32 2 at +0x18, u32 0x28 at +0x1C, u32 -1 at +0x20, u32 0x00040000 at +0x24, and a pointer at +0x30 to a 20-byte value block. Record 1 (offset 0x34): flags 0x00020000, the same five buffer slots at +0x38..+0x48, u32 2 a",
+   "polished": true
+  },
+  {
+   "address": 2148413184,
+   "description": "Five char* pointers to the word \"PLAYER\" in each language, in language order: English \"PLAYER\", French \"JOUEUR\", German \"SPIELER\", Spanish \"JUGADOR\", and Italian (fifth entry). Indexed by D_800220B4 (the current language, 0-4). The options screen prints it as the label of the first sub-row, formatted \"%s %1.0f\" with the selected value plus 1 (so it reads e.g. \"PLAYER 2\"). Constant ROM data; the table is never written.",
+   "polished": true
+  },
+  {
+   "address": 2148413204,
+   "description": "Read-only table of 5 pointers to localized label strings for the second row of the options screen (the \"style\" row, e.g. \"STYLE\", \"ESTILO\", \"SPIELART\", \"STILE\"). The index is the language index held in D_800220B4 (entry = index * 4 bytes). func_800CEEDC prints each label with \"%s %2.0f\" into the options text buffer (D_800E2E64), appending the current value. Never written at runtime; it points into ROM string data. Its sibling table is D_800E2F00 (the player row labels, e.g. \"PLAYER\").",
+   "polished": true
+  },
+  {
+   "address": 2148413368,
+   "description": "Menu screen descriptor (52 bytes, ROM constant). Layout as read: u16 0x14 at +0x00 and u16 0x14 at +0x02 (two 16-bit size/count fields, both 20), u32 0 at +0x04..+0x0B, u32 4 at +0x0C, pointer at +0x10 to the 144-byte item table D_800E2F28, u32 0 at +0x14..+0x1F, pointer at +0x20 to D_800DC818 (a second table), pointer at +0x28 to func_800CF354 and pointer at +0x2C to func_800CF2F0 (the screen's callback functions). Its address is stored in gActiveDataPtr when the menu mode switches to 0x1D (fun",
+   "polished": true
+  },
+  {
+   "address": 2148414032,
+   "description": "52-byte menu record for a small list menu (the record is pointed to by gCurrentMenuPtr while the menu is active). Layout as used by the code: s16 at +0x00 and +0x02 = 20 and 20 (initial width/height or position); s16 at +0x0E = number of entries; void* at +0x10 = pointer to the entry-label list, which func_800CF650 sets from the mode value in D_8004010E: mode 2 uses D_800E30C4, mode 3 uses D_800E319C (5 entries), and any other value (including 1) uses D_800E2FEC (6 entries); void* at +0x1C = the",
+   "polished": true
+  },
+  {
+   "address": 2148415684,
+   "description": "Mission/scene entry table, ROM constant: 8 rows of 0x50 bytes, each row holding 5 cells of 16 bytes. The cell is picked by row index (var_s1, 0-7, 0x50 stride) and column D_800220B4 (0-4, 0x10 stride, the selected language). Cell layout: s32 mission/mode ID at +0x00 (compared with the current mode D_80022098 to find the active entry, and used as the first index into gMissionNameTable); u16 at +0x02 is the same ID, copied back to D_80022098 when that entry is selected; pointer at +0x04 to a per-l",
+   "polished": true
+  },
+  {
+   "address": 2148416792,
+   "description": "Boolean flag (0 or 1) for the save-file check. func_800CFB54 sets it to 1 when the follow-up save-file call (func_8000BDE4 with opcode 0xF) returns 0, meaning no valid save was found, and it returns early. It clears the flag to 0 when a save is loaded. func_800D0450 reads it during menu setup: if set, it writes 2 to the s16 at +6 of gDefaultDataSet and clears the flag. Changes only in those two places. The exact meaning of the +6 value (2) is not yet confirmed; this is my best reading.",
+   "polished": true
+  },
+  {
+   "address": 2148417536,
+   "description": "Static 52-byte data-set/menu descriptor for the storage (save-device) screen, a sibling of gDefaultDataSet with the same layout. Fields seen: s16 at +0x00 (value 20), s16 at +0x02 (32), s16 at +0x04 (2), s16 at +0x0C (7, menu row count), s16 at +0x0E (3, menu mode), pointer at +0x08 (D_800E3F98). func_800CF8DC selects it as gCurrentDataSet for the storage states (save-device error, or no storage free) and sets gActiveDataPtr to it when the storage check returns nonzero. func_800CF74C and func_80",
+   "polished": true
+  },
+  {
+   "address": 2148417852,
+   "description": "Menu/data-set descriptor (52 bytes, ROM constant) for the \"no storage space\" case of the save-device screen. Same layout as gStorageDataSet and gDefaultDataSet: s16 0x14 at +0x00, s16 0x20 at +0x02, s16 3 at +0x04, pointer at +0x08 to D_800E40A0, s16 7 at +0x0C (menu row count), s16 3 at +0x0E (menu mode), pointer at +0x10 to D_800E4034, pointer at +0x1C to D_800DDC04 and pointer at +0x20 to D_800DC818 (both menu-screen records). Chosen by func_800CF8DC when the storage scan returns 0 and there ",
+   "polished": true
+  },
+  {
+   "address": 2148418084,
+   "description": "52-byte menu record (same layout as gModeMenuRecord) that the save code switches to after a save or load attempt. Set as the active menu data (gActiveDataPtr) in func_800CFB54 when the save-file follow-up call succeeds, and in func_800D0FE8 when the save-write call (opcode 0x11) reports a result. Initial layout: s16 at +0x00 = 20 and +0x02 = 32 (size or position); s16 at +0x0C = 6 (default selection or a count); s16 at +0x0E = 5 entries; void* at +0x10 = label list D_800E4170 (5 entries); void* ",
+   "polished": true
+  },
+  {
+   "address": 2148418136,
+   "description": "Item list (ROM constant) for the default menu. Five entries of 0x24 bytes (36) each, and gDefaultMenuRecord uses it as its item list with a count of 5 (its +0x0E field is set to 5 in func_800D0450). Entry layout: five char* label pointers at +0x00..+0x10 (text in ROM at 0x800C37xx-0x800C3Bxx, one per language, which is the same sort of per-language layout as gLivesLabelByLanguage); u32 flag at +0x14 (1 for the first four entries, 0 for the fifth); u32 value at +0x18 (0x28, 0, 0x37, 0x37, 0 in or",
+   "polished": true
+  },
+  {
+   "address": 2148418316,
+   "description": "52-byte menu/state record used as the fallback menu entry: gCurrentMenuPtr is set to it (func_800CF9D4) when the menu-check call returns a non-zero code outside the special cases, and gActiveDataPtr is set to it (func_800CF7A0) when no other data set applies. Layout seen in the initial image: +0x00 s16 0x14, +0x02 s16 0x20 (row/size values), +0x0E s16 6, +0x10 pointer to D_800E4258 (list/data for the menu, written by func_800D0450), +0x20 pointer to D_800DC818, +0x2C callback pointer, set at run",
+   "polished": true
+  },
+  {
+   "address": 2148419152,
+   "description": "216-byte block whose first five 32-bit words are char* pointers to text strings for the controller-pak / save-manager menu. func_800CF9D4 rewrites all five every time it sets up that menu: +0x00 = D_800C3918 (the string \"CONTROLLER PAK MANAGER\" as the title), +0x04 = D_800C38E8, +0x08 = D_800C3900, +0x0C = D_800C38D0, +0x10 = D_800C38B4. The ROM initial values are different pointers, so they are overwritten before use. The remaining bytes past +0x14 are not yet identified and no code in the matc",
+   "polished": true
+  },
+  {
+   "address": 2148419368,
+   "description": "RAM menu layout record (416 bytes, written at runtime) for the selection menu. func_800CF9D4 fills it on entry: pointers at +0x04, +0x08, +0x0C, +0x10 and +0x14 are set to the same ROM text/graphic label D_800C4390; a 16-bit width 0x180 at +0x34, s32 2 at +0x64, a 16-bit height 0x160 at +0x68, and s32 1 at +0x98 (the value that enables the layout). Other fields seen in ROM boot data: a pointer at +0x2C to the callback func_800D03B4, and a 0xFFFFFFFF sentinel at +0x20 and +0x84 region. Pointers a",
+   "polished": true
+  },
+  {
+   "address": 2148419784,
+   "description": "Static 52-byte descriptor for the default data set / menu state, used as the value of gCurrentDataSet when no other set is active. Layout as observed: s16 at +0x00 (value 20), s16 at +0x06 (set to 2 by func_800D0450 when the pending flag D_800E3D18 is raised), s16 at +0x0E (menu mode, 5 in the sibling descriptor D_800E430C), pointers at +0x08 (D_800E4728), +0x10 (D_800E4650), and callback function pointers at +0x24 (func_800D0450), +0x28 (func_800D053C), +0x2C (func_800D0560). It is never writte",
+   "polished": true
+  },
+  {
+   "address": 2148419836,
+   "description": "52-byte menu-state descriptor for a selection menu (same family as gDefaultMenuRecord and gSceneMenuRecord). The s16 cursor/row index at +0x06 is set to 1 when the menu opens (func_800CF9D4) and is read and written by the menu handler func_800D0018. +0x00 holds an s16 count value (0x14), and +0x08 is a pointer to the menu item record D_800E4728. Its address is used as the active data pointer in func_800CF8B8 and as the current data set in func_800CA024. Written only at menu setup and by the menu",
+   "polished": true
+  },
+  {
+   "address": 2148420392,
+   "description": "52-byte menu page descriptor (same shape as the descriptor at D_800DD070). Layout from ROM bytes: u16 +0x00 = 0x14 (row height), u16 +0x04 = 9 (item count), u32 +0x08 = pointer to the menu row table D_800E4954 (rows are 0x34 bytes; the 7-row layout in func_800D0A34 indexes it from offset 0x68), u16 +0x0C = 6, u16 +0x0E = 1, u32 +0x10 = pointer to D_800E4930 (label/text table), +0x1C = pointer to D_800DD0A4, +0x20 = pointer to D_800DC818, callbacks at +0x24 (func_800D0DFC) and +0x2C (func_800D0A3",
+   "polished": true
+  },
+  {
+   "address": 2148420848,
+   "description": "Double-buffer selector, 0 or 1. It is flipped with XOR 1 once per frame in func_800D18C4 (after func_800D16B0 runs). Callers index into the 5184-byte buffer area at D_80176338 as base + index * 0xA00 + (slot << 6), so 0 and 1 pick the two halves of that area. It changes once per frame, and the value that is written to the other buffer is not checked here.",
+   "polished": true
+  },
+  {
+   "address": 2148420850,
+   "description": "Debug toggle (0 = off, nonzero = on) for drawing timing bars on screen. When nonzero, func_800D18C4 draws a white bar (func_800D15E8 with 0xFF,0xFF,0xFF) before waiting on the frame-sync message queue and a green bar (0,0xFF,0) after it, showing how long the frame wait took. func_800D15E8 paints the same colour into a 0x3C0-pixel row band of both framebuffers at a row chosen from the current frame index. The bar only draws when the flag is set; nothing in the matched code writes it, so the sette",
+   "polished": true
+  },
+  {
+   "address": 2148420852,
+   "description": "Constant f32 1.0f (never written; ROM value 0x3F800000). Amount subtracted from countdown timers each update: the menu transition timer D_800DDD24 (func_800CE484), the u16 timer D_800DCDD4 (func_800C993C) and the s16 timer D_800E5452 (func_800CAC18). Changing it changes the timing of all three countdowns. Read only; no runtime writes seen.",
+   "polished": true
+  },
+  {
+   "address": 2148420856,
+   "description": "Two 64-byte per-frame-buffer records (double buffering, used with gActiveBufferIndex 0/1). Each record has a u32 at +0x00 of 1, a u32 at +0x04 of 4, and small zeroed fields between. The record's +0x28 and +0x2C words hold the two frame-buffer RAM addresses of the pair: +0x28 gets the base address from func_800C49E8(0x10400, 0x10) (rounded up to 16 bytes) and +0x2C gets that address plus 0x10000 (the second buffer). The first record is the one set up in func_800D14D0 at +0x28/+0x2C, and the secon",
+   "polished": true
+  },
+  {
+   "address": 2148420992,
+   "description": "Pool of 64 memory-block records, 24 bytes each (64 x 0x18 = 1536 bytes), for the RAM heap allocator. Each record: +0x00 and +0x04 are link pointers in the block list (the list head is gMemBlockListHead); +0x08 and +0x0C are the block's start address; +0x10 is its size in bytes; +0x14 is the in-use flag (1 = in use, 0 = free). func_800C4EC0 returns the first free record (in-use flag 0), clears it, and marks it in use. func_800C4900 clears every in-use flag at startup, then records the main heap s",
+   "polished": true
+  },
+  {
+   "address": 2148422528,
+   "description": "Head pointer of the RAM memory-block list used by the allocator. Initialised in func_800C4900: it is set to a freshly created block (from func_800C4EC0), its next-pointer at +4 is cleared to 0, and the block covers the heap range from D_80022070 to D_80022078, plus an extra block for RAM above 0x400000 when the expansion-RAM size (D_80000318) is larger. Callers unlink a block when it is freed (func_800C4F34). Note: the control struct is larger than this 4-byte split; the allocator also writes of",
+   "polished": true
+  },
+  {
+   "address": 2148422648,
+   "description": "Index (0-based) selecting the active entry in the pointer table that starts at D_800E53FC, which holds pointers to per-scene menu records (for example gSceneMenuRecord). func_800CF87C reads the entry at this index to get the current record, then copies its field at +0x1C into gCurrentSceneDataPtr and ORs 0x6E into the scene flags. func_800CE368 compares the entry at this index to gSceneMenuRecord to decide whether to set scene flags 0x60. Set by the menu/scene code when the selection changes; in",
+   "polished": true
+  },
+  {
+   "address": 2148422652,
+   "description": "Menu stack: an array of 21 pointers to menu records (84 bytes in total). The split cut it here, so this 4-byte piece holds entry 0 and the next 80 bytes are D_800E5400 (entries 1 to 20). gActiveRecordIndex (s16 at 0x800E53F8) is the index of the top entry. Menus are pushed by storing a record pointer at the current index and then incrementing the index (see func_800CA024, which writes records such as gSceneMenuRecord, gMatchResultsMenuRecord and D_800DD070 into this stack). func_800CE368 checks ",
+   "polished": true
+  },
+  {
+   "address": 2148422736,
+   "description": "16-bit bitfield of scene/game-state flags, written by several setup and transition routines (func_800CF7A0, func_800CF6EC, func_800D0EE0, func_800D1160/1308) with OR masks such as 0x2, 0x4, 0x8, 0x20, 0x40. Bit 0x8 gates one-shot work: func_800D0EE0 does nothing when it is set. Bit 0x2 and 0x8 are set together (|= 0xA) on the same transitions, which suggests they mark \"initialised/ready\" states. Only set during the flow above; no clearing site was checked, so the exact per-bit meanings are infer",
+   "polished": true
+  },
+  {
+   "address": 2148422738,
+   "description": "16-bit cache of a value from the current menu descriptor (gCurrentMenuPtr). func_800C70E8 copies the descriptor's u16 at offset +0x16 into this variable whenever the menu's active entry changes or a value is applied. It is also written by the same code path with the same source, and it sits just after gSceneStateFlags and before gActiveSlotIndex. Exact meaning of the +0x16 field (likely the current option's value, such as a setting or sound/item index) is not yet confirmed. Zero in the ROM image",
+   "polished": true
+  },
+  {
+   "address": 2148422740,
+   "description": "Index of the currently selected slot/entry in the 12-byte-per-entry record table at D_800E53A0 (the code computes base + index*12, then reads 32-bit words at offset 0x28 for entry flags such as 0x200 and 0x8000). Used by the scene/entity update routines (func_800CD91C, func_800CDED0, func_800CE3B8, func_800CF2F0) to find which record they act on. Changes when the selection moves; no units beyond the entry count. Zero-initialized at boot.",
+   "polished": true
+  },
+  {
+   "address": 2148422742,
+   "description": "Screen fade/transition progress counter, 0 to 0xFF. func_800CB270 draws an overlay with alpha (0xFF - value), so 0 is fully visible and 0xFF is fully faded. func_800C93FC resets it to 0 and counts it up in steps while a timer runs. The value 0xFF is also used as a sentinel in func_800C666C to mean \"no fade active\". The alpha meaning comes from the draw call. The step rate and the exact reset conditions were read from matched callers, not confirmed at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148422744,
+   "description": "Scene-transition countdown, 0 when no transition is pending. func_800C93FC sets it to 1 (fade-out finished, gFadeProgress reset to 0) or to 4 (fade-in reached 0xFF) and returns. func_800C93C4 decrements it once per frame while nonzero, and when it reaches 0 or below it clears bits 0x8 and 0x10 of gSceneStateFlags. Unit is frames or update steps, inferred from the decrement pattern and not confirmed at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148422748,
+   "description": "Pointer to the descriptor of the current menu or list being handled. The descriptor holds a u16 item count at offset +4 (decremented in func_800CD598) and an s16 cursor/row index at offset +6 (read and written by func_800D0018 and func_800D03B4). Its value is compared against ROM tables D_800E48C8, D_800E48FC and D_800E4B28 to choose which menu handler runs. Set to NULL at boot (zero); callers that use it must check it is non-zero first.",
+   "polished": true
+  },
+  {
+   "address": 2148422752,
+   "description": "Pointer to the currently active data block (a ROM table/record chosen by the menu/state logic, or a saved pointer copied from D_80176334). It is never a plain integer; callers cast it to the struct or table they expect. Set in func_800CF7A0, func_800CAF80, func_800D0018 and func_800CF6C8 depending on a result code or mode (candidates include D_800E3EF8, D_800E430C, D_800E4558, D_800E461C, D_800DDAC4, D_80176334). Each time it is written, the code also ORs 0xA into the flag halfword D_800E5450, s",
+   "polished": true
+  },
+  {
+   "address": 2148422756,
+   "description": "Pointer to the data set for the current scene or game state. It is assigned either the fixed address D_800DD2B4 (in func_800CE368 and func_800CF6EC, with gSceneStateFlags bits 0x60 or 0x6E set alongside) or entry [7] of the scene table pointed to by D_800E53FC[D_800E53F8] (in func_800CF87C). Other code reads it through a u32 pointer in func_800D053C. Set when a scene or state changes; not meaningful until the first scene load.",
+   "polished": true
+  },
+  {
+   "address": 2148422760,
+   "description": "Per-frame allocation counter for 64-byte slots in the active buffer bank (gActiveBufferIndex selects the bank; each bank is 0xA00 bytes). func_800C5AE8 increments it and returns the slot at bank + index*64; reaching 40 (0x28) is a fatal overflow that calls debug break. It is reset to 0 once per frame at the start of the scene update/draw loop (func_800CAC18). Changes only during frame processing; it is not persistent game state.",
+   "polished": true
+  },
+  {
+   "address": 2148422768,
+   "description": "A 4x4 float (f32) transform matrix, 64 bytes, used as the right-hand operand of guMtxCatF in the scene-setup code (func_800C666C), where it is multiplied with a look-at matrix built from gSceneBlendVecA/B. The ROM image holds all zeros, so the contents are computed at runtime before use, not constant data. Treat it as scratch/working state, not a fixed table. It is referenced from func_800C666C and func_800CA98C.",
+   "polished": true
+  },
+  {
+   "address": 2148422832,
+   "description": "Projection matrix (libultra Mtx, 4x4 fixed-point, 64 bytes; the 16-byte symbol size is only the gap to the next global, so the matrix extends past it). Filled by guPerspective in func_800CA98C with 40.8 degree vertical FOV, aspect 1.333, near 50, far 10000, and its address is pushed into the display list in func_800CAC18. It is set once at scene setup and never changes per frame. Runtime-only data (zero in ROM).",
+   "polished": true
+  },
+  {
+   "address": 2148423200,
+   "description": "Extra s32 parameter passed as the 6th argument of the screen-fade overlay draw (func_800C67BC, called from func_800CB270 along with gFadeProgress as alpha, and a 320x96 rect). ROM value is 0. Other users are func_800CA024 and func_800CE484. Its exact meaning (colour, blend mode or texture/sprite index) is not yet confirmed; it is only read, and does not change during a fade.",
+   "polished": true
+  },
+  {
+   "address": 2148423228,
+   "description": "One byte of a three-byte fill value (the first of three consecutive bytes, with D_800E563D and D_800E563E as the others). In func_800C8F7C it is copied into byte offset -2 of every 16-byte entry of the active per-scene table (entries start at +0x0E) at the start of each update, so it acts as a base level for that channel before the per-object contributions are max-combined in. Stored as 0 in the ROM; it is a constant default, never written by the game code shown here. Likely the red channel of a",
+   "polished": true
+  },
+  {
+   "address": 2148423229,
+   "description": "One byte of a three-byte per-channel fill/intensity value (its companions are the neighbouring bytes 0x800E563C and 0x800E563E; gSceneFillR is the same family). Set to 8 in func_800CA024 at scene init. func_800C8F7C copies it into the middle byte (offset -1) of every 16-byte entry in the active buffer's record table before the light-accumulation pass, which then raises each entry's channel values by the nearby slot intensity. Changes only at scene setup; it is not written during per-frame update",
+   "polished": true
+  },
+  {
+   "address": 2148423230,
+   "description": "The third byte of the three-byte fill value (after gSceneFillR at 0x800E563C and D_800E563D). In func_800C8F7C it is copied into byte offset 0 of every 16-byte entry of the active per-scene table at the start of each update, as a base level before per-object contributions are max-combined in. Stored as 0 in the ROM and never written by the code shown. The second byte at 0x800E563F is not used by the code I inspected and is likely padding. Channel meaning (blue, presumably) is inferred, not confi",
+   "polished": true
+  },
+  {
+   "address": 2148423232,
+   "description": "A float holding a whole-number seconds value. func_800CA024 (the menu/state builder) sets it on the scene-mode-1 path as (s32)(D_800400D8.m0 * (1/60)), so it looks like a 60 Hz frame counter converted to whole seconds, with the fractional part dropped by the truncating cast. It is written only in that path and is read elsewhere by the scene code. Units: seconds (inferred from the 1/60 factor). Zero in the ROM image, so it is set at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148424260,
+   "description": "4-byte NUL-terminated ASCII buffer holding a one-letter save-file tag. Byte 0 is a letter 'A'..'Z' (0x41-0x5A), bytes 1-3 stay 0. func_800C56B8 zeroes it, starts at 'A' (0x41), and steps it upward while scanning the memory-card save directory for a free tag; it stops after 'Z' (0x5B is past the end). The matching-save scan compares this letter against each entry's tag byte (offset 0xA via func_800C5498). func_800CFB54 passes it as the tag argument when it writes the save header. Runtime-set only",
+   "polished": true
+  },
+  {
+   "address": 2148424264,
+   "description": "Free-space figure for the storage device (memory-card style save medium). Filled by a storage query call (func_8000BDE4 with op 0x13, passed &D_800E5A48) in func_800C56B8. The value is in raw units where value / 0x100 gives the free page count, and the menu shows it as \"%s : %d\" with value / 0x100 (func_800D0560). The save/load code in func_800CFB10 and func_800CF8DC only proceeds when the free page count is non-zero. Changes when the storage is re-scanned (in the save-slot scan in func_800C56B8",
+   "polished": true
+  },
+  {
+   "address": 2148424268,
+   "description": "Size figure gathered by the controller-pak save-file scan in func_800C56B8: it is cleared and then accumulated from the first word of each scanned file-directory entry (the page count is that word >> 8), so it reports the size of the save file(s) found. func_800D0560 shows it in the storage menu label as a value divided by 0x100 next to the free-space figure gStorageFreeSpace. Exact accumulation across multiple entries is uncertain from the draft, so verify before relying on it for per-file tota",
+   "polished": true
+  },
+  {
+   "address": 2148424272,
+   "description": "Count of save-file directory entries that belong to this game. func_800C56B8 zeroes it, then walks the 16 fixed 14-byte entries at D_800E56C0 and increments it for each entry whose 4-byte and 2-byte ID fields match this game's signature (and which are not marked empty). func_800C5968 resets it to 0 at the start of each save-storage check. func_800CB384 reads it: nonzero clears bit 0 of the status word D_800DCF6C[0x4E] (save available), zero sets it (no save). Only changes during save-device scan",
+   "polished": true
+  },
+  {
+   "address": 2148424288,
+   "description": "A 48-byte block of 12 floats used as one of two blend sources for the scene transform. sceneBlendUpdate passes it, with the sibling block D_800E5A90, to func_800C64D4 together with gSceneBlendProgress and the look-at vector gSceneBlendVecA. That routine blends the block toward the vector by the progress value. It is the first of the pair. The ROM holds zeros, so the values are computed at runtime. The layout (for example 4 vec3 or 3x4 matrix) is not confirmed.",
+   "polished": true
+  },
+  {
+   "address": 2148424336,
+   "description": "The second 48-byte (12-float) blend source for the scene transform, paired with gSceneBlendSrcA. sceneBlendUpdate passes it to func_800C64D4 with gSceneBlendProgress and the look-at vector gSceneBlendVecB, so it is blended toward that vector by the progress value. Zeros in the ROM image, so it is filled at runtime. Layout not confirmed; it is the same shape as gSceneBlendSrcA.",
+   "polished": true
+  },
+  {
+   "address": 2148424384,
+   "description": "Blend/transition progress for the current scene, from 0.0 (start) toward 1.0 (finished). func_800C656C resets it to 0.0 whenever a new scene float block is loaded, and func_800C666C passes it to func_800C64D4 to interpolate the two tables at D_800E5A60 and D_800E5A90. func_800C93FC checks it against 0.99 to decide when the transition is complete. Advanced each frame by the scene update code (not yet traced). The per-frame step is held in D_800E5AC4, which is set from the first element of gSceneF",
+   "polished": true
+  },
+  {
+   "address": 2148424388,
+   "description": "Per-frame step (fraction of 1.0) added to gSceneBlendProgress by sceneBlendUpdate while a scene blend/fade is active (gSceneStateFlags bits 0x18 set, or gFadeProgress == 0xFF). Controls how fast a scene transition completes. The value is chosen by the scene/transition code (func_800C656C reads it) and does not change during a blend. The 12-byte symbol size is just the gap to the next global.",
+   "polished": true
+  },
+  {
+   "address": 2148425680,
+   "description": "A 320-byte scratch buffer of N64 RDP command words, split into two 160-byte (0xA0) halves, one per frame buffer. The per-frame setup in func_800C7790 indexes it with gActiveBufferIndex and writes fixed RDP state commands into it (for example 0xE7000000 sync, 0xFCFFFFFF combine mode, 0xBB000000 and 0xB6000000 modes, fill-color words). The write cursor gRdpListState points into this block. Zero in the ROM image; filled at runtime. Not game state. Also referenced by func_800C7A2C.",
+   "polished": true
+  },
+  {
+   "address": 2148426004,
+   "description": "12-byte zero-initialized state record (three 32-bit words) for the RDP display-list builder. func_800C7790 writes RDP command words (0xBA000C02, 0xFC119623, 0xFF2FFFFF and similar) through it, and func_800C7A2C and func_800C8734 use it too. It sits just before gImageBuffer-sized block D_800E6120 (76800 bytes = 320x240 8-bit image), so it probably holds the current display-list pointer and related counters for that buffer. Exact field meanings are not confirmed; it is written at runtime only.",
+   "polished": true
+  },
+  {
+   "address": 2148426016,
+   "description": "76800-byte block, exactly 320x240 bytes, so most likely a full-screen 8-bit image or texture buffer (a screen-sized surface for RDP image or texture operations). It follows the 12-byte RDP state record gRdpListState at 0x800E6114. Referenced by the RDP display-list builder func_800C7790, func_800C88B0 and func_800CA024. In the ROM it is all zero (runtime data). Whether it is a framebuffer, a fade or capture buffer, or a texture is not yet confirmed; the size and address are firm.",
+   "polished": true
+  },
+  {
+   "address": 2148502816,
+   "description": "Double-buffered main RSP display-list storage (command words, 8 bytes each). Each frame buffer is 0x11AB8 bytes; the bank is chosen by gActiveBufferIndex (bank * 0x11AB8 offset). func_800C7790 writes the per-frame setup commands at the start of a bank and gDisplayListWritePtr walks through it while the frame is built; func_800C7A2C appends the draw commands for the queued objects (gDrawQueueCount entries). The stored commands are rebuilt every frame, so the contents are transient and only the la",
+   "polished": true
+  },
+  {
+   "address": 2148647568,
+   "description": "Pointer to the colour frame buffer that the current frame renders into. Set once per frame in func_800C7790 as gFullscreenBuffer + gActiveBufferIndex * 0x9600, so it alternates between the two buffers (0x9600 bytes = 320x240 pixels at 16 bits each). Used as the target of the frame's draw commands and changes only when gActiveBufferIndex flips.",
+   "polished": true
+  },
+  {
+   "address": 2148647572,
+   "description": "Write cursor into the N64 graphics display list (RSP/RDP command buffer). Each use writes one or more 64-bit Gfx commands at the pointer (for example 0xE7000000 sync, 0xF5..., 0xF2..., 0xE6..., 0xF3... RDP commands in func_800C88B0), then advances it by 8 bytes per command. Set to the start of the list at frame setup and advanced after every command group. Changes every draw call. Not a game-state value. Do not reset it outside the frame setup code. Its partner D_8011C290 is the sprite/object-re",
+   "polished": true
+  },
+  {
+   "address": 2148647576,
+   "description": "A running cursor (position counter) for the full-screen strip/tile drawing. func_800C7790 sets it to 0 at frame setup. func_800C88B0 advances it by 4 on each drawn strip. Every 32nd value (when the low 5 bits are 0) it sets up a texture load from gFullscreenBuffer at offset cursor*16, and it also derives tile coordinates from it (mod 32). Units: a quad-pixel index into the 320-pixel-wide fullscreen buffer. Changes every draw call and resets once per frame. Not game state.",
+   "polished": true
+  },
+  {
+   "address": 2148647584,
+   "description": "Per-frame draw queue of up to 2048 entries of 0x14 bytes each. func_800C82EC appends an entry at index gDrawQueueCount (which it increments) and func_800C7A2C walks entries 0..gDrawQueueCount-1 to emit display-list commands. Entry layout as read by func_800C7A2C: s16 at +0, +2, +4, +6 (coordinates/size values), s32 at +8 (packed colour/texture word), u8 at +C..+F (colour bytes R, G, B, A), u8 at +0x10 (draw kind: 1 = single textured quad, 2 or 3 = other quad variants, else skipped), u8 at +0x11 ",
+   "polished": true
+  },
+  {
+   "address": 2148688544,
+   "description": "A large scratch buffer of N64 RDP/RSP display-list command words (64-bit Gfx entries), used as the main command list. func_800C7790 sets a write pointer into it at frame setup, indexed by gActiveBufferIndex with a stride of 0x28030 bytes per buffer, and writes fixed texture/fill/mode commands (for example 0xBA001301, 0xBB000001, 0xB900031D, 0x80008000). The buffer is zero in the ROM and filled at runtime. The 31264-byte size reported here is only the part visible to the split, so the real extent",
+   "polished": true
+  },
+  {
+   "address": 2149016320,
+   "description": "Write cursor into the per-frame draw command list (the second, per-bank command buffer that starts at D_801262A0, distinct from the main display list). func_800C7790 sets it to the start of the current bank's region at the beginning of each frame, and func_800C7A2C advances it by 8 bytes per emitted RDP/RSP command word pair as it appends queued draw entries (gDrawQueue). Transient, rewritten every frame; changes on every command emitted.",
+   "polished": true
+  },
+  {
+   "address": 2149016324,
+   "description": "Number of entries queued in the 2D draw list at D_8011C2A0. Each entry is a 20-byte (0x14) record; func_800C82EC appends one and increments this, refusing when it reaches the 0x800 (2048) capacity. func_800C7A2C loops from 0 to this count and emits RDP/display-list commands (texture/fill/quad) for each record, then clears the list. Changes every time a sprite or rectangle is queued and resets when the list is flushed.",
+   "polished": true
+  },
+  {
+   "address": 2149016332,
+   "description": "Index of the player/entry currently being set up on the player-select screen (0 = player 1). func_800CB59C resets it to 0 on entry and uses it to read D_80040150[index] into the neighbouring s16 at D_8017630E, and to index D_800DC668 for the value copied into the player-name rows of D_800DD108. The menu code is expected to change it as the cursor moves between players (not yet traced in the callers, e.g. func_800CB70C).",
+   "polished": true
+  },
+  {
+   "address": 2149016334,
+   "description": "Selection ID (character/ship choice index) of the player currently being set up on the player-select screen. It is copied from the per-player choice array D_80040150[gPlayerSelectIndex] when that player's setup starts (playerSelectReset) and is used to index the name table and to pick the preview model/camera. The player cycles it with the stick (func_800CB414 / func_800CB4C8 step it to the next/previous option) and it is written back into D_80040150 when the player confirms. Changes only during",
+   "polished": true
+  },
+  {
+   "address": 2149016336,
+   "description": "The 1-based number of the player currently being set up on the player-select screen (the N in \"PLAYER N\"). playerSelectReset sets it to 1 when the game mode (D_80022094) is 1 or 3 (the counters D_80040178 and D_8004010E are cleared there). Otherwise it is set to D_80040178 + D_8004010E + 1, i.e. one more than the players already chosen. Changes only when the player-select screen is reset or advanced (func_800CB70C). Units: player count, 1-based. The exact meaning of the two source counters is no",
+   "polished": true
+  },
+  {
+   "address": 2149016338,
+   "description": "Flag (0 or 1) that is 1 while the player-select screen is playing its short feedback after a choice was changed or confirmed. Set to 1 by func_800CB70C when the player steps the choice or advances, and set to 0 again once the frame counter gPlayerSelectFeedbackFrame reaches 11. While it is 1 the screen ignores further stick input. Cleared to 0 in playerSelectReset. Changes at each choice change and each feedback completion.",
+   "polished": true
+  },
+  {
+   "address": 2149016339,
+   "description": "Frame counter for the player-select feedback animation. It is reset to 0 when a choice changes (and in playerSelectReset), then incremented once per frame by func_800CB70C while gPlayerSelectFeedbackActive is 1. At frame 6 the chosen name/label strings are rebuilt for the current player, and at 11 the feedback ends and the flag is cleared. Changes every frame during feedback.",
+   "polished": true
+  },
+  {
+   "address": 2149016340,
+   "description": "Player-select screen flag (0 or 1). func_800CB59C (the screen's init; it also loads the \"PLAYER 1\" / \"JOUEUR 1\" / \"SPIELER 1\" / \"JUGADOR 1\" / \"GIOCATORE 1\" labels) clears it to 0 on entry. func_800CB6FC sets it to 1. Read as a done/confirmed state, so 1 means the player-select step has been completed. Inferred from the two writers; the exact condition behind func_800CB6FC is not yet checked.",
+   "polished": true
+  },
+  {
+   "address": 2149016341,
+   "description": "Flag (0 or 1) meaning the current player's selection is locked in. func_800CB70C sets it to 1 when the player presses confirm (or when a CPU-slot choice is made), after which all stick/button changes are ignored and the choice is saved. It is cleared to 0 in playerSelectReset and when the screen advances to the next player. Changes only at confirm and advance.",
+   "polished": true
+  },
+  {
+   "address": 2149016342,
+   "description": "Number of player-select slots that are currently available (count from 0 to 4). func_800CBDC0 recomputes it from the table at D_800E53A0: each entry whose byte at offset 3 is not 8 is counted and its index is stored in the list at D_8002208C. It is then used to build the \"N PLAYERS M CPU\" option labels, where M is the available count minus N, clamped to 0. It changes only when the player-select screen is initialised or rebuilt.",
+   "polished": true
+  },
+  {
+   "address": 2149016348,
+   "description": "Index (0 to count-1) of the currently highlighted entry in the active list of 48-byte (0x30) records. The list base pointer is D_80176318 (the record count is the s16 at +4 of that list header). func_800CE63C zeroes it when a list screen is set up. func_800CE6AC moves it to a neighbouring entry (+1 or -1) when the cursor moves, and commits the new value once the fade transition finishes (gFadeProgress reaches 0xFF). Changes only on cursor movement, not every frame.",
+   "polished": true
+  },
+  {
+   "address": 2149016356,
+   "description": "Current mode of the menu/dialog handler, used as a switch selector in func_800D0018: 0 = normal selection (picks a result and sets the active data pointer gActiveDataPtr), 1 = show message variant A, 2 = show message variant B, 3 = show the closing or fallback message. func_800CF9D4 and func_800D0450 set it to 3 when a state is set up; func_800D03B4 resets it to 0. Changes on each menu transition.",
+   "polished": true
+  },
+  {
+   "address": 2149016360,
+   "description": "Index of the currently selected 56-byte (0x38) record in the record table at D_800E56C0 (address = table + index * 0x38). Read by func_800D0EE0 and func_800CFDC4, which pass that record's fields to func_8000BDE4 (the 0x11 and 0xF operation codes) and use the record's byte at +0x35 as a parameter. The record table is ROM-side data indexed by this value, so it is an entry index, not a pointer. Its valid range and the code that writes it were not checked in this pass; it is set in scene/menu setup ",
+   "polished": true
+  },
+  {
+   "address": 2149016364,
+   "description": "Base row index for the current menu. In func_800D0018 the selected row is computed as gMenuRowBase plus the s16 cursor stored at offset +6 of gCurrentMenuPtr, minus 3, and that becomes the index into the menu tables (gMenuResultRow, the 0x38-byte row table). Reset to 0 whenever a new menu is set up (func_800CF9D4, func_800D0450). Units are menu rows.",
+   "polished": true
+  },
+  {
+   "address": 2149016368,
+   "description": "Saved copy of the current menu's s16 cursor/row value (the descriptor at gCurrentMenuPtr+6). func_800D03B4 stores it right before it recomputes the cursor, and the menu-mode helpers func_800D0388 and func_800D0424 write it too when they change menu mode. It is written as a full 32-bit word by the matched code, even though the split tool shows only 2 bytes here, so D_80176332 next to it is part of the same write window. Changes only when the menu handler is entered or the cursor is updated. Not r",
+   "polished": true
+  },
+  {
+   "address": 2149016372,
+   "description": "Address (stored as a 32-bit integer) of the data block currently selected for the active scene. Its value is compared against two fixed ROM tables (D_800E4000 and D_800E48C8) to choose which set to use, and it is copied into the active-data pointer (gActiveDataPtr) when a scene is set up (func_800CF6C8, func_800CF7A0). It changes only on scene/data-set switches. The exact set-up order was inferred from matched callers, not from a runtime watch.",
+   "polished": true
+  },
+  {
+   "address": 2149021560,
+   "description": "Pointer to a scene/state data block that is stored here when a scene or menu state is set up (func_800CF9D4 and func_800D0450 store D_800DDC04 or D_800DD2B4 here alongside gCurrentDataSet). Later, func_800CF6EC and func_800D1160 copy it into gCurrentSceneDataPtr when they restore the state. Holds a pointer value, not the address of this variable. Zero at boot until the first state setup runs. Its 8-byte span in the split reflects the next global starting at 0x80177780, not a second field.",
+   "polished": true
+  },
+  {
+   "address": 2149021608,
+   "description": "libultra message queue (OSMesgQueue, 0x20 bytes) that synchronises the main loop with frame/display events. It is set up by osCreateMesgQueue in func_800D14D0 with three message slots at D_80178810. func_800D18C4 blocks on it once per frame with osRecvMesg(queue, NULL, OS_MESG_BLOCK), so the main loop waits here until the posting side (graphics/retrace) sends a message. The split gives 39 bytes here, but only the first 0x20 bytes are the queue itself; the tail up to 0x801777CF is not identified ",
+   "polished": true
+  },
+  {
+   "address": 2149026024,
+   "description": "Double-buffered RSP/RDP display-list (Gfx command) storage, zero-initialised BSS. Two halves of 16 KB (0x4000 bytes each): the half in use is selected by gActiveBufferIndex (0 or 1), so the start of the active list is gFrameDisplayListBuffers + (gActiveBufferIndex << 14). Commands are written as 8-byte words (e.g. 0xE9000000 sync, 0xB8000000 end-of-list, 0xE7000000 pipe-sync, 0xBC... move-word), and the write cursor is tracked through the pointer in D_8004011C with D_80040120 holding the list st",
+   "polished": true
   }
  ],
  "set_aside": [
@@ -13734,7 +16431,7 @@
    "name": "guLookAt",
    "vram": 2147534672,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -13758,7 +16455,7 @@
     "target_sha256": "4a4e7626204183aa356bc0a9f3908a30c35177c75800b6f6ee95dd973a1ab61b",
     "bytes": 900,
     "evidence": "Exact linked SDK code and referenced data; not matching C.",
-    "at": 1797740113.825537,
+    "at": 1797779211.682337,
     "alias_note": ""
    },
    "asm_code": "Verified SDK assembly; excluded from C matching."
@@ -13791,7 +16488,7 @@
    "name": "guPerspective",
    "vram": 2147537072,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -13815,7 +16512,7 @@
     "target_sha256": "f0870d507767a8817e033d2006a4983f5cdd5e63a37a970aeec9a428e9dda267",
     "bytes": 456,
     "evidence": "Exact linked SDK code and referenced data; not matching C.",
-    "at": 1797740113.8443751,
+    "at": 1797779211.7065432,
     "alias_note": ""
    },
    "asm_code": "Verified SDK assembly; excluded from C matching."
@@ -13824,7 +16521,7 @@
    "name": "guRotateRPY",
    "vram": 2147537928,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -13848,7 +16545,7 @@
     "target_sha256": "b775754479e9d2b08dc0866bd28f6f7e8b2d6b80b4b53832683fad03cf459f87",
     "bytes": 396,
     "evidence": "Exact linked SDK code and referenced data; not matching C.",
-    "at": 1797740113.8721092,
+    "at": 1797779211.72637,
     "alias_note": ""
    },
    "asm_code": "Verified SDK assembly; excluded from C matching."
@@ -13933,11 +16630,11 @@
    "asm_code": "writes s2 before saving it: compiled code keeps callee-saved registers for its caller and saves one before its first write"
   },
   {
-   "name": "func_8000E244",
+   "name": "__osEnqueueAndYield",
    "vram": 2147541572,
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting.",
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -13954,7 +16651,7 @@
     "fingerprint": "7272eed87f10632d31dc2907ff19549ee9f65ce6f2383b8807161ca23e573f6a",
     "target_sha256": "88b9d91a31f1293f10cee2984f675b5ef97ad40e00f92e09904ebeee53a4bacc",
     "evidence": "exact relocation-normalized SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797740113.8877828
+    "at": 1797779211.729043
    }
   },
   {
@@ -14009,7 +16706,7 @@
    "asm_code": "uses coprocessor 0 (the system's: mfc0, mtc0, rfe, eret): no C compiler emits it"
   },
   {
-   "name": "func_8000E530",
+   "name": "__osDisableInt",
    "vram": 2147542320,
    "asm_code": "Verified SDK assembly; excluded from C matching.",
    "verified_assembly": {
@@ -14032,7 +16729,7 @@
    }
   },
   {
-   "name": "func_8000E550",
+   "name": "__osRestoreInt",
    "vram": 2147542352,
    "asm_code": "Verified SDK assembly; excluded from C matching.",
    "verified_assembly": {
@@ -14059,7 +16756,7 @@
    "vram": 2147542384,
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting.",
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -14076,14 +16773,14 @@
     "fingerprint": "1dd680a3a0004b4e55146aed5e0093363d6a571194b713b311abfa4a6dd1575d",
     "target_sha256": "92e5049ece10bbf879da2963065f34e151f6f50202eee2a76f933f202ed9a4d2",
     "evidence": "exact relocation-normalized SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797740113.9183109
+    "at": 1797779211.730748
    }
   },
   {
    "name": "osGetTime",
    "vram": 2147542752,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -14107,13 +16804,13 @@
     "target_sha256": "69071cc03bb0354da2f96dc52dc07e3a1bc1e16fb52bd966b9b95dfb2e53a54c",
     "bytes": 132,
     "evidence": "Exact linked SDK code and referenced data; not matching C.",
-    "at": 1797740113.940205,
+    "at": 1797779211.882619,
     "alias_note": ""
    },
    "asm_code": "Verified SDK assembly; excluded from C matching."
   },
   {
-   "name": "func_8000E770",
+   "name": "osGetCount",
    "vram": 2147542896,
    "asm_code": "Verified SDK assembly; excluded from C matching.",
    "verified_assembly": {
@@ -14139,7 +16836,7 @@
    "name": "osInitialize",
    "vram": 2147542912,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -14156,7 +16853,7 @@
     "fingerprint": "152af2a579687798036bbe0c25499d110842d84c5e60d716a851b9d120ef36c8",
     "target_sha256": "985fc244d7bbaa801d92e4532faaf3fd49215c7ddf8bdcdfdf801be0fdb6f9d6",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797740113.9424262
+    "at": 1797779211.888664
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -14256,7 +16953,7 @@
    "name": "osStopThread",
    "vram": 2147544912,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -14280,7 +16977,7 @@
     "target_sha256": "653ba660bbf34facad86752d8cd3cbad050ed3140306ce1b65101369d2ce8619",
     "bytes": 180,
     "evidence": "Exact linked SDK code and referenced data; not matching C.",
-    "at": 1797740113.958344,
+    "at": 1797779211.98654,
     "alias_note": ""
    },
    "asm_code": "Verified SDK assembly; excluded from C matching."
@@ -14289,7 +16986,7 @@
    "name": "__osTimerServicesInit",
    "vram": 2147545168,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -14310,12 +17007,12 @@
     "fingerprint": "93c66bbf382f9dd5cb7470391edbf5a450e164e4a0b1636852e68a9cdb424319",
     "target_sha256": "a11d617b0ed79c11f4d88a5b88e5c7a83d8f2b105f27ffea10d881fa183589f6",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797740113.960135
+    "at": 1797779212.0047219
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
   {
-   "name": "func_8000F350",
+   "name": "__osSetCompare",
    "vram": 2147545936,
    "asm_code": "Verified SDK assembly; excluded from C matching.",
    "verified_assembly": {
@@ -14364,7 +17061,7 @@
    "name": "__alCSeqGetTrackEvent",
    "vram": 2147547936,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -14388,7 +17085,7 @@
     "target_sha256": "6838a738ffc7a72d02c1166c168587d345d02ef704f0255e4f5423657cda3a14",
     "bytes": 624,
     "evidence": "Exact linked SDK code and referenced data; not matching C.",
-    "at": 1797740113.989284,
+    "at": 1797779212.08046,
     "alias_note": ""
    },
    "asm_code": "Verified SDK assembly; excluded from C matching."
@@ -14397,7 +17094,7 @@
    "name": "alCSeqNewMarker",
    "vram": 2147548852,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -14421,7 +17118,7 @@
     "target_sha256": "b1496d6adc09a584949415eba99434927588e5f4259aae73136892e81703e059",
     "bytes": 664,
     "evidence": "Exact linked SDK code and referenced data; not matching C.",
-    "at": 1797740114.019007,
+    "at": 1797779212.3215292,
     "alias_note": ""
    },
    "asm_code": "Verified SDK assembly; excluded from C matching."
@@ -14430,7 +17127,7 @@
    "name": "alEvtqFlush",
    "vram": 2147550656,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -14454,7 +17151,7 @@
     "target_sha256": "435684929d5336c7ffb8c9a7ce6ced6eb893c2bca8b7c40daf49061810a36648",
     "bytes": 120,
     "evidence": "Exact linked SDK code and referenced data; not matching C.",
-    "at": 1797740114.039328,
+    "at": 1797779212.6435242,
     "alias_note": ""
    },
    "asm_code": "Verified SDK assembly; excluded from C matching."
@@ -14463,7 +17160,7 @@
    "name": "alCSPNew",
    "vram": 2147551280,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -14487,7 +17184,7 @@
     "target_sha256": "a91f8807ccb6c210a2731f15ab74c160561eb62e82c28bf8e158f5ca228019fa",
     "bytes": 368,
     "evidence": "Exact linked SDK code and referenced data; not matching C.",
-    "at": 1797740114.116259,
+    "at": 1797779212.78791,
     "alias_note": ""
    },
    "asm_code": "Verified SDK assembly; excluded from C matching."
@@ -14496,7 +17193,7 @@
    "name": "__CSPVoiceHandler",
    "vram": 2147551648,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -14513,7 +17210,7 @@
     "fingerprint": "6bad718b74fc390196db0cd7fe108a4e69f216e83d6257a174df1032f313503b",
     "target_sha256": "1d08c7271f8006f3b43892131941cb376992b098286048a1fd0a573b8b06f4bb",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797740114.397367,
+    "at": 1797779214.096319,
     "port_source": {
      "ultralib": "src/audio/csplayer.c",
      "build": "2.0I/libgultra_rom"
@@ -14525,7 +17222,7 @@
    "name": "__CSPPostNextSeqEvent",
    "vram": 2147552980,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -14542,7 +17239,7 @@
     "fingerprint": "e63df78f25df02cd7b6bf4d31812e55c6ffcddb5f0b7e319ed843f57f4610961",
     "target_sha256": "58d7d1c87844c07e556e720fbb700d57ccef2cce319b040badc863fee7a4975a",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797740114.39969,
+    "at": 1797779214.099691,
     "port_source": {
      "ultralib": "src/audio/csplayer.c",
      "build": "2.0I/libgultra"
@@ -14554,7 +17251,7 @@
    "name": "__CSPHandleNextSeqEvent",
    "vram": 2147553096,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -14571,7 +17268,7 @@
     "fingerprint": "d7ee932933fc1131c767cf0e9cb8b6db5d1cce1d2b2f404edb37ca8ee53351c9",
     "target_sha256": "61309a2f3941ecba35eaf7fa4c5ae10993279756079cf11f51574c90a8a2779c",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797740114.402155,
+    "at": 1797779214.101494,
     "port_source": {
      "ultralib": "src/audio/csplayer.c",
      "build": "2.0I/libgultra_rom"
@@ -14583,7 +17280,7 @@
    "name": "__CSPHandleMIDIMsg",
    "vram": 2147553396,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -14607,7 +17304,7 @@
     "target_sha256": "60927810b9789b2d3461d8c1cf49570a9ffcb8e5b53c3a694e93c0d13a082dc9",
     "bytes": 2180,
     "evidence": "Exact linked SDK code and referenced data; not matching C.",
-    "at": 1797740115.303381,
+    "at": 1797779218.8662379,
     "alias_note": ""
    },
    "asm_code": "Verified SDK assembly; excluded from C matching."
@@ -14616,7 +17313,7 @@
    "name": "alSeqpNew",
    "vram": 2147556192,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -14637,7 +17334,7 @@
     "fingerprint": "64aa1d54438ceec11e6ef3ce23292a71fc6bedd6e27a9a24711461b9eb0254ad",
     "target_sha256": "9913b9651d2fc0860a8b6cf5abf97b330a6a575c5b50df79149ba4ed4f2f54f6",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797740115.305907,
+    "at": 1797779218.870974,
     "port_source": {
      "ultralib": "src/audio/seqplayer.c",
      "build": "2.0I/libgultra"
@@ -14649,7 +17346,7 @@
    "name": "__seqpVoiceHandler",
    "vram": 2147556580,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -14666,7 +17363,7 @@
     "fingerprint": "da05469edc937bd0f8cb158961928ef5477bda1201d22cb4252b91abcc8e14de",
     "target_sha256": "a1d159dd1ef2b2fabecfb96c37c2b53a82dc5709419470ddc194619662faaabc",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797740115.307797,
+    "at": 1797779218.875294,
     "port_source": {
      "ultralib": "src/audio/seqplayer.c",
      "build": "2.0I/libgultra_rom"
@@ -14678,7 +17375,7 @@
    "name": "__postNextSeqEvent",
    "vram": 2147557924,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -14695,7 +17392,7 @@
     "fingerprint": "9c48ed3001d1855043a36e84be121c3abf55e98565a446b99233d9c4388aa98f",
     "target_sha256": "17bb47e885dbd488b49094e8b445a3afd646fd1023f52ad3dc0fed7dd11e8f9f",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797740115.309725,
+    "at": 1797779218.879961,
     "port_source": {
      "ultralib": "src/audio/seqplayer.c",
      "build": "2.0I/libgultra"
@@ -14707,7 +17404,7 @@
    "name": "__handleNextSeqEvent",
    "vram": 2147558132,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -14724,7 +17421,7 @@
     "fingerprint": "04020d30988019f856962f2c04c6d3b1b0aee03188b703ecd34364dee0c90de6",
     "target_sha256": "1486a443c92864fb38725c14b331f09fd3b72c26d7c29ed4c1a6469618173c45",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797740115.3115368,
+    "at": 1797779218.882687,
     "port_source": {
      "ultralib": "src/audio/seqplayer.c",
      "build": "2.0I/libgultra_rom"
@@ -14736,7 +17433,7 @@
    "name": "__handleMIDIMsg",
    "vram": 2147558520,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -14754,7 +17451,7 @@
     "fingerprint": "2ceb8eaadc65a93ec5e089eb35d21447de680b48214f31e1d8fe941b02f40482",
     "target_sha256": "f348cc60433a3b2fbbbd269998fac425fc74645937d64c75ddbaee6624a494c7",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797740115.31348,
+    "at": 1797779218.8847392,
     "port_source": {
      "ultralib": "src/audio/seqplayer.c",
      "build": "2.0I/libgultra_rom"
@@ -14766,7 +17463,7 @@
    "name": "__seqpReleaseVoice",
    "vram": 2147561576,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -14790,7 +17487,7 @@
     "target_sha256": "f59f308452ddfded537e08f98488f57b0ffcb2534ee5867c51262a93e856052d",
     "bytes": 292,
     "evidence": "Exact linked SDK code and referenced data; not matching C.",
-    "at": 1797740115.393943,
+    "at": 1797779219.0145102,
     "alias_note": ""
    },
    "asm_code": "Verified SDK assembly; excluded from C matching."
@@ -14823,7 +17520,7 @@
    "name": "alSndpNew",
    "vram": 2147564432,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -14847,7 +17544,7 @@
     "target_sha256": "8c581017687b97c8006e7f8ed9a2fba35bcb04521be87e9f5f4f872d99f9a66c",
     "bytes": 296,
     "evidence": "Exact linked SDK code and referenced data; not matching C.",
-    "at": 1797740115.454598,
+    "at": 1797779219.114708,
     "alias_note": ""
    },
    "asm_code": "Verified SDK assembly; excluded from C matching."
@@ -14856,7 +17553,7 @@
    "name": "_sndpVoiceHandler",
    "vram": 2147564728,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -14880,7 +17577,7 @@
     "target_sha256": "4839ebf4b137b38935108f16193d4a959dc325ed305b47bab9820f558048d0f6",
     "bytes": 132,
     "evidence": "Exact linked SDK code and referenced data; not matching C.",
-    "at": 1797740115.478482,
+    "at": 1797779219.1680582,
     "alias_note": ""
    },
    "asm_code": "Verified SDK assembly; excluded from C matching."
@@ -14889,7 +17586,7 @@
    "name": "_handleEvent",
    "vram": 2147564860,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -14913,7 +17610,7 @@
     "target_sha256": "8898a67d45fa96545ea4fd259c52e5e30b83650757f12af39d4f0d1c13f44621",
     "bytes": 1112,
     "evidence": "Exact linked SDK code and referenced data; not matching C.",
-    "at": 1797740115.509155,
+    "at": 1797779219.287733,
     "alias_note": ""
    },
    "asm_code": "Verified SDK assembly; excluded from C matching."
@@ -14946,7 +17643,7 @@
    "name": "alSndpPlay",
    "vram": 2147566592,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -14970,7 +17667,7 @@
     "target_sha256": "130ed143b7cc17deae2c9bc8255a35a6e0f63afaaf364411998525b94eedb5a9",
     "bytes": 96,
     "evidence": "Exact linked SDK code and referenced data; not matching C.",
-    "at": 1797740115.527911,
+    "at": 1797779219.31702,
     "alias_note": ""
    },
    "asm_code": "Verified SDK assembly; excluded from C matching."
@@ -14979,7 +17676,7 @@
    "name": "alSndpStop",
    "vram": 2147566688,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -15003,7 +17700,7 @@
     "target_sha256": "1923e49bbb967ddf8b644251caa43b1ac05bf175f7b92aaa354aad72a6f5cbb8",
     "bytes": 72,
     "evidence": "Exact linked SDK code and referenced data; not matching C.",
-    "at": 1797740115.545959,
+    "at": 1797779219.40064,
     "alias_note": ""
    },
    "asm_code": "Verified SDK assembly; excluded from C matching."
@@ -15012,7 +17709,7 @@
    "name": "alSndpSetPitch",
    "vram": 2147566800,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -15036,7 +17733,7 @@
     "target_sha256": "6e835a5392538e83a349128edaf27437a899c14639cf0f64a387a23779129cbe",
     "bytes": 76,
     "evidence": "Exact linked SDK code and referenced data; not matching C.",
-    "at": 1797740115.566216,
+    "at": 1797779219.4216058,
     "alias_note": ""
    },
    "asm_code": "Verified SDK assembly; excluded from C matching."
@@ -15045,7 +17742,7 @@
    "name": "alSndpSetVol",
    "vram": 2147566880,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -15069,7 +17766,7 @@
     "target_sha256": "9356fbbae42c941ede183d49f27d88907a844281b0b2815a2c6a191711096534",
     "bytes": 76,
     "evidence": "Exact linked SDK code and referenced data; not matching C.",
-    "at": 1797740115.5845912,
+    "at": 1797779219.449304,
     "alias_note": ""
    },
    "asm_code": "Verified SDK assembly; excluded from C matching."
@@ -15078,7 +17775,7 @@
    "name": "alSndpSetPan",
    "vram": 2147566960,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -15102,7 +17799,7 @@
     "target_sha256": "0995ab8d695de00d9176916531da4048c399eaf3ac1838139bd8ddad597e0699",
     "bytes": 76,
     "evidence": "Exact linked SDK code and referenced data; not matching C.",
-    "at": 1797740115.626445,
+    "at": 1797779219.482763,
     "alias_note": ""
    },
    "asm_code": "Verified SDK assembly; excluded from C matching."
@@ -15111,7 +17808,7 @@
    "name": "alSndpSetFXMix",
    "vram": 2147567040,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -15135,7 +17832,7 @@
     "target_sha256": "4c8533f0bf4af85bd53fb78a3599b6334208efe7739588914c1baedb1b343335",
     "bytes": 76,
     "evidence": "Exact linked SDK code and referenced data; not matching C.",
-    "at": 1797740115.649635,
+    "at": 1797779219.528699,
     "alias_note": ""
    },
    "asm_code": "Verified SDK assembly; excluded from C matching."
@@ -15144,7 +17841,7 @@
    "name": "alSynStartVoiceParams",
    "vram": 2147582832,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -15168,7 +17865,7 @@
     "target_sha256": "a20e9fb71cc64293498ebd8820d8b118c8e26f261377e03449f6f5a7f87d6921",
     "bytes": 244,
     "evidence": "Exact linked SDK code and referenced data; not matching C.",
-    "at": 1797740115.6668942,
+    "at": 1797779219.572303,
     "alias_note": ""
    },
    "asm_code": "Verified SDK assembly; excluded from C matching."
@@ -15177,7 +17874,7 @@
    "name": "osViGetCurrentMode",
    "vram": 2147585552,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -15201,7 +17898,7 @@
     "target_sha256": "c8349ca6be96cb3a37ca789b95b6ead430e6fab7964f84b00e4d578443e5d51d",
     "bytes": 60,
     "evidence": "Exact linked SDK code and referenced data; not matching C.",
-    "at": 1797740115.683913,
+    "at": 1797779219.610425,
     "alias_note": ""
    },
    "asm_code": "Verified SDK assembly; excluded from C matching."
@@ -15210,7 +17907,7 @@
    "name": "osCreatePiManager",
    "vram": 2147606688,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -15234,7 +17931,7 @@
     "target_sha256": "d382a5f79cf2785371d9fdb65f584133d252b188661a16dc1da2da8a825f965e",
     "bytes": 400,
     "evidence": "Exact linked SDK code and referenced data; not matching C.",
-    "at": 1797740115.7067509,
+    "at": 1797779219.734786,
     "alias_note": ""
    },
    "asm_code": "Verified SDK assembly; excluded from C matching."
@@ -15289,7 +17986,7 @@
    "name": "_Printf",
    "vram": 2147613936,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -15306,7 +18003,7 @@
     "fingerprint": "7fc163016470ea7990b2b1cd8d4c1d7837c14e0aaaf320259aec7f0722c31738",
     "target_sha256": "3e095b6edb5e8eb8567946a6f56f72b22557da6d45452c21552291c8cabf58b3",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797740115.708375
+    "at": 1797779219.7402701
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -15314,7 +18011,7 @@
    "name": "_Litob",
    "vram": 2147616544,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -15331,7 +18028,7 @@
     "fingerprint": "2988f7b5a8cc49a443d3e1a5f5229c21b8c1859293ce3ad4de06db1bded703da",
     "target_sha256": "961de08added9f3ab6427a5f25ba9d72fdb6dd47d07f63dfcaf18d0d1e2e841b",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797740115.710931
+    "at": 1797779219.742212
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -15363,7 +18060,7 @@
    "name": "_Ldtob",
    "vram": 2147617584,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -15380,7 +18077,7 @@
     "fingerprint": "92a1b288e0d65745d064af378a8002ffb1fb16d4b1016f017e5e8c22d2862b74",
     "target_sha256": "637bc2ff12e60dc199e78366d44d73bec39cb90ed126a699b8d03685b18d799e",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797740115.712482
+    "at": 1797779219.7456079
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   }

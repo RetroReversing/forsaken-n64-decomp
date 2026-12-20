@@ -16,11 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_800E48FC;
-extern u16 D_800E5450;
-extern M2C_UNK *D_800E5460;
+extern M2C_UNK gSelectionMenuRecord;
+extern u16 gSceneStateFlags;
+extern M2C_UNK *gActiveDataPtr;
 
 void func_800CF8B8(void) {
-    D_800E5460 = &D_800E48FC;
-    D_800E5450 |= 0xA;
+    gActiveDataPtr = &gSelectionMenuRecord;
+    gSceneStateFlags |= 0xA;
 }

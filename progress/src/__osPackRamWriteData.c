@@ -645,7 +645,7 @@ extern OSMesg D_8014E850;
 extern OSMesgQueue D_80157038;
 extern OSPifRam __osEepPifRam;
 extern OSPifRam D_800BF2F0;
-extern OSPifRam D_800B5D30;
+extern OSPifRam contRamReadCmds;
 extern u8 D_800E81C8;
 extern s32 __osEepromRead16K;
 extern u8 __osPfsInodeCacheBank;
@@ -659,7 +659,7 @@ static void __osPackRamWriteData(int channel, u16 address, u8 *D_800B2920);
 s32 func_800631D0(OSMesgQueue* mq, int channel, u16 address, u8* D_800B2920, int force) {
     s32 ret = 0;
     s32 i;
-    u8* ptr = (u8*)&D_800B5D30;
+    u8* ptr = (u8*)&contRamReadCmds;
     __OSContRamReadFormat ramreadformat;
     s32 retry = 2;
     u8 crc;
@@ -669,12 +669,12 @@ s32 func_800631D0(OSMesgQueue* mq, int channel, u16 address, u8* D_800B2920, int
     func_80062CB4();
     D_80114720 = 3;
     __osPackRamWriteData(channel, address, D_800B2920);
-    ret = func_80062BC0(1, &D_800B5D30);
+    ret = func_80062BC0(1, &contRamReadCmds);
     func_800575C0(mq, 0, 1);
     do {
-        ret = func_80062BC0(0, &D_800B5D30);
+        ret = func_80062BC0(0, &contRamReadCmds);
         func_800575C0(mq, 0, 1);
-        ptr = (u8*)&D_800B5D30;
+        ptr = (u8*)&contRamReadCmds;
         if (channel != 0) {
             for (i = 0; i < channel; i++) {
                 ptr++;
@@ -698,25 +698,25 @@ s32 func_800631D0(OSMesgQueue* mq, int channel, u16 address, u8* D_800B2920, int
     func_80062D20();
     return ret;
 }
-static void __osPackRamWriteData(int channel, u16 address, u8 *D_800B2920) {
-    u8 *ptr;
-    __OSContRamReadFormat ramreadformat;
+/* Packs one controller-pak RAM write command into the PIF command buffer for a channel: 32 data bytes, the address with its CRC, and the end-of-command marker. */ static void __osPackRamWriteData(int channel, u16 address, u8 *data) {
+    u8 *cursor;
+    __OSContRamReadFormat format;
     int i;
-    ptr = (u8 *)D_800B5D30.ramarray;
-    D_800B5D30.pifstatus = 1;
-    ramreadformat.dummy = 0xff;
-    ramreadformat.txsize = 35;
-    ramreadformat.rxsize = 1;
-    ramreadformat.cmd = 3;
-    ramreadformat.address = (address << 0x5) | __osContAddressCrc(address);
-    ramreadformat.datacrc = 0xff;
-    for (i = 0; i < ((s32)(sizeof(ramreadformat.data) / sizeof(ramreadformat.data[0]))); i++) {
-        ramreadformat.data[i] = *D_800B2920++;
+    cursor = (u8 *)contRamReadCmds.ramarray;
+    contRamReadCmds.pifstatus = 1;
+    format.dummy = 0xff;
+    format.txsize = 35;
+    format.rxsize = 1;
+    format.cmd = 3;
+    format.address = (address << 0x5) | __osContAddressCrc(address);
+    format.datacrc = 0xff;
+    for (i = 0; i < ((s32)(sizeof(format.data) / sizeof(format.data[0]))); i++) {
+        format.data[i] = *data++;
     }
     if (channel != 0) {
-        for (i = 0; i < channel; i++) { *ptr++ = 0; }
+        for (i = 0; i < channel; i++) { *cursor++ = 0; }
     }
-    *(__OSContRamReadFormat *)ptr = ramreadformat;
-    ptr += sizeof(__OSContRamReadFormat);
-    ptr[0] = 0xfe;
+    *(__OSContRamReadFormat *)cursor = format;
+    cursor += sizeof(__OSContRamReadFormat);
+    cursor[0] = 0xfe;
 }

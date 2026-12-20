@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80018C40(M2C_UNK);                     /* extern */
+M2C_UNK __osSpSetStatus(M2C_UNK);                     /* extern */
 
 void func_80018D80(void) {
-    func_80018C40(0x400);
+    __osSpSetStatus(0x400);
 }

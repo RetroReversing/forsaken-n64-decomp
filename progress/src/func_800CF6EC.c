@@ -16,23 +16,23 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_800DD2B4;
-extern M2C_UNK D_800E48C8;
-extern u16 D_800E5450;
-extern M2C_UNK *D_800E5464;
-extern s32 D_80176334;
-extern M2C_UNK *D_80177778;
+extern M2C_UNK gSceneDefaultFloatData;
+extern M2C_UNK gDefaultDataSet;
+extern u16 gSceneStateFlags;
+extern M2C_UNK *gCurrentSceneDataPtr;
+extern s32 gCurrentDataSet;
+extern M2C_UNK *gSavedSceneDataPtr;
 
 void func_800CF6EC(void) {
     u16 temp_a0;
 
-    temp_a0 = D_800E5450;
-    D_800E5450 = temp_a0 | 0xE;
-    if (D_80176334 == &D_800E48C8) {
-        D_800E5450 = temp_a0 | 0x6E;
-        D_800E5464 = &D_800DD2B4;
+    temp_a0 = gSceneStateFlags;
+    gSceneStateFlags = temp_a0 | 0xE;
+    if (gCurrentDataSet == &gDefaultDataSet) {
+        gSceneStateFlags = temp_a0 | 0x6E;
+        gCurrentSceneDataPtr = &gSceneDefaultFloatData;
         return;
     }
-    D_800E5450 = temp_a0 | 0x2E;
-    D_800E5464 = D_80177778;
+    gSceneStateFlags = temp_a0 | 0x2E;
+    gCurrentSceneDataPtr = gSavedSceneDataPtr;
 }

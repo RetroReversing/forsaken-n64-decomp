@@ -28,7 +28,7 @@ s32 func_8000DAB0();
 s32 osSendMesg();
 extern char D_80000824[];
 extern char D_80002F40[];
-extern char D_80003010[];
+extern char sRspUcodeDataStart[];
 extern char D_80005430[];
 extern char D_800230F0[];
 extern char D_800233E4[];
@@ -37,7 +37,7 @@ extern s32 D_800233F0;
 extern u8 D_800233F4;
 extern u32 D_8002340C;
 extern u16 D_8002340E;
-extern s32 *D_800236B4;
+extern s32 *pfsErrorMsg;
 extern char D_80046568[];
 extern char D_80047D30[];
 extern char D_80047DB0[];
@@ -123,14 +123,14 @@ void func_800070D0(void) {
     func_80007B54();
     func_80007494();
     if (sp10 == 0) {
-        D_800236B4 = D_80000824;
+        pfsErrorMsg = D_80000824;
         *(s32 *)sp10 = -1;
     } else {
         D_800233F4 = 1;
     }
     temp_a0_2 = (D_800233F0 << 6) + D_80047D30;
     (((Rec_func_800070D0_temp_a0_2 *) temp_a0_2)->m0) = 2;
-    (((Rec_func_800070D0_temp_a0_2 *) temp_a0_2)->mC) = (s32) (D_80003010 - (s32) &D_80002F40);
+    (((Rec_func_800070D0_temp_a0_2 *) temp_a0_2)->mC) = (s32) (sRspUcodeDataStart - (s32) &D_80002F40);
     (((Rec_func_800070D0_temp_a0_2 *) temp_a0_2)->m10) = D_80005430;
     (((Rec_func_800070D0_temp_a0_2 *) temp_a0_2)->m8) = D_80002F40;
     (((Rec_func_800070D0_temp_a0_2 *) temp_a0_2)->m18) = D_800230F0;

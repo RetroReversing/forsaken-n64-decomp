@@ -21,3 +21,17 @@ typedef int s32_bool;
 #define TRUE 1
 #define FALSE 0
 #define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))
+
+typedef struct {
+    f32 x;
+    f32 y;
+    f32 z;
+} Vec3f;
+
+/* Power-basis coefficients of a cubic curve: origin + linear*t + quadratic*t^2 + cubic*t^3. */
+typedef struct {
+    Vec3f linear;
+    Vec3f quadratic;
+    Vec3f cubic;
+    Vec3f origin;
+} BezierCoeffs;

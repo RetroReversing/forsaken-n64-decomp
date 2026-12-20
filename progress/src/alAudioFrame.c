@@ -3275,7 +3275,7 @@ typedef struct {
     ALSynth     drvr;
 } ALGlobals;
 
-extern ALGlobals *D_80028AB0;
+extern ALGlobals *alSynth;
 
 void    alInit(ALGlobals *glob, ALSynConfig *c);
 void    alClose(ALGlobals *glob);
@@ -4238,87 +4238,53 @@ static s32 __nextSampleTime(ALSynth *drvr, ALPlayer **client);
 
 
 
-Acmd *alAudioFrame(Acmd *cmdList, s32 *cmdLen, s16 *outBuf, s32 outLen)
+/* Builds the audio RSP command list for one frame: advances the synth clock, runs the player callbacks, then emits output-filter commands until outLen samples are written. */ Acmd *alAudioFrame(Acmd *cmdList, s32 *cmdLen, s16 *outBuf, s32 outLen)
 {
     ALPlayer    *client;
     ALFilter    *output;
-    ALSynth     *drvr = &D_80028AB0->drvr;
-    s16         tmp = 0;         
+    ALSynth     *drvr = &alSynth->drvr;
+    s16         tmp = 0;
     Acmd        *cmdlEnd = cmdList;
     Acmd        *cmdPtr;
     s32         nOut;
     s16         *lOutBuf = outBuf;
 
-
-
     if (drvr->head == 0) {
-	*cmdLen = 0;
-        return cmdList;          
+        *cmdLen = 0;
+        return cmdList;
     }
-
-     
-
-
-
-
-
-
-
-
-     
-
-
-
-
-
-
-
-
 
     for (drvr->paramSamples = __nextSampleTime(drvr, &client);
-	 drvr->paramSamples - drvr->curSamples < outLen;
-	 drvr->paramSamples = __nextSampleTime(drvr, &client))
+         drvr->paramSamples - drvr->curSamples < outLen;
+         drvr->paramSamples = __nextSampleTime(drvr, &client))
     {
-	drvr->paramSamples &= ~0xf;
-	client->samplesLeft += _timeToSamplesNoRound(drvr, (*client->handler)(client));
+        drvr->paramSamples &= ~0xf;
+        client->samplesLeft += _timeToSamplesNoRound(drvr, (*client->handler)(client));
     }
-
-     
-
-
-
 
     drvr->paramSamples &= ~0xf;
 
-
-
-
-     
-
-
-    while (outLen > 0){
-        nOut = (( drvr->maxOutSamples ) < (  outLen ) ? ( drvr->maxOutSamples ) : (  outLen )) ;
-
-         
-
-
+    while (outLen > 0) {
+        nOut = (drvr->maxOutSamples < outLen) ? drvr->maxOutSamples : outLen;
 
         cmdPtr = cmdlEnd;
-        {	Acmd *_a = (Acmd *) cmdPtr++ ;	_a->words.w0 = ((unsigned int) (((unsigned int)( 7  ) & ((0x01 << (  8 )) - 1)) << (  24 ))) ;	_a->words.w1 = ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  24 )) - 1)) << (  0 ))) ;	} ;
+        {
+            Acmd *_a = (Acmd *) cmdPtr++;
+            _a->words.w0 = ((unsigned int) (((unsigned int)(7) & ((0x01 << (8)) - 1)) << (24)));
+            _a->words.w1 = ((unsigned int) (((unsigned int)(0) & ((0x01 << (8)) - 1)) << (24)))
+                         | ((unsigned int) (((unsigned int)(0) & ((0x01 << (24)) - 1)) << (0)));
+        }
         output = drvr->outputFilter;
         (*output->setParam)(output, AL_FILTER_SET_DRAM, lOutBuf);
-        cmdlEnd = (*output->handler)(output, &tmp, nOut, drvr->curSamples,
-                                     cmdPtr);
+        cmdlEnd = (*output->handler)(output, &tmp, nOut, drvr->curSamples, cmdPtr);
 
         outLen -= nOut;
-        lOutBuf += nOut<<1;      
+        lOutBuf += nOut << 1;
         drvr->curSamples += nOut;
-
     }
     *cmdLen = (s32) (cmdlEnd - cmdList);
 
-    _collectPVoices(drvr);  
-
+    _collectPVoices(drvr);
 
     return cmdlEnd;
 }

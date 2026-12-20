@@ -19,7 +19,7 @@ extern s32 D_80023408;
 extern char D_800008A8[];
 extern char D_80046730[];
 extern char D_80046A70[];
-extern void *D_800236B4;
+extern void *pfsErrorMsg;
 
 s32 osVirtualToPhysical(void *);
 void alLink(void *, void *);
@@ -77,7 +77,7 @@ s32 func_80007FA4(s32 arg0, s32 arg1) {
     __repair_end_1 = arg0;
     __repair_end_1 &= 1;
     if (D_80023404 >= 0xC8) {
-        D_800236B4 = D_800008A8;
+        pfsErrorMsg = D_800008A8;
         *(s32 *)NULL = -1;
     }
     arg0 -= __repair_end_1;
@@ -87,7 +87,7 @@ s32 func_80007FA4(s32 arg0, s32 arg1) {
     osPiStartDma(D_80046A70 + D_80023404 * 0x18, 0, 0, arg0, s0->phys, 0x200, D_80046730);
     D_80023404 += 1;
     if (D_80023404 >= 0xC8) {
-        D_800236B4 = D_800008A8;
+        pfsErrorMsg = D_800008A8;
         *(s32 *)NULL = -1;
     }
     return osVirtualToPhysical(s1_1) + __repair_end_1;

@@ -1,4 +1,4 @@
-/* identical to func_8001D970 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to rumblePakReadState in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alInit in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80004AB0 in Donald Duck Goin' Qu (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alInit in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
@@ -22,11 +22,11 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK alSynNew();                            /* extern */
-extern s32 D_80028AB0;
+extern s32 alSynth;
 
 void alInit(s32 arg0) {
-    if (D_80028AB0 == 0) {
-        D_80028AB0 = arg0;
+    if (alSynth == 0) {
+        alSynth = arg0;
         alSynNew();
     }
 }

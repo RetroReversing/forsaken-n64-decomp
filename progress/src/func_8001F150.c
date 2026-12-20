@@ -23,14 +23,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8000E530();                                /* extern */
-M2C_UNK func_8000E550(s32);                         /* extern */
+s32 __osDisableInt();                                /* extern */
+M2C_UNK __osRestoreInt(s32);                         /* extern */
 extern s32 D_80028A70;
 
 void func_8001F150(s32 arg0) {
     s32 temp_v0;
 
-    temp_v0 = func_8000E530();
+    temp_v0 = __osDisableInt();
     D_80028A70 |= arg0;
-    func_8000E550(temp_v0);
+    __osRestoreInt(temp_v0);
 }

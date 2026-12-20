@@ -1,7 +1,7 @@
 extern s32 D_800220B4;
-extern u8 D_800E4728[];
+extern u8 gSelectionMenuLayout[];
 extern u8 D_800E3650[];
-extern u8 D_800E4650[];
+extern u8 gControllerPakMenuStrings[];
 extern u8 D_800E56C0[];
 extern s32 D_800E4B84[];
 extern s32 D_800E4B98[];
@@ -17,19 +17,19 @@ extern s16 D_800E4BCA;
 extern s16 D_800E4BCC;
 extern s16 D_800E4BCE;
 extern u8 D_800E53A0[];
-extern u16 D_800E5450;
-extern s16 D_800E5454;
-extern s16 D_800E5456;
-extern u8 *D_800E545C;
+extern u16 gSceneStateFlags;
+extern s16 gActiveSlotIndex;
+extern s16 gFadeProgress;
+extern u8 *gCurrentMenuPtr;
 extern s32 D_800E5A40;
-extern s32 D_800E5A48;
-extern s32 D_800E5A4C;
+extern s32 gStorageFreeSpace;
+extern s32 gSaveFileSizeTotal;
 extern s32 D_800E5624;
 extern s32 D_800E5628;
-extern s32 D_80176324;
-extern s32 D_8017632C;
+extern s32 gMenuMode;
+extern s32 gMenuRowBase;
 extern u16 D_80176332;
-extern f32 func_8000C280(f32);
+extern f32 cosf(f32);
 extern void func_800C82EC(s16, s16, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 typedef struct
@@ -55,12 +55,12 @@ s32 __cmp_global_0;
 
     i = 0;
     do {
-        e = i + D_8017632C;
+        e = i + gMenuRowBase;
         ent = D_800E56C0 + e * 0x38;
         do { do { if (ent[0x36] != 0) {
-            cell = (s16 *)((D_800E4650 + 0xd8) + ((i + 3) * 52));
+            cell = (s16 *)((gControllerPakMenuStrings + 0xd8) + ((i + 3) * 52));
             sprintf(*(char **)((u8 *)cell + D_800220B4 * 4 + 4), "%d - EMPTY", e + 1, ent);
-            if (!(D_80176324 != 2 && D_800E5A48 != 0)) {
+            if (!(gMenuMode != 2 && gStorageFreeSpace != 0)) {
                 *cell = 1;
             } else {
                 *cell = 0;
@@ -79,41 +79,41 @@ s32 __cmp_global_0;
         i += 1;
     } while (i < 5);
 
-    do { a = D_800E5A48;
-    sprintf(*(char **)(D_800E4650 + D_800220B4 * 4 + 0x24), "%s : %d", D_800E4B84[D_800220B4], a / 0x100); } while (0);
-    __repair_a_1 = D_800E5A4C;
-    sprintf(*(char **)(D_800E4650 + D_800220B4 * 4 + 0x48), "%s : %d", D_800E4B98[D_800220B4], __repair_a_1 / 0x100);
-    sprintf(*(char **)(D_800E4650 + D_800220B4 * 4 + 0x6C), "%s : 1", D_800E4BAC[D_800220B4]);
-    sprintf(*(char **)(D_800E4650 + (D_800220B4 + (D_800220B4 * 3)) + 0x90), "%s : %d", *(s32 *)(((D_800E3650 + 0x1000) + 0x50c) + D_800220B4 * 4), 0x10 - D_800E5A40);
-    sprintf(*(char **)(D_800E4650 + D_800220B4 * 4 + 0xB4), "%s : %d", D_800E4B70[D_800220B4], D_800E5A40);
+    do { a = gStorageFreeSpace;
+    sprintf(*(char **)(gControllerPakMenuStrings + D_800220B4 * 4 + 0x24), "%s : %d", D_800E4B84[D_800220B4], a / 0x100); } while (0);
+    __repair_a_1 = gSaveFileSizeTotal;
+    sprintf(*(char **)(gControllerPakMenuStrings + D_800220B4 * 4 + 0x48), "%s : %d", D_800E4B98[D_800220B4], __repair_a_1 / 0x100);
+    sprintf(*(char **)(gControllerPakMenuStrings + D_800220B4 * 4 + 0x6C), "%s : 1", D_800E4BAC[D_800220B4]);
+    sprintf(*(char **)(gControllerPakMenuStrings + (D_800220B4 + (D_800220B4 * 3)) + 0x90), "%s : %d", *(s32 *)(((D_800E3650 + 0x1000) + 0x50c) + D_800220B4 * 4), 0x10 - D_800E5A40);
+    sprintf(*(char **)(gControllerPakMenuStrings + D_800220B4 * 4 + 0xB4), "%s : %d", D_800E4B70[D_800220B4], D_800E5A40);
 
-    temp = D_800E4650 + 0xCC;
+    temp = gControllerPakMenuStrings + 0xCC;
     *(s32 *)(temp + 0xd8) = 3;
-    *(s32 *)((D_800E4650 + 0xd8) + 0x19C) = 7;
-    *(u16 *)((D_800E4650 + 0xd8) + 0x9C) |= 0x80;
+    *(s32 *)((gControllerPakMenuStrings + 0xd8) + 0x19C) = 7;
+    *(u16 *)((gControllerPakMenuStrings + 0xd8) + 0x9C) |= 0x80;
     __repair_operand = D_800E4BC4;
     t = D_800E4BC0 + __repair_operand;
-    *(u16 *)((D_800E4650 + 0xd8) + 0x16C) |= 0x40;
+    *(u16 *)((gControllerPakMenuStrings + 0xd8) + 0x16C) |= 0x40;
     D_800E4BC0 = t;
     (void)&fv;
-    fv = func_8000C280(t) * 64.0f;
+    fv = cosf(t) * 64.0f;
     if (!(2147483600.0f <= fv)) {
         v = (s32)fv & 0xFF;
     } else {
         v = (u32)((s32)(fv - 2147483600.0f) | 0x80000000);
     }
     v += 0xB4;
-    if ((__cmp_global_0 = D_800E5456) < v) {
-        v = v - D_800E5456;
+    if ((__cmp_global_0 = gFadeProgress) < v) {
+        v = v - gFadeProgress;
     } else {
         v = 0;
     }
-    if (D_8017632C > 0) {
-        if ((__cmp_global_0 = D_800E5456) >= v) {
+    if (gMenuRowBase > 0) {
+        if ((__cmp_global_0 = gFadeProgress) >= v) {
             func_800C82EC(D_800E4BC8, D_800E4BCA, 0x20, 0x10, D_800E5628, 0, 3, 0xFF, 0xFF, 0xFF, 0, 0);
             v = 0;
         } else {
-            v -= D_800E5456;
+            v -= gFadeProgress;
             {
             s32 loopConst = 0xFF;
             do { {
@@ -125,23 +125,23 @@ s32 __cmp_global_0;
             }
         }
     }
-    if ((D_8017632C + 5) < 0x10) {
-        func_800C82EC(D_800E4BCC, D_800E4BCE, 0x20, 0x10, D_800E5624, 0, 3, 0xFF, 0xFF, 0xFF, (__cmp_global_0 = D_800E5456) < v ? v & 0xFF : 0, 0);
+    if ((gMenuRowBase + 5) < 0x10) {
+        func_800C82EC(D_800E4BCC, D_800E4BCE, 0x20, 0x10, D_800E5624, 0, 3, 0xFF, 0xFF, 0xFF, (__cmp_global_0 = gFadeProgress) < v ? v & 0xFF : 0, 0);
     }
-    if (!(D_800E5450 & 8)) {
-        s16 *st = (s16 *)D_800E545C;
+    if (!(gSceneStateFlags & 8)) {
+        s16 *st = (s16 *)gCurrentMenuPtr;
         if (st[3] >= 3) {
             if (st[3] >= 6) {
-                if ((D_8017632C + 5) < 0x10) {
-                    D_8017632C += 1;
+                if ((gMenuRowBase + 5) < 0x10) {
+                    gMenuRowBase += 1;
                     st[3] = 5;
                 }
-            } else if (st[3] < 5 && D_8017632C > 0) {
-                D_8017632C -= 1;
+            } else if (st[3] < 5 && gMenuRowBase > 0) {
+                gMenuRowBase -= 1;
                 st[3] = 5;
             }
         }
-        if (((View_D_800E53A0 *) D_800E53A0)->m28[D_800E5454][0] & 0x4000) {
+        if (((View_D_800E53A0 *) D_800E53A0)->m28[gActiveSlotIndex][0] & 0x4000) {
             if (st[3] >= 3) {
                 st[3] = D_80176332;
                 return;

@@ -4179,14 +4179,14 @@ u8 __osContAddressCrc(u16 addr);
 u8 __osContDataCrc(u8 *data);
 s32 __osPfsGetStatus(OSMesgQueue *queue, int channel);
 
-extern u8 D_800B5D20;
+extern u8 contRamReadPending;
 extern OSTimer __osEepromTimer;
-extern OSMesg D_800B5CD8;
-extern OSMesgQueue D_800B5CC0;
+extern OSMesg contMesgBuf;
+extern OSMesgQueue contMesgQueue;
 extern OSPifRam __osEepPifRam;
-extern OSPifRam D_800B5CE0;
+extern OSPifRam contPifRam;
 extern OSPifRam __osPfsPifRam;
-extern u8 D_800B5CDC;
+extern u8 __osMaxControllers;
 
 //some version of this almost certainly existed since there's plenty of times where it's used right before a return 0
 #define ERRCK(fn) \
@@ -6955,13 +6955,13 @@ void func_80019B50(void);
 
 s32 __osContinitialized = 0;
 
-OSPifRam D_800B5CE0 ALIGNED(16);
-u8 D_800B5D20;
-u8 D_800B5CDC;
+OSPifRam contPifRam ALIGNED(16);
+u8 contRamReadPending;
+u8 __osMaxControllers;
 
 OSTimer __osEepromTimer;
-OSMesgQueue D_800B5CC0 ALIGNED(8);
-OSMesg D_800B5CD8;
+OSMesgQueue contMesgQueue ALIGNED(8);
+OSMesg contMesgBuf;
 
 s32 osContInit(OSMesgQueue* mq, u8* bitpattern, OSContStatus* data) ;
                  

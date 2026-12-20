@@ -638,36 +638,36 @@ extern OSPifRam D_800BF2F0;
 extern OSPifRam D_80156BF0;
 extern u8 D_800E81C8;
 
-s32 osPfsFindFile(OSPfs* pfs, u16 company_code, u32 game_code, u8* game_name, u8* ext_name, s32* file_no) {
-    s32 j;
-    int i;
-    __OSDir dir;
-    s32 ret = 0;
-    int fail;
+/* Scans the controller-pak directory for a file matching the company code, game code and optional game/ext names; stores its index in *file_no. */ s32 osPfsFindFile(OSPfs* pfs, u16 company_code, u32 game_code, u8* game_name, u8* ext_name, s32* file_no) {
+    s32 dirIndex;
+    int charIndex;
+    __OSDir dirEntry;
+    s32 result = 0;
+    int mismatch;
     if (__osCheckId(pfs) == 2) return 2;
-    for (j = 0; j < pfs->dir_size; j++) {
-        ret = __osContRamRead(pfs->queue, pfs->channel, pfs->dir_table + j, (u8*)&dir); if (ret != 0) return ret;
-        if ((dir.company_code == company_code) && dir.game_code == game_code) {
-            fail = 0;
+    for (dirIndex = 0; dirIndex < pfs->dir_size; dirIndex++) {
+        result = __osContRamRead(pfs->queue, pfs->channel, pfs->dir_table + dirIndex, (u8*)&dirEntry); if (result != 0) return result;
+        if ((dirEntry.company_code == company_code) && dirEntry.game_code == game_code) {
+            mismatch = 0;
             if (game_name != 0) {
-                for (i = 0; i < ((s32)(sizeof(dir.game_name) / sizeof(dir.game_name[0]))); i++) {
-                    if (dir.game_name[i] != game_name[i]) {
-                        fail = 1;
+                for (charIndex = 0; charIndex < ((s32)(sizeof(dirEntry.game_name) / sizeof(dirEntry.game_name[0]))); charIndex++) {
+                    if (dirEntry.game_name[charIndex] != game_name[charIndex]) {
+                        mismatch = 1;
                         break;
                     }
                 }
             }
-            if (ext_name != 0 && !fail) {
-                for (i = 0; i < ((s32)(sizeof(dir.ext_name) / sizeof(dir.ext_name[0]))); i++) {
-                    if (dir.ext_name[i] != ext_name[i]) {
-                        fail = 1;
+            if (ext_name != 0 && !mismatch) {
+                for (charIndex = 0; charIndex < ((s32)(sizeof(dirEntry.ext_name) / sizeof(dirEntry.ext_name[0]))); charIndex++) {
+                    if (dirEntry.ext_name[charIndex] != ext_name[charIndex]) {
+                        mismatch = 1;
                         break;
                     }
                 }
             }
-            if (!fail) {
-                *file_no = j;
-                return ret;
+            if (!mismatch) {
+                *file_no = dirIndex;
+                return result;
             }
         }
     }

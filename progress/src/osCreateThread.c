@@ -16,8 +16,8 @@ typedef struct {u64 at,v0,v1,a0,a1,a2,a3,t0,t1,t2,t3,t4,t5,t6,t7,s0,s1,s2,s3,s4,
 typedef struct OSThread {struct OSThread *next;s32 priority;struct OSThread **queue;struct OSThread *tlnext;u16 state,flags;s32 id,fp;void *prof;OSThreadContext context;} OSThread;
 extern char func_8000E3A4[];
 extern OSThread *D_80028A8C;
-u32 func_8000E530(void);
-void func_8000E550(u32);
+u32 __osDisableInt(void);
+void __osRestoreInt(u32);
 
 /* Initialises a thread control block with its id, priority, entry point, argument
  * and stack pointer, sets the initial CPU context (status, RCP and FPU control
@@ -40,8 +40,8 @@ void osCreateThread(OSThread *thread, s32 id, void (*entry)(void*), void *arg, v
   thread->fp = 0;
   thread->state = 1;
   thread->flags = 0;
-  mask = func_8000E530();
+  mask = __osDisableInt();
   thread->tlnext = D_80028A8C;
   D_80028A8C = thread;
-  func_8000E550(mask);
+  __osRestoreInt(mask);
 }

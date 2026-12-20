@@ -2,7 +2,7 @@ extern u32 D_80000880;
 extern f32 D_800008A0;
 extern s16 D_800233B2;
 extern f32 D_800233F8;
-extern void *D_800236B4;
+extern void *pfsErrorMsg;
 extern u32 D_80047DE0;
 extern u32 D_80047E40;
 extern s32 D_8012DCC0;
@@ -33,7 +33,7 @@ void func_800078BC(u32 arg0, void *arg1, void *arg2, void (*arg3)(), f32 arg4) {
     temp_fs0 = D_800233F8 * arg4;
     if (flag == 0) {
         if (arg0 >= 0x87U) {
-            D_800236B4 = &D_80000880;
+            pfsErrorMsg = &D_80000880;
             *(s32 *)(s32)D_800233B2 = -1;
         }
         if (D_8012DCC0 != 0) {

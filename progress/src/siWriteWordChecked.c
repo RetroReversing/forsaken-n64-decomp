@@ -10,12 +10,12 @@
 /* identical to siWriteWordChecked in All Star Baseball 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to siWriteWordChecked in Shadowman (local match library) (matched), with its names changed by decompdecomp */
 /* identical to siWriteWordChecked in PENNY RACERS (matched), with its names changed by decompdecomp */
-void func_80011B50(char *, char *, s32);
+void alAssert(char *, char *, s32);
 s32 func_80019960(void);
 
 s32 siWriteWordChecked(s32 arg0, s32 arg1) {
     if (arg0 & 3) {
-        func_80011B50("EX", "sirawwrite.c", 0x34);
+        alAssert("EX", "sirawwrite.c", 0x34);
     }
     if (func_80019960() != 0) {
         return -1;

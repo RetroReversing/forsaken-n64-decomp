@@ -24,7 +24,7 @@ extern char D_800B9EDC[];
 extern char D_800B9EF8[];
 extern f32 D_800B9F18;
 extern char D_800DD950[];
-extern char D_800DDA04[];
+extern char gMatchResultsMenuRecord[];
 
 void func_800CDB70(void) {
     s32 sp18;
@@ -97,7 +97,7 @@ void func_800CDB70(void) {
             } while ((D_8004010E + D_80040178) >= var_s4);
         }
     }
-    p = (u16 *)D_800DDA04; } }
+    p = (u16 *)gMatchResultsMenuRecord; } }
     add_3 = 3;
     p[7] = (u16) (p[7] - add_3 + ((u16) D_8004010E + (u16) D_80040178));
 }

@@ -1,15 +1,15 @@
 /* identical to func_800207A0 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001F6B0 in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001F6B0 in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001F6B0 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
+/* identical to osJamMesg in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
+/* identical to osJamMesg in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to osJamMesg in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8000D1D0 in Donald Duck Goin' Qu (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001F6B0 in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
+/* identical to osJamMesg in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80042030 in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001F6B0 in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001F6B0 in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001F6B0 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001F6B0 in TWINE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001F6B0 in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
+/* identical to osJamMesg in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
+/* identical to osJamMesg in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
+/* identical to osJamMesg in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
+/* identical to osJamMesg in TWINE (local match library) (matched), with its names changed by decompdecomp */
+/* identical to osJamMesg in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 typedef void *OSMesg;
 typedef s32 OSPri;
 
@@ -30,10 +30,10 @@ typedef struct OSMesgQueue_s {
     OSMesg *msg;
 } OSMesgQueue;
 
-extern OSThread *D_80028A90;
-extern u32 func_8000E530(void);
-extern void func_8000E550(u32);
-extern void func_8000E244(OSThread **);
+extern OSThread *__osRunningThread;
+extern u32 __osDisableInt(void);
+extern void __osRestoreInt(u32);
+extern void __osEnqueueAndYield(OSThread **);
 extern OSThread *__osPopThread(OSThread **);
 extern void osStartThread(OSThread *);
 
@@ -41,14 +41,14 @@ extern void osStartThread(OSThread *);
 /* Sends a message to the front of a message queue, blocking (flag 1) or failing (-1) when full, and wakes the first waiting receiver. */ s32 osJamMesg(OSMesgQueue *mq, OSMesg msg, s32 flag) {
     register u32 savedInterruptMask;
 
-    savedInterruptMask = func_8000E530();
+    savedInterruptMask = __osDisableInt();
 
     while (mq->validCount >= mq->msgCount) {
         if (flag == 1) {
-            D_80028A90->state = (1 << 3);
-            func_8000E244(&mq->fullqueue);
+            __osRunningThread->state = (1 << 3);
+            __osEnqueueAndYield(&mq->fullqueue);
         } else {
-            func_8000E550(savedInterruptMask);
+            __osRestoreInt(savedInterruptMask);
             return -1;
         }
     }
@@ -61,6 +61,6 @@ extern void osStartThread(OSThread *);
         osStartThread(__osPopThread(&mq->mtqueue));
     }
 
-    func_8000E550(savedInterruptMask);
+    __osRestoreInt(savedInterruptMask);
     return 0;
 }

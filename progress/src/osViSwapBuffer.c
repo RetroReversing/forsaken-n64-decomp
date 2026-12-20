@@ -25,15 +25,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8000E530();                                /* extern */
-M2C_UNK func_8000E550(s32);                         /* extern */
-extern void *D_80028DE4;
+s32 __osDisableInt();                                /* extern */
+M2C_UNK __osRestoreInt(s32);                         /* extern */
+extern void *__osViCurr;
 
 /* Points the current VI context at a new framebuffer and sets flag 0x10 in its control word, with interrupts masked meanwhile. */ void osViSwapBuffer(s32 framebuffer) {
     s32 int_state;
 
-    int_state = func_8000E530();
-    M2C_FIELD(D_80028DE4, s32 *, 4) = framebuffer;
-    M2C_FIELD(D_80028DE4, u16 *, 0) = (u16) (M2C_FIELD(D_80028DE4, u16 *, 0) | 0x10);
-    func_8000E550(int_state);
+    int_state = __osDisableInt();
+    M2C_FIELD(__osViCurr, s32 *, 4) = framebuffer;
+    M2C_FIELD(__osViCurr, u16 *, 0) = (u16) (M2C_FIELD(__osViCurr, u16 *, 0) | 0x10);
+    __osRestoreInt(int_state);
 }

@@ -4,11 +4,11 @@
 /* identical to osDestroyThread in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osDestroyThread in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 s32 func_8000E3A4();
-s32 func_8000E530();
-s32 func_8000E550();
+s32 __osDisableInt();
+s32 __osRestoreInt();
 s32 __osDequeueThread();
 extern void *D_80028A8C;
-extern void *D_80028A90;
+extern void *__osRunningThread;
 
 typedef struct OSThread
 {
@@ -30,10 +30,10 @@ void osDestroyThread(void *thread)
   OSThread *walk;
 
   cur = thread;
-  savedIntLevel = func_8000E530();
+  savedIntLevel = __osDisableInt();
   if (thread == NULL)
   {
-    cur = D_80028A90;
+    cur = __osRunningThread;
   }
   else if (((OSThread *)cur)->state != 1)
   {
@@ -66,9 +66,9 @@ walk:
     while (walk != NULL);
   }
 done:
-  if (cur == D_80028A90)
+  if (cur == __osRunningThread)
   {
     func_8000E3A4();
   }
-  func_8000E550(savedIntLevel);
+  __osRestoreInt(savedIntLevel);
 }

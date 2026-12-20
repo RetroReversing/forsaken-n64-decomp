@@ -7,7 +7,7 @@ typedef struct Node {
 } Node;
 
 void func_800C4F34(void *arg0);
-extern Node *D_800E5380;
+extern Node *gMemBlockListHead;
 
 void func_800C4D18(void) {
     Node *arr[64];
@@ -18,8 +18,8 @@ void func_800C4D18(void) {
     s16 j;
   s32 n_copy;
 
-    if (D_800E5380 != NULL) {
-        p = D_800E5380;
+    if (gMemBlockListHead != NULL) {
+        p = gMemBlockListHead;
         do {
             if (p->size == 0) {
                 func_800C4F34(p);
@@ -27,7 +27,7 @@ void func_800C4D18(void) {
             p = p->next;
         } while (p != NULL);
 
-        p = D_800E5380;
+        p = gMemBlockListHead;
         do { n = 0; } while (0);
         if (p != NULL) {
             do {

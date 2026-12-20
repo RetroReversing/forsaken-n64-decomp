@@ -6,16 +6,16 @@ extern s32 D_8000030C;
 extern f32 D_800BA52C;
 extern f32 D_800BA530;
 extern char D_800DCECC[];
-extern char D_800DDCE4[];
+extern char gFallbackMenuRecord[];
 extern char D_800DDD18[];
-extern s16 D_800DDD20;
-extern s16 D_800DDD22;
-extern s32 D_800DDD24;
-extern f32 D_800E4CF4;
+extern s16 gMenuTransitionStep;
+extern s16 gMenuTransitionTargetStep;
+extern s32 gMenuTransitionTimer;
+extern f32 gTimerDecrementPerFrame;
 extern s32 D_800E53C8;
-extern u16 D_800E5450;
-extern s32 *D_800E5460;
-extern char D_800E5620[];
+extern u16 gSceneStateFlags;
+extern s32 *gActiveDataPtr;
+extern char gFadeOverlayParam[];
 
 void func_800CE484(void) {
 char *__repair_addr;
@@ -23,35 +23,35 @@ char *__repair_addr;
     s32 temp_a0;
     u16 upd1;
 
-    if (!(D_800E5450 & 8)) {
+    if (!(gSceneStateFlags & 8)) {
   f32 *temp;
-        temp = (f32 *)&D_800DDD24;
-        if (D_800E4CF4 < (f32) (*temp)) {
-            if ((D_8000030C != 1) || !(D_800E53C8 & 0x1000) || (D_800DDD20 == 0)) {
-                (*(f32 *)&D_800DDD24) = (s32) ((f32) (*(f32 *)&D_800DDD24) - D_800E4CF4);
+        temp = (f32 *)&gMenuTransitionTimer;
+        if (gTimerDecrementPerFrame < (f32) (*temp)) {
+            if ((D_8000030C != 1) || !(D_800E53C8 & 0x1000) || (gMenuTransitionStep == 0)) {
+                (*(f32 *)&gMenuTransitionTimer) = (s32) ((f32) (*(f32 *)&gMenuTransitionTimer) - gTimerDecrementPerFrame);
             } else {
                 goto block_7;
             }
         } else {
 block_7:
-            (*(f32 *)&D_800DDD24) = 0;
-            do {            if (D_800DDD22 == (D_800DDD20 + 1)) {
-                if ((D_800DDD20 + 1) == 1) {
-                    do { func_800CB1D8((D_800DDD20 + 1), &D_800E5450); } while (0);
+            (*(f32 *)&gMenuTransitionTimer) = 0;
+            do {            if (gMenuTransitionTargetStep == (gMenuTransitionStep + 1)) {
+                if ((gMenuTransitionStep + 1) == 1) {
+                    do { func_800CB1D8((gMenuTransitionStep + 1), &gSceneStateFlags); } while (0);
                 } else {
                     do { func_8000778C(0.9f);
-                    D_800E5460 = D_800DCECC; } while (0);
-                    upd1 = D_800E5450;
-                    D_800E5450 = upd1 | 0xA;
+                    gActiveDataPtr = D_800DCECC; } while (0);
+                    upd1 = gSceneStateFlags;
+                    gSceneStateFlags = upd1 | 0xA;
                 }
             } else {
-                D_800E5460 = D_800DDCE4;
-                upd1 = D_800E5450;
-                D_800E5450 = upd1 | 0xA;
+                gActiveDataPtr = gFallbackMenuRecord;
+                upd1 = gSceneStateFlags;
+                gSceneStateFlags = upd1 | 0xA;
             } } while (0);
         }
     }
-__repair_addr = (char *)((*(s32 *)(((*(s16 *)((char *)D_800DDD18 + 0x8)) * 2) + D_800DDD18) * 4) + D_800E5620);
+__repair_addr = (char *)((*(s32 *)(((*(s16 *)((char *)D_800DDD18 + 0x8)) * 2) + D_800DDD18) * 4) + gFadeOverlayParam);
 
     func_800C67BC(0, 0, 320.0f, 240.0f, 1.0f, *(s32 *)(__repair_addr), 0x140, 0xF0, 0, 2, 0xFF, 0xFF, 0xFF, 0xFF);
 }

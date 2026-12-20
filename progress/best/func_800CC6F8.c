@@ -4,10 +4,10 @@ extern s32 D_8002209C;
 extern u8 D_800220A9;
 extern s16 D_80040158;
 extern s16 D_8004015A;
-extern u8 D_800DC6E8[];
+extern u8 gMenuItemStateTable[];
 extern u8 D_800DD484[];
-extern s32 D_800E2FB8;
-extern s32 *D_800E5460;
+extern s32 gMenuScreenDesc;
+extern s32 *gActiveDataPtr;
 extern s32 D_800E54C0[];
 
 void func_800CC6F8(void) {
@@ -23,13 +23,13 @@ void func_800CC6F8(void) {
         i++;
     } while (i < 0x1E);
     D_8004015A_value = D_8004015A;
-    temp = D_800DC6E8 + D_80040158 * 2;
+    temp = gMenuItemStateTable + D_80040158 * 2;
     p = temp + D_8004015A_value * 6;
     D_800220A9 = p[1];
     do { do { mode = D_80022098; } while (0); } while (0);
     if (mode == 0x1D) {
         do { D_80022098 = 5;
-        D_800E5460 = &D_800E2FB8; } while (0);
+        gActiveDataPtr = &gMenuScreenDesc; } while (0);
         D_8002209C &= ~0x2000;
     }
 }

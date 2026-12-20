@@ -1779,7 +1779,7 @@ void func_8005ED30(ALLowPass *lp)
  lp->fcvec.fccoef[i] = (s16)(fcoef * 16384);
     }
 }
-void alFxNew(ALFx *r, ALSynConfig *c, ALHeap *hp)
+/* Initialises an FX (delay/reverb) filter from a parameter table: sets up its handler, allocates delay sections, resamplers and lowpass filters. */ void alFxNew(ALFx *r, ALSynConfig *c, ALHeap *hp)
 {
     u16 i, j, k;
     s32 *param = 0;

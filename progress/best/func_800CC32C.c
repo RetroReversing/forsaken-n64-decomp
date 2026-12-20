@@ -1,4 +1,4 @@
-extern s32 D_800DD354[];
+extern s32 gMissionBriefingTextSlots[];
 s32 sprintf();
 s32 func_800C6044();
 extern u16 D_80022098;
@@ -7,24 +7,24 @@ extern s32 D_800220B4;
 extern u8 D_800400F0[];
 extern s16 D_80040158;
 extern s16 D_8004015A;
-extern char D_800B9470[];
-extern char D_800B9480[];
-extern char D_800B9490[];
-extern char D_800B949C[];
-extern char D_800B94AC[];
-extern char D_800B94B8[];
-extern char D_800B94C4[];
+extern char gMissionTitleFmt[];
+extern char gMissionTitleFmtAlt[];
+extern char gMissionTitleFmtSpanish[];
+extern char gMissionTitleFmtItalian[];
+extern char gStatusLineFmt[];
+extern char gStatusLineFmtFrench[];
+extern char gStatusLineFmtSpanish[];
 extern char D_800DC724[];
-extern f32 D_800DD468;
-extern f32 D_800DD480;
+extern f32 gMenuCarouselAngle;
+extern f32 gMenuAnglePerSlot;
 extern u8 D_800DD484[];
 extern char D_800DD4A4[];
-extern char D_800DD4C4[];
+extern char gMenuCellFadeLevels[];
 typedef struct { s32 f0; u8 pad[4]; } Slot_800E54C0;
 extern Slot_800E54C0 D_800E54C0[];
 
-extern u32 D_800DC410[][5];
-extern u32 D_800DD318[][5];
+extern u32 gMissionNameTable[][5];
+extern u32 gMissionStatusStrTable[][5];
 
 void func_800CC32C(void) {
   char *__base_D_800DC724;
@@ -35,7 +35,7 @@ void func_800CC32C(void) {
   char *q;
   char *temp;
   t = 0;
-  q = D_800DD4C4;
+  q = gMenuCellFadeLevels;
   p = D_800DD4A4;
   for (; t < 10; t++)
   {
@@ -58,16 +58,16 @@ void func_800CC32C(void) {
     func_800C6044(D_800E54C0[D_800DD484[i]].f0, 1, D_800DD4A4);
   }
   func_800C6044(D_800E54C0[D_800DD484[(s16)D_80022098]].f0, 0);
-  sprintf(D_800DD354[0], D_800B9470, D_800DC410[(s16)D_80022098][D_800220B4]);
-  sprintf(D_800DD354[1], D_800B9470, D_800DC410[(s16)D_80022098][D_800220B4]);
-  sprintf(D_800DD354[2], (D_800B9470 + 0x10), D_800DC410[(s16)D_80022098][D_800220B4]);
-  sprintf(D_800DD354[3], (D_800B9470 + 0x20), D_800DC410[(s16)D_80022098][D_800220B4]);
-  sprintf(D_800DD354[4], D_800B949C, D_800DC410[(s16)D_80022098][D_800220B4]);
-  sprintf(D_800DD354[9], D_800B94AC, D_800DD318[D_800400F0[(s16)D_80022098]][D_800220B4]);
-  sprintf(D_800DD354[10], D_800B94B8, D_800DD318[D_800400F0[(s16)D_80022098]][D_800220B4]);
-  sprintf(D_800DD354[11], D_800B94AC, D_800DD318[D_800400F0[(s16)D_80022098]][D_800220B4]);
-  sprintf(D_800DD354[12], D_800B94C4, D_800DD318[D_800400F0[(s16)D_80022098]][D_800220B4]);
-  sprintf(D_800DD354[13], D_800B94AC, D_800DD318[D_800400F0[(s16)D_80022098]][D_800220B4]);
-  D_800DD468 = D_800DD480 * (f32)D_8004015A;
+  sprintf(gMissionBriefingTextSlots[0], gMissionTitleFmt, gMissionNameTable[(s16)D_80022098][D_800220B4]);
+  sprintf(gMissionBriefingTextSlots[1], gMissionTitleFmt, gMissionNameTable[(s16)D_80022098][D_800220B4]);
+  sprintf(gMissionBriefingTextSlots[2], (gMissionTitleFmt + 0x10), gMissionNameTable[(s16)D_80022098][D_800220B4]);
+  sprintf(gMissionBriefingTextSlots[3], (gMissionTitleFmt + 0x20), gMissionNameTable[(s16)D_80022098][D_800220B4]);
+  sprintf(gMissionBriefingTextSlots[4], gMissionTitleFmtItalian, gMissionNameTable[(s16)D_80022098][D_800220B4]);
+  sprintf(gMissionBriefingTextSlots[9], gStatusLineFmt, gMissionStatusStrTable[D_800400F0[(s16)D_80022098]][D_800220B4]);
+  sprintf(gMissionBriefingTextSlots[10], gStatusLineFmtFrench, gMissionStatusStrTable[D_800400F0[(s16)D_80022098]][D_800220B4]);
+  sprintf(gMissionBriefingTextSlots[11], gStatusLineFmt, gMissionStatusStrTable[D_800400F0[(s16)D_80022098]][D_800220B4]);
+  sprintf(gMissionBriefingTextSlots[12], gStatusLineFmtSpanish, gMissionStatusStrTable[D_800400F0[(s16)D_80022098]][D_800220B4]);
+  sprintf(gMissionBriefingTextSlots[13], gStatusLineFmt, gMissionStatusStrTable[D_800400F0[(s16)D_80022098]][D_800220B4]);
+  gMenuCarouselAngle = gMenuAnglePerSlot * (f32)D_8004015A;
 }
 

@@ -1,70 +1,67 @@
-/* identical to __osPfsDeclearPage in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osPfsDeclearPage in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osPfsDeclearPage in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800A3760 in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osPfsDeclearPage in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osPfsDeclearPage in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osPfsDeclearPage in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800099D0 in Resident Evil II (local match library) (matched), with its names changed by decompdecomp */
 s32 __osClearPage(u8 *, s32, s32, u8);
 
-s32 __osPfsDeclearPage(u8 *arg0, u16 *arg1, s32 arg2, s32 *arg3, u8 arg4, s32 *arg5, s32 *arg6) {
-    u8 buf[0x20];
+/* Finds free pages in the bank's page table (value 3 = free) and chains up to
+ * `pagesNeeded` of them together, clearing each one. The search starts at page 1,
+ * or at the saved inode start page when `bank` is 0. *firstPage gets the first
+ * page found (-1 when none is free) and *lastPage the page that ends the chain. */
+s32 __osPfsDeclearPage(u8 *pfs, u16 *pageTable, s32 pagesNeeded, s32 *firstPage, u8 bank,
+                       s32 *pagesUsed, s32 *lastPage) {
+    u8 pageBuf[0x20];
     s32 ret;
-    s32 start;
+    s32 startPage;
     s32 i;
-    s32 prev;
+    s32 prevPage;
     s32 first;
-    s32 k;
+    s32 j;
 
     ret = 0;
-    start = 1;
-    if (arg4 == 0) {
-        start = *(s32 *)(arg0 + 0x60);
+    startPage = 1;
+    if (bank == 0) {
+        startPage = *(s32 *)(pfs + 0x60);
     }
-    i = start;
+    i = startPage;
     for (; i < 0x80; i++) {
-        if (arg1[i] == 3) {
+        if (pageTable[i] == 3) {
             break;
         }
     }
     if (i == 0x80) {
-        *arg3 = -1;
+        *firstPage = -1;
         return ret;
     }
-    for (k = 0x1F; k >= 0; k--) {
-        buf[k] = 0;
+    for (j = 0x1F; j >= 0; j--) {
+        pageBuf[j] = 0;
     }
-    *arg5 = 1;
-    prev = i;
-    first = prev;
-    i = prev + 1;
-    if (*arg5 < arg2 && i < 0x80) {
+    *pagesUsed = 1;
+    prevPage = i;
+    first = prevPage;
+    i = prevPage + 1;
+    if (*pagesUsed < pagesNeeded && i < 0x80) {
         do {
-            if (arg1[i] == 3) {
-                u8 *p = (u8 *)(arg1 + prev);
-                p[0] = arg4;
-                p[1] = i;
-                ret = __osClearPage(arg0, prev, (s32)buf, arg4 & 0xFF);
+            if (pageTable[i] == 3) {
+                u8 *link = (u8 *)(pageTable + prevPage);
+                link[0] = bank;
+                link[1] = i;
+                ret = __osClearPage(pfs, prevPage, (s32)pageBuf, bank & 0xFF);
                 if (ret != 0) {
                     return ret;
                 }
-                (*arg5)++;
-                prev = i;
+                (*pagesUsed)++;
+                prevPage = i;
             }
             i++;
-        } while (*arg5 < arg2 && i < 0x80);
+        } while (*pagesUsed < pagesNeeded && i < 0x80);
     }
-    *arg3 = first;
-    if (i == 0x80 && *arg5 < arg2) {
-        *arg6 = prev;
+    *firstPage = first;
+    if (i == 0x80 && *pagesUsed < pagesNeeded) {
+        *lastPage = prevPage;
         return ret;
     }
     {
-        u16 *q = arg1 + prev;
-        *q = 1;
+        u16 *entry = pageTable + prevPage;
+        *entry = 1;
     }
-    ret = __osClearPage(arg0, prev, (s32)buf, arg4);
-    *arg6 = 0;
+    ret = __osClearPage(pfs, prevPage, (s32)pageBuf, bank);
+    *lastPage = 0;
     return ret;
 }

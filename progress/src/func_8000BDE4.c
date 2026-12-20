@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 
 s32 osRecvMesg(void *, void *, s32); /* matched callee */
 M2C_UNK osSendMesg(M2C_UNK *, s32 *, M2C_UNK);      /* extern */
-extern M2C_UNK D_8008E600;
-extern M2C_UNK D_8008E670;
+extern M2C_UNK pfsStates;
+extern M2C_UNK pfsReplyQueue;
 
 s32 func_8000BDE4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8) {
     s32 sp10[9];
@@ -40,8 +40,8 @@ for (;;)
         sp10[7] = arg7;
         sp10[8] = arg8;
         sp10[3] = arg3;
-        osSendMesg(&D_8008E600, sp10, 1);
-        osRecvMesg(&D_8008E670, &sp38, 1);
+        osSendMesg(&pfsStates, sp10, 1);
+        osRecvMesg(&pfsReplyQueue, &sp38, 1);
         var_s0 += 1;
         if (var_s0 >= 0xA) {
 

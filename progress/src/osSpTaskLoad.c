@@ -1,15 +1,3 @@
-/* identical to func_80020BF0 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8009C2B0 in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80006B50 in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8003E570 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80007AC0 in Donald Duck Goin' Qu (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80074660 in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80042520 in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80097DC0 in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8003B990 in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80032680 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
-/* identical to rspStartTask in TWINE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80039820 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 typedef struct RspTask {
     u32 type;
     u32 flags;
@@ -29,21 +17,24 @@ typedef struct RspTask {
     u32 yieldSize;
 } RspTask;
 
-extern RspTask D_800B4A10;
+extern RspTask rspTaskBuffer;
 
 void bcopy(void *, void *, s32);
 u32 osVirtualToPhysical(void *);
 void osWritebackDCache(void *, s32);
-void func_80018C40(s32);
+void __osSpSetStatus(s32);
 s32 __osSpSetPc(u32);
 s32 __osSpRawStartDma(s32, u32, void *, u32);
-s32 func_80018C20(void);
+s32 __osSpDeviceBusy(void);
 
-/* Copies the RSP task into the global work block, converts its pointers to physical addresses and boots the RSP. */ void osSpTaskLoad(RspTask *arg0) {
+/* Copies an RSP task into the work block, converts its pointers to physical
+ * addresses, and boots the RSP microcode. A yielded task (flags bit 0) is
+ * restarted from its saved yield data. */
+void osSpTaskLoad(RspTask *taskIn) {
     RspTask *task;
 
-    task = &D_800B4A10;
-    bcopy(arg0, task, 0x40);
+    task = &rspTaskBuffer;
+    bcopy(taskIn, task, 0x40);
     if (task->ucode) {
         task->ucode = osVirtualToPhysical((void *)task->ucode);
     }
@@ -68,19 +59,19 @@ s32 func_80018C20(void);
     if (task->flags & 1) {
         task->data = task->yield;
         task->dataSize = task->yieldSize;
-        arg0->flags &= ~1;
+        taskIn->flags &= ~1;
         if (task->flags & 4) {
-            task->ucode = *(u32 *)((arg0->yield + 0xBFC) | 0xA0000000);
+            task->ucode = *(u32 *)((taskIn->yield + 0xBFC) | 0xA0000000);
         }
     }
     osWritebackDCache(task, 0x40);
-    func_80018C40(0x2B00);
+    __osSpSetStatus(0x2B00);
     do {
     } while (__osSpSetPc(0x04001000) == -1);
     do {
     } while (__osSpRawStartDma(1, 0x04000FC0, task, 0x40) == -1);
     do {
-    } while (func_80018C20() != 0);
+    } while (__osSpDeviceBusy() != 0);
     do {
     } while (__osSpRawStartDma(1, 0x04001000, (void *)task->boot, task->bootSize) == -1);
 }

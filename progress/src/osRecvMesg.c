@@ -28,10 +28,10 @@ typedef struct OSMesgQueue_s {
     OSMesg *msg;
 } OSMesgQueue;
 
-extern OSThread *D_80028A90;
-extern u32 func_8000E530(void);
-extern void func_8000E550(u32);
-extern void func_8000E244(OSThread **);
+extern OSThread *__osRunningThread;
+extern u32 __osDisableInt(void);
+extern void __osRestoreInt(u32);
+extern void __osEnqueueAndYield(OSThread **);
 extern OSThread *__osPopThread(OSThread **);
 extern void osStartThread(OSThread *);
 
@@ -39,15 +39,15 @@ extern void osStartThread(OSThread *);
 /* Receives the next message from a queue, blocking when flags is nonzero and the queue is empty. */ s32 osRecvMesg(OSMesgQueue *mq, OSMesg *msg, s32 flags) {
     register u32 savedInt;
 
-    savedInt = func_8000E530();
+    savedInt = __osDisableInt();
 
     while (mq->validCount == 0) {
         if (flags == 0) {
-            func_8000E550(savedInt);
+            __osRestoreInt(savedInt);
             return -1;
         } else {
-            D_80028A90->state = (1 << 3);
-            func_8000E244(&mq->mtqueue);
+            __osRunningThread->state = (1 << 3);
+            __osEnqueueAndYield(&mq->mtqueue);
         }
     }
 
@@ -62,6 +62,6 @@ extern void osStartThread(OSThread *);
         osStartThread(__osPopThread(&mq->fullqueue));
     }
 
-    func_8000E550(savedInt);
+    __osRestoreInt(savedInt);
     return 0;
 }

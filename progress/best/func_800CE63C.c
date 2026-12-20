@@ -22,14 +22,14 @@ extern s32 D_800220B4;
 extern char D_800E22FC[];
 extern char D_800E23E4[];
 extern void **D_80176318;
-extern s16 D_8017631C;
+extern s16 gListSelectedIndex;
 
 void func_800CE63C(void) {
     void **temp_v1;
     void *temp_v0;
     int temp;
 
-    D_8017631C = 0;
+    gListSelectedIndex = 0;
     temp = D_80022098 + (D_80022098 << 2);
     temp_v1 = (temp << 3) + ((D_800220B4 * 8) + D_800E23E4);
     temp_v0 = *temp_v1;

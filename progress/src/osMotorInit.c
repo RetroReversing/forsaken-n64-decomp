@@ -645,23 +645,23 @@ void func_80062CB4(void);
 void func_80062D20(void);
 int func_80062BA0(void);
 void func_80062C60(void);
-OSPifRam D_800B5E90[4] __attribute__((aligned(0x8)));
-OSPifRam D_800B5D70[4] __attribute__((aligned(0x8)));
-u8 D_800B5F90[32] __attribute__((aligned(0x8)));
-u8 D_800B5E70[32] __attribute__((aligned(0x8)));
-u32 D_80029B50[4] = {0, 0, 0, 0};
+OSPifRam motorOffData[4] __attribute__((aligned(0x8)));
+OSPifRam rumbleOnBlocks[4] __attribute__((aligned(0x8)));
+u8 motorOffBlock[32] __attribute__((aligned(0x8)));
+u8 rumbleOnBlock[32] __attribute__((aligned(0x8)));
+u32 rumbleMade[4] = {0, 0, 0, 0};
 s32 func_8005AC60(OSPfs *pfs) {
     int i;
     s32 ret;
     u8 *ptr;
     __OSContRamReadFormat ramreadformat;
     ptr = (u8 *)&D_80156BF0;
-    if (!D_80029B50[pfs->channel]) {
+    if (!rumbleMade[pfs->channel]) {
         return 5;
     }
     func_80062CB4();
     D_80114720 = 3;
-    func_80062BC0(1, &D_800B5E90[pfs->channel]);
+    func_80062BC0(1, &motorOffData[pfs->channel]);
     func_800575C0(pfs->queue, 0, 1);
     ret = func_80062BC0(0, &D_80156BF0);
     func_800575C0(pfs->queue, 0, 1);
@@ -673,7 +673,7 @@ s32 func_8005AC60(OSPfs *pfs) {
     }
     ramreadformat = *(__OSContRamReadFormat *)ptr;
     ret = (((ramreadformat).rxsize & 0xC0) >> 4);
-    if (ret == 0 && func_80062D98((u8*)&D_800B5F90) != ramreadformat.datacrc) {
+    if (ret == 0 && func_80062D98((u8*)&motorOffBlock) != ramreadformat.datacrc) {
         ret = 0x4;
     }
     func_80062D20();
@@ -685,12 +685,12 @@ s32 func_8005AE20(OSPfs *pfs) {
     u8 *ptr;
     __OSContRamReadFormat ramreadformat;
     ptr = (u8 *)&D_80156BF0;
-    if (!D_80029B50[pfs->channel]) {
+    if (!rumbleMade[pfs->channel]) {
         return 5;
     }
     func_80062CB4();
     D_80114720 = 3;
-    func_80062BC0(1, &D_800B5D70[pfs->channel]);
+    func_80062BC0(1, &rumbleOnBlocks[pfs->channel]);
     func_800575C0(pfs->queue, 0, 1);
     ret = func_80062BC0(0, &D_80156BF0);
     func_800575C0(pfs->queue, 0, 1);
@@ -702,7 +702,7 @@ s32 func_8005AE20(OSPfs *pfs) {
     }
     ramreadformat = *(__OSContRamReadFormat *)ptr;
     ret = (((ramreadformat).rxsize & 0xC0) >> 4);
-    if (ret == 0 && func_80062D98((u8*)&D_800B5E70) != ramreadformat.datacrc) {
+    if (ret == 0 && func_80062D98((u8*)&rumbleOnBlock) != ramreadformat.datacrc) {
         ret = 0x4;
     }
     func_80062D20();
@@ -735,62 +735,63 @@ static void _MakeMotorData(int channel, u16 address, u8 *D_800B2920, OSPifRam *m
     ptr += sizeof(__OSContRamReadFormat);
     ptr[0] = 0xfe;
 }
-s32 osMotorInit(OSMesgQueue* mq, OSPfs* pfs, int channel) {
+/* Sets up the rumble pak on `channel`: writes a 0xFE test pattern to the pak's * status bank, reads it back, then does the same with 0x80. Returns 11 if the * pak does not hold the pattern, otherwise builds the motor on/off data for the * channel (once) and returns 0. */ s32 osMotorInit(OSMesgQueue* mq, OSPfs* pfs, int channel) {
     int i;
     s32 ret;
-    u8 temp[32];
+    u8 ramBuf[32];
+
     pfs->queue = mq;
     pfs->channel = channel;
     pfs->status = 0;
     pfs->activebank = 128;
-    for (i = 0; i < ((s32)(sizeof(temp) / sizeof(temp[0]))); i++) {
-        temp[i] = 254;
+    for (i = 0; i < ((s32)(sizeof(ramBuf) / sizeof(ramBuf[0]))); i++) {
+        ramBuf[i] = 254;
     }
-    ret = __osContRamWrite(mq, channel, ((0x8000) / 32), temp, 0);
+    ret = __osContRamWrite(mq, channel, ((0x8000) / 32), ramBuf, 0);
     if (ret == 2) {
-        ret = __osContRamWrite(mq, channel, ((0x8000) / 32), temp, 0);
+        ret = __osContRamWrite(mq, channel, ((0x8000) / 32), ramBuf, 0);
     }
     if (ret != 0) {
         return ret;
     }
-    ret = __osContRamRead(mq, channel, ((0x8000) / 32), temp);
-    if (ret == 2) {
-        ret = 0x4;
-    }
-    if (ret != 0) {
-        return ret;
-    }
-    if (temp[31] == 254) {
-        return 11;
-    }
-    for (i = 0; i < ((s32)(sizeof(temp) / sizeof(temp[0]))); i++) {
-        temp[i] = 128;
-    }
-    ret = __osContRamWrite(mq, channel, ((0x8000) / 32), temp, 0);
-    if (ret == 2) {
-        ret = __osContRamWrite(mq, channel, ((0x8000) / 32), temp, 0);
-    }
-    if (ret != 0) {
-        return ret;
-    }
-    ret = __osContRamRead(mq, channel, ((0x8000) / 32), temp);
+    ret = __osContRamRead(mq, channel, ((0x8000) / 32), ramBuf);
     if (ret == 2) {
         ret = 0x4;
     }
     if (ret != 0) {
         return ret;
     }
-    if (temp[31] != 0x80) {
+    if (ramBuf[31] == 254) {
         return 11;
     }
-    if (!D_80029B50[channel]) {
-        for (i = 0; i < ((s32)(sizeof(D_800B5E70) / sizeof(D_800B5E70[0]))); i++) {
-            D_800B5E70[i] = 1;
-            D_800B5F90[i] = 0;
+    for (i = 0; i < ((s32)(sizeof(ramBuf) / sizeof(ramBuf[0]))); i++) {
+        ramBuf[i] = 128;
+    }
+    ret = __osContRamWrite(mq, channel, ((0x8000) / 32), ramBuf, 0);
+    if (ret == 2) {
+        ret = __osContRamWrite(mq, channel, ((0x8000) / 32), ramBuf, 0);
+    }
+    if (ret != 0) {
+        return ret;
+    }
+    ret = __osContRamRead(mq, channel, ((0x8000) / 32), ramBuf);
+    if (ret == 2) {
+        ret = 0x4;
+    }
+    if (ret != 0) {
+        return ret;
+    }
+    if (ramBuf[31] != 0x80) {
+        return 11;
+    }
+    if (!rumbleMade[channel]) {
+        for (i = 0; i < ((s32)(sizeof(rumbleOnBlock) / sizeof(rumbleOnBlock[0]))); i++) {
+            rumbleOnBlock[i] = 1;
+            motorOffBlock[i] = 0;
         }
-        _MakeMotorData(channel, ((0xC000) / 32), D_800B5E70, &D_800B5D70[channel]);
-        _MakeMotorData(channel, ((0xC000) / 32), D_800B5F90, &D_800B5E90[channel]);
-        D_80029B50[channel] = 1;
+        _MakeMotorData(channel, ((0xC000) / 32), rumbleOnBlock, &rumbleOnBlocks[channel]);
+        _MakeMotorData(channel, ((0xC000) / 32), motorOffBlock, &motorOffData[channel]);
+        rumbleMade[channel] = 1;
     }
     return 0;
 }

@@ -1,15 +1,15 @@
-/* identical to func_8001D13C in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001D13C in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001D13C in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001D13C in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001D13C in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to pfsBuildInodeCache in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to pfsBuildInodeCache in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
+/* identical to pfsBuildInodeCache in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
+/* identical to pfsBuildInodeCache in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
+/* identical to pfsBuildInodeCache in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800A633C in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001D13C in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
+/* identical to pfsBuildInodeCache in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003D07C in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001D13C in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001D13C in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001D13C in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001D13C in V-RALLY (matched), with its names changed by decompdecomp */
+/* identical to pfsBuildInodeCache in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to pfsBuildInodeCache in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
+/* identical to pfsBuildInodeCache in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
+/* identical to pfsBuildInodeCache in V-RALLY (matched), with its names changed by decompdecomp */
  
 
 
@@ -5383,17 +5383,17 @@ extern u8 __osMaxControllers;
 
 
 
-s32 func_8001D13C(OSPfs* pfs, __OSInodeCache* cache);
-s32 func_8001D294(OSPfs* pfs, __OSInodeUnit fpage, __OSInodeCache* cache);
+s32 pfsBuildInodeCache(OSPfs* pfs, __OSInodeCache* cache);
+s32 pfsCountInodeHits(OSPfs* pfs, __OSInodeUnit fpage, __OSInodeCache* cache);
 
 
 
 s32 osPfsChecker(OSPfs* pfs);
 
-s32 func_8001D294(OSPfs* pfs, __OSInodeUnit fpage, __OSInodeCache* cache);
-s32 func_8001D13C(OSPfs* pfs, __OSInodeCache* cache) {
+s32 pfsCountInodeHits(OSPfs* pfs, __OSInodeUnit fpage, __OSInodeCache* cache);
+/* Builds the inode cache: for every bank, records in cache->map which other banks hold inode pages pointing into it, so writes can find them. */ s32 pfsBuildInodeCache(OSPfs* pfs, __OSInodeCache* cache) {
     int i;
-    int n;
+    int mapIdx;
     int offset;
     u8 bank;
     __OSInodeUnit tpage;
@@ -5419,10 +5419,10 @@ s32 func_8001D13C(OSPfs* pfs, __OSInodeCache* cache) {
 
             if (tpage.ipage >= pfs->inode_start_page && tpage.inode_t.bank != bank) {
 
-                n = ((tpage.inode_t.page) / (128 / 32 ) ) +
+                mapIdx = ((tpage.inode_t.page) / (128 / 32 ) ) +
                     ((tpage.inode_t.bank % 8 ) * 32 );
 
-                cache->map[n] |= 1 << (bank % 8 );
+                cache->map[mapIdx] |= 1 << (bank % 8 );
             }
         }
     }

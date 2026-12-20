@@ -1,27 +1,27 @@
 extern s32 func_800C5968(s32 *);
 extern u8 D_800E3EF8[];
-extern u8 D_800E4258[];
-extern u8 D_800E430C[];
+extern u8 gDefaultMenuItems[];
+extern u8 gDefaultMenuRecord[];
 extern u8 D_800E43D0[];
-extern u8 D_800E4B28[];
-extern u8 *D_800E545C;
-extern s32 D_800E5A50;
-extern s32 D_80176324;
-extern s32 D_8017632C;
-extern u8 *D_80176334;
-extern s32 D_80177778;
+extern u8 gMenuPageInfo[];
+extern u8 *gCurrentMenuPtr;
+extern s32 gMatchingSaveFileCount;
+extern s32 gMenuMode;
+extern s32 gMenuRowBase;
+extern u8 *gCurrentDataSet;
+extern s32 gSavedSceneDataPtr;
 extern void func_800D1218(void);
 
 void func_800D0DFC(void) {
     s32 r;
     s32 f;
 
-    D_80176334 = D_800E4B28;
-    f = *(s32 *)(D_800E4B28 + 0x1C);
-    D_80176324 = 3;
-    D_8017632C = 0;
-    D_80177778 = f;
-    r = func_800C5968(&D_80176324);
+    gCurrentDataSet = gMenuPageInfo;
+    f = *(s32 *)(gMenuPageInfo + 0x1C);
+    gMenuMode = 3;
+    gMenuRowBase = 0;
+    gSavedSceneDataPtr = f;
+    r = func_800C5968(&gMenuMode);
     if ((u32)(r - 3) < 2U) {
         goto taken;
     }
@@ -32,19 +32,19 @@ void func_800D0DFC(void) {
         goto other;
     }
 taken:
-    D_800E545C = D_800E3EF8;
+    gCurrentMenuPtr = D_800E3EF8;
     return;
 other:
     if (r != 0) {
-        D_800E545C = D_800E430C;
-        *(u8 **)(D_800E430C + 0x10) = D_800E4258;
-        *(s16 *)(D_800E430C + 0xE) = 5;
-        *(s16 *)(D_800E430C + 4) = 0;
-        *(s32 *)(D_800E430C + 8) = 0;
-        *(void (**)(void))(D_800E430C + 0x2C) = func_800D1218;
+        gCurrentMenuPtr = gDefaultMenuRecord;
+        *(u8 **)(gDefaultMenuRecord + 0x10) = gDefaultMenuItems;
+        *(s16 *)(gDefaultMenuRecord + 0xE) = 5;
+        *(s16 *)(gDefaultMenuRecord + 4) = 0;
+        *(s32 *)(gDefaultMenuRecord + 8) = 0;
+        *(void (**)(void))(gDefaultMenuRecord + 0x2C) = func_800D1218;
         return;
     }
-    if (D_800E5A50 <= 0) {
-        D_800E545C = D_800E43D0;
+    if (gMatchingSaveFileCount <= 0) {
+        gCurrentMenuPtr = D_800E43D0;
     }
 }

@@ -1,20 +1,20 @@
 /* identical to osSetTimer in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001ED40 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
+/* identical to __osDevMgrMain in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80074D90 in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001ED40 in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001ED40 in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
+/* identical to __osDevMgrMain in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
+/* identical to __osDevMgrMain in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8005E290 in Command&Conquer (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001ED40 in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001ED40 in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001ED40 in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to __osDevMgrMain in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
+/* identical to __osDevMgrMain in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
+/* identical to __osDevMgrMain in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800A7F40 in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001ED40 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001ED40 in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001ED40 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001ED40 in BASSMASTERS2000 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001ED40 in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001ED40 in TWINE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001ED40 in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
+/* identical to __osDevMgrMain in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
+/* identical to __osDevMgrMain in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to __osDevMgrMain in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
+/* identical to __osDevMgrMain in BASSMASTERS2000 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to __osDevMgrMain in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to __osDevMgrMain in TWINE (local match library) (matched), with its names changed by decompdecomp */
+/* identical to __osDevMgrMain in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 typedef struct OSMesgQueue_s OSMesgQueue;
 typedef void *OSMesg;
 typedef s32 OSPri;
@@ -25,8 +25,8 @@ extern s32      osSendMesg(OSMesgQueue *, OSMesg, s32);
 extern s32      osRecvMesg(OSMesgQueue *, OSMesg *, s32);
 extern void     func_8001F150(u32);
 extern void     func_8001F100(u32);
-extern s32 func_8001F370 (struct OSPiHandle_s *, u32 , u32);
-extern s32 func_8001F1E0 (struct OSPiHandle_s *, u32 , u32 *);
+extern s32 osEpiWriteIo (struct OSPiHandle_s *, u32 , u32);
+extern s32 osEpiReadIo (struct OSPiHandle_s *, u32 , u32 *);
 
 typedef struct {
     u32      errStatus;
@@ -106,7 +106,7 @@ typedef struct {
 /* Device manager thread: takes PI requests off the command queue. 64DD (type 2) block
    transfers run here, with retries and the access-queue handshake; everything else goes
    through the dma/edma hooks of the device manager. Replies go to each request's queue. */
-/* Device manager thread: services PI requests from the command queue, running 64DD block transfers with retries and DMA/EDMA requests through the device hooks. */ void __osDevMgrMain(void* arg) {
+/* Device manager thread: services PI requests from the command queue, running 64DD block transfers with retries and DMA/EDMA requests through the device hooks. */ /* Device manager thread: services PI requests from the command queue, running 64DD block transfers with retries and DMA/EDMA requests through the device hooks. */ void __osDevMgrMain(void* arg) {
     OSIoMesg* io_msg;
     OSMesg event_msg;
     OSMesg acs_msg;
@@ -142,7 +142,7 @@ typedef struct {
 
             osRecvMesg(devmgr->acsQueue, &acs_msg, 1);
             func_8001F100(LEO_INTR_MASK);
-            func_8001F370(io_msg->piHandle, LEO_BM_CTL_REG, (info->bmCtlShadow | LEO_BM_CTL_FAST));
+            osEpiWriteIo(io_msg->piHandle, LEO_BM_CTL_REG, (info->bmCtlShadow | LEO_BM_CTL_FAST));
 
         readblock1:
             osRecvMesg(devmgr->evtQueue, &event_msg, 1);
@@ -151,12 +151,12 @@ typedef struct {
 
             if (blockInfo->errStatus == LEO_ERR_SECTOR_SKIP) {
                 u32 piStat;
-                func_8001F370(io_msg->piHandle, LEO_BM_CTL_REG, info->bmCtlShadow | LEO_BM_CTL_RESET);
-                func_8001F370(io_msg->piHandle, LEO_BM_CTL_REG, info->bmCtlShadow);
-                func_8001F1E0(io_msg->piHandle, LEO_STATUS_REG, &piStat);
+                osEpiWriteIo(io_msg->piHandle, LEO_BM_CTL_REG, info->bmCtlShadow | LEO_BM_CTL_RESET);
+                osEpiWriteIo(io_msg->piHandle, LEO_BM_CTL_REG, info->bmCtlShadow);
+                osEpiReadIo(io_msg->piHandle, LEO_STATUS_REG, &piStat);
 
                 if (piStat & LEO_BM_STAT_BUSY) {
-                    func_8001F370(io_msg->piHandle, LEO_BM_CTL_REG, info->bmCtlShadow | LEO_BM_CTL_STOP);
+                    osEpiWriteIo(io_msg->piHandle, LEO_BM_CTL_REG, info->bmCtlShadow | LEO_BM_CTL_STOP);
                 }
 
                 blockInfo->errStatus = 4;

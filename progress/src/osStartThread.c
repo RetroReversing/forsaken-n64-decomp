@@ -24,11 +24,11 @@ typedef struct OSThread_s {
     u8                    context[0x1A0];
 } OSThread;
 
-extern OSThread *D_80028A90;
+extern OSThread *__osRunningThread;
 extern OSThread *D_80028A88;
-u32 func_8000E530(void);
-void func_8000E550(u32);
-void func_8000E244(OSThread **);
+u32 __osDisableInt(void);
+void __osRestoreInt(u32);
+void __osEnqueueAndYield(OSThread **);
 void __osEnqueueThread(OSThread **, OSThread *);
 OSThread *__osPopThread(OSThread **);
 void func_8000E3A4(void);
@@ -38,7 +38,7 @@ void func_8000E3A4(void);
    thread has lower priority than the new head of the run queue, it is preempted.
    Runs with interrupts disabled. */
 void osStartThread(OSThread *thread) {
-    register u32 saved_int_mask = func_8000E530();
+    register u32 saved_int_mask = __osDisableInt();
 
     switch (thread->state) {
         case (1 << 3):
@@ -57,12 +57,12 @@ void osStartThread(OSThread *thread) {
             break;
     }
 
-    if (D_80028A90 == 0) {
+    if (__osRunningThread == 0) {
         func_8000E3A4();
-    } else if (D_80028A90->priority < D_80028A88->priority) {
-        D_80028A90->state = (1 << 1);
-        func_8000E244(&D_80028A88);
+    } else if (__osRunningThread->priority < D_80028A88->priority) {
+        __osRunningThread->state = (1 << 1);
+        __osEnqueueAndYield(&D_80028A88);
     }
 
-    func_8000E550(saved_int_mask);
+    __osRestoreInt(saved_int_mask);
 }

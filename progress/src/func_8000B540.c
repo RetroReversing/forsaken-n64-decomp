@@ -3,11 +3,11 @@ s32 func_80008800();
 s32 osCreateThread();
 s32 osStartThread();
 extern char D_8008C450[];
-extern char D_8008E600[];
+extern char pfsStates[];
 extern s32 func_8000B698;
 
 void func_8000B540(void) {
-    osCreateThread(D_8008C450, 6, &func_8000B698, 0, D_8008E600, 0x7D);
+    osCreateThread(D_8008C450, 6, &func_8000B698, 0, pfsStates, 0x7D);
     osStartThread(D_8008C450);
-    func_80008800(D_8008E600 - 0x2000, 6);
+    func_80008800(pfsStates - 0x2000, 6);
 }

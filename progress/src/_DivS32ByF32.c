@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80011B50(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
+M2C_UNK alAssert(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 extern M2C_UNK D_800016D0;
 extern M2C_UNK D_800016D4;
 extern f64 D_800016E0;
@@ -24,7 +24,7 @@ s32 _DivS32ByF32(s32 arg0, f32 arg1) {
     s32 var_v1;
 
     if (arg1 == 0.0f) {
-        func_80011B50(&D_800016D0, &D_800016D4, 0x11D);
+        alAssert(&D_800016D0, &D_800016D4, 0x11D);
     }
     temp_ft0 = (f64) ((f32) arg0 / arg1);
     if (D_800016E0 < temp_ft0) {

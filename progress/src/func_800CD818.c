@@ -3,7 +3,7 @@ extern s16 D_80022098;
 extern s32 D_8002209C;
 extern f32 D_800B99EC;
 extern f32 D_800B99F0;
-extern u8 D_800DD3D0[];
+extern u8 gEntryEnabledFlags[];
 extern u8 D_800DD5C0[];
 extern u8 D_800DD5D4[];
 extern u8 D_800DD5E8[];
@@ -26,7 +26,7 @@ void func_800CD818(void) {
         D_800DD75C = (s32 *) D_800DD5E8;
         break;
     }
-    if (D_800DD3D0[D_80022098] == 0) {
+    if (gEntryEnabledFlags[D_80022098] == 0) {
         D_80022098 = func_800CBFC8(D_80022098);
     }
     if (D_8002209C & 0x400) {

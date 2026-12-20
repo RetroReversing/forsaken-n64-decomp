@@ -6,11 +6,11 @@ extern u32 D_80000308;
 extern u32 D_8000030C;
 extern u32 D_80000314;
 extern s32 D_80000318;
-extern int D_80000464;
-extern int D_80000474;
-extern int D_80000490;
-extern int D_800004A4;
-extern int D_800004B8;
+extern int gN64InfoBannerText;
+extern int gReleaseVersionFormat;
+extern int gRcpVersion1StrText;
+extern int gRcpVersion2StrText;
+extern int gIoVersionFmtText;
 extern int D_800004CC;
 extern int D_800004E0;
 extern int D_800004F4;
@@ -36,15 +36,15 @@ void func_80001E34(void) {
 
     func_8001F5B0(0xC, &sp10.w);
     temp_s0 = D_A4300004;
-    func_80002E50(&D_80000464);
+    func_80002E50(&gN64InfoBannerText);
     temp_a2 = sp10.w >> 8;
-    func_80002E50(&D_80000474, (temp_a2 & 0xFFFF) / 10, (temp_a2 & 0xFFFF) % 10, sp10.b[3]);
+    func_80002E50(&gReleaseVersionFormat, (temp_a2 & 0xFFFF) / 10, (temp_a2 & 0xFFFF) % 10, sp10.b[3]);
     if (temp_s0 == 0x01010101) {
-        func_80002E50(&D_80000490);
+        func_80002E50(&gRcpVersion1StrText);
     } else if (temp_s0 == 0x02020102) {
-        func_80002E50(&D_800004A4);
+        func_80002E50(&gRcpVersion2StrText);
     } else {
-        func_80002E50(&D_800004B8, temp_s0 & 0xFF);
+        func_80002E50(&gIoVersionFmtText, temp_s0 & 0xFF);
         func_80002E50(&D_800004CC, (temp_s0 >> 8) & 0xFF);
         func_80002E50(&D_800004E0, (temp_s0 >> 0x10) & 0xFF);
         func_80002E50(&D_800004F4, temp_s0 >> 0x18);

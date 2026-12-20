@@ -638,9 +638,9 @@ extern OSPifRam D_800BF2F0;
 extern OSPifRam D_80156BF0;
 extern u8 D_800E81C8;
 
-s32 func_8001D13C(OSPfs* pfs, __OSInodeCache* cache);
-s32 func_8001D294(OSPfs* pfs, __OSInodeUnit fpage, __OSInodeCache* cache);
-s32 osPfsChecker(OSPfs* pfs) {
+s32 pfsBuildInodeCache(OSPfs* pfs, __OSInodeCache* cache);
+s32 pfsCountInodeHits(OSPfs* pfs, __OSInodeUnit fpage, __OSInodeCache* cache);
+/* Checks the controller pak file system: clears directory entries whose inode chain is broken, rebuilds the inode tables, and sets or clears the fixed-bit in pfs->status. */ s32 osPfsChecker(OSPfs* pfs) {
     int j;
     s32 ret;
     __OSInodeUnit next_page;
@@ -661,7 +661,7 @@ s32 osPfsChecker(OSPfs* pfs) {
     if (ret != 0) {
         return ret;
     }
-    ret = func_8001D13C(pfs, &cache); if (ret != 0) return ret;
+    ret = pfsBuildInodeCache(pfs, &cache); if (ret != 0) return ret;
     for (j = 0; j < pfs->dir_size; j++) {
         ret = __osContRamRead(pfs->queue, pfs->channel, pfs->dir_table + j, (u8*)&tmp_dir); if (ret != 0) return ret;
         if (tmp_dir.company_code != 0 && tmp_dir.game_code != 0) {
@@ -676,7 +676,7 @@ s32 osPfsChecker(OSPfs* pfs) {
                         return ret;
                     }
                 }
-                if ((cc = func_8001D294(pfs, next_page, &cache) - cl) != 0) {
+                if ((cc = pfsCountInodeHits(pfs, next_page, &cache) - cl) != 0) {
                     break;
                 }
                 cl = 1;
@@ -741,7 +741,7 @@ s32 osPfsChecker(OSPfs* pfs) {
     }
     return 0;
 }
-s32 func_8001D13C(OSPfs* pfs, __OSInodeCache* cache) {
+s32 pfsBuildInodeCache(OSPfs* pfs, __OSInodeCache* cache) {
     int i;
     int n;
     int offset;
@@ -770,7 +770,7 @@ s32 func_8001D13C(OSPfs* pfs, __OSInodeCache* cache) {
     }
     return 0;
 }
-s32 func_8001D294(OSPfs* pfs, __OSInodeUnit fpage, __OSInodeCache* cache) {
+s32 pfsCountInodeHits(OSPfs* pfs, __OSInodeUnit fpage, __OSInodeCache* cache) {
     int j;
     int n;
     int hit;

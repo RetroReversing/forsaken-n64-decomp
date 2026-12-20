@@ -5,7 +5,7 @@ extern s32 D_8002209C;
 extern f32 D_800220A0;
 extern s32 D_800220B4;
 extern s16 D_8004010E;
-extern char D_800E38C4[];
+extern char gMissionEntryTable[];
 extern char D_800E3B44[];
 extern char D_800E3D04[];
 extern s32 D_80176320;
@@ -19,7 +19,7 @@ typedef struct {
 extern Rec_func_800CF454_D_80040150 D_80040150;
 
 typedef struct { unsigned char pad_0[2]; unsigned short field_2; int field_4; int field_8; float field_C; } __repair_record_temp_v0;
-extern u32 D_800DC410[][5];
+extern u32 gMissionNameTable[][5];
 
 void func_800CF454(void) {
 char *__repair_addr;
@@ -32,12 +32,12 @@ char *__repair_addr;
 
     var_s1 = 0;
     base = D_800E3B44;
-    recs = D_800E38C4;
+    recs = gMissionEntryTable;
     do {
 __repair_addr = (char *)((D_800220B4 * 0x10) + (var_s1 * 0x50) + (s32)recs);
 
         if ((*(s32 *)(__repair_addr)) == D_80022098) {
-            sprintf(*(char **)((base + 0x24) + D_800220B4 * 4), "%s%s", *(s32 *)(D_800220B4 * 4 + D_800E3D04), D_800DC410[*(s32 *)((D_800220B4 * 0x10) + (var_s1 * 0x50) + recs)][D_800220B4]);
+            sprintf(*(char **)((base + 0x24) + D_800220B4 * 4), "%s%s", *(s32 *)(D_800220B4 * 4 + D_800E3D04), gMissionNameTable[*(s32 *)((D_800220B4 * 0x10) + (var_s1 * 0x50) + recs)][D_800220B4]);
             D_80176320 = var_s1;
             temp_v0 = (D_800220B4 * 0x10) + (var_s1 * 0x50) + recs;
             func_800C5A24(((__repair_record_temp_v0 *)temp_v0)->field_4, base + 0x48, ((__repair_record_temp_v0 *)temp_v0)->field_8);

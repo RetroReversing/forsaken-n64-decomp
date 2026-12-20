@@ -8,8 +8,8 @@ extern Gfx *D_8004011C;
 extern f32 D_800B8A9C;
 extern f32 D_800B8AA0;
 extern f32 D_800B8AA4;
-extern u16 D_800E5450;
-extern s16 D_800E5456;
+extern u16 gSceneStateFlags;
+extern s16 gFadeProgress;
 extern s32 D_800E54C0[][2];
 
 void func_800C5B4C(s32 *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4, u16 arg5, f32 arg6) {
@@ -32,8 +32,8 @@ void func_800C5B4C(s32 *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4, u16 arg5, 
     var_s0 = arg5;
     if (arg0 != 0) var_s0_2 = *(s16 *)arg0;
     do { temp_s1 = func_800C5AE8(arg0);
-    do { do { if (D_800E5450 & 8) {
-        var_s0 = (u16) (s32) ((f32) D_800E5456 * D_800B8AA0);
+    do { do { if (gSceneStateFlags & 8) {
+        var_s0 = (u16) (s32) ((f32) gFadeProgress * D_800B8AA0);
     } } while (0); } while (0); temp_ft0 = arg6 * 0.75f; } while (0);
     if ((s16) var_s0 != 6) {
         if ((s16) var_s0 != 0) {

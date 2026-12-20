@@ -20,8 +20,8 @@ void * func_800C4EC0(void); /* matched callee */
 extern u32 D_80000318;
 extern s32 D_80022070;
 extern const s32 D_80022078;
-extern u8 D_800E4D80[];
-extern M2C_UNK D_800E5380;
+extern u8 gMemBlockPool[];
+extern M2C_UNK gMemBlockListHead;
 
 void func_800C4900(void) {
     s16 temp_v0;
@@ -32,14 +32,14 @@ void func_800C4900(void) {
 
     var_a0 = 0;
     do {
-        temp_v1 = (var_a0 * 0x18) + D_800E4D80;
+        temp_v1 = (var_a0 * 0x18) + gMemBlockPool;
         temp_v0 = var_a0 + 1;
         M2C_FIELD(temp_v1, s32 *, 0x14) = 0;
         var_a0 = temp_v0;
     } while (temp_v0 < 0x40);
     temp_v0_2 = func_800C4EC0();
-    { void **__fence_temp_v0_2; do { __fence_temp_v0_2 = temp_v0_2; } while (0); M2C_FIELD(&D_800E5380, void ***, 0) = __fence_temp_v0_2; }
-    M2C_FIELD(&D_800E5380, s32 *, 4) = 0;
+    { void **__fence_temp_v0_2; do { __fence_temp_v0_2 = temp_v0_2; } while (0); M2C_FIELD(&gMemBlockListHead, void ***, 0) = __fence_temp_v0_2; }
+    M2C_FIELD(&gMemBlockListHead, s32 *, 4) = 0;
     M2C_FIELD(temp_v0_2, s32 *, 8) = (s32) D_80022070;
     M2C_FIELD(temp_v0_2, s32 *, 0xC) = (s32) D_80022070;
     M2C_FIELD(temp_v0_2, s32 *, 0x10) = (s32) (D_80022078 - D_80022070);
@@ -47,7 +47,7 @@ void func_800C4900(void) {
         temp_v0_3 = func_800C4EC0();
         M2C_FIELD(temp_v0_3, s32 *, 8) = 0x80400000;
         M2C_FIELD(temp_v0_3, s32 *, 0x10) = (s32) (D_80000318 - 0x400000);
-        M2C_FIELD(temp_v0_3, void ***, 4) = (void **) M2C_FIELD(&D_800E5380, void ***, 0);
-        *M2C_FIELD(&D_800E5380, void ***, 0) = temp_v0_3;
+        M2C_FIELD(temp_v0_3, void ***, 4) = (void **) M2C_FIELD(&gMemBlockListHead, void ***, 0);
+        *M2C_FIELD(&gMemBlockListHead, void ***, 0) = temp_v0_3;
     }
 }

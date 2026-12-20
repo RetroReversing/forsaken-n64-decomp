@@ -1,8 +1,8 @@
 extern u32 *D_80040120;
 extern u32 *D_8004011C[];
 extern s32 D_800B4780;
-extern s16 D_800E4CF0;
-extern u8 D_801788E8[];
+extern s16 gActiveBufferIndex;
+extern u8 gFrameDisplayListBuffers[];
 extern u8 D_8038F800[];
 
 void func_800D1538(void) {
@@ -17,8 +17,8 @@ void func_800D1538(void) {
     c0 = 0xBC000006;
     c1 = 0xBC000406;
     do { c2 = 0xBC000806; } while (0);
-    n = D_800E4CF0;
-    a0 = (u32 *)(D_801788E8 + (n << 14));
+    n = gActiveBufferIndex;
+    a0 = (u32 *)(gFrameDisplayListBuffers + (n << 14));
     a3 = (u32 *) ((s8 *) a0 + 2);
     t0 = a0 + 4;
     v1 = a0 + 6;

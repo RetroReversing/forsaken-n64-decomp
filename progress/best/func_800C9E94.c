@@ -3,7 +3,7 @@ extern u16 D_800DCDF8[];
 extern char D_800DC1D8[];
 extern u32 D_800DC358[];
 extern u32 *D_8004011C;
-extern s16 D_800E4CF0;
+extern s16 gActiveBufferIndex;
 
 void func_800C9E94(void) {
 int __repair_constant_index;
@@ -20,7 +20,7 @@ int __repair_constant_index;
     D_800DCDF4 = (D_800DCDF4 + 1) & 0x7F;
     src_index = 0;
     base = D_800DC1D8;
-    off = D_800E4CF0 * 0xC0;
+    off = gActiveBufferIndex * 0xC0;
     field = *(u16 *)((char *)&D_800DCDF4 + 2);
     do {
         *(s16 *)((base + 8) + (off)) = D_800DCDF8[src_index] + (field << 6);
@@ -29,7 +29,7 @@ int __repair_constant_index;
         i += 2;
         i--;
     } while (i < 0xC);
-    temp = (u32)(D_800DC1D8 + D_800E4CF0 * 0xC0);
+    temp = (u32)(D_800DC1D8 + gActiveBufferIndex * 0xC0);
     p = D_8004011C;
     p[1] = temp;
     q = p + 2;

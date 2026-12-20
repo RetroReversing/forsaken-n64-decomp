@@ -1,7 +1,7 @@
-extern char D_800DD3D0[];
-extern void *D_800E545C;
-extern s32 D_80176324;
-extern s32 D_80176330;
+extern char gEntryEnabledFlags[];
+extern void *gCurrentMenuPtr;
+extern s32 gMenuMode;
+extern s32 gMenuSavedCursor;
 
 typedef struct {
     char pad0[0x6];
@@ -26,7 +26,7 @@ u32 func_800CBFC8(u32 arg0) {
         if (i >= 0x96U) {
             i = 0;
         }
-    } while (D_800DD3D0[i] == 0);
+    } while (gEntryEnabledFlags[i] == 0);
     return i;
 }
 

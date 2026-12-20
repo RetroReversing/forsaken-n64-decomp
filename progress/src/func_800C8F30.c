@@ -1,10 +1,10 @@
-extern u8 D_800DC8C4[];
+extern u8 gObjectSlotPool[];
 
 void *func_800C8F30(void) {
     u8 *p;
     s16 i;
 
-    p = D_800DC8C4;
+    p = gObjectSlotPool;
     i = 0;
     while (i < 10) {
         if (p[0x13] == 0) {

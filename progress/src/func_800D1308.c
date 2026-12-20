@@ -18,32 +18,32 @@ extern f32 m2c_fbits;
 
 M2C_UNK func_80007798(M2C_UNK, M2C_UNK, f32);   /* extern */
 extern M2C_UNK D_800E53A0;
-extern u16 D_800E5450;
-extern s16 D_800E5454;
-extern s32 D_800E5460;
-extern s32 D_800E5464;
-extern s32 D_80176334;
-extern s32 D_80177778;
+extern u16 gSceneStateFlags;
+extern s16 gActiveSlotIndex;
+extern s32 gActiveDataPtr;
+extern s32 gCurrentSceneDataPtr;
+extern s32 gCurrentDataSet;
+extern s32 gSavedSceneDataPtr;
 
 void func_800D1308(void) {
     M2C_UNK *__base_D_800E53A0;
     s32 temp;
     s32 temp_v1;
 
-    if (!(D_800E5450 & 8)) {
+    if (!(gSceneStateFlags & 8)) {
         __base_D_800E53A0 = &D_800E53A0;
-        temp = M2C_FIELD((((D_800E5454) + __base_D_800E53A0)), s32 *, 0x28);
+        temp = M2C_FIELD((((gActiveSlotIndex) + __base_D_800E53A0)), s32 *, 0x28);
         temp = temp;
         if (temp & 0x8000) {
             func_80007798(0x3E, 0, 1.0f);
-            D_800E5460 = D_80176334;
-            D_800E5450 |= 0xA;
+            gActiveDataPtr = gCurrentDataSet;
+            gSceneStateFlags |= 0xA;
             return;
         }
         if (temp & 0x4000) {
             func_80007798(0x2E, 0, 1.0f);
-            D_800E5450 |= 0x2E;
-            D_800E5464 = D_80177778;
+            gSceneStateFlags |= 0x2E;
+            gCurrentSceneDataPtr = gSavedSceneDataPtr;
         }
     }
 }

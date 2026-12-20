@@ -1,15 +1,15 @@
 extern s32 D_800007DC;
 extern s32 D_800233B4;
-extern s32 *D_800236B4;
+extern s32 *pfsErrorMsg;
 extern s32 D_800401F4;
 extern s32 D_80137678;
 s32 func_800063D0(void *);
-void func_8000647C(void);
+void spTaskQueueAdvance(void);
 void func_8000AD90(s32 *, s32);
 
 void func_80006B24(u8 *arg0) {
     if (arg0 == NULL) {
-        D_800236B4 = &D_800007DC;
+        pfsErrorMsg = &D_800007DC;
         *(s32 *)arg0 = -1;
     }
     D_800401F4 = 0;
@@ -18,6 +18,6 @@ void func_80006B24(u8 *arg0) {
         func_8000AD90(&D_80137678, 0);
     }
     if (func_800063D0(arg0) != 0) {
-        func_8000647C();
+        spTaskQueueAdvance();
     }
 }

@@ -44,42 +44,42 @@ extern M2C_UNK D_800B8CF4;
 extern M2C_UNK D_800B8D08;
 extern f32 D_800B8D48;
 extern f32 D_800B8D4C;
-extern M2C_UNK *D_800DC6E8;
+extern M2C_UNK *gMenuItemStateTable;
 extern M2C_UNK D_800DC724;
 extern M2C_UNK D_800DCB80;
 extern M2C_UNK D_800DCECC;
-extern M2C_UNK D_800DD0A4;
-extern M2C_UNK D_800DD150;
+extern M2C_UNK gSceneParamTable;
+extern M2C_UNK gPlayerSelectMenuRecord;
 extern M2C_UNK D_800DD280;
 extern M2C_UNK D_800DD794;
 extern M2C_UNK D_800DD8B8;
 extern M2C_UNK D_800DDCB0;
 extern M2C_UNK D_800E3310;
 extern M2C_UNK D_800E35A0;
-extern M2C_UNK D_800E38C4;
+extern M2C_UNK gMissionEntryTable;
 extern M2C_UNK D_800E3CD0;
 extern M2C_UNK D_800E3EF8;
-extern M2C_UNK D_800E413C;
-extern M2C_UNK D_800E48C8;
-extern M2C_UNK D_800E48FC;
-extern u16 D_800E53F8;
+extern M2C_UNK gNoStorageDataSet;
+extern M2C_UNK gDefaultDataSet;
+extern M2C_UNK gSelectionMenuRecord;
+extern u16 gActiveRecordIndex;
 extern M2C_UNK D_800E5400;
-extern s16 D_800E5454;
-extern s16 D_800E5456;
-extern s16 D_800E5458;
-extern M2C_UNK *D_800E545C;
+extern s16 gActiveSlotIndex;
+extern s16 gFadeProgress;
+extern s16 gSceneTransitionTimer;
+extern M2C_UNK *gCurrentMenuPtr;
 extern M2C_UNK D_800E54C0;
-extern M2C_UNK D_800E5620;
-extern s8 D_800E563C;
-extern s8 D_800E563D;
-extern s8 D_800E563E;
-extern f32 D_800E5640;
+extern M2C_UNK gFadeOverlayParam;
+extern s8 gSceneFillR;
+extern s8 gSceneFillG;
+extern s8 gSceneFillB;
+extern f32 gSceneTimerSeconds;
 extern f32 D_800E5644;
 extern s32 D_800E5A40;
-extern s32 D_800E5A48;
-extern M2C_UNK D_800E6120;
-extern M2C_UNK *D_80176334;
-extern M2C_UNK *D_80177778;
+extern s32 gStorageFreeSpace;
+extern M2C_UNK gFullscreenBuffer;
+extern M2C_UNK *gCurrentDataSet;
+extern M2C_UNK *gSavedSceneDataPtr;
 
 typedef struct {
     s32 m0;
@@ -142,17 +142,17 @@ typedef struct {
     char pad0[0x1C];
     void *m1C;
 } Rec_func_800CA024_D_800DD39C;
-extern Rec_func_800CA024_D_800DD39C D_800DD39C;
+extern Rec_func_800CA024_D_800DD39C gSceneMenuRecord;
 typedef struct {
     char pad0[0x1C];
     void *m1C;
 } Rec_func_800CA024_D_800DDA04;
-extern Rec_func_800CA024_D_800DDA04 D_800DDA04;
+extern Rec_func_800CA024_D_800DDA04 gMatchResultsMenuRecord;
 typedef struct {
     char pad0[0x1C];
     void *m1C;
 } Rec_func_800CA024_D_800E3250;
-extern Rec_func_800CA024_D_800E3250 D_800E3250;
+extern Rec_func_800CA024_D_800E3250 gModeMenuRecord;
 typedef struct {
     char pad0[0x1C];
     void *m1C;
@@ -161,7 +161,7 @@ typedef struct {
     char pad0[0x1C];
     void *m1C;
 } Rec_func_800CA024_D_800DDCE4;
-extern Rec_func_800CA024_D_800DDCE4 D_800DDCE4;
+extern Rec_func_800CA024_D_800DDCE4 gFallbackMenuRecord;
 typedef struct {
     char pad0[0x1C];
     void *m1C;
@@ -170,7 +170,7 @@ typedef struct {
     char pad0[0x1C];
     void *m1C;
 } Rec_func_800CA024_D_800E4000;
-extern Rec_func_800CA024_D_800E4000 D_800E4000;
+extern Rec_func_800CA024_D_800E4000 gStorageDataSet;
 
 void func_800CA024(void) {
     u8 staged_field_global0;
@@ -271,27 +271,27 @@ __repair_addr = (char *)((&D_800E54C0 + 0x24));
         temp_v0_3 = func_800C6278(M2C_FIELD(&(&sp10[0])[temp_s0_2], s16 *, 0x158), &D_80040128);
         temp_v1 = var_s2 + 1;
         var_s2 = temp_v1;
-        *(s32 *)((temp_s0_2 * 4) + &D_800E5620) = temp_v0_3;
+        *(s32 *)((temp_s0_2 * 4) + &gFadeOverlayParam) = temp_v0_3;
     } while (temp_v1 < 7);
     var_s2 = 0;
     do {
         temp_v0_4 = var_s2 << 0x10;
         temp_v1_2 = var_s2 + 1;
         var_s2 = temp_v1_2;
-        { s32 __add_a = (temp_v0_4 >> 0xC); s32 __add_b = &D_800E6120; temp_v0_5 = __add_b + __add_a; }
+        { s32 __add_a = (temp_v0_4 >> 0xC); s32 __add_b = &gFullscreenBuffer; temp_v0_5 = __add_b + __add_a; }
         (((Rec_func_800CA024_temp_v0_5 *) temp_v0_5)->m9606) = 0;
         (((Rec_func_800CA024_temp_v0_5 *) temp_v0_5)->m6) = 0;
         (((Rec_func_800CA024_temp_v0_5 *) temp_v0_5)->m960F) = 0;
         (((Rec_func_800CA024_temp_v0_5 *) temp_v0_5)->mF) = 0;
     } while (temp_v1_2 < 0x960);
-    D_800E563C = 8;
-    D_800E563D = 8;
-    D_800E563E = 8;
-    D_800E5456 = 0xFF;
-    D_800E5458 = 0;
-    D_800E53F8 = 0;
-    D_800E5454 = 0;
-    func_80002E50(&D_800B8CF4, 0x8000, &D_800E6120);
+    gSceneFillR = 8;
+    gSceneFillG = 8;
+    gSceneFillB = 8;
+    gFadeProgress = 0xFF;
+    gSceneTransitionTimer = 0;
+    gActiveRecordIndex = 0;
+    gActiveSlotIndex = 0;
+    func_80002E50(&D_800B8CF4, 0x8000, &gFullscreenBuffer);
     func_8000BD88(1);
     func_8000DAB0();
     if (D_800287B8 == 0) {
@@ -304,16 +304,16 @@ __repair_addr = (char *)((&D_800E54C0 + 0x24));
     switch (D_80022094) {
     case 1:
       {
-        u16 *ptr = &D_800E53F8;
+        u16 *ptr = &gActiveRecordIndex;
         D_800E5644 = D_800400D8.m4 * D_800B8D4C;
-        D_800E5640 = (f32) (s32) (D_800400D8.m0 * 0.016666668f);
+        gSceneTimerSeconds = (f32) (s32) (D_800400D8.m0 * 0.016666668f);
         if (D_8004013C.m0 < 0) {
             temp_s0_4 = D_800DD070.m1C;
-            D_800E545C = &D_800DD070;
+            gCurrentMenuPtr = &D_800DD070;
             func_800CAEF8();
             var_a0 = temp_s0_4;
         } else if (D_800220A4 == 1) {
-            temp_a1_2 = D_800E53F8;
+            temp_a1_2 = gActiveRecordIndex;
             temp_a0 = temp_a1_2 + 1;
             temp_v1_3 = ((s32) (temp_a1_2 << 0x10) >> 0xE) + &D_800E5400;
             temp_t0 = temp_a1_2 + 2;
@@ -321,26 +321,26 @@ __repair_addr = (char *)((&D_800E54C0 + 0x24));
             var_a0_2 = ((s32) (temp_a0 << 0x10) >> 0xE) + &D_800E5400;
             staged_field_global0 = D_800220AD;
             *temp_v1_3 = &D_800DD070;
-            D_800E53F8 = temp_t0;
-            *var_a0_2 = &D_800DD39C;
+            gActiveRecordIndex = temp_t0;
+            *var_a0_2 = &gSceneMenuRecord;
             if (staged_field_global0 != 0) {
-                var_a0_2 = &D_800DC6E8;
-                if (!(*(s32 *)((D_80040158 * 2) + (((D_8004015A + (D_8004015A << 1)) << 1) + &D_800DC6E8)) & 0x100)) {
+                var_a0_2 = &gMenuItemStateTable;
+                if (!(*(s32 *)((D_80040158 * 2) + (((D_8004015A + (D_8004015A << 1)) << 1) + &gMenuItemStateTable)) & 0x100)) {
                     var_v0 = temp_a1_2 + 3;
                     if (D_80022098 == 8) {
                         u16 var_v0_a1;
                         var_v0_a1 = temp_a1_2 + 3;
                         if (D_800220AC != 0) {
-                            D_800E53F8 = var_v0_a1; goto block_22;
+                            gActiveRecordIndex = var_v0_a1; goto block_22;
                         }
                     }
                 } else {
-D_800E53F8 = var_v0;
+gActiveRecordIndex = var_v0;
 block_22:
-                    *(((s32) (temp_t0 << 0x10) >> 0xE) + &D_800E5400) = &D_800E48C8;
+                    *(((s32) (temp_t0 << 0x10) >> 0xE) + &D_800E5400) = &gDefaultDataSet;
                 }
             }
-            D_800E545C = &D_800DDBD0;
+            gCurrentMenuPtr = &D_800DDBD0;
             temp_s0_5 = D_800DDBD0.m1C;
             * ( s8 * ) ( D_80022098 + D_800400F0 ) = 1 ;
             temp_v0_6 = *(s32 *)((D_80022098 * 4) + &D_800DCB80);
@@ -356,16 +356,16 @@ block_22:
             }
         } else {
             if (D_800220A4 != 0) {
-                D_800E545C = &D_800DD39C;
-                var_v1 = D_800E53F8 << 0x10;
+                gCurrentMenuPtr = &gSceneMenuRecord;
+                var_v1 = gActiveRecordIndex << 0x10;
             } else {
-                D_800E545C = &D_800DD39C;
-                var_v1 = D_800E53F8 << 0x10;
+                gCurrentMenuPtr = &gSceneMenuRecord;
+                var_v1 = gActiveRecordIndex << 0x10;
                 D_8004013C.m0 = (s8) D_8004013C.m1;
             }
             *((var_v1 >> 0xE) + &D_800E5400) = &D_800DD070;
-            var_s0_2 = D_800DD39C.m1C;
-            D_800E53F8 += 1;
+            var_s0_2 = gSceneMenuRecord.m1C;
+            gActiveRecordIndex += 1;
 block_69:
             var_a0 = var_s0_2;
         }
@@ -374,24 +374,24 @@ block_69:
     case 4:
     case 5:
     case 6:
-        temp_t2 = D_800E53F8 + 1;
-        *(((s32) (D_800E53F8 << 0x10) >> 0xE) + &D_800E5400) = &D_800DD070;
-        temp_t1 = D_800E53F8 + 2;
+        temp_t2 = gActiveRecordIndex + 1;
+        *(((s32) (gActiveRecordIndex << 0x10) >> 0xE) + &D_800E5400) = &D_800DD070;
+        temp_t1 = gActiveRecordIndex + 2;
         *(((s32) (temp_t2 << 0x10) >> 0xE) + &D_800E5400) = &D_800DD8B8;
-        temp_t0_2 = D_800E53F8 + 3;
+        temp_t0_2 = gActiveRecordIndex + 3;
         *(((s32) (temp_t1 << 0x10) >> 0xE) + &D_800E5400) = &D_800DD280;
-        var_a3_2 = D_800E53F8 + 4;
-        *(((s32) (temp_t0_2 << 0x10) >> 0xE) + &D_800E5400) = &D_800DD150;
+        var_a3_2 = gActiveRecordIndex + 4;
+        *(((s32) (temp_t0_2 << 0x10) >> 0xE) + &D_800E5400) = &gPlayerSelectMenuRecord;
         *(((s32) (var_a3_2 << 0x10) >> 0xE) + &D_800E5400) = &D_800DD794;
-        var_s0_2 = D_800DDA04.m1C;
-        var_a1 = D_800E53F8 + 5;
-        D_800E545C = &D_800DDA04;
-        D_800E53F8 = temp_t2;
-        D_800E53F8 = temp_t1;
-        D_800E53F8 = temp_t0_2;
-D_800E53F8 = var_a3_2;
+        var_s0_2 = gMatchResultsMenuRecord.m1C;
+        var_a1 = gActiveRecordIndex + 5;
+        gCurrentMenuPtr = &gMatchResultsMenuRecord;
+        gActiveRecordIndex = temp_t2;
+        gActiveRecordIndex = temp_t1;
+        gActiveRecordIndex = temp_t0_2;
+gActiveRecordIndex = var_a3_2;
 block_41:
-        D_800E53F8 = var_a1;
+        gActiveRecordIndex = var_a1;
         goto block_69;
     case 3:
         if (D_800220A4 == 1) {
@@ -400,7 +400,7 @@ block_41:
             var_v0_2 = 0;
             for (;;) {
                 temp_v0_8 = var_s2 + 1;
-                if (*(s32 *)(temp_a0_2 + ((var_v0_2) * 0x50) + &D_800E38C4) != D_80022098) {
+                if (*(s32 *)(temp_a0_2 + ((var_v0_2) * 0x50) + &gMissionEntryTable) != D_80022098) {
                     var_s2 = temp_v0_8;
                     var_v0_2 = var_s2;
                     if (temp_v0_8 < 8) {
@@ -411,32 +411,32 @@ block_41:
             }
             if (var_s2 == 7) {
                 u16 var_a3_2_a1;
-                var_a3_2_a1 = D_800E53F8 + 1;
-                *(((s32) (D_800E53F8 << 0x10) >> 0xE) + &D_800E5400) = &D_800DD070;
+                var_a3_2_a1 = gActiveRecordIndex + 1;
+                *(((s32) (gActiveRecordIndex << 0x10) >> 0xE) + &D_800E5400) = &D_800DD070;
                 *(((s32) (var_a3_2_a1 << 0x10) >> 0xE) + &D_800E5400) = &D_800E35A0;
-                var_s0_2 = D_800E3250.m1C;
-                var_a1 = D_800E53F8 + 2;
-                D_800E545C = &D_800E3250;
-                D_800E53F8 = var_a3_2_a1; {D_800E53F8 = var_a1;
+                var_s0_2 = gModeMenuRecord.m1C;
+                var_a1 = gActiveRecordIndex + 2;
+                gCurrentMenuPtr = &gModeMenuRecord;
+                gActiveRecordIndex = var_a3_2_a1; {gActiveRecordIndex = var_a1;
         goto block_69;}
             }
-            var_s0_2 = &D_800DD0A4;
-            temp_a2 = D_800E53F8;
-            D_800E545C = &D_800E3CD0;
+            var_s0_2 = &gSceneParamTable;
+            temp_a2 = gActiveRecordIndex;
+            gCurrentMenuPtr = &D_800E3CD0;
             temp_a0_3 = temp_a2 + 1;
-            D_80022098 = (s16) M2C_FIELD((temp_a0_2 + ((var_s2 + 1) * 0x50) + &D_800E38C4), u16 *, 2);
+            D_80022098 = (s16) M2C_FIELD((temp_a0_2 + ((var_s2 + 1) * 0x50) + &gMissionEntryTable), u16 *, 2);
             *(((s32) (temp_a2 << 0x10) >> 0xE) + &D_800E5400) = &D_800DD070;
             temp_v1_5 = temp_a2 + 2;
-            D_800E53F8 = temp_a0_3;
-            D_800E53F8 = temp_v1_5;
+            gActiveRecordIndex = temp_a0_3;
+            gActiveRecordIndex = temp_v1_5;
             *(((s32) (temp_a0_3 << 0x10) >> 0xE) + &D_800E5400) = &D_800E35A0;
-            D_800E53F8 = temp_a2 + 3;
+            gActiveRecordIndex = temp_a2 + 3;
             *(((s32) (temp_v1_5 << 0x10) >> 0xE) + &D_800E5400) = &D_800E3310;
         } else {
             var_v0_3 = &D_800DD070;
 block_62:
             var_s0_2 = (((Rec_func_800CA024_var_v0_3 *) var_v0_3)->m1C);
-            D_800E545C = var_v0_3;
+            gCurrentMenuPtr = var_v0_3;
         }
         goto block_69;
     case 2:
@@ -450,24 +450,24 @@ block_62:
             goto block_62;
         }
         func_800CE448();
-        temp_a1_3 = D_800E53F8;
+        temp_a1_3 = gActiveRecordIndex;
         temp_v1_6 = temp_a1_3 << 0x10;
-        D_800E53F8 = temp_a1_3 + 1;
+        gActiveRecordIndex = temp_a1_3 + 1;
         temp_a2_2 = (temp_v1_6 >> 0xE) + &D_800E5400;
         staged_field_global1 = D_80022096;
-        *temp_a2_2 = &D_800DDCE4;
+        *temp_a2_2 = &gFallbackMenuRecord;
         if (staged_field_global1 != 0) {
-            var_s0_2 = D_800DDCE4.m1C;
-            D_800E53F8 = temp_a1_3;
-            D_800E545C = &D_800DDCE4;
+            var_s0_2 = gFallbackMenuRecord.m1C;
+            gActiveRecordIndex = temp_a1_3;
+            gCurrentMenuPtr = &gFallbackMenuRecord;
         } else if ((u32) (temp_s0_3 - 3) >= 2U) {
             if ((temp_s0_3 == 6) || (temp_s0_3 == 0xA)) {
                 goto block_54;
             }
-            if ((D_800E5A40 == 0x10) || (((s32) D_800E5A48 / 256) == 0)) {
+            if ((D_800E5A40 == 0x10) || (((s32) gStorageFreeSpace / 256) == 0)) {
                 if (temp_s0_3 == 0) {
                     if (!(D_8008ED48 & 0x1000)) {
-                        var_v0_4 = &D_800E413C;
+                        var_v0_4 = &gNoStorageDataSet;
                     } else {
                         goto block_65;
                     }
@@ -477,26 +477,26 @@ block_62:
             }
             if (temp_s0_3 != 0) {
 block_61:
-                var_v0_3 = &D_800E4000;
+                var_v0_3 = &gStorageDataSet;
                 goto block_62;
             }
             D_800220AD = 1;
             if (D_8008ED48 & 0x1000) {
 block_65:
-                var_v0_4 = &D_800E48FC;
+                var_v0_4 = &gSelectionMenuRecord;
 block_66:
-                D_800E545C = var_v0_4;
+                gCurrentMenuPtr = var_v0_4;
             } else {
-                D_800E53F8 = temp_a1_3;
-                D_800E545C = *temp_a2_2;
+                gActiveRecordIndex = temp_a1_3;
+                gCurrentMenuPtr = *temp_a2_2;
             }
-            var_s0_2 = (((Rec_func_800CA024_D_800E545C *) D_800E545C)->m1C);
+            var_s0_2 = (((Rec_func_800CA024_D_800E545C *) gCurrentMenuPtr)->m1C);
         } else {
 block_54:
-            D_80176334 = &D_800E4000;
-            D_800E545C = &D_800E3EF8;
-            var_s0_2 = D_800E4000.m1C;
-            D_80177778 = var_s0_2;
+            gCurrentDataSet = &gStorageDataSet;
+            gCurrentMenuPtr = &D_800E3EF8;
+            var_s0_2 = gStorageDataSet.m1C;
+            gSavedSceneDataPtr = var_s0_2;
         }
         goto block_69;
     }

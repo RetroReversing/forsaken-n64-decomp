@@ -14,7 +14,7 @@ extern s32 D_80029B30;
 extern char D_800B5C80[];
 extern char D_800B5C70[];
 
-void func_80019BA4(void)
+void __osSiGetAccess(void)
 {
     s32 sp10;
 

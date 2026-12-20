@@ -15,7 +15,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-float func_8000C280(float);
+float cosf(float);
 s32 func_80007798(s32, s32, f32);
 s32 func_800C5A24();
 s32 func_800C5D20(s32 *, s32, s32, s32, s32, s32, f32, s32);
@@ -28,16 +28,16 @@ extern s16 D_800E286C;
 extern s16 D_800E286E;
 extern f32 D_800E2870;
 extern f32 D_800E2874;
-extern char D_800E2FB8[];
+extern char gMenuScreenDesc[];
 extern u16 D_800E5394;
 extern u16 D_800E5396;
 extern char D_800E53A0[];
-extern u16 D_800E5450;
-extern s16 D_800E5454;
-extern u16 D_800E5456;
-extern s32 *D_800E5460;
+extern u16 gSceneStateFlags;
+extern s16 gActiveSlotIndex;
+extern u16 gFadeProgress;
+extern s32 *gActiveDataPtr;
 extern void *D_80176318;
-extern u16 D_8017631C;
+extern u16 gListSelectedIndex;
 
 typedef struct { f32 __repair_v[3]; } __repair_vec3;
 struct __rows_D_800E53A0_4 { char pad[0x28]; struct { s32 m0; } e[1]; };
@@ -85,25 +85,25 @@ void func_800CE6AC(void) {
     void *temp_s1;
   s32 __repair_narrow_D_800E5456;
 
-    guard_value = (D_8017631C * 0x30); temp_s1 = (((Rec_func_800CE6AC_p80176318 *) D_80176318)->m0) + guard_value;
-    temp_s7 = D_800E5456;
-    if (!(D_800E5450 & 8))
+    guard_value = (gListSelectedIndex * 0x30); temp_s1 = (((Rec_func_800CE6AC_p80176318 *) D_80176318)->m0) + guard_value;
+    temp_s7 = gFadeProgress;
+    if (!(gSceneStateFlags & 8))
     {
         if (D_800E286C == 0)
         {
 
-            if ((((Rec_func_800CE6AC___repair_addr *) ((char *)(((D_800E5454 * 4) + D_800E53A0))))->m28) & 0x8000)
+            if ((((Rec_func_800CE6AC___repair_addr *) ((char *)(((gActiveSlotIndex * 4) + D_800E53A0))))->m28) & 0x8000)
             {
                 do { func_80007798(0x3E, 0, 1.0f);
-                D_800E5460 = D_800E2FB8; } while (0);
-                D_800E5450 |= 0xA;
+                gActiveDataPtr = gMenuScreenDesc; } while (0);
+                gSceneStateFlags |= 0xA;
             }
-            if ((((((struct __rows_D_800E53A0_4 *)D_800E53A0)->e[D_800E5454].m0)) & 8) || ((((struct __rows_D_800E53A0_4 *)D_800E53A0)->e[D_800E5454].m0) & 0x800))
+            if ((((((struct __rows_D_800E53A0_4 *)D_800E53A0)->e[gActiveSlotIndex].m0)) & 8) || ((((struct __rows_D_800E53A0_4 *)D_800E53A0)->e[gActiveSlotIndex].m0) & 0x800))
             {
-                if (D_8017631C != 0)
+                if (gListSelectedIndex != 0)
                 {
-                    D_800E5396 = D_8017631C;
-                    D_800E5394 = D_8017631C - 1;
+                    D_800E5396 = gListSelectedIndex;
+                    D_800E5394 = gListSelectedIndex - 1;
                     D_800E286C = 1;
                 }
                 else
@@ -114,10 +114,10 @@ void func_800CE6AC(void) {
             else
             {
 block_9:
-                if ((((((struct __rows_D_800E53A0_4 *)D_800E53A0)->e[D_800E5454].m0) & 4) || ((((struct __rows_D_800E53A0_4 *)D_800E53A0)->e[D_800E5454].m0) & 0x400)) && ((s32) D_8017631C < ((((Rec_func_800CE6AC_D_80176318 *) D_80176318)->m4) - 1)))
+                if ((((((struct __rows_D_800E53A0_4 *)D_800E53A0)->e[gActiveSlotIndex].m0) & 4) || ((((struct __rows_D_800E53A0_4 *)D_800E53A0)->e[gActiveSlotIndex].m0) & 0x400)) && ((s32) gListSelectedIndex < ((((Rec_func_800CE6AC_D_80176318 *) D_80176318)->m4) - 1)))
                 {
-                    D_800E5396 = D_8017631C;
-                    D_800E5394 = D_8017631C + 1;
+                    D_800E5396 = gListSelectedIndex;
+                    D_800E5394 = gListSelectedIndex + 1;
                     D_800E286C = 1;
                 }
             }
@@ -137,10 +137,10 @@ block_14:
             {
                 D_800E286C = -1;
                 do { do { temp_a0 = (((Rec_func_800CE6AC_D_80176318 *) D_80176318)->m0); } while (0); } while (0);
-                D_8017631C = D_800E5394;
+                gListSelectedIndex = D_800E5394;
                 if ((((Rec_func_800CE6AC_temp_s1 *) temp_s1)->m6) == M2C_FIELD((((s16) D_800E5394 * 0x30) + temp_a0), s16 *, 6))
                 {
-                    (*(__repair_vec3 *) ((s8 *) ((temp_a0 + (D_8017631C * 0x30))) + 0x18)) = (*(__repair_vec3 *) ((s8 *) (temp_s1) + 0x18));
+                    (*(__repair_vec3 *) ((s8 *) ((temp_a0 + (gListSelectedIndex * 0x30))) + 0x18)) = (*(__repair_vec3 *) ((s8 *) (temp_s1) + 0x18));
                 }
             }
             else
@@ -162,7 +162,7 @@ block_20:
                 D_800E286E = var_v0;
             }
         }
-        D_800E5456 = (u16) D_800E286E;
+        gFadeProgress = (u16) D_800E286E;
         if (M2C_FIELD((((s16) D_800E5396 * 0x30) + (((Rec_func_800CE6AC_p80176318 *) D_80176318)->m0)), s16 *, 6) != M2C_FIELD((((s16) D_800E5394 * 0x30) + (((Rec_func_800CE6AC_p80176318 *) D_80176318)->m0)), s16 *, 6))
         {
             var_s4 = (s32) ((f32) (s16) (u16) D_800E286E * 0.023529414f);
@@ -200,9 +200,9 @@ block_32:
         func_800C5D20(&sp30, (((Rec_func_800CE6AC_temp_s1 *) temp_s1)->mC), (((Rec_func_800CE6AC_temp_s1 *) temp_s1)->m10), (((Rec_func_800CE6AC_temp_s1 *) temp_s1)->m14), (s32) (((Rec_func_800CE6AC_temp_s1 *) temp_s1)->m6), var_v0_2 >> 0x10, (((Rec_func_800CE6AC_temp_s1 *) temp_s1)->m8), 2);
     }
     temp_fa0 = D_800E2870 + D_800E2874;
-    D_800E5456 = temp_s7;
+    gFadeProgress = temp_s7;
     D_800E2870 = temp_fa0;
-    temp_fv1 = func_8000C280(temp_fa0) * 64.0f;
+    temp_fv1 = cosf(temp_fa0) * 64.0f;
     if (!(2147483600.0f <= temp_fv1))
     {
         var_v0_2 = (s32) temp_fv1;
@@ -214,7 +214,7 @@ block_32:
     }
     var_v0_2 &= 0xFF;
     var_v0_2 = var_v0_2 + 0xB4;
-    __repair_narrow_D_800E5456 = (s16) D_800E5456;
+    __repair_narrow_D_800E5456 = (s16) gFadeProgress;
     guard_value = ((__repair_narrow_D_800E5456) >= var_v0_2);
     var_s0 = 0;
     if (guard_value)
@@ -222,11 +222,11 @@ block_32:
     }
     else
     {
-      var_s0 = var_v0_2 - D_800E5456;
+      var_s0 = var_v0_2 - gFadeProgress;
     }
-    if ((s32) D_8017631C < ((((Rec_func_800CE6AC_D_80176318 *) D_80176318)->m4) - 1))
+    if ((s32) gListSelectedIndex < ((((Rec_func_800CE6AC_D_80176318 *) D_80176318)->m4) - 1))
     {
-        temp_v0_2 = var_s0 - D_800E5456;
+        temp_v0_2 = var_s0 - gFadeProgress;
         if ((__repair_narrow_D_800E5456) >= var_s0)
         {
             var_s0 = 0;
@@ -238,13 +238,13 @@ block_32:
             do { func_800C82EC(0x3C, 0xBC, 0x20, 0x10, temp_v0_2 & 0xFF, 0); } while (0);
         }
     }
-    if (D_8017631C != 0)
+    if (gListSelectedIndex != 0)
     {
-        if ((s16) D_800E5456 >= var_s0)
+        if ((s16) gFadeProgress >= var_s0)
         {
             func_800C82EC(0x3C, 0x6A, 0x20, 0x10, 0, 0);
             return;
         }
-        func_800C82EC(0x3C, 0x6A, 0x20, 0x10, (unsigned char)(var_s0 - D_800E5456), 0);
+        func_800C82EC(0x3C, 0x6A, 0x20, 0x10, (unsigned char)(var_s0 - gFadeProgress), 0);
     }
 }

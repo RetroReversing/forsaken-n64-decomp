@@ -629,85 +629,61 @@ void func_80064950(u8* pattern, OSContStatus* data);
 u8 func_80062D50(u16 addr);
 u8 __osContDataCrc(u8 *data);
 s32 __osPfsGetStatus(OSMesgQueue *queue, int channel);
-extern u8 D_800B5D20;
+extern u8 contRamReadPending;
 extern OSTimer __osEepromTimer;
 extern OSMesg D_8014E850;
 extern OSMesgQueue D_80157038;
 extern OSPifRam __osEepPifRam;
 extern OSPifRam D_800BF2F0;
-extern OSPifRam D_800B5D30;
+extern OSPifRam contRamReadCmds;
 extern u8 D_800E81C8;
 extern s32 __osEepromRead16K;
 extern u8 __osPfsInodeCacheBank;
-void func_80019BA4(void);
-void func_80019C10(void);
+void __osSiGetAccess(void);
+void __osSiRelAccess(void);
 int func_80062BA0(void);
 void func_80062C60(void);
 static void __osPackRamReadData(int channel, u16 address);
-s32 __osContRamRead(OSMesgQueue* mq, int channel, u16 address, u8* D_800B2920) {
+/* Reads 32 bytes from controller-pak address `address` on `channel` into `data`, * going through the SI DMA buffer. Retries up to twice when the CRC is bad and * checks the pak status on a failed CRC. Returns 0, or the error code. */ s32 __osContRamRead(OSMesgQueue *mq, int channel, u16 address, u8 *data) {
     s32 ret = 0;
     int i;
-    u8* ptr = (u8*)&D_800B5D30;
-    __OSContRamReadFormat ramreadformat;
+    u8 *ptr = (u8 *)&contRamReadCmds;
+    __OSContRamReadFormat response;
     int retry = 2;
-    func_80019BA4();
-    D_800B5D20 = 2;
+    __osSiGetAccess();
+    contRamReadPending = 2;
     __osPackRamReadData(channel, address);
-    ret = __osSiRawStartDma(1, &D_800B5D30);
+    ret = __osSiRawStartDma(1, &contRamReadCmds);
     osRecvMesg(mq, 0, 1);
     do {
-        ret = __osSiRawStartDma(0, &D_800B5D30);
+        ret = __osSiRawStartDma(0, &contRamReadCmds);
         osRecvMesg(mq, 0, 1);
-        ptr = (u8*)&D_800B5D30;
+        ptr = (u8 *)&contRamReadCmds;
         if (channel != 0) {
             for (i = 0; i < channel; i++) {
                 ptr++;
             }
         }
-        ramreadformat = *((__OSContRamReadFormat*)(ptr));
-        ret = (((ramreadformat).rxsize & 0xC0) >> 4);
+        response = *((__OSContRamReadFormat *)(ptr));
+        ret = (((response).rxsize & 0xC0) >> 4);
         if (ret == 0) {
-            u8 c = __osContDataCrc((u8*)&ramreadformat.data);
-            if (c != ramreadformat.datacrc) {
+            u8 c = __osContDataCrc((u8 *)&response.data);
+            if (c != response.datacrc) {
                 ret = __osPfsGetStatus(mq, channel);
                 if (ret != 0) {
-                    func_80019C10();
+                    __osSiRelAccess();
                     return ret;
                 }
                 ret = 0x4;
             } else {
-                for (i = 0; i < ((s32)(sizeof(ramreadformat.data) / sizeof(ramreadformat.data[0]))); i++) {
-                    *D_800B2920++ = ramreadformat.data[i];
+                for (i = 0; i < ARRAY_COUNT(response.data); i++) {
+                    *data++ = response.data[i];
                 }
             }
         } else {
             ret = 1;
         }
     } while ((ret == 0x4) && retry-- >= 0);
-    func_80019C10();
+    __osSiRelAccess();
     return ret;
 }
-static void __osPackRamReadData(int channel, u16 address) ;
-            
-                                        
-          
-                                    
-                             
-                               
-                             
-                              
-                          
-                                                                      
-                                 
-                                                                                               
-                                     
-     
-                       
-                                       
-                       
-         
-     
-                                                  
-                                         
-                  
- 

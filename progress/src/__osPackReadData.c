@@ -1,6 +1,6 @@
 /* identical to __osPackReadData in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 extern char D_800B4A90[];
-extern u8 D_800B5CDC;
+extern u8 __osMaxControllers;
 
 typedef struct {
     u8 b[6];
@@ -27,7 +27,7 @@ void __osPackReadData(void)
         slot -= 1;
     } while (i >= 0);
 
-    count = D_800B5CDC;
+    count = __osMaxControllers;
     n = 0;
     *(s32 *)(D_800B4A90 + 0x128C) = 1;
 
@@ -39,7 +39,7 @@ void __osPackReadData(void)
     pat.tail[0] = -1;
     pat.tail[1] = -1;
 
-    for (i = 0; i < D_800B5CDC; i++) {
+    for (i = 0; i < __osMaxControllers; i++) {
         *(Buf8 *)dst = pat;
         dst += 8;
     }

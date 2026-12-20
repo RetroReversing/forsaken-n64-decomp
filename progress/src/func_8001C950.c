@@ -26,8 +26,8 @@ typedef struct {
     u8 dummy1;
 } __OSContRequesFormat;
 
-extern u32 D_800B5D30[16];
-extern u8 D_800B5CDC;
+extern u32 contRamReadCmds[16];
+extern u8 __osMaxControllers;
 
 void func_8001C950(u8 *pattern, OSContStatus *data) {
     u8 *pifEntry;
@@ -38,9 +38,9 @@ void func_8001C950(u8 *pattern, OSContStatus *data) {
     /* Reads each channel's init/query response from the PIF RAM. Fills data[i]
        with type and status for every channel that answered, and stores a bitmask
        of the connected channels in *pattern. */
-    pifEntry = (u8*)&D_800B5D30;
+    pifEntry = (u8*)&contRamReadCmds;
 
-    for (i = 0; i < D_800B5CDC; i++, pifEntry += sizeof(resp), data++) {
+    for (i = 0; i < __osMaxControllers; i++, pifEntry += sizeof(resp), data++) {
         resp = *((__OSContRequesFormat*)pifEntry);
         data->errno = (resp.rxsize & 0xC0) >> 4;
 

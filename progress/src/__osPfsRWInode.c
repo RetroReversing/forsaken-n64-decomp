@@ -811,64 +811,62 @@ s32 __osCheckId(OSPfs* pfs) {
     }
     return 0;
 }
-s32 __osPfsRWInode(OSPfs* pfs, __OSInode* inode, u8 flag, u8 bank) {
-    u8 sum;
-    int j;
+/* Reads or writes one of the two inode tables (bank 0 or 1) for a file. * flag 1 writes the inode's 8 pages to both the inode and mirror tables, with * the first page's checksum refreshed. flag 0 reads the inode from the table * and, if its checksum fails, restores it from the mirror, or returns 3 when * the mirror is bad too. */ s32 __osPfsRWInode(OSPfs* pfs, __OSInode* inode, u8 flag, u8 bank) {
+    u8 checksum;
+    int i;
     s32 ret;
-    int offset;
-    u8* addr;
-    if (pfs->activebank != 0) { pfs->activebank = 0; ret = __osPfsSelectBank(pfs); if (ret != 0) return ret; } (void)0;
-    offset = (bank > 0) ? 1 : pfs->inode_start_page;
+    int firstPage;
+    u8* pageAddr;
+
+    if (pfs->activebank != 0) {
+        pfs->activebank = 0;
+        ret = __osPfsSelectBank(pfs);
+        if (ret != 0) {
+            return ret;
+        }
+    }
+    (void)0;
+    firstPage = (bank > 0) ? 1 : pfs->inode_start_page;
     if (flag == 1) {
         inode->inode_page[0].inode_t.page =
-            func_80063590((u8*)&inode->inode_page[offset], (128 - offset) * 2);
+            func_80063590((u8*)&inode->inode_page[firstPage], (128 - firstPage) * 2);
     }
-    for (j = 0; j < 8; j++) {
-        addr = ((u8*)inode->inode_page + j * 32);
+    for (i = 0; i < 8; i++) {
+        pageAddr = ((u8*)inode->inode_page + i * 32);
         if (flag == 1) {
-            ret = __osContRamWrite(pfs->queue, pfs->channel, pfs->inode_table + bank * 8 + j, addr, 0);
-            ret = __osContRamWrite(pfs->queue, pfs->channel, pfs->minode_table + bank * 8 + j, addr, 0);
+            ret = __osContRamWrite(pfs->queue, pfs->channel, pfs->inode_table + bank * 8 + i, pageAddr, 0);
+            ret = __osContRamWrite(pfs->queue, pfs->channel, pfs->minode_table + bank * 8 + i, pageAddr, 0);
         } else {
-            ret = __osContRamRead(pfs->queue, pfs->channel, pfs->inode_table + bank * 8 + j, addr);
+            ret = __osContRamRead(pfs->queue, pfs->channel, pfs->inode_table + bank * 8 + i, pageAddr);
         }
         if (ret != 0) {
             return ret;
         }
     }
     if (flag == 0) {
-        sum = func_80063590((u8*)&inode->inode_page[offset], (128 - offset) * 2);
-        if (sum != inode->inode_page[0].inode_t.page) {
-            for (j = 0; j < 8; j++) {
-                addr = ((u8*)inode->inode_page + j * 32);
-                ret = __osContRamRead(pfs->queue, pfs->channel, pfs->minode_table + bank * 8 + j, addr);
+        checksum = func_80063590((u8*)&inode->inode_page[firstPage], (128 - firstPage) * 2);
+        if (checksum != inode->inode_page[0].inode_t.page) {
+            for (i = 0; i < 8; i++) {
+                pageAddr = ((u8*)inode->inode_page + i * 32);
+                ret = __osContRamRead(pfs->queue, pfs->channel, pfs->minode_table + bank * 8 + i, pageAddr);
             }
-            if (sum != inode->inode_page[0].inode_t.page) {
+            if (checksum != inode->inode_page[0].inode_t.page) {
                 return 3;
             }
-            for (j = 0; j < 8; j++) {
-                addr = ((u8*)inode->inode_page + j * 32);
+            for (i = 0; i < 8; i++) {
+                pageAddr = ((u8*)inode->inode_page + i * 32);
                 ret =
-                    __osContRamWrite(pfs->queue, pfs->channel, pfs->inode_table + bank * 8 + j, addr, 0);
+                    __osContRamWrite(pfs->queue, pfs->channel, pfs->inode_table + bank * 8 + i, pageAddr, 0);
             }
         }
         else
         {
-            for (j = 0; j < 8; j++)
+            for (i = 0; i < 8; i++)
             {
-                addr = ((u8 *)inode->inode_page + j * 32);
-                ret = __osContRamWrite(pfs->queue, pfs->channel, pfs->minode_table + bank * 8 + j, addr, 0);
+                pageAddr = ((u8 *)inode->inode_page + i * 32);
+                ret = __osContRamWrite(pfs->queue, pfs->channel, pfs->minode_table + bank * 8 + i, pageAddr, 0);
             }
         }
     }
     return 0;
-}
-s32 __osPfsSelectBank(OSPfs* pfs) {
-    u8 temp[32];
-    int i;
-    s32 ret = 0;
-    for (i = 0; i < 32; i++) {
-        temp[i] = pfs->activebank;
-    }
-    ret = __osContRamWrite(pfs->queue, pfs->channel, ((0x8000) / 32), temp, 0);
-    return ret;
 }

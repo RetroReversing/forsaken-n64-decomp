@@ -7,7 +7,7 @@ void func_80009D80(s32, s8 *);
 u32 func_8000A0B4(s32, u32);
 extern s32 D_80089FC8;
 extern u8 *D_80089FCC;
-extern s8 *D_800236B4;
+extern s8 *pfsErrorMsg;
 extern char D_80000EB0[];
 extern s8 D_80000EE0[];
 
@@ -83,13 +83,13 @@ void func_80009AD8(s32 arg0, s32 arg1, s32 arg2, u32 arg3) {
             break;
         default:
             sprintf(sp20, D_80000EB0, var_s5, sp124, temp_s0);
-            D_800236B4 = sp20;
+            pfsErrorMsg = sp20;
             *(s32 *) 0 = -1;
             break;
         }
     } while (var_s5 != 0x454E4421);
     if (arg2 != func_8000A0B4(sp120, arg3)) {
-        D_800236B4 = D_80000EE0;
+        pfsErrorMsg = D_80000EE0;
         *(s32 *) 0 = -1;
     }
 }

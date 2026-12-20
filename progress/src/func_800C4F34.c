@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_800E5380;
+extern M2C_UNK gMemBlockListHead;
 
 void func_800C4F34(void *arg0) {
     void **temp_v1;
@@ -30,11 +30,11 @@ void func_800C4F34(void *arg0) {
     if (temp_v1_2 != NULL) {
         M2C_FIELD(temp_v1_2, void ***, 4) = (void **) M2C_FIELD(arg0, void ***, 4);
     }
-    if (arg0 == M2C_FIELD(&D_800E5380, M2C_UNK **, 0)) {
-        M2C_FIELD(&D_800E5380, M2C_UNK **, 0) = (void *) M2C_FIELD(arg0, M2C_UNK **, 0);
+    if (arg0 == M2C_FIELD(&gMemBlockListHead, M2C_UNK **, 0)) {
+        M2C_FIELD(&gMemBlockListHead, M2C_UNK **, 0) = (void *) M2C_FIELD(arg0, M2C_UNK **, 0);
     }
-    if (arg0 == M2C_FIELD(&D_800E5380, M2C_UNK **, 4)) {
-        M2C_FIELD(&D_800E5380, M2C_UNK **, 4) = (void *) M2C_FIELD(arg0, M2C_UNK **, 0);
+    if (arg0 == M2C_FIELD(&gMemBlockListHead, M2C_UNK **, 4)) {
+        M2C_FIELD(&gMemBlockListHead, M2C_UNK **, 4) = (void *) M2C_FIELD(arg0, M2C_UNK **, 0);
     }
     M2C_FIELD(arg0, s32 *, 0x14) = 0;
 }

@@ -1,17 +1,17 @@
 #define M2C_FIELD(expr, type_ptr, offset) (((struct { __typeof__(*(type_ptr)0) v; } *)((s8 *)(expr) + (offset)))->v)
 typedef s32 M2C_UNK;
-float func_8000C280(float);
+float cosf(float);
 void guMtxXFMF(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 M2C_UNK func_800C5A60(s32, M2C_UNK *);
 extern f64 D_800B8B68;
 extern f32 D_800B8B70;
 extern f32 D_800B8B74;
-extern f32 D_800DC8C4;
-extern s16 D_800E4CF0;
+extern f32 gObjectSlotPool;
+extern s16 gActiveBufferIndex;
 extern u8 D_800E54C0[];
-extern u8 D_800E563C;
-extern u8 D_800E563D;
-extern u8 D_800E563E;
+extern u8 gSceneFillR;
+extern u8 gSceneFillG;
+extern u8 gSceneFillB;
 
 void func_800C8F7C(s32 arg0, s32 arg1) {
     s32 __index_D_800E54C0;
@@ -58,7 +58,7 @@ f32 __repair_phase_temp_ft0;
 
     { long long phantom_wide = arg0; }
     arg1_late = arg1;
-__repair_addr = (char *)(((D_800E4CF0 * 4) + (arg0 * 8)) + __base_D_800E54C0);
+__repair_addr = (char *)(((gActiveBufferIndex * 4) + (arg0 * 8)) + __base_D_800E54C0);
 
 
     temp_v0 = *(s32 *)(__repair_addr);
@@ -67,15 +67,15 @@ __repair_addr = (char *)(((D_800E4CF0 * 4) + (arg0 * 8)) + __base_D_800E54C0);
     if (temp_s1 != 0) {
         var_v1 = M2C_FIELD(temp_v0, s32 *, 4) + 0xE;
         do {
-            do { M2C_FIELD(var_v1, u8 *, var_a3 * 0x10 - 2) = (u8) D_800E563C;
-            M2C_FIELD(var_v1, u8 *, var_a3 * 0x10 - 1) = (u8) D_800E563D; } while (0);
+            do { M2C_FIELD(var_v1, u8 *, var_a3 * 0x10 - 2) = (u8) gSceneFillR;
+            M2C_FIELD(var_v1, u8 *, var_a3 * 0x10 - 1) = (u8) gSceneFillG; } while (0);
             var_a3 += 1;
-            M2C_FIELD(var_v1, u8 *, (var_a3 - 1) * 0x10) = (u8) D_800E563E;
+            M2C_FIELD(var_v1, u8 *, (var_a3 - 1) * 0x10) = (u8) gSceneFillB;
         } while (var_a3 < temp_s1);
     }
     var_s4 = 0;
-    var_s2 = &D_800DC8C4;
-    var_s0 = (void *)(&D_800DC8C4); var_s0 = (void *)((char *)var_s0 + (s32)(0x12));
+    var_s2 = &gObjectSlotPool;
+    var_s0 = (void *)(&gObjectSlotPool); var_s0 = (void *)((char *)var_s0 + (s32)(0x12));
     temp_fs2 = 6.283185307179586;
     temp_fs1 = D_800B8B70;
     loop_goto_1:
@@ -93,7 +93,7 @@ __repair_addr = (char *)(((D_800E4CF0 * 4) + (arg0 * 8)) + __base_D_800E54C0);
                 if (temp_fs2 <= temp_fv0) {
                     M2C_FIELD(var_s0, f32 *, 0xA) = (f32) (temp_fv0 - temp_fs2);
                 }
-                var_fs0 += M2C_FIELD(var_s0, f32 *, 2) * func_8000C280(M2C_FIELD(var_s0, f32 *, 0xA));
+                var_fs0 += M2C_FIELD(var_s0, f32 *, 2) * cosf(M2C_FIELD(var_s0, f32 *, 0xA));
             }
 join_0:
             if (!(var_fs0 <= 0.0f)) {
@@ -106,15 +106,15 @@ join_0:
                 if (temp_fs2 <= temp_fv0_2) {
                     M2C_FIELD(var_s0, f32 *, 0x1E) = (f32) (temp_fv0_2 - temp_fs2);
                 }
-                sp60 += M2C_FIELD(var_s0, f32 *, 0xE) * func_8000C280(M2C_FIELD(var_s0, f32 *, 0x1E));
-                sp64 += M2C_FIELD(var_s0, f32 *, 0x12) * func_8000C280(M2C_FIELD(var_s0, f32 *, 0x1E) + M2C_FIELD(var_s0, f32 *, 0x22));
-                sp68 += M2C_FIELD(var_s0, f32 *, 0x16) * func_8000C280(M2C_FIELD(var_s0, f32 *, 0x1E) + M2C_FIELD(var_s0, f32 *, 0x26));
+                sp60 += M2C_FIELD(var_s0, f32 *, 0xE) * cosf(M2C_FIELD(var_s0, f32 *, 0x1E));
+                sp64 += M2C_FIELD(var_s0, f32 *, 0x12) * cosf(M2C_FIELD(var_s0, f32 *, 0x1E) + M2C_FIELD(var_s0, f32 *, 0x22));
+                sp68 += M2C_FIELD(var_s0, f32 *, 0x16) * cosf(M2C_FIELD(var_s0, f32 *, 0x1E) + M2C_FIELD(var_s0, f32 *, 0x26));
                 if (arg1 != 0) {
                     func_800C5A60(arg1_late, sp20);
                     guMtxXFMF(sp20, sp60, sp64, sp68, &sp60, &sp64, &sp68);
                 }
                 var_a3_2 = 0;
-                __index_D_800E54C0 = (((arg0 * 8))) + (((D_800E4CF0 * 4)));
+                __index_D_800E54C0 = (((arg0 * 8))) + (((gActiveBufferIndex * 4)));
                 { u8 *__base_D_800E54C0_site_1 = D_800E54C0; var_t0 = M2C_FIELD(*(s32 *)(__base_D_800E54C0_site_1 + __index_D_800E54C0), s16 **, 4); }
                 if (temp_s1 != 0) {
                     var_a1 = (s8 *) var_t0 + 0xE;

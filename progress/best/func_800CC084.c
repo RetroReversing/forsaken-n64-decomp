@@ -18,12 +18,12 @@ extern f32 m2c_fbits;
 
 M2C_UNK func_800C6044(s32, M2C_UNK);                /* extern */
 extern u16 D_80022098;
-extern M2C_UNK *D_800236B4;
+extern M2C_UNK *pfsErrorMsg;
 extern u8 D_800400F0[];
 extern s16 D_80040158;
 extern s16 D_8004015A;
 extern M2C_UNK D_800B9468;
-extern u8 D_800DC6E8[];
+extern u8 gMenuItemStateTable[];
 extern M2C_UNK D_800DC724;
 extern u8 D_800DD484[];
 extern M2C_UNK D_800E54C0;
@@ -41,7 +41,7 @@ char *__repair_addr;
   (void)&arg0;
   arg0 = arg0_in;
   arg0_in = 0;
-  __base_D_800DC6E8 = D_800DC6E8;
+  __base_D_800DC6E8 = gMenuItemStateTable;
   temp_t3 = D_80040158;
   temp_t3 *= 2;
   {
@@ -98,7 +98,7 @@ char *__repair_addr;
         break;
         default:
         {
-          D_800236B4 = &D_800B9468;
+          pfsErrorMsg = &D_800B9468;
           __builtin_mips_debug_break_1_1();
         }
         break;

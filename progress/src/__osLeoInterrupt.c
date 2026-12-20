@@ -1,7 +1,7 @@
 /* identical to func_800A12E0 in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001E6B0 in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001E6B0 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001E6B0 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
+/* identical to __osLeoInterrupt in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
+/* identical to __osLeoInterrupt in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
+/* identical to __osLeoInterrupt in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_8008FBC0 in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 typedef struct {
     s32 errStatus;
@@ -21,7 +21,7 @@ typedef struct {
     s32 pad14;
     DiskBlock block[2];
 } DiskXfer;
-extern void func_8001E300(void*,s32,u32,s32,s32);
+extern void piStartDma(void*,s32,u32,s32,s32);
 extern s32 D_80028A70;
 extern u8 *D_800B7274;
 extern void __osLeoResume(void),__osLeoAbnormalResume(void);
@@ -36,14 +36,14 @@ extern void __osLeoResume(void),__osLeoAbnormalResume(void);
  * starts the next DMA into the block's DRAM buffer, and marks the block's
  * errStatus. Returns 1 while the transfer is still running, 0 when the drive
  * has finished, and resumes or aborts the LEO command when it is done. */
-s32 __osLeoInterrupt(void) {
+/* Disk drive (LEO) interrupt step: advances the current read/seek transfer by one step and reports whether the drive is still busy. */ s32 __osLeoInterrupt(void) {
     volatile s32 pi_status;
     s32 status;
-    u32 bm_ctl;
+    u32 bmCtl;
     DiskXfer *xfer;
     DiskBlock *blk;
-    DiskBlock *blk0;
-    s32 *c2;
+    DiskBlock *firstBlock;
+    s32 *c2Words;
 
     xfer = (DiskXfer *)(D_800B7274 + 0x14);
     blk = &xfer->block[xfer->blockNum];
@@ -87,7 +87,7 @@ s32 __osLeoInterrupt(void) {
         }
         blk->dramAddr += blk->sectorSize;
         xfer->sectorNum++;
-        func_8001E300(D_800B7274, 1, 0x05000400, blk->dramAddr, blk->sectorSize);
+        piStartDma(D_800B7274, 1, 0x05000400, blk->dramAddr, blk->sectorSize);
         return 1;
     }
     if (xfer->cmdType == 0) {
@@ -105,8 +105,8 @@ s32 __osLeoInterrupt(void) {
         } else {
             blk->dramAddr += blk->sectorSize;
         }
-        bm_ctl = LEO_BM_CTL;
-        if (((bm_ctl & 0x200000) && (bm_ctl & 0x400000)) || (bm_ctl & 0x02000000)) {
+        bmCtl = LEO_BM_CTL;
+        if (((bmCtl & 0x200000) && (bmCtl & 0x400000)) || (bmCtl & 0x02000000)) {
             if (blk->C1ErrNum > 3) {
                 if (xfer->transferMode != 3 || xfer->sectorNum > 0x52) {
                     blk->errStatus = 0x17;
@@ -134,20 +134,20 @@ s32 __osLeoInterrupt(void) {
                 xfer->cmdType = 2;
                 blk->errStatus = 0;
             }
-            func_8001E300(D_800B7274, 0, 0x05000000, blk->C2Addr, blk->sectorSize * 4);
+            piStartDma(D_800B7274, 0, 0x05000000, blk->C2Addr, blk->sectorSize * 4);
             return 1;
         }
         if (xfer->sectorNum == -1 && xfer->transferMode == 2 && xfer->blockNum == 1) {
-            blk0 = &xfer->block[0];
-            if (blk0->C1ErrNum == 0) {
-                c2 = (s32 *)blk0->C2Addr;
-                if (c2[0] | c2[1] | c2[2] | c2[3]) {
-                    blk0->errStatus = 24;
+            firstBlock = &xfer->block[0];
+            if (firstBlock->C1ErrNum == 0) {
+                c2Words = (s32 *)firstBlock->C2Addr;
+                if (c2Words[0] | c2Words[1] | c2Words[2] | c2Words[3]) {
+                    firstBlock->errStatus = 24;
                     __osLeoAbnormalResume();
                     return 1;
                 }
             }
-            blk0->errStatus = 0;
+            firstBlock->errStatus = 0;
             __osLeoResume();
         }
         xfer->sectorNum++;
@@ -157,7 +157,7 @@ s32 __osLeoInterrupt(void) {
                 __osLeoAbnormalResume();
                 return 1;
             }
-            func_8001E300(D_800B7274, 0, 0x05000400, blk->dramAddr, blk->sectorSize);
+            piStartDma(D_800B7274, 0, 0x05000400, blk->dramAddr, blk->sectorSize);
             blk->errStatus = 0;
             return 1;
         }

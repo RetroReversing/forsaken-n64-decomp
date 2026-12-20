@@ -652,62 +652,62 @@ extern OSPifRam D_80156BF0;
 extern u8 D_800E81C8;
 extern s32 __osEepromRead16K;
 extern u8 __osPfsInodeCacheBank;
-void func_80019BA4(void);
-void func_80019C10(void);
+void __osSiGetAccess(void);
+void __osSiRelAccess(void);
 int func_80062BA0(void);
 void func_80062C60(void);
-s32 osPfsInitPak(OSMesgQueue* queue, OSPfs* pfs, int channel) {
-    int k;
-    s32 ret = 0;
-    u16 sum;
-    u16 isum;
-    u8 temp[32];
-    __OSPackId* id;
-    __OSPackId newid;
-    func_80019BA4();
-    ret = __osPfsGetStatus(queue, channel);
-    func_80019C10();
-    if (ret != 0) {
-        return ret;
+/* Opens a controller pak: checks its status, reads and validates the ID block, caches the ID and bank layout in pfs, then runs osPfsChecker. */ s32 osPfsInitPak(OSMesgQueue* queue, OSPfs* pfs, int channel) {
+    int i;
+    s32 result = 0;
+    u16 checksum;
+    u16 inverseChecksum;
+    u8 idBlock[32];
+    __OSPackId* idPtr;
+    __OSPackId repairedId;
+    __osSiGetAccess();
+    result = __osPfsGetStatus(queue, channel);
+    __osSiRelAccess();
+    if (result != 0) {
+        return result;
     }
     pfs->queue = queue;
     pfs->channel = channel;
     pfs->status = 0;
-    ret = (pfs->activebank = (0), __osPfsSelectBank((pfs))); if (ret != 0) return ret;
-    ret = __osContRamRead(pfs->queue, pfs->channel, 1, temp); if (ret != 0) return ret;
-    __osIdCheckSum((u16*)temp, &sum, &isum);
-    id = (__OSPackId*)temp;
-    if ((id->checksum != sum) || (id->inverted_checksum != isum)) {
-        ret = __osCheckPackId(pfs, id);
-        if (ret != 0) {
-            return ret;
+    result = (pfs->activebank = (0), __osPfsSelectBank((pfs))); if (result != 0) return result;
+    result = __osContRamRead(pfs->queue, pfs->channel, 1, idBlock); if (result != 0) return result;
+    __osIdCheckSum((u16*)idBlock, &checksum, &inverseChecksum);
+    idPtr = (__OSPackId*)idBlock;
+    if ((idPtr->checksum != checksum) || (idPtr->inverted_checksum != inverseChecksum)) {
+        result = __osCheckPackId(pfs, idPtr);
+        if (result != 0) {
+            return result;
         }
-        else if (ret != 0) {
-            return ret;
+        else if (result != 0) {
+            return result;
         }
     }
-    if (!(id->deviceid & 1)) {
-        ret = __osRepairPackId(pfs, id, &newid);
-        if (ret != 0) {
-            return ret;
+    if (!(idPtr->deviceid & 1)) {
+        result = __osRepairPackId(pfs, idPtr, &repairedId);
+        if (result != 0) {
+            return result;
         }
-        id = &newid;
-        if (!(id->deviceid & 1)) {
+        idPtr = &repairedId;
+        if (!(idPtr->deviceid & 1)) {
             return 11;
         }
     }
-    for (k = 0; k < ((s32)(sizeof(pfs->id) / sizeof(pfs->id[0]))); k++) {
-        pfs->id[k] = ((u8 *)id)[k];
+    for (i = 0; i < ((s32)(sizeof(pfs->id) / sizeof(pfs->id[0]))); i++) {
+        pfs->id[i] = ((u8 *)idPtr)[i];
     }
-    pfs->version = id->version;
-    pfs->banks = id->banks;
+    pfs->version = idPtr->version;
+    pfs->banks = idPtr->banks;
     pfs->inode_start_page = 1 + 2 + (2 * pfs->banks);
     pfs->dir_size = 2 * 8;
     pfs->inode_table = 1 * 8;
     pfs->minode_table = (1 + pfs->banks) * 8;
     pfs->dir_table = pfs->minode_table + (pfs->banks * 8);
-    ret = __osContRamRead(pfs->queue, pfs->channel, 7, pfs->label); if (ret != 0) return ret;
-    ret = osPfsChecker(pfs);
+    result = __osContRamRead(pfs->queue, pfs->channel, 7, pfs->label); if (result != 0) return result;
+    result = osPfsChecker(pfs);
     pfs->status |= 0x1;
-    return ret;
+    return result;
 }

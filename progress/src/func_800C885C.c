@@ -17,10 +17,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK *D_800236B4;
-extern M2C_UNK D_800B8B48;
+extern M2C_UNK *pfsErrorMsg;
+extern M2C_UNK sUnusedRoutineMsg;
 
 void func_800C885C(void) {
-    D_800236B4 = &D_800B8B48;
+    pfsErrorMsg = &sUnusedRoutineMsg;
     __builtin_mips_debug_break_1_1();
 }

@@ -11,7 +11,7 @@ extern s16 D_80040178;
 extern u8 D_8004017C;
 extern u8 D_8008ED6E;
 extern s32 D_800DDAC4;
-extern s32 *D_800E5460;
+extern s32 *gActiveDataPtr;
 
 void func_800CAF80(void) {
     s32 i;
@@ -23,7 +23,7 @@ void func_800CAF80(void) {
         D_80022094 = t;
         D_80040178 = 0;
         D_8004010E = 0;
-        D_800E5460 = &D_800DDAC4;
+        gActiveDataPtr = &D_800DDAC4;
         D_80040150 = D_8004017C;
         D_80022098 = D_8004013A;
     } else {

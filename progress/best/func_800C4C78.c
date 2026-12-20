@@ -5,7 +5,7 @@ typedef struct ListNode {
     s32 id;
 } ListNode;
 
-extern ListNode *D_800E5380[];
+extern ListNode *gMemBlockListHead[];
 s32 func_800C4D18(void *, ListNode **);
 s32 func_800C4FC0(void);
 
@@ -19,7 +19,7 @@ s32 func_800C4C78(s32 arg0) {
     if (arg0 == 0) {
         goto decomp_shared_return;
     }
-    head = (ListNode **)D_800E5380;
+    head = (ListNode **)gMemBlockListHead;
     n = head[1];
     if (n == NULL) {
         return -1;

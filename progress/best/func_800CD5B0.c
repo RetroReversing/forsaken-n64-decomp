@@ -24,7 +24,7 @@ extern s32 D_8002209C;
 extern f32 D_800220A0;
 extern s32 D_800220B4;
 extern f32 D_800B99E8;
-extern s32 D_800DC410[][5];
+extern s32 gMissionNameTable[][5];
 extern char D_800DD4D0[];
 extern s32 D_800DD55C[][5];
 extern char D_800DD65C[];
@@ -58,7 +58,7 @@ void func_800CD5B0(void) {
     
 
     { do {  } while (0); }
-    (((Rec_func_800CD5B0_temp_t0 *) ((D_800220B4 * 4) + D_800DD65C))->m4) = (s32) D_800DC410[D_80022098][D_800220B4];
+    (((Rec_func_800CD5B0_temp_t0 *) ((D_800220B4 * 4) + D_800DD65C))->m4) = (s32) gMissionNameTable[D_80022098][D_800220B4];
 
     sprintf((((Rec_func_800CD5B0_temp_t0 *) ((D_800220B4 * 4) + D_800DD65C))->m38), "%s%s", *(s32 *)((D_800220B4 * 4) + D_800DD7C8), D_800DD804[temp_fv1 = (s32) M2C_FIELD(((char *)((((Rec_func_800CD5B0_D_800DD65C *) D_800DD65C)->m64))), f32 *, 4)][D_800220B4]);
     if (temp_fv1 != 0) {

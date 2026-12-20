@@ -33,7 +33,7 @@ extern M2C_UNK D_800BA444;
 extern M2C_UNK D_800BA460;
 extern f32 D_800BA480;
 extern f32 D_800BA484;
-extern f32 D_800E5640[];
+extern f32 gSceneTimerSeconds[];
 extern f32 D_800E5644;
 
 typedef struct {
@@ -82,7 +82,7 @@ void func_800CDF40(void) {
     s32 temp_s0;
     s32 temp_s1;
 
-    held_D_800E5640 = D_800E5640[0];
+    held_D_800E5640 = gSceneTimerSeconds[0];
     temp_s0 = (s32) (D_800400D8.m0 * 0.00027777778f) % 60;
     temp_s1 = (s32) held_D_800E5640 % 60;
     sprintf(D_800DDAF8.m24, "TIME PLAYED  %d:%02d", temp_s0, temp_s1);

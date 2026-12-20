@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_800E545C;
+extern void *gCurrentMenuPtr;
 
 void func_800CD598(void) {
-    M2C_FIELD(D_800E545C, s16 *, 6) = (s16) (M2C_FIELD(D_800E545C, u16 *, 4) - 1);
+    M2C_FIELD(gCurrentMenuPtr, s16 *, 6) = (s16) (M2C_FIELD(gCurrentMenuPtr, u16 *, 4) - 1);
 }

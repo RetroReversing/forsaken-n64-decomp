@@ -3,8 +3,8 @@
 /* identical to __lookupSoundQuick in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_800319F4 in PENNY RACERS (matched), with its names changed by decompdecomp */
 extern char D_80001600[];
-extern char D_80001604[];
-extern void func_80011B50();
+extern char gSeqPlayerFileName[];
+extern void alAssert();
 inline static char *inline_fn(char *arg0, s32 arg1)
 {
   return arg0 + (arg1 * 4);
@@ -27,7 +27,7 @@ void *__lookupSoundQuick(char *arg0, unsigned char arg1, unsigned char arg2, uns
   lo = 1;
   if (tbl == NULL)
   {
-    func_80011B50(D_80001600, D_80001604, 886, (*((char **) (arg0 + 0x60))) + (arg3 * 16));
+    alAssert(D_80001600, gSeqPlayerFileName, 886, (*((char **) (arg0 + 0x60))) + (arg3 * 16));
   }
   if (hi > 0)
   {

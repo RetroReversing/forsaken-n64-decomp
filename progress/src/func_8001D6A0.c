@@ -3,7 +3,7 @@
 /* identical to func_8001D6A0 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_8001D6A0 in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 extern s32 D_800B5D6C;
-extern s8 D_800B5D20;
+extern s8 contRamReadPending;
 
 typedef struct {
     s8 a;
@@ -31,7 +31,7 @@ void func_8001D6A0(s32 zero_count) {
     *status_word = 1;
     cmd.a = 1;
     cmd.b = 3;
-    D_800B5D20 = 0;
+    contRamReadPending = 0;
     cmd.c = 0;
     fill = 0xFF;
     cmd.d = fill;

@@ -1,14 +1,14 @@
-/* identical to func_8001E5B0 in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001E5B0 in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001E5B0 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
+/* identical to osLeoDiskInit in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
+/* identical to osLeoDiskInit in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
+/* identical to osLeoDiskInit in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 extern u8 D_800B7204[];
 extern s32 D_800B720C;
 extern s32 D_800B7210;
 extern s32 D_800B7274;
 extern s32 D_80029C6C;
 s32 bzero(void *, s32);
-s32 func_8000E530(void);
-void func_8000E550(s32);
+s32 __osDisableInt(void);
+void __osRestoreInt(s32);
 
 void *osLeoDiskInit(void) {
     u8 *p = D_800B7204;
@@ -28,11 +28,11 @@ void *osLeoDiskInit(void) {
     *(volatile s32 *)0xA4600030 = 2;
     D_800B7210 = 0;
     bzero(p + 0x10, 0x60);
-    v = func_8000E530();
+    v = __osDisableInt();
     old = D_80029C6C;
     D_80029C6C = (s32)(p - 4);
     D_800B7274 = (s32)(p - 4);
     *(s32 *)(p - 4) = old;
-    func_8000E550(v);
+    __osRestoreInt(v);
     return p - 4;
 }

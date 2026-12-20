@@ -9,11 +9,11 @@
 /* identical to osContStartReadData in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osContStartReadData in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osContStartReadData in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-extern char D_800B5CE0[];
-extern u8 D_800B5D20;
+extern char contPifRam[];
+extern u8 contRamReadPending;
 s32 osRecvMesg(s32, s32, s32);
-void func_80019BA4(void);
-void func_80019C10(void);
+void __osSiGetAccess(void);
+void __osSiRelAccess(void);
 void __osPackReadData(void);
 s32 __osSiRawStartDma(s32, void *);
 
@@ -24,14 +24,14 @@ s32 osContStartReadData(s32 mq)
 {
     s32 ret;
 
-    func_80019BA4();
-    if (D_800B5D20 != 1) {
+    __osSiGetAccess();
+    if (contRamReadPending != 1) {
         __osPackReadData();
-        __osSiRawStartDma(1, D_800B5CE0);
+        __osSiRawStartDma(1, contPifRam);
         osRecvMesg(mq, 0, 1);
     }
-    ret = __osSiRawStartDma(0, D_800B5CE0);
-    D_800B5D20 = 1;
-    func_80019C10();
+    ret = __osSiRawStartDma(0, contPifRam);
+    contRamReadPending = 1;
+    __osSiRelAccess();
     return ret;
 }

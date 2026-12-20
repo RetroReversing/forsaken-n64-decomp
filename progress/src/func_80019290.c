@@ -12,14 +12,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_80028A90;
+extern void *__osRunningThread;
 
 s32 func_80019290(void *arg0) {
     void *var_a0;
 
     var_a0 = arg0;
     if (var_a0 == NULL) {
-        var_a0 = D_80028A90;
+        var_a0 = __osRunningThread;
     }
     return M2C_FIELD(var_a0, s32 *, 4);
 }

@@ -1,4 +1,4 @@
-extern u8 D_800E4CF2;
+extern u8 gRasterBarEnabled;
 extern char D_8038F800[];
 extern char D_803B5000[];
 u32 func_80018E00(void);
@@ -12,7 +12,7 @@ void func_800D15E8(s32 arg0, s32 arg1, u32 arg2) {
     char *p2;
     u16 i;
 
-    if (D_800E4CF2 != 0) {
+    if (gRasterBarEnabled != 0) {
         idx = func_80018E00() >> 1;
         if (idx >= 0xF0) {
             idx = 0xEF;

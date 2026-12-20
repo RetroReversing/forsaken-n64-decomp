@@ -26,7 +26,7 @@ extern signed char D_8008ED44;
 extern signed char D_8008ED46;
 s32 func_80002E80();
 s32 func_8000B5D0();
-s32 func_8000BBE8();
+s32 pfsHandleRequest();
 s32 osCreateMesgQueue();
 s32 osRecvMesg();
 s32 osSetEventMesg();
@@ -35,27 +35,27 @@ s32 osContGetQuery();
 s32 osContStartReadData();
 s32 osContGetReadData();
 s32 osContInit();
-s32 func_8001D7B0();
-s32 func_8001D970();
+s32 osMotorCheck();
+s32 rumblePakReadState();
 s32 osInvalDCache();
 extern char D_80000F90[];
 extern char D_80000FA8[];
-extern s32 *D_800236B4;
+extern s32 *pfsErrorMsg;
 extern u8 D_800287B0;
 extern u8 D_800287B1;
 extern s32 D_800287B8;
 extern s32 D_800287BC;
 extern s32 D_800287C0;
-extern char D_8008E600[];
+extern char pfsStates[];
 extern char D_8008E620[];
-extern char D_8008E670[];
+extern char pfsReplyQueue[];
 extern char D_8008E690[];
 extern char D_8008E6E0[];
 extern char D_8008E6F0[];
 extern s32 D_8008E708;
 extern char D_8008EBA0[];
 extern s32 D_8008ED48;
-extern char D_800B5CE0[];
+extern char contPifRam[];
 
 void func_8000B698(void) {
     s32 sp10;
@@ -88,10 +88,10 @@ void func_8000B698(void) {
     sp38 = 2;
     func_80002E80(&D_8008ED48, 0, 0x18);
     func_80002E80(&D_8008E708, 0, 0x10);
-    osCreateMesgQueue(D_8008E600, D_8008E620, 0x14);
-    osCreateMesgQueue(D_8008E670, D_8008E690, 0x14);
-    osSetEventMesg(5, D_8008E600, &sp38);
-    osContInit(D_8008E600, &D_800287B0, D_8008E6E0);
+    osCreateMesgQueue(pfsStates, D_8008E620, 0x14);
+    osCreateMesgQueue(pfsReplyQueue, D_8008E690, 0x14);
+    osSetEventMesg(5, pfsStates, &sp38);
+    osContInit(pfsStates, &D_800287B0, D_8008E6E0);
     sp68 = 0x8000;
     D_8008ED47 = 0x17;
     D_8008ED45 = 0x17;
@@ -100,7 +100,7 @@ void func_8000B698(void) {
     D_800287B1 = D_800287B0;
 loop_1:
 loop_2:
-    var_a0 = D_8008E600;
+    var_a0 = pfsStates;
 loop_3:
     D_800287C0 = 1;
     osRecvMesg(var_a0, &sp60, 1);
@@ -164,23 +164,23 @@ loop_3:
             } while (var_a2 != temp_t0);
             *(s32 *)var_a3 = *(s32 *)var_a2;
         } else {
-            func_8000BBE8(sp60);
+            pfsHandleRequest(sp60);
         }
         goto loop_2;
     case 1:
         if (!(var_s7 & 0xFF)) {
             if (sp68 != 0x8000) {
                 if (sp68 != 0x8001) {
-                    var_a0 = D_8008E600;
+                    var_a0 = pfsStates;
                 } else {
-                    if (osContStartReadData(D_8008E600) == 0) {
+                    if (osContStartReadData(pfsStates) == 0) {
                         var_t2 = 0x8000;
                         goto block_29;
                     }
                     goto loop_2;
                 }
             } else {
-                if (osContStartQuery(D_8008E600) == 0) {
+                if (osContStartQuery(pfsStates) == 0) {
                     var_t2 = 0x8001;
 block_29:
                     sp68 = var_t2;
@@ -195,7 +195,7 @@ block_31:
                 if (sp68 != 0x8001) {
 
                 } else {
-                    osInvalDCache(D_800B5CE0, 0x40);
+                    osInvalDCache(contPifRam, 0x40);
                     osContGetQuery(D_8008E6E0);
                     var_s3 = 0;
                     var_a2_2 = &D_8008E708;
@@ -210,7 +210,7 @@ block_31:
                     var_s7 = 0;
                 }
             } else {
-                osInvalDCache(D_800B5CE0, 0x40);
+                osInvalDCache(contPifRam, 0x40);
                 osContGetReadData(D_8008E6F0);
                 var_s3_2 = 0;
                 var_a2_3 = &D_8008ED48;
@@ -253,11 +253,11 @@ block_48:
                     if (temp_v0_2 != 0x16) {
                         if ((s32) temp_v0_2 < 0x17) {
                             if (temp_v0_2 != 0x15) {
-                                D_800236B4 = D_80000F90;
+                                pfsErrorMsg = D_80000F90;
                                 goto block_65;
                             }
                             if (M2C_FIELD(var_s0_2, u8 *, 0) != 0) {
-                                func_8001D970(var_s1);
+                                rumblePakReadState(var_s1);
                                 M2C_FIELD(var_s0_2, u8 *, 1) = 0x17U;
                             } else {
                                 goto block_62;
@@ -267,16 +267,16 @@ block_48:
                         if (temp_v0_2 == 0x17) {
                             var_s1 += 0x68;
                         } else {
-                            D_800236B4 = D_80000F90;
+                            pfsErrorMsg = D_80000F90;
 block_65:
                             *(s32 *)NULL = -1;
                             goto block_66;
                         }
                     } else {
                         if (M2C_FIELD(var_s0_2, u8 *, 0) != 0) {
-                            func_8001D7B0(var_s1);
-                            func_8001D7B0(var_s1);
-                            func_8001D7B0(var_s1);
+                            osMotorCheck(var_s1);
+                            osMotorCheck(var_s1);
+                            osMotorCheck(var_s1);
                         }
 block_62:
                         M2C_FIELD(var_s0_2, u8 *, 1) = 0x17U;
@@ -292,7 +292,7 @@ block_66:
                 var_s0_2 += 2;
             } while (var_s3_3 < 4);
             if (sp10 != 0) {
-                func_8000BBE8(&sp10);
+                pfsHandleRequest(&sp10);
             }
             goto loop_2;
         }
@@ -303,7 +303,7 @@ block_66:
         }
         goto block_48;
     }
-    D_800236B4 = D_80000FA8;
+    pfsErrorMsg = D_80000FA8;
     *(s32 *)NULL = -1;
     goto loop_2;
 }

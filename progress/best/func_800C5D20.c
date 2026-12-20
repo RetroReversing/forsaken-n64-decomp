@@ -25,9 +25,9 @@ extern void *D_8004011C;
 extern f32 D_800B8AA8;
 extern f32 D_800B8AAC;
 extern f32 D_800B8AB0;
-extern s32 D_800DC8C0;
-extern u16 D_800E5450;
-extern s16 D_800E5456;
+extern s32 gSceneFrameCounter;
+extern u16 gSceneStateFlags;
+extern s16 gFadeProgress;
 extern s32 D_800E54C0[][2];
 
 typedef struct {
@@ -97,8 +97,8 @@ void func_800C5D20(s32 *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4, u16 arg5, 
     temp_s3 = func_800C5AE8(arg0);
     temp_ft0 = 0.75f;
     temp_ft0 *= arg6;
-    if (D_800E5450 & 8) {
-        var_s0 = (u16) (s32) ((f32) D_800E5456 * 0.023529414f);
+    if (gSceneStateFlags & 8) {
+        var_s0 = (u16) (s32) ((f32) gFadeProgress * 0.023529414f);
     }
     if ((s16) var_s0 != 6) {
         if ((s16) var_s0 != 0) {
@@ -132,7 +132,7 @@ void func_800C5D20(s32 *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4, u16 arg5, 
         case 1:
             {
                 var_s0 = 0x800000;
-            if (D_800DC8C0 & 1) {
+            if (gSceneFrameCounter & 1) {
                 var_s0 = 0xFF0000;
             }
             p8004011C = D_8004011C;

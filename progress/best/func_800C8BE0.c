@@ -2,9 +2,9 @@ static __inline__ u8 __repair_inline(u8 a) { return a; }
 s32 func_800C88B0();
 extern f32 D_800B8B5C;
 extern f32 D_800B8B60;
-extern u16 D_800E5450;
-extern s16 D_800E5456;
-extern void *D_8011C294;
+extern u16 gSceneStateFlags;
+extern s16 gFadeProgress;
+extern void *gDisplayListWritePtr;
 
 void func_800C8BE0(u8 *arg0, void *arg1, u16 arg2, s16 arg3_in, u16 arg4, u8 arg5, u8 arg6, u8 arg7, s32 arg8) {
   s16 arg3;
@@ -21,16 +21,16 @@ void func_800C8BE0(u8 *arg0, void *arg1, u16 arg2, s16 arg3_in, u16 arg4, u8 arg
     var_s3 = arg2;
   arg3 = arg3_in;
     sp18 = arg2;
-    if ((arg8 & 0xFF) <= D_800E5456) {
+    if ((arg8 & 0xFF) <= gFadeProgress) {
         a1 = 0;
     } else {
-        a1 = arg8 - ((u8 *)&D_800E5456)[1];
+        a1 = arg8 - ((u8 *)&gFadeProgress)[1];
     }
-    if (D_800E5450 & 8) {
+    if (gSceneStateFlags & 8) {
 void *p;
 
-        p = D_8011C294;
-        D_8011C294 = (u8 *)p + 8;
+        p = gDisplayListWritePtr;
+        gDisplayListWritePtr = (u8 *)p + 8;
         ((s32 *)p)[0] = 0xFA000000;
         (void)&f;
         f = (f32)(a1 & 0xFF) * 0.6666667f;
@@ -43,8 +43,8 @@ void *p;
     } else {
 void *p;
 
-        p = D_8011C294;
-        D_8011C294 = (u8 *)p + 8;
+        p = gDisplayListWritePtr;
+        gDisplayListWritePtr = (u8 *)p + 8;
         ((s32 *)p)[0] = 0xFA000000;
         ((s32 *)p)[1] = (arg5 << 0x18) | (arg6 << 0x10) | (arg7 << 8) | (a1 & 0xFF);
     }
@@ -59,10 +59,10 @@ void *p;
             arg3 += ((u8 *)arg1)[0];
         } else {
             idx = (s32)c - 0x20;
-            if (D_800E5450 & 8) {
+            if (gSceneStateFlags & 8) {
                 { long long phantom_wide = arg2; }
-                do { do { do { do { func_800C88B0(arg1, (u8) (idx & 0xFF), (s16)(var_s3 - (D_800E5456 / 30)), arg3, (s32)(s16)arg4); } while (0); } while (0); } while (0); } while (0);
-                func_800C88B0(arg1, (u8) (idx & 0xFF), (s16) (var_s3 + (D_800E5456 / 30)), arg3);
+                do { do { do { do { func_800C88B0(arg1, (u8) (idx & 0xFF), (s16)(var_s3 - (gFadeProgress / 30)), arg3, (s32)(s16)arg4); } while (0); } while (0); } while (0); } while (0);
+                func_800C88B0(arg1, (u8) (idx & 0xFF), (s16) (var_s3 + (gFadeProgress / 30)), arg3);
             } else {
                 func_800C88B0(arg1, (u8) (idx & 0xFF), (s16)var_s3, arg3);
             }

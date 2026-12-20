@@ -4212,7 +4212,7 @@ void            func_800978E0 (ALLowPass *lp);
 
 s32 alMainBusParam(void *filter, s32 paramID, void *param);
 
-Acmd *alMainBusPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p)
+/* Emits the audio command list for the main bus: a mix header, each source's own commands, then the final clip and mix steps for outCount samples. */ Acmd *alMainBusPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p)
 {
     Acmd        *ptr = p;
     ALMainBus   *m = (ALMainBus *)filter;

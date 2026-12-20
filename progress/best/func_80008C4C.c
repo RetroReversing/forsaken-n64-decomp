@@ -64,7 +64,7 @@ extern M2C_UNK D_80000E68;
 extern M2C_UNK D_80000E74;
 extern M2C_UNK D_80000E88;
 extern M2C_UNK D_80002F30;
-extern M2C_UNK *D_800236B4;
+extern M2C_UNK *pfsErrorMsg;
 extern M2C_UNK D_800236B8;
 extern M2C_UNK D_800236D8;
 extern u32 D_A4300004;
@@ -121,8 +121,8 @@ void func_80008C4C(void *arg0) {
     }
     sprintf(&m2c_initial_frame.view_sp18.value, &D_80000CE8, &m2c_initial_frame.view_sp18.value);
     func_800097D0(0x1E, 0x50, &m2c_initial_frame.view_sp18.value);
-    if (D_800236B4 != NULL) {
-        sprintf(&m2c_initial_frame.view_sp18.value, &D_80000CFC, D_800236B4);
+    if (pfsErrorMsg != NULL) {
+        sprintf(&m2c_initial_frame.view_sp18.value, &D_80000CFC, pfsErrorMsg);
         temp_a3 = 0x1E;
         var_a1_2 = 0x64;
         func_800097D0(temp_a3, var_a1_2, &m2c_initial_frame.view_sp18.value);

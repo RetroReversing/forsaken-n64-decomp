@@ -1,6 +1,6 @@
 u32 func_8000A0E4();
 extern char D_80000F00[];
-extern s32 *D_800236B4;
+extern s32 *pfsErrorMsg;
 
 void func_80009D80(s32 arg0, s8 *arg1) {
     u32 temp_v0;
@@ -17,7 +17,7 @@ void func_80009D80(s32 arg0, s8 *arg1) {
     temp_a0 = temp_a0 >> 16;
     b = lo >> 8;
     if (temp_a0 >= 0x4001) {
-        D_800236B4 = (s32 *)D_80000F00;
+        pfsErrorMsg = (s32 *)D_80000F00;
         *(volatile s32 *)0 = -1;
     }
     var_v1 = 0;

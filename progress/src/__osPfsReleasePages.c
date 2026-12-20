@@ -689,65 +689,49 @@ s32 func_80059830(OSPfs* pfs, u16 company_code, u32 game_code, u8* game_name, u8
                                                                                           
                
  
-s32 __osPfsReleasePages(OSPfs *pfs, __OSInode *inode, u8 start_page, u16 *sum, u8 bank, __OSInodeUnit *last_page, int flag)
+/* Walks the page chain of an inode starting at startPage, marks each page as free (ipage 3) when flag is 1, and adds each page to the block checksum. Stops at the end of the chain or at a page from another bank. Returns 0 on success, 3 for a bad page link, or the checksum error. */ s32 __osPfsReleasePages(OSPfs *pfs, __OSInode *inode, u8 startPage, u16 *sum, u8 bank, __OSInodeUnit *lastPage, int flag)
 {
-    __OSInodeUnit next_page;
-    __OSInodeUnit old_page;
+    __OSInodeUnit nextPage;
+    __OSInodeUnit oldPage;
     s32 ret;
     int offset;
+
     ret = 0;
-    next_page = inode->inode_page[start_page];
-    if (next_page.ipage != 1) {
-        offset = (next_page.inode_t.bank > 0) ? 1 : pfs->inode_start_page;
+    nextPage = inode->inode_page[startPage];
+    if (nextPage.ipage != 1) {
+        offset = (nextPage.inode_t.bank > 0) ? 1 : pfs->inode_start_page;
     } else {
         offset = (bank > 0) ? 1 : pfs->inode_start_page;
     }
-    if (next_page.inode_t.page < offset && next_page.ipage != 1) {
+    if (nextPage.inode_t.page < offset && nextPage.ipage != 1) {
         return 3;
     }
-    *last_page = next_page;
+    *lastPage = nextPage;
     if (flag == 1) {
-        inode->inode_page[start_page].ipage = 3;
+        inode->inode_page[startPage].ipage = 3;
     }
-    ret = __osBlockSum(pfs, start_page, sum, bank); if (ret != 0) return ret;
-    if (next_page.ipage == 1) {
+    ret = __osBlockSum(pfs, startPage, sum, bank);
+    if (ret != 0) {
+        return ret;
+    }
+    if (nextPage.ipage == 1) {
         return 0;
     }
-    while (next_page.ipage >= pfs->inode_start_page) {
-        old_page = next_page;
-        next_page = inode->inode_page[next_page.inode_t.page];
-        inode->inode_page[old_page.inode_t.page].ipage = 3;
-        ret = __osBlockSum(pfs, old_page.inode_t.page, sum, bank); if (ret != 0) return ret;
-        if (next_page.inode_t.bank != bank) {
+    while (nextPage.ipage >= pfs->inode_start_page) {
+        oldPage = nextPage;
+        nextPage = inode->inode_page[nextPage.inode_t.page];
+        inode->inode_page[oldPage.inode_t.page].ipage = 3;
+        ret = __osBlockSum(pfs, oldPage.inode_t.page, sum, bank);
+        if (ret != 0) {
+            return ret;
+        }
+        if (nextPage.inode_t.bank != bank) {
             break;
         }
     }
-    if (next_page.ipage >= pfs->inode_start_page && next_page.inode_t.bank == bank) {
-        inode->inode_page[next_page.inode_t.page].ipage = 3;
+    if (nextPage.ipage >= pfs->inode_start_page && nextPage.inode_t.bank == bank) {
+        inode->inode_page[nextPage.inode_t.page].ipage = 3;
     }
-    *last_page = next_page;
+    *lastPage = nextPage;
     return 0;
 }
-s32 __osBlockSum(OSPfs *pfs, u8 page_no, u16 *sum, u8 bank)
-;
-          
-            
-                
-            
-                           
-                                                       
-                           
-     
-                                                                             
-                     
-         
-                                
-                               
-                       
-         
-                                                        
-     
-                        
-                             
-               
- 

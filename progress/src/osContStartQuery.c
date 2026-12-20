@@ -7,27 +7,27 @@
 /* identical to osContStartQuery in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 extern s32 __osPackRequestData(s32);
 extern s32 osRecvMesg(s32, s32, s32);
-extern s32 func_80019BA4();
-extern s32 func_80019C10();
+extern s32 __osSiGetAccess();
+extern s32 __osSiRelAccess();
 extern s32 __osSiRawStartDma(s32, void *);
-extern u8 D_800B5CE0[];
-extern u8 D_800B5D20;
+extern u8 contPifRam[];
+extern u8 contRamReadPending;
 
-/* Starts a controller status query on the message queue mq. If D_800B5D20 is set, it first
+/* Starts a controller status query on the message queue mq. If contRamReadPending is set, it first
  * packs and writes a request to PIF RAM and waits for the reply on mq. Then it reads the
- * PIF RAM result, clears D_800B5D20, and returns the read's status. */
+ * PIF RAM result, clears contRamReadPending, and returns the read's status. */
 s32 osContStartQuery(s32 mq)
 {
     s32 result;
 
-    func_80019BA4();
-    if (D_800B5D20 != 0) {
+    __osSiGetAccess();
+    if (contRamReadPending != 0) {
         __osPackRequestData(0);
-        __osSiRawStartDma(1, D_800B5CE0);
+        __osSiRawStartDma(1, contPifRam);
         osRecvMesg(mq, 0, 1);
     }
-    result = __osSiRawStartDma(0, D_800B5CE0);
-    D_800B5D20 = 0;
-    func_80019C10();
+    result = __osSiRawStartDma(0, contPifRam);
+    contRamReadPending = 0;
+    __osSiRelAccess();
     return result;
 }

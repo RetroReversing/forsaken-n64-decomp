@@ -1,7 +1,7 @@
 s32 func_8000A0E4(s32);
 s32 func_8001F5B0(s32 *, s32 *);
 extern s32 D_80000F20[];
-extern s32 *D_800236B4;
+extern s32 *pfsErrorMsg;
 
 s32 func_80009DF8(s32 arg0, s32 *arg1_in) {
     s32 *arg1;
@@ -18,7 +18,7 @@ s32 func_80009DF8(s32 arg0, s32 *arg1_in) {
         } while (n & 7);
     }
     if (!(n < 0x4001)) {
-        D_800236B4 = D_80000F20;
+        pfsErrorMsg = D_80000F20;
         *(s32 *)0 = -1;
     }
     if ((u32)((s32)arg0 + 0x60000000) <= 0x1FFFFFFFU) {

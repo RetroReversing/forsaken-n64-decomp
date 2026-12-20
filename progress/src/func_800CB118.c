@@ -25,8 +25,8 @@ extern s16 D_80022098;
 extern s16 D_8004010E;
 extern s16 D_80040178;
 extern s32 D_80040190;
-extern M2C_UNK D_800DCB1C;
-extern u16 D_800E5450;
+extern M2C_UNK gSceneFloatBlock;
+extern u16 gSceneStateFlags;
 
 typedef struct {
     s8 m0;
@@ -48,8 +48,8 @@ void func_800CB118(void) {
     D_80022094 = 2;
     D_80040178 = -1;
     D_8004010E = 4;
-    D_800E5450 |= 9;
-    func_800C656C(&D_800DCB1C, 0);
+    gSceneStateFlags |= 9;
+    func_800C656C(&gSceneFloatBlock, 0);
     D_80022098 = 0;
     func_800CB56C();
     func_800CC024(guRandom() % 150);

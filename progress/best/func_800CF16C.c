@@ -22,14 +22,14 @@ s32 func_800CEFD0();
 extern char D_80022090[];
 extern s32 D_800220B4;
 extern f32 D_800C0EE0;
-extern f32 D_800E2E1C;
+extern f32 gOptionsSelectedRow;
 extern char D_800E2E2C[];
-extern char D_800E2E64[];
+extern char gOptionsSubRowTable[];
 extern s16 D_800E2ED2;
-extern char D_800E2F00[];
-extern char D_800E2F14[];
+extern char gPlayerLabelByLanguage[];
+extern char gOptionsStyleLabels[];
 extern char D_800E53A0[];
-extern s16 D_800E5454;
+extern s16 gActiveSlotIndex;
 
 void func_800CF16C(void) {
     char *__base_D_800E53A0;
@@ -41,23 +41,23 @@ char *__repair_addr;
     s32 temp_v1_2;
     s32 temp_v1_3;
 __base_D_800E53A0 = D_800E53A0;
-    __repair_addr = (char *)(((D_800E5454 + (D_800E5454 * 3)) + __base_D_800E53A0));
+    __repair_addr = (char *)(((gActiveSlotIndex + (gActiveSlotIndex * 3)) + __base_D_800E53A0));
 
 
     if (((temp_v1 = M2C_FIELD(__repair_addr, s32 *, 0x28)) & 0x200) || (temp_v1 & 0x100)) {
         if (D_800E2ED2 == 0) {
-            (*(f32 *)&D_800E2E30) = *(f32 *)((s32) D_800E2E1C + D_80022090);
+            (*(f32 *)&D_800E2E30) = *(f32 *)((s32) gOptionsSelectedRow + D_80022090);
         } else {
             goto block_5;
         }
     } else {
 block_5:
-        *((s32) D_800E2E1C + D_80022090) = (s8) (s32) (*(f32 *)&D_800E2E30);
+        *((s32) gOptionsSelectedRow + D_80022090) = (s8) (s32) (*(f32 *)&D_800E2E30);
     }
     temp_v1_2 = D_800220B4 * 4;
-    __base_D_800E2E64 = D_800E2E64;
-    sprintf(M2C_FIELD((temp_v1_2 + __base_D_800E2E64), s32 *, 4), "%s %1.0f", *(s32 *)(temp_v1_2 + D_800E2F00), (f64) (D_800E2E1C + (temp_fs0 = D_800C0EE0)));
+    __base_D_800E2E64 = gOptionsSubRowTable;
+    sprintf(M2C_FIELD((temp_v1_2 + __base_D_800E2E64), s32 *, 4), "%s %1.0f", *(s32 *)(temp_v1_2 + gPlayerLabelByLanguage), (f64) (gOptionsSelectedRow + (temp_fs0 = D_800C0EE0)));
     temp_v1_3 = D_800220B4 * 4;
-    sprintf(M2C_FIELD((temp_v1_3 + __base_D_800E2E64), s32 *, 0x38), "%s %2.0f", *(s32 *)(temp_v1_3 + D_800E2F14), (f64) ((*(f32 *)&D_800E2E30) + temp_fs0));
+    sprintf(M2C_FIELD((temp_v1_3 + __base_D_800E2E64), s32 *, 0x38), "%s %2.0f", *(s32 *)(temp_v1_3 + gOptionsStyleLabels), (f64) ((*(f32 *)&D_800E2E30) + temp_fs0));
     func_800CEFD0((s32) ((f32)*(s32 *)&D_800E2E30));
 }
