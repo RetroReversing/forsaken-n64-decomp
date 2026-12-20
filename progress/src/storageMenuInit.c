@@ -1,7 +1,7 @@
 s32 func_800C5968();
 extern s32 gSceneDefaultFloatData;
 extern u8 gSaveFileMissingFlag;
-extern s32 D_800E3EF8;
+extern s32 gPakFallbackDataSet;
 extern s32 gDefaultMenuItems;
 extern s32 gDefaultMenuRecord;
 extern s32 gDefaultDataSet;
@@ -22,15 +22,15 @@ extern s32 func_800D1218;
     gMenuRowBase = 0;
     storageStatus = func_800C5968();
     if ((u32) (storageStatus - 3) < 2U) {
-        gCurrentMenuPtr = &D_800E3EF8;
+        gCurrentMenuPtr = &gPakFallbackDataSet;
         return;
     }
     if (storageStatus == 6) {
-        gCurrentMenuPtr = &D_800E3EF8;
+        gCurrentMenuPtr = &gPakFallbackDataSet;
         return;
     }
     if (storageStatus == 0xA) {
-        gCurrentMenuPtr = &D_800E3EF8;
+        gCurrentMenuPtr = &gPakFallbackDataSet;
         return;
     }
     if (storageStatus != 0) {

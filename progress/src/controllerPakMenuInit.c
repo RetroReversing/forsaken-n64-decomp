@@ -5,7 +5,7 @@ extern char D_800C3900[];
 extern char D_800C38D0[];
 extern char D_800C38B4[];
 extern s32 D_800DDC04;
-extern s32 D_800E3EF8;
+extern s32 gPakFallbackDataSet;
 extern void *gCurrentMenuPtr;
 extern s32 gMenuMode;
 extern s32 gMenuRowBase;
@@ -76,13 +76,13 @@ extern Rec_D_800E430C gDefaultMenuRecord;
     gMenuRowBase = 0;
     menuResult = func_800C5968(&gSelectionMenuRecord);
     if ((u32)(menuResult - 3) < 2U) {
-        gCurrentMenuPtr = &D_800E3EF8;
+        gCurrentMenuPtr = &gPakFallbackDataSet;
         return;
     } else if (menuResult == 6) {
-        gCurrentMenuPtr = &D_800E3EF8;
+        gCurrentMenuPtr = &gPakFallbackDataSet;
         return;
     } else if (menuResult == 0xA) {
-        gCurrentMenuPtr = &D_800E3EF8;
+        gCurrentMenuPtr = &gPakFallbackDataSet;
         return;
     }
     if (menuResult != 0) {

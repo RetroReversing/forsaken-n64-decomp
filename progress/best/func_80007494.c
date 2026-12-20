@@ -15,7 +15,7 @@ extern u8 D_80023400;
 extern s32 *pfsErrorMsg;
 extern s32 D_80046728;
 extern char D_80089FE8[];
-s32 func_80009FE0();
+s32 upkReadEntry();
 s32 func_8000DAB0();
 s32 osRecvMesg();
 s32 alCSeqNew();
@@ -43,7 +43,7 @@ void func_80007494(void) {
                 *(s32 *)NULL = -1;
             }
             func_8000DAB0(-1, &D_8007B9A0.state);
-            { const s32 *D_80046728_ptr = &D_80046728; func_80009FE0(D_8007B9A0.idx + 0x13, *D_80046728_ptr); }
+            { const s32 *D_80046728_ptr = &D_80046728; upkReadEntry(D_8007B9A0.idx + 0x13, *D_80046728_ptr); }
         }
 join_0:
         break;

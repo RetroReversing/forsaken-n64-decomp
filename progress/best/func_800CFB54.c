@@ -20,7 +20,7 @@ extern s8 gSaveFileMissingFlag;
 extern char gSaveStatusMenuRecord[];
 extern u16 gSceneStateFlags;
 extern s32 *gActiveDataPtr;
-extern char D_800E5650[];
+extern char gPakRequestBuf[];
 extern char gSaveFileTagStr[];
 
 void func_800CFB54(void) {
@@ -76,7 +76,7 @@ void func_800CFB54(void) {
     } while (var_t4_2 >= 0);
     func_800C5580("FORSAKEN", sp128);
     func_800C5580(gSaveFileTagStr, sp140);
-    var_t7 = pfsRequest(0x10, D_800E5650, 0x3531, 0x4E464F45, sp128, sp140, (u8 *)0x100, &sp148, 0);
+    var_t7 = pfsRequest(0x10, gPakRequestBuf, 0x3531, 0x4E464F45, sp128, sp140, (u8 *)0x100, &sp148, 0);
     var_t4_3 = 0;
     var_v1 = sp28;
     do {
@@ -116,7 +116,7 @@ void func_800CFB54(void) {
     } while (var_t4_5 >= 0);
     sp70 = var_t6;
     if (var_t7 == 0) {
-        var_t7 = pfsRequest(0xF, D_800E5650, sp148, 1, NULL, (s32 *)0x100, sp28, NULL, 0);
+        var_t7 = pfsRequest(0xF, gPakRequestBuf, sp148, 1, NULL, (s32 *)0x100, sp28, NULL, 0);
         if (var_t7 != 0) {
             var_a0 = D_800C4474;
             goto block_15;

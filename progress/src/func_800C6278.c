@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80009F0C(s32, s32, s32 *, s32); /* matched callee */
+void upkLoadEntry(s32, s32, s32 *, s32); /* matched callee */
 s32 romReadWord(s32); /* matched callee */
 s32 func_800C49E8(s32, M2C_UNK);                    /* extern */
 extern M2C_UNK *pfsErrorMsg;
@@ -30,6 +30,6 @@ s32 func_800C6278(s32 arg0, s32 *arg1) {
         pfsErrorMsg = "Not enough memory!";
         __builtin_mips_debug_break_1_1();
     }
-    func_80009F0C(arg0, temp_v0, arg1, (s32) &D_80089FD0);
+    upkLoadEntry(arg0, temp_v0, arg1, (s32) &D_80089FD0);
     return temp_v0;
 }

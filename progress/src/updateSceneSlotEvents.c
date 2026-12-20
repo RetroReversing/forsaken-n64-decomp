@@ -4,7 +4,7 @@ extern char gSaveSlotTable[];
 extern u16 gSceneStateFlags;
 extern s16 gActiveSlotIndex;
 extern s32 gActiveDataPtr;
-extern char D_800E5650[];
+extern char gPakRequestBuf[];
 extern char gSaveRecords[];
 extern s32 gCurrentRecordIndex;
 extern s32 gCurrentDataSet;
@@ -32,7 +32,7 @@ extern s32 gCurrentDataSet;
             record = recordTable + recordOffset;
             recordFieldE = recordTable + 0xE;
             recordFieldA = recordTable + 0xA;
-            pfsRequest(0x11, D_800E5650, *(u16 *)(record + 8), *(s32 *)(record + 4), recordFieldE + recordOffset, recordFieldA + recordOffset, 0, 0, 0);
+            pfsRequest(0x11, gPakRequestBuf, *(u16 *)(record + 8), *(s32 *)(record + 4), recordFieldE + recordOffset, recordFieldA + recordOffset, 0, 0, 0);
             return;
         }
         if (slotFlags & 0x4000) {

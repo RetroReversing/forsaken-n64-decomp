@@ -2,7 +2,7 @@ s32 osRecvMesg(void *, void *, s32);
 s32 osSendMesg(void *, void *, s32);
 extern s32 D_80081B60;
 
-void func_80009A20(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, void *arg5) {
+void piDmaRequest(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, void *arg5) {
     s32 sp10[6];
 
     sp10[0] = arg0;

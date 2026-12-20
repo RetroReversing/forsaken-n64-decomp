@@ -1,5 +1,5 @@
 extern s32 func_800C5968(s32 *);
-extern u8 D_800E3EF8[];
+extern u8 gPakFallbackDataSet[];
 extern u8 gDefaultMenuItems[];
 extern u8 gDefaultMenuRecord[];
 extern u8 D_800E43D0[];
@@ -32,7 +32,7 @@ void func_800D0DFC(void) {
         goto other;
     }
 taken:
-    gCurrentMenuPtr = D_800E3EF8;
+    gCurrentMenuPtr = gPakFallbackDataSet;
     return;
 other:
     if (r != 0) {

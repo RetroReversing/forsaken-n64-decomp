@@ -22,7 +22,7 @@ s32 textCodeToAscii(u8);                              /* extern */
 s32 func_800C55F8(M2C_UNK *, void *);               /* extern */
 M2C_UNK sprintf(void *, M2C_UNK *);                 /* extern */
 extern M2C_UNK D_800B8A84;
-extern M2C_UNK D_800E5650;
+extern M2C_UNK gPakRequestBuf;
 extern M2C_UNK gSaveRecords;
 extern s32 D_800E5A40;
 extern M2C_UNK gSaveFileTagStr;
@@ -54,7 +54,7 @@ int func_800C56B8(void) {
 D_800E5A40 = 0;
 loop_1:
     gSaveFileSizeTotal = 0;
-    { M2C_UNK *__fence_var_s0; { __fence_var_s0 = var_s0; } temp_v0 = pfsRequest(0x12, &D_800E5650, var_s2, __fence_var_s0, 0, 0, 0, 0, 0); }
+    { M2C_UNK *__fence_var_s0; { __fence_var_s0 = var_s0; } temp_v0 = pfsRequest(0x12, &gPakRequestBuf, var_s2, __fence_var_s0, 0, 0, 0, 0, 0); }
     if (temp_v0 == 0) {
         if (func_800C55F8(var_s0, var_s3) & 0xFF) {
             sprintf(var_s3, "OTHER-GAME");
@@ -77,7 +77,7 @@ block_7:
         var_s2--;
         if (var_s2 >= 0x10) {
             int var_s2_a1;
-            var_s2_a1 = pfsRequest(0x13, &D_800E5650, &gStorageFreeSpace, NULL, 0, 0, 0, 0, 0);
+            var_s2_a1 = pfsRequest(0x13, &gPakRequestBuf, &gStorageFreeSpace, NULL, 0, 0, 0, 0, 0);
             if (var_s2_a1 == 0) {
                 var_s1 = 0;
                 gMatchingSaveFileCount = 0;

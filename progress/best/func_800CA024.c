@@ -58,7 +58,7 @@ extern M2C_UNK D_800E3310;
 extern M2C_UNK D_800E35A0;
 extern M2C_UNK gMissionEntryTable;
 extern M2C_UNK D_800E3CD0;
-extern M2C_UNK D_800E3EF8;
+extern M2C_UNK gPakFallbackDataSet;
 extern M2C_UNK gNoStorageDataSet;
 extern M2C_UNK gDefaultDataSet;
 extern M2C_UNK gSelectionMenuRecord;
@@ -122,7 +122,7 @@ typedef struct {
     f32 m0;
     f32 m4;
 } Rec_func_800CA024_D_800400D8;
-extern Rec_func_800CA024_D_800400D8 D_800400D8;
+extern Rec_func_800CA024_D_800400D8 gSortKeys;
 typedef struct {
     s8 m0;
     u8 m1;
@@ -305,8 +305,8 @@ __repair_addr = (char *)((&D_800E54C0 + 0x24));
     case 1:
       {
         u16 *ptr = &gActiveRecordIndex;
-        D_800E5644 = D_800400D8.m4 * D_800B8D4C;
-        gSceneTimerSeconds = (f32) (s32) (D_800400D8.m0 * 0.016666668f);
+        D_800E5644 = gSortKeys.m4 * D_800B8D4C;
+        gSceneTimerSeconds = (f32) (s32) (gSortKeys.m0 * 0.016666668f);
         if (D_8004013C.m0 < 0) {
             temp_s0_4 = D_800DD070.m1C;
             gCurrentMenuPtr = &D_800DD070;
@@ -494,7 +494,7 @@ block_66:
         } else {
 block_54:
             gCurrentDataSet = &gStorageDataSet;
-            gCurrentMenuPtr = &D_800E3EF8;
+            gCurrentMenuPtr = &gPakFallbackDataSet;
             var_s0_2 = gStorageDataSet.m1C;
             gSavedSceneDataPtr = var_s0_2;
         }

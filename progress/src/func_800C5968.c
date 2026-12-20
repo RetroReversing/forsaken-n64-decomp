@@ -3,13 +3,13 @@ s32 pfsRequest(M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32);
 s32 func_800C56B8();
 extern volatile s32 D_800287BC;
 extern u8 D_8008ED40;
-extern M2C_UNK D_800E5650;
+extern M2C_UNK gPakRequestBuf;
 extern s32 gMatchingSaveFileCount;
 
 s32 func_800C5968(void) {
     s32 var_s1;
 
-    var_s1 = pfsRequest(0xD, &D_800E5650, 0, 0, 0, 0, 0, 0, 0);
+    var_s1 = pfsRequest(0xD, &gPakRequestBuf, 0, 0, 0, 0, 0, 0, 0);
     gMatchingSaveFileCount = 0;
     if (var_s1 == 0) {
         var_s1 = func_800C56B8();

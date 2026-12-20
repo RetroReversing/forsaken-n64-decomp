@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 
 s32 debugPrintf();
 s32 func_800089D4();
-s32 func_80009F0C();
+s32 upkLoadEntry();
 s32 func_8000DAB0();
 s32 osCreateMesgQueue();
 s32 alBnkfNew();
@@ -189,9 +189,9 @@ void func_80006BC0(void) {
       D_80046724 = alHeapDBAlloc(0, 0, &D_80048170, 1, 0x4E20);
       D_80046728 = alHeapDBAlloc(0, 0, &D_80048170, 1, 0x2EE0);
       p80046720 = D_80046720;
-      func_80009F0C(0x11, p80046720, callArg, callArg1);
+      upkLoadEntry(0x11, p80046720, callArg, callArg1);
     }
-    func_80009F0C(0x12, D_80046724, &D_80040140, &D_80089FE8);
+    upkLoadEntry(0x12, D_80046724, &D_80040140, &D_80089FE8);
     func_8000DAB0();
     D_80048000.m0 = 0x20;
     D_80048000.m4 = 0x20;

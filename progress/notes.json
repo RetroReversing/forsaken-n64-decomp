@@ -981,6 +981,15 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:b198c0f540f90db34deb8892c4a9d1bee829d31aff4ef13a0c9d7d5d16e1f30f"
  },
  {
+  "function": "alCSeqNextEvent",
+  "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 244-byte function fingerprint aa57eaff681f4f58995f64d0accb33efdcf1c6b8; one name across selected SDK signatures, unique target fingerprint. Libraries: LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; built in / decompals/ultralib e24c836796df; libUltra 2.0H; libultra 2.0H / LIBGULTRA.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; libultra 2.0H / LIBGULTRA_ROM.A / sha256:57ddc0a4d24548bbf301ad8bb9de60a69e9e79f84fc1024d8e634cac5c048629. Name inferred from library code; not a verified C match.",
+  "by": "autopilot",
+  "created_at": 1795952996.0535429,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:c0a5a723035ba9d60d8a696f479421f92c2bc0d13843fe2e6482283bf2e31544"
+ },
+ {
   "function": "__alCSeqNextDelta",
   "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 128-byte function fingerprint 7f5810443ddf11b66b165e6f9170de74c76b3423; one name across selected SDK signatures, unique target fingerprint. Libraries: LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; built in / decompals/ultralib e24c836796df; libUltra 2.0H; libultra 2.0H / LIBGULTRA.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; libultra 2.0H / LIBGULTRA_ROM.A / sha256:57ddc0a4d24548bbf301ad8bb9de60a69e9e79f84fc1024d8e634cac5c048629. Name inferred from library code; not a verified C match.",
   "by": "autopilot",
@@ -1197,7 +1206,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:26de8cfbb6bccf90f11c79f704cb3b93690429ed229ea38726eda9515b628ad3"
  },
  {
-  "function": "func_80009A20",
+  "function": "piDmaRequest",
   "text": "Profile probe: this saved C scores 110 under sn-n64-272-0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (another optimisation level of its compiler), 830 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797178581.8269398,
@@ -1350,7 +1359,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:a132c39284ebaafe5c8aeb91b93d538061e799f6330d4a43cc715b1411a302fd"
  },
  {
-  "function": "func_80009F0C",
+  "function": "upkLoadEntry",
   "text": "Best 195 (96% match) with source: if (arg0 < 0 || (u32)arg0 >= (u32)arg2[1]) { D_800236B4 = (s32*)D_80000F40; *(s32*)0 = -1; } temp_s0 = arg0*0xC; temp_s1 = func_8000A0E4(arg2[0]+temp_s0)+arg2[0]; temp_s0_2 = func_8000A0E4(arg2[0]+temp_s0+8); func_80009A20(temp_s1, arg1, 0, temp_s0_2, func_8000A0E4(arg2[0]+temp_s0+4), arg3). Remaining diff: compiler inserts `move $t0,$a0` copy of arg0 and uses $t0 in bltz/sltu/sll/addu; target uses $a0 directly. Tried without gain: volatile store to 0 (320), reversed condition (320), split if/else-if (195, same diff), temp_v1 hoisting of arg2[0] (1242), signedness/declaration-order/temporary_hoist/const repairs (195 or 420). Next step: find a source where arg0 is not copied before the trap test, e.g. write the error block as a call-free store that reads arg0 nowhere, or check whether the trap is a separate inline-like pattern in a neighbouring function (find_similar).",
   "by": "claude-haiku-63",
   "created_at": 1797178985.373271,
@@ -1717,7 +1726,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:ef0d95faacbee50996ae4c6cef3d1ea81e5e60f06847852271ae154bb656f101"
  },
  {
-  "function": "func_80009F0C",
+  "function": "upkLoadEntry",
   "text": "Best 60 (98.8%, revision a9729be6b6634ff47891, the saved permuter source with `do { temp_s0 = arg0 * 0xC; } while (0);`). Only diff left: the target does `addu s0,s0,a0; lw a0,(s2)` before `sll s0,s0,2`, while we shift first (2 reordered rows). Tried: local repairs (6 variants; 4-6 equal 60, 1-3 worse), and temp_s0=arg0*3 then *4 with hoisted arg2[0] load: 1242. Next step: keep the 60 source; try writing the scale as `temp_s0 = (arg0 * 3) << 2` inside the first call argument only, or move `arg2[0]` into a temp before the do-block so the lw lands between addu and sll.",
   "by": "claude-haiku-62",
   "created_at": 1797180133.549169,
@@ -2287,7 +2296,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:f2c171ba50023b08c3a9e5e741bc96debebfe056146ca113af954937b237bd95"
  },
  {
-  "function": "func_800CD9CC",
+  "function": "sortIndexByKeyDesc",
   "text": "Tried the hoisted table base (f32 *tab = D_800400D8 before the loop): 1755, worse, because the compiler reloads the base into a different register and moves the loop state around. Saved best stays 415 (revision 5e31e62d3fee94ef92e1). Still open: the target's inner loop reloads D_8004010E and D_80040178 with separate lui's, and the float base sits in t5. Next step: the target-first ordering is the important part; start from the 415 source and only change the inner-loop bound expression form (e.g. compare against a local copy of the bound), leaving the outer structure as it is.",
   "by": "claude-haiku-63",
   "created_at": 1797185101.0350752,
@@ -2296,7 +2305,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:88dcad3ab14ddb9f11d1628e28c3fb93c0cac7e43ea6696b99d9b8e58a320491"
  },
  {
-  "function": "func_800CF7A0",
+  "function": "pakResolveActiveDataSet",
   "text": "Best stays 905 (revision 5ca5018bca0bd67511e9, the || chain). Tried this pass: goto/shared-label form (1385, worse); the same || chain at -O1 scored 1990 (worse, the -O2 profile is right). Target keeps the return value in v1 and tests (v1-3)<2, then v1==6 and v1==10 as separate branches with the 0xA check last, so the || chain needs its branch order changed. Next step: write the chain as `if (temp_v0 - 3 <u 2) || temp_v0 == 6` for the first two and test `temp_v0 == 0xA` in a separate nested branch that falls to the D_800E5460 store, keeping the -O2 profile.",
   "by": "claude-haiku-63",
   "created_at": 1797185141.127655,
@@ -3474,7 +3483,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:ce4f6b7199f763c6216270647d3263b743be0c06053e59d6f4738bfd1667fb83"
  },
  {
-  "function": "func_80009FE0",
+  "function": "upkReadEntry",
   "text": "Plain-C rewrite (bounds check, *(s32*)0 = -1 on failure, three func_8000A0E4 calls, call to func_80009A84) scored 960, worse than saved 60. Remaining diffs: target branches with bnel (likely-branch) into the NULL-store block and recomputes the s0 = arg0*12 offset after the first call; ours computes it once in a temp. Next step: keep the second `v + s0 + 8` term as a fresh `arg2[0] + s0*...` load after the first call, and check whether the null store needs to sit in an else-free block so the branch is a bnel.",
   "by": "claude-haiku-62",
   "created_at": 1797191934.650484,
@@ -3705,7 +3714,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:ebbd242065a3d25b97044cddd6626d5a7f1f0be8e20b073faca359f7f798a596"
  },
  {
-  "function": "func_800CD9CC",
+  "function": "sortIndexByKeyDesc",
   "text": "Best now 380 (rev 1c2182ac976404b96f78): `for (i=0; i < D_8004010E+D_80040178; i++) { p = arg0+i; for (j=i+1; j <= D_8004010E+D_80040178; j++) { q = arg0+j; a=*p; b=*q; if (D_800400D8[a] < D_800400D8[b]) { *p=b; *q=a; } } }`. Remaining: target reloads D_8004010E with its own lui $a1 before the inner-loop bound (one extra lui/lh set), and the inner-loop branch orientation is inverted (target: bnez to loop head, beqz exit with `addu $a3,$a0,$a2`). Tried: `j < N+1` form 970 (worse), the earlier do-while form 415. Next step: try the bound as two separate loads inside the inner loop (`D_8004010E` read in the loop condition, `D_80040178` added separately) to recover the extra lui, or try try_local_repairs(structured_backedge, guard_forward_jump, branch_orientation) on the 380 revision.",
   "by": "claude-haiku-62",
   "created_at": 1797192759.589875,
@@ -3714,7 +3723,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:88dcad3ab14ddb9f11d1628e28c3fb93c0cac7e43ea6696b99d9b8e58a320491"
  },
  {
-  "function": "func_800CF7A0",
+  "function": "pakResolveActiveDataSet",
   "text": "Saved best 905 (|| chain, rev 5ca5018bca0bd67511e9) stands. This session: split-if form (separate (t-3)<2 branch, then `t==6 || t==10`, then the t!=0 block): 1390, worse. goto/shared-label form: 1385 (prior). -O1 version: 1990. Target at the split point: `move $v1,$v0`, `addiu $v0,$v1,-3`, sltiu, then `addiu $v0,$zero,6; beq $v1,$v0`, `addiu $v0,$zero,0xa; bne $v1,$v0`, then the 0xA branch: i.e. target compares with the sequence beq/bne on the same temp, not xori/sltiu. Also the D_800E3EF8 lui comes before the D_800E5450 lui. Next step: write the 6/10 tests as `if (t == 6) goto a; if (t != 10) goto b; a: ...` so gcc emits beq/bne against a loaded constant instead of xori+sltiu, and keep the (t-3)<2 test first with t in $v1.",
   "by": "claude-haiku-62",
   "created_at": 1797192789.984062,
@@ -4771,7 +4780,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:2e2f869dfcf4fddd79c442fe8a7297c07ad87c39897aaeb7d1538ad5ca90db11"
  },
  {
-  "function": "func_80009FE0",
+  "function": "upkReadEntry",
   "text": "Tried 4 C variants this claim, best 195 (96.3%), saved best 60 stands. Residual: target keeps arg0 in $a0 for `bltz $a0` / `sltu` (no `move $t0,$a0` copy); every variant I wrote (`arg0 < 0 ||` and `(arg0*3)*4` / `arg0*12`, s32* vs void* arg2) still emits a `move $t0,$a0` before the bounds check. Target also recomputes `sll $s0,$a0,1` in the fail block and the delay slot of `bnel`. Next step: try a reordering where the fail block recomputes arg0*2 locally, or compile_patch on the 195 revision to drop the `move`.",
   "by": "claude-haiku-63",
   "created_at": 1797196362.555672,
@@ -5154,7 +5163,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4d89a864e286cc25a243847bedafbd902408c49364e1b174c7714cf3946cc683"
  },
  {
-  "function": "func_800CD9CC",
+  "function": "sortIndexByKeyDesc",
   "text": "Best stays 380 (rev 1c2182ac976404b96f78, 92.9%). Remaining diffs: target's inner loop bound is reloaded with its own `lui $a1, %hi(D_8004010E)` after the store block, and the inner-loop branch is `bnez` to the body (ours `beqz`/`bnez` orientation differs). Tried this session: `j < D_8004010E + D_80040178 + 1` bound (970, worse; the compiler re-orders the compare to slt $v0,$a2,$v0). Next step: keep the `j <= ...` bound, and make the inner-loop body the 'else' of a guard so the backedge is the bnez the target uses; try_local_repairs(structured_backedge, branch_orientation) on the 380 revision.",
   "by": "claude-haiku-63",
   "created_at": 1797197352.262286,
@@ -5163,7 +5172,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:88dcad3ab14ddb9f11d1628e28c3fb93c0cac7e43ea6696b99d9b8e58a320491"
  },
  {
-  "function": "func_800CF7A0",
+  "function": "pakResolveActiveDataSet",
   "text": "Best stays 905 (rev 5ca5018bca0bd67511e9, || chain; 83.5% on this session's recompile of the saved source). First mismatch: target keeps the return value in $v1 (move $v1,$v0; addiu $v0,$v1,-3; sltiu) and branches to the shared body on each test separately (bnez on sltiu, then `addiu $v0,$zero,6; beq $v1,$v0`, then `bne $v1,$v0` for 0xA). Ours folds the three tests into xori/sltiu/or and keeps the return in $a0. Tried earlier: split-if (1390), goto shared label (1385), -O1 (1595/1990). Next step: keep the return in a local that the compiler sees as the first-used value, e.g. assign via `temp_v1 = func_8000BDE4(...)` and test temp_v1 directly in the three separate ifs (no ||), using the 0xA check as the final if-else.",
   "by": "claude-haiku-63",
   "created_at": 1797197367.01795,
@@ -6075,7 +6084,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:a86b95c3e36876eb57147c125a303f848e946d4cbcefce29c16fbfd799570f7f"
  },
  {
-  "function": "func_800CD9CC",
+  "function": "sortIndexByKeyDesc",
   "text": "Haiku-62: best stays 380 (rev 8dc11547f9ca16c3ad77, the for/for form). Target re-reads D_8004010E via its own lui after the swap block, and the inner branch is laid out bnez-to-body. Tried: do-while with j=i+1 guard (850, worse, adds extra lui sets); local repairs structured_backedge/guard_forward_jump/branch_orientation: no untried applicable repair. Next step: the -O1 profile hint from the brief (neighbours built -O1; draft at -O1 scored 1815 under -O2 profile), via try_compiler with -O1 flags on this source.",
   "by": "claude-haiku-62",
   "created_at": 1797200330.226152,
@@ -7253,7 +7262,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6892ac315d27d91764cd6715f40649c2e95a8788f4377f7c930a0ca5fca244ef"
  },
  {
-  "function": "func_800CD9CC",
+  "function": "sortIndexByKeyDesc",
   "text": "Stalled, not matched. The for/for form (rev 8dc11547f9ca16c3ad77) is the best at 380 (92.9%); the tool also reports a saved best of 160 for this function, so recover it with get_candidate(base=\"saved_best\") before continuing. Tried this session, all worse: the inner bound as `j < D_80040178 + D_8004010E + 1` (1210); a local `n = D_8004010E + D_80040178` hoisted into the outer loop (1255, the target reloads the two symbols in its own lui pairs and keeps the j+1 add separate). Remaining diff at 380: the target's extra lui/lh reload of D_8004010E before the inner-loop bound and the inverted inner-loop branch (target bnez back to body, ours beqz to exit). Next step: keep the 380 form and try writing the inner condition as `j - 1 < D_8004010E + D_80040178` (rewriting the bound so gcc emits the reload after the swap block), leaving registers for last.",
   "by": "claude-haiku-62",
   "created_at": 1797210644.604041,
@@ -7262,7 +7271,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:88dcad3ab14ddb9f11d1628e28c3fb93c0cac7e43ea6696b99d9b8e58a320491"
  },
  {
-  "function": "func_800CD9CC",
+  "function": "sortIndexByKeyDesc",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-63: -O1 profile tried as the brief suggested. Two C drafts: (a) plain for/for with arg0[i] indexing: 2680 (50.4%); (b) rotated form with p/q pointers and an if-guard then do-while on j: 2675 (50.5%). Both are far from the target: the target keeps the bound n = D_8004010E + D_80040178 in a register (lh/lh/addu/slt), computes j=i+1 directly into $a2 (no separate copy), and reloads D_8004010E/D_80040178 via separate lui in the loop tail. Neither draft reproduces the lui $a1/$t7/$t6 hoisting. Next step: start from the (b) shape and try binding j directly to the loop variable with the outer bound recomputed inside the outer loop (not hoisted), and check the target lines 0-12 (prologue) before judging the register picture.",
   "by": "claude-haiku-63",
   "created_at": 1797210664.126068,
@@ -7288,7 +7297,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6892ac315d27d91764cd6715f40649c2e95a8788f4377f7c930a0ca5fca244ef"
  },
  {
-  "function": "func_800CD9CC",
+  "function": "sortIndexByKeyDesc",
   "text": "Stalled at 170 (96.9%) with O2, the correct profile (O1 gives 2680). Tried: for/for with a/b temporaries 170; while outer 170; p/q hoisted 380; q=arg0+i+1 in for-update 1005; store order swapped 380; while with q at tail 335. Remaining diff: arg0+j address computed in the beqz delay slot at inner loop tail, plus lbu scheduling. Local repairs: none applicable. Next step: try an inner loop that loads arg0[j] before arg0[i] and hoists p = arg0 + i out of the inner loop.",
   "by": "claude-haiku-63",
   "created_at": 1797211743.836753,
@@ -7305,7 +7314,7 @@
   "score_after": 15770
  },
  {
-  "function": "func_800CD9CC",
+  "function": "sortIndexByKeyDesc",
   "text": "Haiku-63 (this claim): still 170 (96.8%) at O2. Tried: while-form inner loop (j=i+1; while j<=n; j++) -> 170, same diff; loads reordered (b=arg0[j] before a=arg0[i]) -> 170, same diff. Remaining diff is the inner-loop tail: target computes arg0+j (addu $a3,$a0,$a2) in the beqz delay slot at the back-edge and loads arg0[j] via a3 at loop top; mine computes it elsewhere, and the target loads arg0[i] (lbu $t0,($t1)) after the lui pair for D_8004010E/D_80040178. Next step: try a pointer q = arg0 + j that is advanced in the for-update (q++ ) only with j reset per outer iteration, or a form where the index j is the pointer-difference of q, to get addu a3,a0,a2 in the delay slot.",
   "by": "claude-haiku-62",
   "created_at": 1797211961.171663,
@@ -7339,7 +7348,7 @@
   "score_after": 445
  },
  {
-  "function": "func_800CD9CC",
+  "function": "sortIndexByKeyDesc",
   "text": "claude-haiku-63 (session 4): still 170 (96.8%) at -O2 with the saved candidate (rev 72c6fd92a8115dfce5ac). try_local_repairs compare: temp-hoist for a (170, no change), independent store-swap (515), hoisted base pointer for D_8004010E (2335). Remaining diff: target has `addu $a3,$a0,$a2` in the delay slot of the inner loop's bottom `beqz` (computing arg0+j for the next iteration's arg0[j] load), and the target's first `lbu $t0,($t1)` comes after the inner-loop entry test; ours has one fewer addu and the lbu earlier. Next step: write the inner loop so that the arg0[j] address is a separate local updated at the loop tail (e.g. `u8 *pj` declared in the inner loop body and assigned `pj = arg0 + j` as the last statement before the condition), or try the for-update form `j++, pj = arg0 + j` with pj used for b.",
   "by": "claude-haiku-63",
   "created_at": 1797212836.783234,
@@ -7356,7 +7365,7 @@
   "score_after": 15770
  },
  {
-  "function": "func_800CD9CC",
+  "function": "sortIndexByKeyDesc",
   "text": "claude-haiku-62 (session 5): -O1 via try_compiler scores 2680, worse than -O2 (170), so keep -O2. Swapping the arg0[j]/arg0[i] load order at -O2 is still 170 (same diff). The remaining diff is the inner-loop back-edge: the target computes arg0+j (addu $a3,$a0,$a2) in the beqz delay slot and the bnez target is 1 byte off. Next step: rewrite the inner loop with a pointer walk (u8 *p = arg0 + i + 1, end = arg0 + n) at -O2, and leave register allocation for last.",
   "by": "claude-haiku-62",
   "created_at": 1797212921.082898,
@@ -7365,7 +7374,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:88dcad3ab14ddb9f11d1628e28c3fb93c0cac7e43ea6696b99d9b8e58a320491"
  },
  {
-  "function": "func_800CD9CC",
+  "function": "sortIndexByKeyDesc",
   "text": "j-pointer walk (u8 *q = arg0 + j; b = *q; a = arg0[i]) at -O2; also pointer-walk on i (u8 *p = arg0 + i) scored 380\nj-pointer walk scores 170, same as saved best; remaining diff is still the inner-loop back-edge: target has addu $a3,$a0,$a2 in beqz delay slot, candidate has nop/ordering differences there. Nothing better found.",
   "by": "claude-haiku-62",
   "created_at": 1797213020.613328,
@@ -7659,7 +7668,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:57cc68254a6d8f9ddda548fb6dba76e01abf42b72653edba73ff508315944f3e"
  },
  {
-  "function": "func_800CF7A0",
+  "function": "pakResolveActiveDataSet",
   "text": "claude-haiku-62 (this pass, 4 compiles, none better than saved 610): -O1 draft via try_compiler = 1595. Goto form with merged 6/10 test at -O2 = 1770. Split form (separate (t-3)<2 goto, t==6 goto, t!=10 goto check0) = 1100; with check0 holding t==0 -> func_800CF8DC and the other block after it = 700 (rev ae863598e4340ca645f0, closest so far but still worse than 610). Remaining diff at 700: target's set-zero block (lui v0,D_800E3EF8 first, then lhu D_800E5450 via a0) and the tail `beqz v1` that tests the loaded D_800E5450 value, not t; ours loads D_800E5450 after the lui and branches on t. Next step: keep the 700 split form as the base and test whether the target tests the flag word (D_800E5450 & 0xA or its value after the |= ) in the final branch, i.e. the `D_800E5450 |= 0xA` appears before the t!=0 test in the target; try moving the `|=` into both blocks with the flag read first.",
   "by": "claude-haiku-62",
   "created_at": 1797218538.931384,
@@ -7668,7 +7677,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:339dfcf179509c56cdbf87144a52cad2cd8005c274b5864f7637b2edb730a0e4"
  },
  {
-  "function": "func_800CF7A0",
+  "function": "pakResolveActiveDataSet",
   "text": "Best 80 (rev fdbac211bf9045d088bf): goto form `if ((u32)(t-3)<2U) goto a; if (t==6) goto a; if (t!=0xA) goto b; a: D_800E5460=D_800E3EF8; D_800E5450|=0xA; return; b: <original block>`, -O2 profile. Remaining diff: target emits `lui $v0,%hi(D_800E3EF8)` before `lui $a0,%hi(D_800E5450)`+lhu; ours emits the 5450 pair first. Tried: swapping statements in block a (240, worse); `D_800E5450 = D_800E5450 | 0xA` first (240). -O1 draft via try_compiler = 1595 (different shape). Next step: try a local temporary holding D_800E3EF8 address, or try_local_repairs on rev fdbac211bf9045d088bf for temporary lifetime.",
   "by": "claude-haiku-63",
   "created_at": 1797218602.412223,
@@ -7693,7 +7702,7 @@
   "score_after": 275
  },
  {
-  "function": "func_800CF7A0",
+  "function": "pakResolveActiveDataSet",
   "text": "claude-haiku-63: best saved 80 (rev fdbac211bf9045d088bf / 948e726d191c07a1c5e0, same diff). Tried this pass: -O1 via try_compiler = 1765; join-point single-store variant = 3360; `D_800E5450 = D_800E5450 | 0xA` = 80; temporary `src = D_800E3EF8` in block a = 485 (compiler turns it into a branch-form change). Remaining diff only: target emits `lui $v0,%hi(D_800E3EF8)` before `lui $a0,%hi(D_800E5450)`+lhu in block a. Next step: try_local_repairs(revision 948e726d191c07a1c5e0) for the operand/temporary family, starting from the 80 candidate.",
   "by": "claude-haiku-62",
   "created_at": 1797219554.720654,
@@ -7702,7 +7711,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:339dfcf179509c56cdbf87144a52cad2cd8005c274b5864f7637b2edb730a0e4"
  },
  {
-  "function": "func_800CF7A0",
+  "function": "pakResolveActiveDataSet",
   "text": "claude-haiku-63 (session 2): best stays 80 (rev fdbac211bf9045d088bf). Tried: -O1 draft via try_compiler = 1765 (worse; neighbour -O1 hint did not transfer); block a as `u16 f = D_800E5450; D_800E5460 = D_800E3EF8; D_800E5450 = f|0xA` = 240 (worse). Target block a order: lui $v0 3EF8, lui $a0 5450, lhu, addiu v0, sw 5460(a1), ori, j, sh. Remaining: our block a emits lui $a0 5450 before lui $v0 3EF8. Next step: try a local `void *p = D_800E3EF8;` assigned before the goto-a block's shared store, or reorder the three conditions, at -O2; the plain pointer-temp variant was 485 in an earlier pass, so vary the condition structure instead.",
   "by": "claude-haiku-63",
   "created_at": 1797219638.935385,
@@ -16223,14 +16232,5 @@
   "created_at": 1797788497.705888,
   "score_before": 0,
   "score_after": 0
- },
- {
-  "function": "alCSeqNextEvent",
-  "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 244-byte function fingerprint aa57eaff681f4f58995f64d0accb33efdcf1c6b8; one name across selected SDK signatures, unique target fingerprint. Libraries: LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; built in / decompals/ultralib e24c836796df; libUltra 2.0H; libultra 2.0H / LIBGULTRA.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; libultra 2.0H / LIBGULTRA_ROM.A / sha256:57ddc0a4d24548bbf301ad8bb9de60a69e9e79f84fc1024d8e634cac5c048629. Name inferred from library code; not a verified C match.",
-  "by": "autopilot",
-  "created_at": 1795952996.0535429,
-  "score_before": 0,
-  "score_after": 0,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:c0a5a723035ba9d60d8a696f479421f92c2bc0d13843fe2e6482283bf2e31544"
  }
 ]

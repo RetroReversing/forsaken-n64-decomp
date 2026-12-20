@@ -4,11 +4,11 @@
 #endif
 
 s32 func_8001FC60();
-s32 func_800CD9CC(void *p);
+s32 sortIndexByKeyDesc(void *p);
 s32 func_800CDAA4(void *p);
 extern s16 gPhase;
 extern char D_800220A4[];
-extern char D_800400D8[];
+extern char gSortKeys[];
 extern s16 D_8004010E;
 extern s16 D_80040178;
 extern char D_800B9E08[];
@@ -74,14 +74,14 @@ void func_800CDB70(void) {
         }
     } else {
         var_s4 = 0;
-        func_800CD9CC(&sp18);
+        sortIndexByKeyDesc(&sp18);
         if ((D_8004010E + D_80040178) >= 0) {
             do {
                 do { old = var_s4; } while (0);
                 temp_s3 = (u8 *)&sp18 + var_s4;
                 temp_a2_6 = *temp_s3;
                 (void)&temp_fv1;
-                temp_fv1 = *(f32 *)((temp_a2_6 * 4) + D_800400D8);
+                temp_fv1 = *(f32 *)((temp_a2_6 * 4) + gSortKeys);
                 temp_s2_2 = (s32) (temp_fv1 * 0.016666668f);
                 temp_hi = ((s64) temp_s2_2) * ((s64) (s32) 0x88888889);
                 temp_hi >>= 32;

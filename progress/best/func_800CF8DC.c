@@ -1,7 +1,7 @@
 s32 func_800C5968();
 s32 func_800CF87C(s32, void *);
 extern s8 D_800220AD;
-extern char D_800E3EF8[];
+extern char gPakFallbackDataSet[];
 extern char gStorageDataSet[];
 extern char gNoStorageDataSet[];
 extern u16 gSceneStateFlags;
@@ -22,7 +22,7 @@ void func_800CF8DC(void) {
 blkA:
     gCurrentDataSet = gStorageDataSet;
     gSavedSceneDataPtr = 0;
-    p = D_800E3EF8;
+    p = gPakFallbackDataSet;
     { { void *__fence_p; do { __fence_p = p; } while (0); gActiveDataPtr = __fence_p; }
     gSceneStateFlags |= 0xA; return; }
 notA:

@@ -11,7 +11,7 @@ extern char D_800C44F4[];
 extern char D_800C4510[];
 extern char D_800C4530[];
 extern char D_800C454C[];
-extern char D_800E3EF8[];
+extern char gPakFallbackDataSet[];
 extern char D_800E4170[];
 extern char gDefaultMenuRecord[];
 extern char D_800E4404[];
@@ -57,7 +57,7 @@ void func_800D0018(void) {
                 if (r == 6) {
                     gActiveDataPtr = ((s32 *)0x800E0000);
                 } else if (r == 0) {
-                    gActiveDataPtr = D_800E3EF8;
+                    gActiveDataPtr = gPakFallbackDataSet;
                 } else {
                     if (r != 0) {
                         gActiveDataPtr = ((s32 *)gDefaultMenuRecord);
@@ -68,7 +68,7 @@ void func_800D0018(void) {
                     }
                 }
             } else {
-                gActiveDataPtr = ((s32 *)D_800E3EF8);
+                gActiveDataPtr = ((s32 *)gPakFallbackDataSet);
             }
             gSceneStateFlags |= 0xA;
         } else {

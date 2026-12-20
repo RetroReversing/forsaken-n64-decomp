@@ -19,7 +19,7 @@ extern s32 gSceneMenuRecord;
 extern s32 D_800E4494;
 extern u16 gSceneStateFlags;
 extern s32 *gActiveDataPtr;
-extern s32 D_800E5650;
+extern s32 gPakRequestBuf;
 extern u8 gSaveRecords;
 extern s32 gCurrentRecordIndex;
 
@@ -32,7 +32,7 @@ void func_800CFDC4(void) {
     s32 i;
     u8 *p;
 
-    { var_a3 = pfsRequest(0xF, &D_800E5650, ((struct { u8 p[0x35]; u8 b; u8 r[2]; } *)&gSaveRecords)[gCurrentRecordIndex].b, 0, 0, 0x100, sp28, 0, 0);
+    { var_a3 = pfsRequest(0xF, &gPakRequestBuf, ((struct { u8 p[0x35]; u8 b; u8 r[2]; } *)&gSaveRecords)[gCurrentRecordIndex].b, 0, 0, 0x100, sp28, 0, 0);
     if (var_a3 == 0) {
         p = sp28;
         var_a1 = 0;

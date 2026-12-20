@@ -17,7 +17,7 @@ extern u8 D_800220A4[];
 extern s32 D_800220B0;
 extern s32 D_800220B8;
 extern u32 *pfsErrorMsg;
-extern f32 D_800400D8[];
+extern f32 gSortKeys[];
 extern u8 D_800400F0[];
 extern u16 D_8004010E;
 extern u8 D_8004013C[];
@@ -79,7 +79,7 @@ void func_8000295C(void) {
             s32 i_a1;
             D_800220B8 = cap;
             for (i_a1 = 0; i_a1 < 4; i_a1++) {
-                D_80040160[i_a1] = D_800400D8[i_a1];
+                D_80040160[i_a1] = gSortKeys[i_a1];
             }
             do { D_8004014C = D_80040178; } while (0);
             D_8004017A = D_8004010E;
@@ -111,7 +111,7 @@ void func_8000295C(void) {
         if (D_800220B8 == cap) {
             D_800220B8 = 0;
             for (i_b1 = 0; i_b1 < 4; i_b1++) {
-                D_800400D8[i_b1] = D_80040160[i_b1];
+                gSortKeys[i_b1] = D_80040160[i_b1];
             }
             { u16 *pg_; do { pg_ = &D_80040178; D_8004010E = D_8004017A; } while (0);
             *pg_ = D_8004014C; }

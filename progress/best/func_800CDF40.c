@@ -42,7 +42,7 @@ typedef struct {
     f32 m8;
     f32 mC;
 } Rec_func_800CDF40_D_800400D8;
-extern Rec_func_800CDF40_D_800400D8 D_800400D8;
+extern Rec_func_800CDF40_D_800400D8 gSortKeys;
 typedef struct {
     char pad0[0x24];
     s32 m24;
@@ -83,7 +83,7 @@ void func_800CDF40(void) {
     s32 temp_s1;
 
     held_D_800E5640 = gSceneTimerSeconds[0];
-    temp_s0 = (s32) (D_800400D8.m0 * 0.00027777778f) % 60;
+    temp_s0 = (s32) (gSortKeys.m0 * 0.00027777778f) % 60;
     temp_s1 = (s32) held_D_800E5640 % 60;
     sprintf(D_800DDAF8.m24, "TIME PLAYED  %d:%02d", temp_s0, temp_s1);
     sprintf(D_800DDAF8.m28, "DUREE DE JEU  %d:%02d", temp_s0, temp_s1);
@@ -95,17 +95,17 @@ void func_800CDF40(void) {
     sprintf(D_800DDAF8.m50, &D_800BA2CC, (s32) D_800E5644);
     sprintf(D_800DDAF8.m54, "PORCENTAJE DE BAJAS %d", (s32) D_800E5644);
     sprintf(D_800DDAF8.m58, "PERCENTUALE UCCISI %d", (s32) D_800E5644);
-    sprintf(D_800DDAF8.m6C, "SHOTS FIRED %d", (s32) D_800400D8.m8);
-    sprintf(D_800DDAF8.m70, "NBRE DE TIRS %d", (s32) D_800400D8.m8);
-    sprintf(D_800DDAF8.m74, &D_800BA32C, (s32) D_800400D8.m8);
-    do { sprintf(D_800DDAF8.m78, "DISPAROS REALIZADOS %d", (s32) D_800400D8.m8); } while (0);
-    sprintf(D_800DDAF8.m7C, "COLPI SPARATI %d", (s32) D_800400D8.m8);
-    do { sprintf(D_800DDAF8.m90, &D_800BA370, (s32) D_800400D8.mC); } while (0);
-    sprintf(D_800DDAF8.m94, &D_800BA380, (s32) D_800400D8.mC);
-    do { sprintf(D_800DDAF8.m98, &D_800BA390, (s32) D_800400D8.mC); } while (0);
-    sprintf(D_800DDAF8.m9C, &D_800BA3A8, (s32) D_800400D8.mC);
-    do { sprintf(D_800DDAF8.mA0, &D_800BA3B4, (s32) D_800400D8.mC); } while (0);
-    if (D_800400D8.m8 == 0.0f) {
+    sprintf(D_800DDAF8.m6C, "SHOTS FIRED %d", (s32) gSortKeys.m8);
+    sprintf(D_800DDAF8.m70, "NBRE DE TIRS %d", (s32) gSortKeys.m8);
+    sprintf(D_800DDAF8.m74, &D_800BA32C, (s32) gSortKeys.m8);
+    do { sprintf(D_800DDAF8.m78, "DISPAROS REALIZADOS %d", (s32) gSortKeys.m8); } while (0);
+    sprintf(D_800DDAF8.m7C, "COLPI SPARATI %d", (s32) gSortKeys.m8);
+    do { sprintf(D_800DDAF8.m90, &D_800BA370, (s32) gSortKeys.mC); } while (0);
+    sprintf(D_800DDAF8.m94, &D_800BA380, (s32) gSortKeys.mC);
+    do { sprintf(D_800DDAF8.m98, &D_800BA390, (s32) gSortKeys.mC); } while (0);
+    sprintf(D_800DDAF8.m9C, &D_800BA3A8, (s32) gSortKeys.mC);
+    do { sprintf(D_800DDAF8.mA0, &D_800BA3B4, (s32) gSortKeys.mC); } while (0);
+    if (gSortKeys.m8 == 0.0f) {
         sprintf(D_800DDAF8.mB4, "SHOT HIT PERCENT 100\0\0\0\0COLPI A SEGNO 1000000000\0\0\0\0IMPACTOS 1000000000\0GEFEUERTE TREFFER 1000000000\0\0\0\0TIRS REUSSIS 1000000000\0SHOTS HIT 1000000000\0\0\0\0COLPI SPARATI 1000000000\0\0\0\0DISPAROS REALIZADOS 1000000000\0\0GEFEUERTE SCH\xdcSSE 1000000000\0\0\0\0NBRE DE TIRS 1000000000\0SHOTS FIRED 1000000000\0\0PERCENTUALE UCCISI 100\0\0PORCENTAJE DE BAJAS 100\0ABSCH\xdcSSE IN % 100\0\0TUES (%) 100\0\0\0\0PERCENT KILLS 100\0\0\0TEMPO DI GIOCO 100:00\0\0\0TIEMPO JUGADO 100:00\0\0\0\0SPIELZEIT 100:00\0\0\0\0DUREE DE JEU 100:00\0TIME PLAYED 100:00\0\0STATISTICHE\0ESTAD\xcdSTICAS DE JUEGO\0\0\0SPIELDATEN\0\0STATS DE JEU\0\0\0\0GAME STATS");
         sprintf(D_800DDAF8.mB8, &D_800BA3C8);
         sprintf(D_800DDAF8.mBC, &D_800BA3E0);
@@ -113,9 +113,9 @@ void func_800CDF40(void) {
         do { sprintf(D_800DDAF8.mC4, "PERCENTUALE COLPI A SEGNO 100"); } while (0);
         return;
     }
-    sprintf(D_800DDAF8.mB4, &D_800BA3FC, (s32) ((D_800400D8.mC / D_800400D8.m8) * 100.0f));
-    sprintf(D_800DDAF8.mB8, &D_800BA410, (s32) ((D_800400D8.mC / D_800400D8.m8) * 100.0f));
-    sprintf(D_800DDAF8.mBC, &D_800BA428, (s32) ((D_800400D8.mC / D_800400D8.m8) * 100.0f));
-    sprintf(D_800DDAF8.mC0, &D_800BA444, (s32) ((D_800400D8.mC / D_800400D8.m8) * 100.0f));
-    sprintf(D_800DDAF8.mC4, &D_800BA460, (s32) ((D_800400D8.mC / D_800400D8.m8) * 100.0f));
+    sprintf(D_800DDAF8.mB4, &D_800BA3FC, (s32) ((gSortKeys.mC / gSortKeys.m8) * 100.0f));
+    sprintf(D_800DDAF8.mB8, &D_800BA410, (s32) ((gSortKeys.mC / gSortKeys.m8) * 100.0f));
+    sprintf(D_800DDAF8.mBC, &D_800BA428, (s32) ((gSortKeys.mC / gSortKeys.m8) * 100.0f));
+    sprintf(D_800DDAF8.mC0, &D_800BA444, (s32) ((gSortKeys.mC / gSortKeys.m8) * 100.0f));
+    sprintf(D_800DDAF8.mC4, &D_800BA460, (s32) ((gSortKeys.mC / gSortKeys.m8) * 100.0f));
 }

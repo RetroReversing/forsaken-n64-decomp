@@ -4,7 +4,7 @@ extern u16 gSceneStateFlags;
 extern s16 gActiveSlotIndex;
 extern s32 *gActiveDataPtr;
 extern s32 gCurrentSceneDataPtr;
-extern char D_800E5650[];
+extern char gPakRequestBuf[];
 extern u8 D_800E46C0[];
 extern char gSaveRecords[];
 extern s8 gSaveFileTagStr;
@@ -37,7 +37,7 @@ void func_800D0FE8(void) {
             ent = gSaveRecords + idx;
             gSceneStateFlags |= 0xA;
             __base_D_800E46C0 = D_800E46C0;
-            temp_s0 = pfsRequest(0x11, D_800E5650, *(u16 *)(ent + 8), *(s32 *)((gSaveRecords + idx) + 4), ((__base_D_800E46C0 + 0x1000) + idx) + 0xE, ent + 0xA, 0, 0, 0);
+            temp_s0 = pfsRequest(0x11, gPakRequestBuf, *(u16 *)(ent + 8), *(s32 *)((gSaveRecords + idx) + 4), ((__base_D_800E46C0 + 0x1000) + idx) + 0xE, ent + 0xA, 0, 0, 0);
             if (*(u8 *)(ent + 0x37) != 0) {
                 gSaveFileTagStr = textCodeToAscii(*(u8 *)(ent + 0xA));
             }
