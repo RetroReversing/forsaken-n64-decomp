@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to func_80021500 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guScaleF in Donald Duck Goin' Qu (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osSetTimer in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
@@ -19,13 +19,13 @@ typedef struct OSTimer_s {
     OSMesgQueue *mq;
     OSMesg msg;
 } OSTimer;
-extern OSTimer *D_80028AA0;
+extern OSTimer *__osTimerList;
 extern OSTime __osInsertTimer(OSTimer *);
 extern void __osSetTimerIntr(OSTime);
 
 /* Arms timer t. A zero countdown means "first fire after one interval". The timer is linked into the
  * timer list; if it is now the head, the hardware timer interrupt is reprogrammed to its time. */
-int osSetTimer(OSTimer *timer, OSTime countdown, OSTime interval, OSMesgQueue *mq, OSMesg msg) {
+/* Arms a timer: a zero countdown means first fire after one interval. Links it into the timer list and reprograms the hardware timer if it is now the head. */ int osSetTimer(OSTimer *timer, OSTime countdown, OSTime interval, OSMesgQueue *mq, OSMesg msg) {
     OSTime time;
 
     timer->next = 0;
@@ -36,9 +36,10 @@ int osSetTimer(OSTimer *timer, OSTime countdown, OSTime interval, OSMesgQueue *m
     timer->msg = msg;
 
     time = __osInsertTimer(timer);
-    if (D_80028AA0->next == timer) {
+    if (__osTimerList->next == timer) {
         __osSetTimerIntr(time);
     }
 
     return 0;
 }
+

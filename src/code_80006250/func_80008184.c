@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* machine draft (m2c) for sn-n64-272-0004 -G0 -mips3 -O2 -mgas -meb -mhard-float, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,15 +19,16 @@ extern f32 m2c_fbits;
 #endif
 
 extern M2C_UNK D_8007B1C0;
-extern M2C_UNK D_8007B990;
+extern M2C_UNK audioNodeList;
 extern M2C_UNK func_80007FA4;
 
-M2C_UNK *func_80008184(M2C_UNK **arg0) {
-    if (M2C_FIELD(&D_8007B990, u8 *, 0) == 0) {
-        M2C_FIELD(&D_8007B990, M2C_UNK **, 8) = &D_8007B1C0;
-        M2C_FIELD(&D_8007B990, s32 *, 4) = 0;
-        M2C_FIELD(&D_8007B990, u8 *, 0) = 1U;
+/* Lazily initialises the global audio node list (empty, with its sentinel link) on first use, returns the list through outList and gives back the list's callback. */ M2C_UNK *func_80008184(M2C_UNK **outList) {
+    if (M2C_FIELD(&audioNodeList, u8 *, 0) == 0) {
+        M2C_FIELD(&audioNodeList, M2C_UNK **, 8) = &D_8007B1C0;
+        M2C_FIELD(&audioNodeList, s32 *, 4) = 0;
+        M2C_FIELD(&audioNodeList, u8 *, 0) = 1U;
     }
-    *arg0 = &D_8007B990;
+    *outList = &audioNodeList;
     return &func_80007FA4;
 }
+

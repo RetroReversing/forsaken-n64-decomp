@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to osPfsRepairId in CAL SPEED (matched), with its names changed by decompdecomp */
 /* identical to func_80070300 in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osPfsRepairId in NFL Quarterback Club (local match library) (matched), with its names changed by decompdecomp */
@@ -425,11 +425,11 @@ extern OSTime osThreadProfileReadTimeTh(OSThread*);
 extern u32 func_80066340(void);
 extern s32 D_80000304;
 extern void *D_80000308;
-extern s32 D_80000300;
+extern s32 osTvType;
 extern s32 D_8000030C;
 extern s32 D_80000310;
 extern s32 D_80000314;
-extern u32 D_80000318;
+extern u32 osMemSize;
 extern s32 D_8000031C[];
 extern u64 osClockRate;
 extern OSIntMask D_80079550;
@@ -654,44 +654,45 @@ extern OSPifRam __osEepPifRam;
 extern OSPifRam D_800BF2F0;
 extern OSPifRam D_80156BF0;
 extern u8 D_800E81C8;
-s32 osPfsRepairId(OSPfs *pfs) {
-    int k;
-    u16 sum;
-    u16 isum;
-    u8 temp[32];
-    __OSPackId newid;
-    s32 ret;
-    __OSPackId *id;
-    if (pfs->activebank != 0) { pfs->activebank = 0; ret = __osPfsSelectBank(pfs); if (ret != 0) return ret; } (void)0;
-    ret = __osContRamRead(pfs->queue, pfs->channel, 1, (u8*)&temp); if (ret != 0) return ret;
-    __osIdCheckSum((u16*)&temp, &sum, &isum);
-    id = (__OSPackId*)&temp;
-    if (id->checksum != sum || id->inverted_checksum != isum) {
-        ret = __osCheckPackId(pfs, id);
-        if (ret == 10) {
-            ret = __osRepairPackId(pfs, id, &newid); if (ret != 0) return ret;
-            id = &newid;
-        } else if (ret != 0) {
-            return ret;
+/* Reads the controller-pak ID block, repairs it if the checksum or device bit is bad, caches the ID in pfs and sets up the bank layout. */ s32 osPfsRepairId(OSPfs *pfs) {
+    int i;
+    u16 checksum;
+    u16 inverseChecksum;
+    u8 idBlock[32];
+    __OSPackId repairedId;
+    s32 result;
+    __OSPackId *idPtr;
+    if (pfs->activebank != 0) { pfs->activebank = 0; result = __osPfsSelectBank(pfs); if (result != 0) return result; } (void)0;
+    result = __osContRamRead(pfs->queue, pfs->channel, 1, (u8*)&idBlock); if (result != 0) return result;
+    __osIdCheckSum((u16*)&idBlock, &checksum, &inverseChecksum);
+    idPtr = (__OSPackId*)&idBlock;
+    if (idPtr->checksum != checksum || idPtr->inverted_checksum != inverseChecksum) {
+        result = __osCheckPackId(pfs, idPtr);
+        if (result == 10) {
+            result = __osRepairPackId(pfs, idPtr, &repairedId); if (result != 0) return result;
+            idPtr = &repairedId;
+        } else if (result != 0) {
+            return result;
         }
     }
-    if ((id->deviceid & 1) == 0) {
-        ret = __osRepairPackId(pfs, id, &newid); if (ret != 0) return ret;
-        id = &newid;
-        if ((id->deviceid & 1) == 0) {
+    if ((idPtr->deviceid & 1) == 0) {
+        result = __osRepairPackId(pfs, idPtr, &repairedId); if (result != 0) return result;
+        idPtr = &repairedId;
+        if ((idPtr->deviceid & 1) == 0) {
             return 11;
         }
     }
-    for (k = 0; k < ((s32)(sizeof(pfs->id) / sizeof(pfs->id[0]))); k++) {
-        pfs->id[k] = ((u8*)id)[k];
+    for (i = 0; i < ((s32)(sizeof(pfs->id) / sizeof(pfs->id[0]))); i++) {
+        pfs->id[i] = ((u8*)idPtr)[i];
     }
-    pfs->version = id->version;
-    pfs->banks = id->banks;
+    pfs->version = idPtr->version;
+    pfs->banks = idPtr->banks;
     pfs->inode_start_page = pfs->banks * 2 + 3;
     pfs->dir_size = 16;
     pfs->inode_table = 8;
     pfs->minode_table = (pfs->banks + 1) * 8;
     pfs->dir_table = pfs->minode_table + pfs->banks * 8;
-    ret = __osContRamRead(pfs->queue, pfs->channel, 7, pfs->label); if (ret != 0) return ret;
+    result = __osContRamRead(pfs->queue, pfs->channel, 7, pfs->label); if (result != 0) return result;
     return 0;
 }
+

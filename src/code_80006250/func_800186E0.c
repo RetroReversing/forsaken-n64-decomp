@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,6 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800186E0(s32 arg0, void *arg1, s16 arg2) {
-    M2C_FIELD(arg1, s16 *, 0x16) = arg2;
+/* Stores value in the voice's 16-bit mix field at 0x16. Voice release sets it to 0 before silencing the voice. */ void func_800186E0(s32 synth, void *voice, s16 value) {
+    M2C_FIELD(voice, s16 *, 0x16) = value;
 }
+

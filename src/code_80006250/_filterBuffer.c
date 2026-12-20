@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to func_8001D770 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80011F5C in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _filterBuffer in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
@@ -22,23 +22,24 @@
 /* identical to _filterBuffer in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 s32 osVirtualToPhysical();
 
-void *_filterBuffer(void *arg0, s32 arg1, s32 arg2, void *arg3)
+/* Emits the RSP commands that run a low-pass filter over count samples in a DMEM buffer, then returns the next free command slot. */ void *_filterBuffer(void *lp, s32 buff, s32 count, void *p)
 {
-    s32 *dst;
-    u16 temp_a1;
-    s32 temp_a1_2;
-    void *new_var;
+    s32 *out;
+    u16 buffId;
+    s32 bufferWord;
+    void *next;
 
-    temp_a1 = arg1;
-    dst = arg3;
-    dst[0] = temp_a1 | 0x08000000;
-    temp_a1_2 = (temp_a1 << 0x10) | ((arg2 << 1) & 0xFFFF);
-    dst[1] = temp_a1_2;
-    dst[2] = 0x0B000020;
-    dst[3] = osVirtualToPhysical((char *) arg0 + 8, temp_a1_2, (arg2 << 1) & 0xFFFF);
-    new_var = dst + 6;
-    dst[4] = (((*((u8 *) arg0 + 0x2F)) << 0x10) | 0x0E000000) | *((u16 *) ((char *) arg0 + 2));
-    dst[5] = osVirtualToPhysical(*((s32 *) ((char *) arg0 + 0x28)));
-    *((s32 *) ((char *) arg0 + 0x2C)) = 0;
-    return new_var;
+    buffId = buff;
+    out = p;
+    out[0] = buffId | 0x08000000;
+    bufferWord = (buffId << 0x10) | ((count << 1) & 0xFFFF);
+    out[1] = bufferWord;
+    out[2] = 0x0B000020;
+    out[3] = osVirtualToPhysical((char *) lp + 8, bufferWord, (count << 1) & 0xFFFF);
+    next = out + 6;
+    out[4] = (((*((u8 *) lp + 0x2F)) << 0x10) | 0x0E000000) | *((u16 *) ((char *) lp + 2));
+    out[5] = osVirtualToPhysical(*((s32 *) ((char *) lp + 0x28)));
+    *((s32 *) ((char *) lp + 0x2C)) = 0;
+    return next;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to func_800A02E8 in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __vsVol in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __vsVol in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
@@ -19,6 +19,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 __vsVol(void *arg0, void *arg1) {
-    return (s32) (((s32) (M2C_FIELD(arg0, u8 *, 0x36) * M2C_FIELD(arg0, u8 *, 0x33) * M2C_FIELD(arg0, u8 *, 0x30)) >> 6) * ((s32) (M2C_FIELD(M2C_FIELD(arg0, void **, 0x20), u8 *, 0xD) * M2C_FIELD(arg1, s16 *, 0x32) * M2C_FIELD(((M2C_FIELD(arg0, u8 *, 0x31) * 0x10) + M2C_FIELD(arg1, s32 *, 0x60)), u8 *, 9)) >> 0xE) * 2) >> 0x10;
+/* Computes a voice's effective volume from its three volume fields, the owning block's gain (at 0x20), and the channel's volume and 0x60 record. */ s32 __vsVol(void *vs, void *chan) {
+    return (s32) (((s32) (M2C_FIELD(vs, u8 *, 0x36) * M2C_FIELD(vs, u8 *, 0x33) * M2C_FIELD(vs, u8 *, 0x30)) >> 6) * ((s32) (M2C_FIELD(M2C_FIELD(vs, void **, 0x20), u8 *, 0xD) * M2C_FIELD(chan, s16 *, 0x32) * M2C_FIELD(((M2C_FIELD(vs, u8 *, 0x31) * 0x10) + M2C_FIELD(chan, s32 *, 0x60)), u8 *, 9)) >> 0xE) * 2) >> 0x10;
 }
+

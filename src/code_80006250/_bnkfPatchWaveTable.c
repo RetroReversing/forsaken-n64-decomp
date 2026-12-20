@@ -1,9 +1,10 @@
-#include "common.h"
-
-/* identical to _bnkfPatchWaveTable in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _bnkfPatchWaveTable in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _bnkfPatchWaveTable in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _bnkfPatchWaveTable in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _bnkfPatchWaveTable in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
+/* identical to bnkfPatchWaveTable in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
+/* identical to bnkfPatchWaveTable in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to bnkfPatchWaveTable in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to bnkfPatchWaveTable in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
+/* identical to bnkfPatchWaveTable in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 typedef struct { u32 base; s32 len; u8 type,flags; u16 pad; u32 loop,book; } PR_WaveTable;
-void _bnkfPatchWaveTable(PR_WaveTable *p,u32 bank,u32 wave) { if(!p->flags) { p->flags=1; p->base+=wave; if(p->type==0) { p->book+=bank; if(p->loop) p->loop+=bank; } else if(p->type==1) { if(p->loop) p->loop+=bank; } } }
+/* Relocates a wave table entry's sample pointers by the bank and wave offsets, once per entry (flags latch the patch). */ void _bnkfPatchWaveTable(PR_WaveTable *table,u32 bankOffset,u32 waveOffset) { if(!table->flags) { table->flags=1; table->base+=waveOffset; if(table->type==0) { table->book+=bankOffset; if(table->loop) table->loop+=bankOffset; } else if(table->type==1) { if(table->loop) table->loop+=bankOffset; } } }
+

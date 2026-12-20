@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to func_8001FCE0 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guRandom in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guRandom in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
@@ -18,12 +18,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u32 D_80028A30;
+extern u32 guRandomSeed;
 
-u32 guRandom(void) {
-    s32 temp_v1;
+/* Advances guRandomSeed with the libgu LCG step and returns the new seed. */ u32 guRandom(void) {
+    s32 scaledSeed;
 
-    temp_v1 = D_80028A30 * 4;
-    D_80028A30 = (u32) ((temp_v1 + 2) * (temp_v1 + 3)) >> 2;
-    return D_80028A30;
+    scaledSeed = guRandomSeed * 4;
+    guRandomSeed = (u32) ((scaledSeed + 2) * (scaledSeed + 3)) >> 2;
+    return guRandomSeed;
 }
+

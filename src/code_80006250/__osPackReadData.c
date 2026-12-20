@@ -1,8 +1,8 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to __osPackReadData in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 extern char D_800B4A90[];
-extern u8 D_800B5CDC;
+extern u8 __osMaxControllers;
 
 typedef struct {
     u8 b[6];
@@ -11,39 +11,40 @@ typedef struct {
 
 /* Clears the 15 slot words at the request buffer, then writes one 8-byte read-request
  * packet (0xFF, 1, 4, 1, 0xFFFF, 0xFF, 0xFF) for each controller and ends the list with 0xFE. */
-void __osPackReadData(void)
+/* Clears the slot words, then writes one 8-byte read request per controller and ends the list with 0xFE. */ void __osPackReadData(void)
 {
-    Buf8 pat;
+    Buf8 readRequest;
     register s32 i;
     s32 n;
-    s32 *slot;
-    u8 *dst;
+    s32 *slotWord;
+    u8 *cmd;
     u8 count;
 
-    dst = (u8 *)(D_800B4A90 + 0x1250);
+    cmd = (u8 *)(D_800B4A90 + 0x1250);
     i = 0xE;
-    slot = (s32 *)(dst + 0x38);
+    slotWord = (s32 *)(cmd + 0x38);
     do {
-        *slot = 0;
+        *slotWord = 0;
         i -= 1;
-        slot -= 1;
+        slotWord -= 1;
     } while (i >= 0);
 
-    count = D_800B5CDC;
+    count = __osMaxControllers;
     n = 0;
     *(s32 *)(D_800B4A90 + 0x128C) = 1;
 
-    pat.b[0] = 0xFF;
-    pat.b[1] = 1;
-    pat.b[2] = 4;
-    *(u16 *)&pat.b[4] = 0xFFFF;
-    pat.b[3] = 1;
-    pat.tail[0] = -1;
-    pat.tail[1] = -1;
+    readRequest.b[0] = 0xFF;
+    readRequest.b[1] = 1;
+    readRequest.b[2] = 4;
+    *(u16 *)&readRequest.b[4] = 0xFFFF;
+    readRequest.b[3] = 1;
+    readRequest.tail[0] = -1;
+    readRequest.tail[1] = -1;
 
-    for (i = 0; i < D_800B5CDC; i++) {
-        *(Buf8 *)dst = pat;
-        dst += 8;
+    for (i = 0; i < __osMaxControllers; i++) {
+        *(Buf8 *)cmd = readRequest;
+        cmd += 8;
     }
-    *dst = 0xFE;
+    *cmd = 0xFE;
 }
+

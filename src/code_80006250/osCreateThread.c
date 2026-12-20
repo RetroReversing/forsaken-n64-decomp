@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to func_80021040 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osCreateThread in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osCreateThread in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -16,10 +16,10 @@
 /* identical to osCreateThread in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 typedef struct {u64 at,v0,v1,a0,a1,a2,a3,t0,t1,t2,t3,t4,t5,t6,t7,s0,s1,s2,s3,s4,s5,s6,s7,t8,t9,gp,sp,s8,ra,lo,hi;u32 sr,pc,cause,badvaddr,rcp,fpcsr;} OSThreadContext;
 typedef struct OSThread {struct OSThread *next;s32 priority;struct OSThread **queue;struct OSThread *tlnext;u16 state,flags;s32 id,fp;void *prof;OSThreadContext context;} OSThread;
-extern char func_8000E3A4[];
-extern OSThread *D_80028A8C;
-u32 func_8000E530(void);
-void func_8000E550(u32);
+extern char __osDispatchThread[];
+extern OSThread *gActiveThreadQueue;
+u32 __osDisableInt(void);
+void __osRestoreInt(u32);
 
 /* Initialises a thread control block with its id, priority, entry point, argument
  * and stack pointer, sets the initial CPU context (status, RCP and FPU control
@@ -27,7 +27,7 @@ void func_8000E550(u32);
  * with interrupts disabled. */
 void osCreateThread(OSThread *thread, s32 id, void (*entry)(void*), void *arg, void *sp, s32 priority)
 {
-  u32 mask;
+  u32 savedInt;
   thread->id = id;
   thread->priority = priority;
   thread->next = 0;
@@ -35,15 +35,16 @@ void osCreateThread(OSThread *thread, s32 id, void (*entry)(void*), void *arg, v
   thread->context.pc = (u32) entry;
   thread->context.a0 = (s64)(s32) arg;
   thread->context.sp = (s64)(s32) sp - 16;
-  thread->context.ra = (u64)(func_8000E3A4 + 0x17c);
+  thread->context.ra = (u64)(__osDispatchThread + 0x17c);
   thread->context.sr = 0xff03;
   thread->context.rcp = 0x3f;
   thread->context.fpcsr = 0x1000800;
   thread->fp = 0;
   thread->state = 1;
   thread->flags = 0;
-  mask = func_8000E530();
-  thread->tlnext = D_80028A8C;
-  D_80028A8C = thread;
-  func_8000E550(mask);
+  savedInt = __osDisableInt();
+  thread->tlnext = gActiveThreadQueue;
+  gActiveThreadQueue = thread;
+  __osRestoreInt(savedInt);
 }
+

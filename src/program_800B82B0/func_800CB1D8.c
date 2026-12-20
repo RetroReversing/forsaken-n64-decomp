@@ -1,5 +1,5 @@
-#include "common_local_source_382252089871.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* machine draft (m2c) for sn-n64-272-0004 -G0 -mips3 -O2 -mgas -meb -mhard-float, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,16 +18,16 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800CB56C(void); /* matched callee */
-M2C_UNK func_800C656C(M2C_UNK *, M2C_UNK);          /* extern */
-extern s16 D_80022094;
-extern s16 D_80022098;
+void sceneInitStepTable(void); /* matched callee */
+M2C_UNK sceneBlendBegin(M2C_UNK *, M2C_UNK);          /* extern */
+extern s16 gPhase;
+extern s16 gPhaseIndex;
 extern s16 D_8002209A;
 extern s16 D_8004010E;
 extern s16 D_80040178;
 extern s32 D_80040190;
-extern M2C_UNK D_800DCB1C;
-extern u16 D_800E5450;
+extern M2C_UNK gSceneFloatBlock;
+extern u16 gSceneStateFlags;
 
 typedef struct {
     s8 m0;
@@ -40,18 +40,19 @@ typedef struct {
 } Rec_func_800CB1D8_D_8008ED40;
 extern Rec_func_800CB1D8_D_8008ED40 D_8008ED40;
 
-void func_800CB1D8(void) {
+/* Resets the scene transition state, starts the blend on gSceneFloatBlock, and sets the phase and timing globals for the next scene step. */ void func_800CB1D8(void) {
     D_8008ED40.m6 = 0;
     D_8008ED40.m4 = 0;
     D_8008ED40.m2 = 0;
     D_8008ED40.m0 = 0;
     D_80040190 = 1;
-    func_800CB56C();
-    D_800E5450 |= 9;
-    func_800C656C(&D_800DCB1C, 0);
-    D_80022094 = 2;
+    sceneInitStepTable();
+    gSceneStateFlags |= 9;
+    sceneBlendBegin(&gSceneFloatBlock, 0);
+    gPhase = 2;
     D_80040178 = -1;
     D_8004010E = 3;
-    D_80022098 = 0x14;
+    gPhaseIndex = 0x14;
     D_8002209A = 0xA;
 }
+

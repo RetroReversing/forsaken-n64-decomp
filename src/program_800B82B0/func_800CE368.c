@@ -1,15 +1,16 @@
-#include "common_local_source_382252089901.h"
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
+extern char gSceneDefaultData[];
+extern char gSceneMenuRecord[];
+extern s16 gActiveRecordIndex;
+extern s32 gMenuRecordStack[];
+extern u16 gSceneStateFlags;
+extern s32 *gCurrentSceneDataPtr;
 
-extern char D_800DD2B4[];
-extern char D_800DD39C[];
-extern s16 D_800E53F8;
-extern s32 D_800E53FC[];
-extern u16 D_800E5450;
-extern s32 *D_800E5464;
-
-void func_800CE368(void) {
-    if (D_800E53FC[D_800E53F8] == (s32)D_800DD39C) {
-        D_800E5450 |= 0x60;
-        D_800E5464 = (s32 *)D_800DD2B4;
+/* When the top menu record is the scene menu, sets the 0x60 scene flags and points the scene data at the default float block. */ void func_800CE368(void) {
+    if (gMenuRecordStack[gActiveRecordIndex] == (s32)gSceneMenuRecord) {
+        gSceneStateFlags |= 0x60;
+        gCurrentSceneDataPtr = (s32 *)gSceneDefaultData;
     }
 }
+

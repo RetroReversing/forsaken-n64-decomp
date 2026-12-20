@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* machine draft (m2c) for sn-n64-272-0004 -G0 -mips3 -O2 -mgas -meb -mhard-float, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,17 +18,17 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800CB56C(void); /* matched callee */
+void sceneInitStepTable(void); /* matched callee */
 u32 guRandom(void); /* matched callee */
-M2C_UNK func_800C656C(M2C_UNK *, M2C_UNK);   /* extern */
-M2C_UNK func_800CC024(s32);                         /* extern */
-extern s16 D_80022094;
-extern s16 D_80022098;
+M2C_UNK sceneBlendBegin(M2C_UNK *, M2C_UNK);   /* extern */
+M2C_UNK sceneSetPhaseIndex(s32);                         /* extern */
+extern s16 gPhase;
+extern s16 gPhaseIndex;
 extern s16 D_8004010E;
 extern s16 D_80040178;
 extern s32 D_80040190;
-extern M2C_UNK D_800DCB1C;
-extern u16 D_800E5450;
+extern M2C_UNK gSceneFloatBlock;
+extern u16 gSceneStateFlags;
 
 typedef struct {
     s8 m0;
@@ -41,18 +41,19 @@ typedef struct {
 } Rec_func_800CB118_D_8008ED40;
 extern Rec_func_800CB118_D_8008ED40 D_8008ED40;
 
-void func_800CB118(void) {
+/* Resets the scene state: clears the scene record, sets the phase to 2, rebuilds the scene float block and blend vectors, then sets the phase index to a random step below 150. */ void func_800CB118(void) {
     D_8008ED40.m6 = 0;
     D_8008ED40.m4 = 0;
     D_8008ED40.m2 = 0;
     D_8008ED40.m0 = 0;
     D_80040190 = 0;
-    D_80022094 = 2;
+    gPhase = 2;
     D_80040178 = -1;
     D_8004010E = 4;
-    D_800E5450 |= 9;
-    func_800C656C(&D_800DCB1C, 0);
-    D_80022098 = 0;
-    func_800CB56C();
-    func_800CC024(guRandom() % 150);
+    gSceneStateFlags |= 9;
+    sceneBlendBegin(&gSceneFloatBlock, 0);
+    gPhaseIndex = 0;
+    sceneInitStepTable();
+    sceneSetPhaseIndex(guRandom() % 150);
 }
+

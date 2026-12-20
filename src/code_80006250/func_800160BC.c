@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to func_8001CA20 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800111D0 in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80093690 in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
@@ -26,4 +26,5 @@
 /* identical to func_8008B3B0 in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80036C70 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80094580 in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-int func_800160BC(char *arg0, int arg1, int arg2) { char *q = *(char **)(arg0 + 0x1C); if (arg1 == 2) { int n = *(int *)(arg0 + 0x14); *(int *)(arg0 + 0x14) = n + 1; ((int *)q)[n] = arg2; } return 0; }
+/* Appends value to the synth's word buffer when type is 2; returns 0. */ int func_800160BC(char *synth, int type, int value) { char *buf = *(char **)(synth + 0x1C); if (type == 2) { int count = *(int *)(synth + 0x14); *(int *)(synth + 0x14) = count + 1; ((int *)buf)[count] = value; } return 0; }
+

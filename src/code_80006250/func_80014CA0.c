@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to __osContRamWrite in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8000EFC0 in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alFxFillDecay in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
@@ -9,15 +9,15 @@
 /* identical to func_8003C170 in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80065DD0 in Command&Conquer (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8009B850 in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80014CA0 in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
+/* identical to initLowPassCoefs in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800701C0 in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8009DC60 in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80060F50 in BRUNSWICKBOWLING (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80037F50 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80014CA0 in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to initLowPassCoefs in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800452A0 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8018C8F0 in BATMAN BEYOND RETURN (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80014CA0 in ARMYMEN SARGE 2 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to initLowPassCoefs in ARMYMEN SARGE 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800C5270 in AIDYN_CHRONICLES (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006A4A0 in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800890D0 in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
@@ -4197,8 +4197,8 @@ typedef struct PVoice_s {
 
 ALParam         *__allocParam(void);
 void            __freeParam(ALParam *param);
-void            _freePVoice(ALSynth *drvr, PVoice *pvoice);
-void            _collectPVoices(ALSynth *drvr);
+void            freePVoice(ALSynth *drvr, PVoice *pvoice);
+void            collectPVoices(ALSynth *drvr);
 
 s32             _timeToSamples(ALSynth *ALSynth, s32 micros);
 ALMicroTime     _samplesToTime(ALSynth *synth, s32 samples);
@@ -7516,25 +7516,26 @@ void alAuxBusNew(ALAuxBus *m, void *sources, s32 maxSources);
 void alMainBusNew(ALMainBus *m, void *sources, s32 maxSources);
 void alSaveNew(ALSave *f);
 
-void func_80014CA0 (ALLowPass *lp)
+/* Sets the low-pass filter's gain and cutoff coefficient table: first 8 entries zeroed, then powers of the normalised cutoff. */ void func_80014CA0 (ALLowPass *filter)
 {
-    s32		i, temp;
-    s16		fc;
-    f64		ffc, fcoef;
+    s32 i, fcScaled;
+    s16 fcQ15;
+    f64 fcNorm, coef;
 
-    temp = lp->fc * 16384 ;
-    fc = temp >> 15;
-    lp->fgain = 16384  - fc;
+    fcScaled = filter->fc * 16384 ;
+    fcQ15 = fcScaled >> 15;
+    filter->fgain = 16384  - fcQ15;
 
-    lp->first = 1;
+    filter->first = 1;
     for (i=0; i<8; i++)
-	lp->fcvec.fccoef[i] = 0;
+        filter->fcvec.fccoef[i] = 0;
 
-    lp->fcvec.fccoef[i++] = fc;
-    fcoef = ffc = (f64)fc/ 16384 ;
+    filter->fcvec.fccoef[i++] = fcQ15;
+    coef = fcNorm = (f64)fcQ15/ 16384 ;
 
     for (; i<16; i++){
-	fcoef *= ffc;
-	lp->fcvec.fccoef[i] = (s16)(fcoef * 16384 );
+        coef *= fcNorm;
+        filter->fcvec.fccoef[i] = (s16)(coef * 16384 );
     }
 }
+

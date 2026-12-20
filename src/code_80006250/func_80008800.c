@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 typedef struct Node {
     void *owner;
     s32 f4;
@@ -8,38 +8,38 @@ typedef struct Node {
     struct Node *next;
 } Node;
 
-void func_800086B8(s32);
-Node *func_800087B4(void);
+void checkThreadStacks(s32);
+Node *threadNodeAlloc(void);
 extern Node D_80023430[];
 
-void func_80008800(s32 *arg0, s32 arg1) {
-    Node *base;
-    Node *p;
-    Node *last;
-    Node *n;
+/* Checks the thread stacks, then binds the stack to the slot's entry. If the entry is already in use, a node is appended to its list, and the stack is marked with 0xFACEFACE. */ void func_80008800(s32 *stack, s32 slot) {
+    Node *table;
+    Node *entry;
+    Node *tail;
+    Node *node;
 
-    func_800086B8(arg1);
-    base = D_80023430;
-    p = base + arg1;
-    if (p->owner != NULL) {
-        last = p;
-        if (p->next != NULL) {
+    checkThreadStacks(slot);
+    table = D_80023430;
+    entry = table + slot;
+    if (entry->owner != NULL) {
+        tail = entry;
+        if (entry->next != NULL) {
             do {
-                last = last->next;
-            } while (last->next != NULL);
+                tail = tail->next;
+            } while (tail->next != NULL);
         }
-        n = func_800087B4();
-        n->f4 = 0;
-        n->f8 = 0;
-        n->fC = 0;
-        n->owner = arg0;
-        n->next = NULL;
-        last->next = n;
+        node = threadNodeAlloc();
+        node->f4 = 0;
+        node->f8 = 0;
+        node->fC = 0;
+        node->owner = stack;
+        node->next = NULL;
+        tail->next = node;
     } else {
-        p->owner = arg0;
-        p->f4 = 0;
-        p->f8 = 0;
-        p->fC = 0;
+        entry->owner = stack;
+        entry->f4 = 0;
+        entry->f8 = 0;
+        entry->fC = 0;
     }
-    *arg0 = 0xFACEFACE;
+    *stack = 0xFACEFACE;
 }

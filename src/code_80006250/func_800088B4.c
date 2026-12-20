@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,21 +14,22 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8000A0B4();
+s32 checksumBytes();
 extern char D_80023430[];
 
-void func_800088B4(s32 arg0) {
-    s32 temp_a0;
-    void *var_s0;
+/* Walks the chain of checksum entries (0x14 bytes each, linked at +0x10) starting at firstIndex and recomputes the checksum of every entry whose flag at +4 is 1. */ void func_800088B4(s32 firstIndex) {
+    s32 data;
+    void *entry;
 
-    var_s0 = (arg0 * 0x14) + D_80023430;
-    if (var_s0 != NULL) {
+    entry = (firstIndex * 0x14) + D_80023430;
+    if (entry != NULL) {
         do {
-            temp_a0 = M2C_FIELD(var_s0, s32 *, 0);
-            if ((temp_a0 != 0) && (M2C_FIELD(var_s0, s32 *, 4) == 1)) {
-                M2C_FIELD(var_s0, s32 *, 0xC) = func_8000A0B4(temp_a0, M2C_FIELD(var_s0, s32 *, 8));
+            data = M2C_FIELD(entry, s32 *, 0);
+            if ((data != 0) && (M2C_FIELD(entry, s32 *, 4) == 1)) {
+                M2C_FIELD(entry, s32 *, 0xC) = checksumBytes(data, M2C_FIELD(entry, s32 *, 8));
             }
-            var_s0 = M2C_FIELD(var_s0, void **, 0x10);
-        } while (var_s0 != NULL);
+            entry = M2C_FIELD(entry, void **, 0x10);
+        } while (entry != NULL);
     }
 }
+

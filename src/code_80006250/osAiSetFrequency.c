@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to osAiSetFrequency in PENNY RACERS (matched), with its names changed by decompdecomp */
 /* identical to osAiSetFrequency in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osAiSetFrequency in V-RALLY (matched), with its names changed by decompdecomp */
@@ -4932,8 +4932,8 @@ extern void 		__osGetHWIntrRoutine(OSHWIntr interrupt,
 
 
  
-extern void		func_8001F150(OSHWIntr);
-extern void		func_8001F100(OSHWIntr);
+extern void		osEnableIntMaskBits(OSHWIntr);
+extern void		clearIntMaskBits(OSHWIntr);
 
 
 
@@ -5343,7 +5343,7 @@ extern s32 D_80028A68;
 
 
 
-s32 osAiSetFrequency(u32 frequency) {
+/* Sets the audio DAC rate from the requested frequency and returns the actual rate, or -1 if the rate is too low to set. */ s32 osAiSetFrequency(u32 frequency) {
     register unsigned int dacRate;
     register unsigned char bitRate;
     register float f;
@@ -5370,3 +5370,4 @@ s32 osAiSetFrequency(u32 frequency) {
 
     return D_80028A68 / (s32)dacRate;
 }
+

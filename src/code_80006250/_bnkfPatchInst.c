@@ -1,10 +1,10 @@
-#include "common.h"
-
-/* identical to _bnkfPatchInst in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _bnkfPatchInst in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _bnkfPatchInst in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _bnkfPatchInst in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _bnkfPatchInst in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
+/* identical to patchInstrument in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
+/* identical to patchInstrument in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to patchInstrument in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to patchInstrument in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
+/* identical to patchInstrument in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,30 +19,31 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK _bnkfPatchSound(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK patchBankSound(s32, s32, M2C_UNK);           /* extern */
 
-void _bnkfPatchInst(void *arg0, s32 arg1, M2C_UNK arg2) {
+/* Relocates an instrument's sound pointers by offsetDelta once, then patches each sound with the same delta and waveBase. */ void _bnkfPatchInst(void *inst, s32 offsetDelta, M2C_UNK waveBase) {
 int __repair_literal;
 
-    s32 temp_a0;
-    s32 var_s1;
-    void *var_s0;
+    s32 sound;
+    s32 index;
+    void *entry;
 
-    if (M2C_FIELD(arg0, u8 *, 3) == 0) {
-        var_s1 = 0;
-        M2C_FIELD(arg0, u8 *, 3) = 1U;
+    if (M2C_FIELD(inst, u8 *, 3) == 0) {
+        index = 0;
+        M2C_FIELD(inst, u8 *, 3) = 1U;
 __repair_literal = 0;
 
-        if (M2C_FIELD(arg0, s16 *, 0xE) > __repair_literal) {
-            var_s0 = arg0;
+        if (M2C_FIELD(inst, s16 *, 0xE) > __repair_literal) {
+            entry = inst;
             __repair_rows: {
-                temp_a0 = M2C_FIELD(var_s0, s32 *, 0x10) + arg1;
-                M2C_FIELD(var_s0, s32 *, 0x10) = temp_a0;
-                _bnkfPatchSound(temp_a0, arg1, arg2);
-                var_s1 += 1;
-                var_s0 += 4;
+                sound = M2C_FIELD(entry, s32 *, 0x10) + offsetDelta;
+                M2C_FIELD(entry, s32 *, 0x10) = sound;
+                patchBankSound(sound, offsetDelta, waveBase);
+                index += 1;
+                entry += 4;
             }
-if (var_s1 < M2C_FIELD(arg0, s16 *, 0xE)) goto __repair_rows;
+if (index < M2C_FIELD(inst, s16 *, 0xE)) goto __repair_rows;
         }
     }
 }
+

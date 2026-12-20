@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to alCSeqNextEvent in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alCSeqNextEvent in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alCSeqNextEvent in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
@@ -9,35 +9,36 @@
 s32 __readVarLen(void *, u32);
 void __alCSeqGetTrackEvent(void *, u32, void *);
 
-void alCSeqNextEvent(u8 *arg0, u8 *arg1) {
-    s32 temp_a2;
-    u32 temp_v1;
-    u32 var_a1;
-    u32 var_s1;
-    u32 var_s2;
+/* Finds the active track whose next event comes soonest, fills in that event, and advances the track's read position. */ void alCSeqNextEvent(u8 *seq, u8 *event) {
+    s32 elapsed;
+    u32 trackDelta;
+    u32 track;
+    u32 nextDelta;
+    u32 nextTrack;
 
-    var_s1 = -1U;
-    temp_a2 = *(s32 *)(arg0 + 0x10);
-    var_a1 = 0;
+    nextDelta = -1U;
+    elapsed = *(s32 *)(seq + 0x10);
+    track = 0;
     do {
-        if ((*(u32 *)(arg0 + 4) >> var_a1) & 1) {
-            if (*(s32 *)(arg0 + 0x14) != 0) {
-                ((s32 *)arg0)[var_a1 + 0x2E] = ((s32 *)arg0)[var_a1 + 0x2E] - temp_a2;
+        if ((*(u32 *)(seq + 4) >> track) & 1) {
+            if (*(s32 *)(seq + 0x14) != 0) {
+                ((s32 *)seq)[track + 0x2E] = ((s32 *)seq)[track + 0x2E] - elapsed;
             }
-            temp_v1 = ((u32 *)arg0)[var_a1 + 0x2E];
-            if (temp_v1 < var_s1) {
-                var_s1 = temp_v1;
-                var_s2 = var_a1;
+            trackDelta = ((u32 *)seq)[track + 0x2E];
+            if (trackDelta < nextDelta) {
+                nextDelta = trackDelta;
+                nextTrack = track;
             }
         }
-        var_a1 += 1;
-    } while (var_a1 < 0x10U);
-    __alCSeqGetTrackEvent(arg0, var_s2, arg1);
-    *(u32 *)(arg1 + 4) = var_s1;
-    *(u32 *)(arg0 + 0x10) = var_s1;
-    *(s32 *)(arg0 + 0xC) = *(s32 *)(arg0 + 0xC) + var_s1;
-    if (*(s16 *)arg1 != 0x12) {
-        *(s32 *)(arg0 + 0xB8 + var_s2 * 4) += __readVarLen(arg0, var_s2);
+        track += 1;
+    } while (track < 0x10U);
+    __alCSeqGetTrackEvent(seq, nextTrack, event);
+    *(u32 *)(event + 4) = nextDelta;
+    *(u32 *)(seq + 0x10) = nextDelta;
+    *(s32 *)(seq + 0xC) = *(s32 *)(seq + 0xC) + nextDelta;
+    if (*(s16 *)event != 0x12) {
+        *(s32 *)(seq + 0xB8 + nextTrack * 4) += __readVarLen(seq, nextTrack);
     }
-    *(s32 *)(arg0 + 0x14) = 1;
+    *(s32 *)(seq + 0x14) = 1;
 }
+

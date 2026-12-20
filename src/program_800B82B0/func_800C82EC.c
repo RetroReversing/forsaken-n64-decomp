@@ -1,45 +1,32 @@
-#include "common_local_source_382252089838.h"
+#include "decompdecomp_sync_ef6ae49aab48f5ca2481.h"
+#line 1 "func.c"
+extern char gSpriteOverflowWarning[];
+extern char gDrawQueue[];
+extern u32 gDrawQueueCount;
+s32 debugPrintf(void *msg, s32 a);
 
-extern char D_800B8B24[];
-extern char D_8011C2A0[];
-extern u32 D_80176304;
-s32 func_80002E50(void *msg, s32 a);
-
-typedef struct {
-    s16 f0;
-    s16 f2;
-    s16 f4;
-    s16 f6;
-    s32 f8;
-    s8 fC;
-    s8 fD;
-    s8 fE;
-    s8 fF;
-    u8 f10;
-    u8 f11;
-    s16 f12;
-} Rec14;
-
-void func_800C82EC(s16 a0, s16 a1, s16 a2, s16 a3, s32 a4, u16 a5, u16 a6, s32 a7, s8 a8, s8 a9, s8 a10, s16 a11) {
-    Rec14 *r;
+/* Appends one sprite to gDrawQueue. Drops it with a warning when the queue is full. */
+void func_800C82EC(s16 x, s16 y, s16 sx, s16 sy, s32 data, u16 flagsLo, u16 flagsHi, s32 layer, s8 red, s8 green, s8 blue, s16 extra) {
+    SpriteDrawRec *rec;
     char *base;
-    if ((u32)D_80176304 >= 0x800U) {
-        func_80002E50(D_800B8B24, a7);
+    if ((u32)gDrawQueueCount >= 0x800U) {
+        debugPrintf(gSpriteOverflowWarning, layer);
         return;
     }
-    base = D_8011C2A0;
-    r = (Rec14 *)(base + D_80176304 * 0x14);
-    r->fC = a7;
-    r->f0 = a0;
-    r->f2 = a1;
-    r->f4 = a2;
-    r->f6 = a3;
-    r->f8 = a4;
-    ((Rec14 *)(base + D_80176304 * 0x14))->fD = a8;
-    ((Rec14 *)(base + D_80176304 * 0x14))->fE = a9;
-    ((Rec14 *)(base + D_80176304 * 0x14))->fF = a10;
-    ((Rec14 *)(base + D_80176304 * 0x14))->f11 = a5;
-    ((Rec14 *)(base + D_80176304 * 0x14))->f10 = a6;
-    ((Rec14 *)(base + D_80176304 * 0x14))->f12 = a11;
-    D_80176304 += 1;
+    base = gDrawQueue;
+    rec = (SpriteDrawRec *)(base + gDrawQueueCount * 0x14);
+    rec->layer = layer;
+    rec->x = x;
+    rec->y = y;
+    rec->sx = sx;
+    rec->sy = sy;
+    rec->f8 = data;
+    ((SpriteDrawRec *)(base + gDrawQueueCount * 0x14))->r = red;
+    ((SpriteDrawRec *)(base + gDrawQueueCount * 0x14))->g = green;
+    ((SpriteDrawRec *)(base + gDrawQueueCount * 0x14))->b = blue;
+    ((SpriteDrawRec *)(base + gDrawQueueCount * 0x14))->flagsLo = flagsLo;
+    ((SpriteDrawRec *)(base + gDrawQueueCount * 0x14))->flagsHi = flagsHi;
+    ((SpriteDrawRec *)(base + gDrawQueueCount * 0x14))->extra = extra;
+    gDrawQueueCount += 1;
 }
+

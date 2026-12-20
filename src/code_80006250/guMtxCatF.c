@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to guMtxCatF in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guMtxCatF in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8005DAB0 in Command&Conquer (local match library) (matched), with its names changed by decompdecomp */
@@ -3437,24 +3437,24 @@ extern float	__libm_qnan_f;
 
 void guMtxXFMF(float mf[4][4], float x, float y, float z, float *ox, float *oy, float *oz);
 
-void guMtxCatF(float mf[4][4], float nf[4][4], float res[4][4])
+/* Multiplies two 4x4 float matrices (r = m * n). The product goes through a * temporary so that r may alias m or n. */ void guMtxCatF(float m[4][4], float n[4][4], float r[4][4])
 {
-    int	i, j, k;
-    float	temp[4][4];
+    int i, j, k;
+    float product[4][4];
 
-    for (i=0; i<4; i++) {
-        for (j=0; j<4; j++) {
-        temp[i][j] = 0.0;
-        for (k=0; k<4; k++) {
-            temp[i][j] += mf[i][k] * nf[k][j];
-        }
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < 4; j++) {
+            product[i][j] = 0.0;
+            for (k = 0; k < 4; k++) {
+                product[i][j] += m[i][k] * n[k][j];
+            }
         }
     }
 
-     
-    for (i=0; i<4; i++) {
-        for (j=0; j<4; j++) {
-        res[i][j] = temp[i][j];
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < 4; j++) {
+            r[i][j] = product[i][j];
         }
     }
 }
+

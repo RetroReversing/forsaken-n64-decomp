@@ -1,21 +1,22 @@
-#include "common_local_source_382252089935.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 typedef struct {
     char pad0[0x6];
     s16 m6;
 } Rec;
 
-extern void *D_800E545C;
-extern s32 D_80176324;
-extern s32 D_80176330;
+extern void *gCurrentMenuPtr;
+extern s32 gMenuMode;
+extern s32 gMenuSavedCursor;
 
+/* Switches the menu to mode 2, saves the current entry's m6 field to gMenuSavedCursor and sets m6 to 3. */
 void func_800D0424(void) {
-    s32 *a = &D_80176324;
-    Rec *p = (Rec *)D_800E545C;
-    s32 t;
+    s32 *mode = &gMenuMode;
+    Rec *entry = (Rec *)gCurrentMenuPtr;
+    s32 savedCursor;
 
-    *a = 2;
-    t = p->m6;
-    p->m6 = 3;
-    D_80176330 = t;
+    *mode = 2;
+    savedCursor = entry->m6;
+    entry->m6 = 3;
+    gMenuSavedCursor = savedCursor;
 }

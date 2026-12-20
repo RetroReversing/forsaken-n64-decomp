@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to func_800481F0 in SUPER BOWLING (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8001E9E0 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8001A980 in WCW / nWo  REVENGE (local match library) (matched), with its names changed by decompdecomp */
@@ -26,7 +26,7 @@
 /* identical to func_8007A7F0 in XENAWARRIORPRINCESS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guLookAtF in I.S.S.98 (matched), with its names changed by decompdecomp */
 /* Same-name source lead: guLookAtF in Mario Party; donor defaults. Destination verification required. */
-void guLookAtF(float mf[4][4], float xEye, float yEye, float zEye,
+/* Builds a float view matrix looking from eye towards at, with the given up vector, into mf. */ void guLookAtF(float mf[4][4], float xEye, float yEye, float zEye,
 	       float xAt,  float yAt,  float zAt,
 	       float xUp,  float yUp,  float zUp)
 {
@@ -84,3 +84,4 @@ void guLookAtF(float mf[4][4], float xEye, float yEye, float zEye,
 	mf[2][3] = 0;
 	mf[3][3] = 1;
 }
+

@@ -1,12 +1,13 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to func_80095A10 in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_800A93F0 in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
-void func_80021A00(s32, s32, s32, s32, s64 *);
+void unsignedDiv64(s32, s32, s32, s32, s64 *);
 
-s64 unsignedMod64(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s64 sp18;
+/* Returns the 64-bit unsigned remainder of dividend / divisor, each passed as two 32-bit halves. */ s64 unsignedMod64(s32 dividendHi, s32 dividendLo, s32 divisorHi, s32 divisorLo) {
+    s64 remainder;
 
-    func_80021A00(arg0, arg1, arg2, arg3, &sp18);
-    return sp18;
+    unsignedDiv64(dividendHi, dividendLo, divisorHi, divisorLo, &remainder);
+    return remainder;
 }
+

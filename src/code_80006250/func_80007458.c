@@ -1,13 +1,14 @@
-#include "common_local_source_382252089372.h"
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
+extern volatile s32 sndRequest;
 
-extern volatile s32 D_8007B9A0;
-
-void func_80007458(s16 arg0) {
+/* Waits until the sound thread has taken any previous request, then stores param in the request mailbox and marks it ready. */ void func_80007458(s16 param) {
     volatile s32 *p;
-    if (D_8007B9A0 == 5) {
-        do {} while (D_8007B9A0 == 5);
+    if (sndRequest == 5) {
+        do {} while (sndRequest == 5);
     }
-    p = &D_8007B9A0;
-    *(s16 *)((s8 *)p + 8) = arg0;
-    D_8007B9A0 = 3;
+    p = &sndRequest;
+    *(s16 *)((s8 *)p + 8) = param;
+    sndRequest = 3;
 }
+

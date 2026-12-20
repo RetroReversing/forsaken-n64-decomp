@@ -1,5 +1,5 @@
-#include "common_local_source_382252089699.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* identical to func_80059240 in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
 
 
@@ -410,11 +410,11 @@ extern OSTime osThreadProfileReadTimeTh(OSThread*);
 extern u32 func_80066340(void);
 extern s32 D_80000304;
 extern void *D_80000308;
-extern s32 D_80000300;
+extern s32 osTvType;
 extern s32 D_8000030C;
 extern s32 D_80000310;
 extern s32 D_80000314;
-extern u32 D_80000318;
+extern u32 osMemSize;
 extern s32 D_8000031C[];
 extern u64 osClockRate;
 extern OSIntMask D_80079550;
@@ -642,10 +642,10 @@ extern u8 D_800E81C8;
 extern void func_80068380( void * );
 extern void rmonPrintf( const char *, ... );
 static s32 func_8005979C(OSPfs *pfs, int page_num, u8 *data, u8 bank);
-s32 osPfsAllocateFile(OSPfs* pfs, u16 company_code, u32 game_code, u8* game_name, u8* ext_name, int file_size_in_bytes,
-                      s32* file_no) {
+/* Allocates a file of file_size_in_bytes on the controller pak: fails if the name * exists or there is no room, then links the file's pages across banks through * the inode chain and writes the directory entry. Returns 0 on success or an * OS_ERROR code. */ s32 osPfsAllocateFile(OSPfs *pfs, u16 company_code, u32 game_code, u8 *game_name, u8 *ext_name, int file_size_in_bytes,
+                      s32 *file_no) {
     int start_page;
-    int decleared;
+    int declaredPages;
     int last_page;
     int old_last_page = 0;
     int j;
@@ -656,7 +656,7 @@ s32 osPfsAllocateFile(OSPfs* pfs, u16 company_code, u32 game_code, u8* game_name
     __OSDir dir;
     u8 bank;
     u8 old_bank = 0;
-    int firsttime = 0;
+    int linkCount = 0;
     s32 bytes;
     __OSInodeUnit fpage;
     if (company_code == 0 || game_code == 0) {
@@ -687,9 +687,9 @@ s32 osPfsAllocateFile(OSPfs* pfs, u16 company_code, u32 game_code, u8* game_name
         }
         for (bank = 0; bank < pfs->banks; bank++) {
             ret = __osPfsRWInode(pfs, &inode, 0, bank); if (ret != 0) return ret;
-            ret = __osPfsDeclearPage(pfs, &inode, file_size_in_pages, &start_page, bank, &decleared, &last_page); if (ret != 0) return ret;
+            ret = __osPfsDeclearPage(pfs, &inode, file_size_in_pages, &start_page, bank, &declaredPages, &last_page); if (ret != 0) return ret;
             if (start_page != -1) {
-                if (firsttime == 0) {
+                if (linkCount == 0) {
                     fpage.inode_t.page = start_page;
                     fpage.inode_t.bank = bank;
                 } else {
@@ -697,14 +697,14 @@ s32 osPfsAllocateFile(OSPfs* pfs, u16 company_code, u32 game_code, u8* game_name
                     backup_inode.inode_page[old_last_page].inode_t.page = start_page;
                     ret = __osPfsRWInode(pfs, &backup_inode, 1, old_bank); if (ret != 0) return ret;
                 }
-                for (j = 0; j < ((s32)(sizeof(inode.inode_page) / sizeof(inode.inode_page[0]))); j++) {
+                for (j = 0; j < ARRAY_COUNT(inode.inode_page); j++) {
                     backup_inode.inode_page[j].ipage = inode.inode_page[j].ipage;
                 }
                 old_last_page = last_page;
                 old_bank = bank;
-                firsttime++;
-                if (file_size_in_pages > decleared) {
-                    file_size_in_pages = file_size_in_pages - decleared;
+                linkCount++;
+                if (file_size_in_pages > declaredPages) {
+                    file_size_in_pages = file_size_in_pages - declaredPages;
                 } else {
                     file_size_in_pages = 0;
                     break;
@@ -721,61 +721,14 @@ s32 osPfsAllocateFile(OSPfs* pfs, u16 company_code, u32 game_code, u8* game_name
         dir.company_code = company_code;
         dir.game_code = game_code;
         dir.data_sum = 0;
-        for (j = 0; j < ((s32)(sizeof(dir.game_name) / sizeof(dir.game_name[0]))); j++)
+        for (j = 0; j < ARRAY_COUNT(dir.game_name); j++)
             dir.game_name[j] = *game_name++;
-        for (j = 0; j < ((s32)(sizeof(dir.ext_name) / sizeof(dir.ext_name[0]))); j++)
+        for (j = 0; j < ARRAY_COUNT(dir.ext_name); j++)
             dir.ext_name[j] = *ext_name++;
-        ret = __osContRamWrite(pfs->queue, pfs->channel, pfs->dir_table + *file_no, (u8*)&dir, 0); if (ret != 0) return ret;
+        ret = __osContRamWrite(pfs->queue, pfs->channel, pfs->dir_table + *file_no, (u8 *)&dir, 0); if (ret != 0) return ret;
         return ret;
     } else {
         return 5;
     }
 }
-s32 __osPfsDeclearPage(OSPfs* pfs, __OSInode* inode, int file_size_in_pages, int* first_page, u8 bank, int* decleared,
-                       int* last_page) ;
-          
-              
-                 
-                    
-          
-                
-                                                      
-                                                                                                  
-                                              
-                  
-         
-     
-                                                                                 
-                         
-                   
-     
-                                                                           
-                        
-     
-              
-                   
-                 
-        
-                                                                                                                      
-                                              
-                                                            
-                                                         
-                                                                                              
-                         
-                           
-         
-            
-     
-                        
-                                                                                                                    
-                              
-                   
-            
-                                              
-                                                                
-                       
-                   
-     
- 
-static s32 func_8005979C(OSPfs *pfs, int page_no, u8 *data, u8 bank)
-;
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,6 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800143F0(void *arg0, s16 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x3C) = (s32) arg1;
+/* Stores the sound id in the sound player's slot at offset 0x3C. */ void func_800143F0(void *player, s16 soundId) {
+    M2C_FIELD(player, s32 *, 0x3C) = (s32) soundId;
 }
+

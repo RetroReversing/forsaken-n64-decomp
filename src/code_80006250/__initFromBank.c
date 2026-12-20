@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to func_800A058C in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __initFromBank in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __initFromBank in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
@@ -20,32 +20,33 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK __resetPerfChanState(void *, s32);                 /* extern */
-M2C_UNK __setInstChanState(void *, s32, s32);            /* extern */
+M2C_UNK setInstChanState(void *, s32, s32);            /* extern */
 
-void __initFromBank(void *arg0, void *arg1) {
+/* Points every channel of a sequence player at the first non-empty instrument in the bank, and sets up the bank's tail channel if one is defined. */ void __initFromBank(void *player, void *bank) {
 int __repair_literal;
 
-    s32 temp_s2;
-    s32 var_s0;
-    void *var_v0;
+    s32 firstInst;
+    s32 chan;
+    void *entry;
 
-    var_v0 = arg1;
+    entry = bank;
     do {
-        temp_s2 = M2C_FIELD(var_v0, s32 *, 0xC);
-        var_v0 += 4;
-    } while (temp_s2 == 0);
-    var_s0 = 0;
+        firstInst = M2C_FIELD(entry, s32 *, 0xC);
+        entry += 4;
+    } while (firstInst == 0);
+    chan = 0;
 __repair_literal = 0;
 
-    if ((s32) M2C_FIELD(arg0, u8 *, 0x34) > __repair_literal) {
+    if ((s32) M2C_FIELD(player, u8 *, 0x34) > __repair_literal) {
         do {
-            __resetPerfChanState(arg0, var_s0);
-            __setInstChanState(arg0, temp_s2, var_s0);
-            var_s0 += 1;
-        } while (var_s0 < (s32) M2C_FIELD(arg0, u8 *, 0x34));
+            __resetPerfChanState(player, chan);
+            setInstChanState(player, firstInst, chan);
+            chan += 1;
+        } while (chan < (s32) M2C_FIELD(player, u8 *, 0x34));
     }
-    if (M2C_FIELD(arg1, s32 *, 8) != 0) {
-        __resetPerfChanState(arg0, var_s0);
-        __setInstChanState(arg0, M2C_FIELD(arg1, s32 *, 8), 9);
+    if (M2C_FIELD(bank, s32 *, 8) != 0) {
+        __resetPerfChanState(player, chan);
+        setInstChanState(player, M2C_FIELD(bank, s32 *, 8), 9);
     }
 }
+

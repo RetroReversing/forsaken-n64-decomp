@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to osSetTimer in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osDevMgrMain in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80074D90 in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
@@ -25,10 +25,10 @@ typedef struct OSThread_s OSThread;
 extern void     osYieldThread(void);
 extern s32      osSendMesg(OSMesgQueue *, OSMesg, s32);
 extern s32      osRecvMesg(OSMesgQueue *, OSMesg *, s32);
-extern void     func_8001F150(u32);
-extern void     func_8001F100(u32);
-extern s32 func_8001F370 (struct OSPiHandle_s *, u32 , u32);
-extern s32 func_8001F1E0 (struct OSPiHandle_s *, u32 , u32 *);
+extern void     osEnableIntMaskBits(u32);
+extern void     clearIntMaskBits(u32);
+extern s32 osEpiWriteIo (struct OSPiHandle_s *, u32 , u32);
+extern s32 osEpiReadIo (struct OSPiHandle_s *, u32 , u32 *);
 
 typedef struct {
     u32      errStatus;
@@ -108,7 +108,7 @@ typedef struct {
 /* Device manager thread: takes PI requests off the command queue. 64DD (type 2) block
    transfers run here, with retries and the access-queue handshake; everything else goes
    through the dma/edma hooks of the device manager. Replies go to each request's queue. */
-/* Device manager thread: services PI requests from the command queue, running 64DD block transfers with retries and DMA/EDMA requests through the device hooks. */ void __osDevMgrMain(void* arg) {
+/* Device manager thread: services PI requests from the command queue, running 64DD block transfers with retries and DMA/EDMA requests through the device hooks. */ /* Device manager thread: services PI requests from the command queue, running 64DD block transfers with retries and DMA/EDMA requests through the device hooks. */ void __osDevMgrMain(void* arg) {
     OSIoMesg* io_msg;
     OSMesg event_msg;
     OSMesg acs_msg;
@@ -143,8 +143,8 @@ typedef struct {
             }
 
             osRecvMesg(devmgr->acsQueue, &acs_msg, 1);
-            func_8001F100(LEO_INTR_MASK);
-            func_8001F370(io_msg->piHandle, LEO_BM_CTL_REG, (info->bmCtlShadow | LEO_BM_CTL_FAST));
+            clearIntMaskBits(LEO_INTR_MASK);
+            osEpiWriteIo(io_msg->piHandle, LEO_BM_CTL_REG, (info->bmCtlShadow | LEO_BM_CTL_FAST));
 
         readblock1:
             osRecvMesg(devmgr->evtQueue, &event_msg, 1);
@@ -153,17 +153,17 @@ typedef struct {
 
             if (blockInfo->errStatus == LEO_ERR_SECTOR_SKIP) {
                 u32 piStat;
-                func_8001F370(io_msg->piHandle, LEO_BM_CTL_REG, info->bmCtlShadow | LEO_BM_CTL_RESET);
-                func_8001F370(io_msg->piHandle, LEO_BM_CTL_REG, info->bmCtlShadow);
-                func_8001F1E0(io_msg->piHandle, LEO_STATUS_REG, &piStat);
+                osEpiWriteIo(io_msg->piHandle, LEO_BM_CTL_REG, info->bmCtlShadow | LEO_BM_CTL_RESET);
+                osEpiWriteIo(io_msg->piHandle, LEO_BM_CTL_REG, info->bmCtlShadow);
+                osEpiReadIo(io_msg->piHandle, LEO_STATUS_REG, &piStat);
 
                 if (piStat & LEO_BM_STAT_BUSY) {
-                    func_8001F370(io_msg->piHandle, LEO_BM_CTL_REG, info->bmCtlShadow | LEO_BM_CTL_STOP);
+                    osEpiWriteIo(io_msg->piHandle, LEO_BM_CTL_REG, info->bmCtlShadow | LEO_BM_CTL_STOP);
                 }
 
                 blockInfo->errStatus = 4;
                 (*(volatile u32 *)((u32)(PI_STATUS_REG_ADDR) | 0xA0000000) = (u32)(PI_STATUS_CLR_INTR));
-                func_8001F150(LEO_INTR_MASK | 0x00000800);
+                osEnableIntMaskBits(LEO_INTR_MASK | 0x00000800);
             }
 
             osSendMesg(io_msg->hdr.retQueue, io_msg, 0);
@@ -212,3 +212,4 @@ typedef struct {
         }
     }
 }
+

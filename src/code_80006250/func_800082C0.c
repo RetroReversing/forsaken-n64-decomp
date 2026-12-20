@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,18 +14,19 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800073D8(f32);                         /* extern */
-M2C_UNK func_800073F0(M2C_UNK, M2C_UNK);            /* extern */
-extern f32 D_800008BC;
-extern f32 D_800233FC;
-extern f32 D_8007B99C;
-extern volatile s32 D_8007B9A0;
+M2C_UNK sndSetMasterLevel(f32);                         /* extern */
+M2C_UNK sndPostRequest(M2C_UNK, M2C_UNK);            /* extern */
+extern f32 gSfxDefaultLevelF32;
+extern f32 sndMasterLevel;
+extern f32 sndSavedLevel;
+extern volatile s32 sndRequest;
 
-void func_800082C0(void) {
-    D_8007B99C = D_800233FC;
-    func_800073F0(-1, 0x200);
+/* Saves the current master level, sends the sound thread a stop request (-1), waits until it takes the request, then sets the master level back to 0.75. */ void func_800082C0(void) {
+    sndSavedLevel = sndMasterLevel;
+    sndPostRequest(-1, 0x200);
     do {
 
-    } while (D_8007B9A0 != 0);
-    func_800073D8(0.75f);
+    } while (sndRequest != 0);
+    sndSetMasterLevel(0.75f);
 }
+

@@ -1,15 +1,16 @@
-#include "common_local_source_382252089937.h"
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
+extern u32 gSceneDefaultData;
+extern u16 gSceneStateFlags;
+extern u32 *gCurrentSceneDataPtr;
 
-extern u32 D_800DD2B4;
-extern u16 D_800E5450;
-extern u32 *D_800E5464;
-
-void func_800D053C(void) {
-    u16 *p = &D_800E5450;
-    u32 **q = &D_800E5464;
-    u32 *r;
-    u16 t = *p;
-    r = &D_800DD2B4;
-    *q = r;
-    *p = t | 0x60;
+/* Points the current scene data at gSceneDefaultData and sets bits 0x20 and 0x40 in gSceneStateFlags */ void func_800D053C(void) {
+    u16 *flagsPtr = &gSceneStateFlags;
+    u32 **dataPtrSlot = &gCurrentSceneDataPtr;
+    u32 *defaultData;
+    u16 flags = *flagsPtr;
+    defaultData = &gSceneDefaultData;
+    *dataPtrSlot = defaultData;
+    *flagsPtr = flags | 0x60;
 }
+

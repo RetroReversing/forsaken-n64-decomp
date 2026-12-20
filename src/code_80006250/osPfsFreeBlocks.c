@@ -1,14 +1,5 @@
-#include "common.h"
-
-/* identical to osPfsFreeBlocks in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osPfsFreeBlocks in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osPfsFreeBlocks in CARMAGEDDON64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80078170 in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osPiStartDma in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osPfsFreeBlocks in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osPfsFreeBlocks in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osPfsFreeBlocks in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8000A900 in Resident Evil II (local match library) (matched), with its names changed by decompdecomp */
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 s32 __osCheckId(void *arg0);
 s32 __osPfsRWInode(void *arg0, u16 *arg1, s32 arg2, s32 arg3);
 typedef struct {
@@ -21,37 +12,38 @@ typedef struct {
 s32 __osCheckId(void *arg0);
 s32 __osPfsRWInode(void *arg0, u16 *arg1, s32 arg2, s32 arg3);
 
-s32 osPfsFreeBlocks(S0A900 *arg0, s32 *arg1) {
-    u16 buf[128];
+/* Counts the free pages on a controller pak (inode value 3 means unused) and stores the total in bytes. Returns 5 if the pak is not in use, 2 if its ID check fails, or the read error. */
+s32 osPfsFreeBlocks(S0A900 *pfs, s32 *freeBytes) {
+    u16 inodeTable[128];
     u32 i;
-    s32 j;
-    s32 start;
-    u32 k;
-    u32 count;
-    s32 r;
+    s32 page;
+    s32 firstPage;
+    u32 bank;
+    u32 freeCount;
+    s32 ret;
 
-    count = 0;
-    if ((arg0->unk0 & 1) == 0) {
+    freeCount = 0;
+    if ((pfs->unk0 & 1) == 0) {
         return 5;
     }
-    if (__osCheckId(arg0) == 2) {
+    if (__osCheckId(pfs) == 2) {
         return 2;
     }
     i = 0;
-    if (count < arg0->unk64) {
+    if (freeCount < pfs->unk64) {
         do {
-            k = i & 0xFF;
-            r = __osPfsRWInode(arg0, buf, 0, k);
-            if (r != 0) {
-                return r;
+            bank = i & 0xFF;
+            ret = __osPfsRWInode(pfs, inodeTable, 0, bank);
+            if (ret != 0) {
+                return ret;
             }
-            start = k ? 1 : arg0->unk60;
-            for (j = start; j < 0x80; j++) {
-                count += (buf[j] == 3);
+            firstPage = bank ? 1 : pfs->unk60;
+            for (page = firstPage; page < 0x80; page++) {
+                freeCount += (inodeTable[page] == 3);
             }
             i++;
-        } while ((i & 0xFF) < arg0->unk64);
+        } while ((i & 0xFF) < pfs->unk64);
     }
-    *arg1 = count << 8;
+    *freeBytes = freeCount << 8;
     return 0;
 }

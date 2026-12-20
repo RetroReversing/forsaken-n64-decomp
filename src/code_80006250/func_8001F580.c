@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to func_80021010 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80097B20 in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80007980 in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -24,8 +24,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-extern M2C_UNK D_800B8290;
+extern M2C_UNK gPiMutexQueue;
 
-void func_8001F580(void) {
-    osSendMesg(&D_800B8290, 0, 0);
+/* Releases the parallel interface (PI) mutex by posting a message to gPiMutexQueue. */ void func_8001F580(void) {
+    osSendMesg(&gPiMutexQueue, 0, 0);
 }
+

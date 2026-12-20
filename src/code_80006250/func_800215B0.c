@@ -1,17 +1,18 @@
-#include "common_local_source_382252089774.h"
-
-s32 func_800215B0(s32 arg0, u32 arg1, s32 arg2, u32 arg3) {
-    if (arg0 < arg2) {
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
+/* Compares two 64-bit values split into high and low words: returns 0 if a < b, 1 if equal, 2 if a > b. */ s32 func_800215B0(s32 aHi, u32 aLo, s32 bHi, u32 bLo) {
+    if (aHi < bHi) {
         return 0;
     }
-    if (arg2 < arg0) {
+    if (bHi < aHi) {
         return 2;
     }
-    if (arg1 < arg3) {
+    if (aLo < bLo) {
         return 0;
     }
-    if (arg3 < arg1) {
+    if (bLo < aLo) {
         return 2;
     }
     return 1;
 }
+

@@ -1,7 +1,5 @@
-#include "common.h"
-
-/* identical to func_8010400C in Shadowman (local match library) (matched), with its names changed by decompdecomp */
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -15,20 +13,22 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800C4F90(M2C_UNK *arg0, M2C_UNK *arg1) {
-    M2C_UNK *var_a1;
-    M2C_UNK *var_v0;
+/* Appends a memory block to the tail of a list whose links are the first word (next) and the second word (prev). */
+void func_800C4F90(M2C_UNK *block, M2C_UNK *list) {
+    M2C_UNK *cur;
+    M2C_UNK *tail;
 
-    var_a1 = arg1;
-    var_v0 = NULL;
-    if (var_a1 != NULL) {
+    cur = list;
+    tail = NULL;
+    if (cur != NULL) {
         do {
-            var_v0 = var_a1;
-            var_a1 = *var_v0;
-        } while (var_a1 != NULL);
+            tail = cur;
+            cur = *tail;
+        } while (cur != NULL);
     }
-    if (var_v0 != NULL) {
-        *var_v0 = arg0;
-        M2C_FIELD(arg0, M2C_UNK **, 4) = var_v0;
+    if (tail != NULL) {
+        *tail = block;
+        M2C_FIELD(block, M2C_UNK **, 4) = tail;
     }
 }
+

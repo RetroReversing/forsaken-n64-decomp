@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to func_800206E0 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to sprintf in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to sprintf in TARZAN (local match library) (matched), with its names changed by decompdecomp */
@@ -29,16 +29,17 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 _Printf();
-extern s32 func_8001FCB8;
+extern s32 copyBytesAdvance;
 
-s32 sprintf(s32 arg0, s32 arg1, ...) {
+/* Formats into buf like sprintf, nul-terminates it and returns the character count. */ s32 sprintf(s32 buf, s32 fmt, ...) {
     char *__repair_ap;
-    s32 temp_v0;
+    s32 written;
 
-    __repair_ap = (char *) __builtin_next_arg(arg1);
-    temp_v0 = _Printf(&func_8001FCB8, arg0, arg1, __repair_ap);
-    if (temp_v0 >= 0) {
-        *(s8 *)(arg0 + temp_v0) = 0;
+    __repair_ap = (char *) __builtin_next_arg(fmt);
+    written = _Printf(&copyBytesAdvance, buf, fmt, __repair_ap);
+    if (written >= 0) {
+        *(s8 *)(buf + written) = 0;
     }
-    return temp_v0;
+    return written;
 }
+

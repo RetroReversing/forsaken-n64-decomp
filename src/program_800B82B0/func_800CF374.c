@@ -1,18 +1,19 @@
-#include "common_local_source_382252089915.h"
-
-extern s16 D_80022098;
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
+extern s16 gPhaseIndex;
 extern s16 D_8004010E;
 extern s16 D_80040178;
 extern u16 D_800E35A6;
 extern s32 D_800E3CEC;
 
-void func_800CF374(void) {
-    u16 t;
-    s16 *q = &D_80040178;
-    s16 *p = &D_80022098;
-    *q = 0;
-    *p = 0x1B;
+/* Resets the phase index to 0x1B and clears two counters, then sets D_8004010E from D_800E35A6 plus one. */ void func_800CF374(void) {
+    u16 baseCount;
+    s16 *counterPtr = &D_80040178;
+    s16 *phaseIndexPtr = &gPhaseIndex;
+    *counterPtr = 0;
+    *phaseIndexPtr = 0x1B;
     D_800E3CEC = 0;
-    t = D_800E35A6;
-    D_8004010E = t + 1;
+    baseCount = D_800E35A6;
+    D_8004010E = baseCount + 1;
 }
+

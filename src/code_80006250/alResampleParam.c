@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to func_8001CC3C in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alResampleParam in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 typedef void (*CbFn)(void *, s32, s32);
@@ -36,8 +36,8 @@ typedef uintptr_t ParamWord;   /* a word that may hold an address (the child fil
 typedef s32 ParamWord;
 #endif
 
-s32 alResampleParam(AlResample *resample, s32 param, ParamWord value) {
-    AlResample *self = resample;
+/* Sets one parameter on a resampler; dispatches reset, stop, flush and rate changes and forwards other params to the child filter. */ s32 alResampleParam(AlResample *resample, s32 param, ParamWord value) {
+    AlResample *resampler = resample;
     AlFilter *node;
 
     switch (param) {
@@ -45,27 +45,27 @@ s32 alResampleParam(AlResample *resample, s32 param, ParamWord value) {
         resample->child = (AlFilter *)value;
         return 0;
     case 4:
-        self->pending = 0;
-        self->active = 1;
-        self->stopping = 0;
-        self->flush = 0;
+        resampler->pending = 0;
+        resampler->active = 1;
+        resampler->stopping = 0;
+        resampler->flush = 0;
         node = resample->child;
         if (node != NULL) {
             node->cb(node, 4, 0);
         }
         return 0;
     case 9:
-        self->stopping = 1;
+        resampler->stopping = 1;
         node = resample->child;
         if (node != NULL) {
             node->cb(node, 9, 0);
         }
         return 0;
     case 7:
-        self->rate = value;
+        resampler->rate = value;
         return 0;
     case 8:
-        self->flush = 1;
+        resampler->flush = 1;
         return 0;
     default:
         break;
@@ -76,3 +76,4 @@ s32 alResampleParam(AlResample *resample, s32 param, ParamWord value) {
     }
     return 0;
 }
+

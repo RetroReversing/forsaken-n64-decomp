@@ -1,5 +1,5 @@
-#include "common_local_source_382252089869.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,11 +18,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800C656C(M2C_UNK *, M2C_UNK);          /* extern */
-extern M2C_UNK D_800DCB1C;
-extern u16 D_800E5450;
+M2C_UNK sceneBlendBegin(M2C_UNK *, M2C_UNK);          /* extern */
+extern M2C_UNK gSceneFloatBlock;
+extern u16 gSceneStateFlags;
 
-void func_800CB0E0(void) {
-    D_800E5450 |= 9;
-    func_800C656C(&D_800DCB1C, 0);
+/* Sets scene state flags 0x9 and starts the scene blend on gSceneFloatBlock with mode 0. */ void func_800CB0E0(void) {
+    gSceneStateFlags |= 9;
+    sceneBlendBegin(&gSceneFloatBlock, 0);
 }
+

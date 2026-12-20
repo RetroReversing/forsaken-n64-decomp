@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to func_8003CB3C in ARMYMEN SARGE 2 (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -15,8 +15,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_800220B4;
+extern s32 gLanguageIndex;
 
-void func_800D14B4(void) {
-    D_800220B4 = 2;
+/* Selects language index 2 by setting gLanguageIndex. */ /* Sets the unknown flag gLanguageIndex to 2. Its purpose is not known yet. */ void func_800D14B4(void) {
+    gLanguageIndex = 2;
 }
+

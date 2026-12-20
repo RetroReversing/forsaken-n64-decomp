@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to func_80025330 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guMtxXFMF in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guMtxXFMF in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
@@ -27,8 +27,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void guMtxXFMF(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 *arg4, f32 *arg5, f32 *arg6) {
-    *arg4 = (M2C_FIELD(arg0, f32 *, 0) * arg1) + (M2C_FIELD(arg0, f32 *, 0x10) * arg2) + (M2C_FIELD(arg0, f32 *, 0x20) * arg3) + M2C_FIELD(arg0, f32 *, 0x30);
-    *arg5 = (M2C_FIELD(arg0, f32 *, 4) * arg1) + (M2C_FIELD(arg0, f32 *, 0x14) * arg2) + (M2C_FIELD(arg0, f32 *, 0x24) * arg3) + M2C_FIELD(arg0, f32 *, 0x34);
-    *arg6 = (M2C_FIELD(arg0, f32 *, 8) * arg1) + (M2C_FIELD(arg0, f32 *, 0x18) * arg2) + (M2C_FIELD(arg0, f32 *, 0x28) * arg3) + M2C_FIELD(arg0, f32 *, 0x38);
+/* Transforms the point (vecX, vecY, vecZ) by a 4x4 fixed-point matrix (floating-point form) and writes the transformed x, y and z to the out pointers. */ void guMtxXFMF(void *mtx, f32 vecX, f32 vecY, f32 vecZ, f32 *outX, f32 *outY, f32 *outZ) {
+    *outX = (M2C_FIELD(mtx, f32 *, 0) * vecX) + (M2C_FIELD(mtx, f32 *, 0x10) * vecY) + (M2C_FIELD(mtx, f32 *, 0x20) * vecZ) + M2C_FIELD(mtx, f32 *, 0x30);
+    *outY = (M2C_FIELD(mtx, f32 *, 4) * vecX) + (M2C_FIELD(mtx, f32 *, 0x14) * vecY) + (M2C_FIELD(mtx, f32 *, 0x24) * vecZ) + M2C_FIELD(mtx, f32 *, 0x34);
+    *outZ = (M2C_FIELD(mtx, f32 *, 8) * vecX) + (M2C_FIELD(mtx, f32 *, 0x18) * vecY) + (M2C_FIELD(mtx, f32 *, 0x28) * vecZ) + M2C_FIELD(mtx, f32 *, 0x38);
 }
+

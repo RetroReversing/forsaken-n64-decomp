@@ -1,23 +1,24 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 extern u16 D_8003C0B8;
-extern u16 D_80040150;
+extern u16 gSceneStepTable;
 
-void func_80002924(void) {
-    s32 var_a1;
-    char *var_a0;
-    char *var_v1;
-    u16 temp_v0;
+/* Copies four 16-bit values from D_8003C0B8 into the work copy at gSceneStepTable. */ void func_80002924(void) {
+    s32 i;
+    char *dst;
+    char *src;
+    u16 value;
 
-    var_a1 = 0;
-    var_a0 = &D_80040150;
-    var_v1 = &D_8003C0B8;
+    i = 0;
+    dst = &gSceneStepTable;
+    src = &D_8003C0B8;
     do {
-        temp_v0 = *(u16 *)var_v1;
-        var_v1 += 2;
-        var_a1 += 1;
-        *(u16 *)var_a0 = temp_v0;
-        var_a0 += 2;
-    } while (var_a1 < 4);
+        value = *(u16 *)src;
+        src += 2;
+        i += 1;
+        *(u16 *)dst = value;
+        dst += 2;
+    } while (i < 4);
 }
+

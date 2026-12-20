@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to func_80021420 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osYieldThread in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osYieldThread in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -16,23 +16,24 @@
 /* identical to osYieldThread in V-RALLY (matched), with its names changed by decompdecomp */
 /* identical to func_80095C90 in V-RALLY (matched), with its names changed by decompdecomp */
 
-s32 func_8000E244();
-s32 func_8000E530();
-s32 func_8000E550();
-extern char D_80028A88[];
-extern void *D_80028A90;
+s32 __osEnqueueAndYield();
+s32 __osDisableInt();
+s32 __osRestoreInt();
+extern char __osRunQueue[];
+extern void *__osRunningThread;
 static inline char *inline_fn()
 {
-  return ((char *) D_80028A90) + 0x10;
+  return ((char *) __osRunningThread) + 0x10;
 }
 
-void osYieldThread(void)
+/* Yields the running thread: disables interrupts, sets its state (+0x10) to 2, puts it on the run queue and switches threads, then restores the saved interrupt state. */ void osYieldThread(void)
 {
-  int new_var;
-  s32 temp_s0;
-  temp_s0 = func_8000E530();
-  new_var = 2;
-  *((s16 *) inline_fn()) = new_var;
-  func_8000E244(&D_80028A88, 2);
-  func_8000E550(temp_s0);
+  int yieldState;
+  s32 savedInt;
+  savedInt = __osDisableInt();
+  yieldState = 2;
+  *((s16 *) inline_fn()) = yieldState;
+  __osEnqueueAndYield(&__osRunQueue, 2);
+  __osRestoreInt(savedInt);
 }
+

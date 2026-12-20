@@ -1,11 +1,11 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to func_8007766C in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001D6A0 in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001D6A0 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
-/* adapted from similar verified C in func_8001D6A0 in V-RALLY-PAL (matched), with its names changed by decompdecomp */
-extern s32 D_800B5D6C;
-extern s8 D_800B5D20;
+/* identical to contRamPrepareReadCmd in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
+/* identical to contRamPrepareReadCmd in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
+/* adapted from similar verified C in contRamPrepareReadCmd in V-RALLY-PAL (matched), with its names changed by decompdecomp */
+extern s32 contRamReadFlag;
+extern s8 contRamReadPending;
 
 typedef struct {
     s8 a;
@@ -19,33 +19,34 @@ typedef struct {
 /* Writes one controller-pak request into the PIF RAM buffer: zeroes zero_count
  * bytes, then the 6-byte command header (1, 3, 0, 0xFF, 0xFF, 0xFF), then the
  * 0xFE terminator. The word at PIF offset 0x3C is set to 1 as the request flag. */
-void func_8001D6A0(s32 zero_count) {
+/* Writes one controller-pak read command into the PIF command buffer: zeroes zeroCount bytes, then the 6-byte header and the 0xFE terminator, and sets contRamReadFlag to 1. */ void func_8001D6A0(s32 zeroCount) {
     s32 i;
     Pack6 cmd;
-    Pack6 *pif;
-    s32 *status_word;
-    u8 fill;
+    Pack6 *cmdBuf;
+    s32 *flagPtr;
+    u8 fillByte;
     s8 pad[8];
 
-    status_word = &D_800B5D6C;
-    pif = (Pack6 *)((s8 *)status_word - 0x3C);
+    flagPtr = &contRamReadFlag;
+    cmdBuf = (Pack6 *)((s8 *)flagPtr - 0x3C);
     i = 0;
-    *status_word = 1;
+    *flagPtr = 1;
     cmd.a = 1;
     cmd.b = 3;
-    D_800B5D20 = 0;
+    contRamReadPending = 0;
     cmd.c = 0;
-    fill = 0xFF;
-    cmd.d = fill;
-    cmd.e = fill;
-    cmd.f = fill;
-    if (zero_count > 0) {
+    fillByte = 0xFF;
+    cmd.d = fillByte;
+    cmd.e = fillByte;
+    cmd.f = fillByte;
+    if (zeroCount > 0) {
         do {
-            *(s8 *)pif = 0;
+            *(s8 *)cmdBuf = 0;
             i++;
-            pif = (Pack6 *)((s8 *)pif + 1);
-        } while (i < zero_count);
+            cmdBuf = (Pack6 *)((s8 *)cmdBuf + 1);
+        } while (i < zeroCount);
     }
-    *pif = cmd;
-    ((u8 *)pif)[6] = 0xFE;
+    *cmdBuf = cmd;
+    ((u8 *)cmdBuf)[6] = 0xFE;
 }
+

@@ -1,26 +1,27 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-extern char D_80000928[];
-extern s32 D_800234F8;
-extern s32 *D_800236B4;
+extern char gGetFreeStackErrorMsg[];
+extern s32 threadNodePool;
+extern s32 *pfsErrorMsg;
 
-s32 *func_800087B4(void) {
-    char *var_v1;
-    s32 var_a0;
+/* Returns the first unused node in threadNodePool (20 entries of 0x14 bytes). If none is free, it sets pfsErrorMsg and faults on purpose. */ s32 *func_800087B4(void) {
+    char *node;
+    s32 i;
 
-    var_a0 = 0;
-    var_v1 = &D_800234F8;
+    i = 0;
+    node = &threadNodePool;
 loop_1:
-    if (*(s32 *)var_v1 != 0) {
-        var_a0 += 1;
-        var_v1 += 0x14;
-        if (var_a0 >= 0x14) {
-            D_800236B4 = D_80000928;
+    if (*(s32 *)node != 0) {
+        i += 1;
+        node += 0x14;
+        if (i >= 0x14) {
+            pfsErrorMsg = gGetFreeStackErrorMsg;
             *(s32 *)NULL = -1;
             return (s32 *)-1;
         }
         goto loop_1;
     }
-    return var_v1;
+    return node;
 }
+

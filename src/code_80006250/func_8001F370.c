@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to func_80077E30 in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003E600 in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80041A70 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
@@ -15,33 +15,34 @@
 #define PI_DOM2_RLS        (*(volatile u32 *)0xA4600028)
 
 typedef struct { u8 pad0[5]; u8 latency,pulse_width,page_size,release,domain; u8 padA[2]; s32 base_addr; } PiDevCfg;
-extern PiDevCfg *D_80029C70[4];
+extern PiDevCfg *piLastDmaRec[4];
 extern volatile u8 D_A0000000[];
 
 /* Starts a PI access on the device described by dev: waits for the PI to go
    idle, reprograms the timing registers that differ from the device last used
    on that domain (domain 0 = DOM1, otherwise DOM2), records dev as current,
    then writes arg2 to base|arg1 in uncached space. */
-s32 func_8001F370(PiDevCfg *dev, s32 arg1, s32 arg2) {
+/* Starts a PI access on the device described by dev: waits for the PI to go idle, reprograms the timing registers that differ from the device last used on that domain (domain 0 = DOM1, otherwise DOM2), records dev as current, then writes value to base|offset in uncached space. */ s32 func_8001F370(PiDevCfg *dev, s32 offset, s32 value) {
     s32 domain;
-    PiDevCfg *cur;
+    PiDevCfg *lastDev;
     while (PI_STATUS_REG & 3) {}
     domain = dev->domain;
-    cur = D_80029C70[domain];
-    if (cur != dev) {
+    lastDev = piLastDmaRec[domain];
+    if (lastDev != dev) {
         if (domain == 0) {
-            if (cur->latency != dev->latency) PI_DOM1_LAT = dev->latency;
-            if (cur->pulse_width != dev->pulse_width) PI_DOM1_PWD = dev->pulse_width;
-            if (cur->page_size != dev->page_size) PI_DOM1_PGS = dev->page_size;
-            if (cur->release != dev->release) PI_DOM1_RLS = dev->release;
+            if (lastDev->latency != dev->latency) PI_DOM1_LAT = dev->latency;
+            if (lastDev->pulse_width != dev->pulse_width) PI_DOM1_PWD = dev->pulse_width;
+            if (lastDev->page_size != dev->page_size) PI_DOM1_PGS = dev->page_size;
+            if (lastDev->release != dev->release) PI_DOM1_RLS = dev->release;
         } else {
-            if (cur->latency != dev->latency) PI_DOM2_LAT = dev->latency;
-            if (cur->pulse_width != dev->pulse_width) PI_DOM2_PWD = dev->pulse_width;
-            if (cur->page_size != dev->page_size) PI_DOM2_PGS = dev->page_size;
-            if (cur->release != dev->release) PI_DOM2_RLS = dev->release;
+            if (lastDev->latency != dev->latency) PI_DOM2_LAT = dev->latency;
+            if (lastDev->pulse_width != dev->pulse_width) PI_DOM2_PWD = dev->pulse_width;
+            if (lastDev->page_size != dev->page_size) PI_DOM2_PGS = dev->page_size;
+            if (lastDev->release != dev->release) PI_DOM2_RLS = dev->release;
         }
-        D_80029C70[domain] = dev;
+        piLastDmaRec[domain] = dev;
     }
-    *(volatile u32 *)((dev->base_addr | arg1 | 0xA0000000) ) = arg2;
+    *(volatile u32 *)((dev->base_addr | offset | 0xA0000000) ) = value;
     return 0;
 }
+

@@ -1,15 +1,16 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* machine draft (m2c) for sn-n64-272-0004 -G0 -mips3 -O2 -mgas -meb -mhard-float, tried by autopilot */
-extern s32 D_8002209C;
-extern s32 D_800220B0;
+extern s32 gPhaseFlags;
+extern s32 phaseState;
 
-void func_800C5250(void) {
-    if (D_800220B0 == 7) {
-        D_800220B0 = 0;
-        D_8002209C |= 0x4000;
+/* Steps phaseState: 7 wraps to 0, any other value becomes 1. Also sets flag 0x4000 in gPhaseFlags. Callers are not known (called through a table). */ void func_800C5250(void) {
+    if (phaseState == 7) {
+        phaseState = 0;
+        gPhaseFlags |= 0x4000;
         return;
     }
-    D_800220B0 = 1;
-    D_8002209C |= 0x4000;
+    phaseState = 1;
+    gPhaseFlags |= 0x4000;
 }
+

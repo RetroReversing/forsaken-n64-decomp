@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to func_8001E330 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osContStartReadData in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osContStartReadData in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -11,29 +11,30 @@
 /* identical to osContStartReadData in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osContStartReadData in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osContStartReadData in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-extern char D_800B5CE0[];
-extern u8 D_800B5D20;
+extern char contPifRam[];
+extern u8 contRamReadPending;
 s32 osRecvMesg(s32, s32, s32);
-void func_80019BA4(void);
-void func_80019C10(void);
+void __osSiGetAccess(void);
+void siReleaseAccess(void);
 void __osPackReadData(void);
 s32 __osSiRawStartDma(s32, void *);
 
 /* Starts a controller read: if the last PIF command was not a button read, sends the
    packed command first and waits for the reply. Then starts the PIF read DMA and
    returns its result. Holds the PIF lock for the whole sequence. */
-s32 osContStartReadData(s32 mq)
+/* Starts a controller read: if the last PIF command was not a button read, sends the packed command first and waits for the reply on msgQueue, then starts the PIF read DMA and returns its result. */ s32 osContStartReadData(s32 msgQueue)
 {
     s32 ret;
 
-    func_80019BA4();
-    if (D_800B5D20 != 1) {
+    __osSiGetAccess();
+    if (contRamReadPending != 1) {
         __osPackReadData();
-        __osSiRawStartDma(1, D_800B5CE0);
-        osRecvMesg(mq, 0, 1);
+        __osSiRawStartDma(1, contPifRam);
+        osRecvMesg(msgQueue, 0, 1);
     }
-    ret = __osSiRawStartDma(0, D_800B5CE0);
-    D_800B5D20 = 1;
-    func_80019C10();
+    ret = __osSiRawStartDma(0, contPifRam);
+    contRamReadPending = 1;
+    siReleaseAccess();
     return ret;
 }
+

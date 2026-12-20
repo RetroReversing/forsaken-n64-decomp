@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 extern char D_800C4390[];
 extern char D_800C3918[];
 extern char D_800C38E8[];
@@ -7,20 +7,20 @@ extern char D_800C3900[];
 extern char D_800C38D0[];
 extern char D_800C38B4[];
 extern s32 D_800DDC04;
-extern s32 D_800E3EF8;
-extern void *D_800E545C;
-extern s32 D_80176324;
-extern s32 D_8017632C;
-extern void *D_80176334;
-extern void *D_80177778;
+extern s32 gPakFallbackDataSet;
+extern void *gCurrentMenuPtr;
+extern s32 gMenuMode;
+extern s32 gMenuRowBase;
+extern void *gCurrentDataSet;
+extern void *gSavedSceneDataPtr;
 extern void func_800D1218(void);
-s32 func_800C5968(void *);
+s32 pakCheckSaveFiles(void *);
 
 typedef struct {
     char pad0[0x6];
     s16 m6;
 } Rec_D_800E48FC;
-extern Rec_D_800E48FC D_800E48FC;
+extern Rec_D_800E48FC gSelectionMenuRecord;
 
 typedef struct {
     char pad0[0x4];
@@ -37,7 +37,7 @@ typedef struct {
     char pad6A[0x2E];
     s32 m98;
 } Rec_D_800E4728;
-extern Rec_D_800E4728 D_800E4728;
+extern Rec_D_800E4728 gSelectionMenuLayout;
 
 typedef struct {
     void *m0;
@@ -46,49 +46,50 @@ typedef struct {
     void *mC;
     void *m10;
 } Rec_D_800E4650;
-extern Rec_D_800E4650 D_800E4650;
+extern Rec_D_800E4650 gControllerPakMenuStrings;
 
 typedef struct {
     char pad0[0x2C];
     void *m2C;
 } Rec_D_800E430C;
-extern Rec_D_800E430C D_800E430C;
+extern Rec_D_800E430C gDefaultMenuRecord;
 
-void func_800CF9D4(void) {
-    s32 r;
+/* Sets up the controller pak menu's layout and string table, runs the menu, and chooses the next menu from its result; unrecognised results fall back to the default menu. */ /* Sets up the controller pak menu's layout and string table, runs the menu, and chooses the next menu from its result; unrecognised results fall back to the default menu. */ void func_800CF9D4(void) {
+    s32 menuResult;
 
-    D_800E48FC.m6 = 1;
-    D_800E4728.m14 = D_800C4390;
-    D_800E4728.m10 = D_800C4390;
-    D_800E4728.mC = D_800C4390;
-    D_800E4728.m8 = D_800C4390;
-    D_800E4728.m4 = D_800C4390;
-    D_800E4728.m34 = 0x180;
-    D_800E4728.m64 = 2;
-    D_800E4728.m68 = 0x160;
-    D_800E4728.m98 = 1;
-    D_800E4650.m0 = D_800C3918;
-    D_800E4650.m4 = D_800C38E8;
-    D_800E4650.m8 = D_800C3900;
-    D_800E4650.mC = D_800C38D0;
-    D_800E4650.m10 = D_800C38B4;
-    D_80176334 = &D_800E48FC;
-    D_80177778 = &D_800DDC04;
-    D_80176324 = 3;
-    D_8017632C = 0;
-    r = func_800C5968(&D_800E48FC);
-    if ((u32)(r - 3) < 2U) {
-        D_800E545C = &D_800E3EF8;
+    gSelectionMenuRecord.m6 = 1;
+    gSelectionMenuLayout.m14 = D_800C4390;
+    gSelectionMenuLayout.m10 = D_800C4390;
+    gSelectionMenuLayout.mC = D_800C4390;
+    gSelectionMenuLayout.m8 = D_800C4390;
+    gSelectionMenuLayout.m4 = D_800C4390;
+    gSelectionMenuLayout.m34 = 0x180;
+    gSelectionMenuLayout.m64 = 2;
+    gSelectionMenuLayout.m68 = 0x160;
+    gSelectionMenuLayout.m98 = 1;
+    gControllerPakMenuStrings.m0 = D_800C3918;
+    gControllerPakMenuStrings.m4 = D_800C38E8;
+    gControllerPakMenuStrings.m8 = D_800C3900;
+    gControllerPakMenuStrings.mC = D_800C38D0;
+    gControllerPakMenuStrings.m10 = D_800C38B4;
+    gCurrentDataSet = &gSelectionMenuRecord;
+    gSavedSceneDataPtr = &D_800DDC04;
+    gMenuMode = 3;
+    gMenuRowBase = 0;
+    menuResult = pakCheckSaveFiles(&gSelectionMenuRecord);
+    if ((u32)(menuResult - 3) < 2U) {
+        gCurrentMenuPtr = &gPakFallbackDataSet;
         return;
-    } else if (r == 6) {
-        D_800E545C = &D_800E3EF8;
+    } else if (menuResult == 6) {
+        gCurrentMenuPtr = &gPakFallbackDataSet;
         return;
-    } else if (r == 0xA) {
-        D_800E545C = &D_800E3EF8;
+    } else if (menuResult == 0xA) {
+        gCurrentMenuPtr = &gPakFallbackDataSet;
         return;
     }
-    if (r != 0) {
-        D_800E545C = &D_800E430C;
-        D_800E430C.m2C = func_800D1218;
+    if (menuResult != 0) {
+        gCurrentMenuPtr = &gDefaultMenuRecord;
+        gDefaultMenuRecord.m2C = func_800D1218;
     }
 }
+

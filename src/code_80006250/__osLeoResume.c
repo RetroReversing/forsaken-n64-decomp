@@ -1,5 +1,5 @@
-#include "common_local_source_382252089745.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* identical to __osLeoResume in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -17,11 +17,11 @@ typedef s32 M2C_UNK32;
 
 s32 __osEnqueueThread();
 s32 __osPopThread();
-extern char D_80028A88[];
+extern char __osRunQueue[];
 extern void *D_800B4990;
 extern s32 D_800B4994;
 
-void __osLeoResume(void) {
+/* Pushes the pending LEO event value into the message ring at D_800B4990 if it has room, then wakes the first thread waiting on that ring. */ void __osLeoResume(void) {
     void *__repair_ring;
     s32 temp_a0;
     s32 temp_v1;
@@ -34,8 +34,9 @@ void __osLeoResume(void) {
             *(s32 *)((((s32) (M2C_FIELD(__repair_ring, s32 *, 0xC) + temp_a0) % temp_v1) * 4) + M2C_FIELD(__repair_ring, s32 *, 0x14)) = D_800B4994;
             M2C_FIELD(__repair_ring, s32 *, 8) += 1;
             if (*M2C_FIELD(__repair_ring, s32 **, 0) != 0) {
-                __osEnqueueThread(D_80028A88, __osPopThread(__repair_ring, __repair_ring));
+                __osEnqueueThread(__osRunQueue, __osPopThread(__repair_ring, __repair_ring));
             }
         }
     }
 }
+

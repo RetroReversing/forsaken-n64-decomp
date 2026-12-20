@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to alSynAllocVoice in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSynAllocVoice in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSynAllocVoice in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
@@ -3539,8 +3539,8 @@ extern void 		__osGetHWIntrRoutine(OSHWIntr interrupt,
 
 
  
-extern void		func_8001F150(OSHWIntr);
-extern void		func_8001F100(OSHWIntr);
+extern void		osEnableIntMaskBits(OSHWIntr);
+extern void		clearIntMaskBits(OSHWIntr);
 
 
 
@@ -8104,8 +8104,8 @@ typedef struct PVoice_s {
 
 ALParam         *__allocParam(void);
 void            __freeParam(ALParam *param);
-void            _freePVoice(ALSynth *drvr, PVoice *pvoice);
-void            _collectPVoices(ALSynth *drvr);
+void            freePVoice(ALSynth *drvr, PVoice *pvoice);
+void            collectPVoices(ALSynth *drvr);
 
 s32             _timeToSamples(ALSynth *ALSynth, s32 micros);
 ALMicroTime     _samplesToTime(ALSynth *synth, s32 samples);
@@ -8121,12 +8121,12 @@ void            func_800978E0 (ALLowPass *lp);
 
 
 
-s32 _allocatePVoice(ALSynth *drvr, PVoice **pvoice, s16 priority);
+s32 allocatePVoice(ALSynth *drvr, PVoice **pvoice, s16 priority);
 
 
-s32 _allocatePVoice(ALSynth *drvr, PVoice **pvoice, s16 priority);
+s32 allocatePVoice(ALSynth *drvr, PVoice **pvoice, s16 priority);
 
-/* Allocates a physical voice for a virtual voice. If the physical voice was stolen from another voice, queues a volume ramp and a stop on its filter so the old sound is cut off. Returns nonzero when a voice was allocated. */ s32 alSynAllocVoice(ALSynth *synth, ALVoice *voice, ALVoiceConfig *config)
+/* Allocates a physical voice for a virtual voice; if it was stolen from another voice, ramps that voice's volume to zero and queues a stop so the old sound is cut off. */ /* Allocates a physical voice for a virtual voice. If the physical voice was stolen from another voice, queues a volume ramp and a stop on its filter so the old sound is cut off. Returns nonzero when a voice was allocated. */ s32 alSynAllocVoice(ALSynth *synth, ALVoice *voice, ALVoiceConfig *config)
 {
     PVoice  *pvoice = 0;
     ALFilter *filter;
@@ -8142,7 +8142,7 @@ s32 _allocatePVoice(ALSynth *drvr, PVoice **pvoice, s16 priority);
     voice->state        = 0 ;
     voice->pvoice       = 0;
 
-    stolen = _allocatePVoice(synth, &pvoice, config->priority);
+    stolen = allocatePVoice(synth, &pvoice, config->priority);
 
     if (pvoice) {     
 
@@ -8185,3 +8185,4 @@ s32 _allocatePVoice(ALSynth *drvr, PVoice **pvoice, s16 priority);
 
     return (pvoice != 0);
 }
+

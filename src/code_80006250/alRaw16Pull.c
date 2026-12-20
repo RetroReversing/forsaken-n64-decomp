@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to alRaw16Pull in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alRaw16Pull in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80045F14 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
@@ -4181,8 +4181,8 @@ typedef struct PVoice_s {
 
 ALParam         *__allocParam(void);
 void            __freeParam(ALParam *param);
-void            _freePVoice(ALSynth *drvr, PVoice *pvoice);
-void            _collectPVoices(ALSynth *drvr);
+void            freePVoice(ALSynth *drvr, PVoice *pvoice);
+void            collectPVoices(ALSynth *drvr);
 
 s32             _timeToSamples(ALSynth *ALSynth, s32 micros);
 ALMicroTime     _samplesToTime(ALSynth *synth, s32 samples);
@@ -7906,18 +7906,18 @@ extern void		osSyncPrintf(const char *fmt, ...);
 
 
 static
-Acmd *_decodeChunk(Acmd *ptr, ALLoadFilter *f, s32 tsam, s32 nbytes, s16 outp, s16 inp, u32 flags);
+Acmd *decodeAdpcmChunk(Acmd *ptr, ALLoadFilter *f, s32 tsam, s32 nbytes, s16 outp, s16 inp, u32 flags);
 
 Acmd *alAdpcmPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p);
 
 
 s32
 alLoadParam(void *filter, s32 paramID, void *param);
-Acmd *_decodeChunk(Acmd *ptr, ALLoadFilter *f, s32 tsam, s32 nbytes, s16 outp, s16 inp, u32 flags);
+Acmd *decodeAdpcmChunk(Acmd *ptr, ALLoadFilter *f, s32 tsam, s32 nbytes, s16 outp, s16 inp, u32 flags);
 
 
 
-Acmd *alRaw16Pull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p)
+/* Pulls outCount 16-bit samples for a raw (uncompressed) sample voice: DMAs them in from the sample table, wraps at the loop point, and zero-fills past the end of the sample. */ Acmd *alRaw16Pull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p)
 {
     Acmd        *ptr = p;
     s32         nbytes;
@@ -8059,3 +8059,4 @@ Acmd *alRaw16Pull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd 
     }
     return ptr;
 }
+

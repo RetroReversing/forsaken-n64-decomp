@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to func_800207A0 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osJamMesg in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osJamMesg in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -32,25 +32,25 @@ typedef struct OSMesgQueue_s {
     OSMesg *msg;
 } OSMesgQueue;
 
-extern OSThread *D_80028A90;
-extern u32 func_8000E530(void);
-extern void func_8000E550(u32);
-extern void func_8000E244(OSThread **);
+extern OSThread *__osRunningThread;
+extern u32 __osDisableInt(void);
+extern void __osRestoreInt(u32);
+extern void __osEnqueueAndYield(OSThread **);
 extern OSThread *__osPopThread(OSThread **);
 extern void osStartThread(OSThread *);
 
 /* Sends a message to the front of a queue, jamming it in ahead of others. If the queue is full, flag 1 blocks the current thread until there is room; otherwise returns -1. Wakes the first waiting receiver. */
-/* Sends a message to the front of a message queue, blocking (flag 1) or failing (-1) when full, and wakes the first waiting receiver. */ s32 osJamMesg(OSMesgQueue *mq, OSMesg msg, s32 flag) {
+/* Sends a message to the front of a message queue, blocking (flag 1) or failing (-1) when full, and wakes the first waiting receiver. */ /* Sends a message to the front of a message queue, blocking (flag 1) or failing (-1) when full, and wakes the first waiting receiver. */ s32 osJamMesg(OSMesgQueue *mq, OSMesg msg, s32 flag) {
     register u32 savedInterruptMask;
 
-    savedInterruptMask = func_8000E530();
+    savedInterruptMask = __osDisableInt();
 
     while (mq->validCount >= mq->msgCount) {
         if (flag == 1) {
-            D_80028A90->state = (1 << 3);
-            func_8000E244(&mq->fullqueue);
+            __osRunningThread->state = (1 << 3);
+            __osEnqueueAndYield(&mq->fullqueue);
         } else {
-            func_8000E550(savedInterruptMask);
+            __osRestoreInt(savedInterruptMask);
             return -1;
         }
     }
@@ -63,6 +63,7 @@ extern void osStartThread(OSThread *);
         osStartThread(__osPopThread(&mq->mtqueue));
     }
 
-    func_8000E550(savedInterruptMask);
+    __osRestoreInt(savedInterruptMask);
     return 0;
 }
+

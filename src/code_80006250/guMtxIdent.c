@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to guMtxIdent in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guMtxIdent in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guMtxIdent in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
@@ -43,9 +43,10 @@ static __inline__ void f2l(float mf[4][4], Mtx *m)
       *(af++) = ((e1 << 16) & 0xffff0000) | (e2 & 0xffff);
     }
 }
-void guMtxIdent(Mtx *m)
+/* Sets a fixed-point (RSP-format) 4x4 matrix to the identity by building it as floats and converting it. */ void guMtxIdent(Mtx *m)
 {
   float mf[4][4];
   identF(mf);
   f2l(mf, m);
 }
+

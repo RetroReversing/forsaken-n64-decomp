@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to osPfsReadWriteFile in CAL SPEED (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_80059CD0 in GEX: ENTER THE GECKO (matched), with its names changed by decompdecomp */
 
@@ -411,11 +411,11 @@ extern OSTime osThreadProfileReadTimeTh(OSThread*);
 extern u32 func_80066340(void);
 extern s32 D_80000304;
 extern void *D_80000308;
-extern s32 D_80000300;
+extern s32 osTvType;
 extern s32 D_8000030C;
 extern s32 D_80000310;
 extern s32 D_80000314;
-extern u32 D_80000318;
+extern u32 osMemSize;
 extern s32 D_8000031C[];
 extern u64 osClockRate;
 extern OSIntMask D_80079550;
@@ -655,7 +655,7 @@ static s32 __osPfsGetNextPage(OSPfs* pfs, u8* bank, __OSInode* inode, __OSInodeU
     }
     return 0;
 }
-s32 osPfsReadWriteFile(OSPfs* pfs, s32 file_no, u8 flag, int offset, int size_in_bytes, u8* data_buffer) {
+/* Reads or writes size_in_bytes of a pak file's data (32-byte blocks) at offset, following its inode page chain; flag 1 marks the file as written. */ s32 osPfsReadWriteFile(OSPfs* pfs, s32 file_no, u8 flag, int offset, int size_in_bytes, u8* data_buffer) {
     s32 ret;
     __OSDir dir;
     __OSInode inode;
@@ -727,3 +727,4 @@ s32 osPfsReadWriteFile(OSPfs* pfs, s32 file_no, u8 flag, int offset, int size_in
     }
     return 0;
 }
+

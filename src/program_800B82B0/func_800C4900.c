@@ -1,5 +1,5 @@
-#include "common_local_source_382252089783.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* machine draft (m2c) for sn-n64-272-0004 -G0 -mips3 -O2 -mgas -meb -mhard-float, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,38 +18,39 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void * func_800C4EC0(void); /* matched callee */
-extern u32 D_80000318;
+void * memBlockAlloc(void); /* matched callee */
+extern u32 osMemSize;
 extern s32 D_80022070;
 extern const s32 D_80022078;
-extern u8 D_800E4D80[];
-extern M2C_UNK D_800E5380;
+extern u8 gMemBlockPool[];
+extern M2C_UNK gMemBlockList;
 
-void func_800C4900(void) {
-    s16 temp_v0;
-    s16 var_a0;
-    void **temp_v0_2;
-    void *temp_v0_3;
-    void *temp_v1;
+/* Builds the 64-entry block pool and the free list over the heap range; with more than 4 MB of RAM it also adds the RAM above 0x80400000. */ void func_800C4900(void) {
+    s16 nextIndex;
+    s16 i;
+    void **node;
+    void *expansionNode;
+    void *block;
 
-    var_a0 = 0;
+    i = 0;
     do {
-        temp_v1 = (var_a0 * 0x18) + D_800E4D80;
-        temp_v0 = var_a0 + 1;
-        M2C_FIELD(temp_v1, s32 *, 0x14) = 0;
-        var_a0 = temp_v0;
-    } while (temp_v0 < 0x40);
-    temp_v0_2 = func_800C4EC0();
-    { void **__fence_temp_v0_2; do { __fence_temp_v0_2 = temp_v0_2; } while (0); M2C_FIELD(&D_800E5380, void ***, 0) = __fence_temp_v0_2; }
-    M2C_FIELD(&D_800E5380, s32 *, 4) = 0;
-    M2C_FIELD(temp_v0_2, s32 *, 8) = (s32) D_80022070;
-    M2C_FIELD(temp_v0_2, s32 *, 0xC) = (s32) D_80022070;
-    M2C_FIELD(temp_v0_2, s32 *, 0x10) = (s32) (D_80022078 - D_80022070);
-    if ((u32) D_80000318 > 0x400000U) {
-        temp_v0_3 = func_800C4EC0();
-        M2C_FIELD(temp_v0_3, s32 *, 8) = 0x80400000;
-        M2C_FIELD(temp_v0_3, s32 *, 0x10) = (s32) (D_80000318 - 0x400000);
-        M2C_FIELD(temp_v0_3, void ***, 4) = (void **) M2C_FIELD(&D_800E5380, void ***, 0);
-        *M2C_FIELD(&D_800E5380, void ***, 0) = temp_v0_3;
+        block = (i * 0x18) + gMemBlockPool;
+        nextIndex = i + 1;
+        M2C_FIELD(block, s32 *, 0x14) = 0;
+        i = nextIndex;
+    } while (nextIndex < 0x40);
+    node = memBlockAlloc();
+    { void **__fence_temp_v0_2; do { __fence_temp_v0_2 = node; } while (0); M2C_FIELD(&gMemBlockList, void ***, 0) = __fence_temp_v0_2; }
+    M2C_FIELD(&gMemBlockList, s32 *, 4) = 0;
+    M2C_FIELD(node, s32 *, 8) = (s32) D_80022070;
+    M2C_FIELD(node, s32 *, 0xC) = (s32) D_80022070;
+    M2C_FIELD(node, s32 *, 0x10) = (s32) (D_80022078 - D_80022070);
+    if ((u32) osMemSize > 0x400000U) {
+        expansionNode = memBlockAlloc();
+        M2C_FIELD(expansionNode, s32 *, 8) = 0x80400000;
+        M2C_FIELD(expansionNode, s32 *, 0x10) = (s32) (osMemSize - 0x400000);
+        M2C_FIELD(expansionNode, void ***, 4) = (void **) M2C_FIELD(&gMemBlockList, void ***, 0);
+        *M2C_FIELD(&gMemBlockList, void ***, 0) = expansionNode;
     }
 }
+

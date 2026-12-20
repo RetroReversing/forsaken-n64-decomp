@@ -1,5 +1,5 @@
-#include "common_local_source_382252089830.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,13 +18,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800C64D4(void *arg0, f32 arg1, void *arg2) {
-    f32 temp_fa0;
-    f32 temp_ft3;
+/* Evaluates a cubic curve at parameter t into a 3D point. */ void func_800C64D4(void *curve, f32 t, void *point) {
+    f32 tCubed;
+    f32 tSquared;
 
-    temp_ft3 = arg1 * arg1;
-    temp_fa0 = temp_ft3 * arg1;
-    M2C_FIELD(arg2, f32 *, 0) = (f32) (M2C_FIELD(arg0, f32 *, 0x24) + (M2C_FIELD(arg0, f32 *, 0) * arg1) + (M2C_FIELD(arg0, f32 *, 0xC) * temp_ft3) + (M2C_FIELD(arg0, f32 *, 0x18) * temp_fa0));
-    M2C_FIELD(arg2, f32 *, 4) = (f32) (M2C_FIELD(arg0, f32 *, 0x28) + (M2C_FIELD(arg0, f32 *, 4) * arg1) + (M2C_FIELD(arg0, f32 *, 0x10) * temp_ft3) + (M2C_FIELD(arg0, f32 *, 0x1C) * temp_fa0));
-    M2C_FIELD(arg2, f32 *, 8) = (f32) (M2C_FIELD(arg0, f32 *, 0x2C) + (M2C_FIELD(arg0, f32 *, 8) * arg1) + (M2C_FIELD(arg0, f32 *, 0x14) * temp_ft3) + (M2C_FIELD(arg0, f32 *, 0x20) * temp_fa0));
+    tSquared = t * t;
+    tCubed = tSquared * t;
+    M2C_FIELD(point, f32 *, 0) = (f32) (M2C_FIELD(curve, f32 *, 0x24) + (M2C_FIELD(curve, f32 *, 0) * t) + (M2C_FIELD(curve, f32 *, 0xC) * tSquared) + (M2C_FIELD(curve, f32 *, 0x18) * tCubed));
+    M2C_FIELD(point, f32 *, 4) = (f32) (M2C_FIELD(curve, f32 *, 0x28) + (M2C_FIELD(curve, f32 *, 4) * t) + (M2C_FIELD(curve, f32 *, 0x10) * tSquared) + (M2C_FIELD(curve, f32 *, 0x1C) * tCubed));
+    M2C_FIELD(point, f32 *, 8) = (f32) (M2C_FIELD(curve, f32 *, 0x2C) + (M2C_FIELD(curve, f32 *, 8) * t) + (M2C_FIELD(curve, f32 *, 0x14) * tSquared) + (M2C_FIELD(curve, f32 *, 0x20) * tCubed));
 }
+

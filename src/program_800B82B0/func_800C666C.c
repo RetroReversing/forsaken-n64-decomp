@@ -1,5 +1,5 @@
-#include "common_local_source_382252089832.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,41 +18,42 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800C5AE8();                                /* extern */
-M2C_UNK func_800C64D4(M2C_UNK *, f32, M2C_UNK *);   /* extern */
+s32 matrixPoolAlloc();                                /* extern */
+M2C_UNK evalCubicCurvePoint(M2C_UNK *, f32, M2C_UNK *);   /* extern */
 M2C_UNK guLookAtF(M2C_UNK *, s32, f32, s32, f32, f32, f32, s32, f32, s32); /* extern */
 M2C_UNK guMtxCatF(M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
 M2C_UNK guMtxF2L(M2C_UNK *, s32);                   /* extern */
 extern f32 D_800B8AD0;
-extern M2C_UNK D_800DCDBC;
-extern M2C_UNK D_800DCDC8;
-extern u16 D_800E5450;
-extern s16 D_800E5456;
-extern M2C_UNK D_800E5470;
-extern M2C_UNK D_800E5A60;
-extern M2C_UNK D_800E5A90;
-extern f32 D_800E5AC0;
-extern f32 D_800E5AC4;
+extern M2C_UNK gSceneBlendVecA;
+extern M2C_UNK gSceneBlendVecB;
+extern u16 gSceneStateFlags;
+extern s16 gFadeAlpha;
+extern M2C_UNK gSceneTransformMtxF;
+extern M2C_UNK gSceneBlendSrcA;
+extern M2C_UNK gSceneBlendSrcB;
+extern f32 gSceneBlendProgress;
+extern f32 gSceneBlendStep;
 
-s32 func_800C666C(void) {
-    u8 sp28[0x40];
-    f32 temp_fs0;
-    f32 temp_fv0;
-    s32 temp_s5;
+/* Builds the scene's blended view matrix from the two blend vectors, applies the scene transform, and advances the blend progress while a fade is active. */ s32 func_800C666C(void) {
+    u8 viewMtx[0x40];
+    f32 one;
+    f32 nextProgress;
+    s32 mtxHandle;
 
-    temp_s5 = func_800C5AE8();
-    func_800C64D4(&D_800E5A60, D_800E5AC0, &D_800DCDBC);
-    func_800C64D4(&D_800E5A90, D_800E5AC0, &D_800DCDC8);
-    temp_fs0 = 1.0f;
-    guLookAtF(sp28, M2C_FIELD(&D_800DCDBC, s32 *, 0), -M2C_FIELD(&D_800DCDBC, f32 *, 4), M2C_FIELD(&D_800DCDBC, s32 *, 8), M2C_FIELD(&D_800DCDC8, f32 *, 0), -M2C_FIELD(&D_800DCDC8, f32 *, 4), M2C_FIELD(&D_800DCDC8, f32 *, 8), 0, temp_fs0, 0);
-    guMtxCatF(sp28, &D_800E5470, sp28);
-    guMtxF2L(sp28, temp_s5);
-    if (((D_800E5450 & 0x18) == 0x18) || (D_800E5456 == 0xFF)) {
-        temp_fv0 = D_800E5AC0 + D_800E5AC4;
-        D_800E5AC0 = temp_fv0;
-        if (temp_fs0 < temp_fv0) {
-            D_800E5AC0 = temp_fs0;
+    mtxHandle = matrixPoolAlloc();
+    evalCubicCurvePoint(&gSceneBlendSrcA, gSceneBlendProgress, &gSceneBlendVecA);
+    evalCubicCurvePoint(&gSceneBlendSrcB, gSceneBlendProgress, &gSceneBlendVecB);
+    one = 1.0f;
+    guLookAtF(viewMtx, M2C_FIELD(&gSceneBlendVecA, s32 *, 0), -M2C_FIELD(&gSceneBlendVecA, f32 *, 4), M2C_FIELD(&gSceneBlendVecA, s32 *, 8), M2C_FIELD(&gSceneBlendVecB, f32 *, 0), -M2C_FIELD(&gSceneBlendVecB, f32 *, 4), M2C_FIELD(&gSceneBlendVecB, f32 *, 8), 0, one, 0);
+    guMtxCatF(viewMtx, &gSceneTransformMtxF, viewMtx);
+    guMtxF2L(viewMtx, mtxHandle);
+    if (((gSceneStateFlags & 0x18) == 0x18) || (gFadeAlpha == 0xFF)) {
+        nextProgress = gSceneBlendProgress + gSceneBlendStep;
+        gSceneBlendProgress = nextProgress;
+        if (one < nextProgress) {
+            gSceneBlendProgress = one;
         }
     }
-    return temp_s5;
+    return mtxHandle;
 }
+

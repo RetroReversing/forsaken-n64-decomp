@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* machine draft (m2c) for sn-n64-272-0004 -G0 -mips3 -O2 -mgas -meb -mhard-float, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,15 +19,16 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK *, M2C_UNK);  /* extern */
-extern M2C_UNK D_80081B60;
-extern M2C_UNK D_8008A028;
+extern M2C_UNK piMgrMesgQ;
+extern M2C_UNK piAsyncIoMsg;
 
-void func_80009A84(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    M2C_FIELD(&D_8008A028, s32 *, 0) = arg0;
-    M2C_FIELD(&D_8008A028, s32 *, 4) = arg1;
-    M2C_FIELD(&D_8008A028, s32 *, 8) = arg2;
-    M2C_FIELD(&D_8008A028, s32 *, 0xC) = arg3;
-    M2C_FIELD(&D_8008A028, s32 *, 0x10) = arg4;
-    M2C_FIELD(&D_8008A028, s32 *, 0x14) = arg5;
-    osSendMesg(&D_80081B60, &D_8008A028, 1);
+/* Fills the static PI message buffer with a DMA request and posts it to the PI manager queue without waiting for the reply. */ void func_80009A84(s32 romAddr, s32 dramAddr, s32 mode, s32 param, s32 size, s32 flags) {
+    M2C_FIELD(&piAsyncIoMsg, s32 *, 0) = romAddr;
+    M2C_FIELD(&piAsyncIoMsg, s32 *, 4) = dramAddr;
+    M2C_FIELD(&piAsyncIoMsg, s32 *, 8) = mode;
+    M2C_FIELD(&piAsyncIoMsg, s32 *, 0xC) = param;
+    M2C_FIELD(&piAsyncIoMsg, s32 *, 0x10) = size;
+    M2C_FIELD(&piAsyncIoMsg, s32 *, 0x14) = flags;
+    osSendMesg(&piMgrMesgQ, &piAsyncIoMsg, 1);
 }
+

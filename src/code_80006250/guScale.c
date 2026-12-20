@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to guScale in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guScale in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8005F110 in Command&Conquer (local match library) (matched), with its names changed by decompdecomp */
@@ -13,16 +13,17 @@
 void guMtxIdentF(f32 *);
 void guMtxF2L(f32 *, void *);
 
-void guScale(void *arg0, f32 arg1, f32 arg2, f32 arg3)
+/* Builds a scale matrix for (x, y, z) in a float matrix and converts it to the fixed-point Mtx format at mtx. */ void guScale(void *mtx, f32 x, f32 y, f32 z)
 {
-    f32 mtx[4][4];
+    f32 scaleF[4][4];
     f32 *m;
 
-    m = &mtx[0][0];
+    m = &scaleF[0][0];
     guMtxIdentF(m);
-    m[0] = arg1;
-    m[5] = arg2;
-    m[10] = arg3;
+    m[0] = x;
+    m[5] = y;
+    m[10] = z;
     m[15] = 1.0f;
-    guMtxF2L(m, arg0);
+    guMtxF2L(m, mtx);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to func_8001CA50 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alResamplePull in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800735A0 in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
@@ -4191,8 +4191,8 @@ typedef struct PVoice_s {
 
 ALParam         *__allocParam(void);
 void            __freeParam(ALParam *param);
-void            _freePVoice(ALSynth *drvr, PVoice *pvoice);
-void            _collectPVoices(ALSynth *drvr);
+void            freePVoice(ALSynth *drvr, PVoice *pvoice);
+void            collectPVoices(ALSynth *drvr);
 
 s32             _timeToSamples(ALSynth *ALSynth, s32 micros);
 ALMicroTime     _samplesToTime(ALSynth *synth, s32 samples);
@@ -7444,67 +7444,57 @@ extern void		osSyncPrintf(const char *fmt, ...);
 
 
 s32 alResampleParam(void *filter, s32 paramID, void *param);
-Acmd *alResamplePull(void *filter, s16 *outp, s32 outCnt, s32 sampleOffset, Acmd *p)
+/* Pulls one block of resampled audio: runs the source filter on the input * (either at a fixed pitch or at the resampler's ratio, carrying the * fractional sample position in f->delta), then queues the RSP resample * command that writes outCount samples to outBuf. */ Acmd *alResamplePull(void *filter, s16 *outBuf, s32 outCount, s32 sampleOffset, Acmd *cmdList)
 {
-    ALResampler *f = (ALResampler *)filter;
-    Acmd        *ptr = p;
-    s16         inp;
+    ALResampler *resampler = (ALResampler *)filter;
+    Acmd        *cmdPtr = cmdList;
+    s16         inBuf;
     s32         inCount;
-    ALFilter    *source = f->filter.source;
-    s32		incr;
-    f32         finCount;
+    ALFilter    *source = resampler->filter.source;
+    s32         pitchStep;
+    f32         exactInCount;
 
+    inBuf = 320;
 
-
-    inp = 320 ;
-
-    if (!outCnt)
-        return ptr;
-
-     
-
-
-    if (f->upitch) {
-
-	ptr = (*source->handler)(source, &inp, outCnt, sampleOffset, p);
-	{	Acmd *_a = (Acmd *) ptr++ ;	_a->words.w0 = ((unsigned int) (((unsigned int)( 10  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   inp  ) & ((0x01 << (  24 )) - 1)) << (  0 ))) ;	_a->words.w1 = ((unsigned int) (((unsigned int)(   *outp  ) & ((0x01 << (  16 )) - 1)) << (  16 )))  | ((unsigned int) (((unsigned int)(   outCnt<<1  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ;	} ;
-
-    } else {
-
-	 
-
-
-
-	if (f->ratio > 1.99996 ) f->ratio = 1.99996 ;
-
-	 
-
-
-	f->ratio = (s32)(f->ratio * 0x8000 );
-	f->ratio = f->ratio / 0x8000 ;
-
-	 
-
-
-	finCount = f->delta + (f->ratio * (f32) outCnt);
-	inCount = (s32) finCount;
-	f->delta = finCount - (f32)inCount;
-
-	 
-
-
-
-	ptr = (*source->handler)(source, &inp, inCount, sampleOffset, p);
-
-	 
-
-
-	incr = (s32)(f->ratio * 0x8000 );
-	{	Acmd *_a = (Acmd *) ptr++ ;	_a->words.w0 = (((unsigned int) (((unsigned int)( 8  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  8 )) - 1)) << (  16 )))  |	((unsigned int) (((unsigned int)(   inp  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ); _a->words.w1 = ((unsigned int) (((unsigned int)(   *outp  ) & ((0x01 << (  16 )) - 1)) << (  16 )))  | ((unsigned int) (((unsigned int)(   outCnt<<1  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ;	} ;
-	{	Acmd *_a = (Acmd *) ptr++ ;	_a->words.w0 = (((unsigned int) (((unsigned int)( 5  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   f->first  ) & ((0x01 << (  8 )) - 1)) << (  16 )))  |	((unsigned int) (((unsigned int)(   incr  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ); _a->words.w1 = (unsigned int)(  osVirtualToPhysical(f->state) );	} ;
-	f->first = 0;
+    if (!outCount) {
+        return cmdPtr;
     }
 
+    if (resampler->upitch) {
+        cmdPtr = (*source->handler)(source, &inBuf, outCount, sampleOffset, cmdList);
+        {
+            Acmd *cmd = (Acmd *)cmdPtr++;
+            cmd->words.w0 = ((unsigned int) (((unsigned int)( 10  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   inBuf  ) & ((0x01 << (  24 )) - 1)) << (  0 ))) ;
+            cmd->words.w1 = ((unsigned int) (((unsigned int)(   *outBuf  ) & ((0x01 << (  16 )) - 1)) << (  16 )))  | ((unsigned int) (((unsigned int)(   outCount<<1  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ;
+        };
+    } else {
+        if (resampler->ratio > 1.99996) {
+            resampler->ratio = 1.99996;
+        }
 
-    return ptr;
+        resampler->ratio = (s32)(resampler->ratio * 0x8000);
+        resampler->ratio = resampler->ratio / 0x8000;
+
+        exactInCount = resampler->delta + (resampler->ratio * (f32)outCount);
+        inCount = (s32)exactInCount;
+        resampler->delta = exactInCount - (f32)inCount;
+
+        cmdPtr = (*source->handler)(source, &inBuf, inCount, sampleOffset, cmdList);
+
+        pitchStep = (s32)(resampler->ratio * 0x8000);
+        {
+            Acmd *cmd = (Acmd *)cmdPtr++;
+            cmd->words.w0 = (((unsigned int) (((unsigned int)( 8  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  8 )) - 1)) << (  16 )))  |	((unsigned int) (((unsigned int)(   inBuf  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) );
+            cmd->words.w1 = ((unsigned int) (((unsigned int)(   *outBuf  ) & ((0x01 << (  16 )) - 1)) << (  16 )))  | ((unsigned int) (((unsigned int)(   outCount<<1  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ;
+        };
+        {
+            Acmd *cmd = (Acmd *)cmdPtr++;
+            cmd->words.w0 = (((unsigned int) (((unsigned int)( 5  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   resampler->first  ) & ((0x01 << (  8 )) - 1)) << (  16 )))  |	((unsigned int) (((unsigned int)(   pitchStep  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) );
+            cmd->words.w1 = (unsigned int)(  osVirtualToPhysical(resampler->state) );
+        };
+        resampler->first = 0;
+    }
+
+    return cmdPtr;
 }
+

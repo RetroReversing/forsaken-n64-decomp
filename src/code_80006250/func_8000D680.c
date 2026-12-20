@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to func_80020030 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80096140 in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80005F70 in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -11,9 +11,9 @@
 /* identical to func_80030E50 in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80031DD0 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to sinApprox in TWINE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8000D680 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8000D680 in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8000D680 in V-RALLY (matched), with its names changed by decompdecomp */
+/* identical to libmSinf in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
+/* identical to libmSinf in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
+/* identical to libmSinf in V-RALLY (matched), with its names changed by decompdecomp */
  
 
 
@@ -3412,7 +3412,7 @@ typedef	float	Matrix[4][4];
 
 
 
-extern float	D_80001340;
+extern float	gLibmErrorFloat;
 
 
 
@@ -3454,85 +3454,57 @@ static const fu	zero = {0x00000000};
 /* Computes sin(angle) in single precision: small angles use a polynomial directly, larger ones are reduced by multiples of pi first */ float
 func_8000D680 ( float angle )
 {
-double	r, rSq, poly;
-double	quotient;
-int	quadrant;
-double	sinValue;
-int	bits, exponent;
+    double x, xSq, poly;
+    double scaled;
+    int quadrant;
+    double sinValue;
+    int bits, exponent;
 
+    bits = *(int *)&angle;
+    exponent = (bits >> 22);
+    exponent &= 0x1ff;
 
-	bits = *(int *)&angle;
-	exponent = (bits >> 22);
-	exponent &= 0x1ff;
+    if ( exponent < 0xff )
+    {
+        x = angle;
 
-	 
+        if ( exponent >= 0xe6 )
+        {
+            xSq = x*x;
+            poly = ((P[4].d*xSq + P[3].d)*xSq + P[2].d)*xSq + P[1].d;
+            sinValue = x + (x*xSq)*poly;
+            return ( (float)sinValue );
+        }
 
-	if ( exponent < 0xff )
-	{
-		 
+        return ( angle );
+    }
 
-		r = angle;
+    if ( exponent < 0x136 )
+    {
+        x = angle;
 
-		if ( exponent >= 0xe6 )
-		{
-			 
+        scaled = x*rpi.d;
+        quadrant = (int)((( scaled ) >= 0.0) ? (( scaled ) + 0.5) : (( scaled ) - 0.5)) ;
+        scaled = quadrant;
 
-			 
+        x = x - scaled*pihi.d;
+        x = x - scaled*pilo.d;
 
-			rSq = r*r;
+        xSq = x*x;
+        poly = ((P[4].d*xSq + P[3].d)*xSq + P[2].d)*xSq + P[1].d;
+        sinValue = x + (x*xSq)*poly;
 
-			poly = ((P[4].d*rSq + P[3].d)*rSq + P[2].d)*rSq + P[1].d;
+        if ( (quadrant & 1) == 0 )
+            return ( (float)sinValue );
 
-			sinValue = r + (r*rSq)*poly;
+        return ( -(float)sinValue );
+    }
 
-			return ( (float)sinValue );
-		}
+    if ( angle != angle )
+    {
+        return ( gLibmErrorFloat );
+    }
 
-		return ( angle );
-	}
-
-	if ( exponent < 0x136 )
-	{
-		 
-
-		r = angle;
-
-		 
-
-		quotient = r*rpi.d;
-
-		quadrant = (int)((( quotient ) >= 0.0) ? (( quotient ) + 0.5) : (( quotient ) - 0.5)) ;
-		quotient = quadrant;
-
-		r = r - quotient*pihi.d;
-		r = r - quotient*pilo.d;	 
-
-		 
-
-
-		rSq = r*r;
-
-		poly = ((P[4].d*rSq + P[3].d)*rSq + P[2].d)*rSq + P[1].d;
-
-		sinValue = r + (r*rSq)*poly;
-
-
-		if ( (quadrant & 1) == 0 )
-			return ( (float)sinValue );
-
-		return ( -(float)sinValue );
-	}
-
-	if ( angle != angle )
-	{
-		 
-
-
-
-		return ( D_80001340 );
-	}
-
-	 
-
-	return ( zero.f );
+    return ( zero.f );
 }
+

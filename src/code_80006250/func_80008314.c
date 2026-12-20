@@ -1,12 +1,13 @@
-#include "common.h"
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
+extern void sndSetMasterLevel(f32 arg0);
+extern void sndPostRequest(s32 arg0, s32 arg1);
+extern f32 sndSavedLevel;
+extern volatile s32 sndRequest;
 
-extern void func_800073D8(f32 arg0);
-extern void func_800073F0(s32 arg0, s32 arg1);
-extern f32 D_8007B99C;
-extern volatile s32 D_8007B9A0;
-
-void func_80008314(void) {
-    func_800073F0(-1, 0x200);
-    while (D_8007B9A0 != 0) {}
-    func_800073D8(D_8007B99C);
+/* Silences the sound thread with a -1 request, waits until it takes the request, then restores the saved master volume. */ void func_80008314(void) {
+    sndPostRequest(-1, 0x200);
+    while (sndRequest != 0) {}
+    sndSetMasterLevel(sndSavedLevel);
 }
+

@@ -1,31 +1,32 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 typedef struct {
     s32 w[30];
 } Blob;
 
-extern Blob D_80000664;
-extern s16 D_80022094;
-extern s16 D_80022096;
-extern s16 D_80022098;
-extern s32 D_8002209C;
+extern Blob gPhaseCodeTable;
+extern s16 gPhase;
+extern s16 gPhaseArg;
+extern s16 gPhaseIndex;
+extern s32 gPhaseFlags;
 
+/* Advances the phase machine one step and returns the code for it: -1 when none applies. */
 s32 func_800027E0(void) {
     Blob sp;
     s32 v;
 
-    sp = D_80000664;
+    sp = gPhaseCodeTable;
 
-    switch (D_80022094) {
+    switch (gPhase) {
     case 1:
-        v = D_80022098;
-        if (v == 1 && !(D_8002209C & 0x80000)) {
-            D_8002209C |= 0x80000;
-            D_80022094 = 9;
-            D_80022096 = v;
+        v = gPhaseIndex;
+        if (v == 1 && !(gPhaseFlags & 0x80000)) {
+            gPhaseFlags |= 0x80000;
+            gPhase = 9;
+            gPhaseArg = v;
             return 2;
         }
-        return sp.w[D_80022098];
+        return sp.w[gPhaseIndex];
     case 3:
         return 0;
     case 5:
@@ -42,3 +43,4 @@ s32 func_800027E0(void) {
         return -1;
     }
 }
+

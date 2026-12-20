@@ -1,24 +1,25 @@
-#include "common_local_source_382252089403.h"
-
-s16 func_80009744(void *, s16, s16, u8);
-extern s32 D_800236B0;
-extern char D_80025AC0;
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
+s16 crashDrawGlyph(void *, s16, s16, u8);
+extern s32 gFramebuffer;
+extern char gCrashFontTable;
 void osInvalDCache(s32, s32);
 
-s32 func_800097D0(s32 arg0, s16 arg1, u8 *arg2) {
-    s16 i;
-    s16 t;
-    char *base;
+/* Draws a NUL-terminated string with the crash font at (x, y) and returns the x position after the last glyph; then flushes the framebuffer cache. */ s32 func_800097D0(s32 x, s16 y, u8 *text) {
+    s16 idx;
+    s16 nextIdx;
+    char *font;
 
-    base = &D_80025AC0;
-    i = 0;
-    if (arg2[0] != 0) {
+    font = &gCrashFontTable;
+    idx = 0;
+    if (text[0] != 0) {
         do {
-            arg0 += func_80009744(base, arg0, arg1, arg2[i] - 0x20);
-            t = i + 1;
-            i = t;
-        } while (arg2[t] != 0);
+            x += crashDrawGlyph(font, x, y, text[idx] - 0x20);
+            nextIdx = idx + 1;
+            idx = nextIdx;
+        } while (text[nextIdx] != 0);
     }
-    osInvalDCache(D_800236B0, 0x25800);
-    return arg0;
+    osInvalDCache(gFramebuffer, 0x25800);
+    return x;
 }
+

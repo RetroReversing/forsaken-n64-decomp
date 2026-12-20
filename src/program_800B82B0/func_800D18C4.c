@@ -1,25 +1,26 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 s32 osRecvMesg(void *, void *, s32);
-void func_800D15E8(s32, s32, s32);
-void func_800D16B0(void);
-extern u16 D_800E4CF0;
-extern u8 D_800E4CF2;
-extern u8 D_800E4D78;
-extern char D_801777A8[];
+void rasterBarDraw(s32, s32, s32);
+void gfxSubmitFrame(void);
+extern u16 gMatrixBufferIndex;
+extern u8 gRasterBarEnabled;
+extern u8 skipFrameSync;
+extern char gFrameSyncMesgQueue[];
 
-void func_800D18C4(void) {
-    if (D_800E4CF2 != 0) {
-        func_800D15E8(0xFF, 0xFF, 0xFF);
+/* Ends the frame: waits for the frame-sync message (unless skipFrameSync is set), draws raster bars around the wait when enabled, submits the frame's tasks, and flips the active frame buffer. */ void func_800D18C4(void) {
+    if (gRasterBarEnabled != 0) {
+        rasterBarDraw(0xFF, 0xFF, 0xFF);
     }
-    if (D_800E4D78 == 0) {
-        osRecvMesg(D_801777A8, NULL, 1);
+    if (skipFrameSync == 0) {
+        osRecvMesg(gFrameSyncMesgQueue, NULL, 1);
     } else {
-        D_800E4D78 = 0;
+        skipFrameSync = 0;
     }
-    if (D_800E4CF2 != 0) {
-        func_800D15E8(0, 0xFF, 0);
+    if (gRasterBarEnabled != 0) {
+        rasterBarDraw(0, 0xFF, 0);
     }
-    func_800D16B0();
-    D_800E4CF0 ^= 1;
+    gfxSubmitFrame();
+    gMatrixBufferIndex ^= 1;
 }
+

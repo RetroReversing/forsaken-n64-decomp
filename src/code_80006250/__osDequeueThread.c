@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to func_800213E0 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osDequeueThread in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osDequeueThread in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
@@ -27,4 +27,5 @@
 /* identical to __osDequeueThread in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osDequeueThread in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 /* Remove thread from its queue. */
-void __osDequeueThread(void **queue, void *thread) { void *cur = *queue; while (cur) { if (cur == thread) { *queue = *(void **)cur; return; } queue = cur; cur = *(void **)cur; } }
+/* Unlinks thread from the singly linked queue headed by *queue; does nothing if it is not queued. */ void __osDequeueThread(void **queue, void *thread) { void *node = *queue; while (node) { if (node == thread) { *queue = *(void **)node; return; } queue = node; node = *(void **)node; } }
+

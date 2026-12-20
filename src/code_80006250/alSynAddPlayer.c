@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to alSynAddPlayer in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -15,14 +15,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8000E570(s32);                             /* extern */
+s32 osSetIntMask(s32);                             /* extern */
 
-void alSynAddPlayer(void *arg0, void *arg1) {
-    s32 temp_v0;
+/* Links a player onto the front of the synth's player list with interrupts masked, copying the synth's field at 0x20 into the player. */ void alSynAddPlayer(void *synth, void *player) {
+    s32 savedIntMask;
 
-    temp_v0 = func_8000E570(1);
-    M2C_FIELD(arg1, s32 *, 0x10) = (s32) M2C_FIELD(arg0, s32 *, 0x20);
-    M2C_FIELD(arg1, void **, 0) = (void *) M2C_FIELD(arg0, void **, 0);
-    M2C_FIELD(arg0, void **, 0) = arg1;
-    func_8000E570(temp_v0);
+    savedIntMask = osSetIntMask(1);
+    M2C_FIELD(player, s32 *, 0x10) = (s32) M2C_FIELD(synth, s32 *, 0x20);
+    M2C_FIELD(player, void **, 0) = (void *) M2C_FIELD(synth, void **, 0);
+    M2C_FIELD(synth, void **, 0) = player;
+    osSetIntMask(savedIntMask);
 }
+

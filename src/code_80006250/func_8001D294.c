@@ -1,22 +1,22 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to func_80028F68 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001D294 in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001D294 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
+/* identical to pfsCountInodeHits in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to pfsCountInodeHits in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80013084 in Donald Duck Goin' Qu (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001D294 in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001D294 in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001D294 in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001D294 in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to pfsCountInodeHits in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
+/* identical to pfsCountInodeHits in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
+/* identical to pfsCountInodeHits in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
+/* identical to pfsCountInodeHits in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800A6494 in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001D294 in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
+/* identical to pfsCountInodeHits in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003D1D4 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001D294 in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to pfsCountInodeHits in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800555B8 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001D294 in BASSMASTERS2000 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001D294 in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to pfsCountInodeHits in BASSMASTERS2000 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to pfsCountInodeHits in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to pfsCountInodePageCopies in TWINE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001D294 in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
+/* identical to pfsCountInodeHits in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 typedef struct {
 	int		status;
 	void	*queue;
@@ -59,7 +59,7 @@ s32 __osPfsRWInode(OSPfs *pfs, __OSInode *inode, u8 flag, u8 bank);
 /* Looks up fpage (an inode page reference) in the inode cache of the pack. Loads
    the bank's inode table into the cache when needed, counts how many inode entries
    in the cached banks point at fpage, and returns 2 once it has found two copies. */
-/* Looks up an inode page in the pack's inode cache, loading banks as needed, and returns 2 once it finds two copies. */ s32 func_8001D294(OSPfs* pfs, __OSInodeUnit fpage, __OSInodeCache* cache) {
+/* Looks up an inode page in the pack's inode cache, loading banks as needed, and returns 2 once it finds two copies. */ /* Looks up an inode page in the pack's inode cache, loading banks as needed, and returns 2 once it finds two copies. */ s32 func_8001D294(OSPfs* pfs, __OSInodeUnit fpage, __OSInodeCache* cache) {
     int inode_index;
     int map_index;
     int hits;
@@ -98,3 +98,4 @@ s32 __osPfsRWInode(OSPfs *pfs, __OSInode *inode, u8 flag, u8 bank);
     }
     return hits;
 }
+

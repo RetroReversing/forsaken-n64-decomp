@@ -1,5 +1,5 @@
-#include "common_local_source_382252089925.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,11 +18,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_800E48FC;
-extern u16 D_800E5450;
-extern M2C_UNK *D_800E5460;
+extern M2C_UNK gSelectionMenuRecord;
+extern u16 gSceneStateFlags;
+extern M2C_UNK *gActiveDataPtr;
 
-void func_800CF8B8(void) {
-    D_800E5460 = &D_800E48FC;
-    D_800E5450 |= 0xA;
+/* Makes gSelectionMenuRecord the active data record and sets scene state flags 0xA. */ void func_800CF8B8(void) {
+    gActiveDataPtr = &gSelectionMenuRecord;
+    gSceneStateFlags |= 0xA;
 }
+

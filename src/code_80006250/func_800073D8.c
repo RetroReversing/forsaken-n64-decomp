@@ -1,10 +1,11 @@
-#include "common.h"
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
+extern f32 sndMasterLevel;
+extern s8 sndMasterLevelDirty;
 
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-extern f32 D_800233FC;
-extern s8 D_80023400;
-
-void func_800073D8(f32 arg0) {
-    D_800233FC = arg0;
-    D_80023400 = 1;
+/* Sets the sound master level and marks it dirty so the audio thread picks it up. */
+void func_800073D8(f32 level) {
+    sndMasterLevel = level;
+    sndMasterLevelDirty = 1;
 }
+

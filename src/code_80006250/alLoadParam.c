@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to func_8001B7D0 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80010D20 in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alLoadParam in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -4192,8 +4192,8 @@ typedef struct PVoice_s {
 
 ALParam         *__allocParam(void);
 void            __freeParam(ALParam *param);
-void            _freePVoice(ALSynth *drvr, PVoice *pvoice);
-void            _collectPVoices(ALSynth *drvr);
+void            freePVoice(ALSynth *drvr, PVoice *pvoice);
+void            collectPVoices(ALSynth *drvr);
 
 s32             _timeToSamples(ALSynth *ALSynth, s32 micros);
 ALMicroTime     _samplesToTime(ALSynth *synth, s32 samples);
@@ -7917,97 +7917,79 @@ extern void		osSyncPrintf(const char *fmt, ...);
 
 
 static
-Acmd *_decodeChunk(Acmd *ptr, ALLoadFilter *f, s32 tsam, s32 nbytes, s16 outp, s16 inp, u32 flags);
+Acmd *decodeAdpcmChunk(Acmd *ptr, ALLoadFilter *f, s32 tsam, s32 nbytes, s16 outp, s16 inp, u32 flags);
 
 Acmd *alAdpcmPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p);
 Acmd *alRaw16Pull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p);
 
 
-Acmd *_decodeChunk(Acmd *ptr, ALLoadFilter *f, s32 tsam, s32 nbytes, s16 outp, s16 inp, u32 flags);
+Acmd *decodeAdpcmChunk(Acmd *ptr, ALLoadFilter *f, s32 tsam, s32 nbytes, s16 outp, s16 inp, u32 flags);
 
 
 
-s32
+/* Sets a load filter's parameter: AL_FILTER_SET_WAVETABLE attaches a wavetable and picks its decoder and loop state, AL_FILTER_RESET rewinds the filter to the start of the wave. */ s32
 alLoadParam(void *filter, s32 paramID, void *param)
 {
-    ALLoadFilter *a = (ALLoadFilter *) filter;
+    ALLoadFilter *loadFilter = (ALLoadFilter *) filter;
     ALFilter *f = (ALFilter *) filter;
 
     switch (paramID) {
         case (AL_FILTER_SET_WAVETABLE):
-            a->table = (ALWaveTable *) param;
-            a->memin = (s32) a->table->base;
-            a->sample = 0;
-            switch (a->table->type){
+            loadFilter->table = (ALWaveTable *) param;
+            loadFilter->memin = (s32) loadFilter->table->base;
+            loadFilter->sample = 0;
+            switch (loadFilter->table->type){
                 case (AL_ADPCM_WAVE):
-
-                     
-
-
                     f->handler = alAdpcmPull;
-
-                     
-
-
-
-                    a->table->len = 9  *
-                        ((s32) (a->table->len/ 9 ));
-
-                    a->bookSize = 2*a->table->waveInfo.adpcmWave.book->order*
-                    a->table->waveInfo.adpcmWave.book->npredictors* 8 ;
-                    if (a->table->waveInfo.adpcmWave.loop) {
-                        a->loop.start = a->table->waveInfo.adpcmWave.loop->start;
-                        a->loop.end = a->table->waveInfo.adpcmWave.loop->end;
-                        a->loop.count = a->table->waveInfo.adpcmWave.loop->count;
-                        alCopy(a->table->waveInfo.adpcmWave.loop->state,
-                               a->lstate, sizeof(ADPCM_STATE));
+                    loadFilter->table->len = 9 *
+                        ((s32) (loadFilter->table->len / 9));
+                    loadFilter->bookSize = 2 * loadFilter->table->waveInfo.adpcmWave.book->order *
+                        loadFilter->table->waveInfo.adpcmWave.book->npredictors * 8;
+                    if (loadFilter->table->waveInfo.adpcmWave.loop) {
+                        loadFilter->loop.start = loadFilter->table->waveInfo.adpcmWave.loop->start;
+                        loadFilter->loop.end = loadFilter->table->waveInfo.adpcmWave.loop->end;
+                        loadFilter->loop.count = loadFilter->table->waveInfo.adpcmWave.loop->count;
+                        alCopy(loadFilter->table->waveInfo.adpcmWave.loop->state,
+                               loadFilter->lstate, sizeof(ADPCM_STATE));
                     } else {
-                        a->loop.start = a->loop.end = a->loop.count = 0;
+                        loadFilter->loop.start = loadFilter->loop.end = loadFilter->loop.count = 0;
                     }
                     break;
 
                 case (AL_RAW16_WAVE):
                     f->handler = alRaw16Pull;
-                    if (a->table->waveInfo.rawWave.loop) {
-                        a->loop.start = a->table->waveInfo.rawWave.loop->start;
-                        a->loop.end = a->table->waveInfo.rawWave.loop->end;
-                        a->loop.count = a->table->waveInfo.rawWave.loop->count;
+                    if (loadFilter->table->waveInfo.rawWave.loop) {
+                        loadFilter->loop.start = loadFilter->table->waveInfo.rawWave.loop->start;
+                        loadFilter->loop.end = loadFilter->table->waveInfo.rawWave.loop->end;
+                        loadFilter->loop.count = loadFilter->table->waveInfo.rawWave.loop->count;
                     } else {
-                        a->loop.start = a->loop.end = a->loop.count = 0;
+                        loadFilter->loop.start = loadFilter->loop.end = loadFilter->loop.count = 0;
                     }
                     break;
 
                 default:
                     break;
-
             }
             break;
 
         case (AL_FILTER_RESET):
-            a->lastsam = 0;
-            a->first   = 1;
-            a->sample = 0;
-
-	     
-	     
-	    if (a->table)
-	    {
-		a->memin  = (s32) a->table->base;
-		if (a->table->type == AL_ADPCM_WAVE)
-		{
-		    if (a->table->waveInfo.adpcmWave.loop)
-			a->loop.count = a->table->waveInfo.adpcmWave.loop->count;
-		}
-		else if (a->table->type == AL_RAW16_WAVE)
-		{
-		    if (a->table->waveInfo.rawWave.loop)
-			a->loop.count = a->table->waveInfo.rawWave.loop->count;
-		}
-	    }
-
+            loadFilter->lastsam = 0;
+            loadFilter->first = 1;
+            loadFilter->sample = 0;
+            if (loadFilter->table) {
+                loadFilter->memin = (s32) loadFilter->table->base;
+                if (loadFilter->table->type == AL_ADPCM_WAVE) {
+                    if (loadFilter->table->waveInfo.adpcmWave.loop)
+                        loadFilter->loop.count = loadFilter->table->waveInfo.adpcmWave.loop->count;
+                } else if (loadFilter->table->type == AL_RAW16_WAVE) {
+                    if (loadFilter->table->waveInfo.rawWave.loop)
+                        loadFilter->loop.count = loadFilter->table->waveInfo.rawWave.loop->count;
+                }
+            }
             break;
 
         default:
             break;
     }
 }
+

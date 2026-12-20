@@ -1,15 +1,16 @@
-#include "common_local_source_382252089811.h"
-
-extern u16 D_80040158;
-extern u16 D_8004015A;
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
+extern u16 gSlotCountdown;
+extern u16 slotFrameCount;
 extern f32 D_800B8938;
 extern f32 D_800E5644;
 
-void func_800C541C(void) {
+/* Per-tick step: always advances slotFrameCount; also decrements gSlotCountdown while the float D_800E5644 is below 80.0. */ void func_800C541C(void) {
     if (D_800E5644 < 80.0f) {
-        D_80040158 -= 1;
-        D_8004015A += 1;
+        gSlotCountdown -= 1;
+        slotFrameCount += 1;
         return;
     }
-    D_8004015A += 1;
+    slotFrameCount += 1;
 }
+

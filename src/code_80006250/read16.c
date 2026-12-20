@@ -1,27 +1,24 @@
-#include "common.h"
-
-/* identical to func_800A2CB8 in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
-/* identical to read16 in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to read16 in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80044158 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to read16 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
-inline static s16 inline_fn(int arg0)
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
+inline static s16 inline_fn(int value)
 {
-  return (s16) arg0;
+  return (s16) value;
 }
 
-s16 read16(void *arg0)
+/* Reads a big-endian u16 from the stream's byte cursor (at +8) and advances the cursor past it. */
+s16 read16(void *stream)
 {
-  u8 *temp_a1;
+  u8 *cursor;
   u8 hi;
   u8 lo;
-  temp_a1 = *((u8 **) (((char *) arg0) + 8));
-  *((u8 **) (((char *) arg0) + 8)) = temp_a1 + 1;
-  hi = temp_a1[0];
+  cursor = *((u8 **) (((char *) stream) + 8));
+  *((u8 **) (((char *) stream) + 8)) = cursor + 1;
+  hi = cursor[0];
   do
   {
-    *((u8 **) (((char *) arg0) + 8)) = temp_a1 + 2; lo = temp_a1[1];
+    *((u8 **) (((char *) stream) + 8)) = cursor + 2; lo = cursor[1];
     return inline_fn((hi << 8) | lo);
   }
   while (0);
 }
+

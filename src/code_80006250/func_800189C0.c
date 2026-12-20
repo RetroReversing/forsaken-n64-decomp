@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to func_800A1980 in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003B880 in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800916F0 in RALLY CHALLENGE (local match library) (matched), with its names changed by decompdecomp */
@@ -65,7 +65,9 @@ inline static int inline_fn(int arg0)
   return (*((volatile s32 *) 0xA450000C)) <= arg0;
 }
 
-s32 func_800189C0(void)
+/* Returns nonzero when the AI DMA FIFO is full (bit 31 of AI_STATUS is set), so aiDmaStart must wait. */ s32 func_800189C0(void)
 {
   return inline_fn(0 - 1);
 }
+
+

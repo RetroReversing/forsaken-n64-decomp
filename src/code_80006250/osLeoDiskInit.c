@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to osLeoDiskInit in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osLeoDiskInit in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osLeoDiskInit in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
@@ -7,12 +7,12 @@ extern u8 D_800B7204[];
 extern s32 D_800B720C;
 extern s32 D_800B7210;
 extern s32 D_800B7274;
-extern s32 D_80029C6C;
+extern s32 gPiHandleList;
 s32 bzero(void *, s32);
-s32 func_8000E530(void);
-void func_8000E550(s32);
+s32 __osDisableInt(void);
+void __osRestoreInt(s32);
 
-void *osLeoDiskInit(void) {
+/* Initializes the 64DD LEO disk controller registers and clears its 0x60-byte state block, then links the block at the head of the LEO list under interrupt lock. */ void *osLeoDiskInit(void) {
     u8 *p = D_800B7204;
     s32 old;
     s32 v;
@@ -30,11 +30,12 @@ void *osLeoDiskInit(void) {
     *(volatile s32 *)0xA4600030 = 2;
     D_800B7210 = 0;
     bzero(p + 0x10, 0x60);
-    v = func_8000E530();
-    old = D_80029C6C;
-    D_80029C6C = (s32)(p - 4);
+    v = __osDisableInt();
+    old = gPiHandleList;
+    gPiHandleList = (s32)(p - 4);
     D_800B7274 = (s32)(p - 4);
     *(s32 *)(p - 4) = old;
-    func_8000E550(v);
+    __osRestoreInt(v);
     return p - 4;
 }
+

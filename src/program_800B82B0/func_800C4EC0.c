@@ -1,28 +1,29 @@
-#include "common.h"
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
+extern char gMemBlockPool[];
 
-extern char D_800E4D80[];
+/* Allocates the first free 24-byte block from gMemBlockPool (64 blocks), clears it, marks it in use, and returns it; returns NULL when the pool is full. */ void *func_800C4EC0(void) {
+    s16 index;
+    u8 *slot;
+    u8 *block;
 
-void *func_800C4EC0(void) {
-    s16 i;
-    u8 *p;
-    u8 *q;
-
-    i = 0;
+    index = 0;
     while (1) {
-        p = D_800E4D80 + (s16)i * 24;
-        if (*(s32 *)(p + 0x14) != 0) {
-            i = i + 1;
-            if (i >= 0x40) {
+        slot = gMemBlockPool + (s16)index * 24;
+        if (*(s32 *)(slot + 0x14) != 0) {
+            index = index + 1;
+            if (index >= 0x40) {
                 return NULL;
             }
         } else {
-            q = p;
-            *(s32 *)(q + 0) = 0;
-            *(s32 *)(q + 4) = 0;
-            *(s32 *)(q + 8) = 0;
-            *(s32 *)(q + 0x10) = 0;
-            *(s32 *)(q + 0x14) = 1;
-            return q;
+            block = slot;
+            *(s32 *)(block + 0) = 0;
+            *(s32 *)(block + 4) = 0;
+            *(s32 *)(block + 8) = 0;
+            *(s32 *)(block + 0x10) = 0;
+            *(s32 *)(block + 0x14) = 1;
+            return block;
         }
     }
 }
+

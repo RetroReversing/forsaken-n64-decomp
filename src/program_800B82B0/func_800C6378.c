@@ -1,55 +1,18 @@
-#include "common_local_source_382252089829.h"
-
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-extern f32 D_800B8AC8;
-extern f32 D_800B8ACC;
-
-typedef struct {
-    f32 m0;
-    f32 m4;
-    f32 m8;
-    f32 mC;
-    f32 m10;
-    f32 m14;
-    f32 m18;
-    f32 m1C;
-    f32 m20;
-    f32 m24;
-    f32 m28;
-    f32 m2C;
-} Rec_func_800C6378_arg0;
-typedef struct {
-    f32 m0;
-    f32 m4;
-    f32 m8;
-} Rec_func_800C6378_arg1;
-typedef struct {
-    f32 m0;
-    f32 m4;
-    f32 m8;
-} Rec_func_800C6378_arg2;
-typedef struct {
-    f32 m0;
-    f32 m4;
-    f32 m8;
-} Rec_func_800C6378_arg3;
-typedef struct {
-    f32 m0;
-    f32 m4;
-    f32 m8;
-} Rec_func_800C6378_arg4;
-
-void func_800C6378(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
-    (((Rec_func_800C6378_arg0 *) arg0)->m24) = (f32) (((Rec_func_800C6378_arg1 *) arg1)->m0);
-    (((Rec_func_800C6378_arg0 *) arg0)->m0) = (f32) (((((Rec_func_800C6378_arg2 *) arg2)->m0) * 3.0f) - ((((Rec_func_800C6378_arg1 *) arg1)->m0) * 3.0f));
-    (((Rec_func_800C6378_arg0 *) arg0)->mC) = (f32) ((((((Rec_func_800C6378_arg1 *) arg1)->m0) * 3.0f) - ((((Rec_func_800C6378_arg2 *) arg2)->m0) * 6.0f)) + ((((Rec_func_800C6378_arg3 *) arg3)->m0) * 3.0f));
-    (((Rec_func_800C6378_arg0 *) arg0)->m18) = (f32) (((((((Rec_func_800C6378_arg2 *) arg2)->m0) * 3.0f) - (((Rec_func_800C6378_arg1 *) arg1)->m0)) - ((((Rec_func_800C6378_arg3 *) arg3)->m0) * 3.0f)) + (((Rec_func_800C6378_arg4 *) arg4)->m0));
-    (((Rec_func_800C6378_arg0 *) arg0)->m28) = (f32) (((Rec_func_800C6378_arg1 *) arg1)->m4);
-    (((Rec_func_800C6378_arg0 *) arg0)->m4) = (f32) (((((Rec_func_800C6378_arg2 *) arg2)->m4) * 3.0f) - ((((Rec_func_800C6378_arg1 *) arg1)->m4) * 3.0f));
-    (((Rec_func_800C6378_arg0 *) arg0)->m10) = (f32) ((((((Rec_func_800C6378_arg1 *) arg1)->m4) * 3.0f) - ((((Rec_func_800C6378_arg2 *) arg2)->m4) * 6.0f)) + ((((Rec_func_800C6378_arg3 *) arg3)->m4) * 3.0f));
-    (((Rec_func_800C6378_arg0 *) arg0)->m1C) = (f32) (((((((Rec_func_800C6378_arg2 *) arg2)->m4) * 3.0f) - (((Rec_func_800C6378_arg1 *) arg1)->m4)) - ((((Rec_func_800C6378_arg3 *) arg3)->m4) * 3.0f)) + (((Rec_func_800C6378_arg4 *) arg4)->m4));
-    (((Rec_func_800C6378_arg0 *) arg0)->m2C) = (f32) (((Rec_func_800C6378_arg1 *) arg1)->m8);
-    (((Rec_func_800C6378_arg0 *) arg0)->m8) = (f32) (((((Rec_func_800C6378_arg2 *) arg2)->m8) * 3.0f) - ((((Rec_func_800C6378_arg1 *) arg1)->m8) * 3.0f));
-    (((Rec_func_800C6378_arg0 *) arg0)->m14) = (f32) ((((((Rec_func_800C6378_arg1 *) arg1)->m8) * 3.0f) - ((((Rec_func_800C6378_arg2 *) arg2)->m8) * 6.0f)) + ((((Rec_func_800C6378_arg3 *) arg3)->m8) * 3.0f));
-    (((Rec_func_800C6378_arg0 *) arg0)->m20) = (f32) (((((((Rec_func_800C6378_arg2 *) arg2)->m8) * 3.0f) - (((Rec_func_800C6378_arg1 *) arg1)->m8)) - ((((Rec_func_800C6378_arg3 *) arg3)->m8) * 3.0f)) + (((Rec_func_800C6378_arg4 *) arg4)->m8));
+#include "decompdecomp_sync_a577d8be88122334644f.h"
+#line 1 "func.c"
+/* Converts four cubic Bezier control points (p0..p3) into power-basis coefficients,
+   one set per axis: origin + linear*t + quadratic*t^2 + cubic*t^3. */
+void func_800C6378(BezierCoeffs *coeffs, Vec3f *p0, Vec3f *p1, Vec3f *p2, Vec3f *p3) {
+    coeffs->origin.x = p0->x;
+    coeffs->linear.x = (p1->x * 3.0f) - (p0->x * 3.0f);
+    coeffs->quadratic.x = ((p0->x * 3.0f) - (p1->x * 6.0f)) + (p2->x * 3.0f);
+    coeffs->cubic.x = ((((p1->x * 3.0f) - p0->x) - (p2->x * 3.0f)) + p3->x);
+    coeffs->origin.y = p0->y;
+    coeffs->linear.y = (p1->y * 3.0f) - (p0->y * 3.0f);
+    coeffs->quadratic.y = ((p0->y * 3.0f) - (p1->y * 6.0f)) + (p2->y * 3.0f);
+    coeffs->cubic.y = ((((p1->y * 3.0f) - p0->y) - (p2->y * 3.0f)) + p3->y);
+    coeffs->origin.z = p0->z;
+    coeffs->linear.z = (p1->z * 3.0f) - (p0->z * 3.0f);
+    coeffs->quadratic.z = ((p0->z * 3.0f) - (p1->z * 6.0f)) + (p2->z * 3.0f);
+    coeffs->cubic.z = ((((p1->z * 3.0f) - p0->z) - (p2->z * 3.0f)) + p3->z);
 }

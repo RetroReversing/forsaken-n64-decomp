@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 typedef struct Sync {
     s32 kind;
     u8 pad[0x24];
@@ -20,50 +20,50 @@ typedef struct Q {
     Obj *mC;
 } Q;
 
-extern Q D_800401F0;
-extern void *D_800236B4;
-extern char D_80000730[];
+extern Q spTaskQueue;
+extern void *pfsErrorMsg;
+extern char gNoRdpBufferErrorText[];
 
 void func_8000DAB0(void);
 void osSpTaskLoad(Sync *);
 void osSpTaskStartGo(Sync *);
 
-void func_8000647C(void) {
-    Obj *n;
+/* Moves the next task from the pending or ready list into the active slot, then starts it on the RSP; crashes with "No RDP buffer!" if the last-started task has no sync pointer. */ /* Moves the next task from the pending or ready list into the active slot, then starts it on the RSP; an RDP-busy state halts with an error. */ void func_8000647C(void) {
+    Obj *pendingTask;
 
-    if (D_800401F0.mC != NULL && D_800401F0.m0 == NULL) {
-        D_800401F0.m0 = D_800401F0.mC;
-        D_800401F0.mC = D_800401F0.mC->link;
+    if (spTaskQueue.mC != NULL && spTaskQueue.m0 == NULL) {
+        spTaskQueue.m0 = spTaskQueue.mC;
+        spTaskQueue.mC = spTaskQueue.mC->link;
         goto block_14;
     }
-    n = D_800401F0.m8;
-    if (n != NULL) {
-        if (n->flags & 0x20) {
-            if (D_800401F0.m0 == NULL) {
-                D_800401F0.m0 = n;
-                if (n->flags & 2) {
-                    D_800401F0.m4 = n;
+    pendingTask = spTaskQueue.m8;
+    if (pendingTask != NULL) {
+        if (pendingTask->flags & 0x20) {
+            if (spTaskQueue.m0 == NULL) {
+                spTaskQueue.m0 = pendingTask;
+                if (pendingTask->flags & 2) {
+                    spTaskQueue.m4 = pendingTask;
                 }
-                D_800401F0.m8 = n->link;
+                spTaskQueue.m8 = pendingTask->link;
                 goto block_14;
             }
-        } else if (D_800401F0.m0 == NULL && D_800401F0.m4 == NULL) {
-            D_800401F0.m4 = n;
-            D_800401F0.m0 = n;
+        } else if (spTaskQueue.m0 == NULL && spTaskQueue.m4 == NULL) {
+            spTaskQueue.m4 = pendingTask;
+            spTaskQueue.m0 = pendingTask;
 block_13:
-            D_800401F0.m8 = n->link;
+            spTaskQueue.m8 = pendingTask->link;
 block_14:
-            if (D_800401F0.m0 != NULL) {
-                if (D_800401F0.m0->sync->kind == 2) {
+            if (spTaskQueue.m0 != NULL) {
+                if (spTaskQueue.m0->sync->kind == 2) {
                     func_8000DAB0();
                 }
-                D_800401F0.m0->flags = D_800401F0.m0->flags & 0xCF;
-                osSpTaskLoad(D_800401F0.m0->sync);
-                osSpTaskStartGo(D_800401F0.m0->sync);
+                spTaskQueue.m0->flags = spTaskQueue.m0->flags & 0xCF;
+                osSpTaskLoad(spTaskQueue.m0->sync);
+                osSpTaskStartGo(spTaskQueue.m0->sync);
             }
-            if (D_800401F0.m4 != NULL && D_800401F0.m4 != D_800401F0.m0) {
-                if (D_800401F0.m4->sync->p28 == NULL) {
-                    D_800236B4 = D_80000730;
+            if (spTaskQueue.m4 != NULL && spTaskQueue.m4 != spTaskQueue.m0) {
+                if (spTaskQueue.m4->sync->p28 == NULL) {
+                    pfsErrorMsg = gNoRdpBufferErrorText;
                     *(s32 *)NULL = -1;
                 }
             }

@@ -1,24 +1,25 @@
-#include "common.h"
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
+extern u8 gSaveRecords[];
 
-extern u8 D_800E56C0[];
-
-void *func_800CFFD0(s32 arg0) {
-    u8 *p;
-    s32 count;
-    s32 i;
-    count = 0;
-    i = -1;
-    p = D_800E56C0;
-    while (count < 16) {
-        if (p[0x37] == 0) {
+/* Returns the save record holding the wantedIndex-th used slot. Records are 0x38 bytes apart, 16 slots; a slot is used when byte +0x37 is nonzero. Returns NULL if not found. */ void *func_800CFFD0(s32 wantedIndex) {
+    u8 *rec;
+    s32 slot;
+    s32 usedIndex;
+    slot = 0;
+    usedIndex = -1;
+    rec = gSaveRecords;
+    while (slot < 16) {
+        if (rec[0x37] == 0) {
         } else {
-            i++;
-            if (i == arg0) {
-                return p;
+            usedIndex++;
+            if (usedIndex == wantedIndex) {
+                return rec;
             }
         }
-        count++;
-        p += 0x38;
+        slot++;
+        rec += 0x38;
     }
     return NULL;
 }
+

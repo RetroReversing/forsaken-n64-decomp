@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,6 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800C8F74(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 0x13) = 0;
+/* Clears the flag byte at offset 0x13 of obj. The meaning of that byte is not yet known. */ void func_800C8F74(void *obj) {
+    M2C_FIELD(obj, s8 *, 0x13) = 0;
 }
+

@@ -1,16 +1,16 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to osDestroyThread in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800A2630 in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osDestroyThread in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osDestroyThread in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osDestroyThread in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-s32 func_8000E3A4();
-s32 func_8000E530();
-s32 func_8000E550();
+s32 __osDispatchThread();
+s32 __osDisableInt();
+s32 __osRestoreInt();
 s32 __osDequeueThread();
-extern void *D_80028A8C;
-extern void *D_80028A90;
+extern void *gActiveThreadQueue;
+extern void *__osRunningThread;
 
 typedef struct OSThread
 {
@@ -24,41 +24,41 @@ typedef struct OSThread
 /* Removes a thread (the running thread when arg is NULL) from the thread list and the
  * run queue, then restores the interrupt level saved on entry. The running thread is
  * cleared when it is destroyed. */
-void osDestroyThread(void *thread)
+/* Removes a thread (the running thread when thread is NULL) from the active queue and its run queue, then restores the saved interrupt level. Clears the running thread if it was destroyed. */ void osDestroyThread(void *thread)
 {
   s32 savedIntLevel;
-  OSThread *cur;
+  OSThread *target;
   OSThread *prev;
   OSThread *walk;
 
-  cur = thread;
-  savedIntLevel = func_8000E530();
+  target = thread;
+  savedIntLevel = __osDisableInt();
   if (thread == NULL)
   {
-    cur = D_80028A90;
+    target = __osRunningThread;
   }
-  else if (((OSThread *)cur)->state != 1)
+  else if (((OSThread *)target)->state != 1)
   {
-    __osDequeueThread(((OSThread *)cur)->queue, cur);
+    __osDequeueThread(((OSThread *)target)->queue, target);
   }
 
-  if (D_80028A8C == cur)
+  if (gActiveThreadQueue == target)
   {
-    D_80028A8C = ((OSThread *)cur)->next;
+    gActiveThreadQueue = ((OSThread *)target)->next;
     goto done;
   }
   goto walk;
 unlink:
-  prev->next = ((OSThread *)cur)->next;
+  prev->next = ((OSThread *)target)->next;
   goto done;
 walk:
-  prev = D_80028A8C;
+  prev = gActiveThreadQueue;
   walk = prev->next;
   if (walk != NULL)
   {
     do
     {
-      if (walk == cur)
+      if (walk == target)
       {
         goto unlink;
       }
@@ -68,9 +68,10 @@ walk:
     while (walk != NULL);
   }
 done:
-  if (cur == D_80028A90)
+  if (target == __osRunningThread)
   {
-    func_8000E3A4();
+    __osDispatchThread();
   }
-  func_8000E550(savedIntLevel);
+  __osRestoreInt(savedIntLevel);
 }
+

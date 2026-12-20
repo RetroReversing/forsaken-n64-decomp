@@ -1,12 +1,5 @@
-#include "common.h"
-
-/* identical to alSeqpSetVol in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8006BDE0 in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80099880 in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80040FE0 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSeqpSetVol in Armorines Project S. (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSeqpSetVol in All Star Baseball 99 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSeqpSetVol in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 s32 alEvtqPostEvent(s32, void *, s32);
 
 typedef struct {
@@ -15,11 +8,13 @@ typedef struct {
     s16 arg;
 } SeqpVolEvt;
 
-void alSeqpSetVol(s32 arg0, s16 arg1) {
-    SeqpVolEvt ev;
+/* Posts a set-volume event (type 0xA) with the new volume to the sequence player's event queue. */
+void alSeqpSetVol(s32 seqp, s16 vol) {
+    SeqpVolEvt event;
     s32 pad[2];
 
-    ev.arg = arg1;
-    ev.type = 0xA;
-    alEvtqPostEvent(arg0 + 0x48, &ev, 0);
+    event.arg = vol;
+    event.type = 0xA;
+    alEvtqPostEvent(seqp + 0x48, &event, 0);
 }
+

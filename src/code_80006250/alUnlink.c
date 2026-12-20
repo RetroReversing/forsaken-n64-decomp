@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to func_8001D9EC in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alUnlink in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alUnlink in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
@@ -36,16 +36,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void alUnlink(void *arg0) {
-    void **temp_v1_2;
-    void *temp_v1;
+/* Removes a node from a doubly linked list: next (offset 0) and prev (offset 4) are relinked around it. */ void alUnlink(void *node) {
+    void **prev;
+    void *next;
 
-    temp_v1 = M2C_FIELD(arg0, void **, 0);
-    if (temp_v1 != NULL) {
-        M2C_FIELD(temp_v1, void ***, 4) = (void **) M2C_FIELD(arg0, void ***, 4);
+    next = M2C_FIELD(node, void **, 0);
+    if (next != NULL) {
+        M2C_FIELD(next, void ***, 4) = (void **) M2C_FIELD(node, void ***, 4);
     }
-    temp_v1_2 = M2C_FIELD(arg0, void ***, 4);
-    if (temp_v1_2 != NULL) {
-        *temp_v1_2 = M2C_FIELD(arg0, void **, 0);
+    prev = M2C_FIELD(node, void ***, 4);
+    if (prev != NULL) {
+        *prev = M2C_FIELD(node, void **, 0);
     }
 }
+

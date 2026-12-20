@@ -1,5 +1,5 @@
-#include "common_local_source_382252089716.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* identical to func_80059830 in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
 
 
@@ -410,11 +410,11 @@ extern OSTime osThreadProfileReadTimeTh(OSThread*);
 extern u32 func_80066340(void);
 extern s32 D_80000304;
 extern void *D_80000308;
-extern s32 D_80000300;
+extern s32 osTvType;
 extern s32 D_8000030C;
 extern s32 D_80000310;
 extern s32 D_80000314;
-extern u32 D_80000318;
+extern u32 osMemSize;
 extern s32 D_8000031C[];
 extern u64 osClockRate;
 extern OSIntMask D_80079550;
@@ -640,37 +640,48 @@ extern OSPifRam D_800BF2F0;
 extern OSPifRam D_80156BF0;
 extern u8 D_800E81C8;
 
-s32 osPfsDeleteFile(OSPfs* pfs, u16 company_code, u32 game_code, u8* game_name, u8* ext_name) {
-    s32 file_no;
-    int k;
+/* Deletes a file from the controller pak: frees its inode chain page by page * (each bank's inode is re-read, its pages released, then written back), and * clears the file's directory entry. Returns 0 on success, 5 if the file is * not found, 3 if the chain runs past the banks. */ s32 osPfsDeleteFile(OSPfs* pfs, u16 company_code, u32 game_code, u8* game_name, u8* ext_name) {
+    s32 fileNo;
+    int i;
     s32 ret;
     __OSInode inode;
     __OSDir dir;
-    u16 sum = 0;
-    __OSInodeUnit last_page;
-    u8 startpage;
+    u16 pageSum = 0;
+    __OSInodeUnit lastPage;
+    u8 startPage;
     u8 bank;
+
     if (company_code == 0 || game_code == 0) {
         return 5;
     }
     if ((pfs->status & 0x1) == 0) return 5;
     if (__osCheckId(pfs) == 2) return 2;
-    if (pfs->activebank != 0) { pfs->activebank = 0; ret = __osPfsSelectBank(pfs); if (ret != 0) return ret; } (void)0;
-    ret = osPfsFindFile(pfs, company_code, game_code, game_name, ext_name, &file_no); if (ret != 0) return ret;
-    if (file_no == -1) {
+    if (pfs->activebank != 0) {
+        pfs->activebank = 0;
+        ret = __osPfsSelectBank(pfs);
+        if (ret != 0) return ret;
+    }
+    (void)0;
+    ret = osPfsFindFile(pfs, company_code, game_code, game_name, ext_name, &fileNo);
+    if (ret != 0) return ret;
+    if (fileNo == -1) {
         return 5;
     }
-    ret = __osContRamRead(pfs->queue, pfs->channel, pfs->dir_table + file_no, (u8*)&dir); if (ret != 0) return ret;
-    startpage = dir.start_page.inode_t.page;
+    ret = __osContRamRead(pfs->queue, pfs->channel, pfs->dir_table + fileNo, (u8*)&dir);
+    if (ret != 0) return ret;
+    startPage = dir.start_page.inode_t.page;
     for (bank = dir.start_page.inode_t.bank; bank < pfs->banks;) {
-        ret = __osPfsRWInode(pfs, &inode, 0, bank); if (ret != 0) return ret;
-        ret = __osPfsReleasePages(pfs, &inode, startpage, &sum, bank, &last_page, 1); if (ret != 0) return ret;
-        ret = __osPfsRWInode(pfs, &inode, 1, bank); if (ret != 0) return ret;
-        if (last_page.ipage == 1) {
+        ret = __osPfsRWInode(pfs, &inode, 0, bank);
+        if (ret != 0) return ret;
+        ret = __osPfsReleasePages(pfs, &inode, startPage, &pageSum, bank, &lastPage, 1);
+        if (ret != 0) return ret;
+        ret = __osPfsRWInode(pfs, &inode, 1, bank);
+        if (ret != 0) return ret;
+        if (lastPage.ipage == 1) {
             break;
         }
-        bank = last_page.inode_t.bank;
-        startpage = last_page.inode_t.page;
+        bank = lastPage.inode_t.bank;
+        startPage = lastPage.inode_t.page;
     }
     if (bank >= pfs->banks) {
         return 3;
@@ -679,56 +690,16 @@ s32 osPfsDeleteFile(OSPfs* pfs, u16 company_code, u32 game_code, u8* game_name, 
     dir.company_code = 0;
     dir.start_page.ipage = 0;
     dir.data_sum = 0;
-    for (k = 0; k < ((s32)(sizeof(dir.game_name) / sizeof(dir.game_name[0]))); k++)
+    for (i = 0; i < ((s32)(sizeof(dir.game_name) / sizeof(dir.game_name[0]))); i++)
     {
-        dir.game_name[k] = 0;
+        dir.game_name[i] = 0;
     }
-    for (k = 0; k < ((s32)(sizeof(dir.ext_name) / sizeof(dir.ext_name[0]))); k++)
+    for (i = 0; i < ((s32)(sizeof(dir.ext_name) / sizeof(dir.ext_name[0]))); i++)
     {
-        dir.ext_name[k] = 0;
+        dir.ext_name[i] = 0;
     }
     dir.status = 0;
-    ret = __osContRamWrite(pfs->queue, pfs->channel, pfs->dir_table + file_no, (u8*)&dir, 0);
+    ret = __osContRamWrite(pfs->queue, pfs->channel, pfs->dir_table + fileNo, (u8*)&dir, 0);
     return ret;
 }
-s32 __osPfsReleasePages(OSPfs *pfs, __OSInode *inode, u8 start_page, u16 *sum, u8 bank, __OSInodeUnit *last_page, int flag)
-;
-                            
-                           
-            
-               
-            
-                                              
-                               
-                                                                          
-            
-                                                        
-     
-                                                                  
-                 
-     
-                           
-                    
-                                                
-     
-                                                                              
-                               
-                 
-     
-                                                      
-                             
-                                                              
-                                                           
-                                                                                             
-                                             
-                  
-         
-     
-                                                                                     
-                                                            
-     
-                           
-             
- 
-s32 func_80059BFC(OSPfs *pfs, u8 page_no, u16 *sum, u8 bank)
-;
+

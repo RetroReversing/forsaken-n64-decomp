@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to func_8001AFF0 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80010540 in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alAdpcmPull in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -4192,8 +4192,8 @@ typedef struct PVoice_s {
 
 ALParam         *__allocParam(void);
 void            __freeParam(ALParam *param);
-void            _freePVoice(ALSynth *drvr, PVoice *pvoice);
-void            _collectPVoices(ALSynth *drvr);
+void            freePVoice(ALSynth *drvr, PVoice *pvoice);
+void            collectPVoices(ALSynth *drvr);
 
 s32             _timeToSamples(ALSynth *ALSynth, s32 micros);
 ALMicroTime     _samplesToTime(ALSynth *synth, s32 samples);
@@ -7917,176 +7917,147 @@ extern void		osSyncPrintf(const char *fmt, ...);
 
 
 static
-Acmd *_decodeChunk(Acmd *ptr, ALLoadFilter *f, s32 tsam, s32 nbytes, s16 outp, s16 inp, u32 flags);
+Acmd *decodeAdpcmChunk(Acmd *ptr, ALLoadFilter *f, s32 tsam, s32 nbytes, s16 outp, s16 inp, u32 flags);
 
 
 Acmd *alRaw16Pull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p);
 
 s32
 alLoadParam(void *filter, s32 paramID, void *param);
-Acmd *_decodeChunk(Acmd *ptr, ALLoadFilter *f, s32 tsam, s32 nbytes, s16 outp, s16 inp, u32 flags);
+Acmd *decodeAdpcmChunk(Acmd *ptr, ALLoadFilter *f, s32 tsam, s32 nbytes, s16 outp, s16 inp, u32 flags);
 
 
 
-Acmd *alAdpcmPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p)
+/* Decodes ADPCM audio for an ALLoadFilter into the RSP command list, writing * outCount samples at *outOffset. Handles loop restarts (loop.start/end/count), * zero-fills past the end of the sample, and carries the partial frame state * (lastsam, memin, sample) between calls. Returns the new command list pointer. */ Acmd *alAdpcmPull(void *filter, s16 *outOffset, s32 outCount, s32 sampleOffset, Acmd *cmdList)
 {
-    Acmd        *ptr = p;
-    s16         inp;
-    s32         tsam;
-    s32         nframes;
-    s32         nbytes;
-    s32         overFlow;
-    s32         startZero;
-    s32         nOver;
-    s32         nSam;
-    s32         op;
-    s32         nLeft;
-    s32         bEnd;
-    s32         decoded = 0;
-    s32         looped = 0;
+    Acmd        *cmd = cmdList;
+    s16         initSample;
+    s32         decodeSam;
+    s32         frames;
+    s32         frameBytes;
+    s32         overBytes;
+    s32         zeroStart;
+    s32         overSam;
+    s32         sampleCount;
+    s32         loopOut;
+    s32         leftover;
+    s32         bufEnd;
+    s32         didDecode = 0;
+    s32         isLooped = 0;
 
-    ALLoadFilter *f = (ALLoadFilter *)filter;
-
-
+    ALLoadFilter *loadFilter = (ALLoadFilter *)filter;
 
     if (outCount == 0)
-        return ptr;
+        return cmd;
 
-    inp = 0 ;
-    {	Acmd *_a = (Acmd *) ptr++ ;	_a->words.w0 = ((unsigned int) (((unsigned int)( 11  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   f->bookSize  ) & ((0x01 << (  24 )) - 1)) << (  0 ))) ;	_a->words.w1 = (unsigned int)  
-               ((u32)( f->table->waveInfo.adpcmWave.book->book )&0x1FFFFFFF)  ; } ;
+    initSample = 0;
+    {
+        Acmd *a = cmd++;
+        a->words.w0 = (11 << 24) | (loadFilter->bookSize & 0xFFFFFF);
+        a->words.w1 = (u32)(loadFilter->table->waveInfo.adpcmWave.book->book) & 0x1FFFFFFF;
+    }
 
-    looped = (outCount + f->sample > f->loop.end) && (f->loop.count != 0);
-    if (looped)
-        nSam = f->loop.end - f->sample;
+    isLooped = (outCount + loadFilter->sample > loadFilter->loop.end) && (loadFilter->loop.count != 0);
+    if (isLooped)
+        sampleCount = loadFilter->loop.end - loadFilter->sample;
     else
-        nSam = outCount;
+        sampleCount = outCount;
 
-    if (f->lastsam)
-        nLeft = 16  - f->lastsam;
+    if (loadFilter->lastsam)
+        leftover = 16 - loadFilter->lastsam;
     else
-        nLeft = 0;
-    tsam = nSam - nLeft;
-    if (tsam<0) tsam = 0;
+        leftover = 0;
+    decodeSam = sampleCount - leftover;
+    if (decodeSam < 0)
+        decodeSam = 0;
 
-    nframes = (tsam+ 16 -1)>> 4 ;
-    nbytes =  nframes* 9 ;
+    frames = (decodeSam + 16 - 1) >> 4;
+    frameBytes = frames * 9;
 
-    if (looped){
+    if (isLooped) {
+        cmd = decodeAdpcmChunk(cmd, loadFilter, decodeSam, frameBytes, *outOffset, initSample, loadFilter->first);
 
-        ptr = _decodeChunk(ptr, f, tsam, nbytes, *outp, inp, f->first);
-
-         
-
-
-
-        if (f->lastsam)
-            *outp += (f->lastsam<<1);
+        if (loadFilter->lastsam)
+            *outOffset += (loadFilter->lastsam << 1);
         else
-            *outp += (16 <<1);
+            *outOffset += (16 << 1);
 
-         
+        loadFilter->lastsam = loadFilter->loop.start & 0xf;
+        loadFilter->memin = (s32)loadFilter->table->base + 9 * ((s32)(loadFilter->loop.start >> 4) + 1);
+        loadFilter->sample = loadFilter->loop.start;
 
+        bufEnd = *outOffset;
+        while (outCount > sampleCount) {
+            outCount -= sampleCount;
+            loopOut = (bufEnd + ((frames + 1) << (4 + 1))) & ~0x1f;
+            bufEnd += (sampleCount << 1);
 
-        f->lastsam = f->loop.start &0xf;
-        f->memin = (s32) f->table->base + 9  *
-            ((s32) (f->loop.start>> 4 ) + 1);
-        f->sample = f->loop.start;
+            if ((loadFilter->loop.count != -1) && (loadFilter->loop.count != 0))
+                loadFilter->loop.count--;
 
-        bEnd = *outp;
-        while (outCount > nSam){
-
-            outCount -= nSam;
-
-             
-
-
-
-            op = (bEnd + ((nframes+1)<<(4 +1))) & ~0x1f;
-
-             
-
-
-            bEnd += (nSam<<1);
-
-             
-
-
-
-            if ((f->loop.count != -1) && (f->loop.count != 0))
-                f->loop.count--;
-
-             
-
-
-            nSam = (( outCount ) < (  f->loop.end - f->loop.start ) ? ( outCount ) : (  f->loop.end - f->loop.start )) ;
-            tsam = nSam - 16  + f->lastsam;
-            if (tsam<0) tsam = 0;
-            nframes = (tsam+ 16 -1)>> 4 ;
-            nbytes =  nframes* 9 ;
-            ptr = _decodeChunk(ptr, f, tsam, nbytes, op, inp, f->first | 0x02 );
-             
-
-
-            {	Acmd *_a = (Acmd *) ptr++ ;	_a->words.w0 = ((unsigned int) (((unsigned int)( 10  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   op+(f->lastsam<<1)  ) & ((0x01 << (  24 )) - 1)) << (  0 ))) ;	_a->words.w1 = ((unsigned int) (((unsigned int)(   bEnd  ) & ((0x01 << (  16 )) - 1)) << (  16 )))  | ((unsigned int) (((unsigned int)(   nSam<<1  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ;	} ;
-
+            sampleCount = (outCount < (loadFilter->loop.end - loadFilter->loop.start))
+                ? outCount : (loadFilter->loop.end - loadFilter->loop.start);
+            decodeSam = sampleCount - 16 + loadFilter->lastsam;
+            if (decodeSam < 0)
+                decodeSam = 0;
+            frames = (decodeSam + 16 - 1) >> 4;
+            frameBytes = frames * 9;
+            cmd = decodeAdpcmChunk(cmd, loadFilter, decodeSam, frameBytes, loopOut, initSample, loadFilter->first | 0x02);
+            {
+                Acmd *a = cmd++;
+                a->words.w0 = (10 << 24) | ((loopOut + (loadFilter->lastsam << 1)) & 0xFFFFFF);
+                a->words.w1 = ((bufEnd & 0xFFFF) << 16) | ((sampleCount << 1) & 0xFFFF);
+            }
         }
 
-        f->lastsam = (outCount + f->lastsam) & 0xf;
-        f->sample += outCount;
-        f->memin += 9 *nframes;
+        loadFilter->lastsam = (outCount + loadFilter->lastsam) & 0xf;
+        loadFilter->sample += outCount;
+        loadFilter->memin += 9 * frames;
 
-        return ptr;
+        return cmd;
     }
 
-     
+    sampleCount = frames << 4;
 
+    overBytes = loadFilter->memin + frameBytes - ((s32)loadFilter->table->base + loadFilter->table->len);
+    if (overBytes < 0)
+        overBytes = 0;
+    overSam = (overBytes / 9) << 4;
+    if (overSam > sampleCount + leftover)
+        overSam = sampleCount + leftover;
 
+    frameBytes -= overBytes;
 
-    nSam = nframes<< 4 ;
+    if ((overSam - (overSam & 0xf)) < outCount) {
+        didDecode = 1;
+        cmd = decodeAdpcmChunk(cmd, loadFilter, sampleCount - overSam, frameBytes, *outOffset, initSample, loadFilter->first);
 
-     
-
-
-
-    overFlow = f->memin + nbytes - ((s32) f->table->base + f->table->len);
-    if (overFlow < 0)
-        overFlow = 0;
-    nOver = (overFlow/ 9 )<< 4 ;
-    if (nOver > nSam + nLeft)
-        nOver = nSam + nLeft;
-
-    nbytes -= overFlow;
-
-    if ((nOver - (nOver & 0xf))< outCount){
-        decoded = 1;
-        ptr = _decodeChunk(ptr, f, nSam - nOver, nbytes, *outp, inp, f->first);
-
-        if (f->lastsam)
-            *outp += (f->lastsam<<1);
+        if (loadFilter->lastsam)
+            *outOffset += (loadFilter->lastsam << 1);
         else
-            *outp += (16 <<1);
+            *outOffset += (16 << 1);
 
-        f->lastsam = (outCount + f->lastsam) & 0xf;
-        f->sample += outCount;
-        f->memin += 9 *nframes;
+        loadFilter->lastsam = (outCount + loadFilter->lastsam) & 0xf;
+        loadFilter->sample += outCount;
+        loadFilter->memin += 9 * frames;
     } else {
-        f->lastsam = 0;
-        f->memin += 9 *nframes;
+        loadFilter->lastsam = 0;
+        loadFilter->memin += 9 * frames;
     }
 
-     
-
-
-    if (nOver){
-        f->lastsam = 0;
-        if (decoded)
-            startZero = (nLeft + nSam - nOver)<<1;
+    if (overSam) {
+        loadFilter->lastsam = 0;
+        if (didDecode)
+            zeroStart = (leftover + sampleCount - overSam) << 1;
         else
-            startZero = 0;
-        {	Acmd *_a = (Acmd *) ptr++ ;	_a->words.w0 = ((unsigned int) (((unsigned int)( 2  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   startZero + *outp  ) & ((0x01 << (  24 )) - 1)) << (  0 ))) ;	_a->words.w1 = (unsigned int)(  nOver<<1 );	} ;
+            zeroStart = 0;
+        {
+            Acmd *a = cmd++;
+            a->words.w0 = (2 << 24) | ((zeroStart + *outOffset) & 0xFFFFFF);
+            a->words.w1 = (unsigned int)(overSam << 1);
+        }
     }
 
-
-    return ptr;
+    return cmd;
 }
+

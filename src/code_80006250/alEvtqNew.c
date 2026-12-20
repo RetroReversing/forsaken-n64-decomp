@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to alEvtqNew in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alEvtqNew in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alEvtqNew in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
@@ -21,24 +21,25 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK alLink(s32, void *);                 /* extern */
 
-void alEvtqNew(void *arg0, s32 arg1, s32 arg2) {
-    s32 var_s0;
-    s32 var_s2;
+/* Initialises an event queue header, then links each of count 0x1C-byte events from events into it. */ void alEvtqNew(void *evtq, s32 events, s32 count) {
+    s32 event;
+    s32 i;
 /* Inferred frame reservation; original purpose unknown. */
 char __repair_stack_padding[8];
 
-    var_s2 = 0;
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    if (arg2 > 0) {
-        var_s0 = arg1;
+    i = 0;
+    M2C_FIELD(evtq, s32 *, 0x10) = 0;
+    M2C_FIELD(evtq, s32 *, 8) = 0;
+    M2C_FIELD(evtq, s32 *, 0xC) = 0;
+    M2C_FIELD(evtq, s32 *, 0) = 0;
+    M2C_FIELD(evtq, s32 *, 4) = 0;
+    if (count > 0) {
+        event = events;
         do {
-            alLink(var_s0, arg0);
-            var_s2 += 1;
-            var_s0 += 0x1C;
-        } while (var_s2 < arg2);
+            alLink(event, evtq);
+            i += 1;
+            event += 0x1C;
+        } while (i < count);
     }
 }
+

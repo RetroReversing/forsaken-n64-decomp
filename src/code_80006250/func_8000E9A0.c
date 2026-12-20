@@ -1,8 +1,6 @@
-#ifndef DECOMP_MIPS_FCSR_EXCHANGE
-#define DECOMP_MIPS_FCSR_EXCHANGE
-#define __builtin_mips_exchange_fcsr(value) ({ unsigned int __decomp_fcsr_old; unsigned int __decomp_fcsr_new = (value); __asm__ volatile("cfc1 %0,$31\n\tctc1 %1,$31" : "=&r"(__decomp_fcsr_old) : "r"(__decomp_fcsr_new) : "memory"); __decomp_fcsr_old; })
-#endif
-#include "common.h"
-
+#include "decompdecomp_sync_c9f09d993db82169cbdb.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-unsigned int func_8000E9A0(unsigned int value) { return __builtin_mips_exchange_fcsr(value); }
+/* Writes the FPU control/status register and returns its previous value. */ unsigned int func_8000E9A0(unsigned int newCsr) { return __builtin_mips_exchange_fcsr(newCsr); }
+
+

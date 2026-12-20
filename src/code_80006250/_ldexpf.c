@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to func_8001C598 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800101F0 in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _ldexpf in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
@@ -33,12 +33,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f64 _ldexpf(f64 arg0, s32 arg2) {
-    f64 var_fa0;
+/* Scales value by 2^exponent (the libm ldexp, single-precision name) */ f64 _ldexpf(f64 value, s32 exponent) {
+    f64 result;
 
-    var_fa0 = arg0;
-    if (arg2 != 0) {
-        var_fa0 *= (f64) (1 << arg2);
+    result = value;
+    if (exponent != 0) {
+        result *= (f64) (1 << exponent);
     }
-    return var_fa0;
+    return result;
 }
+

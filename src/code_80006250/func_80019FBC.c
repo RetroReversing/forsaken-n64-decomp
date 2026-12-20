@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to func_80023740 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8009CBC0 in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800052BC in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -28,31 +28,32 @@ typedef struct {
     u8 dummy1;
 } __OSContRequesFormat;
 
-extern u32 D_800B5CE0[16];
-extern u8 D_800B5CDC;
+extern u32 contPifRam[16];
+extern u8 __osMaxControllers;
 
-void func_80019FBC(u8 *pattern, OSContStatus *data) {
-    u8 *pifEntry;
-    __OSContRequesFormat resp;
-    int i;
-    u8 bits = 0;
+/* Reads each channel's init/query response from PIF RAM, fills statusOut for every channel that answered, and stores a bitmask of connected channels in connectedMask. */ void func_80019FBC(u8 *connectedMask, OSContStatus *statusOut) {
+    u8 *pifChannel;
+    __OSContRequesFormat response;
+    int channel;
+    u8 mask = 0;
 
     /* Reads each channel's init/query response from the PIF RAM. Fills data[i]
        with type and status for every channel that answered, and stores a bitmask
        of the connected channels in *pattern. */
-    pifEntry = (u8*)&D_800B5CE0;
+    pifChannel = (u8*)&contPifRam;
 
-    for (i = 0; i < D_800B5CDC; i++, pifEntry += sizeof(resp), data++) {
-        resp = *((__OSContRequesFormat*)pifEntry);
-        data->errno = (resp.rxsize & 0xC0) >> 4;
+    for (channel = 0; channel < __osMaxControllers; channel++, pifChannel += sizeof(response), statusOut++) {
+        response = *((__OSContRequesFormat*)pifChannel);
+        statusOut->errno = (response.rxsize & 0xC0) >> 4;
 
-        if (data->errno != 0) {
+        if (statusOut->errno != 0) {
             continue;
         }
 
-        data->type = ((resp.typel << 8) | resp.typeh);
-        data->status = resp.status;
-        bits |= (1 << i);
+        statusOut->type = ((response.typel << 8) | response.typeh);
+        statusOut->status = response.status;
+        mask |= (1 << channel);
     }
-    *pattern = bits;
+    *connectedMask = mask;
 }
+

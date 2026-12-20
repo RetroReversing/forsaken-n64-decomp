@@ -1,27 +1,28 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to func_800A00B0 in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __mapVoice in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __mapVoice in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8004345C in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __mapVoice in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
-void *__mapVoice(u8 *arg0, s8 arg1, s8 arg2, s8 arg3) {
-    void *temp_v1;
+/* Takes a free voice from the player's free list, stores its channel, key and parameter, and appends it to the active voice list; returns it, or NULL when none are free. */ void *__mapVoice(u8 *player, s8 channel, s8 voiceParam, s8 key) {
+    void *voice;
 
-    temp_v1 = *(void **)(arg0 + 0x6C);
-    if (temp_v1 != 0) {
-        *(void **)(arg0 + 0x6C) = *(void **)temp_v1;
-        *(void **)temp_v1 = 0;
-        if (*(void **)(arg0 + 0x64) == 0) {
-            *(void **)(arg0 + 0x64) = temp_v1;
+    voice = *(void **)(player + 0x6C);
+    if (voice != 0) {
+        *(void **)(player + 0x6C) = *(void **)voice;
+        *(void **)voice = 0;
+        if (*(void **)(player + 0x64) == 0) {
+            *(void **)(player + 0x64) = voice;
         } else {
-            **(void ***)(arg0 + 0x68) = temp_v1;
+            **(void ***)(player + 0x68) = voice;
         }
-        *(void **)(arg0 + 0x68) = temp_v1;
-        *(s8 *)((u8 *)temp_v1 + 0x31) = arg3;
-        *(s8 *)((u8 *)temp_v1 + 0x32) = arg1;
-        *(s8 *)((u8 *)temp_v1 + 0x33) = arg2;
-        *(void **)((u8 *)temp_v1 + 0x14) = temp_v1;
+        *(void **)(player + 0x68) = voice;
+        *(s8 *)((u8 *)voice + 0x31) = key;
+        *(s8 *)((u8 *)voice + 0x32) = channel;
+        *(s8 *)((u8 *)voice + 0x33) = voiceParam;
+        *(void **)((u8 *)voice + 0x14) = voice;
     }
-    return temp_v1;
+    return voice;
 }
+

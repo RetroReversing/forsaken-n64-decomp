@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to func_80020770 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osCreateMesgQueue in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osCreateMesgQueue in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -29,11 +29,12 @@ typedef s32 M2C_UNK32;
 
 extern M2C_UNK D_80028A80;
 
-void osCreateMesgQueue(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_80028A80;
-    M2C_FIELD(arg0, M2C_UNK **, 4) = &D_80028A80;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x10) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x14) = arg1;
+/* Initialises an empty message queue mq that holds msgCount messages stored in msgBuf. */ void osCreateMesgQueue(void *mq, s32 msgBuf, s32 msgCount) {
+    M2C_FIELD(mq, M2C_UNK **, 0) = &D_80028A80;
+    M2C_FIELD(mq, M2C_UNK **, 4) = &D_80028A80;
+    M2C_FIELD(mq, s32 *, 8) = 0;
+    M2C_FIELD(mq, s32 *, 0xC) = 0;
+    M2C_FIELD(mq, s32 *, 0x10) = msgCount;
+    M2C_FIELD(mq, s32 *, 0x14) = msgBuf;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to func_8001D948 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80012190 in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSaveParam in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -18,4 +18,5 @@
 /* identical to alSaveParam in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSaveParam in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSaveParam in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-int alSaveParam(int *a, int b, int c) { switch (b) { case 1: a[0] = c; break; case 6: a[5] = c; break; } return 0; }
+/* Stores value in the params array slot for paramType 1 (index 0) or 6 (index 5); other types are ignored. */ int alSaveParam(int *params, int paramType, int value) { switch (paramType) { case 1: params[0] = value; break; case 6: params[5] = value; break; } return 0; }
+

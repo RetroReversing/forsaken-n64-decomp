@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to osPiStartDma in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osPiStartDma in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8000BC20 in Donald Duck Goin' Qu (local match library) (matched), with its names changed by decompdecomp */
@@ -10,34 +10,35 @@
 /* identical to osPiStartDma in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osPiStartDma in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osPiStartDma in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-s32 func_8001F7F0();
+s32 osPiGetCommandQueuePtr();
 s32 osSendMesg();
 s32 osJamMesg();
-extern s32 D_80029C50;
+extern s32 piInitialized;
 
 /* Fills in a PI DMA request message (type, priority, device and DRAM addresses, size, handle) and
  * queues it on the PI command queue: a jam for high-priority requests (priority 1), a send
  * otherwise. Direction 0 is a read from the cartridge, anything else a write. Returns -1 when the
  * PI manager is not initialised. */
-s32 osPiStartDma(u8 *mb, s32 priority, s32 direction, s32 devAddr, s32 dramAddr, s32 size, s32 handle) {
-    s16 v;
+/* Fills in a PI DMA request message and queues it on the PI command queue: a jam for priority 1, a send otherwise. Returns -1 when the PI manager is not initialised. */ s32 osPiStartDma(u8 *mesg, s32 priority, s32 direction, s32 devAddr, s32 dramAddr, s32 size, s32 handle) {
+    s16 msgType;
 
-    if (D_80029C50 == 0) {
+    if (piInitialized == 0) {
         return -1;
     }
-    v = 0xC;
+    msgType = 0xC;
     if (direction == 0) {
-        v = 0xB;
+        msgType = 0xB;
     }
-    *(s16 *)mb = v;
-    *(s8 *)(mb + 2) = priority;
-    *(s32 *)(mb + 4) = handle;
-    *(s32 *)(mb + 8) = dramAddr;
-    *(s32 *)(mb + 0xC) = devAddr;
-    *(s32 *)(mb + 0x10) = size;
-    *(s32 *)(mb + 0x14) = 0;
+    *(s16 *)mesg = msgType;
+    *(s8 *)(mesg + 2) = priority;
+    *(s32 *)(mesg + 4) = handle;
+    *(s32 *)(mesg + 8) = dramAddr;
+    *(s32 *)(mesg + 0xC) = devAddr;
+    *(s32 *)(mesg + 0x10) = size;
+    *(s32 *)(mesg + 0x14) = 0;
     if (priority != 1) {
-        return osSendMesg(func_8001F7F0(dramAddr), mb, 0);
+        return osSendMesg(osPiGetCommandQueuePtr(dramAddr), mesg, 0);
     }
-    return osJamMesg(func_8001F7F0(dramAddr), mb, 0);
+    return osJamMesg(osPiGetCommandQueuePtr(dramAddr), mesg, 0);
 }
+

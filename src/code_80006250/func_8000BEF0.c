@@ -1,33 +1,34 @@
-#include "common.h"
-
-extern s16 D_80028910;
-extern s8 D_8008ED60;
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
+extern s16 voiceRecords;
+extern s8 voiceSlotMap;
 extern s32 D_8008ED70;
 
-void func_8000BEF0(void) {
-    s32 i;
-    s8 v;
-    s8 *p;
-    s8 *base;
-    s16 *q;
+/* Resets the 16 voice slots: marks every slot in voiceSlotMap as free (0x11), clears the short field of each voice record and zeroes the counter after them. */ void func_8000BEF0(void) {
+    s32 n;
+    s8 freeMark;
+    s8 *slot;
+    s8 *slotMap;
+    s16 *rec;
 
-    v = 0x11;
-    base = &D_8008ED60;
-    i = 0xF;
-    p = base;
-    p += 0xF;
+    freeMark = 0x11;
+    slotMap = &voiceSlotMap;
+    n = 0xF;
+    slot = slotMap;
+    slot += 0xF;
     do {
-        *p = v;
-        i -= 1;
-        p -= 1;
-    } while (i >= 0);
-    i = 0xF;
-    q = (s16 *)&D_80028910;
-    q = (s16 *)((s8 *)q + 0xF0);
+        *slot = freeMark;
+        n -= 1;
+        slot -= 1;
+    } while (n >= 0);
+    n = 0xF;
+    rec = (s16 *)&voiceRecords;
+    rec = (s16 *)((s8 *)rec + 0xF0);
     do {
-        q[6] = 0;
-        i -= 1;
-        q = (s16 *)((s8 *)q - 0x10);
-    } while (i >= 0);
+        rec[6] = 0;
+        n -= 1;
+        rec = (s16 *)((s8 *)rec - 0x10);
+    } while (n >= 0);
     D_8008ED70 = 0;
 }
+

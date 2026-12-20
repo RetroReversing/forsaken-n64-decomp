@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to __osContAddressCrc in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800A8070 in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osContAddressCrc in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
@@ -10,18 +10,19 @@
 /* identical to __osContAddressCrc in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osContAddressCrc in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osContAddressCrc in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
-u8 __osContAddressCrc(u16 addr)
+/* Computes the 5-bit CRC of an 11-bit controller pak address, feeding bits MSB first with polynomial 0x15. */ u8 __osContAddressCrc(u16 address)
 {
-    u8 temp = 0;
-    u8 temp2;
-    int i;
+    u8 crc = 0;
+    u8 feedback;
+    int bit;
 
-    for (i = 0; i < 16; i++) {
-        temp2 = (temp & 0x10) ? 0x15 : 0;
-        temp <<= 1;
-        temp |= (u8)((addr & 0x400) ? 1 : 0);
-        addr <<= 1;
-        temp ^= temp2;
+    for (bit = 0; bit < 16; bit++) {
+        feedback = (crc & 0x10) ? 0x15 : 0;
+        crc <<= 1;
+        crc |= (u8)((address & 0x400) ? 1 : 0);
+        address <<= 1;
+        crc ^= feedback;
     }
-    return temp & 0x1f;
+    return crc & 0x1f;
 }
+

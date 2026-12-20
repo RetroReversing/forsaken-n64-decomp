@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to strchr in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to strchr in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to strchr in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
@@ -11,19 +11,20 @@
 /* identical to strchr in BASSMASTERS2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to strchr in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 /* Returns a pointer to the first occurrence of ch in the NUL-terminated str, or NULL. */
-u8 *strchr(u8 *str, s32 ch) {
-    u8 *p = str;
-    u8 v = *p;
-    u8 c = ch;
+/* Returns a pointer to the first occurrence of ch in the NUL-terminated str, or NULL. */ u8 *strchr(u8 *str, s32 ch) {
+    u8 *cursor = str;
+    u8 cur = *cursor;
+    u8 target = ch;
 
-    if (v != c) {
+    if (cur != target) {
         do {
-            if (v == 0) {
+            if (cur == 0) {
                 return NULL;
             }
-            p++;
-            v = *p;
-        } while (v != c);
+            cursor++;
+            cur = *cursor;
+        } while (cur != target);
     }
-    return p;
+    return cursor;
 }
+

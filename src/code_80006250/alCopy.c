@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to func_8001DAB0 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80011050 in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alCopy in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
@@ -20,4 +20,5 @@
 /* identical to alCopy in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alCopy in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alCopy in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-void alCopy(unsigned char *arg0, unsigned char *arg1, int arg2) { int i; for (i = 0; i < arg2; i++) { *arg1++ = *arg0++; } }
+/* Copies count bytes from src to dst, one byte at a time. */ void alCopy(unsigned char *src, unsigned char *dst, int count) { int i; for (i = 0; i < count; i++) { *dst++ = *src++; } }
+

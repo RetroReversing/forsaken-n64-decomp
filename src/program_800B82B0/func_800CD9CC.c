@@ -1,22 +1,22 @@
-#include "common_local_source_382252089896.h"
-
-extern f32 D_800400D8[];
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
+extern f32 gSortKeys[];
 extern s16 D_8004010E;
 extern s16 D_80040178;
 
-void func_800CD9CC(u8 *arg0) {
+/* Exchange-sorts the index list order so that gSortKeys[] values come out in descending order. */ void func_800CD9CC(u8 *order) {
     s32 i;
     s32 j;
-    u8 a;
-    u8 b;
+    u8 indexA;
+    u8 indexB;
 
     for (i = 0; i < D_8004010E + D_80040178; i++) {
         for (j = i + 1; j <= D_8004010E + D_80040178; j++) {
-            a = arg0[i];
-            b = arg0[j];
-            if (D_800400D8[a] < D_800400D8[b]) {
-                arg0[i] = b;
-                arg0[j] = a;
+            indexA = order[i];
+            indexB = order[j];
+            if (gSortKeys[indexA] < gSortKeys[indexB]) {
+                order[i] = indexB;
+                order[j] = indexA;
             }
         }
     }

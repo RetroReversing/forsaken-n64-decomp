@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to func_8001E820 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osVirtualToPhysical in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osVirtualToPhysical in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
@@ -24,19 +24,20 @@
 /* identical to osVirtualToPhysical in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osVirtualToPhysical in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osVirtualToPhysical in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-s32 func_8000F3C0(s32);
+s32 __osProbeTLB(s32);
 
 /* Converts a virtual address to physical. KSEG0 and KSEG1 (0x80000000-0xBFFFFFFF) are
  * unmapped and just lose their top bits; anything else goes through the TLB lookup. */
-s32 osVirtualToPhysical(s32 vaddr)
+/* Translates a virtual address to physical: KSEG0/KSEG1 just drop the top bits, other addresses go through the TLB probe. */ s32 osVirtualToPhysical(s32 vaddr)
 {
   if ((u32) (vaddr - 0x80000000) > 0x1FFFFFFFU)
   {
     if ((u32) (vaddr + 0x60000000) > 0x1FFFFFFFU)
     {
-      return func_8000F3C0(vaddr);
+      return __osProbeTLB(vaddr);
     }
     return vaddr & 0x1FFFFFFF;
   }
   return vaddr & 0x1FFFFFFF;
 }
+

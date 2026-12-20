@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to func_800206B4 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to memcpy in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to memcpy in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
@@ -21,23 +21,24 @@
 /* identical to memcpy in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to memcpy in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 /* Copies n bytes from src to dst, one byte at a time. Returns dst. */
-u8 *memcpy(u8 *dst, u8 *src, s32 n) {
-    s32 remaining;
-    u8 *s;
-    u8 *d;
-    u8 byte;
+/* Copies n bytes from src to dst, one byte at a time. Returns dst. */ u8 *memcpy(u8 *dst, u8 *src, s32 n) {
+    s32 count;
+    u8 *srcPtr;
+    u8 *dstPtr;
+    u8 value;
 
-    s = src;
-    remaining = n;
-    d = dst;
-    if (remaining != 0) {
+    srcPtr = src;
+    count = n;
+    dstPtr = dst;
+    if (count != 0) {
         do {
-            byte = *s;
-            s += 1;
-            remaining -= 1;
-            *d = byte;
-            d += 1;
-        } while (remaining != 0);
+            value = *srcPtr;
+            srcPtr += 1;
+            count -= 1;
+            *dstPtr = value;
+            dstPtr += 1;
+        } while (count != 0);
     }
     return dst;
 }
+

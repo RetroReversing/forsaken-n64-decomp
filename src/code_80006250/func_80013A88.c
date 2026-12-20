@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,8 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80013A88(void *arg0, void *arg1) {
-    M2C_FIELD(arg1, s32 *, 0) = (s32) M2C_FIELD(arg0, s32 *, 8);
-    M2C_FIELD(arg1, u16 *, 0xC) = (u16) M2C_FIELD(arg0, u16 *, 0x1A);
-    M2C_FIELD(arg1, s32 *, 4) = (s32) M2C_FIELD(arg0, s32 *, 0xC);
+/* Copies three parameter fields from src to dst. The field offsets are used as recorded; their meanings are not yet known. */
+void func_80013A88(void *src, void *dst) {
+    M2C_FIELD(dst, s32 *, 0) = (s32) M2C_FIELD(src, s32 *, 8);
+    M2C_FIELD(dst, u16 *, 0xC) = (u16) M2C_FIELD(src, u16 *, 0x1A);
+    M2C_FIELD(dst, s32 *, 4) = (s32) M2C_FIELD(src, s32 *, 0xC);
 }
+

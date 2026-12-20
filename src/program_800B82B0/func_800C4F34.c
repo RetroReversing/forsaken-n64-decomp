@@ -1,6 +1,7 @@
-#include "common.h"
-
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
+/* Removes a block from the doubly linked memory block list (gMemBlockList holds the first and last block) and clears its
+   list-owner field at 0x14. */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -18,25 +19,25 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_800E5380;
+extern M2C_UNK gMemBlockList;
 
-void func_800C4F34(void *arg0) {
-    void **temp_v1;
-    void *temp_v1_2;
+void func_800C4F34(void *block) {
+    void **prev;
+    void *next;
 
-    temp_v1 = M2C_FIELD(arg0, void ***, 4);
-    if (temp_v1 != NULL) {
-        *temp_v1 = M2C_FIELD(arg0, M2C_UNK **, 0);
+    prev = M2C_FIELD(block, void ***, 4);
+    if (prev != NULL) {
+        *prev = M2C_FIELD(block, M2C_UNK **, 0);
     }
-    temp_v1_2 = M2C_FIELD(arg0, M2C_UNK **, 0);
-    if (temp_v1_2 != NULL) {
-        M2C_FIELD(temp_v1_2, void ***, 4) = (void **) M2C_FIELD(arg0, void ***, 4);
+    next = M2C_FIELD(block, M2C_UNK **, 0);
+    if (next != NULL) {
+        M2C_FIELD(next, void ***, 4) = (void **) M2C_FIELD(block, void ***, 4);
     }
-    if (arg0 == M2C_FIELD(&D_800E5380, M2C_UNK **, 0)) {
-        M2C_FIELD(&D_800E5380, M2C_UNK **, 0) = (void *) M2C_FIELD(arg0, M2C_UNK **, 0);
+    if (block == M2C_FIELD(&gMemBlockList, M2C_UNK **, 0)) {
+        M2C_FIELD(&gMemBlockList, M2C_UNK **, 0) = (void *) M2C_FIELD(block, M2C_UNK **, 0);
     }
-    if (arg0 == M2C_FIELD(&D_800E5380, M2C_UNK **, 4)) {
-        M2C_FIELD(&D_800E5380, M2C_UNK **, 4) = (void *) M2C_FIELD(arg0, M2C_UNK **, 0);
+    if (block == M2C_FIELD(&gMemBlockList, M2C_UNK **, 4)) {
+        M2C_FIELD(&gMemBlockList, M2C_UNK **, 4) = (void *) M2C_FIELD(block, M2C_UNK **, 0);
     }
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
+    M2C_FIELD(block, s32 *, 0x14) = 0;
 }

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to _removeEvents in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _removeEvents in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _removeEvents in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
@@ -19,29 +19,30 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8000E570(s32);                             /* extern */
+s32 osSetIntMask(s32);                             /* extern */
 M2C_UNK alLink(void *, void *);              /* extern */
 M2C_UNK alUnlink(void *);                      /* extern */
 
-void _removeEvents(void *arg0, s32 arg1) {
-    s32 temp_s4;
-    void *temp_s1;
-    void *var_s0;
+/* Removes every event with the given id from the queue's list while interrupts are masked, then relinks each one into the queue. */ void _removeEvents(void *queue, s32 eventId) {
+    s32 savedIntMask;
+    void *nextEvent;
+    void *event;
 
-    temp_s4 = func_8000E570(1);
-    var_s0 = M2C_FIELD(arg0, void **, 8);
-    if (var_s0 != NULL) {
+    savedIntMask = osSetIntMask(1);
+    event = M2C_FIELD(queue, void **, 8);
+    if (event != NULL) {
         do {
-            temp_s1 = M2C_FIELD(var_s0, void **, 0);
-            if (M2C_FIELD(var_s0, s32 *, 0x10) == arg1) {
-                if (temp_s1 != NULL) {
-                    M2C_FIELD(temp_s1, s32 *, 8) = (s32) (M2C_FIELD(temp_s1, s32 *, 8) + M2C_FIELD(var_s0, s32 *, 8));
+            nextEvent = M2C_FIELD(event, void **, 0);
+            if (M2C_FIELD(event, s32 *, 0x10) == eventId) {
+                if (nextEvent != NULL) {
+                    M2C_FIELD(nextEvent, s32 *, 8) = (s32) (M2C_FIELD(nextEvent, s32 *, 8) + M2C_FIELD(event, s32 *, 8));
                 }
-                alUnlink(var_s0);
-                alLink(var_s0, arg0);
+                alUnlink(event);
+                alLink(event, queue);
             }
-            var_s0 = temp_s1;
-        } while (var_s0 != NULL);
+            event = nextEvent;
+        } while (event != NULL);
     }
-    func_8000E570(temp_s4);
+    osSetIntMask(savedIntMask);
 }
+

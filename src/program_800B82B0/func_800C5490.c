@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to func_8003A51C in SNOWBOARD KIDS2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006CA28 in MACE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8037EA68 in SUPER MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -32,6 +32,7 @@
 /* identical to func_8038A018 in Turok 2: Seeds of Ev (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003A650_program_80000400 in Madden NFL 2001 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_08000AC0_72C310 in Mystical Ninja Starring Goemon (local match library) (matched), with its names changed by decompdecomp */
-void func_800C5490(void)
+/* Does nothing. Used as a placeholder callback where no action is needed. */ void func_800C5490(void)
 {
 }
+

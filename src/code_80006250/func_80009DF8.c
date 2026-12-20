@@ -1,50 +1,54 @@
-#include "common.h"
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
+s32 romReadWord(s32);
+s32 piReadWord(s32 *, s32 *);
+extern s32 gChunkSizeErrorMsg[];
+extern s32 *pfsErrorMsg;
 
-s32 func_8000A0E4(s32);
-s32 func_8001F5B0(s32 *, s32 *);
-extern s32 D_80000F20[];
-extern s32 *D_800236B4;
-
-s32 func_80009DF8(s32 arg0, s32 *arg1_in) {
-    s32 *arg1;
+/* Copies one RNC chunk from srcAddr to dstIn and returns its size: the packed length at offset 8
+ * plus the 0x12-byte header, rounded up to a multiple of 8. Uncached ROM sources (0xA0000000-0xBFFFFFFF)
+ * are read through the PI; anything else is copied word by word. */
+s32 func_80009DF8(s32 srcAddr, s32 *dstIn) {
+    s32 *dst;
     s32 *src;
     s32 i;
-    s32 n;
+    s32 size;
 
-    src = (s32 *)arg0;
-    arg1 = arg1_in;
-    n = func_8000A0E4((s32)src + 8) + 0x12;
-    if (n & 7) {
+    src = (s32 *)srcAddr;
+    dst = dstIn;
+    size = romReadWord((s32)src + 8) + 0x12;
+    if (size & 7) {
         do {
-            n++;
-        } while (n & 7);
+            size++;
+        } while (size & 7);
     }
-    if (!(n < 0x4001)) {
-        D_800236B4 = D_80000F20;
+    if (!(size < 0x4001)) {
+        pfsErrorMsg = gChunkSizeErrorMsg;
         *(s32 *)0 = -1;
     }
-    if ((u32)((s32)arg0 + 0x60000000) <= 0x1FFFFFFFU) {
+    if ((u32)((s32)srcAddr + 0x60000000) <= 0x1FFFFFFFU) {
         i = 0;
         for (;;) {
-            s32 cnt = n < 0 ? n + 3 : n;
+            s32 cnt = size < 0 ? size + 3 : size;
             if (!(i < (cnt >> 2))) {
                 break;
             }
-            func_8001F5B0(src++, arg1++);
+            piReadWord(src++, dst++);
             i++;
         }
     } else {
         i = 0;
         for (;;) {
-            s32 cnt = n < 0 ? n + 3 : n;
+            s32 cnt = size < 0 ? size + 3 : size;
             if (!(i < (cnt >> 2))) {
                 break;
             }
-            *arg1 = *src;
+            *dst = *src;
             src++;
-            arg1++;
+            dst++;
             i++;
         }
     }
-    return n;
+    return size;
 }
+

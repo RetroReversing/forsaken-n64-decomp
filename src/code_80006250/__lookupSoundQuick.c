@@ -1,18 +1,16 @@
-#include "common.h"
-
-/* identical to func_800A01B8 in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __lookupSoundQuick in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __lookupSoundQuick in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
-/* adapted from similar verified C in func_800319F4 in PENNY RACERS (matched), with its names changed by decompdecomp */
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 extern char D_80001600[];
-extern char D_80001604[];
-extern void func_80011B50();
-inline static char *inline_fn(char *arg0, s32 arg1)
+extern char gSeqPlayerFileName[];
+extern void alAssert();
+inline static char *inline_fn(char *base, s32 index)
 {
-  return arg0 + (arg1 * 4);
+  return base + (index * 4);
 }
 
-void *__lookupSoundQuick(char *arg0, unsigned char arg1, unsigned char arg2, unsigned char arg3)
+/* Finds the sound in a bank's program slot whose key map covers the given key and velocity.
+ * Sounds are listed in a sorted table, so this binary-searches it; returns NULL if none match. */
+void *__lookupSoundQuick(char *bank, unsigned char key, unsigned char velocity, unsigned char program)
 {
   char *entry;
   char *tbl;
@@ -23,18 +21,18 @@ void *__lookupSoundQuick(char *arg0, unsigned char arg1, unsigned char arg2, uns
   s32 mid;
   u32 k1;
   u32 k2;
-  entry = (*((char **) (arg0 + 0x60))) + (arg3 * 16);
-  tbl = *((char **) ((*((char **) (arg0 + 0x60))) + (arg3 * 16)));
+  entry = (*((char **) (bank + 0x60))) + (program * 16);
+  tbl = *((char **) ((*((char **) (bank + 0x60))) + (program * 16)));
   hi = *((s16 *) (tbl + 0xE));
   lo = 1;
   if (tbl == NULL)
   {
-    func_80011B50(D_80001600, D_80001604, 886, (*((char **) (arg0 + 0x60))) + (arg3 * 16));
+    alAssert(D_80001600, gSeqPlayerFileName, 886, (*((char **) (bank + 0x60))) + (program * 16));
   }
   if (hi > 0)
   {
-    k1 = arg1 & 0xFF;
-    k2 = arg2 & 0xFF;
+    k1 = key & 0xFF;
+    k2 = velocity & 0xFF;
     do
     {
       mid = (lo + hi) / 2;

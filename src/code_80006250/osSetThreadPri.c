@@ -1,54 +1,50 @@
-#include "common.h"
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
+typedef struct OSThread
+{
+  u8 pad00[4];
+  s32 priority;
+  void *queue;
+  struct OSThread *next;
+  u16 state;
+} OSThread;
 
-/* identical to func_80021130 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osSetThreadPri in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osSetThreadPri in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osSetThreadPri in TARZAN (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8000D4D0 in Donald Duck Goin' Qu (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osSetThreadPri in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80043470 in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osSetThreadPri in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osSetThreadPri in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osSetThreadPri in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osSetThreadPri in TWINE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osSetThreadPri in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
-/* adapted from similar verified C in osSetThreadPri in V-RALLY-PAL (matched), with its names changed by decompdecomp */
-s32 func_8000E244();
+s32 __osEnqueueAndYield();
 s32 __osEnqueueThread();
-s32 func_8000E530();
-s32 func_8000E550();
+s32 __osDisableInt();
+s32 __osRestoreInt();
 s32 __osDequeueThread();
-extern void *D_80028A88;
-extern void *D_80028A90;
-static inline s32 *inline_fn(int arg0)
-{
-  return (s32 *) (((char *) D_80028A88) + arg0);
-}
+extern void *__osRunQueue;
+extern void *__osRunningThread;
 
-void osSetThreadPri(void *arg0, s32 arg1)
+/* Sets a thread's priority (the running thread when thread is NULL). A ready thread is
+ * requeued at the new priority, and the running thread yields if a higher-priority thread
+ * is now queued. Interrupts stay masked for the whole update. */
+void osSetThreadPri(void *thread, s32 priority)
 {
-  int new_var;
-  s32 temp_s2;
-  arg0 = arg0;
-  temp_s2 = func_8000E530();
-  if (arg0 == NULL)
+  s32 savedIntLevel;
+  s32 priorityChanged;
+
+  thread = thread;
+  savedIntLevel = __osDisableInt();
+  if (thread == NULL)
   {
-    arg0 = D_80028A90;
+    thread = __osRunningThread;
   }
-  if ((*((s32 *) (((char *) arg0) + 4))) != arg1)
+  if (((OSThread *)thread)->priority != priority)
   {
-    new_var = arg0 != D_80028A90;
-    *((s32 *) (((char *) arg0) + 4)) = arg1;
-    if (new_var && ((*((u16 *) (((char *) arg0) + 0x10))) != 1))
+    priorityChanged = thread != __osRunningThread;
+    ((OSThread *)thread)->priority = priority;
+    if (priorityChanged && (((OSThread *)thread)->state != 1))
     {
-      __osDequeueThread(*((s32 *) (((char *) arg0) + 8)), arg0);
-      __osEnqueueThread(*((s32 *) (((char *) arg0) + 8)), arg0);
+      __osDequeueThread(((OSThread *)thread)->queue, thread);
+      __osEnqueueThread(((OSThread *)thread)->queue, thread);
     }
-    if ((*((s32 *) (((char *) D_80028A90) + 4))) < (*inline_fn(4)))
+    if (((OSThread *)__osRunningThread)->priority < *(s32 *)((char *)__osRunQueue + 4))
     {
-      *((s16 *) (((char *) D_80028A90) + 0x10)) = 2;
-      func_8000E244(&D_80028A88);
+      ((OSThread *)__osRunningThread)->state = 2;
+      __osEnqueueAndYield(&__osRunQueue);
     }
   }
-  func_8000E550(temp_s2);
+  __osRestoreInt(savedIntLevel);
 }

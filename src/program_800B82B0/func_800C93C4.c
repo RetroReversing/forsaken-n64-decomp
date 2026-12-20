@@ -1,16 +1,17 @@
-#include "common_local_source_382252089853.h"
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
+extern u16 gSceneStateFlags;
+extern s16 gSceneTransitionTimer;
 
-extern u16 D_800E5450;
-extern s16 D_800E5458;
-
-void func_800C93C4(void) {
-    s16 cur = D_800E5458;
-    u16 ucur = D_800E5458;
-    if (cur != 0) {
-        s16 n = (s16)(ucur - 1);
-        D_800E5458 = n;
-        if (n <= 0) {
-            D_800E5450 &= 0xFFE7;
+/* Counts down the scene transition timer; when it reaches zero, clears the transition bits (0x18) in gSceneStateFlags. */ void func_800C93C4(void) {
+    s16 timer = gSceneTransitionTimer;
+    u16 unsignedTimer = gSceneTransitionTimer;
+    if (timer != 0) {
+        s16 next = (s16)(unsignedTimer - 1);
+        gSceneTransitionTimer = next;
+        if (next <= 0) {
+            gSceneStateFlags &= 0xFFE7;
         }
     }
 }
+

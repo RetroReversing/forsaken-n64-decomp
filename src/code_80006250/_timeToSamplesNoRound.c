@@ -1,19 +1,19 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to func_8001E044 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _timeToSamplesNoRound in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _timeToSamplesNoRound in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to timeToSamplesNoRound in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
+/* identical to timeToSamplesNoRound in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80006E84 in Donald Duck Goin' Qu (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _timeToSamplesNoRound in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
+/* identical to timeToSamplesNoRound in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003F9F4 in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80069744 in Command&Conquer (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _timeToSamplesNoRound in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _timeToSamplesNoRound in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _timeToSamplesNoRound in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _timeToSamplesNoRound in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _timeToSamplesNoRound in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to timeToSamplesNoRound in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
+/* identical to timeToSamplesNoRound in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
+/* identical to timeToSamplesNoRound in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to timeToSamplesNoRound in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
+/* identical to timeToSamplesNoRound in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800451B4 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _timeToSamplesNoRound in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
+/* identical to timeToSamplesNoRound in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -31,6 +31,7 @@ typedef s32 M2C_UNK32;
 extern f64 D_800016F0;
 extern f64 D_800016F8;
 
-s32 _timeToSamplesNoRound(void *arg0, s32 arg1) {
-    return (s32) (f32) (((f64) ((f32) arg1 * (f32) M2C_FIELD(arg0, s32 *, 0x44)) / D_800016F0) + D_800016F8);
+/* Converts a time in microseconds to samples: usec * obj->rate(+0x44) / 1e6, plus a 0.5 offset that is added in double precision before the float cast. */ s32 _timeToSamplesNoRound(void *obj, s32 usec) {
+    return (s32) (f32) (((f64) ((f32) usec * (f32) M2C_FIELD(obj, s32 *, 0x44)) / D_800016F0) + D_800016F8);
 }
+

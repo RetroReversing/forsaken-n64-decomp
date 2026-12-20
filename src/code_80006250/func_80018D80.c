@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,8 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80018C40(M2C_UNK);                     /* extern */
+M2C_UNK __osSpSetStatus(M2C_UNK);                     /* extern */
 
-void func_80018D80(void) {
-    func_80018C40(0x400);
+/* Writes the SP status word with 0x400 set, via __osSpSetStatus; the caller sets bit 0x10 in its flag byte first. */ void func_80018D80(void) {
+    __osSpSetStatus(0x400);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,6 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80013A64(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xC);
+/* Returns the sequence track's current time (field at 0x0C), used when posting the next sequence event. */ s32 func_80013A64(void *track) {
+    return M2C_FIELD(track, s32 *, 0xC);
 }
+

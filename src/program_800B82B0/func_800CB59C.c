@@ -1,49 +1,49 @@
-#include "common.h"
-
-extern s16 D_80022094;
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
+extern s16 gPhase;
 extern u16 D_8004010E;
-extern u16 D_80040150[];
+extern u16 gSceneStepTable[];
 extern u16 D_80040178;
-extern s32 D_800DC668[];
-extern s32 D_800DD108[];
-extern s16 D_8017630C;
-extern s16 D_8017630E;
-extern u16 D_80176310;
-extern u8 D_80176312;
-extern u8 D_80176313;
-extern u8 D_80176314;
-extern u8 D_80176315;
+extern s32 gSelectNamePtrTable[];
+extern s32 gPlayerLabelTable[];
+extern s16 gPlayerSelectIndex;
+extern s16 gPlayerSelectChoice;
+extern u16 gPlayerSelectNumber;
+extern u8 gPlayerSelectFeedbackActive;
+extern u8 gPlayerSelectFeedbackFrame;
+extern u8 gPlayerSelectDoneFlag;
+extern u8 gPlayerSelectLocked;
 int sprintf();
 
-void func_800CB59C(void) {
-    s32 temp_v1;
+/* Resets the player-select screen state, rebuilds the per-language "PLAYER n" label strings and points the name slots at the currently selected name. */ void func_800CB59C(void) {
+    s32 selectNamePtr;
 
-    D_8017630C = 0;
-    if (D_80022094 == 1 || D_80022094 == 3) {
+    gPlayerSelectIndex = 0;
+    if (gPhase == 1 || gPhase == 3) {
         D_80040178 = 0;
         D_8004010E = 0;
-        D_80176310 = 1;
+        gPlayerSelectNumber = 1;
     } else {
-        D_80176310 = D_80040178 + D_8004010E + 1;
+        gPlayerSelectNumber = D_80040178 + D_8004010E + 1;
     }
-    D_80040150[3] = 1;
-    D_80040150[2] = 1;
-    D_80040150[1] = 1;
-    D_80040150[0] = 1;
-    D_80176313 = 0;
-    D_80176312 = 0;
-    D_8017630E = D_80040150[D_8017630C];
-    sprintf(D_800DD108[0], "PLAYER 1");
-    sprintf(D_800DD108[1], "JOUEUR 1");
-    sprintf(D_800DD108[2], "SPIELER 1");
-    sprintf(D_800DD108[3], "JUGADOR 1");
-    sprintf(D_800DD108[4], "GIOCATORE 1");
-    D_80176314 = 0;
-    temp_v1 = D_800DC668[D_8017630E];
-    D_80176315 = 0;
-    D_800DD108[13] = temp_v1;
-    D_800DD108[12] = temp_v1;
-    D_800DD108[11] = temp_v1;
-    D_800DD108[10] = temp_v1;
-    D_800DD108[9] = temp_v1;
+    gSceneStepTable[3] = 1;
+    gSceneStepTable[2] = 1;
+    gSceneStepTable[1] = 1;
+    gSceneStepTable[0] = 1;
+    gPlayerSelectFeedbackFrame = 0;
+    gPlayerSelectFeedbackActive = 0;
+    gPlayerSelectChoice = gSceneStepTable[gPlayerSelectIndex];
+    sprintf(gPlayerLabelTable[0], "PLAYER 1");
+    sprintf(gPlayerLabelTable[1], "JOUEUR 1");
+    sprintf(gPlayerLabelTable[2], "SPIELER 1");
+    sprintf(gPlayerLabelTable[3], "JUGADOR 1");
+    sprintf(gPlayerLabelTable[4], "GIOCATORE 1");
+    gPlayerSelectDoneFlag = 0;
+    selectNamePtr = gSelectNamePtrTable[gPlayerSelectChoice];
+    gPlayerSelectLocked = 0;
+    gPlayerLabelTable[13] = selectNamePtr;
+    gPlayerLabelTable[12] = selectNamePtr;
+    gPlayerLabelTable[11] = selectNamePtr;
+    gPlayerLabelTable[10] = selectNamePtr;
+    gPlayerLabelTable[9] = selectNamePtr;
 }

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to func_8001AEF0 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alAuxBusNew in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alAuxBusNew in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
@@ -31,13 +31,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80016E20();
+s32 alSaveInit();
 extern s32 alAuxBusPull;
-extern s32 func_800160BC;
+extern s32 synAppendWord;
 
-void alAuxBusNew(void *arg0, s32 arg1, s32 arg2) {
-    func_80016E20(arg0, &alAuxBusPull, &func_800160BC, 6);
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
-    M2C_FIELD(arg0, s32 *, 0x18) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x1C) = arg1;
+/* Initialises an aux sound bus and stores its id and output id. */ void alAuxBusNew(void *bus, s32 id, s32 outId) {
+    alSaveInit(bus, &alAuxBusPull, &synAppendWord, 6);
+    M2C_FIELD(bus, s32 *, 0x14) = 0;
+    M2C_FIELD(bus, s32 *, 0x18) = outId;
+    M2C_FIELD(bus, s32 *, 0x1C) = id;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to __osViSwapContext in NFL Quarterback Club (matched), with its names changed by decompdecomp */
 /* identical to func_80087F60 in NIGHTMARE CREATURES (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007DF80 in CARMAGEDDON64 (local match library) (matched), with its names changed by decompdecomp */
@@ -419,11 +419,11 @@ extern OSTime osThreadProfileReadTimeTh(OSThread*);
 extern u32 func_80066340(void);
 extern s32 D_80000304;
 extern void *D_80000308;
-extern s32 D_80000300;
+extern s32 osTvType;
 extern s32 D_8000030C;
 extern s32 D_80000310;
 extern s32 D_80000314;
-extern u32 D_80000318;
+extern u32 osMemSize;
 extern s32 D_8000031C[];
 extern u64 osClockRate;
 extern OSIntMask D_80079550;
@@ -544,63 +544,65 @@ typedef struct
                __OSViScale y;
 } __OSViContext;
 void __osViSwapContext(void);
-extern __OSViContext *D_80028DE0;
-extern __OSViContext *D_80028DE4;
+extern __OSViContext *__osViNext;
+extern __OSViContext *__osViCurr;
 extern u32 __additional_scanline;
 __OSViContext *func_80066480(void);
 void func_80062290(void);
 extern OSDevMgr D_80079990;
 #ident "$Revision: 1.17 $"
-void __osViSwapContext(void) {
-    register OSViMode* vm;
-    register __OSViContext* vc;
+/* Makes the next queued VI context current: reprograms the VI registers * from the new context's mode and field settings, then swaps the * current/next context pointers. */ void __osViSwapContext(void) {
+    register OSViMode* mode;
+    register __OSViContext* ctx;
     u32 origin;
     u32 hStart;
     u32 nomValue;
     u32 field;
+
     field = 0;
-    vc = D_80028DE4;
-    vm = vc->modep;
+    ctx = __osViCurr;
+    mode = ctx->modep;
     field = (*(vu32*)((u32)((0x04400000 + 0x10))|0xA0000000)) & 1;
-    origin = osVirtualToPhysical(vc->framep) + (vm->fldRegs[field].origin);
-    if (vc->D_800B8284 & 0x02) {
-        vc->x.scale |= (vm->comRegs.xScale & ~0xfff);
+    origin = osVirtualToPhysical(ctx->framep) + (mode->fldRegs[field].origin);
+    if (ctx->D_800B8284 & 0x02) {
+        ctx->x.scale |= (mode->comRegs.xScale & ~0xfff);
     } else {
-        vc->x.scale = vm->comRegs.xScale;
+        ctx->x.scale = mode->comRegs.xScale;
     }
-    if (vc->D_800B8284 & 0x04) {
-        nomValue = vm->fldRegs[field].yScale & 0xfff;
-        vc->y.scale = vc->y.factor * nomValue;
-        vc->y.scale |= vm->fldRegs[field].yScale & ~0xfff;
+    if (ctx->D_800B8284 & 0x04) {
+        nomValue = mode->fldRegs[field].yScale & 0xfff;
+        ctx->y.scale = ctx->y.factor * nomValue;
+        ctx->y.scale |= mode->fldRegs[field].yScale & ~0xfff;
     } else {
-        vc->y.scale = vm->fldRegs[field].yScale;
+        ctx->y.scale = mode->fldRegs[field].yScale;
     }
-    hStart = vm->comRegs.hStart;
-    if (vc->D_800B8284 & 0x20) {
+    hStart = mode->comRegs.hStart;
+    if (ctx->D_800B8284 & 0x20) {
         hStart = 0;
     }
-    if (vc->D_800B8284 & 0x40) {
-        vc->y.scale = 0;
-        origin = osVirtualToPhysical(vc->framep);
+    if (ctx->D_800B8284 & 0x40) {
+        ctx->y.scale = 0;
+        origin = osVirtualToPhysical(ctx->framep);
     }
-    if (vc->D_800B8284 & 0x80) {
-        vc->y.scale = (vc->y.offset << 0x10) & (0x3ff << 0x10);
-        origin = osVirtualToPhysical(vc->framep);
+    if (ctx->D_800B8284 & 0x80) {
+        ctx->y.scale = (ctx->y.offset << 0x10) & (0x3ff << 0x10);
+        origin = osVirtualToPhysical(ctx->framep);
     }
     (*(vu32*)((u32)((0x04400000 + 0x04))|0xA0000000)=(u32)(origin));
-    (*(vu32*)((u32)((0x04400000 + 0x08))|0xA0000000)=(u32)(vm->comRegs.width));
-    (*(vu32*)((u32)((0x04400000 + 0x14))|0xA0000000)=(u32)(vm->comRegs.burst));
-    (*(vu32*)((u32)((0x04400000 + 0x18))|0xA0000000)=(u32)(vm->comRegs.vSync));
-    (*(vu32*)((u32)((0x04400000 + 0x1C))|0xA0000000)=(u32)(vm->comRegs.hSync));
-    (*(vu32*)((u32)((0x04400000 + 0x20))|0xA0000000)=(u32)(vm->comRegs.leap));
+    (*(vu32*)((u32)((0x04400000 + 0x08))|0xA0000000)=(u32)(mode->comRegs.width));
+    (*(vu32*)((u32)((0x04400000 + 0x14))|0xA0000000)=(u32)(mode->comRegs.burst));
+    (*(vu32*)((u32)((0x04400000 + 0x18))|0xA0000000)=(u32)(mode->comRegs.vSync));
+    (*(vu32*)((u32)((0x04400000 + 0x1C))|0xA0000000)=(u32)(mode->comRegs.hSync));
+    (*(vu32*)((u32)((0x04400000 + 0x20))|0xA0000000)=(u32)(mode->comRegs.leap));
     (*(vu32*)((u32)((0x04400000 + 0x24))|0xA0000000)=(u32)(hStart));
-    (*(vu32*)((u32)((0x04400000 + 0x28))|0xA0000000)=(u32)(vm->fldRegs[field].vStart));
-    (*(vu32*)((u32)((0x04400000 + 0x2C))|0xA0000000)=(u32)(vm->fldRegs[field].vBurst));
-    (*(vu32*)((u32)((0x04400000 + 0x0C))|0xA0000000)=(u32)(vm->fldRegs[field].vIntr));
-    (*(vu32*)((u32)((0x04400000 + 0x30))|0xA0000000)=(u32)(vc->x.scale));
-    (*(vu32*)((u32)((0x04400000 + 0x34))|0xA0000000)=(u32)(vc->y.scale));
-    (*(vu32*)((u32)((0x04400000 + 0x00))|0xA0000000)=(u32)(vc->control));
-    D_80028DE4 = D_80028DE0;
-    D_80028DE0 = vc;
-    *D_80028DE4 = *D_80028DE0;
+    (*(vu32*)((u32)((0x04400000 + 0x28))|0xA0000000)=(u32)(mode->fldRegs[field].vStart));
+    (*(vu32*)((u32)((0x04400000 + 0x2C))|0xA0000000)=(u32)(mode->fldRegs[field].vBurst));
+    (*(vu32*)((u32)((0x04400000 + 0x0C))|0xA0000000)=(u32)(mode->fldRegs[field].vIntr));
+    (*(vu32*)((u32)((0x04400000 + 0x30))|0xA0000000)=(u32)(ctx->x.scale));
+    (*(vu32*)((u32)((0x04400000 + 0x34))|0xA0000000)=(u32)(ctx->y.scale));
+    (*(vu32*)((u32)((0x04400000 + 0x00))|0xA0000000)=(u32)(ctx->control));
+    __osViCurr = __osViNext;
+    __osViNext = ctx;
+    *__osViCurr = *__osViNext;
 }
+

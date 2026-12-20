@@ -1,37 +1,41 @@
-#include "common_local_source_382252089401.h"
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
+extern s32 gFramebuffer;
 
-extern s32 D_800236B0;
+/* Blits a glyph bitmap into the 320-pixel-wide 16-bit framebuffer with its top-left corner at
+ * (x, y). Each byte holds two 4-bit pixels; a nonzero nibble paints that pixel near-white
+ * (0xFFFE). width is in pixels and height in rows. */
+void func_800096BC(u8 *bitmap, s32 x, s32 y, s32 width, s32 height)
+{
+    s32 row;
+    s32 col;
+    s32 rowCount;
+    u8 *src;
+    u16 *rowDst;
 
-void func_800096BC(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    s32 i;
-    s32 j;
-    s32 n;
-    u8 *p;
-    u16 *q;
-
-    p = arg0;
-    i = 0;
-    q = (u16 *)(D_800236B0 + (((arg2 * 0x140) + arg1) * 2));
-    n = arg4;
-    do { if (n > 0) {
+    src = bitmap;
+    row = 0;
+    rowDst = (u16 *)(gFramebuffer + (((y * 0x140) + x) * 2));
+    rowCount = height;
+    do { if (rowCount > 0) {
         do {
-            j = 0;
-            if (arg3 > 0) {
-                u16 *r = q;
+            col = 0;
+            if (width > 0) {
+                u16 *pix = rowDst;
                 do {
-                    if (*p & 0xF0) {
-                        r[0] = 0xFFFE;
+                    if (*src & 0xF0) {
+                        pix[0] = 0xFFFE;
                     }
-                    if (*p & 0xF) {
-                        r[1] = 0xFFFE;
+                    if (*src & 0xF) {
+                        pix[1] = 0xFFFE;
                     }
-                    p += 1;
-                    j += 2;
-                    r += 2;
-                } while (j < arg3);
+                    src += 1;
+                    col += 2;
+                    pix += 2;
+                } while (col < width);
             }
-            i += 1;
-            q = (u16 *)((u8 *)q + 0x280);
-        } while (i < n);
+            row += 1;
+            rowDst = (u16 *)((u8 *)rowDst + 0x280);
+        } while (row < rowCount);
     } } while (0);
 }

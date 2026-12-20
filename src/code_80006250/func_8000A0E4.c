@@ -1,28 +1,28 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 s32 osGetTime(void);
-void func_8001F5B0(s32, s32 *);
+void piReadWord(s32, s32 *);
 extern char D_80000F58[];
-extern char *D_800236B4;
+extern char *pfsErrorMsg;
 
-s32 func_8000A0E4(s32 arg0) {
-    s32 sp10;
-    s32 sp14;
+/* Reads a 32-bit word from ROM. Cart addresses are read through the PI until two consecutive reads agree; addresses outside the cart window are read directly. Unaligned addresses are an error. */ s32 func_8000A0E4(s32 romAddr) {
+    s32 value;
+    s32 check;
 
-    do { sp14 = 1; sp10 = 0; } while (0);
-    if (arg0 & 3) {
+    do { check = 1; value = 0; } while (0);
+    if (romAddr & 3) {
 do {
-        D_800236B4 = D_80000F58;
+        pfsErrorMsg = D_80000F58;
         *(s32 *)0 = -1;
 } while (0);
 }
-    if ((u32)(arg0 + 0x60000000) <= 0x1FFFFFFFU) {
-        while (sp10 != sp14) {
-            func_8001F5B0(arg0, &sp10);
+    if ((u32)(romAddr + 0x60000000) <= 0x1FFFFFFFU) {
+        while (value != check) {
+            piReadWord(romAddr, &value);
             osGetTime();
-            func_8001F5B0(arg0, &sp14);
+            piReadWord(romAddr, &check);
         }
-        return sp10;
+        return value;
     }
-    return *(s32 *)arg0;
+    return *(s32 *)romAddr;
 }

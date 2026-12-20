@@ -1,6 +1,5 @@
-#include "common.h"
-
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -18,10 +17,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800C8F18(void *arg0) {
-    f32 temp_fv0;
+/* Squares the float at offset 0xC of the object and sets the dirty flag at offset 0x13. */
+void func_800C8F18(void *obj) {
+    f32 value;
 
-    temp_fv0 = M2C_FIELD(arg0, f32 *, 0xC);
-    M2C_FIELD(arg0, s8 *, 0x13) = 1;
-    M2C_FIELD(arg0, f32 *, 0xC) = (f32) (temp_fv0 * temp_fv0);
+    value = M2C_FIELD(obj, f32 *, 0xC);
+    M2C_FIELD(obj, s8 *, 0x13) = 1;
+    M2C_FIELD(obj, f32 *, 0xC) = (f32) (value * value);
 }
+

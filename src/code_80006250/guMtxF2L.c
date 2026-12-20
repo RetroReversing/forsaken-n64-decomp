@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to guMtxF2L in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guMtxF2L in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guMtxF2L in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
@@ -3421,21 +3421,21 @@ extern float	__libm_qnan_f;
 void guMtxL2F(float mf[4][4], Mtx *m);
 void guMtxIdentF(float mf[4][4]);
 void guMtxIdent(Mtx *m);
-void guMtxF2L(float mf[4][4], Mtx *m)
+/* Converts a float 4x4 matrix to the N64 fixed-point Mtx layout: integer halves fill the first 16 words, fractional halves the second 16. */ void guMtxF2L(float src[4][4], Mtx *mtx)
 {
-	int	i, j;
-	int	e1,e2;
-	int	*ai,*af;
+    int i, j;
+    int fixedEven, fixedOdd;
+    int *intWords, *fracWords;
 
+    intWords = (int *) &mtx->m[0][0];
+    fracWords = (int *) &mtx->m[2][0];
 
-	ai=(int *) &m->m[0][0];
-	af=(int *) &m->m[2][0];
-
-	for (i=0; i<4; i++)
-	for (j=0; j<2; j++) {
-		e1= (long)(( mf[i][j*2] ) * (float)0x00010000) ;
-		e2= (long)(( mf[i][j*2+1] ) * (float)0x00010000) ;
-		*(ai++) = ( e1 & 0xffff0000 ) | ((e2 >> 16)&0xffff);
-		*(af++) = ((e1 << 16) & 0xffff0000) | (e2 & 0xffff);
-	}
+    for (i = 0; i < 4; i++)
+    for (j = 0; j < 2; j++) {
+        fixedEven = (long)((src[i][j * 2]) * (float) 0x00010000);
+        fixedOdd = (long)((src[i][j * 2 + 1]) * (float) 0x00010000);
+        *(intWords++) = (fixedEven & 0xffff0000) | ((fixedOdd >> 16) & 0xffff);
+        *(fracWords++) = ((fixedEven << 16) & 0xffff0000) | (fixedOdd & 0xffff);
+    }
 }
+

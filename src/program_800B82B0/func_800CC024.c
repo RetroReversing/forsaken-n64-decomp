@@ -1,15 +1,16 @@
-#include "common.h"
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
+s16 menuNextEnabledEntry(s16);
+extern s16 gPhaseIndex;
 
-s16 func_800CBFC8(s16);
-extern s16 D_80022098;
-
-void func_800CC024(s32 arg0) {
-    s32 n = arg0;
-    D_80022098 = 0;
-    n -= 1;
-    if (arg0 != 0) {
+/* Resets gPhaseIndex to 0, then advances it steps times through the enabled menu entries. */ void func_800CC024(s32 steps) {
+    s32 remaining = steps;
+    gPhaseIndex = 0;
+    remaining -= 1;
+    if (steps != 0) {
         do {
-            D_80022098 = func_800CBFC8(D_80022098);
-        } while (n-- != 0);
+            gPhaseIndex = menuNextEnabledEntry(gPhaseIndex);
+        } while (remaining-- != 0);
     }
 }
+

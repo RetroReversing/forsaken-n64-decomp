@@ -1,31 +1,32 @@
-#include "common_local_source_382252089390.h"
-
-s32 func_800085B0(s32);
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
+s32 checkStackSlot(s32);
 s32 sprintf(char *, char *, ...);
-extern char D_80000918[];
-extern s32 D_80023688[];
-extern char *D_800236B4;
+extern char gStacksErrorFmt[];
+extern s32 sStackNames[];
+extern char *pfsErrorMsg;
 
-void func_800086B8(s32 arg0) {
-    char buf[256];
-    s32 i;
-    s32 r;
+/* Checks one thread stack slot, or all ten when which is 8; on corruption records an error message and faults the CPU. */ void func_800086B8(s32 which) {
+    char message[256];
+    s32 slot;
+    s32 result;
 
-    if (arg0 == 8) {
-        for (i = 0; i < 0xA; i++) {
-            r = func_800085B0(i);
-            if (r != 0) {
-                sprintf(buf, D_80000918, D_80023688[i], r);
-                D_800236B4 = buf;
+    if (which == 8) {
+        for (slot = 0; slot < 0xA; slot++) {
+            result = checkStackSlot(slot);
+            if (result != 0) {
+                sprintf(message, gStacksErrorFmt, sStackNames[slot], result);
+                pfsErrorMsg = message;
                 *(s32 *)0 = -1;
             }
         }
         return;
     }
-    r = func_800085B0(arg0);
-    if (r != 0) {
-        sprintf(buf, D_80000918, D_80023688[arg0], r);
-        D_800236B4 = buf;
+    result = checkStackSlot(which);
+    if (result != 0) {
+        sprintf(message, gStacksErrorFmt, sStackNames[which], result);
+        pfsErrorMsg = message;
         *(s32 *)0 = -1;
     }
 }
+

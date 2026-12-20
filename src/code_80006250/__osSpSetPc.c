@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to func_800284B0 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80006348 in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800A07E0 in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
@@ -31,14 +31,15 @@
 /* identical to __osSpSetPc in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osSpSetPc in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 /* Sets the RSP program counter (SP_PC) to pc, but only while the RSP is halted (SP_STATUS bit 0); returns -1 otherwise. */
-s32 __osSpSetPc(s32 pc) {
-    s32 ret;
+/* Sets the RSP program counter (SP_PC) to pc, but only while the RSP is halted (SP_STATUS bit 0); returns -1 otherwise. */ /* Sets the RSP program counter (SP_PC) to pc, but only while the RSP is halted (SP_STATUS bit 0); returns -1 otherwise. */ s32 __osSpSetPc(s32 pc) {
+    s32 result;
 
     if (*(vu32 *)0xA4040010 & 1) {
         *(vs32 *)0xA4080000 = pc;
-        ret = 0;
+        result = 0;
     } else {
-        ret = -1;
+        result = -1;
     }
-    return ret;
+    return result;
 }
+

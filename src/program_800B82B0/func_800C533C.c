@@ -1,18 +1,19 @@
-#include "common.h"
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
+extern u8 gSlotCountdownEnabled;
+extern u16 gSlotCountdown;
+extern u16 slotFrameCount;
 
-extern u8 D_800220AC;
-extern u16 D_80040158;
-extern u16 D_8004015A;
-
-void func_800C533C(void) {
-    if (D_800220AC != 0) {
-        u16 a = D_8004015A;
-        u16 b = D_80040158;
-        int temp;
-        temp = a - 1;
-        D_8004015A = temp;
-        D_80040158 = b + 1;
+/* Per-tick step: when the flag gSlotCountdownEnabled is set, steps slotFrameCount back and advances gSlotCountdown; otherwise just advances slotFrameCount. */ void func_800C533C(void) {
+    if (gSlotCountdownEnabled != 0) {
+        u16 counter = slotFrameCount;
+        u16 countdown = gSlotCountdown;
+        int nextCounter;
+        nextCounter = counter - 1;
+        slotFrameCount = nextCounter;
+        gSlotCountdown = countdown + 1;
         return;
     }
-    D_8004015A += 1;
+    slotFrameCount += 1;
 }
+

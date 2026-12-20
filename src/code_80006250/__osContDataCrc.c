@@ -1,33 +1,24 @@
-#include "common.h"
-
-/* identical to __osContDataCrc in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800A80B8 in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osContDataCrc in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osContDataCrc in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800A3DC8 in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osContDataCrc in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osContDataCrc in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osContDataCrc in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osContDataCrc in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
-/* Partial candidate from function #273520 in project #72; rechecked locally. */
-s32 __osContDataCrc(u8 *p)
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
+/* CRC-8 (polynomial 0x85) over the 32 data bytes of a controller pak block, plus one zero trailer byte. Used to check pak data. */
+s32 __osContDataCrc(u8 *data)
 {
-  u8 ret = 0;
-  s32 i, j;
-  u8 mask;
-  for (i = 0; i < 33; i++)
+  u8 crc = 0;
+  s32 byteIdx, bit;
+  u8 feedback;
+  for (byteIdx = 0; byteIdx < 33; byteIdx++)
   {
-    for (j = 7; j >= 0; j--)
+    for (bit = 7; bit >= 0; bit--)
     {
-      mask = (ret & 0x80) ? 0x85 : 0;
-      ret <<= 1;
-      if (i != 32)
+      feedback = (crc & 0x80) ? 0x85 : 0;
+      crc <<= 1;
+      if (byteIdx != 32)
       {
-        ret |= (*p >> j) & 1;
+        crc |= (*data >> bit) & 1;
       }
-      ret ^= mask;
+      crc ^= feedback;
     }
-    p++;
+    data++;
   }
-  return ret & 0xFF;
+  return crc & 0xFF;
 }

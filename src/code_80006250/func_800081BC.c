@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* machine draft (m2c) for sn-n64-272-0004 -G0 -mips3 -O2 -mgas -meb -mhard-float, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -21,16 +21,16 @@ extern f32 m2c_fbits;
 void alLink(void *, void **); /* matched callee */
 void alUnlink(void *); /* matched callee */
 s32 osRecvMesg(void *, void *, s32); /* matched callee */
-extern s32 D_80023404;
-extern u32 D_80023408;
-extern M2C_UNK D_80046730;
+extern s32 sPendingDmaCount;
+extern u32 audioFrameCounter;
+extern M2C_UNK audioMsgQueue;
 
 typedef struct {
     char pad0[0x4];
     void *m4;
     void *m8;
 } Rec_func_800081BC_D_8007B990;
-extern Rec_func_800081BC_D_8007B990 D_8007B990;
+extern Rec_func_800081BC_D_8007B990 audioNodeList;
 typedef struct {
     void *m0;
     s32 m4;
@@ -38,42 +38,43 @@ typedef struct {
     s32 mC;
 } Rec_func_800081BC_var_s0_2;
 
-void func_800081BC(void) {
-    M2C_UNK sp10;
-    s32 var_s0;
-    void **temp_s1;
-    void **var_s0_2;
+/* Drains pending DMA completion messages, then moves nodes idle for more than two audio frames from the active list to the free list. */ void func_800081BC(void) {
+    M2C_UNK msg;
+    s32 i;
+    void **next;
+    void **node;
 
-    var_s0 = 0;
-    if (D_80023404 > 0) {
+    i = 0;
+    if (sPendingDmaCount > 0) {
         do {
-            osRecvMesg(&D_80046730, &sp10, 0);
-            var_s0 += 1;
-        } while (var_s0 < D_80023404);
+            osRecvMesg(&audioMsgQueue, &msg, 0);
+            i += 1;
+        } while (i < sPendingDmaCount);
     }
-    var_s0_2 = D_8007B990.m4;
-    if (var_s0_2 != NULL) {
+    node = audioNodeList.m4;
+    if (node != NULL) {
         do {
-            temp_s1 = (((Rec_func_800081BC_var_s0_2 *) var_s0_2)->m0);
-            if ((u32) ((((Rec_func_800081BC_var_s0_2 *) var_s0_2)->mC) + 2) < (u32) D_80023408) {
-                if (D_8007B990.m4 == var_s0_2) {
-                    D_8007B990.m4 = temp_s1;
+            next = (((Rec_func_800081BC_var_s0_2 *) node)->m0);
+            if ((u32) ((((Rec_func_800081BC_var_s0_2 *) node)->mC) + 2) < (u32) audioFrameCounter) {
+                if (audioNodeList.m4 == node) {
+                    audioNodeList.m4 = next;
                 }
-                alUnlink(var_s0_2);
-                if (D_8007B990.m8 == NULL) {
-                    D_8007B990.m8 = var_s0_2;
-                    (((Rec_func_800081BC_var_s0_2 *) var_s0_2)->m0) = NULL;
-                    (((Rec_func_800081BC_var_s0_2 *) var_s0_2)->m4) = 0;
+                alUnlink(node);
+                if (audioNodeList.m8 == NULL) {
+                    audioNodeList.m8 = node;
+                    (((Rec_func_800081BC_var_s0_2 *) node)->m0) = NULL;
+                    (((Rec_func_800081BC_var_s0_2 *) node)->m4) = 0;
                     goto block_13;
                 }
-                alLink(var_s0_2, D_8007B990.m8);
-                var_s0_2 = temp_s1;
+                alLink(node, audioNodeList.m8);
+                node = next;
             } else {
 block_13:
-                var_s0_2 = temp_s1;
+                node = next;
             }
-        } while (var_s0_2 != NULL);
+        } while (node != NULL);
     }
-    D_80023404 = 0;
-    D_80023408 += 1;
+    sPendingDmaCount = 0;
+    audioFrameCounter += 1;
 }
+

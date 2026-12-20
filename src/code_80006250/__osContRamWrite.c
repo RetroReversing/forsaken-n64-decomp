@@ -1,5 +1,5 @@
-#include "common_local_source_382252089702.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* identical to func_800631D0 in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
 
 
@@ -410,11 +410,11 @@ extern OSTime osThreadProfileReadTimeTh(OSThread*);
 extern u32 func_80066340(void);
 extern s32 D_80000304;
 extern void *D_80000308;
-extern s32 D_80000300;
+extern s32 osTvType;
 extern s32 D_8000030C;
 extern s32 D_80000310;
 extern s32 D_80000314;
-extern u32 D_80000318;
+extern u32 osMemSize;
 extern s32 D_8000031C[];
 extern u64 osClockRate;
 extern OSIntMask D_80079550;
@@ -631,54 +631,55 @@ void func_80064950(u8* pattern, OSContStatus* data);
 u8 func_80062D50(u16 addr);
 u8 __osContDataCrc(u8 *data);
 s32 __osPfsGetStatus(OSMesgQueue *queue, int channel);
-extern u8 D_800B5D20;
+extern u8 contRamReadPending;
 extern OSTimer __osEepromTimer;
 extern OSMesg D_8014E850;
 extern OSMesgQueue D_80157038;
 extern OSPifRam __osEepPifRam;
 extern OSPifRam D_800BF2F0;
-extern OSPifRam D_800B5D30;
+extern OSPifRam contRamReadCmds;
 extern u8 D_800E81C8;
 extern s32 __osEepromRead16K;
 extern u8 __osPfsInodeCacheBank;
-void func_80019BA4(void);
-void func_80019C10(void);
+void __osSiGetAccess(void);
+void siReleaseAccess(void);
 int func_80062BA0(void);
 void func_80062C60(void);
 
 extern s32 __osPfsLastChannel;
 static void __osPackRamWriteData(int channel, u16 address, u8 *D_800B2920);
-s32 __osContRamWrite(OSMesgQueue* mq, int channel, u16 address, u8* D_800B2920, int force) {
+/* Writes one 32-byte block of controller pak RAM at `address` (`force` lets * the write through the protected low pages 0-6). Sends the write command and * then checks the returned CRC, retrying up to three times when it does not * match. Returns 0 on success, 1 on a device error, or the status error. */ s32 __osContRamWrite(OSMesgQueue* mq, int channel, u16 address, u8* buf, int force) {
     s32 ret = 0;
     s32 i;
-    u8* ptr = (u8*)&D_800B5D30;
-    __OSContRamReadFormat ramreadformat;
+    u8* ptr = (u8*)&contRamReadCmds;
+    __OSContRamReadFormat readFormat;
     s32 retry = 2;
     u8 crc;
+
     if ((force != 1) && (address < 7) && (address != 0)) {
         return 0;
     }
-    func_80019BA4();
-    D_800B5D20 = 3;
-    __osPackRamWriteData(channel, address, D_800B2920);
-    ret = __osSiRawStartDma(1, &D_800B5D30);
+    __osSiGetAccess();
+    contRamReadPending = 3;
+    __osPackRamWriteData(channel, address, buf);
+    ret = __osSiRawStartDma(1, &contRamReadCmds);
     osRecvMesg(mq, 0, 1);
     do {
-        ret = __osSiRawStartDma(0, &D_800B5D30);
+        ret = __osSiRawStartDma(0, &contRamReadCmds);
         osRecvMesg(mq, 0, 1);
-        ptr = (u8*)&D_800B5D30;
+        ptr = (u8*)&contRamReadCmds;
         if (channel != 0) {
             for (i = 0; i < channel; i++) {
                 ptr++;
             }
         }
-        ramreadformat = *((__OSContRamReadFormat*)(ptr));
-        ret = (((ramreadformat).rxsize & 0xC0) >> 4);
+        readFormat = *((__OSContRamReadFormat*)(ptr));
+        ret = (((readFormat).rxsize & 0xC0) >> 4);
         if (ret == 0) {
-            if (__osContDataCrc(D_800B2920) != ramreadformat.datacrc) {
+            if (__osContDataCrc(buf) != readFormat.datacrc) {
                 ret = __osPfsGetStatus(mq, channel);
                 if (ret != 0) {
-                    func_80019C10();
+                    siReleaseAccess();
                     return ret;
                 }
                 ret = 0x4;
@@ -687,7 +688,7 @@ s32 __osContRamWrite(OSMesgQueue* mq, int channel, u16 address, u8* D_800B2920, 
             ret = 1;
         }
     } while ((ret == 0x4) && retry-- >= 0);
-    func_80019C10();
+    siReleaseAccess();
     return ret;
 }
-static void __osPackRamWriteData(int channel, u16 address, u8 *D_800B2920) ;
+

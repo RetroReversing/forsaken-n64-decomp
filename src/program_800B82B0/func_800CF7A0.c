@@ -1,35 +1,36 @@
-#include "common_local_source_382252089923.h"
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
+s32 pfsRequest(s32, void *, s32, s32, s32, s32, s32, s32, s32);
+void pakSelectStorageDataSet(void);
+extern u8 gPakFallbackDataSet[];
+extern u8 gStorageDataSet[];
+extern u8 gDefaultMenuRecord[];
+extern u16 gSceneStateFlags;
+extern void *gActiveDataPtr;
+extern u8 gPakRequestBuf[];
+extern void *gCurrentDataSet;
 
-s32 func_8000BDE4(s32, void *, s32, s32, s32, s32, s32, s32, s32);
-void func_800CF8DC(void);
-extern u8 D_800E3EF8[];
-extern u8 D_800E4000[];
-extern u8 D_800E430C[];
-extern u16 D_800E5450;
-extern void *D_800E5460;
-extern u8 D_800E5650[];
-extern void *D_80176334;
+/* Queries the controller pak after a pak request: error statuses fall back to gPakFallbackDataSet, a successful status keeps the storage data set, and a zero status calls pakSelectStorageDataSet. */ void func_800CF7A0(void) {
+    s32 status;
 
-void func_800CF7A0(void) {
-    s32 temp_v0;
-
-    temp_v0 = func_8000BDE4(0x14, D_800E5650, 0, 0, 0, 0, 0, 0, 0);
-    if ((u32)(temp_v0 - 3) < 2U) goto a;
-    if (temp_v0 == 6) goto a;
-    if (temp_v0 != 0xA) goto b;
+    status = pfsRequest(0x14, gPakRequestBuf, 0, 0, 0, 0, 0, 0, 0);
+    if ((u32)(status - 3) < 2U) goto a;
+    if (status == 6) goto a;
+    if (status != 0xA) goto b;
 a:
-    D_800E5460 = D_800E3EF8;
-    D_800E5450 |= 0xA;
+    gActiveDataPtr = gPakFallbackDataSet;
+    gSceneStateFlags |= 0xA;
     return;
 b:
-    if (temp_v0 != 0) {
-        if (D_80176334 == D_800E4000) {
-            D_800E5460 = D_80176334;
+    if (status != 0) {
+        if (gCurrentDataSet == gStorageDataSet) {
+            gActiveDataPtr = gCurrentDataSet;
         } else {
-            D_800E5460 = D_800E430C;
+            gActiveDataPtr = gDefaultMenuRecord;
         }
-        D_800E5450 |= 0xA;
+        gSceneStateFlags |= 0xA;
         return;
     }
-    func_800CF8DC();
+    pakSelectStorageDataSet();
 }
+

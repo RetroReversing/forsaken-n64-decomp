@@ -1,31 +1,33 @@
-#include "common.h"
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
+extern s16 *gCurrentMenuPtr;
+extern char gSaveRecords[];
+extern s32 gMenuMode;
+extern s32 gMenuSavedCursor;
 
-extern s16 *D_800E545C;
-extern char D_800E56C0[];
-extern s32 D_80176324;
-extern s32 D_80176330;
-
-void func_800D03B4(void) {
+/* Resets the menu to mode 0 and points the cursor at the first save record in use (slot + 3), or item 3 if none is. */
+void func_800D03B4(void)
+{
     s32 i;
-    u8 *p;
-    s16 *q;
+    u8 *rec;
+    s16 *menu;
     s16 *t;
-    s32 v;
+    s32 savedCursor;
 
     i = 0;
-    p = (u8 *)D_800E56C0;
-    t = D_800E545C;
-    D_80176324 = 0;
-    q = t;
-    v = q[3];
-    D_80176330 = v;
-    for (; i < 16; i++, p += 0x38) {
-        if (p[0x36] != 0) {
-            q[3] = i + 3;
+    rec = (u8 *)gSaveRecords;
+    t = gCurrentMenuPtr;
+    gMenuMode = 0;
+    menu = t;
+    savedCursor = menu[3];
+    gMenuSavedCursor = savedCursor;
+    for (; i < 16; i++, rec += 0x38) {
+        if (rec[0x36] != 0) {
+            menu[3] = i + 3;
             break;
         }
     }
     if (i == 16) {
-        D_800E545C[3] = 3;
+        gCurrentMenuPtr[3] = 3;
     }
 }

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,8 +18,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_800E545C;
+extern void *gCurrentMenuPtr;
 
-void func_800CD598(void) {
-    M2C_FIELD(D_800E545C, s16 *, 6) = (s16) (M2C_FIELD(D_800E545C, u16 *, 4) - 1);
+/* Stores the current menu index minus one (offsets 4 and 6 of gCurrentMenuPtr); the field meanings are not confirmed. */ void func_800CD598(void) {
+    M2C_FIELD(gCurrentMenuPtr, s16 *, 6) = (s16) (M2C_FIELD(gCurrentMenuPtr, u16 *, 4) - 1);
 }
+

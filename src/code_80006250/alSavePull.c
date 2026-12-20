@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to func_80074430 in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSavePull in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSavePull in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
@@ -4179,8 +4179,8 @@ typedef struct PVoice_s {
 
 ALParam         *__allocParam(void);
 void            __freeParam(ALParam *param);
-void            _freePVoice(ALSynth *drvr, PVoice *pvoice);
-void            _collectPVoices(ALSynth *drvr);
+void            freePVoice(ALSynth *drvr, PVoice *pvoice);
+void            collectPVoices(ALSynth *drvr);
 
 s32             _timeToSamples(ALSynth *ALSynth, s32 micros);
 ALMicroTime     _samplesToTime(ALSynth *synth, s32 samples);
@@ -7481,7 +7481,7 @@ extern void		osSyncPrintf(const char *fmt, ...);
 
 
 
-extern void func_80011B50(const char *, const char *, int);
+extern void alAssert(const char *, const char *, int);
 
 
 
@@ -7489,7 +7489,7 @@ s32 alSaveParam(void *filter, s32 paramID, void *param);
 
 
 
-Acmd *alSavePull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset,
+/* Pulls audio from the upstream filter into outp, then appends RSP commands that save the result to dramout (the ALSave filter's output buffer). */ Acmd *alSavePull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset,
                  Acmd *p)
 {
     Acmd        *ptr = p;
@@ -7498,7 +7498,7 @@ Acmd *alSavePull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset,
 
 
 
-    (( f->filter.source )?((void)0):func_80011B50("EX", "save.c", 34)) ;
+    (( f->filter.source )?((void)0):alAssert("EX", "save.c", 34)) ;
 
 
     ptr = (*source->handler)(source, outp, outCount, sampleOffset, ptr);
@@ -7509,3 +7509,4 @@ Acmd *alSavePull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset,
     {	Acmd *_a = (Acmd *) ptr++ ;	_a->words.w0 = ((unsigned int) (((unsigned int)( 6  ) & ((0x01 << (  8 )) - 1)) << (  24 ))) ;	_a->words.w1 = (unsigned int)(  f->dramout );	} ;
     return ptr;
 }
+

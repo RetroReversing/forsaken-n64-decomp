@@ -1,14 +1,15 @@
-#include "common.h"
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
+extern u8 gSlotCountdownEnabled;
+extern u16 gSlotCountdown;
+extern u16 slotFrameCount;
 
-extern u8 D_800220AC;
-extern u16 D_80040158;
-extern u16 D_8004015A;
-
-void func_800C51B8(void) {
-    u16 *p = &D_8004015A;
-    u8 f = D_800220AC;
-    *p = *p + 1;
-    do { if (f != 0) {
-        D_80040158 = D_80040158 + 1;
+/* Advances the slot frame counter, and the slot countdown too when the countdown is enabled. */ void func_800C51B8(void) {
+    u16 *frameCountPtr = &slotFrameCount;
+    u8 countdownEnabled = gSlotCountdownEnabled;
+    *frameCountPtr = *frameCountPtr + 1;
+    do { if (countdownEnabled != 0) {
+        gSlotCountdown = gSlotCountdown + 1;
     } } while (0);
 }
+

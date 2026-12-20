@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to __osTimerInterrupt in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osTimerInterrupt in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osTimerInterrupt in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
@@ -14,38 +14,38 @@ typedef struct OSTimer_s {
     OSMesgQueue *mq;
     OSMesg msg;
 } OSTimer;
-extern OSTimer *D_80028AA0;
-extern u32 D_800B49E0;
-extern u32 func_8000E770(void);
-extern void func_8000F350(u32);
+extern OSTimer *__osTimerList;
+extern u32 __osLastCount;
+extern u32 osGetCount(void);
+extern void __osSetCompare(u32);
 extern void __osSetTimerIntr(OSTime);
 extern OSTime __osInsertTimer(OSTimer *);
 extern void osSendMesg(OSMesgQueue *, OSMesg, s32);
 
 /* Runs on the compare interrupt. Fires every timer whose time has come and reprograms the compare register for the next one. Periodic timers are re-inserted. */
-void __osTimerInterrupt(void) {
+/* Runs on the compare interrupt. Fires every timer whose time has come and reprograms the compare register for the next one. Periodic timers are re-inserted. */ void __osTimerInterrupt(void) {
     OSTimer *timer;
-    u32 count;
-    u32 elapsed;
+    u32 now;
+    u32 elapsedTicks;
 
-    if (D_80028AA0->next == D_80028AA0) {
+    if (__osTimerList->next == __osTimerList) {
         return;
     }
     for (;;) {
-        timer = D_80028AA0->next;
+        timer = __osTimerList->next;
 
-        if (timer == D_80028AA0) {
-            func_8000F350(0);
-            D_800B49E0 = 0;
+        if (timer == __osTimerList) {
+            __osSetCompare(0);
+            __osLastCount = 0;
             break;
         }
 
-        count = func_8000E770();
-        elapsed = count - D_800B49E0;
-        D_800B49E0 = count;
+        now = osGetCount();
+        elapsedTicks = now - __osLastCount;
+        __osLastCount = now;
 
-        if (elapsed < timer->value) {
-            timer->value -= elapsed;
+        if (elapsedTicks < timer->value) {
+            timer->value -= elapsedTicks;
             __osSetTimerIntr(timer->value);
             break;
         }
@@ -65,3 +65,4 @@ void __osTimerInterrupt(void) {
         }
     }
 }
+

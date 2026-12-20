@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to func_8001E310 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osContGetQuery in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -16,10 +16,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80019FBC(M2C_UNK *, s32);              /* extern */
+M2C_UNK __osContGetInitData(M2C_UNK *, s32);              /* extern */
 
-void osContGetQuery(s32 arg0) {
-    M2C_UNK sp10;
+/* Queries the controllers' status without keeping the connected-channel mask, which is written to a discarded local. */ void osContGetQuery(s32 statusOut) {
+    M2C_UNK connectedMask;
 
-    func_80019FBC(&sp10, arg0);
+    __osContGetInitData(&connectedMask, statusOut);
 }
+

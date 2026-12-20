@@ -1,15 +1,5 @@
-#include "common.h"
-
-/* identical to func_8001D970 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alInit in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80004AB0 in Donald Duck Goin' Qu (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alInit in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alInit in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alInit in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alInit in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alInit in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alInit in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -22,13 +12,14 @@ typedef s32 M2C_UNK32;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
+M2C_UNK alSynNew();
+extern s32 alSynth;
 
-M2C_UNK alSynNew();                            /* extern */
-extern s32 D_80028AB0;
-
-void alInit(s32 arg0) {
-    if (D_80028AB0 == 0) {
-        D_80028AB0 = arg0;
+/* Starts the audio system with synth as the global synth, creating it only if none is set yet. */
+void alInit(s32 synth) {
+    if (alSynth == 0) {
+        alSynth = synth;
         alSynNew();
     }
 }
+

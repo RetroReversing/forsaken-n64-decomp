@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to func_8001C8E0 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80011090 in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alMainBusPull in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
@@ -4194,8 +4194,8 @@ typedef struct PVoice_s {
 
 ALParam         *__allocParam(void);
 void            __freeParam(ALParam *param);
-void            _freePVoice(ALSynth *drvr, PVoice *pvoice);
-void            _collectPVoices(ALSynth *drvr);
+void            freePVoice(ALSynth *drvr, PVoice *pvoice);
+void            collectPVoices(ALSynth *drvr);
 
 s32             _timeToSamples(ALSynth *ALSynth, s32 micros);
 ALMicroTime     _samplesToTime(ALSynth *synth, s32 samples);
@@ -4214,7 +4214,7 @@ void            func_800978E0 (ALLowPass *lp);
 
 s32 alMainBusParam(void *filter, s32 paramID, void *param);
 
-Acmd *alMainBusPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p)
+/* Emits the audio command list for the main bus: a mix header, each source's own commands, then the final clip and mix steps for outCount samples. */ Acmd *alMainBusPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p)
 {
     Acmd        *ptr = p;
     ALMainBus   *m = (ALMainBus *)filter;
@@ -4237,3 +4237,4 @@ Acmd *alMainBusPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acm
 
     return ptr;
 }
+

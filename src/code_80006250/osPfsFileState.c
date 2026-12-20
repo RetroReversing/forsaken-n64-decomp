@@ -1,5 +1,5 @@
-#include "common_local_source_382252089720.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* identical to func_8005A100 in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
 
 
@@ -410,11 +410,11 @@ extern OSTime osThreadProfileReadTimeTh(OSThread*);
 extern u32 func_80066340(void);
 extern s32 D_80000304;
 extern void *D_80000308;
-extern s32 D_80000300;
+extern s32 osTvType;
 extern s32 D_8000030C;
 extern s32 D_80000310;
 extern s32 D_80000314;
-extern u32 D_80000318;
+extern u32 osMemSize;
 extern s32 D_8000031C[];
 extern u64 osClockRate;
 extern OSIntMask D_80079550;
@@ -640,7 +640,7 @@ extern OSPifRam D_800BF2F0;
 extern OSPifRam D_80156BF0;
 extern u8 D_800E81C8;
 
-s32 osPfsFileState(OSPfs* pfs, s32 file_no, OSPfsState* D_800B8284) {
+/* Fills `state` with the size and name of file `file_no` on the pak by walking its * inode chain across the banks. Returns 0, or an OS_ERROR code if the directory * entry is empty or the chain is broken. */ s32 osPfsFileState(OSPfs *pfs, s32 file_no, OSPfsState *state) {
     s32 ret;
     int pages;
     __OSInode inode;
@@ -655,7 +655,7 @@ s32 osPfsFileState(OSPfs* pfs, s32 file_no, OSPfsState* D_800B8284) {
     if ((pfs->status & 0x1) == 0) return 5;
     if (__osCheckId(pfs) == 2) return 2;
     if (pfs->activebank != 0) { pfs->activebank = 0; ret = __osPfsSelectBank(pfs); if (ret != 0) return ret; } (void)0;
-    ret = __osContRamRead(pfs->queue, pfs->channel, pfs->dir_table + file_no, (u8*)&dir); if (ret != 0) return ret;
+    ret = __osContRamRead(pfs->queue, pfs->channel, pfs->dir_table + file_no, (u8 *)&dir); if (ret != 0) return ret;
     if (dir.company_code == 0 || dir.game_code == 0) {
         return 5;
     }
@@ -685,14 +685,15 @@ s32 osPfsFileState(OSPfs* pfs, s32 file_no, OSPfsState* D_800B8284) {
     if (next_page.ipage != 1) {
         return 3;
     }
-    D_800B8284->file_size = pages * (8 * 32);
-    D_800B8284->company_code = dir.company_code;
-    D_800B8284->game_code = dir.game_code;
-    for (j = 0; j < ((s32)(sizeof(D_800B8284->game_name) / sizeof(D_800B8284->game_name[0]))); j++) {
-        D_800B8284->game_name[j] = dir.game_name[j];
+    state->file_size = pages * (8 * 32);
+    state->company_code = dir.company_code;
+    state->game_code = dir.game_code;
+    for (j = 0; j < ARRAY_COUNT(state->game_name); j++) {
+        state->game_name[j] = dir.game_name[j];
     }
-    for (j = 0; j < ((s32)(sizeof(D_800B8284->ext_name) / sizeof(D_800B8284->ext_name[0]))); j++) {
-        D_800B8284->ext_name[j] = dir.ext_name[j];
+    for (j = 0; j < ARRAY_COUNT(state->ext_name); j++) {
+        state->ext_name[j] = dir.ext_name[j];
     }
     return 0;
 }
+

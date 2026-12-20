@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to alSeqpSetSeq in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006BDB0 in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80099850 in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
@@ -15,11 +15,12 @@ typedef struct {
     s32 arg;
 } SeqpEvt;
 
-void alSeqpSetSeq(s32 arg0, s32 arg1) {
+/* Posts a sequence-set event (type 0xD) carrying seq to the sequence player's event queue at +0x48. */ void alSeqpSetSeq(s32 seqp, s32 seq) {
     SeqpEvt ev;
     s32 pad[2];
 
-    ev.arg = arg1;
+    ev.arg = seq;
     ev.type = 0xD;
-    alEvtqPostEvent(arg0 + 0x48, &ev, 0);
+    alEvtqPostEvent(seqp + 0x48, &ev, 0);
 }
+

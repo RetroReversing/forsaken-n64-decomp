@@ -1,20 +1,21 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-u32 func_8000A0B4(s32 arg0, u32 arg1) {
-    u32 var_a2;
-    u32 var_v1;
-    u8 temp_v0;
+/* Returns the 32-bit sum of the first length bytes of data. */ u32 func_8000A0B4(s32 data, u32 length) {
+    u32 sum;
+    u32 i;
+    u8 byte;
 
-    var_v1 = 0;
-    var_a2 = 0;
-    if (arg1 != 0) {
+    i = 0;
+    sum = 0;
+    if (length != 0) {
         __repair_rows: {
-            temp_v0 = *(u8 *)(arg0 + var_v1);
-            var_v1 += 1;
-            var_a2 += temp_v0;
+            byte = *(u8 *)(data + i);
+            i += 1;
+            sum += byte;
         }
-if (var_v1 < arg1) goto __repair_rows;
+if (i < length) goto __repair_rows;
     }
-    return var_a2;
+    return sum;
 }
+

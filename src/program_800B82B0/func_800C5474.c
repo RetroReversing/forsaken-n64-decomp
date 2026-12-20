@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to func_80046D1C in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -15,8 +15,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u16 D_8004015A;
+extern u16 slotFrameCount;
 
-void func_800C5474(void) {
-    D_8004015A += 1;
+/* Advances slotFrameCount by one frame; identical copy used in a function pointer table. */ void func_800C5474(void) {
+    slotFrameCount += 1;
 }
+

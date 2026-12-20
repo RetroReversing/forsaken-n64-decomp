@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to func_800A0100 in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __unmapVoice in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __unmapVoice in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
@@ -7,33 +7,34 @@
 /* identical to __unmapVoice in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 typedef struct Node { struct Node *next; } Node;
 
-void __unmapVoice(u8 *arg0, s32 arg1) {
-    Node *a2;
-    Node *v1;
-    u8 *v0;
+/* Removes the mapped-voice entry whose voice matches from the driver's mapped list (at +0x64, tail +0x68) and pushes it onto the free list (+0x6C). */ void __unmapVoice(u8 *drvr, s32 voice) {
+    Node *prev;
+    Node *node;
+    u8 *nodeVoice;
 
-    a2 = NULL;
-    v1 = *(Node **)(arg0 + 0x64);
-    if (v1 == NULL) {
+    prev = NULL;
+    node = *(Node **)(drvr + 0x64);
+    if (node == NULL) {
         return;
     }
-    v0 = (u8 *)v1 + 4;
+    nodeVoice = (u8 *)node + 4;
     do {
-        if ((s32)v0 == arg1) {
-            if (a2 != NULL) {
-                a2->next = v1->next;
+        if ((s32)nodeVoice == voice) {
+            if (prev != NULL) {
+                prev->next = node->next;
             } else {
-                *(Node **)(arg0 + 0x64) = v1->next;
+                *(Node **)(drvr + 0x64) = node->next;
             }
-            if (v1 == *(Node **)(arg0 + 0x68)) {
-                *(Node **)(arg0 + 0x68) = a2;
+            if (node == *(Node **)(drvr + 0x68)) {
+                *(Node **)(drvr + 0x68) = prev;
             }
-            v1->next = *(Node **)(arg0 + 0x6C);
-            *(Node **)(arg0 + 0x6C) = v1;
+            node->next = *(Node **)(drvr + 0x6C);
+            *(Node **)(drvr + 0x6C) = node;
             return;
         }
-        a2 = v1;
-        v1 = v1->next;
-        v0 = (u8 *)v1 + 4;
-    } while (v1 != NULL);
+        prev = node;
+        node = node->next;
+        nodeVoice = (u8 *)node + 4;
+    } while (node != NULL);
 }
+

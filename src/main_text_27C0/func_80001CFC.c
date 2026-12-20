@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* machine draft (m2c) for sn-n64-272-0004 -G0 -mips3 -O2 -mgas -meb -mhard-float, tried by autopilot */
 void osSetThreadPri(void *, s32); /* matched callee */
 void osStartThread(void *); /* matched callee */
@@ -8,36 +8,36 @@ void osViSetMode(void *); /* matched callee */
 void osViSetSpecialFeatures(u32); /* matched callee */
 void osViSetYScale(f32); /* matched callee */
 void osViSwapBuffer(s32); /* matched callee */
-s32 func_80002C8C();
-s32 func_800098A0();
+s32 assetTableInit();
+s32 startIoThread();
 s32 osCreatePiManager();
 s32 osCreateThread();
 s32 osCreateViManager();
-extern s32 D_80000300;
-extern f32 D_80000460;
+extern s32 osTvType;
+extern f32 gFloatConstOne;
 extern char D_80028EB0[];
 extern char D_80029770[];
 extern char D_8003BED0[];
 extern char D_8003C080[];
 extern char D_8003C0A0[];
 extern char D_800400C0[];
-extern s32 D_8038F800;
+extern s32 gCrashFramebuffer;
 extern s32 D_803B5000;
 extern s32 D_803DA800;
 extern s32 func_8000295C;
 
-void func_80001CFC(void) {
+/* Boot thread: clears the work RAM buffers, sets up the VI and PI managers and the video mode, then starts the game thread at priority 2 and parks. */ void func_80001CFC(void) {
     s32 *var_a0_2;
     char *var_a0;
     char *var_a1;
     char *var_a2;
     s32 var_v1;
 
-    func_800098A0();
-    func_80002C8C();
+    startIoThread();
+    assetTableInit();
     osCreateViManager(0xFE);
     osViBlack(1);
-    var_a2 = &D_8038F800;
+    var_a2 = &gCrashFramebuffer;
     var_a1 = &D_803B5000;
     var_a0 = &D_803DA800;
     /*__repair_loop_weight*/do { var_v1 = 0; } while (0);
@@ -50,8 +50,8 @@ void func_80001CFC(void) {
         do { var_v1 += 1; } while (0);
         do { var_a2 += 4; } while (0);
     } while (var_v1 <= 0x12BFF);
-    osViSwapBuffer((s32) &D_8038F800);
-    if (D_80000300 == 1) {
+    osViSwapBuffer((s32) &gCrashFramebuffer);
+    if (osTvType == 1) {
         var_a0_2 = D_80028EB0;
     
     osViSetMode(var_a0_2);} else {
@@ -67,3 +67,4 @@ void func_80001CFC(void) {
 loop_8:
     goto loop_8;
 }
+

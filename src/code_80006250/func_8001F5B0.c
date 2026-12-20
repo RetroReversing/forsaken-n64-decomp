@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -15,14 +15,15 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 osPiRawReadIo(s32, M2C_UNK);                    /* extern */
-M2C_UNK func_8001F514();                            /* extern */
-M2C_UNK func_8001F580();                            /* extern */
+M2C_UNK piMutexAcquire();                            /* extern */
+M2C_UNK piMutexRelease();                            /* extern */
 
-s32 func_8001F5B0(s32 arg0, M2C_UNK arg1) {
-    s32 temp_s0;
+/* Reads one word from a PI device address while holding the PI mutex. */ s32 func_8001F5B0(s32 devAddr, M2C_UNK data) {
+    s32 value;
 
-    func_8001F514();
-    temp_s0 = osPiRawReadIo(arg0, arg1);
-    func_8001F580();
-    return temp_s0;
+    piMutexAcquire();
+    value = osPiRawReadIo(devAddr, data);
+    piMutexRelease();
+    return value;
 }
+

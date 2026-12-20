@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,11 +18,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_80040150;
+extern s16 gSceneStepTable[4];
 
+/* Fills gSceneStepTable with the identity step order 0, 1, 2, 3. */
 void func_800CB56C(void) {
-    M2C_FIELD(&D_80040150, s16 *, 0) = 0;
-    M2C_FIELD(&D_80040150, s16 *, 2) = 1;
-    M2C_FIELD(&D_80040150, s16 *, 4) = 2;
-    M2C_FIELD(&D_80040150, s16 *, 6) = 3;
+    gSceneStepTable[0] = 0;
+    gSceneStepTable[1] = 1;
+    gSceneStepTable[2] = 2;
+    gSceneStepTable[3] = 3;
 }

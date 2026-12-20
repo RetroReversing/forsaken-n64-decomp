@@ -1,18 +1,19 @@
-#include "common.h"
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
+extern s32 gLanguageIndex;
 
-extern s32 D_800220B4;
-
-void func_800C5A24(s32 *arg0, char *arg1, s32 arg2) {
+/* Writes count words from values into the current slot field of consecutive 0x24-byte records. */ void func_800C5A24(s32 *values, char *records, s32 count) {
     s32 i;
-    u32 off;
+    u32 slotOffset;
 
     i = 0;
-    if (arg2 > 0) {
-        off = (u32)(D_800220B4 * 4);
+    if (count > 0) {
+        slotOffset = (u32)(gLanguageIndex * 4);
         do {
-            *(s32 *)(off + (u32)arg1) = arg0[i];
+            *(s32 *)(slotOffset + (u32)records) = values[i];
             i++;
-            arg1 += 0x24;
-        } while (i < arg2);
+            records += 0x24;
+        } while (i < count);
     }
 }
+

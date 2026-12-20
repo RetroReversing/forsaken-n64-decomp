@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to guScaleF in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -17,10 +17,11 @@ typedef s32 M2C_UNK32;
 
 s32 guMtxIdentF();
 
-void guScaleF(void *arg0, f32 arg1, f32 arg2, f32 arg3) {
-    guMtxIdentF(arg0);
-    M2C_FIELD(arg0, f32 *, 0) = arg1;
-    M2C_FIELD(arg0, f32 *, 0x14) = arg2;
-    M2C_FIELD(arg0, f32 *, 0x28) = arg3;
-    M2C_FIELD(arg0, f32 *, 0x3C) = 1.0f;
+/* Builds a float scale matrix in mtx: identity with x, y and z on the diagonal. */ void guScaleF(void *mtx, f32 x, f32 y, f32 z) {
+    guMtxIdentF(mtx);
+    M2C_FIELD(mtx, f32 *, 0) = x;
+    M2C_FIELD(mtx, f32 *, 0x14) = y;
+    M2C_FIELD(mtx, f32 *, 0x28) = z;
+    M2C_FIELD(mtx, f32 *, 0x3C) = 1.0f;
 }
+

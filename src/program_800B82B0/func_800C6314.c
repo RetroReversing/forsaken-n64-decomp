@@ -1,13 +1,13 @@
-#include "common_local_source_382252089828.h"
-
-s32 func_800C6278();
-s32 func_8000A0E4(s32);
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
+s32 upkLoadEntryAlloc();
+s32 romReadWord(s32);
 void func_800C60A8(s32, s32);
 
-s32 func_800C6314(s32 arg0, s32 *arg1) {
-    s32 temp_s0;
+/* Loads UPK entry index into a new buffer, passes the entry's extra word to func_800C60A8, and returns the buffer. */ s32 func_800C6314(s32 index, s32 *table) {
+    s32 buf;
 
-    temp_s0 = func_800C6278(arg0);
-    func_800C60A8(temp_s0, func_8000A0E4(*arg1 + (arg0 * 0xC) + 4));
-    return temp_s0;
+    buf = upkLoadEntryAlloc(index);
+    func_800C60A8(buf, romReadWord(*table + (index * 0xC) + 4));
+    return buf;
 }

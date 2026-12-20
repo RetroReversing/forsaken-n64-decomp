@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,8 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80013A6C(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, s32 *, 8) = (s32) M2C_FIELD(arg1, s32 *, 0);
-    M2C_FIELD(arg0, u16 *, 0x1A) = (u16) M2C_FIELD(arg1, u16 *, 0xC);
-    M2C_FIELD(arg0, s32 *, 0xC) = (s32) M2C_FIELD(arg1, s32 *, 4);
+/* Copies three fields (0x0, 0x4, 0xC) of a sequence event from src into dest, used when posting and handling the next sequence event */ void func_80013A6C(void *dest, void *src) {
+    M2C_FIELD(dest, s32 *, 8) = (s32) M2C_FIELD(src, s32 *, 0);
+    M2C_FIELD(dest, u16 *, 0x1A) = (u16) M2C_FIELD(src, u16 *, 0xC);
+    M2C_FIELD(dest, s32 *, 0xC) = (s32) M2C_FIELD(src, s32 *, 4);
 }
+

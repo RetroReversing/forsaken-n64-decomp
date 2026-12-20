@@ -1,7 +1,5 @@
-#include "common.h"
-
-/* identical to func_80077CA0 in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
-/* identical to pi_read_word in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad00[5];
     u8 b5;
@@ -13,54 +11,57 @@ typedef struct {
     s32 addr;
 } PiDev;
 
-extern PiDev *D_80029C70[];
+extern PiDev *piLastDmaRec[];
 extern u8 D_800019B0;
 extern u8 D_800019B4;
-void func_80011B50(void *, void *, s32);
+void alAssert(void *, void *, s32);
 
-s32 func_8001F1E0(PiDev *arg0, s32 arg1, s32 *arg2) {
-    PiDev *old;
-    s32 slot;
+/* Reads one 32-bit word from cartridge space through the PI, first switching the PI's DMA
+   timing registers to this device's settings if they differ from the last device used on the
+   same domain. Waits for any DMA in progress to finish first. Returns 0. */
+s32 func_8001F1E0(PiDev *dev, s32 offset, s32 *value) {
+    PiDev *lastDev;
+    s32 domain;
 
-    if (arg2 == NULL) {
-        func_80011B50(&D_800019B0, &D_800019B4, 0x2B);
+    if (value == NULL) {
+        alAssert(&D_800019B0, &D_800019B4, 0x2B);
     }
     if (*(volatile u32 *)0xA4600010 & 3) {
         do {
         } while (*(volatile u32 *)0xA4600010 & 3);
     }
-    slot = arg0->slot;
-    old = D_80029C70[slot];
-    if (old != arg0) {
-        if (slot == 0) {
-            if (old->b5 != arg0->b5) {
-                *(volatile u32 *)0xA4600014 = arg0->b5;
+    domain = dev->slot;
+    lastDev = piLastDmaRec[domain];
+    if (lastDev != dev) {
+        if (domain == 0) {
+            if (lastDev->b5 != dev->b5) {
+                *(volatile u32 *)0xA4600014 = dev->b5;
             }
-            if (old->b6 != arg0->b6) {
-                *(volatile u32 *)0xA460001C = arg0->b6;
+            if (lastDev->b6 != dev->b6) {
+                *(volatile u32 *)0xA460001C = dev->b6;
             }
-            if (old->b7 != arg0->b7) {
-                *(volatile u32 *)0xA4600020 = arg0->b7;
+            if (lastDev->b7 != dev->b7) {
+                *(volatile u32 *)0xA4600020 = dev->b7;
             }
-            if (old->b8 != arg0->b8) {
-                *(volatile u32 *)0xA4600018 = arg0->b8;
+            if (lastDev->b8 != dev->b8) {
+                *(volatile u32 *)0xA4600018 = dev->b8;
             }
         } else {
-            if (old->b5 != arg0->b5) {
-                *(volatile u32 *)0xA4600024 = arg0->b5;
+            if (lastDev->b5 != dev->b5) {
+                *(volatile u32 *)0xA4600024 = dev->b5;
             }
-            if (old->b6 != arg0->b6) {
-                *(volatile u32 *)0xA460002C = arg0->b6;
+            if (lastDev->b6 != dev->b6) {
+                *(volatile u32 *)0xA460002C = dev->b6;
             }
-            if (old->b7 != arg0->b7) {
-                *(volatile u32 *)0xA4600030 = arg0->b7;
+            if (lastDev->b7 != dev->b7) {
+                *(volatile u32 *)0xA4600030 = dev->b7;
             }
-            if (old->b8 != arg0->b8) {
-                *(volatile u32 *)0xA4600028 = arg0->b8;
+            if (lastDev->b8 != dev->b8) {
+                *(volatile u32 *)0xA4600028 = dev->b8;
             }
         }
-        D_80029C70[slot] = arg0;
+        piLastDmaRec[domain] = dev;
     }
-    *arg2 = *(volatile s32 *)((arg0->addr | arg1) | 0xA0000000);
+    *value = *(volatile s32 *)((dev->addr | offset) | 0xA0000000);
     return 0;
 }

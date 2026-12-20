@@ -1,18 +1,19 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-u8 *func_80002F08(u8 *arg0, u8 *arg1) {
-    u8 *var_a0;
-    u8 *var_a1;
-    u8 temp_v0;
+/* Copies a NUL-terminated string from src to dest and returns a pointer just past the copied terminator */ u8 *func_80002F08(u8 *dest, u8 *src) {
+    u8 *out;
+    u8 *in;
+    u8 ch;
 
-    var_a0 = arg0;
-    var_a1 = arg1;
+    out = dest;
+    in = src;
     do {
-        temp_v0 = *var_a1;
-        var_a1 += 1;
-        *var_a0 = temp_v0;
-        var_a0 += 1;
-    } while (temp_v0 != 0);
-    return var_a0;
+        ch = *in;
+        in += 1;
+        *out = ch;
+        out += 1;
+    } while (ch != 0);
+    return out;
 }
+

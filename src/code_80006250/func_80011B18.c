@@ -1,17 +1,18 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to __n_setUsptFromTempo in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80011B18 in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80011B18 in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to setUsptFromTempo in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to setUsptFromTempo in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80042268 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80011B18 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
-void func_80011B18(void *arg0, f32 arg1) {
-    void *temp_v0;
+/* identical to setUsptFromTempo in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
+/* Sets the player's microseconds-per-tick from the tempo scale; uses the default 0x1E8 when no tempo data is attached. */ void func_80011B18(void *player, f32 tempoScale) {
+    void *tempoData;
 
-    temp_v0 = *(void **)((s8 *)arg0 + 0x18);
-    if (temp_v0 != NULL) {
-        *(s32 *)((s8 *)arg0 + 0x24) = (s32)(arg1 * *(f32 *)((s8 *)temp_v0 + 8));
+    tempoData = *(void **)((s8 *)player + 0x18);
+    if (tempoData != NULL) {
+        *(s32 *)((s8 *)player + 0x24) = (s32)(tempoScale * *(f32 *)((s8 *)tempoData + 8));
     } else {
-        *(s32 *)((s8 *)arg0 + 0x24) = 0x1E8;
+        *(s32 *)((s8 *)player + 0x24) = 0x1E8;
     }
 }
+

@@ -1,17 +1,18 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-s32 func_800CF8DC();
-extern char D_800E4000[];
-extern u16 D_800E5450;
-extern s32 D_800E5460;
-extern s32 D_80176334;
+s32 pakSelectStorageDataSet();
+extern char gStorageDataSet[];
+extern u16 gSceneStateFlags;
+extern s32 gActiveDataPtr;
+extern s32 gCurrentDataSet;
 
-void func_800CF74C(s32 arg0) {
-    if (D_80176334 == D_800E4000) {
-        func_800CF8DC(arg0, D_80176334);
+/* Activates the current data set: the storage set goes through the controller pak selection, anything else becomes the active data and sets the 0xA scene flags. */ void func_800CF74C(s32 arg0) {
+    if (gCurrentDataSet == gStorageDataSet) {
+        pakSelectStorageDataSet(arg0, gCurrentDataSet);
         return;
     }
-    D_800E5460 = D_80176334;
-    D_800E5450 |= 0xA;
+    gActiveDataPtr = gCurrentDataSet;
+    gSceneStateFlags |= 0xA;
 }
+

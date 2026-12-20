@@ -1,45 +1,46 @@
-#include "common_local_source_382252089864.h"
-
-extern void func_800CAEF8(void);
-extern s16 D_80022094;
-extern u16 D_80022098;
-extern s32 D_8002209C;
-extern u8 D_800400F0;
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
+extern void resetPhaseState(void);
+extern s16 gPhase;
+extern u16 gPhaseIndex;
+extern s32 gPhaseFlags;
+extern u8 slotStates;
 extern u8 D_800400F1;
 extern s16 D_8004010E;
 extern u16 D_8004013A;
-extern s16 D_80040150;
+extern s16 gSceneStepTable;
 extern s16 D_80040178;
 extern u8 D_8004017C;
 extern u8 D_8008ED6E;
 extern s32 D_800DDAC4;
-extern s32 *D_800E5460;
+extern s32 *gActiveDataPtr;
 
-void func_800CAF80(void) {
-    s32 i;
-    u8 *base;
-    u8 t;
+/* Starts the phase requested in D_800400F1 if one is pending, otherwise resets phase state. When D_8008ED6E is 0x12, sets the 30 phase flags that are still zero to 2 and adds the 0x1C000 flag bits. */ void func_800CAF80(void) {
+    s32 flagIndex;
+    u8 *unusedBase;
+    u8 pendingState;
 
-    t = D_800400F1;
-    if (t == 1) {
-        D_80022094 = t;
+    pendingState = D_800400F1;
+    if (pendingState == 1) {
+        gPhase = pendingState;
         D_80040178 = 0;
         D_8004010E = 0;
-        D_800E5460 = &D_800DDAC4;
-        D_80040150 = D_8004017C;
-        D_80022098 = D_8004013A;
+        gActiveDataPtr = &D_800DDAC4;
+        gSceneStepTable = D_8004017C;
+        gPhaseIndex = D_8004013A;
     } else {
-        func_800CAEF8();
+        resetPhaseState();
     }
     if (D_8008ED6E == 0x12) {
-        i = 0;
+        flagIndex = 0;
         do {
-            u8 *p = &D_800400F0 + i;
-            if (*p == 0) {
-                *p = 2;
+            u8 *flagSlot = &slotStates + flagIndex;
+            if (*flagSlot == 0) {
+                *flagSlot = 2;
             }
-            i++;
-        } while (i < 0x1E);
-        D_8002209C |= 0x1C000;
+            flagIndex++;
+        } while (flagIndex < 0x1E);
+        gPhaseFlags |= 0x1C000;
     }
 }
+

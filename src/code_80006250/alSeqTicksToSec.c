@@ -1,9 +1,9 @@
-#include "common.h"
-
-/* identical to func_800A2A58 in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSeqTicksToSec in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSeqTicksToSec in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80043EF8 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSeqTicksToSec in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 typedef struct { u8 pad[0x18]; s16 division; } PR_Seq;
-f32 alSeqTicksToSec(PR_Seq *seq,s32 ticks,u32 tempo) { return ((f32)ticks*(f32)tempo)/((f32)seq->division*1000000.0); }
+
+/* Converts a tick count to seconds: ticks * tempo (us per quarter note) / (division * 1e6). */
+f32 alSeqTicksToSec(PR_Seq *seq, s32 ticks, u32 tempo)
+{
+    return ((f32)ticks * (f32)tempo) / ((f32)seq->division * 1000000.0);
+}

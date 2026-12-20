@@ -1,16 +1,16 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to func_80026A90 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001F150 in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001F150 in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001F150 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
+/* identical to osEnableIntMaskBits in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
+/* identical to osEnableIntMaskBits in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to osEnableIntMaskBits in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osDestroyThread in Donald Duck Goin' Qu (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800777D0 in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80046600 in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001F150 in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001F150 in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001F150 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001F150 in ALL STAR TENNIS '99 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to osEnableIntMaskBits in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
+/* identical to osEnableIntMaskBits in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
+/* identical to osEnableIntMaskBits in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
+/* identical to osEnableIntMaskBits in ALL STAR TENNIS '99 (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -25,14 +25,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8000E530();                                /* extern */
-M2C_UNK func_8000E550(s32);                         /* extern */
-extern s32 D_80028A70;
+s32 __osDisableInt();                                /* extern */
+M2C_UNK __osRestoreInt(s32);                         /* extern */
+extern s32 gIntMask;
 
-void func_8001F150(s32 arg0) {
-    s32 temp_v0;
+/* Sets the given bits in the interrupt mask gIntMask, with interrupts disabled around the update. */ void func_8001F150(s32 bits) {
+    s32 savedInt;
 
-    temp_v0 = func_8000E530();
-    D_80028A70 |= arg0;
-    func_8000E550(temp_v0);
+    savedInt = __osDisableInt();
+    gIntMask |= bits;
+    __osRestoreInt(savedInt);
 }
+

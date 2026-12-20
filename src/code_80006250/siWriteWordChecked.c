@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to func_8006C5C0 in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800A1DE0 in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80060380 in Command&Conquer (local match library) (matched), with its names changed by decompdecomp */
@@ -12,16 +12,17 @@
 /* identical to siWriteWordChecked in All Star Baseball 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to siWriteWordChecked in Shadowman (local match library) (matched), with its names changed by decompdecomp */
 /* identical to siWriteWordChecked in PENNY RACERS (matched), with its names changed by decompdecomp */
-void func_80011B50(char *, char *, s32);
-s32 func_80019960(void);
+void alAssert(char *, char *, s32);
+s32 siIsBusy(void);
 
-s32 siWriteWordChecked(s32 arg0, s32 arg1) {
-    if (arg0 & 3) {
-        func_80011B50("EX", "sirawwrite.c", 0x34);
+/* Writes one word to a SI (controller) register through the uncached segment; asserts the address is word-aligned and returns -1 without writing if the SI interface is busy. */ s32 siWriteWordChecked(s32 addr, s32 value) {
+    if (addr & 3) {
+        alAssert("EX", "sirawwrite.c", 0x34);
     }
-    if (func_80019960() != 0) {
+    if (siIsBusy() != 0) {
         return -1;
     }
-    *(vs32 *)(arg0 | 0xA0000000) = arg1;
+    *(vs32 *)(addr | 0xA0000000) = value;
     return 0;
 }
+

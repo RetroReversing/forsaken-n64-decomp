@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to func_8001E08C in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _timeToSamples in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _timeToSamples in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -28,9 +28,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern f64 D_80001700;
-extern f64 D_80001708;
+extern f64 gMicrosecondsPerSecond;
+extern f64 gTimeRoundingBias;
 
-s32 _timeToSamples(void *arg0, s32 arg1) {
-    return (s32) (f32) (((f64) ((f32) arg1 * (f32) M2C_FIELD(arg0, s32 *, 0x44)) / D_80001700) + D_80001708) & ~0xF;
+/* Converts a time in microseconds to a sample count at the synth's rate (field 0x44), rounded and aligned down to a multiple of 16 samples. */ s32 _timeToSamples(void *synth, s32 time) {
+    return (s32) (f32) (((f64) ((f32) time * (f32) M2C_FIELD(synth, s32 *, 0x44)) / gMicrosecondsPerSecond) + gTimeRoundingBias) & ~0xF;
 }
+

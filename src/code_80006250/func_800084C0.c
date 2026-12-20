@@ -1,35 +1,36 @@
-#include "common.h"
-
-u32 func_80018E00(void);
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
+u32 viGetCurrentLine(void);
 extern char D_8038F828[];
 extern char D_803B5028[];
 
-void func_800084C0(u32 arg0, u32 arg1, u32 arg2) {
-    char *var_a1;
-    char *var_a2;
-    u32 temp_v1;
-    u32 var_a0;
-    u32 i;
-    s16 temp_a0;
-    u32 ab;
+/* Paints a 2-pixel span of 16-bit 5551 colour (r 0-31, g 0-31, b 0-255) on the framebuffer row for the current VI scanline, in both buffers; the row cycles through 240 lines. */ void func_800084C0(u32 r, u32 g, u32 b) {
+    char *bufB;
+    char *bufA;
+    u32 rowOffset;
+    u32 row;
+    u32 px;
+    s16 pixel;
+    u32 rgbBits;
 
-    var_a0 = func_80018E00() >> 1;
-    i = var_a0 * 4;
-    if (var_a0 >= 0xF0U) {
+    row = viGetCurrentLine() >> 1;
+    px = row * 4;
+    if (row >= 0xF0U) {
         do {
-            var_a0 -= 0xF0;
-        } while (var_a0 >= 0xF0U);
-        i = var_a0 * 4;
+            row -= 0xF0;
+        } while (row >= 0xF0U);
+        px = row * 4;
     }
-    temp_v1 = (i + var_a0) << 7;
-    var_a2 = temp_v1 + D_8038F828;
-    var_a1 = temp_v1 + D_803B5028;
-    ab = ((arg0 << 8) & 0xF800) | ((arg1 * 8) & 0x7C0);
-    temp_a0 = (((arg2 >> 2) & 0x3E) | ab) | 1;
-    for (i = 0; (i & 0xFFFF) < 2U; i++) {
-        *(s16 *)var_a2 = temp_a0;
-        var_a2 += 2;
-        *(s16 *)var_a1 = temp_a0;
-        var_a1 += 2;
+    rowOffset = (px + row) << 7;
+    bufA = rowOffset + D_8038F828;
+    bufB = rowOffset + D_803B5028;
+    rgbBits = ((r << 8) & 0xF800) | ((g * 8) & 0x7C0);
+    pixel = (((b >> 2) & 0x3E) | rgbBits) | 1;
+    for (px = 0; (px & 0xFFFF) < 2U; px++) {
+        *(s16 *)bufA = pixel;
+        bufA += 2;
+        *(s16 *)bufB = pixel;
+        bufB += 2;
     }
 }
+

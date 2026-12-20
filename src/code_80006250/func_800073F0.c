@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 typedef struct {
     s32 state;
     s32 pad4;
@@ -9,20 +9,20 @@ typedef struct {
     s32 f10;
 } SndReq;
 
-extern volatile SndReq D_8007B9A0;
+extern volatile SndReq sndRequest;
 extern char D_80000838[];
-extern s32 *D_800236B4;
+extern s32 *pfsErrorMsg;
 
-void func_800073F0(s32 arg0, s16 arg1) {
-    if ((u32)(arg0 + 1) >= 9U) {
-        D_800236B4 = (s32 *)D_80000838;
+/* Posts a command to the sound thread's request mailbox, waiting for any previous request to be taken first. cmd is -1 or 0..7 (asserted in range). */ void func_800073F0(s32 cmd, s16 param) {
+    if ((u32)(cmd + 1) >= 9U) {
+        pfsErrorMsg = (s32 *)D_80000838;
         *(s32 *)0 = -1;
     }
-    if (D_8007B9A0.state == 5) {
+    if (sndRequest.state == 5) {
         do {
-        } while (D_8007B9A0.state == 5);
+        } while (sndRequest.state == 5);
     }
-    D_8007B9A0.f8 = arg1;
-    D_8007B9A0.f10 = arg0;
-    D_8007B9A0.state = 3;
+    sndRequest.f8 = param;
+    sndRequest.f10 = cmd;
+    sndRequest.state = 3;
 }

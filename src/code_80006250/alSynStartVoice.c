@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to alSynStartVoice in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSynStartVoice in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSynStartVoice in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -30,7 +30,7 @@ void *__allocParam();
 
 /* Queues a start event for a voice on the synth. The event is stamped with the
  * current synth time plus the unit's time offset and handed to the unit's owner. */
-void alSynStartVoice(AlSynth *synth, AlVoice *voice, s32 param) {
+/* Queues a start event for a voice on the synth, stamped with the current synth time plus the unit's time offset, and hands it to the unit's owner. */ void alSynStartVoice(AlSynth *synth, AlVoice *voice, s32 param) {
     AlEvent *evt;
     AlOwner *owner;
     s32 time;
@@ -49,3 +49,4 @@ void alSynStartVoice(AlSynth *synth, AlVoice *voice, s32 param) {
         }
     }
 }
+

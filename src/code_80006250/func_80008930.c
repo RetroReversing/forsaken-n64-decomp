@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,34 +14,35 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800086B8();
+s32 checkThreadStacks();
 extern char D_80023430[];
 
-void func_80008930(s32 arg0, s32 arg1) {
-    char *__base_D_80023430;
-    void *temp_a0;
-    void *temp_v0;
-    void *var_v1;
+/* Checks thread stacks, then removes the queue node whose first word is id from the list in the given slot's table entry. */ void func_80008930(s32 id, s32 slot) {
+    char *threadTable;
+    void *node;
+    void *nextNode;
+    void *entry;
 
-    func_800086B8(arg1);
-    __base_D_80023430 = D_80023430;
-    var_v1 = (arg1 * 0x14) + __base_D_80023430;
-    if ((M2C_FIELD(var_v1, s32 *, 0) != 0) && (M2C_FIELD(var_v1, s32 *, 0x10) != 0)) {
+    checkThreadStacks(slot);
+    threadTable = D_80023430;
+    entry = (slot * 0x14) + threadTable;
+    if ((M2C_FIELD(entry, s32 *, 0) != 0) && (M2C_FIELD(entry, s32 *, 0x10) != 0)) {
 loop_2:
-        temp_a0 = M2C_FIELD(var_v1, void **, 0x10);
-        if (M2C_FIELD(temp_a0, s32 *, 0) == arg0) {
-            M2C_FIELD(temp_a0, s32 *, 0) = 0;
-            temp_v0 = M2C_FIELD(var_v1, void **, 0x10);
-            if (temp_v0 != NULL) {
-                M2C_FIELD(var_v1, void **, 0x10) = (void *) M2C_FIELD(temp_v0, void **, 0x10);
+        node = M2C_FIELD(entry, void **, 0x10);
+        if (M2C_FIELD(node, s32 *, 0) == id) {
+            M2C_FIELD(node, s32 *, 0) = 0;
+            nextNode = M2C_FIELD(entry, void **, 0x10);
+            if (nextNode != NULL) {
+                M2C_FIELD(entry, void **, 0x10) = (void *) M2C_FIELD(nextNode, void **, 0x10);
                 return;
             }
         }
-        var_v1 = M2C_FIELD(var_v1, void **, 0x10);
-        if (M2C_FIELD(var_v1, s32 *, 0x10) == 0) {
+        entry = M2C_FIELD(entry, void **, 0x10);
+        if (M2C_FIELD(entry, s32 *, 0x10) == 0) {
 
         } else {
             goto loop_2;
         }
     }
 }
+

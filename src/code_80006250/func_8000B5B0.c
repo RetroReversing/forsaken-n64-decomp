@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,8 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8000BD88(M2C_UNK);                     /* extern */
+M2C_UNK pfsPostRequest(M2C_UNK);                     /* extern */
 
-void func_8000B5B0(void) {
-    func_8000BD88(3);
+/* Queues a controller-pak request of type 3 for the PFS thread. */ void func_8000B5B0(void) {
+    pfsPostRequest(3);
 }
+

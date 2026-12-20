@@ -1,9 +1,14 @@
-#include "common.h"
-
-/* identical to func_800A2CE8 in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
-/* identical to read32 in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to read32 in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80044188 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to read32 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 typedef struct { u8 pad[8]; u8 *p; } PR_Cursor;
-s32 read32(PR_Cursor *a) { u8 b0,b1,b2,b3; b0=*a->p++; b1=*a->p++; b2=*a->p++; b3=*a->p++; return (b0<<24)|(b1<<16)|(b2<<8)|b3; }
+
+/* Reads the next four bytes at the cursor as a big-endian 32-bit value and advances the cursor past them. */
+s32 read32(PR_Cursor *cursor) {
+    u8 b0, b1, b2, b3;
+
+    b0 = *cursor->p++;
+    b1 = *cursor->p++;
+    b2 = *cursor->p++;
+    b3 = *cursor->p++;
+    return (b0 << 24) | (b1 << 16) | (b2 << 8) | b3;
+}

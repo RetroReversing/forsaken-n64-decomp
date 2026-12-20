@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to func_80243354 in All-Star Baseball '0 (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -15,8 +15,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s8 D_80176314;
+extern s8 gPlayerSelectDoneFlag;
 
-void func_800CB6FC(void) {
-    D_80176314 = 1;
+/* Marks player selection as finished by setting gPlayerSelectDoneFlag. */ void func_800CB6FC(void) {
+    gPlayerSelectDoneFlag = 1;
 }
+

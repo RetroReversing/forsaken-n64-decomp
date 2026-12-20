@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to func_800689D4 in Command&Conquer (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8009E714 in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _loadOutputBuffer in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
@@ -4346,8 +4346,8 @@ typedef struct PVoice_s {
 
 ALParam         *__allocParam(void);
 void            __freeParam(ALParam *param);
-void            _freePVoice(ALSynth *drvr, PVoice *pvoice);
-void            _collectPVoices(ALSynth *drvr);
+void            freePVoice(ALSynth *drvr, PVoice *pvoice);
+void            collectPVoices(ALSynth *drvr);
 
 s32             _timeToSamples(ALSynth *ALSynth, s32 micros);
 ALMicroTime     _samplesToTime(ALSynth *synth, s32 samples);
@@ -7766,8 +7766,8 @@ extern void 		__osGetHWIntrRoutine(OSHWIntr interrupt,
 
 
  
-extern void		func_8001F150(OSHWIntr);
-extern void		func_8001F100(OSHWIntr);
+extern void		osEnableIntMaskBits(OSHWIntr);
+extern void		clearIntMaskBits(OSHWIntr);
 
 
 
@@ -8139,10 +8139,10 @@ extern ALGlobals *alGlobals;
 
 
 Acmd *_loadOutputBuffer(ALFx *r, ALDelay *d, s32 buff, s32 incount, Acmd *p);
-Acmd *_loadBuffer(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
+Acmd *loadFxBufferCmds(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
 Acmd *_saveBuffer(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
 Acmd *_filterBuffer(ALLowPass *lp, s32 buff, s32 count, Acmd *p);
-f32  _doModFunc(ALDelay *d, s32 count);
+f32  updateModulator(ALDelay *d, s32 count);
 
 static s32 L_INC[] = { 8192 /4 /128 , 8192 /4 /128 , 8192 /2 /128  };
 
@@ -8165,7 +8165,7 @@ s32 alFxParamHdl(void *filter, s32 paramID, void *param);
 
 
 
-Acmd *_loadBuffer(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
+Acmd *loadFxBufferCmds(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
  
 
 
@@ -8184,69 +8184,56 @@ Acmd *_filterBuffer(ALLowPass *lp, s32 buff, s32 count, Acmd *p);
 
 
 
-f32 _doModFunc(ALDelay *d, s32 count);
+f32 updateModulator(ALDelay *d, s32 count);
 
 
 
-Acmd *_loadOutputBuffer(ALFx *r, ALDelay *d, s32 buff, s32 incount, Acmd *p)
+/* Copies `incount` samples of the effect input into the output buffer `buff` for * the delay line `d`. When the delay has a resampler (d->rs), it works out the * fractional resample ratio from the delay's modulation, loads a 640-byte scratch * buffer, and emits the RSP commands that resample it into `buff`. Returns the * new command list pointer. */ Acmd *_loadOutputBuffer(ALFx *r, ALDelay *d, s32 buff, s32 incount, Acmd *cmdList)
 {
-    Acmd        *ptr = p;
-    s32         ratio, count, rbuff = 640 ;
-    s16         *out_ptr;
+    Acmd        *cmd = cmdList;
+    s32         ratio, count, rbuff = 640;
+    s16         *outPtr;
     f32         fincount, fratio, delta;
     s32         ramalign = 0, length;
-    static f32  val=0.0, lastval=-10.0;
-    static f32  blob=0;
- 
-
-
+    static f32  val = 0.0, lastval = -10.0;
+    static f32  blob = 0;
 
     if (d->rs) {
         length = d->output - d->input;
-        delta = _doModFunc(d, incount);  
-         
-
-
-
-        delta /= length;   
-        delta = (s32)(delta * 0x8000 );  
-        delta = delta / 0x8000 ;
-        fratio = 1.0 - delta;   
-
-         
-
-
+        delta = updateModulator(d, incount);
+        delta /= length;
+        delta = (s32)(delta * 0x8000);
+        delta = delta / 0x8000;
+        fratio = 1.0 - delta;
 
         fincount = d->rs->delta + (fratio * (f32)incount);
-        count = (s32) fincount;  
-        d->rs->delta = fincount - (f32)count;  
+        count = (s32)fincount;
+        d->rs->delta = fincount - (f32)count;
 
-         
+        outPtr = &r->input[-(d->output - d->rsdelta)];
+        ramalign = ((s32)outPtr & 0x7) >> 1;
 
+        cmd = loadFxBufferCmds(r, outPtr - ramalign, rbuff, count + ramalign, cmd);
 
+        ratio = (s32)(fratio * 0x8000);
+        {
+            Acmd *a = (Acmd *)cmd++;
+            a->words.w0 = (8 << 24) | (0 << 16) | ((rbuff + (ramalign << 1)) & 0xFFFF);
+            a->words.w1 = ((buff & 0xFFFF) << 16) | ((incount << 1) & 0xFFFF);
+        }
+        {
+            Acmd *a = (Acmd *)cmd++;
+            a->words.w0 = (5 << 24) | ((d->rs->first & 0xFF) << 16) | (ratio & 0xFFFF);
+            a->words.w1 = osVirtualToPhysical(d->rs->state);
+        }
 
-
-
-        out_ptr = &r->input[-(d->output - d->rsdelta)];
-        ramalign = ((s32)out_ptr & 0x7) >> 1;  
-
-
-         
-
-        ptr = _loadBuffer(r, out_ptr - ramalign, rbuff, count + ramalign, ptr);
-
-         
-        ratio = (s32)(fratio * 0x8000 );
-         
-        {	Acmd *_a = (Acmd *) ptr++ ;	_a->words.w0 = (((unsigned int) (((unsigned int)( 8  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  8 )) - 1)) << (  16 )))  |	((unsigned int) (((unsigned int)(   rbuff + (ramalign<<1)  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ); _a->words.w1 = ((unsigned int) (((unsigned int)(   buff  ) & ((0x01 << (  16 )) - 1)) << (  16 )))  | ((unsigned int) (((unsigned int)(   incount<<1  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ;	} ;
-        {	Acmd *_a = (Acmd *) ptr++ ;	_a->words.w0 = (((unsigned int) (((unsigned int)( 5  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   d->rs->first  ) & ((0x01 << (  8 )) - 1)) << (  16 )))  |	((unsigned int) (((unsigned int)(   ratio  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ); _a->words.w1 = (unsigned int)(  osVirtualToPhysical(d->rs->state) );	} ;
-
-        d->rs->first = 0;  
-        d->rsdelta += count - incount;  
+        d->rs->first = 0;
+        d->rsdelta += count - incount;
     } else {
-        out_ptr = &r->input[-d->output];
-        ptr = _loadBuffer(r, out_ptr, buff, incount, ptr);
+        outPtr = &r->input[-d->output];
+        cmd = loadFxBufferCmds(r, outPtr, buff, incount, cmd);
     }
 
-    return ptr;
+    return cmd;
 }
+

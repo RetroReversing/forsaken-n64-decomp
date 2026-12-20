@@ -1,26 +1,26 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 extern s8 D_800220A4[];
 extern s16 D_8004010E;
 extern s16 D_80040178;
 
-void func_800CDAA4(u8 *arg0) {
+/* Exchange-sorts the index list in ascending order of the key values in D_800220A4. */ void func_800CDAA4(u8 *indices) {
     s32 i;
     s32 j;
     u8 *p;
     u8 *q;
-    u8 a;
-    u8 b;
+    u8 idxA;
+    u8 idxB;
 
     for (i = 0; i < D_8004010E + D_80040178; i++) {
-        p = arg0 + i;
+        p = indices + i;
         for (j = i + 1; j <= D_8004010E + D_80040178; j++) {
-            q = arg0 + j;
-            a = *(arg0 + i);
-            b = *q;
-            if (D_800220A4[a] < D_800220A4[b]) {
-                *(arg0 + i) = b;
-                *q = a;
+            q = indices + j;
+            idxA = *(indices + i);
+            idxB = *q;
+            if (D_800220A4[idxA] < D_800220A4[idxB]) {
+                *(indices + i) = idxB;
+                *q = idxA;
             }
         }
     }

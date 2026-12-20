@@ -1,5 +1,5 @@
-#include "common_local_source_382252089727.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* identical to func_80064020 in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
 
 
@@ -410,11 +410,11 @@ extern OSTime osThreadProfileReadTimeTh(OSThread*);
 extern u32 func_80066340(void);
 extern s32 D_80000304;
 extern void *D_80000308;
-extern s32 D_80000300;
+extern s32 osTvType;
 extern s32 D_8000030C;
 extern s32 D_80000310;
 extern s32 D_80000314;
-extern u32 D_80000318;
+extern u32 osMemSize;
 extern s32 D_8000031C[];
 extern u64 osClockRate;
 extern OSIntMask D_80079550;
@@ -640,9 +640,9 @@ extern OSPifRam D_800BF2F0;
 extern OSPifRam D_80156BF0;
 extern u8 D_800E81C8;
 
-s32 func_8001D13C(OSPfs* pfs, __OSInodeCache* cache);
-s32 func_8001D294(OSPfs* pfs, __OSInodeUnit fpage, __OSInodeCache* cache);
-s32 osPfsChecker(OSPfs* pfs) {
+s32 pfsBuildInodeCache(OSPfs* pfs, __OSInodeCache* cache);
+s32 pfsCountInodeHits(OSPfs* pfs, __OSInodeUnit fpage, __OSInodeCache* cache);
+/* Checks the controller pak file system: clears directory entries whose inode chain is broken, rebuilds the inode tables, and sets or clears the fixed-bit in pfs->status. */ s32 osPfsChecker(OSPfs* pfs) {
     int j;
     s32 ret;
     __OSInodeUnit next_page;
@@ -663,7 +663,7 @@ s32 osPfsChecker(OSPfs* pfs) {
     if (ret != 0) {
         return ret;
     }
-    ret = func_8001D13C(pfs, &cache); if (ret != 0) return ret;
+    ret = pfsBuildInodeCache(pfs, &cache); if (ret != 0) return ret;
     for (j = 0; j < pfs->dir_size; j++) {
         ret = __osContRamRead(pfs->queue, pfs->channel, pfs->dir_table + j, (u8*)&tmp_dir); if (ret != 0) return ret;
         if (tmp_dir.company_code != 0 && tmp_dir.game_code != 0) {
@@ -678,7 +678,7 @@ s32 osPfsChecker(OSPfs* pfs) {
                         return ret;
                     }
                 }
-                if ((cc = func_8001D294(pfs, next_page, &cache) - cl) != 0) {
+                if ((cc = pfsCountInodeHits(pfs, next_page, &cache) - cl) != 0) {
                     break;
                 }
                 cl = 1;
@@ -743,7 +743,7 @@ s32 osPfsChecker(OSPfs* pfs) {
     }
     return 0;
 }
-s32 func_8001D13C(OSPfs* pfs, __OSInodeCache* cache) {
+s32 pfsBuildInodeCache(OSPfs* pfs, __OSInodeCache* cache) {
     int i;
     int n;
     int offset;
@@ -772,7 +772,7 @@ s32 func_8001D13C(OSPfs* pfs, __OSInodeCache* cache) {
     }
     return 0;
 }
-s32 func_8001D294(OSPfs* pfs, __OSInodeUnit fpage, __OSInodeCache* cache) {
+s32 pfsCountInodeHits(OSPfs* pfs, __OSInodeUnit fpage, __OSInodeCache* cache) {
     int j;
     int n;
     int hit;
@@ -804,3 +804,4 @@ s32 func_8001D294(OSPfs* pfs, __OSInodeUnit fpage, __OSInodeCache* cache) {
     }
     return hit;
 }
+

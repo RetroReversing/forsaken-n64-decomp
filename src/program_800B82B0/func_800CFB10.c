@@ -1,12 +1,13 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 extern u8 D_800220AD;
 extern s32 D_800E5A40;
-extern s32 D_800E5A48;
+extern s32 gStorageFreeSpace;
 
-void func_800CFB10(void) {
-    if ((D_800220AD == 0) && (D_800E5A40 != 0x10) && (((s32) D_800E5A48 / 256) != 0)) {
+/* Sets the flag at 0x800220AD once storage has at least 256 bytes free, unless the state at D_800E5A40 is 0x10. The flag is never cleared here. */ void func_800CFB10(void) {
+    if ((D_800220AD == 0) && (D_800E5A40 != 0x10) && (((s32) gStorageFreeSpace / 256) != 0)) {
         D_800220AD = 1;
     }
 }
+
