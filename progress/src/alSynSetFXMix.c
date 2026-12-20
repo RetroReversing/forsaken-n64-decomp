@@ -1,65 +1,50 @@
-/* identical to alSynSetFXMix in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynSetFXMix in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynSetFXMix in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynSetFXMix in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynSetFXMix in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynSetFXMix in CARMAGEDDON64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80073AE0 in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800A1580 in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
-/* adapted from similar verified C in func_800A1610 in Bust A Move '99 (matched), with its names changed by decompdecomp */
-/* identical to alSynSetPan in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynSetFXMix in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80048B40 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynSetFXMix in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynSetFXMix in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 void *__allocParam();
-
-/* Queues a pan change for a voice. If the voice has a handler and a parameter block can be
- * allocated, the block gets type 0xC, the pan value (low byte), a time of the synth's time
- * (+0x1C) plus the voice object's +0xD8 field, and no next link. The voice's object at +0xC
- * then gets it through its handler (msg 3). */
+/* Queues an effects-mix change for a voice. If the voice has a handler and a message block can
+ * be allocated, the block gets type 0x10, the mix value (low byte), a time of the synth's time
+ * (+0x1C) plus the voice object's +0xD8 field, and no next link. The voice's target object
+ * at +0xC then receives it through its handler (msg 3). */
 void alSynSetFXMix(void *synth, void *voice, s32 pan)
 {
   s32 (*handler)(void *, s32, void *);
-  s32 time;
-  s32 panValue;
-  void *param;
-  void *obj;
-  void *voicePtr;
-  void *synthPtr;
+  s32 msgTime;
+  s32 mixByte;
+  void *msg;
+  void *target;
+  void *voiceObj;
+  void *synthObj;
 
-  voicePtr = voice;
-  handler = *((s32 (**)(void *, s32, void *)) (((char *) voicePtr) + 8));
-  synthPtr = synth;
-  panValue = pan;
+  voiceObj = voice;
+  handler = *((s32 (**)(void *, s32, void *)) (((char *) voiceObj) + 8));
+  synthObj = synth;
+  mixByte = pan;
   if (handler != NULL)
   {
-    param = __allocParam();
-    if (param != NULL)
+    msg = __allocParam();
+    if (msg != NULL)
     {
-      handler = *((s32 (**)(void *, s32, void *)) (((char *) voicePtr) + 8));
-      time = *((s32 *) (((char *) synthPtr) + 0x1C));
-      obj = *((void **) (((char *) handler) + 0xD8));
+      handler = *((s32 (**)(void *, s32, void *)) (((char *) voiceObj) + 8));
+      msgTime = *((s32 *) (((char *) synthObj) + 0x1C));
+      target = *((void **) (((char *) handler) + 0xD8));
       handler = (s32 (*)(void *, s32, void *)) 0xC;
-      *((s16 *) (((char *) param) + 8)) = 16;
+      *((s16 *) (((char *) msg) + 8)) = 16;
       do
       {
 #ifdef PORT
-        *((s32 *) (((char *) param) + 0xC)) = panValue & 0xFF;
-        *((s32 *) (((char *) param) + 0)) = 0;
-        time += *((s32 *) (((char *) handler) + 0xD8));
+        *((s32 *) (((char *) msg) + 0xC)) = mixByte & 0xFF;
+        *((s32 *) (((char *) msg) + 0)) = 0;
+        msgTime += *((s32 *) (((char *) handler) + 0xD8));
 #else
-        handler = (s32 (*)(void *, s32, void *)) (panValue & 0xFF);
-        do { *((s32 (**)(void *, s32, void *)) (((char *) param) + 0xC)) = handler; *((s32 *) (((char *) param) + 0)) = 0; } while (0);
-        time += obj;
+        handler = (s32 (*)(void *, s32, void *)) (mixByte & 0xFF);
+        do { *((s32 (**)(void *, s32, void *)) (((char *) msg) + 0xC)) = handler; *((s32 *) (((char *) msg) + 0)) = 0; } while (0);
+        msgTime += target;
 #endif
-        *((s32 *) (((char *) param) + 4)) = time;
+        *((s32 *) (((char *) msg) + 4)) = msgTime;
       }
       while (0);
-      handler = *((s32 (**)(void *, s32, void *)) (((char *) voicePtr) + 8));
-      obj = *((void **) (((char *) handler) + 0xC));
-      handler = *((s32 (**)(void *, s32, void *)) (((char *) obj) + 8));
-      handler(obj, 3, param);
+      handler = *((s32 (**)(void *, s32, void *)) (((char *) voiceObj) + 8));
+      target = *((void **) (((char *) handler) + 0xC));
+      handler = *((s32 (**)(void *, s32, void *)) (((char *) target) + 8));
+      handler(target, 3, msg);
     }
   }
 }

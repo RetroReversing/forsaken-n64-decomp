@@ -1,8 +1,8 @@
 /* identical to func_8007766C in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001D6A0 in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001D6A0 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
-/* adapted from similar verified C in func_8001D6A0 in V-RALLY-PAL (matched), with its names changed by decompdecomp */
-extern s32 D_800B5D6C;
+/* identical to contRamPrepareReadCmd in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
+/* identical to contRamPrepareReadCmd in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
+/* adapted from similar verified C in contRamPrepareReadCmd in V-RALLY-PAL (matched), with its names changed by decompdecomp */
+extern s32 contRamReadFlag;
 extern s8 contRamReadPending;
 
 typedef struct {
@@ -17,7 +17,7 @@ typedef struct {
 /* Writes one controller-pak request into the PIF RAM buffer: zeroes zero_count
  * bytes, then the 6-byte command header (1, 3, 0, 0xFF, 0xFF, 0xFF), then the
  * 0xFE terminator. The word at PIF offset 0x3C is set to 1 as the request flag. */
-void func_8001D6A0(s32 zero_count) {
+void contRamPrepareReadCmd(s32 zero_count) {
     s32 i;
     Pack6 cmd;
     Pack6 *pif;
@@ -25,7 +25,7 @@ void func_8001D6A0(s32 zero_count) {
     u8 fill;
     s8 pad[8];
 
-    status_word = &D_800B5D6C;
+    status_word = &contRamReadFlag;
     pif = (Pack6 *)((s8 *)status_word - 0x3C);
     i = 0;
     *status_word = 1;

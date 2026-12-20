@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1797791940.727797,
- "revision": 2579,
+ "saved_at": 1797792034.044367,
+ "revision": 2583,
  "title": "Forsaken",
  "platform": "n64",
  "game": {
@@ -4117,7 +4117,7 @@
   },
   "8466644:2148316036": {
    "vram": 2148316036,
-   "function": "func_800CB384",
+   "function": "syncSaveStatusFlags",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -4644,19 +4644,6 @@
     "-fno-builtin"
    ],
    "reason": "Preserve calls after builtin symbol rename: cosf"
-  },
-  "65744:2147546320": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "alBnkfNew",
-   "vram": 2147546320
   }
  },
  "instructions": "",
@@ -4751,8 +4738,7 @@
   "local_source_382252089941": "common_local_source_382252089941.h",
   "local_source_382252089943": "common_local_source_382252089943.h",
   "local_source_382252089945": "common_local_source_382252089945.h",
-  "local_source_382252089946": "common_local_source_382252089946.h",
-  "code_80006250": "common_code_80006250.h"
+  "local_source_382252089946": "common_local_source_382252089946.h"
  },
  "functions": {
   "main": {
@@ -6138,7 +6124,7 @@
   "alSynSetPitch": {
    "vram": 2147583088,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "alSynSetVol": {
    "vram": 2147583232,
@@ -6148,12 +6134,12 @@
   "alSynSetFXMix": {
    "vram": 2147583424,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "alSynSetPan": {
    "vram": 2147583568,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_800186E0": {
    "vram": 2147583712,
@@ -6300,12 +6286,12 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_800198D0": {
+  "siRawReadWord": {
    "vram": 2147588304,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "func_80019960": {
+  "siIsBusy": {
    "vram": 2147588448,
    "matched_by": "autopilot",
    "readable": false
@@ -6545,7 +6531,7 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_8001D6A0": {
+  "contRamPrepareReadCmd": {
    "vram": 2147604128,
    "matched_by": "autopilot",
    "readable": false
@@ -7240,7 +7226,7 @@
    "matched_by": "",
    "readable": true
   },
-  "func_800CB384": {
+  "syncSaveStatusFlags": {
    "vram": 2148316036,
    "matched_by": "",
    "readable": false
@@ -7723,7 +7709,7 @@
   "func_800CB0BC": "local_source_382252089868",
   "func_800CB0E0": "local_source_382252089869",
   "sceneTransitionInit": "local_source_382252089871",
-  "func_800CB384": "local_source_382252089873",
+  "syncSaveStatusFlags": "local_source_382252089873",
   "menuNextEnabledEntry": "local_source_382252089883",
   "menuPhaseUpdate": "local_source_382252089894",
   "menuPollCursorInput": "local_source_382252089895",
@@ -9790,13 +9776,13 @@
    "status": "open"
   },
   {
-   "name": "func_800198D0",
+   "name": "siRawReadWord",
    "vram": 2147588304,
    "size": 144,
    "status": "open"
   },
   {
-   "name": "func_80019960",
+   "name": "siIsBusy",
    "vram": 2147588448,
    "size": 24,
    "status": "open"
@@ -10084,7 +10070,7 @@
    "status": "open"
   },
   {
-   "name": "func_8001D6A0",
+   "name": "contRamPrepareReadCmd",
    "vram": 2147604128,
    "size": 144,
    "status": "open"
@@ -10930,7 +10916,7 @@
    "status": "open"
   },
   {
-   "name": "func_800CB384",
+   "name": "syncSaveStatusFlags",
    "vram": 2148316036,
    "size": 144,
    "status": "open"
@@ -13482,6 +13468,18 @@
    "kind": "func"
   },
   {
+   "name": "siRawReadWord",
+   "address": 2147588304,
+   "size": 144,
+   "kind": "func"
+  },
+  {
+   "name": "siIsBusy",
+   "address": 2147588448,
+   "size": 24,
+   "kind": "func"
+  },
+  {
    "name": "siWriteWordChecked",
    "address": 2147588480,
    "size": 108,
@@ -13755,6 +13753,12 @@
    "name": "__osPfsGetStatus",
    "address": 2147603904,
    "size": 224,
+   "kind": "func"
+  },
+  {
+   "name": "contRamPrepareReadCmd",
+   "address": 2147604128,
+   "size": 144,
    "kind": "func"
   },
   {
@@ -14220,6 +14224,12 @@
    "kind": "data"
   },
   {
+   "name": "contRamReadFlag",
+   "address": 2148228460,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "rumbleOnBlocks",
    "address": 2148228464,
    "size": 0,
@@ -14421,6 +14431,12 @@
    "name": "drawFadeOverlay",
    "address": 2148315760,
    "size": 276,
+   "kind": "func"
+  },
+  {
+   "name": "syncSaveStatusFlags",
+   "address": 2148316036,
+   "size": 144,
    "kind": "func"
   },
   {

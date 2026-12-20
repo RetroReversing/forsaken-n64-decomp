@@ -873,6 +873,15 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:18d684508f34a10c9e8fe913cef132b98872d22b1ca1846e773e341018b62b4d"
  },
  {
+  "function": "alBnkfNew",
+  "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 148-byte function fingerprint 2c18040c9d381bd6745511e0e71d0ffcdfa78814; one name across selected SDK signatures, unique target fingerprint. Libraries: LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; built in / decompals/ultralib e24c836796df; libUltra 2.0H; libultra 2.0H / LIBGULTRA.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; libultra 2.0H / LIBGULTRA_ROM.A / sha256:57ddc0a4d24548bbf301ad8bb9de60a69e9e79f84fc1024d8e634cac5c048629. Name inferred from library code; not a verified C match.",
+  "by": "autopilot",
+  "created_at": 1795952961.797106,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:de8faafd1392a0aed1c407e380e58ce3e03855b8775981acaf9e03a294ec3ea4"
+ },
+ {
   "function": "_bnkfPatchBank",
   "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 172-byte function fingerprint a72aeeb1068a529e61339d8b330ec7aab7ba0cf1; one name across selected SDK signatures, unique target fingerprint. Libraries: LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; built in / decompals/ultralib e24c836796df; libUltra 2.0H; libultra 2.0H / LIBGULTRA.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; libultra 2.0H / LIBGULTRA_ROM.A / sha256:57ddc0a4d24548bbf301ad8bb9de60a69e9e79f84fc1024d8e634cac5c048629. Name inferred from library code; not a verified C match.",
   "by": "autopilot",
@@ -2083,7 +2092,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9056724042a8c1781430ee7bc9352a548c959cc5a8650d406f0b0146f9f82881"
  },
  {
-  "function": "func_800CB384",
+  "function": "syncSaveStatusFlags",
   "text": "Best under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2: 2065 (revision 368379cb574348450330), from the saved 2700. Its source: u8 *p = D_800DCF6C with *(u16 *)(p + off) accesses, s16 D_80022098, s32 D_80040138, u8 D_80040151/D_8004017C. Tried and worse: p assigned inside each if-arm (3280); a u16 local v with one store per if (2095, close but the target's delay-slot lui/addiu placement differs). Remaining diff: the target places lui/addiu of D_800DCF6C in the beqz delay slot and repeats addiu after the else; ours hoists the address differently. Next step: try the 2065 source with the second if's base recomputed (addiu after the first store) to match the target's second addiu, or check with compiler_experiments whether -fschedule-insns2 off moves the delay-slot placement.",
   "by": "claude-haiku-62",
   "created_at": 1797183075.488753,
@@ -3661,7 +3670,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:335baecd59c221aa608be8fd1001278922e7df9650742bb4ed5346bcc850f46e"
  },
  {
-  "function": "func_800CB384",
+  "function": "syncSaveStatusFlags",
   "text": "Not matched. Best 2065 under own profile (candidate 368379cb574348450330); -O2 closer attempt 1250. Remaining diff: target keeps the base `p = D_800DCF6C` in $v1 and reads/writes both halfwords via `lhu/sh 0x9c($v1)` and `0x34($v1)` with the `andi 0xfffe` / `ori 1` on the same register, with the `beqz` on D_800E5A50 first and the `lui $v1` for D_800DCF6C after the lw. Ours emits `lui D_800DCF6C+0x9c` (offset folded into the address) and a separate `lui $at` for the store. Next step: write the pointer as a `u8 *p` declared and assigned before the `if`, and use `*(u16 *)(p + 0x9c)` with p read after the lw of D_800E5A50 (so the lui is emitted after the branch test), keeping the two if-arms as separate statements.",
   "by": "claude-haiku-63",
   "created_at": 1797192614.067148,
@@ -4987,7 +4996,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:e9c44f17360b206abcbc29b4d619b6dbb7128a0eaa681351be74ad836f895d88"
  },
  {
-  "function": "func_800CB384",
+  "function": "syncSaveStatusFlags",
   "text": "Not matched. Saved best 2065 (kmc profile, cached pointer p = D_800DCF6C) stays best. Tried: sn-n64 -O1 with the saved C 2975; sn-n64 -O2 1250; re-reading D_800DCF6C directly in each if-arm, with the D_800DCF6C+0x9C address folded into the arms, scores 2730 (worse, folds the offset into the symbol and mis-addresses the loads). Mismatch is structural: target uses lui/addiu $v1 = &D_800DCF6C once per arm, then lhu 0x9C($v1) / lhu 0x34($v1), and computes the 0x1C000 mask as `lui $v1,1; ori $v1,0xC000` before `and`. Next step: keep the cached pointer `u8 *p = D_800DCF6C` (the 2065 form) and fix only the mask: write `D_8002209C & 0x1C000` as a separate s32 local computed before the first if, under the kmc profile, then compare.",
   "by": "claude-haiku-62",
   "created_at": 1797196935.233804,
@@ -6767,7 +6776,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:cd2f2418642e38ebb58c2e6178175ea15cb3d6a3602e5fbc73dac7e074fe34d9"
  },
  {
-  "function": "func_800CB384",
+  "function": "syncSaveStatusFlags",
   "text": "Not matched. Best under sn-n64-272-0004 -G0 -mips3 -O2 -mgas -meb -mhard-float: score 495 (86.2%) with the u16-array form above (D_800DCF6C[0x4E] / [0x1A] indexing; the old u8*-pointer form scores 1250). First half matches exactly. Remaining diff is scheduling in the second half: target does lui $v1,1 before the lui/lw of D_8002209C, and emits sb D_8004017C, then lh D_80022098 AFTER the sb (reusing $v1), then sw. Ours hoists lh D_80022098 into $a0 before the sb. Tried without gain: s32 temp for D_8002209C (495), &=/|= compound ops (495), (s32) cast on D_80022098 (495), swapping last two statements (635, worse). Own-profile (kmc) candidate is poor (2730); use the sn64 profile. Next step: try declaring D_80022098 as u16 or D_8004017C as s8, to stop the lh being hoisted above the sb.\n(The best attempt is now C that does what the game does, score 2730: the lower-scoring C before it doesn't.)",
   "by": "claude-haiku-62",
   "created_at": 1797207291.828676,
@@ -6956,7 +6965,7 @@
   "score_after": 955
  },
  {
-  "function": "func_800CB384",
+  "function": "syncSaveStatusFlags",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-63: under sn-n64-272-0004 -O2 the saved-profile C scores 495 (86.2%); with the 0x1C000 test written as (x & 0x1C000) != 0 it is still 495. -O1 gives 520. Remaining diff: the target computes lui $v1,1 before the lui/lw of D_8002209C, and in the tail it stores D_8004017C (sb) before loading D_80022098 (lh) into $v1, with the sw using $v1. Ours hoists the lh of D_80022098 above the sb and uses $a0. Next step: try an -O2 variant that reads D_80022098 into a local after the D_8004017C store, or a version where D_8002209C is read through a u32 local.",
   "by": "claude-haiku-63",
   "created_at": 1797207794.960652,
@@ -7101,7 +7110,7 @@
   "score_after": 19732
  },
  {
-  "function": "func_800CB384",
+  "function": "syncSaveStatusFlags",
   "text": "claude-haiku-62 (session 4): under sn-n64-272-0004 -O2 (not the function's default profile, which scores 2730) the saved C gives 495. Tried three tail variants (u8 temporary for the sb, (s32) cast on the lh/sw, and the sb/lh moved between the two if-blocks): all 495, unchanged. Remaining diff: the target loads D_80022098 (lh) only after the sb and reuses $v1 for it; ours hoists lh into $a0 before the sb. The first half also differs: target emits lui $v1,1 before lui/lw of D_8002209C. Next step: try a volatile-free form that keeps the lh after the store, e.g. a second u8/s16 pointer via a local address `s16 *p = &D_80022098;`, or accept 495 as a stopping point.",
   "by": "claude-haiku-62",
   "created_at": 1797208678.900334,
@@ -16279,14 +16288,5 @@
   "created_at": 1797791682.334545,
   "score_before": 0,
   "score_after": 0
- },
- {
-  "function": "alBnkfNew",
-  "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 148-byte function fingerprint 2c18040c9d381bd6745511e0e71d0ffcdfa78814; one name across selected SDK signatures, unique target fingerprint. Libraries: LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; built in / decompals/ultralib e24c836796df; libUltra 2.0H; libultra 2.0H / LIBGULTRA.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; libultra 2.0H / LIBGULTRA_ROM.A / sha256:57ddc0a4d24548bbf301ad8bb9de60a69e9e79f84fc1024d8e634cac5c048629. Name inferred from library code; not a verified C match.",
-  "by": "autopilot",
-  "created_at": 1795952961.797106,
-  "score_before": 0,
-  "score_after": 0,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:de8faafd1392a0aed1c407e380e58ce3e03855b8775981acaf9e03a294ec3ea4"
  }
 ]

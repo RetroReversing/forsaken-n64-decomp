@@ -3,7 +3,7 @@
 extern s8 D_800A3B34;
 extern u8 contRamReadCmds[];
 s32 __osSiRawStartDma(s32, void *);
-s32 func_8001D6A0(s32);
+s32 contRamPrepareReadCmd(s32);
 s32 func_8001D730(s32, void *);
 s32 osRecvMesg(s32, void *, s32);
 
@@ -12,7 +12,7 @@ s32 osRecvMesg(s32, void *, s32);
     u8 ackBuf[8];
     s32 dmaStatus;
 
-    func_8001D6A0(arg1);
+    contRamPrepareReadCmd(arg1);
     __osSiRawStartDma(1, contRamReadCmds);
     osRecvMesg(arg0, ackBuf, 1);
     dmaStatus = __osSiRawStartDma(0, contRamReadCmds);

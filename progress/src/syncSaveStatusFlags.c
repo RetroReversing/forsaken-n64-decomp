@@ -6,7 +6,7 @@ extern u8 D_8004017C;
 extern u16 D_800DCF6C[];
 extern s32 gMatchingSaveFileCount;
 
-void func_800CB384(void) {
+void syncSaveStatusFlags(void) {
     if (gMatchingSaveFileCount != 0) {
         D_800DCF6C[0x4E] = D_800DCF6C[0x4E] & 0xFFFE;
     } else {

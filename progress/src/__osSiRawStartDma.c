@@ -30,7 +30,7 @@
 /* identical to __osSiRawStartDma in BASS HUNTER 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osSiRawStartDma in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8029C638 in South Park (local match library) (matched), with its names changed by decompdecomp */
-s32 func_80019960(void) ;
+s32 siIsBusy(void) ;
                                                   
  
 
@@ -52,7 +52,7 @@ s32 osWritebackDCache(s32, s32);
     if (dramAddr & 3) {
         alAssert(&D_80001970, &D_80001974, 0x37);
     }
-    if (func_80019960() != 0) {
+    if (siIsBusy() != 0) {
         return -1;
     }
     if (isWrite == 1) {
