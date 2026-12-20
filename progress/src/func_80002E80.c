@@ -11,12 +11,16 @@ void *func_80002E80(void *dst, s32 c, u32 n) {
     word = (val << 24) | (val << 16) | (val << 8) | val;
     cnt = n;
     if ((u32)p & 3) {
-        if (cnt != 0) {
-            do {
-                *p = c;
-                p++;
-                cnt--;
-            } while ((u32)p & 3);
+        while (1) {
+            if (cnt == 0) {
+                break;
+            }
+            *p = c;
+            p++;
+            cnt--;
+            if (((u32)p & 3) == 0) {
+                break;
+            }
         }
     }
     words = cnt >> 2;

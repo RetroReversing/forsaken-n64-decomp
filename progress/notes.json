@@ -1574,15 +1574,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:2e2f869dfcf4fddd79c442fe8a7297c07ad87c39897aaeb7d1538ad5ca90db11"
  },
  {
-  "function": "func_80002E80",
-  "text": "memset-like (dst, c, n) returning dst. Best 1205 (saved, the ret=dst / val=c&0xFF / head-while(cnt) with break form). Target keeps the return pointer in $t0 and reuses $a0 for the word value; byte stores use raw $a1. Mine returns from $a0 and puts the masked value in $v1, so register assignment is off. The compiler emits branch-likely (bnel/beql) where the target has plain branches. Tried: ret copy, masked value in a new variable (1205), `while (cnt && p&3)` head (1225), words computed before head (1705, worse), break-after-increment (1205). Next step: try writing the head loop as a do/while under `if (cnt)`, or reassigning the parameter c to c&0xFF after the return pointer is copied.",
-  "by": "claude-haiku-63",
-  "created_at": 1797179410.946737,
-  "score_before": 1805,
-  "score_after": 1205,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d2c19ea1033533c8cd169e4829ad3598e834c81853f16481f75e736d3ed385c6"
- },
- {
   "function": "crashDrawGlyph",
   "text": "Best saved 150 (historical machine draft, not reverified). The B45C-style rewrite scores 250 (92.8%): the `(arg3-1)&0xFF` range check is computed in `$v0` instead of `$a3`, and `move $s0,$a0` is emitted before the check. Hoisting `s = arg3 & 0xFF` above the check with `base = arg0` made it worse (630). Target keeps arg3 in `$a3` for the range test and the index in `s1`, with `move $v0,$a3` before the test and `andi s1,v0,0xff` after it. Next step: write the range test on a separate `u32 t = arg3 - 1` local so the subtraction result lives in `$v0` as in the target, then `s = t & 0xFF` for the index.",
   "by": "claude-haiku-62",
@@ -8057,15 +8048,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:98a99598624cec4dc70cf2e0b09d6163c2b1665d909239db760371da7604e1d8"
  },
  {
-  "function": "func_80002E80",
-  "text": "Four compiles this claim. Best this claim: 1130 (candidate revision 5ef1e2bd52176e89de36), while saved best stays 805 from a different source. Using while-loops (no break, no branch-likely) for the alignment, word, and tail loops removed the bnel/beql problem and scored 1130. Remaining differences: the target has `move $t0,$a0` (dst kept in $t0) and computes val in $a0, while mine uses $v0 for val; the target's alignment test is `andi $v0,$t0,3` on the original dst, not on p. Next step: rewrite the alignment test to use the original dst (e.g. test (u32)ret & 3 with ret as the saved dst, and only then enter the byte loop), and check whether the word section needs its own if guard.",
-  "by": "claude-haiku-62",
-  "created_at": 1797226661.877263,
-  "score_before": 1205,
-  "score_after": 1130,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d2c19ea1033533c8cd169e4829ad3598e834c81853f16481f75e736d3ed385c6"
- },
- {
   "function": "updateSceneSlotEvents",
   "text": "claude-haiku-63 (3rd pass, no match, releasing as blocked). Tried at -O1 with the candidate C: score 1657. Tried at -O2 with D_80176334 read as the first statement in the if block: score 1785, worse than saved 1270. Target loads lui %hi(D_80176334) into $a0 before the D_800E53A0 base, then does lw from %lo(D_80176334)($a0) after the 0x28 load; source-order hoisting does not reproduce this, and 12 earlier local repairs plus the -O1 profile also failed. Next step: restore saved best 1270 via get_candidate(base=\"saved_best\") and try a D_80176334 read through a pointer computed before the if, or accept 1270 as a near-miss.",
   "by": "claude-haiku-63",
@@ -8234,15 +8216,6 @@
   "score_before": 180,
   "score_after": 180,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:ed9bd3159f35e620c0d046ddf06d43b9e07bd08ceb82e52ef11d405ee627ec38"
- },
- {
-  "function": "func_80002E80",
-  "text": "Best candidate ed1b27a6eb180e73fbd2 scores 10: all 34 insns match except one branch: the alignment loop's bnez targets 0x2c in the target but 0x34 in ours (our loop body is 2 instrs longer). Word loop uses a separate q pointer then p = q; that fixed the 645 -> 10 gap. Tried: moving cnt-- before p++ inside the align loop (still 10, same diff), adding a no-op p = p (still 10). Next step: the extra 2 instructions are likely before the align loop's sb (the n-nonzero guard being duplicated or the p&3 test hoisted); try writing the align block as while (cnt != 0 && ((u32)p & 3)) with the p&3 test outside the if, or a goto-free rotated loop.",
-  "by": "claude-haiku-62",
-  "created_at": 1797268066.88671,
-  "score_before": 635,
-  "score_after": 10,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d2c19ea1033533c8cd169e4829ad3598e834c81853f16481f75e736d3ed385c6"
  },
  {
   "function": "func_800063D0",
@@ -8464,15 +8437,6 @@
   "score_before": 180,
   "score_after": 180,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:ed9bd3159f35e620c0d046ddf06d43b9e07bd08ceb82e52ef11d405ee627ec38"
- },
- {
-  "function": "func_80002E80",
-  "text": "Best stays score 10 (revision ed1b27a6eb180e73fbd2). Remaining diff is one branch: the align loop's bnez v0 goes back to 0x2c (the `beqz a2` cnt-guard at the loop head), ours goes to 0x34. So the target re-tests cnt inside the align loop and ours does not. Tried this round: while(cnt!=0) with early break on p aligned (400, the loop becomes beqz/bnel), do{ if(cnt==0) break; ...} while(p&3) (400, same shape). Both change the loop shape more than the target does. Next step: keep the 10 source and try a different loop-head form that keeps the single bnez back-edge, e.g. a for-loop with the cnt test in the condition (for (; cnt != 0 && (p&3); ) ...) or a combined condition, rather than an explicit break.",
-  "by": "claude-haiku-63",
-  "created_at": 1797269099.196262,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d2c19ea1033533c8cd169e4829ad3598e834c81853f16481f75e736d3ed385c6"
  },
  {
   "function": "phaseStartPending",
@@ -8936,15 +8900,6 @@
   "score_before": 1190,
   "score_after": 1190,
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0a4d59ae705e629bc62d78953d501fac4e012eb27d0ff6b88a5350401c67846f"
- },
- {
-  "function": "func_80002E80",
-  "text": "Not matched; saved best stays score 10 (ed1b27a6eb180e73fbd2). Why I stop: the only remaining difference is the align loop's back-edge shape. Target: loop head tests cnt (beqz a2), body is store/p++/p&3, bottom `bnez v0` back to the head, and cnt-- sits in the bnez delay slot (runs on both paths). Four restructurings of the align loop (do/while with break on cnt, for(;;) with more temp, while(cnt) with aligned break, cnt-- before/after the test) all give 400 with the same beqz/bnel shape, and the local-repair batch (6 variants) gave nothing new (2 is 605). The compiler keeps the cnt-- before the p&3 test. Next step: try compiler_experiments on loop-rotation/scheduling flags for this function, or a C that puts the cnt-- in a separate statement after a temp `more` on the exit path; the saved score-10 C is the start point.",
-  "by": "claude-haiku-63",
-  "created_at": 1797270107.038214,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d2c19ea1033533c8cd169e4829ad3598e834c81853f16481f75e736d3ed385c6"
  },
  {
   "function": "func_800CC6F8",
@@ -10395,14 +10350,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:50f3203162466410dc25357f01a7d41c3307a345f7a812f356dabc8107be2512"
  },
  {
-  "function": "func_80002E80",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Still score 10 (ed1b27a6eb180e73fbd2). Confirmed on disassembly: the align loop is { beqz cnt -> exit; sb; p++; cnt--(in bnez delay slot, runs on both paths); andi p,3; bnez back to the cnt test }. Variants with break-on-cnt or while(cnt) gave 400 (worse). Next step: keep cnt-- after the store and before the p&3 test in one block, with the outer if((u32)p&3) guard removed, and let the loop head test cnt.",
-  "by": "claude-haiku-63",
-  "created_at": 1797273332.416564,
-  "score_before": 10,
-  "score_after": 10
- },
- {
   "function": "queueSpriteDraw",
   "text": "claude-haiku-5-5: rechecked saved best rev 0e6ce6a424fdf573b6c8, score 120 (98.4%), not improved this round. Remaining diff: target loads D_80176304 into $v1 right at entry (lui $t0 / lw $v1 before the 0x34($sp) stack-arg loads); candidate loads the stack args first and the index later. Earlier attempts to hoist the index into a u32 local scored 5442 (worse). Next step: try a form where the index load happens before any stack-arg use, e.g. declare the index read as the first statement with the bounds check using that value, and keep base as a local pointer.",
   "by": "claude-haiku-62",
@@ -11080,15 +11027,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:720461b0fcc389db1591a7ed9df30eff066335de35198a20baaee2eb02a7054e"
  },
  {
-  "function": "func_80002E80",
-  "text": "Stopping: saved best stays score 10 (ed1b27a6eb180e73fbd2); not matched. Remaining diff is the align loop shape. Target: loop head at 0x2c tests cnt (beqz a2), body is sb/p++/andi p,3, bnez v0 back to head, cnt-- in the bnez delay slot; fallthrough runs the words computation. Every source form tried reached a different shape and scored worse: (a) while(cnt){store;p++;cnt--;if(!(p&3))break;} -> 400; (b) cnt-- after the p&3 test with break -> 410; (c) while(cnt && p&3) with outer guard removed -> 545 (the compiler hoists p=dst and emits its own cnt test, so the head does not match). Next step: the target head likely comes from a for/while whose body ends with the p&3 test and whose condition is cnt; try a do-while over cnt with the p&3 check as a conditional continue (if ((p&3)==0) break) placed before cnt--, and compare the first differing row.",
-  "by": "claude-haiku-62",
-  "created_at": 1797286967.367269,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d2c19ea1033533c8cd169e4829ad3598e834c81853f16481f75e736d3ed385c6"
- },
- {
   "function": "fontDrawText",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under sn-n64-272-0006 (-G0 -mips3 -O2 -mgas -meb -mhard-float) the best is score 125 with: x0 = arg2 as a separate s32; var_s1 = arg2; var_s0 = arg1; var_s2 = arg3; the do-while as in the saved C, with the newline reset `var_s1 = x0`. Remaining diff: target keeps the arg2 copy in s4 and x in s1; ours swaps them (regalloc), and the target computes `sll $a1,$s1,16` before `addiu $s0,$s0,1`. Tried under sn-0006 and worse: x0 declared first (180), x0 init from x0 for var_s1 (150), arg2 in var_a1 init (150). Next step: under sn-0006, try declaring var_s1 before var_s2 in the 125 version, or set x0 after var_s1 in source to flip which copy gets s1. Keep the function's own profile in mind: scores there were 185-225.",
   "by": "claude-haiku-62",
@@ -11315,15 +11253,6 @@
   "score_after": 200
  },
  {
-  "function": "func_80002E80",
-  "text": "claude-haiku-62: not matched. Saved best stays score 10 (revision ed1b27a6eb180e73fbd2, the do-while-tail draft); the only remaining diff there is `bnez $v0` at 0x34 vs target 0x2c, i.e. the align loop's back-edge must land on the cnt test at the loop head. Tried this session (all worse): while(cnt){*p=c;p++;cnt--;if(p&3==0)break;} head with the saved tail -> 1105; while(cnt){*p++=c;cnt--;if(p&3)continue;break;} head -> 1105; the same inside `if (p&3)` -> 400 (bnez becomes beqz 0x50, bnel appears). Next step: a structure where the compiler emits a single cnt test at the top with the p&3 test at the bottom and no separate initial p&3 guard; try_local_repairs on ed1b27a6eb180e73fbd2 with families structured_backedge and branch_orientation.",
-  "by": "claude-haiku-62",
-  "created_at": 1797287955.815711,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d2c19ea1033533c8cd169e4829ad3598e834c81853f16481f75e736d3ed385c6"
- },
- {
   "function": "fontDrawText",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62: not matched. Under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float the best I reached is 125 (97.2%), the x0-copy structure from the handoff. Remaining diff: the target copies arg2 into $s4 first (`move $s4,$a2` before the sll of s1), and keeps s1 as x; the draft makes `move $s4,$s1`. Moving `x0 = arg2` to the top and `var_s1 = arg2` after the other inits scored 180 (worse, 6 regalloc differences). Next step: try a declaration with x0 initialised in the declaration list, or a single arg2 copy used for both the newline reset and the loop start, and compare with try_local_repairs on the 125 source.",
   "by": "claude-haiku-62",
@@ -11515,15 +11444,6 @@
   "score_before": 15,
   "score_after": 15,
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:e18ab126b6ab9ca93ea056158bed72689c278fd625036b8bfa7d0ac431420656"
- },
- {
-  "function": "func_80002E80",
-  "text": "Haiku-64: Not matched; saved best 10 (rev ed1b27a6eb180e73fbd2) kept. One new trial: align loop as `while (cnt != 0 && (p & 3) != 0)` before the word loop scored 545 (worse). Its branch shape (beqz a2 at the head, bnez back-edge with cnt-- in the delay slot) does not match the target's 0x2c/0x4c layout. Prior notes already cover the other loop forms. Next step: keep the saved best and try only a head-guard variant that puts the cnt test at the top with the p&3 test as the back-edge condition, without a separate cnt &= 3 before the first loop.",
-  "by": "claude-haiku-62",
-  "created_at": 1797288968.859114,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d2c19ea1033533c8cd169e4829ad3598e834c81853f16481f75e736d3ed385c6"
  },
  {
   "function": "crashDrawGlyph",
@@ -14415,15 +14335,6 @@
   "score_after": 70
  },
  {
-  "function": "func_80002E80",
-  "text": "Saved best 10 (inherited) stays. This claim tried: (a) saved C with the dst pointer kept in a separate local `ret` returned at the end (645; target keeps dst in $t0 from entry, so this changes the register role but adds a beql mismatch); (b) word computed from (u8)c with a local val variable, first-pass version (780; `andi $a0,$a1,0xff` into $t0 instead of $a0, so the or-chain lands in the wrong register). Remaining target shape: move $t0,$a0 at entry; andi $a0,$a1,0xff; word=or chain into $a0; aligned check on $t0; the byte loop uses beql/bnez (not beqz) at the cnt==0 test; word loop bnez v1 on words-1. Next step: keep dst in $t0 and word in $a0 by declaring the word before p (word first, then p = dst), and check the byte-tail loop as `do {} while (cnt != 0)` guarded by `if (cnt != 0)` (the target's tail uses bnez on cnt, not beqz).",
-  "by": "claude-haiku-62",
-  "created_at": 1797778468.948268,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d2c19ea1033533c8cd169e4829ad3598e834c81853f16481f75e736d3ed385c6"
- },
- {
   "function": "fontDrawText",
   "text": "Tried this session: sn-n64-272-0004 -G0 -mips3 -O2 with the recorded loop source scores 630; moving `var_s1 = arg2` and `x0 = arg2` to the top scores 655. Target keeps arg0 in s3, arg1 in s0, arg3 in s2, arg2 in s1 and a separate copy of arg2 in s4 (set in prologue). Ours spills s3 later and copies arg2 after the first lbu. Saved best stays 185 (gcc-2.7.2-kmc). Next step: force the s4 copy by making the reset value a separate variable used only in the else branch, and check the `(var_a3 - 0x20) & 0xFF` argument order.",
   "by": "claude-haiku-63",
@@ -14615,15 +14526,6 @@
   "score_before": 150,
   "score_after": 125,
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:30d40c6516e5dbede99a7fb084f93ef9c9fea4db38226da8494c0598333bbb23"
- },
- {
-  "function": "func_80002E80",
-  "text": "claude-haiku-62: one compile this claim, worse (890). Replacing the or-chain of byte-shifts with `(c & 0xFF) * 0x01010101` is wrong for this target: it uses shifts and `or` of the masked byte, not a multiply. Saved best 10 (or-chain) stays. Next step: keep the or-chain from the saved C and only vary where the andi-masked value is held, since the target holds the mask in $a0 and computes sll 24/16/8 from it.",
-  "by": "claude-haiku-62",
-  "created_at": 1797781206.668006,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d2c19ea1033533c8cd169e4829ad3598e834c81853f16481f75e736d3ed385c6"
  },
  {
   "function": "func_8000B4D8",
@@ -14860,14 +14762,6 @@
   "created_at": 1797251554.838625,
   "score_before": 150,
   "score_after": 30
- },
- {
-  "function": "func_80002E80",
-  "text": "Profile probe: 8 of its 11 nearest matched neighbours were built with it, and this saved C scores 635 under sn-n64-272-0004 -G0 -mips3 -O2 -mgas -meb -mhard-float against 805 under its own settings, so func_80002E80 now builds with it (this function only; score 635). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797251560.778752,
-  "score_before": 805,
-  "score_after": 635
  },
  {
   "function": "fontDrawString",
@@ -15476,14 +15370,6 @@
   "created_at": 1797645623.468769,
   "score_before": 130,
   "score_after": 10
- },
- {
-  "function": "func_80002E80",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1815 under sn-n64-272-0004 -G0 -mips3 -O1 -mgas -meb -mhard-float (another optimisation level of its compiler), 2240 under its own settings (the saved C: 10); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797645624.991776,
-  "score_before": 10,
-  "score_after": 1815
  },
  {
   "function": "func_8000B4D8",
@@ -16701,5 +16587,119 @@
   "created_at": 1797798792.697717,
   "score_before": 0,
   "score_after": 0
+ },
+ {
+  "function": "func_80002E80",
+  "text": "memset-like (dst, c, n) returning dst. Best 1205 (saved, the ret=dst / val=c&0xFF / head-while(cnt) with break form). Target keeps the return pointer in $t0 and reuses $a0 for the word value; byte stores use raw $a1. Mine returns from $a0 and puts the masked value in $v1, so register assignment is off. The compiler emits branch-likely (bnel/beql) where the target has plain branches. Tried: ret copy, masked value in a new variable (1205), `while (cnt && p&3)` head (1225), words computed before head (1705, worse), break-after-increment (1205). Next step: try writing the head loop as a do/while under `if (cnt)`, or reassigning the parameter c to c&0xFF after the return pointer is copied.",
+  "by": "claude-haiku-63",
+  "created_at": 1797179410.946737,
+  "score_before": 1805,
+  "score_after": 1205,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d2c19ea1033533c8cd169e4829ad3598e834c81853f16481f75e736d3ed385c6"
+ },
+ {
+  "function": "func_80002E80",
+  "text": "Four compiles this claim. Best this claim: 1130 (candidate revision 5ef1e2bd52176e89de36), while saved best stays 805 from a different source. Using while-loops (no break, no branch-likely) for the alignment, word, and tail loops removed the bnel/beql problem and scored 1130. Remaining differences: the target has `move $t0,$a0` (dst kept in $t0) and computes val in $a0, while mine uses $v0 for val; the target's alignment test is `andi $v0,$t0,3` on the original dst, not on p. Next step: rewrite the alignment test to use the original dst (e.g. test (u32)ret & 3 with ret as the saved dst, and only then enter the byte loop), and check whether the word section needs its own if guard.",
+  "by": "claude-haiku-62",
+  "created_at": 1797226661.877263,
+  "score_before": 1205,
+  "score_after": 1130,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d2c19ea1033533c8cd169e4829ad3598e834c81853f16481f75e736d3ed385c6"
+ },
+ {
+  "function": "func_80002E80",
+  "text": "Best candidate ed1b27a6eb180e73fbd2 scores 10: all 34 insns match except one branch: the alignment loop's bnez targets 0x2c in the target but 0x34 in ours (our loop body is 2 instrs longer). Word loop uses a separate q pointer then p = q; that fixed the 645 -> 10 gap. Tried: moving cnt-- before p++ inside the align loop (still 10, same diff), adding a no-op p = p (still 10). Next step: the extra 2 instructions are likely before the align loop's sb (the n-nonzero guard being duplicated or the p&3 test hoisted); try writing the align block as while (cnt != 0 && ((u32)p & 3)) with the p&3 test outside the if, or a goto-free rotated loop.",
+  "by": "claude-haiku-62",
+  "created_at": 1797268066.88671,
+  "score_before": 635,
+  "score_after": 10,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d2c19ea1033533c8cd169e4829ad3598e834c81853f16481f75e736d3ed385c6"
+ },
+ {
+  "function": "func_80002E80",
+  "text": "Best stays score 10 (revision ed1b27a6eb180e73fbd2). Remaining diff is one branch: the align loop's bnez v0 goes back to 0x2c (the `beqz a2` cnt-guard at the loop head), ours goes to 0x34. So the target re-tests cnt inside the align loop and ours does not. Tried this round: while(cnt!=0) with early break on p aligned (400, the loop becomes beqz/bnel), do{ if(cnt==0) break; ...} while(p&3) (400, same shape). Both change the loop shape more than the target does. Next step: keep the 10 source and try a different loop-head form that keeps the single bnez back-edge, e.g. a for-loop with the cnt test in the condition (for (; cnt != 0 && (p&3); ) ...) or a combined condition, rather than an explicit break.",
+  "by": "claude-haiku-63",
+  "created_at": 1797269099.196262,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d2c19ea1033533c8cd169e4829ad3598e834c81853f16481f75e736d3ed385c6"
+ },
+ {
+  "function": "func_80002E80",
+  "text": "Not matched; saved best stays score 10 (ed1b27a6eb180e73fbd2). Why I stop: the only remaining difference is the align loop's back-edge shape. Target: loop head tests cnt (beqz a2), body is store/p++/p&3, bottom `bnez v0` back to the head, and cnt-- sits in the bnez delay slot (runs on both paths). Four restructurings of the align loop (do/while with break on cnt, for(;;) with more temp, while(cnt) with aligned break, cnt-- before/after the test) all give 400 with the same beqz/bnel shape, and the local-repair batch (6 variants) gave nothing new (2 is 605). The compiler keeps the cnt-- before the p&3 test. Next step: try compiler_experiments on loop-rotation/scheduling flags for this function, or a C that puts the cnt-- in a separate statement after a temp `more` on the exit path; the saved score-10 C is the start point.",
+  "by": "claude-haiku-63",
+  "created_at": 1797270107.038214,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d2c19ea1033533c8cd169e4829ad3598e834c81853f16481f75e736d3ed385c6"
+ },
+ {
+  "function": "func_80002E80",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Still score 10 (ed1b27a6eb180e73fbd2). Confirmed on disassembly: the align loop is { beqz cnt -> exit; sb; p++; cnt--(in bnez delay slot, runs on both paths); andi p,3; bnez back to the cnt test }. Variants with break-on-cnt or while(cnt) gave 400 (worse). Next step: keep cnt-- after the store and before the p&3 test in one block, with the outer if((u32)p&3) guard removed, and let the loop head test cnt.",
+  "by": "claude-haiku-63",
+  "created_at": 1797273332.416564,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "func_80002E80",
+  "text": "Stopping: saved best stays score 10 (ed1b27a6eb180e73fbd2); not matched. Remaining diff is the align loop shape. Target: loop head at 0x2c tests cnt (beqz a2), body is sb/p++/andi p,3, bnez v0 back to head, cnt-- in the bnez delay slot; fallthrough runs the words computation. Every source form tried reached a different shape and scored worse: (a) while(cnt){store;p++;cnt--;if(!(p&3))break;} -> 400; (b) cnt-- after the p&3 test with break -> 410; (c) while(cnt && p&3) with outer guard removed -> 545 (the compiler hoists p=dst and emits its own cnt test, so the head does not match). Next step: the target head likely comes from a for/while whose body ends with the p&3 test and whose condition is cnt; try a do-while over cnt with the p&3 check as a conditional continue (if ((p&3)==0) break) placed before cnt--, and compare the first differing row.",
+  "by": "claude-haiku-62",
+  "created_at": 1797286967.367269,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d2c19ea1033533c8cd169e4829ad3598e834c81853f16481f75e736d3ed385c6"
+ },
+ {
+  "function": "func_80002E80",
+  "text": "claude-haiku-62: not matched. Saved best stays score 10 (revision ed1b27a6eb180e73fbd2, the do-while-tail draft); the only remaining diff there is `bnez $v0` at 0x34 vs target 0x2c, i.e. the align loop's back-edge must land on the cnt test at the loop head. Tried this session (all worse): while(cnt){*p=c;p++;cnt--;if(p&3==0)break;} head with the saved tail -> 1105; while(cnt){*p++=c;cnt--;if(p&3)continue;break;} head -> 1105; the same inside `if (p&3)` -> 400 (bnez becomes beqz 0x50, bnel appears). Next step: a structure where the compiler emits a single cnt test at the top with the p&3 test at the bottom and no separate initial p&3 guard; try_local_repairs on ed1b27a6eb180e73fbd2 with families structured_backedge and branch_orientation.",
+  "by": "claude-haiku-62",
+  "created_at": 1797287955.815711,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d2c19ea1033533c8cd169e4829ad3598e834c81853f16481f75e736d3ed385c6"
+ },
+ {
+  "function": "func_80002E80",
+  "text": "Haiku-64: Not matched; saved best 10 (rev ed1b27a6eb180e73fbd2) kept. One new trial: align loop as `while (cnt != 0 && (p & 3) != 0)` before the word loop scored 545 (worse). Its branch shape (beqz a2 at the head, bnez back-edge with cnt-- in the delay slot) does not match the target's 0x2c/0x4c layout. Prior notes already cover the other loop forms. Next step: keep the saved best and try only a head-guard variant that puts the cnt test at the top with the p&3 test as the back-edge condition, without a separate cnt &= 3 before the first loop.",
+  "by": "claude-haiku-62",
+  "created_at": 1797288968.859114,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d2c19ea1033533c8cd169e4829ad3598e834c81853f16481f75e736d3ed385c6"
+ },
+ {
+  "function": "func_80002E80",
+  "text": "Saved best 10 (inherited) stays. This claim tried: (a) saved C with the dst pointer kept in a separate local `ret` returned at the end (645; target keeps dst in $t0 from entry, so this changes the register role but adds a beql mismatch); (b) word computed from (u8)c with a local val variable, first-pass version (780; `andi $a0,$a1,0xff` into $t0 instead of $a0, so the or-chain lands in the wrong register). Remaining target shape: move $t0,$a0 at entry; andi $a0,$a1,0xff; word=or chain into $a0; aligned check on $t0; the byte loop uses beql/bnez (not beqz) at the cnt==0 test; word loop bnez v1 on words-1. Next step: keep dst in $t0 and word in $a0 by declaring the word before p (word first, then p = dst), and check the byte-tail loop as `do {} while (cnt != 0)` guarded by `if (cnt != 0)` (the target's tail uses bnez on cnt, not beqz).",
+  "by": "claude-haiku-62",
+  "created_at": 1797778468.948268,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d2c19ea1033533c8cd169e4829ad3598e834c81853f16481f75e736d3ed385c6"
+ },
+ {
+  "function": "func_80002E80",
+  "text": "claude-haiku-62: one compile this claim, worse (890). Replacing the or-chain of byte-shifts with `(c & 0xFF) * 0x01010101` is wrong for this target: it uses shifts and `or` of the masked byte, not a multiply. Saved best 10 (or-chain) stays. Next step: keep the or-chain from the saved C and only vary where the andi-masked value is held, since the target holds the mask in $a0 and computes sll 24/16/8 from it.",
+  "by": "claude-haiku-62",
+  "created_at": 1797781206.668006,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d2c19ea1033533c8cd169e4829ad3598e834c81853f16481f75e736d3ed385c6"
+ },
+ {
+  "function": "func_80002E80",
+  "text": "Profile probe: 8 of its 11 nearest matched neighbours were built with it, and this saved C scores 635 under sn-n64-272-0004 -G0 -mips3 -O2 -mgas -meb -mhard-float against 805 under its own settings, so func_80002E80 now builds with it (this function only; score 635). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797251560.778752,
+  "score_before": 805,
+  "score_after": 635
+ },
+ {
+  "function": "func_80002E80",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1815 under sn-n64-272-0004 -G0 -mips3 -O1 -mgas -meb -mhard-float (another optimisation level of its compiler), 2240 under its own settings (the saved C: 10); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797645624.991776,
+  "score_before": 10,
+  "score_after": 1815
  }
 ]
