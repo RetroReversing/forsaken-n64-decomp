@@ -1529,15 +1529,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9244651c6b43b230a99df8a67246160858ec49a0f3aea559e05262d8a2167da3"
  },
  {
-  "function": "fontDrawChar",
-  "text": "Near-match at 125 (revision f9dfba7343f3eb3c9163): `s0 = arg3 & 0xFF; if (s0==0) return arg0[1]+1; p = arg0 + s0*8; a0 = *(s32*)(p+0xE4); if (a0) func_800C8780(a0, arg1, arg2, *(s16*)(p+0xE0), arg0[0]); return arg0[s0+1]+1;`. Only instruction order differs: target loads arg0[0] (lbu) and the 0xE0 halfword after the sll/sra casts of arg1/arg2, and computes `addu $v0,$s1,$s0` (base first). Tried moving the loads into locals before the call (still 125). Saved best 120 is from another source. Next step: write `(u8*)arg0 + s0` as the base (addu order) and try the two loads in the argument order arg1, arg2, then *(p+0xE0).",
-  "by": "claude-haiku-63",
-  "created_at": 1797179312.360191,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6728cf1529f8ad71c4dcd3a3d3f3d215ec17de2ae8c66a3456e3d973b5de20f6"
- },
- {
   "function": "crashBlitGlyph",
   "text": "Best 65 (98%), kept. Source: `arg0` as u8*, `q` as u16* from `D_800236B0 + ((arg2*0x140 + arg1)*2)`, `n = arg4` assigned after the q computation (moved the stack-arg lw after the address math: 255 -> 65), outer do/while on `i`, inner loop over `j` with `u16 *r = q`, stores `r[0]=0xFFFE` / `r[1]=0xFFFE`. Remaining diff is register allocation only: target holds arg4 in t2 and 0xFFFE in t1; ours swaps them. Tried, all no better: `k = 0xFFFE` local (260), `r` declared in the outer block with `r = q` before the `if` (260), try_local_repairs families (index_shift_spelling, explicit_loop_backedge, block_accumulator_lifetime, single_use_inline: equal or worse). Next step: change which of `n`/`0xFFFE` is live first, e.g. use `arg4` directly in the outer loop test and keep `n` only for the initial guard.",
   "by": "claude-haiku-62",
@@ -3169,15 +3160,6 @@
   "score_before": 65,
   "score_after": 65,
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:a15035484e9a62c589ec7246f00a9584aeb28b10ad05584cd84caccd267b13f4"
- },
- {
-  "function": "fontDrawChar",
-  "text": "Near match. Saved best 120 (96% of insns in place). Tried: the 125 variant (revision 7222ca357132ea06a6d7, same shape as the saved source with s32/u8* typing and the call inline) and a hoisted-locals variant (e0 = *(s16*)(p+0xE0) and b0 = arg0[0] before the if; scored 545, worse: it changed the 0xE0 load to lhu and moved the sll/sra casts). Remaining difference is only load order: target emits addu $v1,$s1,$v0 then lw 0xe4($v1) and lh 0xe0($v1) (base-first addressing through $v1), with lbu arg0[0] after the arg casts. Next step: keep the 125 source and make the p-to-0xE0/0xE4 accesses use the same $v1 base (p as a separate pointer computed once), not a second addu. Do not retry hoisting.\nhoisted e0/b0 locals before the if\nscored 545, worse than 125 and saved best 120",
-  "by": "claude-haiku-62",
-  "created_at": 1797190914.232685,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6728cf1529f8ad71c4dcd3a3d3f3d215ec17de2ae8c66a3456e3d973b5de20f6"
  },
  {
   "function": "fontDrawText",
@@ -16305,5 +16287,23 @@
   "score_before": 0,
   "score_after": 0,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4d1fd25b01f818bba03a1bd37177d76040c3772ad9eb4bca3b502191cbc05ba0:288f92c23c7a3f8deedb1beeb6af8fd83e2f3dc233e5adddd91cfc51b91ccd90"
+ },
+ {
+  "function": "fontDrawChar",
+  "text": "Near-match at 125 (revision f9dfba7343f3eb3c9163): `s0 = arg3 & 0xFF; if (s0==0) return arg0[1]+1; p = arg0 + s0*8; a0 = *(s32*)(p+0xE4); if (a0) func_800C8780(a0, arg1, arg2, *(s16*)(p+0xE0), arg0[0]); return arg0[s0+1]+1;`. Only instruction order differs: target loads arg0[0] (lbu) and the 0xE0 halfword after the sll/sra casts of arg1/arg2, and computes `addu $v0,$s1,$s0` (base first). Tried moving the loads into locals before the call (still 125). Saved best 120 is from another source. Next step: write `(u8*)arg0 + s0` as the base (addu order) and try the two loads in the argument order arg1, arg2, then *(p+0xE0).",
+  "by": "claude-haiku-63",
+  "created_at": 1797179312.360191,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6728cf1529f8ad71c4dcd3a3d3f3d215ec17de2ae8c66a3456e3d973b5de20f6"
+ },
+ {
+  "function": "fontDrawChar",
+  "text": "Near match. Saved best 120 (96% of insns in place). Tried: the 125 variant (revision 7222ca357132ea06a6d7, same shape as the saved source with s32/u8* typing and the call inline) and a hoisted-locals variant (e0 = *(s16*)(p+0xE0) and b0 = arg0[0] before the if; scored 545, worse: it changed the 0xE0 load to lhu and moved the sll/sra casts). Remaining difference is only load order: target emits addu $v1,$s1,$v0 then lw 0xe4($v1) and lh 0xe0($v1) (base-first addressing through $v1), with lbu arg0[0] after the arg casts. Next step: keep the 125 source and make the p-to-0xE0/0xE4 accesses use the same $v1 base (p as a separate pointer computed once), not a second addu. Do not retry hoisting.\nhoisted e0/b0 locals before the if\nscored 545, worse than 125 and saved best 120",
+  "by": "claude-haiku-62",
+  "created_at": 1797190914.232685,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6728cf1529f8ad71c4dcd3a3d3f3d215ec17de2ae8c66a3456e3d973b5de20f6"
  }
 ]
