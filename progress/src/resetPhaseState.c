@@ -8,29 +8,29 @@ extern s8 D_8004013C[];
 extern s16 D_80040158;
 extern s16 D_8004015A;
 
-void resetPhaseState(void) {
-    s32 m;
-    s32 i;
-    s8 *p_1;
-    s8 *p_2;
-    s8 c;
-    s32 v;
+/* Resets phase state: sets gPhase and gPhaseIndex to 1, clears the phase flag bits in gPhaseFlags, zeroes the 30-byte state block at D_800400F0, and sets the menu/phase bytes to their start values. */ void resetPhaseState(void) {
+    s32 flagClearMask;
+    s32 idx;
+    s8 *base;
+    s8 *p;
+    s8 byte;
+    s32 flags;
 
-    do { do { do { m = 0xFFFE3FFF; } while (0); } while (0);
-    i = 0x1D;
-    p_1 = &D_800400F0;
-    p_2 = p_1 + 0x1D;
+    do { do { do { flagClearMask = 0xFFFE3FFF; } while (0); } while (0);
+    idx = 0x1D;
+    base = &D_800400F0;
+    p = base + 0x1D;
     gPhase = 1;
-    c = D_8004013C[3];
-    v = gPhaseFlags;
+    byte = D_8004013C[3];
+    flags = gPhaseFlags;
     gPhaseIndex = 1;
-    D_8004013C[0] = c;
-    gPhaseFlags = v & m;
+    D_8004013C[0] = byte;
+    gPhaseFlags = flags & flagClearMask;
     do {
-        *p_2 = 0;
-        i -= 1;
-        p_2 -= 1;
-    } while (i >= 0);
+        *p = 0;
+        idx -= 1;
+        p -= 1;
+    } while (idx >= 0);
     D_80040158 = 1;
     D_8004015A = 0;
     D_800400F1 = 2; } while (0);

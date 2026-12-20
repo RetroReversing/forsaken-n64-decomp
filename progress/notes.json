@@ -2074,15 +2074,6 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0e4922c4081519d67c4881b0ac134b9f5dc718cabcc8e98cf7c8cdaedb7ad1e7"
  },
  {
-  "function": "resetPhaseState",
-  "text": "Best under the function's own -G0 -O2 profile: 860 (revision 51262b2d2a223aa6f544), from 1565. Changes that helped: D_80022094/D_80022098/D_80040158/D_8004015A declared s16 (sh stores), D_800400F0 as scalar s8 with p = &D_800400F0; p = p + 0x1D, the mask 0xFFFE3FFF hoisted into a local m, and the byte copy via c = D_8004013C[3]; D_8004013C[0] = c. Under -O1 (the neighbours' level) the same kind of source scores 545 but is not exact. Remaining diff: the target builds &D_800400F0 in $v0 and adds 0x1d in $t1 (ours re-adds in $t1); the D_8004013C base is formed after the sh of D_80022094 in the target. Next step: try declaring the base via a separate pointer (q = D_8004013C) before the sh stores, and a compile_and_diff with the mask constant inlined into the and, to see if the lui/addiu ordering moves.",
-  "by": "claude-haiku-62",
-  "created_at": 1797182963.465235,
-  "score_before": 1565,
-  "score_after": 860,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9056724042a8c1781430ee7bc9352a548c959cc5a8650d406f0b0146f9f82881"
- },
- {
   "function": "syncSaveStatusFlags",
   "text": "Best under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2: 2065 (revision 368379cb574348450330), from the saved 2700. Its source: u8 *p = D_800DCF6C with *(u16 *)(p + off) accesses, s16 D_80022098, s32 D_80040138, u8 D_80040151/D_8004017C. Tried and worse: p assigned inside each if-arm (3280); a u16 local v with one store per if (2095, close but the target's delay-slot lui/addiu placement differs). Remaining diff: the target places lui/addiu of D_800DCF6C in the beqz delay slot and repeats addiu after the else; ours hoists the address differently. Next step: try the 2065 source with the second if's base recomputed (addiu after the first store) to match the target's second addiu, or check with compiler_experiments whether -fschedule-insns2 off moves the delay-slot placement.",
   "by": "claude-haiku-62",
@@ -3634,15 +3625,6 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:e9c44f17360b206abcbc29b4d619b6dbb7128a0eaa681351be74ad836f895d88"
  },
  {
-  "function": "resetPhaseState",
-  "text": "Not matched. Best saved 535 (closer attempt at -O1, sn-n64-272-0004); the current draft scores 860 at the function's own profile. Remaining diff: target's register/order of the globals: it loads D_8004013C[3] via a base in $v0 first (lbu 0x3($v0)), then `lui $a2,%hi(D_8002209C)`, `lw/and/sw` of D_8002209C, then the D_800400F0+0x1d zeroing loop (`addiu $t2,$zero,0x1d`, `addiu $t1,$v0,0x1d`), then D_80040158/D_8004015A/D_800400F1/D_800220AB stores. Ours computes the loop pointer first and loads D_8004013C via $a2. Next step: at -O1, take the 535 candidate as start and reorder the D_8002209C read-modify-write before the `c = D_8004013C[3]` load (declare v before c), then compare the loop base register.",
-  "by": "claude-haiku-63",
-  "created_at": 1797192578.409537,
-  "score_before": 860,
-  "score_after": 860,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9056724042a8c1781430ee7bc9352a548c959cc5a8650d406f0b0146f9f82881"
- },
- {
   "function": "func_800CF6C8",
   "text": "Best 20 (saved, -O2; `u16 *f = &D_800E5450; D_800E5460 = D_80176334; *f = *f | 0xA;`). Only remaining diff: target emits lui $v0 %hi(D_80176334) then lui $a1 %hi(D_800E5450) (the two lui's swapped vs. mine). Tried with no gain: s32 temp of D_80176334 first (230); `s32 *g` pointer for E5460 (20 same diff); store to E5460 after the |= (545, worse); -O1 (435). Next step: find a source shape where the D_80176334 load address is formed before the D_800E5450 pointer, e.g. `s32 v = D_80176334;` then `D_800E5460 = v` declared with the `u16` pointer assigned after; or accept 20.",
   "by": "claude-haiku-62",
@@ -4949,15 +4931,6 @@
   "score_before": 515,
   "score_after": 515,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:b1d1b1775410a85d5070925a0139d064b7e49ab304c977586d29ecf18688994e"
- },
- {
-  "function": "resetPhaseState",
-  "text": "Under -O2 (the function's own profile) the saved C stays best at 860; a shared-`one` local variant also scores 860 (no effect). Under -O1 (sn-n64-272-0004 -G0 -mips3 -O1 -mgas -meb -mhard-float) the saved C scores 535 (84.3%) via try_compiler; the remaining diff is scheduling: target does `lui $v0,D_80022094; addiu $a3,1; lui $a1,D_8004013C; sh $a3,D_80022094; addiu $v0,$a1,lo; lbu $a0,3($v0)` (the D_80022094 store sits after the D_8004013C address computation; $a3 is reused for D_80022098). Tried: moving the c load before the D_80022094 store (715, worse). Next step: under -O1, keep the 535 source and try a `s8 *q = D_8004013C;` local for the c load and the D_8004013C[0] store, to change the address scheduling.",
-  "by": "claude-haiku-62",
-  "created_at": 1797196913.134416,
-  "score_before": 860,
-  "score_after": 860,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9056724042a8c1781430ee7bc9352a548c959cc5a8650d406f0b0146f9f82881"
  },
  {
   "function": "func_800CF650",
@@ -14801,14 +14774,6 @@
   "score_after": 200
  },
  {
-  "function": "resetPhaseState",
-  "text": "Profile probe: this saved C scores 545 under sn-n64-272-0004 -G0 -mips3 -O1 -mgas -meb -mhard-float (another optimisation level of its compiler), 860 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797251550.9814541,
-  "score_before": 860,
-  "score_after": 545
- },
- {
   "function": "crashDrawGlyph",
   "text": "Compiler detection: func_80009744's saved C scores 30 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float, 150 under its own settings. Evidence: the judge's scores alone. Nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
   "by": "restored",
@@ -14959,14 +14924,6 @@
   "created_at": 1797253399.245331,
   "score_before": 440,
   "score_after": 380
- },
- {
-  "function": "resetPhaseState",
-  "text": "Profile probe: this saved C scores 60 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (26 functions of this project were built with it), 720 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797253399.3406029,
-  "score_before": 720,
-  "score_after": 60
  },
  {
   "function": "func_8000B4D8",
@@ -16288,5 +16245,48 @@
   "score_before": 45,
   "score_after": 45,
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:a15035484e9a62c589ec7246f00a9584aeb28b10ad05584cd84caccd267b13f4"
+ },
+ {
+  "function": "resetPhaseState",
+  "text": "Best under the function's own -G0 -O2 profile: 860 (revision 51262b2d2a223aa6f544), from 1565. Changes that helped: D_80022094/D_80022098/D_80040158/D_8004015A declared s16 (sh stores), D_800400F0 as scalar s8 with p = &D_800400F0; p = p + 0x1D, the mask 0xFFFE3FFF hoisted into a local m, and the byte copy via c = D_8004013C[3]; D_8004013C[0] = c. Under -O1 (the neighbours' level) the same kind of source scores 545 but is not exact. Remaining diff: the target builds &D_800400F0 in $v0 and adds 0x1d in $t1 (ours re-adds in $t1); the D_8004013C base is formed after the sh of D_80022094 in the target. Next step: try declaring the base via a separate pointer (q = D_8004013C) before the sh stores, and a compile_and_diff with the mask constant inlined into the and, to see if the lui/addiu ordering moves.",
+  "by": "claude-haiku-62",
+  "created_at": 1797182963.465235,
+  "score_before": 1565,
+  "score_after": 860,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9056724042a8c1781430ee7bc9352a548c959cc5a8650d406f0b0146f9f82881"
+ },
+ {
+  "function": "resetPhaseState",
+  "text": "Not matched. Best saved 535 (closer attempt at -O1, sn-n64-272-0004); the current draft scores 860 at the function's own profile. Remaining diff: target's register/order of the globals: it loads D_8004013C[3] via a base in $v0 first (lbu 0x3($v0)), then `lui $a2,%hi(D_8002209C)`, `lw/and/sw` of D_8002209C, then the D_800400F0+0x1d zeroing loop (`addiu $t2,$zero,0x1d`, `addiu $t1,$v0,0x1d`), then D_80040158/D_8004015A/D_800400F1/D_800220AB stores. Ours computes the loop pointer first and loads D_8004013C via $a2. Next step: at -O1, take the 535 candidate as start and reorder the D_8002209C read-modify-write before the `c = D_8004013C[3]` load (declare v before c), then compare the loop base register.",
+  "by": "claude-haiku-63",
+  "created_at": 1797192578.409537,
+  "score_before": 860,
+  "score_after": 860,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9056724042a8c1781430ee7bc9352a548c959cc5a8650d406f0b0146f9f82881"
+ },
+ {
+  "function": "resetPhaseState",
+  "text": "Under -O2 (the function's own profile) the saved C stays best at 860; a shared-`one` local variant also scores 860 (no effect). Under -O1 (sn-n64-272-0004 -G0 -mips3 -O1 -mgas -meb -mhard-float) the saved C scores 535 (84.3%) via try_compiler; the remaining diff is scheduling: target does `lui $v0,D_80022094; addiu $a3,1; lui $a1,D_8004013C; sh $a3,D_80022094; addiu $v0,$a1,lo; lbu $a0,3($v0)` (the D_80022094 store sits after the D_8004013C address computation; $a3 is reused for D_80022098). Tried: moving the c load before the D_80022094 store (715, worse). Next step: under -O1, keep the 535 source and try a `s8 *q = D_8004013C;` local for the c load and the D_8004013C[0] store, to change the address scheduling.",
+  "by": "claude-haiku-62",
+  "created_at": 1797196913.134416,
+  "score_before": 860,
+  "score_after": 860,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9056724042a8c1781430ee7bc9352a548c959cc5a8650d406f0b0146f9f82881"
+ },
+ {
+  "function": "resetPhaseState",
+  "text": "Profile probe: this saved C scores 545 under sn-n64-272-0004 -G0 -mips3 -O1 -mgas -meb -mhard-float (another optimisation level of its compiler), 860 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797251550.9814541,
+  "score_before": 860,
+  "score_after": 545
+ },
+ {
+  "function": "resetPhaseState",
+  "text": "Profile probe: this saved C scores 60 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (26 functions of this project were built with it), 720 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797253399.3406029,
+  "score_before": 720,
+  "score_after": 60
  }
 ]

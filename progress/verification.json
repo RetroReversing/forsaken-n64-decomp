@@ -29856,10 +29856,10 @@
     "platform": "n64",
     "rom_sha1": "7c670b224acfa960df902c866febb679806cb3fb"
    },
-   "symbols_sha256": "cbd40d945229db870e9a3b018d30383d6c2f61f6840ea0fc4eaa175a3e42dbd1",
-   "recorded_at": 1797253403.8972712,
-   "attempt_id": 382252096806,
-   "source_sha256": "2825d5251f06c57399cfc3a5c725814ba835b17d2eb4e303dd82b90cf33190bf",
+   "symbols_sha256": "5985eaf7e98e05a4176f6b1d1bf7f0c518771da76cae19ef0e33b9d409b781fe",
+   "recorded_at": 1797792688.127211,
+   "attempt_id": 382252099265,
+   "source_sha256": "f50dc187ef7708d307053a98e9a846c58697318300b4fb5f79ed707aba79811d",
    "header_sha256": "ef50537ec77316eb192f158f3d32bf754164d7075a43c62f8fe0b366d851fff3",
    "context_version": 76,
    "compiler": {
@@ -29897,7 +29897,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -29906,32 +29906,6 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Library/Application Support/decompnet/toolchains/mcp-gateway/decomp-mcp-gateway",
-     "sn64",
-     "--cc",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cc1n64.exe",
-     "--cxx",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cc1pln64.exe",
-     "--cpp",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cppn64.exe",
-     "--assembler",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/asn64.exe",
-     "--converter",
-     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
-     "--runner",
-     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
-     "{src}",
-     "{obj}",
-     "{include}",
-     "-G0",
-     "-mips3",
-     "-O2",
-     "-mgas",
-     "-meb",
-     "-mhard-float"
-    ],
-    "language": "c",
     "context_unit": "local_source_382252089863",
     "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
     "context_sha256": "ef50537ec77316eb192f158f3d32bf754164d7075a43c62f8fe0b366d851fff3"
@@ -35700,7 +35674,8 @@
   "3777914c4851d1ac97394fc78687c2fff2f1b03b900731a9205e0d4dbc1f7874": "s32 osRecvMesg(void *, void *, s32);\nvoid rasterBarDraw(s32, s32, s32);\nvoid gfxSubmitFrame(void);\nextern u16 gActiveBufferIndex;\nextern u8 gRasterBarEnabled;\nextern u8 skipFrameSync;\nextern char gFrameSyncMesgQueue[];\n\n/* Ends the frame: waits for the frame-sync message (unless skipFrameSync is set), draws raster bars around the wait when enabled, submits the frame's tasks, and flips the active frame buffer. */ void gfxEndFrame(void) {\n    if (gRasterBarEnabled != 0) {\n        rasterBarDraw(0xFF, 0xFF, 0xFF);\n    }\n    if (skipFrameSync == 0) {\n        osRecvMesg(gFrameSyncMesgQueue, NULL, 1);\n    } else {\n        skipFrameSync = 0;\n    }\n    if (gRasterBarEnabled != 0) {\n        rasterBarDraw(0, 0xFF, 0);\n    }\n    gfxSubmitFrame();\n    gActiveBufferIndex ^= 1;\n}\n",
   "34272fcd966aa17f3b234b16952d45198f71f355da14e20df2ad3924396f144b": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\ns32 func_800D1954(s32 arg0) {\n    return (arg0 & ~0xF) + 0x10;\n}\n",
   "0a57b0a3fe3a4947033689e69bb4c2927f916e15ece21fb0248442b343c15efe": "u32 viGetCurrentLine(void);\nextern char D_8038F828[];\nextern char D_803B5028[];\n\n/* Paints a 2-pixel span of 16-bit 5551 colour (r 0-31, g 0-31, b 0-255) on the framebuffer row for the current VI scanline, in both buffers; the row cycles through 240 lines. */ void videoPaintRasterLine(u32 r, u32 g, u32 b) {\n    char *bufB;\n    char *bufA;\n    u32 rowOffset;\n    u32 row;\n    u32 px;\n    s16 pixel;\n    u32 rgbBits;\n\n    row = viGetCurrentLine() >> 1;\n    px = row * 4;\n    if (row >= 0xF0U) {\n        do {\n            row -= 0xF0;\n        } while (row >= 0xF0U);\n        px = row * 4;\n    }\n    rowOffset = (px + row) << 7;\n    bufA = rowOffset + D_8038F828;\n    bufB = rowOffset + D_803B5028;\n    rgbBits = ((r << 8) & 0xF800) | ((g * 8) & 0x7C0);\n    pixel = (((b >> 2) & 0x3E) | rgbBits) | 1;\n    for (px = 0; (px & 0xFFFF) < 2U; px++) {\n        *(s16 *)bufA = pixel;\n        bufA += 2;\n        *(s16 *)bufB = pixel;\n        bufB += 2;\n    }\n}\n",
-  "eac914e51d9d2ec71c254b37813eb31343d542d0246fadd24251616bafcb75e9": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid osCreateMesgQueue(void *, s32, s32); /* matched callee */\nvoid osStartThread(void *); /* matched callee */\nM2C_UNK osCreateThread(M2C_UNK *, M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK *, s32); /* extern */\nextern M2C_UNK D_8007F990;\nextern M2C_UNK D_8007FF40;\nextern M2C_UNK D_80081B40;\nextern M2C_UNK D_80081B58;\nextern M2C_UNK func_80008B58;\n\nvoid func_80008AE0(void) {\n    osCreateMesgQueue(&D_80081B40, (s32) &D_80081B58, 1);\n    osCreateThread(&D_8007F990, 7, &func_80008B58, 0, &D_8007FF40, 0x32);\n    osStartThread(&D_8007F990);\n}\n"
+  "eac914e51d9d2ec71c254b37813eb31343d542d0246fadd24251616bafcb75e9": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid osCreateMesgQueue(void *, s32, s32); /* matched callee */\nvoid osStartThread(void *); /* matched callee */\nM2C_UNK osCreateThread(M2C_UNK *, M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK *, s32); /* extern */\nextern M2C_UNK D_8007F990;\nextern M2C_UNK D_8007FF40;\nextern M2C_UNK D_80081B40;\nextern M2C_UNK D_80081B58;\nextern M2C_UNK func_80008B58;\n\nvoid func_80008AE0(void) {\n    osCreateMesgQueue(&D_80081B40, (s32) &D_80081B58, 1);\n    osCreateThread(&D_8007F990, 7, &func_80008B58, 0, &D_8007FF40, 0x32);\n    osStartThread(&D_8007F990);\n}\n",
+  "f50dc187ef7708d307053a98e9a846c58697318300b4fb5f79ed707aba79811d": "extern s16 gPhase;\nextern s16 gPhaseIndex;\nextern s32 gPhaseFlags;\nextern s8 D_800220AB;\nextern s8 D_800400F0;\nextern s8 D_800400F1;\nextern s8 D_8004013C[];\nextern s16 D_80040158;\nextern s16 D_8004015A;\n\n/* Resets phase state: sets gPhase and gPhaseIndex to 1, clears the phase flag bits in gPhaseFlags, zeroes the 30-byte state block at D_800400F0, and sets the menu/phase bytes to their start values. */ void resetPhaseState(void) {\n    s32 flagClearMask;\n    s32 idx;\n    s8 *base;\n    s8 *p;\n    s8 byte;\n    s32 flags;\n\n    do { do { do { flagClearMask = 0xFFFE3FFF; } while (0); } while (0);\n    idx = 0x1D;\n    base = &D_800400F0;\n    p = base + 0x1D;\n    gPhase = 1;\n    byte = D_8004013C[3];\n    flags = gPhaseFlags;\n    gPhaseIndex = 1;\n    D_8004013C[0] = byte;\n    gPhaseFlags = flags & flagClearMask;\n    do {\n        *p = 0;\n        idx -= 1;\n        p -= 1;\n    } while (idx >= 0);\n    D_80040158 = 1;\n    D_8004015A = 0;\n    D_800400F1 = 2; } while (0);\n    D_800220AB = 0;\n}\n"
  },
  "headers": {
   "ef50537ec77316eb192f158f3d32bf754164d7075a43c62f8fe0b366d851fff3": "/* context.h for Forsaken: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
