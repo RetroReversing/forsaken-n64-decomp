@@ -28,7 +28,7 @@ M2C_UNK alSndpSetVol(void *, s16);                  /* extern */
 M2C_UNK alSndpStop(void *);                         /* extern */
 M2C_UNK func_800143A0(void *, s16);                 /* extern */
 M2C_UNK osInvalDCache(void *, M2C_UNK);             /* extern */
-extern f32 D_800008A4;
+extern f32 gSfxFadeLevelMax;
 extern u16 D_800233B2;
 extern void *volatile D_800233D0;
 extern u8 D_800465A0[];

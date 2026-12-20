@@ -1,9 +1,9 @@
-extern s16 D_80022096;
+extern s16 gPhaseArg;
 extern s16 gMenuTransitionStep;
 extern s16 gMenuTransitionTargetStep;
 
 void func_800CE448(void) {
-    if (D_80022096 == 0) {
+    if (gPhaseArg == 0) {
         gMenuTransitionStep = 0;
         gMenuTransitionTargetStep = 1;
     } else {

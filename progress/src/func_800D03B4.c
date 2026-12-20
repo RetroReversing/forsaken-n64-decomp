@@ -1,5 +1,5 @@
 extern s16 *gCurrentMenuPtr;
-extern char D_800E56C0[];
+extern char gSaveRecords[];
 extern s32 gMenuMode;
 extern s32 gMenuSavedCursor;
 
@@ -11,7 +11,7 @@ void func_800D03B4(void) {
     s32 v;
 
     i = 0;
-    p = (u8 *)D_800E56C0;
+    p = (u8 *)gSaveRecords;
     t = gCurrentMenuPtr;
     gMenuMode = 0;
     q = t;

@@ -1,4 +1,4 @@
-extern u8 D_800E56C0[];
+extern u8 gSaveRecords[];
 
 void *func_800CFFD0(s32 arg0) {
     u8 *p;
@@ -6,7 +6,7 @@ void *func_800CFFD0(s32 arg0) {
     s32 i;
     count = 0;
     i = -1;
-    p = D_800E56C0;
+    p = gSaveRecords;
     while (count < 16) {
         if (p[0x37] == 0) {
         } else {

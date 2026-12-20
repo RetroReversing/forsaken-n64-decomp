@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80002E50();         /* extern */
+M2C_UNK debugPrintf();         /* extern */
 extern M2C_UNK D_800B82C0;
 extern M2C_UNK D_800B82DC;
 extern void *gMemBlockListHead;
@@ -46,7 +46,7 @@ void func_800C4FC0(void) {
         } while (var_v1 != NULL);
     }
     if (var_a2 & 0xFFFF) {
-        func_80002E50(&D_800B82C0, var_a1, var_a2);
+        debugPrintf(&D_800B82C0, var_a1, var_a2);
     }
     var_a2 = 0;
     var_v1_2 = D_800E5384;
@@ -61,6 +61,6 @@ void func_800C4FC0(void) {
         } while (var_v1_2 != NULL);
     }
     if (var_a2 & 0xFFFF) {
-        func_80002E50(&D_800B82DC);
+        debugPrintf(&D_800B82DC);
     }
 }

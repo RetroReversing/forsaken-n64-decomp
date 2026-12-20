@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_800C6044(s32, M2C_UNK);                /* extern */
-extern u16 D_80022098;
+extern u16 gPhaseIndex;
 extern M2C_UNK *pfsErrorMsg;
 extern u8 D_800400F0[];
 extern s16 D_80040158;
@@ -121,7 +121,7 @@ char *__repair_addr;
         }
 __repair_addr = (char *)(((char *)(((D_80040158 * 4) + (((D_8004015A + (D_8004015A << 1)) << 2) + (u8 *)__base_D_800DC724)))));
 
-        D_80022098 = M2C_FIELD(__repair_addr, u16 *, 2);
+        gPhaseIndex = M2C_FIELD(__repair_addr, u16 *, 2);
       }
     }
     return 1;

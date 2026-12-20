@@ -2,7 +2,7 @@ extern s32 D_800220B4;
 extern u8 gSelectionMenuLayout[];
 extern u8 D_800E3650[];
 extern u8 gControllerPakMenuStrings[];
-extern u8 D_800E56C0[];
+extern u8 gSaveRecords[];
 extern s32 D_800E4B84[];
 extern s32 D_800E4B98[];
 extern s32 D_800E4BAC[];
@@ -16,7 +16,7 @@ extern s16 D_800E4BC8;
 extern s16 D_800E4BCA;
 extern s16 D_800E4BCC;
 extern s16 D_800E4BCE;
-extern u8 D_800E53A0[];
+extern u8 gSaveSlotTable[];
 extern u16 gSceneStateFlags;
 extern s16 gActiveSlotIndex;
 extern s16 gFadeProgress;
@@ -30,7 +30,7 @@ extern s32 gMenuMode;
 extern s32 gMenuRowBase;
 extern u16 D_80176332;
 extern f32 cosf(f32);
-extern void func_800C82EC(s16, s16, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void queueSpriteDraw(s16, s16, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 typedef struct
 {
@@ -56,7 +56,7 @@ s32 __cmp_global_0;
     i = 0;
     do {
         e = i + gMenuRowBase;
-        ent = D_800E56C0 + e * 0x38;
+        ent = gSaveRecords + e * 0x38;
         do { do { if (ent[0x36] != 0) {
             cell = (s16 *)((gControllerPakMenuStrings + 0xd8) + ((i + 3) * 52));
             sprintf(*(char **)((u8 *)cell + D_800220B4 * 4 + 4), "%d - EMPTY", e + 1, ent);
@@ -110,7 +110,7 @@ s32 __cmp_global_0;
     }
     if (gMenuRowBase > 0) {
         if ((__cmp_global_0 = gFadeProgress) >= v) {
-            func_800C82EC(D_800E4BC8, D_800E4BCA, 0x20, 0x10, D_800E5628, 0, 3, 0xFF, 0xFF, 0xFF, 0, 0);
+            queueSpriteDraw(D_800E4BC8, D_800E4BCA, 0x20, 0x10, D_800E5628, 0, 3, 0xFF, 0xFF, 0xFF, 0, 0);
             v = 0;
         } else {
             v -= gFadeProgress;
@@ -120,13 +120,13 @@ s32 __cmp_global_0;
     s16 D_800E4BC8_held = D_800E4BC8;
     s16 D_800E4BCA_held = D_800E4BCA;
     s32 D_800E5628_held = D_800E5628;
-    func_800C82EC(D_800E4BC8_held, D_800E4BCA_held, 0x20, 0x10, D_800E5628_held, 0, 3, loopConst, loopConst, loopConst, v & 0xFF, 0);
+    queueSpriteDraw(D_800E4BC8_held, D_800E4BCA_held, 0x20, 0x10, D_800E5628_held, 0, 3, loopConst, loopConst, loopConst, v & 0xFF, 0);
 } } while (0);
             }
         }
     }
     if ((gMenuRowBase + 5) < 0x10) {
-        func_800C82EC(D_800E4BCC, D_800E4BCE, 0x20, 0x10, D_800E5624, 0, 3, 0xFF, 0xFF, 0xFF, (__cmp_global_0 = gFadeProgress) < v ? v & 0xFF : 0, 0);
+        queueSpriteDraw(D_800E4BCC, D_800E4BCE, 0x20, 0x10, D_800E5624, 0, 3, 0xFF, 0xFF, 0xFF, (__cmp_global_0 = gFadeProgress) < v ? v & 0xFF : 0, 0);
     }
     if (!(gSceneStateFlags & 8)) {
         s16 *st = (s16 *)gCurrentMenuPtr;
@@ -141,7 +141,7 @@ s32 __cmp_global_0;
                 st[3] = 5;
             }
         }
-        if (((View_D_800E53A0 *) D_800E53A0)->m28[gActiveSlotIndex][0] & 0x4000) {
+        if (((View_D_800E53A0 *) gSaveSlotTable)->m28[gActiveSlotIndex][0] & 0x4000) {
             if (st[3] >= 3) {
                 st[3] = D_80176332;
                 return;

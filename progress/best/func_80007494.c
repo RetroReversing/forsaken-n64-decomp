@@ -7,7 +7,7 @@ struct SeqState {
     s32 req;
 };
 extern struct SeqState D_8007B9A0;
-extern char D_8000084C[];
+extern char gUpdateMidiBadSongText[];
 extern s32 D_800233D4;
 extern s32 D_800233E0;
 extern f32 D_800233FC;
@@ -36,10 +36,10 @@ void func_80007494(void) {
             D_8007B9A0.state = 5; D_8007B9A0.idx = D_8007B9A0.req;
             D_8007B9A0.req = -1;
             if (D_8007B9A0.idx < 0) {
-                pfsErrorMsg = (s32 *)D_8000084C;
+                pfsErrorMsg = (s32 *)gUpdateMidiBadSongText;
                 *(s32 *)NULL = -1;
             } else if (D_8007B9A0.idx >= 8) {
-                pfsErrorMsg = (s32 *)D_8000084C;
+                pfsErrorMsg = (s32 *)gUpdateMidiBadSongText;
                 *(s32 *)NULL = -1;
             }
             func_8000DAB0(-1, &D_8007B9A0.state);

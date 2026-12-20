@@ -1,4 +1,4 @@
-extern s32 D_800007DC;
+extern s32 gDpTaskNoTaskErrorText;
 extern s32 D_800233B4;
 extern s32 *pfsErrorMsg;
 extern s32 D_800401F4;
@@ -9,7 +9,7 @@ void func_8000AD90(s32 *, s32);
 
 void func_80006B24(u8 *arg0) {
     if (arg0 == NULL) {
-        pfsErrorMsg = &D_800007DC;
+        pfsErrorMsg = &gDpTaskNoTaskErrorText;
         *(s32 *)arg0 = -1;
     }
     D_800401F4 = 0;

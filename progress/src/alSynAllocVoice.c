@@ -8124,7 +8124,7 @@ s32 _allocatePVoice(ALSynth *drvr, PVoice **pvoice, s16 priority);
 
 s32 _allocatePVoice(ALSynth *drvr, PVoice **pvoice, s16 priority);
 
-/* Allocates a physical voice for a virtual voice. If the physical voice was stolen from another voice, queues a volume ramp and a stop on its filter so the old sound is cut off. Returns nonzero when a voice was allocated. */ s32 alSynAllocVoice(ALSynth *synth, ALVoice *voice, ALVoiceConfig *config)
+/* Allocates a physical voice for a virtual voice; if it was stolen from another voice, ramps that voice's volume to zero and queues a stop so the old sound is cut off. */ /* Allocates a physical voice for a virtual voice. If the physical voice was stolen from another voice, queues a volume ramp and a stop on its filter so the old sound is cut off. Returns nonzero when a voice was allocated. */ s32 alSynAllocVoice(ALSynth *synth, ALVoice *voice, ALVoiceConfig *config)
 {
     PVoice  *pvoice = 0;
     ALFilter *filter;

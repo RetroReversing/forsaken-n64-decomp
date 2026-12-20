@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 
 void func_800CB56C(void); /* matched callee */
 M2C_UNK func_800C656C(M2C_UNK *, M2C_UNK);          /* extern */
-extern s16 D_80022094;
-extern s16 D_80022098;
+extern s16 gPhase;
+extern s16 gPhaseIndex;
 extern s16 D_8002209A;
 extern s16 D_8004010E;
 extern s16 D_80040178;
@@ -47,9 +47,9 @@ void func_800CB1D8(void) {
     func_800CB56C();
     gSceneStateFlags |= 9;
     func_800C656C(&gSceneFloatBlock, 0);
-    D_80022094 = 2;
+    gPhase = 2;
     D_80040178 = -1;
     D_8004010E = 3;
-    D_80022098 = 0x14;
+    gPhaseIndex = 0x14;
     D_8002209A = 0xA;
 }

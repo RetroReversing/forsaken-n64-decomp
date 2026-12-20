@@ -1,8 +1,8 @@
-s32 func_80009DF8(s32, s32);
-u32 func_8000A0E4(s32);
+s32 rncCopyChunk(s32, s32);
+u32 romReadWord(s32);
 void func_8000A1A0(s32, u8 *);
 void func_8000A6F0(s32, s8 *);
-void func_8001F5B0(s32, s8 *);
+void piReadWord(s32, s8 *);
 void func_80009D80(s32, s8 *);
 u32 func_8000A0B4(s32, u32);
 extern s32 D_80089FC8;
@@ -32,18 +32,18 @@ void func_80009AD8(s32 arg0, s32 arg1, s32 arg2, u32 arg3) {
     sp124 = arg0;
     do {
         temp_s0 = var_s5;
-        var_s5 = func_8000A0E4(arg0);
+        var_s5 = romReadWord(arg0);
         switch (var_s5) {
         case 0x524E4301:
         case 0x524E5801:
-            arg0 += func_80009DF8(arg0, D_80089FC8);
+            arg0 += rncCopyChunk(arg0, D_80089FC8);
             func_8000A1A0(D_80089FC8, D_80089FCC);
-            memcpy((u8 *) arg1, D_80089FCC, func_8000A0E4(D_80089FC8 + 4));
+            memcpy((u8 *) arg1, D_80089FCC, romReadWord(D_80089FC8 + 4));
             arg1 += 0x4000;
             break;
         case 0x524E4302:
         case 0x524E5802:
-            arg0 += func_80009DF8(arg0, D_80089FC8);
+            arg0 += rncCopyChunk(arg0, D_80089FC8);
             do { func_8000A6F0(D_80089FC8, (s8 *) arg1); } while (0);
             arg1 += 0x4000;
             break;
@@ -53,13 +53,13 @@ void func_80009AD8(s32 arg0, s32 arg1, s32 arg2, u32 arg3) {
             arg1 += 0x4000;
             break;
         case 0x52415721:
-            temp_s1 = func_8000A0E4(arg0 + 4);
+            temp_s1 = romReadWord(arg0 + 4);
             arg0 += 8;
             var_v0 = temp_s1 >> 2;
             var_s0 = 0;
             if (var_v0 != 0) {
                 do {
-                    func_8001F5B0(arg0, (s8 *) arg1);
+                    piReadWord(arg0, (s8 *) arg1);
                     arg0 += 4;
                     var_s0 += 1;
                     arg1 += 4;
@@ -68,7 +68,7 @@ void func_80009AD8(s32 arg0, s32 arg1, s32 arg2, u32 arg3) {
             }
             temp_s1_2 = temp_s1 - (var_v0 * 4);
             if (temp_s1_2 != 0) {
-                func_8001F5B0(arg0, sp18);
+                piReadWord(arg0, sp18);
                 arg0 += 4;
                 var_s0 = 0;
                 do {

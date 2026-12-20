@@ -1,12 +1,12 @@
 u32 guRandom(void);
-void *func_80007798(s32, s32, f32);
+void *sfxStart(s32, s32, f32);
 void *func_800C5D20(void *, s32, s32, s32, s32, s32, f32, s32);
 s16 func_800CB414(s16);
 s16 func_800CB4C8(s16);
 void guRotateRPYF(void *, s32, f32, s32);
 extern s32 func_800CB6FC;
 extern s8 D_8002208C;
-extern s16 D_80022094;
+extern s16 gPhase;
 extern s32 D_80040150;
 extern s16 D_80040178;
 extern f32 D_800B8FF8;
@@ -24,7 +24,7 @@ extern s32 gSceneMenuRecord;
 extern s32 D_800DD794;
 extern s32 D_800E34AC;
 extern s8 D_800E5392;
-extern s32 D_800E53A0;
+extern s32 gSaveSlotTable;
 extern u16 gSceneStateFlags;
 extern s32 *gActiveDataPtr;
 extern s16 gPlayerSelectIndex;
@@ -122,12 +122,12 @@ void func_800CB70C(void) {
             var_v0 = 0 & 0xFF;
             if (gPlayerSelectLocked == 0) {
                 if (gPlayerSelectIndex <= D_80040178) {
-                    if ((((s32 *)((u8 *)&D_800E53A0 + D_8002208C * 4))[0]) & 0x200) {
+                    if ((((s32 *)((u8 *)&gSaveSlotTable + D_8002208C * 4))[0]) & 0x200) {
                         var_s3 = 1;
-                    } else if ((((s32 *)((u8 *)&D_800E53A0 + D_8002208C * 4))[0]) & 0x100) {
+                    } else if ((((s32 *)((u8 *)&gSaveSlotTable + D_8002208C * 4))[0]) & 0x100) {
                         var_s4 = 1;
                     }
-                    if ((((s32 *)((u8 *)&D_800E53A0 + D_8002208C * 4))[0]) & 0x8000) {
+                    if ((((s32 *)((u8 *)&gSaveSlotTable + D_8002208C * 4))[0]) & 0x8000) {
                         var_s2 = 1;
                         gPlayerSelectLocked = 1;
                     }
@@ -159,7 +159,7 @@ void func_800CB70C(void) {
             ((s16 *)&D_80040150)[gPlayerSelectIndex] = temp_v0_2;
             gPlayerSelectFeedbackActive = 1;
             gPlayerSelectFeedbackFrame = 0;
-            func_80007798(0x21, NULL, 1.0f);
+            sfxStart(0x21, NULL, 1.0f);
             var_v0_3 = var_s4 & 0xFF;
         } else {
             var_v0_3 = var_s4 & 0xFF;
@@ -169,14 +169,14 @@ void func_800CB70C(void) {
             gPlayerSelectFeedbackActive = 1;
             gPlayerSelectFeedbackFrame = 0;
             ((s16 *)&D_80040150)[gPlayerSelectIndex] = temp_v0_3;
-            func_80007798(0x21, NULL, 1.0f);
+            sfxStart(0x21, NULL, 1.0f);
             var_v0_4 = var_s2 & 0xFF;
         } else {
             var_v0_4 = var_s2 & 0xFF;
         }
         if (var_v0_4 != 0) {
             gPlayerSelectDoneFlag = 0;
-            func_80007798(*((s32 *)((char *)&D_800DC6A8 + ((u16 *)&D_80040150)[gPlayerSelectIndex] * 4)), &func_800CB6FC, 1.0f);
+            sfxStart(*((s32 *)((char *)&D_800DC6A8 + ((u16 *)&D_80040150)[gPlayerSelectIndex] * 4)), &func_800CB6FC, 1.0f);
         }
         if (gPlayerSelectDoneFlag != 0) {
             gPlayerSelectLocked = 0;
@@ -188,10 +188,10 @@ void func_800CB70C(void) {
                 temp_v1_5 = gPlayerSelectMenuRecord.mC & 0xFFFB;
                 gSceneStateFlags |= 0xA;
                 gPlayerSelectMenuRecord.mC = temp_v1_5;
-                if (D_80022094 == 1) {
+                if (gPhase == 1) {
                     gActiveDataPtr = &gSceneMenuRecord;
                     gPlayerSelectMenuRecord.mC = (u16) (temp_v1_5 | 4);
-                } else if (D_80022094 == 3) {
+                } else if (gPhase == 3) {
                     gActiveDataPtr = &D_800E34AC;
                 } else {
                     gActiveDataPtr = &D_800DD794;

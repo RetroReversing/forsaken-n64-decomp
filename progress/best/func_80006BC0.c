@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-s32 func_80002E50();
+s32 debugPrintf();
 s32 func_800089D4();
 s32 func_80009F0C();
 s32 func_8000DAB0();
@@ -32,10 +32,10 @@ s32 cspPostChannelEvent();
 s32 alCSPNew();
 s32 alSndpNew();
 s32 osAiSetFrequency();
-extern s32 D_80000800;
-extern f32 D_80000814;
-extern f64 D_80000818;
-extern f32 D_80000820;
+extern s32 gAudioHeapSizeFmtText;
+extern f32 gAudioInvFrameRate60F32;
+extern f64 gF64TwoTo32Const;
+extern f32 gAudioUnityGainF32;
 extern s16 D_800233B0;
 extern s32 D_800233D0;
 extern s32 D_800233D4;
@@ -48,7 +48,7 @@ extern s32 D_800465A0;
 extern void *D_80046720;
 extern void *D_80046724;
 extern void *D_80046728;
-extern s32 D_80046730;
+extern s32 audioMsgQueue;
 extern s32 D_80046750;
 extern s32 D_80047DE0;
 extern s32 D_80047E00;
@@ -153,9 +153,9 @@ void func_80006BC0(void) {
     void *var_s1_2;
     s32 k_0x2EE0;
 
-    func_80002E50(&D_80000800, 0x32F00);
+    debugPrintf(&gAudioHeapSizeFmtText, 0x32F00);
     osCreateMesgQueue(&D_80047DE0, &D_80047E00, 0x10);
-    osCreateMesgQueue(&D_80046730, &D_80046750, 0xC8);
+    osCreateMesgQueue(&audioMsgQueue, &D_80046750, 0xC8);
     temp_a1 = (s32) &D_800482A0 & ~0xF;
     D_8007B1B0 = temp_a1;
     alHeapInit(&D_80048170, temp_a1, 0x32F00);
@@ -166,7 +166,7 @@ void func_80006BC0(void) {
     var_fv1 = (f64) temp_fv0;
     D_80048278 = temp_fv0;
     if (__repair_inline(0, temp_fv0)) {
-        var_fv1 += D_80000818;
+        var_fv1 += gF64TwoTo32Const;
     }
     if ((f32) var_fv1 < temp_ft0) {
         D_80048278 = temp_fv0 + 1;
@@ -255,7 +255,7 @@ void func_80006BC0(void) {
     D_8007B9A0.mC = -1;
     D_8007B9A0.m10 = 5;
     D_8007B9A0.m4 = 0;
-    D_80000820_value = D_80000820; p80046720 = D_80046720; do {
+    D_80000820_value = gAudioUnityGainF32; p80046720 = D_80046720; do {
         D_8007B1B8 = D_80000820_value;
         func_800089D4(p80046720, 0x6D60, 4);
     } while (0);

@@ -1,6 +1,6 @@
-s32 func_80002E50();
+s32 debugPrintf();
 s32 func_8000A0B4();
-extern char D_800008C0[];
+extern char gDebugStringTable[];
 extern char D_80023430[];
 
 s32 func_800085B0(s32 arg0) {
@@ -23,7 +23,7 @@ s32 func_800085B0(s32 arg0) {
                 }
             } else if (once == mark) {
                 if (var_s0[3] != func_8000A0B4(node, var_s0[2])) {
-                    func_80002E50(D_800008C0, var_s0[3], func_8000A0B4((s32 *)var_s0[0], var_s0[2]));
+                    debugPrintf(gDebugStringTable, var_s0[3], func_8000A0B4((s32 *)var_s0[0], var_s0[2]));
                     var_s0[3] = func_8000A0B4((s32 *)var_s0[0], var_s0[2]);
                     return var_s1 | 0x8000;
                 }

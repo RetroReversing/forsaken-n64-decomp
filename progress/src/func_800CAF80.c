@@ -1,7 +1,7 @@
 extern void func_800CAEF8(void);
-extern s16 D_80022094;
-extern u16 D_80022098;
-extern s32 D_8002209C;
+extern s16 gPhase;
+extern u16 gPhaseIndex;
+extern s32 gPhaseFlags;
 extern u8 D_800400F0;
 extern u8 D_800400F1;
 extern s16 D_8004010E;
@@ -20,12 +20,12 @@ void func_800CAF80(void) {
 
     t = D_800400F1;
     if (t == 1) {
-        D_80022094 = t;
+        gPhase = t;
         D_80040178 = 0;
         D_8004010E = 0;
         gActiveDataPtr = &D_800DDAC4;
         D_80040150 = D_8004017C;
-        D_80022098 = D_8004013A;
+        gPhaseIndex = D_8004013A;
     } else {
         func_800CAEF8();
     }
@@ -38,6 +38,6 @@ void func_800CAF80(void) {
             }
             i++;
         } while (i < 0x1E);
-        D_8002209C |= 0x1C000;
+        gPhaseFlags |= 0x1C000;
     }
 }

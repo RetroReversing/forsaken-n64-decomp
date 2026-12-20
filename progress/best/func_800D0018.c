@@ -1,5 +1,5 @@
 u8 * func_80002F08();
-s32 func_80002E50();
+s32 debugPrintf();
 s32 func_800C5968();
 s32 func_800CFB54();
 s32 func_800CFDC4();
@@ -25,7 +25,7 @@ extern char gMenuPageInfo[];
 extern u16 gSceneStateFlags;
 extern void *gCurrentMenuPtr;
 extern s32 *gActiveDataPtr;
-extern char D_800E56C0[];
+extern char gSaveRecords[];
 extern char D_800E56E0[];
 extern s32 gMenuMode;
 extern s32 gCurrentRecordIndex;
@@ -72,39 +72,39 @@ void func_800D0018(void) {
             }
             gSceneStateFlags |= 0xA;
         } else {
-            func_80002E50(D_800C44B0, (gCurrentRecordIndex + (gCurrentRecordIndex * 0x37)) + ((char *) key));
+            debugPrintf(D_800C44B0, (gCurrentRecordIndex + (gCurrentRecordIndex * 0x37)) + ((char *) key));
             func_80002F08(((struct __table_24_u8_p *)(D_800E44C8))->a[D_800220B4], (gCurrentRecordIndex * 0x38) + ((char *) key));
             gActiveDataPtr = (s32 *)D_800E4558;
             gSceneStateFlags |= 0xA;
         }
         break;
     case 1:
-        if ((((struct __rows_D_800E56C0_38 *)D_800E56C0)->e[gCurrentRecordIndex].m36) == 5) {
-            func_80002E50(D_800C44D4);
+        if ((((struct __rows_D_800E56C0_38 *)gSaveRecords)->e[gCurrentRecordIndex].m36) == 5) {
+            debugPrintf(D_800C44D4);
         } else {
-            do { do { func_80002E50(D_800C44F4, gCurrentRecordIndex * 0x38 + (r_b1 = D_800E56C0 + 0x20)); } while (0); } while (0);
+            do { do { debugPrintf(D_800C44F4, gCurrentRecordIndex * 0x38 + (r_b1 = gSaveRecords + 0x20)); } while (0); } while (0);
             key = r;
-            do { r = D_800E56C0 + 0x20; } while (0);
+            do { r = gSaveRecords + 0x20; } while (0);
             do { do { func_80002F08(((struct __table_24_u8_p *)(D_800E4404))->a[D_800220B4], (gCurrentRecordIndex * 0x38) + key); } while (0); } while (0);
             do { func_800CFDC4(); } while (0);
         }
         break;
     case 2:
-        if ((((struct __rows_D_800E56C0_38 *)D_800E56C0)->e[gCurrentRecordIndex].m36) == 5) {
-            func_80002E50(D_800C4510);
+        if ((((struct __rows_D_800E56C0_38 *)gSaveRecords)->e[gCurrentRecordIndex].m36) == 5) {
+            debugPrintf(D_800C4510);
         } else {
 s32 __repair_branch_r_0;
 
-            do { __repair_branch_r_0 = D_800E56C0 + 0x20;
-            func_80002E50(D_800C4530, gCurrentRecordIndex * 0x38 + __repair_branch_r_0);
-            __repair_branch_r_0 = D_800E56C0 + 0x20; } while (0);
+            do { __repair_branch_r_0 = gSaveRecords + 0x20;
+            debugPrintf(D_800C4530, gCurrentRecordIndex * 0x38 + __repair_branch_r_0);
+            __repair_branch_r_0 = gSaveRecords + 0x20; } while (0);
             func_80002F08(((struct __table_24_u8_p *)(D_800E458C))->a[D_800220B4], (gCurrentRecordIndex * 0x38) + __repair_branch_r_0);
             gActiveDataPtr = (s32 *)D_800E461C;
             gSceneStateFlags |= 0xA;
         }
         break;
     case 3:
-        func_80002E50(D_800C454C);
+        debugPrintf(D_800C454C);
         break;
     }
     *(s16 *)((char *)gCurrentMenuPtr + 6) = (s16) D_80176332;

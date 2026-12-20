@@ -28,7 +28,7 @@ extern char gOptionsSubRowTable[];
 extern s16 D_800E2ED2;
 extern char gPlayerLabelByLanguage[];
 extern char gOptionsStyleLabels[];
-extern char D_800E53A0[];
+extern char gSaveSlotTable[];
 extern s16 gActiveSlotIndex;
 
 void func_800CF16C(void) {
@@ -40,7 +40,7 @@ char *__repair_addr;
     s32 temp_v1;
     s32 temp_v1_2;
     s32 temp_v1_3;
-__base_D_800E53A0 = D_800E53A0;
+__base_D_800E53A0 = gSaveSlotTable;
     __repair_addr = (char *)(((gActiveSlotIndex + (gActiveSlotIndex * 3)) + __base_D_800E53A0));
 
 

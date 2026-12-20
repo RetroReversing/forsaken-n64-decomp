@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK func_800C5B4C(M2C_UNK, f32, f32, f32, s32, s32, f32); /* extern */
 s32 func_800CC084(s32, M2C_UNK, M2C_UNK, M2C_UNK);       /* extern */
-extern s16 D_80022098;
+extern s16 gPhaseIndex;
 extern u8 D_800400F0[];
 typedef union { struct { unsigned int w0; unsigned int w1; } words; long long force_structure_alignment; } Gfx;
 #ifndef _SHIFTL
@@ -74,7 +74,7 @@ char *__repair_addr;
 
     temp_s4 = D_80040158;
     temp_s5 = D_8004015A;
-    temp_s6 = D_80022098;
+    temp_s6 = gPhaseIndex;
     if ((func_800CC084(1, arg1, 0, 0) != 0) || (arg0 == 0))
     {
         temp_t3 = D_8004015A * 3;
@@ -85,7 +85,7 @@ char *__repair_addr;
         }
         else
         {
-            temp_v1_2 = *(u8 *)(D_80022098 + D_800400F0);
+            temp_v1_2 = *(u8 *)(gPhaseIndex + D_800400F0);
             if (temp_v1_2 != 1) {
                 if (!((temp_v1_2 == 0) || (temp_v1_2 != 2)))
                 {
@@ -149,6 +149,6 @@ __repair_addr = (char *)((D_80040158 * 4) + ((((D_8004015A * 3) << 2)) + &D_800D
         *(s8 *)((D_8004015A * 3) + __base_D_800DD4A4 + D_80040158) = 1;
         D_80040158 = temp_s4;
         D_8004015A = temp_s5;
-        D_80022098 = temp_s6;
+        gPhaseIndex = temp_s6;
     }
 }

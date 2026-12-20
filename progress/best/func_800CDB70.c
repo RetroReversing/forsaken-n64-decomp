@@ -6,7 +6,7 @@
 s32 func_8001FC60();
 s32 func_800CD9CC(void *p);
 s32 func_800CDAA4(void *p);
-extern s16 D_80022094;
+extern s16 gPhase;
 extern char D_800220A4[];
 extern char D_800400D8[];
 extern s16 D_8004010E;
@@ -51,7 +51,7 @@ void func_800CDB70(void) {
     s32 add_3;
     { 
     { memcpy(&sp18, D_800B9E08, 4);
-    if (D_80022094 == 4) {
+    if (gPhase == 4) {
         var_s4 = 0;
         func_800CDAA4(&sp18);
         if ((D_8004010E + D_80040178) >= 0) {

@@ -1,6 +1,6 @@
 s32 func_800C656C();
 extern char gSceneFloatBlock[];
-extern char D_800E53A0[];
+extern char gSaveSlotTable[];
 extern u16 gSceneStateFlags;
 extern s16 gActiveSlotIndex;
 
@@ -9,7 +9,7 @@ char *__repair_addr;
 
     char *p;
     if (!(gSceneStateFlags & 8)) {
-        p = D_800E53A0;
+        p = gSaveSlotTable;
         p += gActiveSlotIndex * 4;
 { char *__fence_p; do { __fence_p = p; } while (0); __repair_addr = (char *)(__fence_p + 0x28); }
 

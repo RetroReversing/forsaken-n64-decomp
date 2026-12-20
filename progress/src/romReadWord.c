@@ -1,9 +1,9 @@
 s32 osGetTime(void);
-void func_8001F5B0(s32, s32 *);
+void piReadWord(s32, s32 *);
 extern char D_80000F58[];
 extern char *pfsErrorMsg;
 
-s32 func_8000A0E4(s32 arg0) {
+s32 romReadWord(s32 arg0) {
     s32 sp10;
     s32 sp14;
 
@@ -16,9 +16,9 @@ do {
 }
     if ((u32)(arg0 + 0x60000000) <= 0x1FFFFFFFU) {
         while (sp10 != sp14) {
-            func_8001F5B0(arg0, &sp10);
+            piReadWord(arg0, &sp10);
             osGetTime();
-            func_8001F5B0(arg0, &sp14);
+            piReadWord(arg0, &sp14);
         }
         return sp10;
     }

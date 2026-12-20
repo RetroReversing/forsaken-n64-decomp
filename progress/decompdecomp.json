@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1797781009.44665,
- "revision": 2484,
+ "saved_at": 1797789048.798196,
+ "revision": 2509,
  "title": "Forsaken",
  "platform": "n64",
  "game": {
@@ -1427,7 +1427,7 @@
   },
   "14928:2147495504": {
    "vram": 2147495504,
-   "function": "func_80002E50",
+   "function": "debugPrintf",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -2365,7 +2365,7 @@
   },
   "43512:2147524088": {
    "vram": 2147524088,
-   "function": "func_80009DF8",
+   "function": "rncCopyChunk",
    "toolchain": "sn-n64-272-0004",
    "flags": [
     "-G0",
@@ -2534,7 +2534,7 @@
   },
   "36284:2147516860": {
    "vram": 2147516860,
-   "function": "func_800081BC",
+   "function": "audioReclaimIdleVoices",
    "toolchain": "sn-n64-272-0004",
    "flags": [
     "-G0",
@@ -2586,7 +2586,7 @@
   },
   "44260:2147524836": {
    "vram": 2147524836,
-   "function": "func_8000A0E4",
+   "function": "romReadWord",
    "toolchain": "sn-n64-272-0004",
    "flags": [
     "-G0",
@@ -3335,7 +3335,7 @@
   },
   "8490032:2148339424": {
    "vram": 2148339424,
-   "function": "func_800D0EE0",
+   "function": "updateSceneSlotEvents",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -3374,7 +3374,7 @@
   },
   "8454204:2148303596": {
    "vram": 2148303596,
-   "function": "func_800C82EC",
+   "function": "queueSpriteDraw",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -3595,7 +3595,7 @@
   },
   "33688:2147514264": {
    "vram": 2147514264,
-   "function": "func_80007798",
+   "function": "sfxStart",
    "toolchain": "sn-n64-272-0004",
    "flags": [
     "-G0",
@@ -3843,7 +3843,7 @@
   },
   "51684:2147532260": {
    "vram": 2147532260,
-   "function": "func_8000BDE4",
+   "function": "pfsRequest",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -4091,7 +4091,7 @@
   },
   "8466368:2148315760": {
    "vram": 2148315760,
-   "function": "func_800CB270",
+   "function": "drawFadeOverlay",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -4142,7 +4142,7 @@
   },
   "13280:2147493856": {
    "vram": 2147493856,
-   "function": "func_800027E0",
+   "function": "getPhaseCode",
    "toolchain": "sn-n64-272-0004",
    "flags": [
     "-G0",
@@ -4423,8 +4423,7 @@
     "-mfp32",
     "-O3",
     "-funsigned-char"
-   ],
-   "timeout": 20
+   ]
   },
   "113548:2147594124": {
    "function": "__osCheckPackId",
@@ -4738,8 +4737,7 @@
   "local_source_382252089941": "common_local_source_382252089941.h",
   "local_source_382252089943": "common_local_source_382252089943.h",
   "local_source_382252089945": "common_local_source_382252089945.h",
-  "local_source_382252089946": "common_local_source_382252089946.h",
-  "code_80006250": "common_code_80006250.h"
+  "local_source_382252089946": "common_local_source_382252089946.h"
  },
  "functions": {
   "main": {
@@ -4762,10 +4760,10 @@
    "best_score": 20125,
    "best_by": "permuter"
   },
-  "func_800027E0": {
+  "getPhaseCode": {
    "vram": 2147493856,
    "matched_by": "claude-haiku-62",
-   "readable": false
+   "readable": true
   },
   "func_800028EC": {
    "vram": 2147494124,
@@ -4792,7 +4790,7 @@
    "matched_by": "",
    "readable": false
   },
-  "func_80002E50": {
+  "debugPrintf": {
    "vram": 2147495504,
    "matched_by": "autopilot",
    "readable": false
@@ -4845,7 +4843,7 @@
   "spTaskFinish": {
    "vram": 2147510772,
    "matched_by": "claude-haiku-62",
-   "readable": false
+   "readable": true
   },
   "func_80006B24": {
    "vram": 2147511076,
@@ -4897,7 +4895,7 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80007798": {
+  "sfxStart": {
    "vram": 2147514264,
    "best_score": 1215,
    "best_by": ""
@@ -4922,7 +4920,7 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_800081BC": {
+  "audioReclaimIdleVoices": {
    "vram": 2147516860,
    "matched_by": "autopilot",
    "readable": false
@@ -5029,8 +5027,8 @@
   },
   "func_80009744": {
    "vram": 2147522372,
-   "best_score": 150,
-   "best_by": "autopilot"
+   "best_score": 125,
+   "best_by": "claude-haiku-62"
   },
   "func_800097D0": {
    "vram": 2147522512,
@@ -5067,10 +5065,10 @@
    "matched_by": "",
    "readable": false
   },
-  "func_80009DF8": {
+  "rncCopyChunk": {
    "vram": 2147524088,
    "matched_by": "claude-haiku-63",
-   "readable": false
+   "readable": true
   },
   "func_80009F0C": {
    "vram": 2147524364,
@@ -5087,7 +5085,7 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8000A0E4": {
+  "romReadWord": {
    "vram": 2147524836,
    "matched_by": "",
    "readable": false
@@ -5167,7 +5165,7 @@
    "best_score": 250,
    "best_by": ""
   },
-  "func_8000BDE4": {
+  "pfsRequest": {
    "vram": 2147532260,
    "matched_by": "",
    "readable": false
@@ -5320,7 +5318,7 @@
   "osRecvMesg": {
    "vram": 2147543712,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "osSendMesg": {
    "vram": 2147544016,
@@ -5340,7 +5338,7 @@
   "osStartThread": {
    "vram": 2147544624,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "osStopThread": {
    "vram": 2147544912,
@@ -5370,7 +5368,7 @@
   "__osInsertTimer": {
    "vram": 2147545664,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "osVirtualToPhysical": {
    "vram": 2147545952,
@@ -5445,7 +5443,7 @@
   "alCSeqNew": {
    "vram": 2147547296,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "alCSeqNextEvent": {
    "vram": 2147547564,
@@ -5525,7 +5523,7 @@
   "alEvtqPostEvent": {
    "vram": 2147550388,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "alEvtqFlush": {
    "vram": 2147550656,
@@ -5745,7 +5743,7 @@
   "alSeqNewMarker": {
    "vram": 2147563856,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80013A64": {
    "vram": 2147564132,
@@ -6100,7 +6098,7 @@
   "alSynAllocVoice": {
    "vram": 2147582064,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "_allocatePVoice": {
    "vram": 2147582360,
@@ -6160,7 +6158,7 @@
   "osAiSetFrequency": {
    "vram": 2147583984,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80018920": {
    "vram": 2147584288,
@@ -6500,7 +6498,7 @@
   "osPfsFreeBlocks": {
    "vram": 2147600912,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "osPfsInitPak": {
    "vram": 2147601184,
@@ -6647,7 +6645,7 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8001F5B0": {
+  "piReadWord": {
    "vram": 2147612080,
    "matched_by": "autopilot",
    "readable": false
@@ -7052,10 +7050,10 @@
    "best_score": 36905,
    "best_by": ""
   },
-  "func_800C82EC": {
+  "queueSpriteDraw": {
    "vram": 2148303596,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_800C8418": {
    "vram": 2148303896,
@@ -7222,10 +7220,10 @@
    "matched_by": "",
    "readable": false
   },
-  "func_800CB270": {
+  "drawFadeOverlay": {
    "vram": 2148315760,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "func_800CB384": {
    "vram": 2148316036,
@@ -7567,7 +7565,7 @@
    "best_score": 335,
    "best_by": "claude-haiku-62"
   },
-  "func_800D0EE0": {
+  "updateSceneSlotEvents": {
    "vram": 2148339424,
    "matched_by": "claude-haiku-62",
    "readable": false
@@ -7667,7 +7665,7 @@
   "func_8000B2F4": "local_source_382252089430",
   "func_8000B45C": "local_source_382252089432",
   "pfsHandleRequest": "local_source_382252089438",
-  "func_8000BDE4": "local_source_382252089440",
+  "pfsRequest": "local_source_382252089440",
   "alEvtqPostEvent": "exact_match_382252089530_2",
   "alSeqNewMarker": "exact_match_382252089574_3",
   "alSndpAllocate": "exact_match_382252089587_4",
@@ -7697,7 +7695,7 @@
   "bezierCubicCoeffs": "local_source_382252089829",
   "func_800C64D4": "local_source_382252089830",
   "sceneBlendUpdate": "local_source_382252089832",
-  "func_800C82EC": "local_source_382252089838",
+  "queueSpriteDraw": "local_source_382252089838",
   "func_800C8684": "local_source_382252089840",
   "func_800C8878": "local_source_382252089843",
   "func_800C8EA4": "local_source_382252089847",
@@ -7732,7 +7730,7 @@
   "func_800CF8B8": "local_source_382252089925",
   "func_800D0424": "local_source_382252089935",
   "func_800D053C": "local_source_382252089937",
-  "func_800D0EE0": "local_source_382252089941",
+  "updateSceneSlotEvents": "local_source_382252089941",
   "func_800D1160": "local_source_382252089943",
   "func_800D1308": "local_source_382252089945",
   "func_800D13C0": "local_source_382252089946"
@@ -7763,7 +7761,7 @@
    "status": "open"
   },
   {
-   "name": "func_800027E0",
+   "name": "getPhaseCode",
    "vram": 2147493856,
    "size": 268,
    "status": "open"
@@ -7799,7 +7797,7 @@
    "status": "open"
   },
   {
-   "name": "func_80002E50",
+   "name": "debugPrintf",
    "vram": 2147495504,
    "size": 24,
    "status": "open"
@@ -7926,7 +7924,7 @@
    "status": "open"
   },
   {
-   "name": "func_80007798",
+   "name": "sfxStart",
    "vram": 2147514264,
    "size": 292,
    "status": "open"
@@ -7956,7 +7954,7 @@
    "status": "open"
   },
   {
-   "name": "func_800081BC",
+   "name": "audioReclaimIdleVoices",
    "vram": 2147516860,
    "size": 260,
    "status": "open"
@@ -8138,7 +8136,7 @@
    "status": "open"
   },
   {
-   "name": "func_80009DF8",
+   "name": "rncCopyChunk",
    "vram": 2147524088,
    "size": 276,
    "status": "open"
@@ -8162,7 +8160,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000A0E4",
+   "name": "romReadWord",
    "vram": 2147524836,
    "size": 176,
    "status": "open"
@@ -8318,7 +8316,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000BDE4",
+   "name": "pfsRequest",
    "vram": 2147532260,
    "size": 260,
    "status": "open"
@@ -8522,7 +8520,7 @@
    "status": "asm"
   },
   {
-   "name": "func_8000E3A4",
+   "name": "__osDispatchThread",
    "vram": 2147541924,
    "size": 392,
    "status": "asm"
@@ -8540,7 +8538,7 @@
    "status": "asm"
   },
   {
-   "name": "func_8000E570",
+   "name": "osSetIntMask",
    "vram": 2147542384,
    "size": 160,
    "status": "asm"
@@ -10208,7 +10206,7 @@
    "status": "open"
   },
   {
-   "name": "func_8001F5B0",
+   "name": "piReadWord",
    "vram": 2147612080,
    "size": 72,
    "status": "open"
@@ -10706,7 +10704,7 @@
    "status": "open"
   },
   {
-   "name": "func_800C82EC",
+   "name": "queueSpriteDraw",
    "vram": 2148303596,
    "size": 300,
    "status": "open"
@@ -10910,7 +10908,7 @@
    "status": "open"
   },
   {
-   "name": "func_800CB270",
+   "name": "drawFadeOverlay",
    "vram": 2148315760,
    "size": 276,
    "status": "open"
@@ -11324,7 +11322,7 @@
    "status": "open"
   },
   {
-   "name": "func_800D0EE0",
+   "name": "updateSceneSlotEvents",
    "vram": 2148339424,
    "size": 264,
    "status": "open"
@@ -11506,6 +11504,462 @@
    "kind": "data"
   },
   {
+   "name": "gVideoModeNtscText",
+   "address": 2147484988,
+   "size": 24,
+   "kind": "data"
+  },
+  {
+   "name": "gVideoModeUnknownErrorFmt",
+   "address": 2147485012,
+   "size": 32,
+   "kind": "data"
+  },
+  {
+   "name": "gRomBaseAddrFmtText",
+   "address": 2147485044,
+   "size": 48,
+   "kind": "data"
+  },
+  {
+   "name": "gRomTypeCartridgeText",
+   "address": 2147485092,
+   "size": 24,
+   "kind": "data"
+  },
+  {
+   "name": "gRomTypeBulkMediaText",
+   "address": 2147485116,
+   "size": 28,
+   "kind": "data"
+  },
+  {
+   "name": "gRomTypeUnknownErrorFmt",
+   "address": 2147485144,
+   "size": 32,
+   "kind": "data"
+  },
+  {
+   "name": "gResetTypeColdText",
+   "address": 2147485176,
+   "size": 28,
+   "kind": "data"
+  },
+  {
+   "name": "gResetTypeNmiText",
+   "address": 2147485204,
+   "size": 20,
+   "kind": "data"
+  },
+  {
+   "name": "gResetTypeUnknownErrorFmt",
+   "address": 2147485224,
+   "size": 32,
+   "kind": "data"
+  },
+  {
+   "name": "gPhaseCodeTable",
+   "address": 2147485284,
+   "size": 124,
+   "kind": "data"
+  },
+  {
+   "name": "gZBufferMegBoundaryErrorText",
+   "address": 2147485448,
+   "size": 40,
+   "kind": "data"
+  },
+  {
+   "name": "gNoRdpBufferErrorText",
+   "address": 2147485488,
+   "size": 16,
+   "kind": "data"
+  },
+  {
+   "name": "gOnlyGfxAudioTasksErrorText",
+   "address": 2147485504,
+   "size": 40,
+   "kind": "data"
+  },
+  {
+   "name": "gSpTaskNoTaskErrorText",
+   "address": 2147485568,
+   "size": 28,
+   "kind": "data"
+  },
+  {
+   "name": "gAudioTaskYieldErrorText",
+   "address": 2147485596,
+   "size": 32,
+   "kind": "data"
+  },
+  {
+   "name": "gSpTaskNoAudioYieldErrorText",
+   "address": 2147485628,
+   "size": 32,
+   "kind": "data"
+  },
+  {
+   "name": "gDpTaskNoTaskErrorText",
+   "address": 2147485660,
+   "size": 36,
+   "kind": "data"
+  },
+  {
+   "name": "gAudioHeapSizeFmtText",
+   "address": 2147485696,
+   "size": 20,
+   "kind": "data"
+  },
+  {
+   "name": "gAudioInvFrameRate60F32",
+   "address": 2147485716,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gF64TwoTo32Const",
+   "address": 2147485720,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "gAudioUnityGainF32",
+   "address": 2147485728,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gNoTaskListErrorText",
+   "address": 2147485732,
+   "size": 20,
+   "kind": "data"
+  },
+  {
+   "name": "gUpdateMidiBadSongText",
+   "address": 2147485772,
+   "size": 28,
+   "kind": "data"
+  },
+  {
+   "name": "gSfxSlotDefaultTimeF32",
+   "address": 2147485844,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gSfxLifeScaleLowId",
+   "address": 2147485848,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gSfxScaleIdHighF32",
+   "address": 2147485852,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gSfx3DSlotDefaultTimeF32",
+   "address": 2147485856,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gSfxFadeLevelMax",
+   "address": 2147485860,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gAudioDmaQueueDebugText",
+   "address": 2147485864,
+   "size": 20,
+   "kind": "data"
+  },
+  {
+   "name": "gSfxDefaultLevelF32",
+   "address": 2147485884,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gDebugStringTable",
+   "address": 2147485888,
+   "size": 88,
+   "kind": "data"
+  },
+  {
+   "name": "gStacksErrorFmt",
+   "address": 2147485976,
+   "size": 16,
+   "kind": "data"
+  },
+  {
+   "name": "gGetFreeStackErrorMsg",
+   "address": 2147485992,
+   "size": 28,
+   "kind": "data"
+  },
+  {
+   "name": "gDebugTextBlock",
+   "address": 2147486020,
+   "size": 668,
+   "kind": "data"
+  },
+  {
+   "name": "gCrashHandlerTitleText",
+   "address": 2147486688,
+   "size": 32,
+   "kind": "data"
+  },
+  {
+   "name": "gCrashHandlerThreadFormatText",
+   "address": 2147486720,
+   "size": 36,
+   "kind": "data"
+  },
+  {
+   "name": "gCrashHandlerCauseLabelText",
+   "address": 2147486756,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "gCrashHandlerDateFormatText",
+   "address": 2147486764,
+   "size": 24,
+   "kind": "data"
+  },
+  {
+   "name": "gCrashHandlerHwVersionFormatText",
+   "address": 2147486788,
+   "size": 20,
+   "kind": "data"
+  },
+  {
+   "name": "gCrashHandlerRcpVersionFormatText",
+   "address": 2147486808,
+   "size": 24,
+   "kind": "data"
+  },
+  {
+   "name": "gCrashHandlerRcpVersion2FormatText",
+   "address": 2147486832,
+   "size": 24,
+   "kind": "data"
+  },
+  {
+   "name": "gCrashHandlerIoVersionFormatText",
+   "address": 2147486856,
+   "size": 24,
+   "kind": "data"
+  },
+  {
+   "name": "gCrashHandlerRacVersionFormatText",
+   "address": 2147486880,
+   "size": 24,
+   "kind": "data"
+  },
+  {
+   "name": "gCrashHandlerRdpVersionFormatText",
+   "address": 2147486904,
+   "size": 24,
+   "kind": "data"
+  },
+  {
+   "name": "gCrashHandlerRspVersionFormatText",
+   "address": 2147486928,
+   "size": 24,
+   "kind": "data"
+  },
+  {
+   "name": "gCrashHandlerStringFormatText",
+   "address": 2147486972,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gCrashHandlerFpcsrFormatText",
+   "address": 2147486976,
+   "size": 12,
+   "kind": "data"
+  },
+  {
+   "name": "gCrashHandlerRaFormatText",
+   "address": 2147486988,
+   "size": 12,
+   "kind": "data"
+  },
+  {
+   "name": "gCrashHandlerSrFormatText",
+   "address": 2147487000,
+   "size": 12,
+   "kind": "data"
+  },
+  {
+   "name": "gCrashHandlerAtFormatText",
+   "address": 2147487012,
+   "size": 12,
+   "kind": "data"
+  },
+  {
+   "name": "gCrashHandlerV0FormatText",
+   "address": 2147487024,
+   "size": 12,
+   "kind": "data"
+  },
+  {
+   "name": "gCrashHandlerV1FormatText",
+   "address": 2147487036,
+   "size": 12,
+   "kind": "data"
+  },
+  {
+   "name": "gCrashHandlerA0FormatText",
+   "address": 2147487048,
+   "size": 12,
+   "kind": "data"
+  },
+  {
+   "name": "gCrashHandlerA1FormatText",
+   "address": 2147487060,
+   "size": 12,
+   "kind": "data"
+  },
+  {
+   "name": "gCrashHandlerA2FormatText",
+   "address": 2147487072,
+   "size": 12,
+   "kind": "data"
+  },
+  {
+   "name": "gCrashHandlerA3FormatText",
+   "address": 2147487084,
+   "size": 12,
+   "kind": "data"
+  },
+  {
+   "name": "gCrashHandlerT0FormatText",
+   "address": 2147487096,
+   "size": 12,
+   "kind": "data"
+  },
+  {
+   "name": "gCrashHandlerT1FormatText",
+   "address": 2147487108,
+   "size": 12,
+   "kind": "data"
+  },
+  {
+   "name": "gCrashHandlerT2FormatText",
+   "address": 2147487120,
+   "size": 12,
+   "kind": "data"
+  },
+  {
+   "name": "gCrashHandlerT3FormatText",
+   "address": 2147487132,
+   "size": 12,
+   "kind": "data"
+  },
+  {
+   "name": "gCrashHandlerT4FormatText",
+   "address": 2147487144,
+   "size": 12,
+   "kind": "data"
+  },
+  {
+   "name": "gCrashHandlerT5FormatText",
+   "address": 2147487156,
+   "size": 12,
+   "kind": "data"
+  },
+  {
+   "name": "gCrashHandlerT6FormatText",
+   "address": 2147487168,
+   "size": 12,
+   "kind": "data"
+  },
+  {
+   "name": "gCrashHandlerT7FormatText",
+   "address": 2147487180,
+   "size": 12,
+   "kind": "data"
+  },
+  {
+   "name": "gCrashHandlerS0FormatText",
+   "address": 2147487192,
+   "size": 12,
+   "kind": "data"
+  },
+  {
+   "name": "gCrashHandlerS1FormatText",
+   "address": 2147487204,
+   "size": 12,
+   "kind": "data"
+  },
+  {
+   "name": "gCrashHandlerS2FormatText",
+   "address": 2147487216,
+   "size": 12,
+   "kind": "data"
+  },
+  {
+   "name": "gCrashHandlerS3FormatText",
+   "address": 2147487228,
+   "size": 12,
+   "kind": "data"
+  },
+  {
+   "name": "gCrashHandlerS4FormatText",
+   "address": 2147487240,
+   "size": 12,
+   "kind": "data"
+  },
+  {
+   "name": "gCrashHandlerS5FormatText",
+   "address": 2147487252,
+   "size": 12,
+   "kind": "data"
+  },
+  {
+   "name": "gCrashHandlerS6FormatText",
+   "address": 2147487264,
+   "size": 12,
+   "kind": "data"
+  },
+  {
+   "name": "gCrashHandlerS7FormatText",
+   "address": 2147487276,
+   "size": 12,
+   "kind": "data"
+  },
+  {
+   "name": "gCrashHandlerS8FormatText",
+   "address": 2147487288,
+   "size": 12,
+   "kind": "data"
+  },
+  {
+   "name": "gCrashHandlerT9FormatText",
+   "address": 2147487300,
+   "size": 12,
+   "kind": "data"
+  },
+  {
+   "name": "gCrashHandlerGPFormatText",
+   "address": 2147487312,
+   "size": 12,
+   "kind": "data"
+  },
+  {
+   "name": "gChunkSizeErrorMsg",
+   "address": 2147487520,
+   "size": 32,
+   "kind": "data"
+  },
+  {
    "name": "gUpkRangeErrorMsg",
    "address": 2147487552,
    "size": 24,
@@ -11572,9 +12026,21 @@
    "kind": "func"
   },
   {
+   "name": "getPhaseCode",
+   "address": 2147493856,
+   "size": 268,
+   "kind": "func"
+  },
+  {
    "name": "assetTableInit",
    "address": 2147495052,
    "size": 316,
+   "kind": "func"
+  },
+  {
+   "name": "debugPrintf",
+   "address": 2147495504,
+   "size": 24,
    "kind": "func"
   },
   {
@@ -11596,9 +12062,39 @@
    "kind": "func"
   },
   {
+   "name": "sfxStart",
+   "address": 2147514264,
+   "size": 292,
+   "kind": "func"
+  },
+  {
+   "name": "audioReclaimIdleVoices",
+   "address": 2147516860,
+   "size": 260,
+   "kind": "func"
+  },
+  {
+   "name": "rncCopyChunk",
+   "address": 2147524088,
+   "size": 276,
+   "kind": "func"
+  },
+  {
+   "name": "romReadWord",
+   "address": 2147524836,
+   "size": 176,
+   "kind": "func"
+  },
+  {
    "name": "pfsHandleRequest",
    "address": 2147531752,
    "size": 416,
+   "kind": "func"
+  },
+  {
+   "name": "pfsRequest",
+   "address": 2147532260,
+   "size": 260,
    "kind": "func"
   },
   {
@@ -11758,6 +12254,12 @@
    "kind": "func"
   },
   {
+   "name": "__osDispatchThread",
+   "address": 2147541924,
+   "size": 392,
+   "kind": "func"
+  },
+  {
    "name": "__osDisableInt",
    "address": 2147542320,
    "size": 32,
@@ -11767,6 +12269,12 @@
    "name": "__osRestoreInt",
    "address": 2147542352,
    "size": 28,
+   "kind": "func"
+  },
+  {
+   "name": "osSetIntMask",
+   "address": 2147542384,
+   "size": 160,
    "kind": "func"
   },
   {
@@ -13174,6 +13682,12 @@
    "kind": "func"
   },
   {
+   "name": "piReadWord",
+   "address": 2147612080,
+   "size": 72,
+   "kind": "func"
+  },
+  {
    "name": "osPiStartDma",
    "address": 2147612160,
    "size": 168,
@@ -13276,8 +13790,50 @@
    "kind": "func"
   },
   {
+   "name": "gPhase",
+   "address": 2147623060,
+   "size": 2,
+   "kind": "data"
+  },
+  {
+   "name": "gPhaseArg",
+   "address": 2147623062,
+   "size": 2,
+   "kind": "data"
+  },
+  {
+   "name": "gPhaseIndex",
+   "address": 2147623064,
+   "size": 2,
+   "kind": "data"
+  },
+  {
+   "name": "gPhaseFlags",
+   "address": 2147623068,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "sPendingDmaCount",
+   "address": 2147628036,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "audioFrameCounter",
+   "address": 2147628040,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "pfsErrorMsg",
    "address": 2147628724,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "__osRunQueue",
+   "address": 2147650184,
    "size": 4,
    "kind": "data"
   },
@@ -13332,6 +13888,18 @@
   {
    "name": "spTaskQueue",
    "address": 2147746288,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "audioMsgQueue",
+   "address": 2147772208,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "audioNodeList",
+   "address": 2147989904,
    "size": 0,
    "kind": "data"
   },
@@ -13444,6 +14012,12 @@
    "kind": "data"
   },
   {
+   "name": "gSpriteOverflowWarning",
+   "address": 2148240164,
+   "size": 28,
+   "kind": "string"
+  },
+  {
    "name": "sUnusedRoutineMsg",
    "address": 2148240200,
    "size": 18,
@@ -13534,6 +14108,18 @@
    "kind": "func"
   },
   {
+   "name": "queueSpriteDraw",
+   "address": 2148303596,
+   "size": 300,
+   "kind": "func"
+  },
+  {
+   "name": "drawFadeOverlay",
+   "address": 2148315760,
+   "size": 276,
+   "kind": "func"
+  },
+  {
    "name": "playerSelectReset",
    "address": 2148316572,
    "size": 352,
@@ -13549,6 +14135,12 @@
    "name": "controllerPakMenuInit",
    "address": 2148334036,
    "size": 316,
+   "kind": "func"
+  },
+  {
+   "name": "updateSceneSlotEvents",
+   "address": 2148339424,
+   "size": 264,
    "kind": "func"
   },
   {
@@ -13900,6 +14492,12 @@
    "kind": "data"
   },
   {
+   "name": "gSaveSlotTable",
+   "address": 2148422560,
+   "size": 40,
+   "kind": "data"
+  },
+  {
    "name": "gActiveRecordIndex",
    "address": 2148422648,
    "size": 4,
@@ -14005,6 +14603,12 @@
    "name": "gSceneTimerSeconds",
    "address": 2148423232,
    "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gSaveRecords",
+   "address": 2148423360,
+   "size": 32,
    "kind": "data"
   },
   {
@@ -14286,34 +14890,114 @@
    "source": "agent"
   },
   {
+   "address": 2147484988,
+   "type": "char[24]",
+   "source": "agent"
+  },
+  {
+   "address": 2147485012,
+   "type": "char[32]",
+   "source": "agent"
+  },
+  {
+   "address": 2147485044,
+   "type": "char[48]",
+   "source": "agent"
+  },
+  {
+   "address": 2147485092,
+   "type": "char[24]",
+   "source": "agent"
+  },
+  {
+   "address": 2147485116,
+   "type": "char[28]",
+   "source": "agent"
+  },
+  {
+   "address": 2147485144,
+   "type": "char[32]",
+   "source": "agent"
+  },
+  {
+   "address": 2147485176,
+   "type": "char[28]",
+   "source": "agent"
+  },
+  {
+   "address": 2147485204,
+   "type": "char[20]",
+   "source": "agent"
+  },
+  {
+   "address": 2147485224,
+   "type": "char[32]",
+   "source": "agent"
+  },
+  {
    "address": 2147485284,
    "type": "Blob",
    "source": "match"
   },
   {
+   "address": 2147485448,
+   "type": "char[40]",
+   "source": "agent"
+  },
+  {
    "address": 2147485488,
-   "type": "char[]",
-   "source": "match"
+   "type": "char[16]",
+   "source": "agent"
+  },
+  {
+   "address": 2147485504,
+   "type": "char[40]",
+   "source": "agent"
   },
   {
    "address": 2147485568,
-   "type": "char[]",
-   "source": "match"
+   "type": "char[28]",
+   "source": "agent"
   },
   {
    "address": 2147485596,
-   "type": "char[]",
-   "source": "match"
+   "type": "char[32]",
+   "source": "agent"
   },
   {
    "address": 2147485628,
-   "type": "char[]",
-   "source": "match"
+   "type": "char[32]",
+   "source": "agent"
   },
   {
    "address": 2147485660,
-   "type": "s32",
-   "source": "match"
+   "type": "char[36]",
+   "source": "agent"
+  },
+  {
+   "address": 2147485696,
+   "type": "char[20]",
+   "source": "agent"
+  },
+  {
+   "address": 2147485716,
+   "type": "f32",
+   "source": "agent"
+  },
+  {
+   "address": 2147485720,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2147485728,
+   "type": "f32",
+   "source": "agent"
+  },
+  {
+   "address": 2147485732,
+   "type": "char[20]",
+   "source": "agent"
   },
   {
    "address": 2147485752,
@@ -14321,24 +15005,269 @@
    "source": "match"
   },
   {
+   "address": 2147485772,
+   "type": "char[28]",
+   "source": "agent"
+  },
+  {
+   "address": 2147485844,
+   "type": "f32",
+   "source": "agent"
+  },
+  {
+   "address": 2147485848,
+   "type": "f32",
+   "source": "agent"
+  },
+  {
+   "address": 2147485852,
+   "type": "f32",
+   "source": "agent"
+  },
+  {
+   "address": 2147485856,
+   "type": "f32",
+   "source": "agent"
+  },
+  {
+   "address": 2147485860,
+   "type": "f32",
+   "source": "agent"
+  },
+  {
+   "address": 2147485864,
+   "type": "char[20]",
+   "source": "agent"
+  },
+  {
    "address": 2147485884,
    "type": "f32",
-   "source": "match"
+   "source": "agent"
+  },
+  {
+   "address": 2147485888,
+   "type": "char[88]",
+   "source": "agent"
   },
   {
    "address": 2147485976,
-   "type": "char[]",
-   "source": "match"
+   "type": "char[16]",
+   "source": "agent"
   },
   {
    "address": 2147485992,
-   "type": "char[]",
-   "source": "match"
+   "type": "char[28]",
+   "source": "agent"
+  },
+  {
+   "address": 2147486020,
+   "type": "char[668]",
+   "source": "agent"
   },
   {
    "address": 2147486688,
-   "type": "char[]",
-   "source": "match"
+   "type": "char[32]",
+   "source": "agent"
+  },
+  {
+   "address": 2147486720,
+   "type": "char[36]",
+   "source": "agent"
+  },
+  {
+   "address": 2147486756,
+   "type": "char[8]",
+   "source": "agent"
+  },
+  {
+   "address": 2147486764,
+   "type": "char[24]",
+   "source": "agent"
+  },
+  {
+   "address": 2147486788,
+   "type": "char[20]",
+   "source": "agent"
+  },
+  {
+   "address": 2147486808,
+   "type": "char[24]",
+   "source": "agent"
+  },
+  {
+   "address": 2147486832,
+   "type": "char[24]",
+   "source": "agent"
+  },
+  {
+   "address": 2147486856,
+   "type": "char[24]",
+   "source": "agent"
+  },
+  {
+   "address": 2147486880,
+   "type": "char[24]",
+   "source": "agent"
+  },
+  {
+   "address": 2147486904,
+   "type": "char[24]",
+   "source": "agent"
+  },
+  {
+   "address": 2147486928,
+   "type": "char[24]",
+   "source": "agent"
+  },
+  {
+   "address": 2147486972,
+   "type": "char[4]",
+   "source": "agent"
+  },
+  {
+   "address": 2147486976,
+   "type": "char[12]",
+   "source": "agent"
+  },
+  {
+   "address": 2147486988,
+   "type": "char[12]",
+   "source": "agent"
+  },
+  {
+   "address": 2147487000,
+   "type": "char[12]",
+   "source": "agent"
+  },
+  {
+   "address": 2147487012,
+   "type": "char[12]",
+   "source": "agent"
+  },
+  {
+   "address": 2147487024,
+   "type": "char[12]",
+   "source": "agent"
+  },
+  {
+   "address": 2147487036,
+   "type": "char[12]",
+   "source": "agent"
+  },
+  {
+   "address": 2147487048,
+   "type": "char[12]",
+   "source": "agent"
+  },
+  {
+   "address": 2147487060,
+   "type": "char[12]",
+   "source": "agent"
+  },
+  {
+   "address": 2147487072,
+   "type": "char[12]",
+   "source": "agent"
+  },
+  {
+   "address": 2147487084,
+   "type": "char[12]",
+   "source": "agent"
+  },
+  {
+   "address": 2147487096,
+   "type": "char[12]",
+   "source": "agent"
+  },
+  {
+   "address": 2147487108,
+   "type": "char[12]",
+   "source": "agent"
+  },
+  {
+   "address": 2147487120,
+   "type": "char[12]",
+   "source": "agent"
+  },
+  {
+   "address": 2147487132,
+   "type": "char[12]",
+   "source": "agent"
+  },
+  {
+   "address": 2147487144,
+   "type": "char[12]",
+   "source": "agent"
+  },
+  {
+   "address": 2147487156,
+   "type": "char[12]",
+   "source": "agent"
+  },
+  {
+   "address": 2147487168,
+   "type": "char[12]",
+   "source": "agent"
+  },
+  {
+   "address": 2147487180,
+   "type": "char[12]",
+   "source": "agent"
+  },
+  {
+   "address": 2147487192,
+   "type": "char[12]",
+   "source": "agent"
+  },
+  {
+   "address": 2147487204,
+   "type": "char[12]",
+   "source": "agent"
+  },
+  {
+   "address": 2147487216,
+   "type": "char[12]",
+   "source": "agent"
+  },
+  {
+   "address": 2147487228,
+   "type": "char[12]",
+   "source": "agent"
+  },
+  {
+   "address": 2147487240,
+   "type": "char[12]",
+   "source": "agent"
+  },
+  {
+   "address": 2147487252,
+   "type": "char[12]",
+   "source": "agent"
+  },
+  {
+   "address": 2147487264,
+   "type": "char[12]",
+   "source": "agent"
+  },
+  {
+   "address": 2147487276,
+   "type": "char[12]",
+   "source": "agent"
+  },
+  {
+   "address": 2147487288,
+   "type": "char[12]",
+   "source": "agent"
+  },
+  {
+   "address": 2147487300,
+   "type": "char[12]",
+   "source": "agent"
+  },
+  {
+   "address": 2147487312,
+   "type": "char[12]",
+   "source": "agent"
   },
   {
    "address": 2147487380,
@@ -14571,8 +15500,33 @@
    "source": "agent"
   },
   {
+   "address": 2147623060,
+   "type": "s16",
+   "source": "match"
+  },
+  {
+   "address": 2147623062,
+   "type": "s16",
+   "source": "match"
+  },
+  {
+   "address": 2147623064,
+   "type": "s16",
+   "source": "match"
+  },
+  {
+   "address": 2147623068,
+   "type": "s32",
+   "source": "match"
+  },
+  {
    "address": 2147628724,
    "type": "s32 *",
+   "source": "match"
+  },
+  {
+   "address": 2147650184,
+   "type": "OSThread *",
    "source": "match"
   },
   {
@@ -14617,7 +15571,7 @@
   },
   {
    "address": 2147746288,
-   "type": "Q",
+   "type": "Mgr",
    "source": "match"
   },
   {
@@ -15302,7 +16256,7 @@
   },
   {
    "address": 2148422742,
-   "type": "s16",
+   "type": "u16",
    "source": "match"
   },
   {
@@ -15462,8 +16416,8 @@
   },
   {
    "address": 2148647584,
-   "type": "u8[40960]",
-   "source": "agent"
+   "type": "char[]",
+   "source": "match"
   },
   {
    "address": 2148688544,
@@ -15640,6 +16594,381 @@
   {
    "address": 2147484968,
    "description": "Read-only debug string \"Video Mode is PAL \\n\" (20-byte slot). func_80001E34 prints it when the video-mode value at D_80000300 is 0 (PAL). The other choices are gVideoModeNtscText and the unknown-mode error string. Constant data only, never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147484988,
+   "description": "Read-only debug string \"Video Mode is NTSC \\n\" (24-byte slot, NUL padded). func_80001E34 prints it when the video-mode value at D_80000300 is 1 (NTSC). Constant data only, never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147485012,
+   "description": "Read-only printf format string \"ERROR: Unknown Video Mode %d \\n\" (32-byte NUL-padded slot). Printed by func_80001E34 (boot info dump) when the video-mode value at D_80000300 is neither 0 (PAL) nor 1 (NTSC); the %d receives that unknown value. Constant data only, never written at runtime, not game state.",
+   "polished": true
+  },
+  {
+   "address": 2147485044,
+   "description": "Read-only printf format string \"ROM base address of the game image is 0x%08x\\n\" (48-byte slot). func_80001E34 fills %08x with the value stored at D_80000308 (ROM base address). Constant data only, never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147485092,
+   "description": "Read-only debug string \"ROM type is cartridge \\n\" (24-byte NUL-padded slot). Printed by func_80001E34 (boot info dump) when the ROM-type value at D_80000304 is 0 (cartridge). The sibling for value 1 is gRomTypeBulkMediaText; other values use the unknown-ROM-type error string. Constant data only, never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147485116,
+   "description": "Read-only debug string \"Rom type is bulk media \\n\" (28-byte NUL-padded slot). Printed by func_80001E34 (boot info dump) when the ROM-type value at D_80000304 is 1 (bulk media, the 64DD-style disk). Sibling of gRomTypeCartridgeText; other values use the unknown-ROM-type error string. Constant data only, never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147485144,
+   "description": "Read-only printf format string \"ERROR: Unknown ROM Type %d \\n\" (32-byte NUL-padded slot). Printed by func_80001E34 (boot info dump) when the ROM-type value at D_80000304 is neither 0 (cartridge) nor 1 (bulk media); the %d receives that unknown value. Constant data only, never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147485176,
+   "description": "Read-only debug string \"Reset type is cold reset \\n\" (28-byte NUL-padded slot). Printed by func_80001E34 (boot info dump) when the reset-type value at D_8000030C is 0 (cold reset, power-on). Siblings: gResetTypeNmiText for value 1 and gResetTypeUnknownErrorFmt for other values. Constant data only, never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147485204,
+   "description": "Read-only debug string \"Reset type is NMI \\n\" (20-byte slot). Printed by func_80001E34 (boot info dump) when the reset-type word at D_8000030C is 1 (NMI reset, warm reset from the NMI line). Sibling of gResetTypeColdText (value 0); other values use gResetTypeUnknownErrorFmt. Constant data, never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147485224,
+   "description": "Read-only printf format string \"ERROR: Unknown Reset Type %d \\n\" (32-byte NUL-padded slot). Printed by func_80001E34 (boot info dump) when the reset-type value at D_8000030C is neither 0 (cold reset) nor 1 (NMI); the %d receives that unknown value. Constant data only, never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147485284,
+   "description": "Read-only table of 31 big-endian s32 entries (124 bytes), copied to the stack by func_800027E0 and indexed by the s16 at D_80022098 when D_80022094 == 1. Entry values are small codes 0-7, with -1 (0xFFFFFFFF) meaning no entry (the function's default return is -1). Index 0 = 2, 1 = 1, 2 = 4, 3 = 7, ... 30 = 0. Constant data only, never written at runtime. Exact meaning of the codes is not yet confirmed; treat as a state-code map.",
+   "polished": true
+  },
+  {
+   "address": 2147485448,
+   "description": "Read-only error string \"Z-buffer spans meg boundry\\n\" (40-byte slot). Used by func_8000295C as the error message: when the Z-buffer base address and its end fall in different 1 MB regions (checked via D_800B4780 vs D_800B4580, masked with 0xFFF00000), the address is stored into pfsErrorMsg and the function then faults on purpose. Constant data, never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147485488,
+   "description": "Read-only error string \"No RDP buffer!\\n\" (16-byte slot). spTaskQueueAdvance stores its address into pfsErrorMsg when the RDP task's sync pointer (spTaskQueue.m4->sync->p28) is NULL, then faults deliberately. Constant data, never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147485504,
+   "description": "Read-only error string \"Only GFX and AUDIO tasks allowed!\\n\" (40-byte slot). Its only reference is func_800065D8, which is the task-type check in the RSP task path; it is the message for rejecting any task type other than graphics or audio. Constant data, never written at runtime. Caller usage was inferred from the text, not read in full.",
+   "polished": true
+  },
+  {
+   "address": 2147485568,
+   "description": "Read-only debug string \"no SP Task in MSG_RSP_DONE\\n\" (28 bytes). Stored into the error-message pointer pfsErrorMsg by spTaskFinish when there is no current RSP task to finish. Constant data only, never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147485596,
+   "description": "Read-only error string \"Cann't yield an audio task!\\n\" (32-byte slot). spTaskFinish stores its address into pfsErrorMsg when a finished task has the yield flag (task->flags & 4) set and the task is audio, then faults deliberately. Constant data, never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147485628,
+   "description": "Read-only error string \"No audio when yield requested!\\n\" (32-byte slot). spTaskFinish stores its address into pfsErrorMsg when the audio task's queue->sync pointer is NULL on the yield path, then faults deliberately. Constant data, never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147485660,
+   "description": "Read-only debug string \"no DP Task in MSG_RDP_DONE\\n\" (36 bytes). Its address is stored into the error-message pointer pfsErrorMsg by func_80006B24 when the task pointer is NULL, i.e. there is no current RDP (display processor) task to finish. Sibling of gSpTaskNoTaskErrorText. Constant data only, never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147485696,
+   "description": "Read-only printf format string \"Audio Heap Size:%d\\n\" (20-byte slot). Its only user is func_80006BC0, which passes it the audio heap size as the %d value for debug output. Constant data, never written at runtime. The caller's role was inferred from the format text, not read in full.",
+   "polished": true
+  },
+  {
+   "address": 2147485716,
+   "description": "Read-only float constant 1/60 (0x3C888889, about 0.0166667). func_80006BC0 multiplies the audio interface frequency (from osAiSetFrequency) by it to get the number of audio samples per 60 Hz video frame, then rounds up any fraction to size the audio buffers. Constant data, never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147485720,
+   "description": "Read-only double constant 4294967296.0 (2^32, bytes 41 F0 00 00 00 00 00 00). func_80006BC0 adds it to a converted value when the integer is negative, the standard fix for converting a negative float to an unsigned 32-bit count in the audio buffer sizing. Constant data, never written at runtime. The use was inferred from the draft in the candidate source, not verified against the matched code.",
+   "polished": true
+  },
+  {
+   "address": 2147485728,
+   "description": "Read-only float constant 1.0f (bytes 3F 80 00 00). It is the unity gain / full-scale value. func_80006BC0 copies it into D_8007B1B8 during audio init, so the audio gain-like variable starts at 1.0 (no attenuation). Never written at runtime. Only user seen: func_80006BC0.",
+   "polished": true
+  },
+  {
+   "address": 2147485732,
+   "description": "Read-only error string \"No Task list!!!!!\\n\" (20-byte slot). Its only user is func_800070D0, which reports it when the RSP/RDP task list pointer is missing. Constant data, never written at runtime. The caller's role was inferred from the text, not read in full.",
+   "polished": true
+  },
+  {
+   "address": 2147485772,
+   "description": "Read-only debug string \"UpdateMidi: BAD SONG\" (NUL-terminated, zero-padded to a 28-byte slot). It is the error message printed by the MIDI update routine when the song data is invalid. Constant data, never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147485844,
+   "description": "Read-only float constant 0.7f (bytes 3F 33 33 33). When func_80007798 (the sound-effect play routine, which also prints \"PlaySound: BAD SFX\" from D_80000880) claims a free 16-entry SFX slot, it writes this value into the slot's time field as the starting timer. Never written at runtime. Unit of the timer is not verified (likely seconds or a fraction of a sound's length).",
+   "polished": true
+  },
+  {
+   "address": 2147485848,
+   "description": "Read-only float constant 20000.0f (bytes 46 9C 40 00). Used by func_80007798 (the SFX play routine) as the multiplier when it computes a new SFX slot's 16-bit life value: life = D_800233F8 * (arg2 * scale). Chosen when the sound ID is below 0x44; sound IDs at or above 0x44 use the neighbouring constant D_8000089C (32767.0f) instead. Never written at runtime. The life units are not verified.",
+   "polished": true
+  },
+  {
+   "address": 2147485852,
+   "description": "Read-only float constant 32767.0f (bytes 46 FF FE 00), which is the max s16 value. In func_80007798 (sound-effect play routine) it is the multiplier used for the new SFX slot's life/strength value when the sound id is 0x44 or higher. The paired constant gSfxScale... at 0x80000898 (20000.0f) is used for lower ids. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147485856,
+   "description": "Read-only float constant 0.7f (bytes 3F 33 33 33), the same value as gSfxSlotDefaultTimeF32. func_800078BC (the positional/3D sound-effect play routine, which takes a source position and computes volume and pan) writes it into the claimed SFX slot's time field as the starting timer. It is a separate copy used on the 3D path. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147485860,
+   "description": "Read-only float constant 1.0f (bytes 3F 80 00 00). Upper clamp for the global SFX fade level. In func_80007B54 (the SFX update routine) the fade level D_8007B1B8 is advanced by step D_8007B1BC while a fade is active (D_8007B1B4 == 1), and it is clamped to the range 0.0 to this value; when the clamp hits, the fade state D_8007B1B4 resets to 0. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147485864,
+   "description": "Read-only debug label string \"AUDIO_DMA_QUEUE\\n\" (NUL-terminated, zero-padded to a 20-byte slot). It names the audio DMA queue in debug/error output. The only referencing function is func_80007FA4, which is presumed to print it; that use was not read in full. Constant data, never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147485884,
+   "description": "Read-only float constant 0.75f (bytes 3F 40 00 00). Passed as the argument to func_800073D8 in func_800082C0, which first saves the current level from D_800233FC into D_8007B99C, calls func_800073F0(-1, 0x200), and then waits for D_8007B9A0 to clear. It is most likely a default SFX/music level (0.0 to 1.0 scale), but the exact role of func_800073D8's argument is not verified. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147485888,
+   "description": "Read-only block of debug strings packed back to back, each NUL-terminated: a checksum mismatch format \"CHECKSUM: was%x is:%x\\n\" at the start, then the task/stage names \"Exec\", \"Pad\", \"Scheduler\", \"Audio\", \"Unpack\", \"Main\", \"Idle\", and \"NONE\" as a terminator. The short names look like a table of task/thread labels for debug output (the caller, func_800085B0, was not read in full, so the exact indexing is unverified). Constant data, never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147485976,
+   "description": "printf-style format string \"STACKS:%s.0x%x\\n\" (15 characters plus NUL, 16 bytes). Used by func_800086B8 with sprintf to build the error text stored in pfsErrorMsg: the first %s is a name taken from D_80023688[i] and the %x is the error value r. Read-only; never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147485992,
+   "description": "Error text \"GetFreeStack: None free\\n\" (24 characters plus NUL, with 3 bytes of trailing padding, 28 bytes total). Used by func_800087B4 when the free-stack lookup finds no free entry (the argument is 0x14 or higher): it assigns this buffer to pfsErrorMsg and then faults on a null store. Read-only; never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147486020,
+   "description": "Read-only debug text block, 668 bytes, mixing strings and a few binary words. It starts with the format \"CHECKSUM:%x\\n\", which func_800089D4 passes to debugPrintf. A short binary run follows (words 0x00FF000F and 0xF0000000 pairs, probably small masks or tags). After that comes a run of NUL-separated names used for thread and exception reporting: \"ExecHandler\", \"Pad\", \"Scheduler\", \"Audio\", \"Unpack\", \"Main\", \"Idle\", and the exception messages for virtual coherency, watchpoint, floating point (see",
+   "polished": true
+  },
+  {
+   "address": 2147486688,
+   "description": "Read-only title string \"Iguana UK Crash Handler v1.3\" (NUL-terminated, in a 32-byte slot). func_80008B58 passes it to the on-screen crash-screen text routine as the heading line when the game crashes. Constant data, never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147486720,
+   "description": "Read-only printf format string \"Pc %8.8X Var %8.8X Thread '%s' (%d)\" (35 characters plus NUL, 36 bytes). It is part of the crash handler's register/thread report, showing the program counter (Pc), a variable value, and the faulting thread's name and id. Used by func_80008C4C. Constant data, never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147486756,
+   "description": "Read-only label string \"Cause\" (NUL-terminated, zero-padded to 8 bytes). Its neighbours in the crash handler (gCrashHandlerThreadFormatText at 0x80000C00) print labels like this one in the exception report. Used by func_80008C4C. Constant data, never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147486764,
+   "description": "Read-only printf format string \"%s - DATE %d//%d//%d\" (23 characters plus NUL, 24 bytes). It sits with the other crash-handler strings (gCrashHandlerThreadFormatText, gCrashHandlerCauseLabelText) and is referenced by func_80008C4C, the crash/error reporting routine. It most likely prints a title string followed by a date as day/month/year numbers, but the argument order and meaning are not verified. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147486788,
+   "description": "Read-only printf format string \"HW Version %d.%d%c\" (18 characters plus NUL, zero-padded to 20 bytes). Sits in the crash-handler text block next to gCrashHandlerCauseLabelText and is referenced only by func_80008C4C (the crash handler), so it is used to print a hardware version line with major number, minor number, and a revision character. Never written at runtime; constant for the life of the ROM.",
+   "polished": true
+  },
+  {
+   "address": 2147486808,
+   "description": "Read-only printf format string \"%s - RCP Version 1.0\" (20 characters plus NUL, zero-padded to 24 bytes). It is one of the crash-handler strings alongside gCrashHandlerDateFormatText, and is referenced by func_80008C4C. The %s is presumably a title or game name, and the text reports the RCP (the N64 graphics processor) version line. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147486832,
+   "description": "Read-only printf format string \"%s - RCP Version 2.0\" (20 characters plus NUL, zero-padded to 24 bytes). It is the second variant of gCrashHandlerRcpVersionFormatText (which reads \"1.0\"), and it is referenced by func_80008C4C, the crash handler. The likely use is picking the RCP version line to print based on the hardware or build revision, but the selection logic is not verified. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147486856,
+   "description": "Read-only printf format string \"%s - IO Version %d.0\" (zero-padded to 24 bytes). It takes a title string and an integer major version, and is printed as the IO (peripheral/PI-SI interface) version line by the crash handler func_80008C4C. It is one of the family of version-line formats with gCrashHandlerRcpVersionFormatText. The version argument's source is not verified. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147486880,
+   "description": "Read-only printf format string \"%s - RAC Version %d.0\" (21 characters plus NUL, zero-padded to 24 bytes). Part of the crash-handler version-line block alongside gCrashHandlerRcpVersion2FormatText and gCrashHandlerIoVersionFormatText; referenced only by func_80008C4C. The %s takes a name prefix and %d the RAC major version. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147486904,
+   "description": "Read-only printf format string \"%s - RDP Version %d.0\" (zero-padded to 24 bytes). It takes a title string and an integer major version, and is one of the crash-handler version-line formats (with gCrashHandlerRcpVersionFormatText and gCrashHandlerIoVersionFormatText), used by func_80008C4C. The RDP is the N64 rasterizer. The version argument's source is not verified. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147486928,
+   "description": "Read-only printf format string \"%s - RSP Version %d.0\" (21 characters plus NUL, zero-padded to 24 bytes). Part of the crash-handler version-line block (siblings: gCrashHandlerRacVersionFormatText, gCrashHandlerRdpVersionFormatText); referenced only by func_80008C4C. The %s takes a name prefix and %d the RSP major version. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147486972,
+   "description": "Read-only printf format string \"%s\" (2 characters plus NUL, padded to 4 bytes). A standalone string-conversion format placed between the PIF version line (ends at 0x80000CFB) and the \"FPCSR %8.8X\" text; the crash handler uses it to print a text value such as a name or prefix. Referenced only by func_80008C4C. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147486976,
+   "description": "Read-only printf format string \"FPCSR %8.8X\" (11 characters plus NUL, 12 bytes). The crash handler uses it as the label and format for the MIPS floating-point control/status register value, printed as 8 hex digits. Referenced only by func_80008C4C. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147486988,
+   "description": "Read-only printf format string \"RA %8.8X\" (9 characters plus NUL, zero-padded to 12 bytes). The crash handler uses it as the label and format for the MIPS return-address register (RA) value, printed as 8 hex digits in the register dump. Referenced only by func_80008C4C. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147487000,
+   "description": "Read-only printf format string \"SR %8.8X\" (8 characters plus NUL, zero-padded to 12 bytes). The crash handler uses it to print the CPU Status register value in its register dump. Part of a series of 12-byte register-label format strings (SR, AT, V0, V1, A0, A1, ...) next to gCrashHandlerFpcsrFormatText and gCrashHandlerRaFormatText. Constant; never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147487012,
+   "description": "Read-only printf format string \"AT %8.8LX\" (9 characters plus NUL, zero-padded to 12 bytes). The crash handler uses it to print the 64-bit MIPS $at register value in the register dump. Sibling of gCrashHandlerFpcsrFormatText and gCrashHandlerRaFormatText. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147487024,
+   "description": "Read-only printf format string \"V0 %8.8LX\" (the original text has a stray 'L' before the X, which the printf still reads as a hex value). 12 bytes including NUL and padding. The crash handler uses it to print the V0 general-purpose register value in its register dump, alongside the sibling format strings for SR, AT, V1, A0, A1. Constant; never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147487036,
+   "description": "Read-only printf format string \"V1 %8.8LX\" (9 characters plus NUL, zero-padded to 12 bytes). The crash handler uses it to print the 64-bit MIPS $v1 register value in the register dump. Part of the same run of register-name format strings as gCrashHandlerAtFormatText. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147487048,
+   "description": "Read-only printf format string \"A0 %8.8LX\" (9 characters plus NUL, zero-padded to 12 bytes). The crash handler uses it to print the 64-bit MIPS $a0 register value in the register dump. Part of the same run of register-name format strings as gCrashHandlerAtFormatText. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147487060,
+   "description": "Read-only printf format string \"A1 %8.8LX\" (the original text has a stray 'L' before the X, which the printf still reads as a hex value). 12 bytes including NUL and padding. The crash handler uses it to print the A1 (argument register 1) value in its register dump, alongside the sibling format strings for SR, AT, V0, V1, A0. Constant; never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147487072,
+   "description": "Read-only printf format string \"A2 %8.8LX\" (9 characters plus NUL, zero-padded to 12 bytes). The crash handler uses it to print the 64-bit MIPS $a2 register value in the register dump. Part of the same run of register-name format strings as gCrashHandlerAtFormatText. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147487084,
+   "description": "Read-only printf format string \"A3 %8.8LX\" (9 characters plus NUL, zero-padded to 12 bytes). The crash handler uses it to print the 64-bit MIPS $a3 register value in the register dump. Part of the same run of register-name format strings as gCrashHandlerAtFormatText. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147487096,
+   "description": "Read-only printf format string \"T0 %8.8LX\" (the original text has a stray 'L' before the X, which the printf still reads as a hex value). 12 bytes including NUL and padding. The crash handler uses it to print the T0 (temporary register 0) value in its register dump, alongside the sibling format strings for the other general-purpose registers. Constant; never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147487108,
+   "description": "Read-only printf format string \"T1 %8.8LX\" (9 characters plus NUL, zero-padded to 12 bytes). The crash handler uses it to print the 64-bit MIPS $t1 register value in the register dump. Part of the same run of register-name format strings as gCrashHandlerAtFormatText. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147487120,
+   "description": "Read-only printf format string \"T2 %8.8LX\" (the original text has a stray 'L' before the X, which the printf still reads as a hex value). 12 bytes including NUL and padding. The crash handler uses it to print the T2 (temporary register 2) value in its register dump, alongside the sibling format strings for the other general-purpose registers. Constant; never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147487132,
+   "description": "Read-only printf format string \"T3 %8.8LX\" (9 characters plus NUL, zero-padded to 12 bytes). The crash handler uses it to print the 64-bit MIPS $t3 register value in the register dump. Part of the same run of register-name format strings as gCrashHandlerAtFormatText. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147487144,
+   "description": "Read-only printf format string \"T4 %8.8LX\" (the original text has a stray 'L' before the X, which the printf still reads as a hex value). 12 bytes including NUL and padding. The crash handler uses it to print the T4 (temporary register 4) value in its register dump, alongside the sibling format strings for the other general-purpose registers. Constant; never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147487156,
+   "description": "Read-only printf format string \"T5 %8.8LX\" (9 characters plus NUL, zero-padded to 12 bytes). The crash handler uses it to print the 64-bit MIPS $t5 register value in the register dump. Part of the same run of register-name format strings as gCrashHandlerAtFormatText. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147487168,
+   "description": "Read-only printf format string \"T6 %8.8LX\" (the original text has a stray 'L' before the X, which the printf still reads as a hex value). 12 bytes including NUL and padding. The crash handler uses it to print the T6 (temporary register 6) value in its register dump, alongside the sibling format strings for the other general-purpose registers. Constant; never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147487180,
+   "description": "Read-only printf format string \"T7 %8.8LX\" (9 characters plus NUL, zero-padded to 12 bytes). The crash handler uses it to print the 64-bit MIPS $t7 register value in the register dump. Part of the same run of register-name format strings as gCrashHandlerAtFormatText. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147487192,
+   "description": "Read-only printf format string \"S0 %8.8LX\" (the original text has a stray 'L' before the X, which the printf still reads as a hex value). 12 bytes including NUL and padding. The crash handler uses it to print the S0 (saved register 0) value in its register dump, alongside the sibling format strings for the other general-purpose registers. Constant; never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147487204,
+   "description": "Read-only printf format string \"S1 %8.8LX\" (9 characters plus NUL, zero-padded to 12 bytes). The crash handler uses it to print the 64-bit MIPS $s1 register value in the register dump. Part of the same run of register-name format strings as gCrashHandlerAtFormatText. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147487216,
+   "description": "Read-only printf format string \"S2 %8.8LX\" (the original text has a stray 'L' before the X, which the printf still reads as a hex value). 12 bytes including NUL and padding. The crash handler uses it to print the S2 (saved register 2) value in its register dump, alongside the sibling format strings for the other general-purpose registers. Constant; never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147487228,
+   "description": "Read-only printf format string \"S3 %8.8LX\" (the original text has a stray 'L' before the X, which the printf still reads as a hex value). 12 bytes including NUL and padding. The crash handler uses it to print the S3 (saved register 3) value in its register dump, alongside the sibling format strings for the other general-purpose registers. Constant; never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147487240,
+   "description": "Read-only printf format string \"S4 %8.8LX\" (the original text has a stray 'L' before the X, which the printf still reads as a hex value). 12 bytes including NUL and padding. The crash handler uses it to print the S4 (saved register 4) value in its register dump, alongside the sibling format strings for the other general-purpose registers. Constant; never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147487252,
+   "description": "Read-only printf format string \"S5 %8.8LX\" (9 characters plus NUL, zero-padded to 12 bytes), one of the five crash-handler dump line formats (S1 through S5) used by func_80008C4C. The line label S5 is followed by an 8-digit hex value, which the crash handler prints from a register or memory word. The original text has a stray 'L' before the X, which the printf format tolerates. Never written at runtime; constant from ROM.",
+   "polished": true
+  },
+  {
+   "address": 2147487264,
+   "description": "Read-only printf format string \"S6 %8.8LX\" used by the crash handler (func_80008C4C) to print the saved $s6 register. It takes two 32-bit words (the high and low halves of the saved register) as arguments, and is one entry in the S0\u2013S8 register-dump format table. The stray 'L' before the X is in the original text. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2147487276,
+   "description": "Read-only printf format string \"S7 %8.8LX\" (9 characters plus NUL, zero-padded to 12 bytes), one of the crash-handler dump line formats (S1 through S5, plus S7 here) used by func_80008C4C. The line label S7 is followed by an 8-digit hex value printed from a register or memory word. The original text has a stray 'L' before the X, which the printf format tolerates. Never written at runtime; constant from ROM.",
+   "polished": true
+  },
+  {
+   "address": 2147487288,
+   "description": "Read-only printf format string \"S8 %8.8LX\" (9 characters plus NUL, zero-padded to 12 bytes), one of the crash-handler dump line formats used by func_80008C4C (S1 through S5, S7, and S8 here). The line label S8 is followed by an 8-digit hex value printed from a register or memory word. The original text has a stray 'L' before the X, which the printf format tolerates. Never written at runtime; constant from ROM.",
+   "polished": true
+  },
+  {
+   "address": 2147487300,
+   "description": "Read-only printf format string \"T9 %8.8LX\" (9 characters plus NUL, zero-padded to 12 bytes), a crash-handler dump line format used by func_80008C4C alongside the S1 through S8 formats. Unlike its neighbours it uses the label prefix 'T' rather than 'S', so it is a separate dump line kind (its exact meaning is not confirmed). The 8-digit hex value after the label is printed from a register or memory word. The original text has a stray 'L' before the X, which the printf format tolerates. Never writ",
+   "polished": true
+  },
+  {
+   "address": 2147487312,
+   "description": "Read-only printf format string \"GP %8.8LX\" (9 characters plus NUL, zero-padded to 12 bytes), a crash-handler dump line format used by func_80008C4C. The label 'GP' names the MIPS global pointer register, so this line prints the saved $gp value as an 8-digit hex number, while the S1 through S8 and T9 neighbours print other saved words. The original text has a stray 'L' before the X, which the printf format tolerates. Never written at runtime; constant from ROM.",
    "polished": true
   },
   {
@@ -16703,7 +18032,7 @@
    "asm_code": "Verified SDK assembly; excluded from C matching."
   },
   {
-   "name": "func_8000E3A4",
+   "name": "__osDispatchThread",
    "vram": 2147541924,
    "asm_code": "uses coprocessor 0 (the system's: mfc0, mtc0, rfe, eret): no C compiler emits it"
   },
@@ -16754,7 +18083,7 @@
    }
   },
   {
-   "name": "func_8000E570",
+   "name": "osSetIntMask",
    "vram": 2147542384,
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting.",
    "verified_assembly": {

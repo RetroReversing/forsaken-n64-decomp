@@ -21,7 +21,7 @@ M2C_UNK osSendMesg(M2C_UNK *, s32 *, M2C_UNK);      /* extern */
 extern M2C_UNK pfsStates;
 extern M2C_UNK pfsReplyQueue;
 
-s32 func_8000BDE4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8) {
+s32 pfsRequest(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8) {
     s32 sp10[9];
     s32 sp38;
     s32 var_s0;

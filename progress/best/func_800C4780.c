@@ -5,9 +5,9 @@ s32 func_800C4900();
 s32 func_800CA024();
 s32 func_800CA98C();
 s32 func_800D14D0();
-extern s16 D_80022094;
-extern u16 D_80022098;
-extern s32 D_8002209C;
+extern s16 gPhase;
+extern u16 gPhaseIndex;
+extern s32 gPhaseFlags;
 extern s8 D_800220A4;
 extern u8 D_800220AB;
 extern s8 D_800220AC;
@@ -27,14 +27,14 @@ void func_800C4780(void) {
     func_800D14D0();
     osViBlack(0);
     osViSetSpecialFeatures(0x42U);
-    temp_a1 = D_8002209C;
-    if (!(temp_a1 & 0x2000) && (D_80022094 == 1) && (D_8004013C >= 0) && (D_800220A4 == D_80022094)) {
+    temp_a1 = gPhaseFlags;
+    if (!(temp_a1 & 0x2000) && (gPhase == 1) && (D_8004013C >= 0) && (D_800220A4 == gPhase)) {
         u8 cnt = D_800220AB;
         temp_a0 = cnt & 0xFF;
         if (temp_a0 == 4) {
             if (D_800220B0 == 7) {
-                D_8002209C = temp_a1 | 0x10000;
-                D_80022098 = 0x1D;
+                gPhaseFlags = temp_a1 | 0x10000;
+                gPhaseIndex = 0x1D;
                 D_800220B0 = 0;
                 func_800CA024();
                 if (D_800220B0 == 0) {
@@ -42,13 +42,13 @@ void func_800C4780(void) {
                 }
                 goto tail;
             }
-            D_8002209C = temp_a1 | 0x10000;
+            gPhaseFlags = temp_a1 | 0x10000;
             D_800220B0 = 3;
         } else {
             D_800220AB += 1;
             {
                 char *p = D_800DBAA0 + temp_a0 * 4;
-                D_80022098 = *(u16 *)(p + 2);
+                gPhaseIndex = *(u16 *)(p + 2);
             }
         }
     } else {

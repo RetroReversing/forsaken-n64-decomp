@@ -1,5 +1,5 @@
-extern s16 D_80022098;
-extern s32 D_8002209C;
+extern s16 gPhaseIndex;
+extern s32 gPhaseFlags;
 extern s32 D_80040138;
 extern u8 D_80040151;
 extern u8 D_8004017C;
@@ -12,11 +12,11 @@ void func_800CB384(void) {
     } else {
         D_800DCF6C[0x4E] = D_800DCF6C[0x4E] | 1;
     }
-    if (D_8002209C & 0x1C000) {
+    if (gPhaseFlags & 0x1C000) {
         D_800DCF6C[0x1A] = D_800DCF6C[0x1A] & 0xFFFE;
     } else {
         D_800DCF6C[0x1A] = D_800DCF6C[0x1A] | 1;
     }
     D_8004017C = D_80040151;
-    D_80040138 = D_80022098;
+    D_80040138 = gPhaseIndex;
 }

@@ -1,4 +1,4 @@
-u32 func_8000A0E4();
+u32 romReadWord();
 extern char D_80000F00[];
 extern s32 *pfsErrorMsg;
 
@@ -11,7 +11,7 @@ void func_80009D80(s32 arg0, s8 *arg1) {
     s8 *p;
 
     p = arg1;
-    temp_v0 = func_8000A0E4(arg0 + 4);
+    temp_v0 = romReadWord(arg0 + 4);
     temp_a0 = temp_v0;temp_v0=0;
     lo = temp_a0 & 0xFFFF;
     temp_a0 = temp_a0 >> 16;

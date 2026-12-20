@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80002E50(); /* extern */
+M2C_UNK debugPrintf(); /* extern */
 M2C_UNK func_8000BD88(); /* extern */
 M2C_UNK func_8000DAB0();                            /* extern */
 s32 func_800C5968();                                /* extern */
@@ -25,9 +25,9 @@ s32 func_800C6314(s32, s32, M2C_UNK);               /* extern */
 M2C_UNK func_800C656C(M2C_UNK *, M2C_UNK);          /* extern */
 M2C_UNK func_800CAEF8();                            /* extern */
 M2C_UNK func_800CE448();                            /* extern */
-extern s16 D_80022094;
-extern s16 D_80022096;
-extern s16 D_80022098;
+extern s16 gPhase;
+extern s16 gPhaseArg;
+extern s16 gPhaseIndex;
 extern s8 D_800220A4;
 extern u8 D_800220AC;
 extern u8 D_800220AD;
@@ -291,7 +291,7 @@ __repair_addr = (char *)((&D_800E54C0 + 0x24));
     gSceneTransitionTimer = 0;
     gActiveRecordIndex = 0;
     gActiveSlotIndex = 0;
-    func_80002E50(&D_800B8CF4, 0x8000, &gFullscreenBuffer);
+    debugPrintf(&D_800B8CF4, 0x8000, &gFullscreenBuffer);
     func_8000BD88(1);
     func_8000DAB0();
     if (D_800287B8 == 0) {
@@ -300,8 +300,8 @@ __repair_addr = (char *)((&D_800E54C0 + 0x24));
         } while (D_800287B8 == 0);
     }
     temp_s0_3 = func_800C5968();
-    func_80002E50(&D_800B8D08);
-    switch (D_80022094) {
+    debugPrintf(&D_800B8D08);
+    switch (gPhase) {
     case 1:
       {
         u16 *ptr = &gActiveRecordIndex;
@@ -327,7 +327,7 @@ __repair_addr = (char *)((&D_800E54C0 + 0x24));
                 var_a0_2 = &gMenuItemStateTable;
                 if (!(*(s32 *)((D_80040158 * 2) + (((D_8004015A + (D_8004015A << 1)) << 1) + &gMenuItemStateTable)) & 0x100)) {
                     var_v0 = temp_a1_2 + 3;
-                    if (D_80022098 == 8) {
+                    if (gPhaseIndex == 8) {
                         u16 var_v0_a1;
                         var_v0_a1 = temp_a1_2 + 3;
                         if (D_800220AC != 0) {
@@ -342,13 +342,13 @@ block_22:
             }
             gCurrentMenuPtr = &D_800DDBD0;
             temp_s0_5 = D_800DDBD0.m1C;
-            * ( s8 * ) ( D_80022098 + D_800400F0 ) = 1 ;
-            temp_v0_6 = *(s32 *)((D_80022098 * 4) + &D_800DCB80);
+            * ( s8 * ) ( gPhaseIndex + D_800400F0 ) = 1 ;
+            temp_v0_6 = *(s32 *)((gPhaseIndex * 4) + &D_800DCB80);
             if (temp_v0_6 != NULL) {
                 temp_v0_6();
             }
             temp_v0_7 = M2C_FIELD(((D_80040158 * 4) + (((D_8004015A + (D_8004015A << 1)) << 2) + &D_800DC724)), u16 *, 2);
-            D_80022098 = (s16) temp_v0_7;
+            gPhaseIndex = (s16) temp_v0_7;
             temp_v1_4 = (s16) temp_v0_7 + D_800400F0;
             var_a0 = temp_s0_5;
             if (*temp_v1_4 == 0) {
@@ -400,7 +400,7 @@ block_41:
             var_v0_2 = 0;
             for (;;) {
                 temp_v0_8 = var_s2 + 1;
-                if (*(s32 *)(temp_a0_2 + ((var_v0_2) * 0x50) + &gMissionEntryTable) != D_80022098) {
+                if (*(s32 *)(temp_a0_2 + ((var_v0_2) * 0x50) + &gMissionEntryTable) != gPhaseIndex) {
                     var_s2 = temp_v0_8;
                     var_v0_2 = var_s2;
                     if (temp_v0_8 < 8) {
@@ -424,7 +424,7 @@ block_41:
             temp_a2 = gActiveRecordIndex;
             gCurrentMenuPtr = &D_800E3CD0;
             temp_a0_3 = temp_a2 + 1;
-            D_80022098 = (s16) M2C_FIELD((temp_a0_2 + ((var_s2 + 1) * 0x50) + &gMissionEntryTable), u16 *, 2);
+            gPhaseIndex = (s16) M2C_FIELD((temp_a0_2 + ((var_s2 + 1) * 0x50) + &gMissionEntryTable), u16 *, 2);
             *(((s32) (temp_a2 << 0x10) >> 0xE) + &D_800E5400) = &D_800DD070;
             temp_v1_5 = temp_a2 + 2;
             gActiveRecordIndex = temp_a0_3;
@@ -445,7 +445,7 @@ block_62:
         goto block_62;
     case 0:
     default:
-        if ((D_8008E70B & 8) && (D_80022096 == 0)) {
+        if ((D_8008E70B & 8) && (gPhaseArg == 0)) {
             var_v0_3 = &D_800DDCB0;
             goto block_62;
         }
@@ -454,7 +454,7 @@ block_62:
         temp_v1_6 = temp_a1_3 << 0x10;
         gActiveRecordIndex = temp_a1_3 + 1;
         temp_a2_2 = (temp_v1_6 >> 0xE) + &D_800E5400;
-        staged_field_global1 = D_80022096;
+        staged_field_global1 = gPhaseArg;
         *temp_a2_2 = &gFallbackMenuRecord;
         if (staged_field_global1 != 0) {
             var_s0_2 = gFallbackMenuRecord.m1C;

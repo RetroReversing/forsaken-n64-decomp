@@ -1,6 +1,6 @@
-extern s16 D_80022094;
-extern s16 D_80022098;
-extern s32 D_8002209C;
+extern s16 gPhase;
+extern s16 gPhaseIndex;
+extern s32 gPhaseFlags;
 extern f32 D_800B99EC;
 extern f32 D_800B99F0;
 extern u8 gEntryEnabledFlags[];
@@ -14,7 +14,7 @@ s16 func_800CBFC8(s16 a);
 s32 func_800CD5B0(void);
 
 void func_800CD818(void) {
-    switch (D_80022094) {
+    switch (gPhase) {
     case 4:
     default:
         D_800DD75C = (s32 *) D_800DD5C0;
@@ -26,15 +26,15 @@ void func_800CD818(void) {
         D_800DD75C = (s32 *) D_800DD5E8;
         break;
     }
-    if (gEntryEnabledFlags[D_80022098] == 0) {
-        D_80022098 = func_800CBFC8(D_80022098);
+    if (gEntryEnabledFlags[gPhaseIndex] == 0) {
+        gPhaseIndex = func_800CBFC8(gPhaseIndex);
     }
-    if (D_8002209C & 0x400) {
+    if (gPhaseFlags & 0x400) {
         ((f32 *) D_800DD6C0)[1] = 1.0f;
     } else {
         ((s32 *) D_800DD6C0)[1] = 0;
     }
-    if (D_8002209C & 0x800) {
+    if (gPhaseFlags & 0x800) {
         ((f32 *) D_800DD6F4)[1] = 1.0f;
     } else {
         ((s32 *) D_800DD6F4)[1] = 0;

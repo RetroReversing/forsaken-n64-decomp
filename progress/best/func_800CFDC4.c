@@ -1,8 +1,8 @@
-extern s32 func_8000BDE4(s32, void *, u8, s32, s32, s32, u8 *, s32, s32);
+extern s32 pfsRequest(s32, void *, u8, s32, s32, s32, u8 *, s32, s32);
 extern u8 D_80022090;
-extern s16 D_80022094;
-extern s16 D_80022098;
-extern s32 D_8002209C;
+extern s16 gPhase;
+extern s16 gPhaseIndex;
+extern s32 gPhaseFlags;
 extern s32 D_800220B4;
 extern f32 D_800220BC;
 extern f32 D_800220C0;
@@ -20,7 +20,7 @@ extern s32 D_800E4494;
 extern u16 gSceneStateFlags;
 extern s32 *gActiveDataPtr;
 extern s32 D_800E5650;
-extern u8 D_800E56C0;
+extern u8 gSaveRecords;
 extern s32 gCurrentRecordIndex;
 
 struct un4 { u8 b[4]; };
@@ -32,7 +32,7 @@ void func_800CFDC4(void) {
     s32 i;
     u8 *p;
 
-    { var_a3 = func_8000BDE4(0xF, &D_800E5650, ((struct { u8 p[0x35]; u8 b; u8 r[2]; } *)&D_800E56C0)[gCurrentRecordIndex].b, 0, 0, 0x100, sp28, 0, 0);
+    { var_a3 = pfsRequest(0xF, &D_800E5650, ((struct { u8 p[0x35]; u8 b; u8 r[2]; } *)&gSaveRecords)[gCurrentRecordIndex].b, 0, 0, 0x100, sp28, 0, 0);
     if (var_a3 == 0) {
         p = sp28;
         var_a1 = 0;
@@ -50,11 +50,11 @@ void func_800CFDC4(void) {
                     (&D_80022090)[i] = sp28[0x1E + i];
                 }
                 *(struct un4 *)&D_8004013C = *(struct un4 *)(sp28 + 0x24);
-                do { D_80022094 = 1; D_80040178 = 0; D_8004010E = 0; } while (0);
+                do { gPhase = 1; D_80040178 = 0; D_8004010E = 0; } while (0);
                 {
                   __typeof__((sp28[0x23]) + 0) callArg = sp28[0x23];
                   D_80040150 = sp28[0x22];
-                  D_80022098 = callArg;
+                  gPhaseIndex = callArg;
                 }
                 D_800220C0 = *(f32 *)(sp28 + 0x28);
                 D_800220BC = *(f32 *)(sp28 + 0x2C); } while (0);
@@ -65,7 +65,7 @@ void func_800CFDC4(void) {
                 {
                   __typeof__(((*(s32 *)(sp28 + 0x3C) & ~0x13BF) | 0x40) + 0) callArg1 = (*(s32 *)(sp28 + 0x3C) & ~0x13BF) | 0x40;
                   D_800220B4 = *(s32 *)(sp28 + 0x40);
-                  D_8002209C = callArg1;
+                  gPhaseFlags = callArg1;
                 }
             }
         } else {

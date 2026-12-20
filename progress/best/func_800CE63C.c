@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 func_800C5A24();
-extern s16 D_80022098;
+extern s16 gPhaseIndex;
 extern s32 D_800220B4;
 extern char D_800E22FC[];
 extern char D_800E23E4[];
@@ -30,7 +30,7 @@ void func_800CE63C(void) {
     int temp;
 
     gListSelectedIndex = 0;
-    temp = D_80022098 + (D_80022098 << 2);
+    temp = gPhaseIndex + (gPhaseIndex << 2);
     temp_v1 = (temp << 3) + ((D_800220B4 * 8) + D_800E23E4);
     temp_v0 = *temp_v1;
     D_80176318 = temp_v1;

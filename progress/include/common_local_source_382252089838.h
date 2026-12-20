@@ -21,3 +21,19 @@ typedef int s32_bool;
 #define TRUE 1
 #define FALSE 0
 #define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))
+
+/* 0x14-byte entry in the sprite draw queue (gDrawQueue). */
+typedef struct SpriteDrawRec {
+    s16 x;
+    s16 y;
+    s16 sx;
+    s16 sy;
+    s32 f8;
+    s8 layer;
+    s8 r;
+    s8 g;
+    s8 b;
+    u8 flagsHi;
+    u8 flagsLo;
+    s16 extra;
+} SpriteDrawRec;

@@ -23,14 +23,14 @@ extern int D_800DD360;
 extern int D_800DD364;
 extern int D_800DD378[5];
 float cosf(float); /* matched callee */
-s32 func_80007798(s32, s32, f32);
+s32 sfxStart(s32, s32, f32);
 s32 func_800CC084();
 s32 func_800CC7E0();
 s32 func_800CCBDC(s32 *, f32);              /* extern */
 s32 guRotateRPYF(s32 *, f32, f32, f32);     /* extern */
 s32 sprintf();
 extern char D_7FFFFF80[];
-extern s16 D_80022098[];
+extern s16 gPhaseIndex[];
 extern s32 D_800220B4[];
 extern u8 D_800400F0[];
 extern void *D_8004011C;
@@ -56,7 +56,7 @@ extern f32 D_800DD514;
 extern f32 D_800DD518;
 extern f32 D_800DD51C;
 extern char D_800E23B0[];
-extern char D_800E53A0[];
+extern char gSaveSlotTable[];
 extern u16 gSceneStateFlags;
 extern s16 gActiveSlotIndex;
 extern s32 *gActiveDataPtr;
@@ -215,18 +215,18 @@ loop_2:
     (((Rec_func_800CCEBC_D_8004011C *) D_8004011C)->m0) = 0xB6000000;
     temp_a3_2 = D_8004011C + 8;
     (((Rec_func_800CCEBC_D_8004011C *) D_8004011C)->m4) = 0x20000;
-    sprintf(gMissionBriefingTextSlots, temp_s3, *(s32 *)((D_800220B4[0] * 4) + ((D_80022098[0] * 0x14) + (s32)gMissionNameTable)), temp_a3_2);
+    sprintf(gMissionBriefingTextSlots, temp_s3, *(s32 *)((D_800220B4[0] * 4) + ((gPhaseIndex[0] * 0x14) + (s32)gMissionNameTable)), temp_a3_2);
     D_8004011C = temp_a3_2;
-    sprintf(temp_s3, *(s32 *)((D_800220B4[0] * 4) + ((D_80022098[0] * 0x14) + gMissionNameTable)), temp_a3_2);
-    sprintf(D_800DD35C, "EINSATZ : %s", *(s32 *)((D_800220B4[0] * 4) + ((D_80022098[0] * 0x14) + gMissionNameTable)), temp_a3_2);
-    sprintf(D_800DD360, gMissionTitleFmtSpanish, *(s32 *)((D_800220B4[0] * 4) + ((D_80022098[0] * 0x14) + gMissionNameTable)), temp_a3_2);
-    sprintf(D_800DD364, "MISSIONE : %s", *(s32 *)((D_800220B4[0] * 4) + ((D_80022098[0] * 0x14) + gMissionNameTable)), temp_a3_2);
+    sprintf(temp_s3, *(s32 *)((D_800220B4[0] * 4) + ((gPhaseIndex[0] * 0x14) + gMissionNameTable)), temp_a3_2);
+    sprintf(D_800DD35C, "EINSATZ : %s", *(s32 *)((D_800220B4[0] * 4) + ((gPhaseIndex[0] * 0x14) + gMissionNameTable)), temp_a3_2);
+    sprintf(D_800DD360, gMissionTitleFmtSpanish, *(s32 *)((D_800220B4[0] * 4) + ((gPhaseIndex[0] * 0x14) + gMissionNameTable)), temp_a3_2);
+    sprintf(D_800DD364, "MISSIONE : %s", *(s32 *)((D_800220B4[0] * 4) + ((gPhaseIndex[0] * 0x14) + gMissionNameTable)), temp_a3_2);
     temp_s3 = "STATUS : %s";
-    sprintf(D_800DD378[0], temp_s3, gMissionStatusStrTable[D_800400F0[D_80022098[0]]][D_800220B4[0]], temp_a3_2);
-    sprintf(D_800DD378[1], "STATUT : %s", gMissionStatusStrTable[D_800400F0[D_80022098[0]]][D_800220B4[0]], temp_a3_2);
-    sprintf(D_800DD378[2], temp_s3, gMissionStatusStrTable[D_800400F0[D_80022098[0]]][D_800220B4[0]], temp_a3_2);
-    sprintf(D_800DD378[3], "ESTADO : %s", gMissionStatusStrTable[D_800400F0[D_80022098[0]]][D_800220B4[0]], temp_a3_2);
-    sprintf(D_800DD378[4], temp_s3, gMissionStatusStrTable[D_800400F0[D_80022098[0]]][D_800220B4[0]], temp_a3_2);
+    sprintf(D_800DD378[0], temp_s3, gMissionStatusStrTable[D_800400F0[gPhaseIndex[0]]][D_800220B4[0]], temp_a3_2);
+    sprintf(D_800DD378[1], "STATUT : %s", gMissionStatusStrTable[D_800400F0[gPhaseIndex[0]]][D_800220B4[0]], temp_a3_2);
+    sprintf(D_800DD378[2], temp_s3, gMissionStatusStrTable[D_800400F0[gPhaseIndex[0]]][D_800220B4[0]], temp_a3_2);
+    sprintf(D_800DD378[3], "ESTADO : %s", gMissionStatusStrTable[D_800400F0[gPhaseIndex[0]]][D_800220B4[0]], temp_a3_2);
+    sprintf(D_800DD378[4], temp_s3, gMissionStatusStrTable[D_800400F0[gPhaseIndex[0]]][D_800220B4[0]], temp_a3_2);
     if (!(gSceneStateFlags & 8)) {
         temp_fv1_3 = gMenuAnglePerSlot * (f32) D_8004015A;
         if (gMenuCarouselAngle < temp_fv1_3) {
@@ -237,27 +237,27 @@ loop_2:
             gMenuCarouselAngle -= D_800B94DC;
             return;
         }
-__repair_addr = (char *)(((gActiveSlotIndex * 4) + D_800E53A0));
+__repair_addr = (char *)(((gActiveSlotIndex * 4) + gSaveSlotTable));
 
         temp_v1_7 = M2C_FIELD(__repair_addr, s32 *, 0x28);
         var_a0 = 0x3000;
         if ((temp_v1_7 & 0x200) || (var_a0 = 0xC000, ((temp_v1_7 & 0x100) != 0))) {
             func_800CC084(var_a0, 1, 1, 1);
         }
-        temp_v1_8 = (((struct __rows_D_800E53A0_4 *)D_800E53A0)->e[gActiveSlotIndex].m0);
+        temp_v1_8 = (((struct __rows_D_800E53A0_4 *)gSaveSlotTable)->e[gActiveSlotIndex].m0);
         var_a0_2 = 0x400;
         if ((temp_v1_8 & 0x800) || (var_a0_2 = 0x200, ((temp_v1_8 & 0x400) != 0))) {
             func_800CC084(var_a0_2, 1, 1, 1);
         }
-        temp_v1_9 = (((struct __rows_D_800E53A0_4 *)D_800E53A0)->e[gActiveSlotIndex].m0);
+        temp_v1_9 = (((struct __rows_D_800E53A0_4 *)gSaveSlotTable)->e[gActiveSlotIndex].m0);
         if (temp_v1_9 & 0x8000) {
-            func_80007798(0x3E, 0, 1.0f);
+            sfxStart(0x3E, 0, 1.0f);
             gActiveDataPtr = D_800E23B0;
             gSceneStateFlags |= 0xA;
             return;
         }
         if (temp_v1_9 & 0x4000) {
-            do { func_80007798(0x2E, 0, 1.0f);
+            do { sfxStart(0x2E, 0, 1.0f);
             gCurrentSceneDataPtr = gSceneParamTable; } while (0);
             gSceneStateFlags |= 0x2E;
         }

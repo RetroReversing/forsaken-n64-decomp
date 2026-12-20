@@ -1,3 +1,4 @@
+/* Posts an event into the queue's time-ordered list, delta microseconds after the previous event (or at the end when delta is AL_EVTQ_END). Interrupts are masked while the list changes. */
 void alEvtqPostEvent(ALEventQueue *evtq, ALEvent *evt, ALMicroTime delta)
 {
     ALEventListItem     *item;
@@ -6,11 +7,11 @@ void alEvtqPostEvent(ALEventQueue *evtq, ALEvent *evt, ALMicroTime delta)
     s32                 postAtEnd=0;
     OSIntMask           mask;
 
-    mask = func_8000E570(OS_IM_NONE);
+    mask = osSetIntMask(OS_IM_NONE);
 
     item = (ALEventListItem *)evtq->freeList.next;
     if (!item) {
-        func_8000E570(mask);
+        osSetIntMask(mask);
 #ifdef _DEBUG
         __osError(ERR_ALEVENTNOFREE, 0);
 #endif        
@@ -47,6 +48,6 @@ void alEvtqPostEvent(ALEventQueue *evtq, ALEvent *evt, ALMicroTime delta)
         }
     }
 
-    func_8000E570(mask);
+    osSetIntMask(mask);
     
 }

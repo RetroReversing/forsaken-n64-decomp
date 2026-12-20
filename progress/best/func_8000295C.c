@@ -1,4 +1,4 @@
-s32 func_800027E0(void);
+s32 getPhaseCode(void);
 void func_800028EC(void);
 void func_80002924(void);
 void func_80008314(void);
@@ -10,9 +10,9 @@ void func_800073F0(s32, s32);
 void func_8000BD88(s32);
 void func_800C4780(void);
 void func_800C6CE0(void);
-extern s32 D_80000708;
-extern s16 D_80022094;
-extern s16 D_80022098;
+extern s32 gZBufferMegBoundaryErrorText;
+extern s16 gPhase;
+extern s16 gPhaseIndex;
 extern u8 D_800220A4[];
 extern s32 D_800220B0;
 extern s32 D_800220B8;
@@ -37,7 +37,7 @@ void func_8000295C(void) {
     s32 saved;
     s32 cap = 1;
     if ((D_800B4780 & 0xFFF00000) != ((s32)D_800B4580 & 0xFFF00000)) {
-        pfsErrorMsg = (u32 *)&D_80000708;
+        pfsErrorMsg = (u32 *)&gZBufferMegBoundaryErrorText;
         *(s32 *)0 = -1;
     }
     {
@@ -53,22 +53,22 @@ void func_8000295C(void) {
     D_8004013E = 3;
     func_80002DC8(1);
     func_800C4780();
-    D_80022094 = 2;
+    gPhase = 2;
     *(s16 *)&D_80040178 = -1;
     D_8004010E = 0;
-    D_80022098 = 0x16;
+    gPhaseIndex = 0x16;
     func_80002DC8(0);
     func_800C6CE0();
-    D_80022094 = 2;
+    gPhase = 2;
     *(s16 *)&D_80040178 = -1;
     D_8004010E = 3;
-    D_80022098 = 0x14;
+    gPhaseIndex = 0x14;
     func_80002DC8(0);
     func_800C6CE0();
-    D_80022094 = 0;
+    gPhase = 0;
     while (1) {
-        if (D_80022098 < 0) {
-            D_80022098 &= 0x7FFF;
+        if (gPhaseIndex < 0) {
+            gPhaseIndex &= 0x7FFF;
         } else {
             func_800073F0(3, 0x100);
             func_80002DC8(1);
@@ -89,14 +89,14 @@ void func_8000295C(void) {
         if (D_80040148 == 0) {
             s32 i_a2;
             do {
-                saved = D_80022098;
+                saved = gPhaseIndex;
                 i_a2 = func_80002064(0, 0, 0, 0, saved);
                 D_800220A4[3] = 0;
                 D_800220A4[2] = 0;
                 D_800220A4[1] = 0;
                 D_800220A4[0] = 0;
                 D_8004013C[1] = D_8004013C[0];
-                temp_v0 = func_800027E0();
+                temp_v0 = getPhaseCode();
                 do { do { if (temp_v0 != -1) {
                     func_800073F0(temp_v0, 0x100);
                 } } while (0); } while (0);
@@ -119,9 +119,9 @@ void func_8000295C(void) {
         if (D_800220B0 != 0) {
             func_80008314();
             D_800220B0 = 7;
-            D_80022094 = 1;
+            gPhase = 1;
             D_800220A4[0] = 1;
-            D_80022098 = saved;
+            gPhaseIndex = saved;
         }
     }
 }

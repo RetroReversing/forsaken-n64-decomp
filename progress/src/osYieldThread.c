@@ -17,7 +17,7 @@
 s32 __osEnqueueAndYield();
 s32 __osDisableInt();
 s32 __osRestoreInt();
-extern char D_80028A88[];
+extern char __osRunQueue[];
 extern void *__osRunningThread;
 static inline char *inline_fn()
 {
@@ -31,6 +31,6 @@ void osYieldThread(void)
   temp_s0 = __osDisableInt();
   new_var = 2;
   *((s16 *) inline_fn()) = new_var;
-  __osEnqueueAndYield(&D_80028A88, 2);
+  __osEnqueueAndYield(&__osRunQueue, 2);
   __osRestoreInt(temp_s0);
 }

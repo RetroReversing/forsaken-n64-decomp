@@ -16,10 +16,10 @@ extern f32 m2c_fbits;
 #endif
 
 float cosf(float);
-s32 func_80007798(s32, s32, f32);
+s32 sfxStart(s32, s32, f32);
 s32 func_800C5A24();
 s32 func_800C5D20(s32 *, s32, s32, s32, s32, s32, f32, s32);
-s32 func_800C82EC();
+s32 queueSpriteDraw();
 s32 func_800C94A0();
 s32 guRotateRPYF(s32 *, f32, f32, f32);
 extern char D_800E22FC[];
@@ -31,7 +31,7 @@ extern f32 D_800E2874;
 extern char gMenuScreenDesc[];
 extern u16 D_800E5394;
 extern u16 D_800E5396;
-extern char D_800E53A0[];
+extern char gSaveSlotTable[];
 extern u16 gSceneStateFlags;
 extern s16 gActiveSlotIndex;
 extern u16 gFadeProgress;
@@ -92,13 +92,13 @@ void func_800CE6AC(void) {
         if (D_800E286C == 0)
         {
 
-            if ((((Rec_func_800CE6AC___repair_addr *) ((char *)(((gActiveSlotIndex * 4) + D_800E53A0))))->m28) & 0x8000)
+            if ((((Rec_func_800CE6AC___repair_addr *) ((char *)(((gActiveSlotIndex * 4) + gSaveSlotTable))))->m28) & 0x8000)
             {
-                do { func_80007798(0x3E, 0, 1.0f);
+                do { sfxStart(0x3E, 0, 1.0f);
                 gActiveDataPtr = gMenuScreenDesc; } while (0);
                 gSceneStateFlags |= 0xA;
             }
-            if ((((((struct __rows_D_800E53A0_4 *)D_800E53A0)->e[gActiveSlotIndex].m0)) & 8) || ((((struct __rows_D_800E53A0_4 *)D_800E53A0)->e[gActiveSlotIndex].m0) & 0x800))
+            if ((((((struct __rows_D_800E53A0_4 *)gSaveSlotTable)->e[gActiveSlotIndex].m0)) & 8) || ((((struct __rows_D_800E53A0_4 *)gSaveSlotTable)->e[gActiveSlotIndex].m0) & 0x800))
             {
                 if (gListSelectedIndex != 0)
                 {
@@ -114,7 +114,7 @@ void func_800CE6AC(void) {
             else
             {
 block_9:
-                if ((((((struct __rows_D_800E53A0_4 *)D_800E53A0)->e[gActiveSlotIndex].m0) & 4) || ((((struct __rows_D_800E53A0_4 *)D_800E53A0)->e[gActiveSlotIndex].m0) & 0x400)) && ((s32) gListSelectedIndex < ((((Rec_func_800CE6AC_D_80176318 *) D_80176318)->m4) - 1)))
+                if ((((((struct __rows_D_800E53A0_4 *)gSaveSlotTable)->e[gActiveSlotIndex].m0) & 4) || ((((struct __rows_D_800E53A0_4 *)gSaveSlotTable)->e[gActiveSlotIndex].m0) & 0x400)) && ((s32) gListSelectedIndex < ((((Rec_func_800CE6AC_D_80176318 *) D_80176318)->m4) - 1)))
                 {
                     D_800E5396 = gListSelectedIndex;
                     D_800E5394 = gListSelectedIndex + 1;
@@ -230,21 +230,21 @@ block_32:
         if ((__repair_narrow_D_800E5456) >= var_s0)
         {
             var_s0 = 0;
-            func_800C82EC(0x3C, 0xBC, 0x20, 0x10, 0, 0);
+            queueSpriteDraw(0x3C, 0xBC, 0x20, 0x10, 0, 0);
         }
         else
         {
             var_s0 = temp_v0_2;
-            do { func_800C82EC(0x3C, 0xBC, 0x20, 0x10, temp_v0_2 & 0xFF, 0); } while (0);
+            do { queueSpriteDraw(0x3C, 0xBC, 0x20, 0x10, temp_v0_2 & 0xFF, 0); } while (0);
         }
     }
     if (gListSelectedIndex != 0)
     {
         if ((s16) gFadeProgress >= var_s0)
         {
-            func_800C82EC(0x3C, 0x6A, 0x20, 0x10, 0, 0);
+            queueSpriteDraw(0x3C, 0x6A, 0x20, 0x10, 0, 0);
             return;
         }
-        func_800C82EC(0x3C, 0x6A, 0x20, 0x10, (unsigned char)(var_s0 - gFadeProgress), 0);
+        queueSpriteDraw(0x3C, 0x6A, 0x20, 0x10, (unsigned char)(var_s0 - gFadeProgress), 0);
     }
 }

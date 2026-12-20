@@ -25,44 +25,44 @@ typedef struct OSThread_s {
 } OSThread;
 
 extern OSThread *__osRunningThread;
-extern OSThread *D_80028A88;
+extern OSThread *__osRunQueue;
 u32 __osDisableInt(void);
 void __osRestoreInt(u32);
 void __osEnqueueAndYield(OSThread **);
 void __osEnqueueThread(OSThread **, OSThread *);
 OSThread *__osPopThread(OSThread **);
-void func_8000E3A4(void);
+void __osDispatchThread(void);
 
 /* Makes a thread runnable. A stopped thread goes straight onto the run queue; a
    thread that is waiting on a queue is moved to the run queue. If the running
    thread has lower priority than the new head of the run queue, it is preempted.
    Runs with interrupts disabled. */
-void osStartThread(OSThread *thread) {
-    register u32 saved_int_mask = __osDisableInt();
+/* Makes a thread runnable: a stopped thread goes straight onto the run queue, a thread waiting on a queue is moved to the run queue, and the running thread is preempted if the new head outranks it. */ void osStartThread(OSThread *thread) {
+    register u32 savedIntMask = __osDisableInt();
 
     switch (thread->state) {
         case (1 << 3):
             thread->state = (1 << 1);
-            __osEnqueueThread(&D_80028A88, thread);
+            __osEnqueueThread(&__osRunQueue, thread);
             break;
         case (1 << 0):
-            if (thread->queue == 0 || thread->queue == &D_80028A88) {
+            if (thread->queue == 0 || thread->queue == &__osRunQueue) {
                 thread->state = (1 << 1);
-                __osEnqueueThread(&D_80028A88, thread);
+                __osEnqueueThread(&__osRunQueue, thread);
             } else {
                 thread->state = (1 << 3);
                 __osEnqueueThread(thread->queue, thread);
-                __osEnqueueThread(&D_80028A88, __osPopThread(thread->queue));
+                __osEnqueueThread(&__osRunQueue, __osPopThread(thread->queue));
             }
             break;
     }
 
     if (__osRunningThread == 0) {
-        func_8000E3A4();
-    } else if (__osRunningThread->priority < D_80028A88->priority) {
+        __osDispatchThread();
+    } else if (__osRunningThread->priority < __osRunQueue->priority) {
         __osRunningThread->state = (1 << 1);
-        __osEnqueueAndYield(&D_80028A88);
+        __osEnqueueAndYield(&__osRunQueue);
     }
 
-    __osRestoreInt(saved_int_mask);
+    __osRestoreInt(savedIntMask);
 }

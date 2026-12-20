@@ -5,7 +5,7 @@
 /* identical to __CSPRepostEvent in Armorines Project S. (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __CSPRepostEvent in All Star Baseball 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __CSPRepostEvent in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
-extern s32 func_8000E570(s32);
+extern s32 osSetIntMask(s32);
 extern void alLink(void *arg0, void *arg1);
 
 void __CSPRepostEvent(u8 *arg0, u8 *arg1) {
@@ -15,7 +15,7 @@ void __CSPRepostEvent(u8 *arg0, u8 *arg1) {
     s32 a0v;
     s32 v1v;
 
-    temp_s0 = func_8000E570(1);
+    temp_s0 = osSetIntMask(1);
     var = (u8 **)(arg0 + 8);
     if (var != 0) {
         for (;;) {
@@ -38,5 +38,5 @@ void __CSPRepostEvent(u8 *arg0, u8 *arg1) {
             }
         }
     }
-    func_8000E570(temp_s0);
+    osSetIntMask(temp_s0);
 }

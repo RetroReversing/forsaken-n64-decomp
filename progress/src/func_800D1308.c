@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80007798(M2C_UNK, M2C_UNK, f32);   /* extern */
-extern M2C_UNK D_800E53A0;
+M2C_UNK sfxStart(M2C_UNK, M2C_UNK, f32);   /* extern */
+extern M2C_UNK gSaveSlotTable;
 extern u16 gSceneStateFlags;
 extern s16 gActiveSlotIndex;
 extern s32 gActiveDataPtr;
@@ -31,17 +31,17 @@ void func_800D1308(void) {
     s32 temp_v1;
 
     if (!(gSceneStateFlags & 8)) {
-        __base_D_800E53A0 = &D_800E53A0;
+        __base_D_800E53A0 = &gSaveSlotTable;
         temp = M2C_FIELD((((gActiveSlotIndex) + __base_D_800E53A0)), s32 *, 0x28);
         temp = temp;
         if (temp & 0x8000) {
-            func_80007798(0x3E, 0, 1.0f);
+            sfxStart(0x3E, 0, 1.0f);
             gActiveDataPtr = gCurrentDataSet;
             gSceneStateFlags |= 0xA;
             return;
         }
         if (temp & 0x4000) {
-            func_80007798(0x2E, 0, 1.0f);
+            sfxStart(0x2E, 0, 1.0f);
             gSceneStateFlags |= 0x2E;
             gCurrentSceneDataPtr = gSavedSceneDataPtr;
         }

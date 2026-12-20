@@ -1,5 +1,5 @@
 s32 func_80009A20();
-s32 func_8000A0E4();
+s32 romReadWord();
 extern char gUpkRangeErrorMsg[];
 extern s32 *pfsErrorMsg;
 
@@ -16,7 +16,7 @@ void func_80009F0C(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
     do { temp_s0 = arg0 * 3; } while (0);
     temp_v1 = arg2[0];
     temp_s0 = temp_s0 * 4;
-    temp_s1 = func_8000A0E4(temp_v1 + temp_s0) + arg2[0];
-    temp_s0_2 = func_8000A0E4(arg2[0] + temp_s0 + 8);
-    func_80009A20(temp_s1, arg1, 0, temp_s0_2, func_8000A0E4(arg2[0] + temp_s0 + 4), arg3);
+    temp_s1 = romReadWord(temp_v1 + temp_s0) + arg2[0];
+    temp_s0_2 = romReadWord(arg2[0] + temp_s0 + 8);
+    func_80009A20(temp_s1, arg1, 0, temp_s0_2, romReadWord(arg2[0] + temp_s0 + 4), arg3);
 }

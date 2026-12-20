@@ -2,7 +2,7 @@ u32 guRandom(void);
 s32 func_8000BF40(s32);
 s32 func_800C8EA4(void *, void *);
 void func_800C8418(void *, void *, s32, s32, s32, s32, s32, s32);
-void func_80007798(s32, s32, f32);
+void sfxStart(s32, s32, f32);
 extern u8 D_80001170[];
 extern u8 D_80001174[];
 extern u16 D_80028910[];
@@ -61,7 +61,7 @@ void func_8000BF9C(void) {
                 *(u16 *)(var_s0 + 0xC) = temp_a0 + 1;
                 if (*(u16 *)((*(u16 *)(var_s0 + 0xC) * 2) + *(s32 *)var_s0) == 0xFFFF)
                 {
-                    func_80007798(0x68, 0, 1.0f);
+                    sfxStart(0x68, 0, 1.0f);
                     temp_v1_5 = var_s1 + D_8008ED60;
                     *(u16 *)(var_s0 + 0xC) = 0;
                     if (*temp_v1_5 == 0x12)

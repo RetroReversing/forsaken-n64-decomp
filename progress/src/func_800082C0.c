@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_800073D8(f32);                         /* extern */
 M2C_UNK func_800073F0(M2C_UNK, M2C_UNK);            /* extern */
-extern f32 D_800008BC;
+extern f32 gSfxDefaultLevelF32;
 extern f32 D_800233FC;
 extern f32 D_8007B99C;
 extern volatile s32 D_8007B9A0;

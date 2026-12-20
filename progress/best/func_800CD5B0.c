@@ -17,10 +17,10 @@ extern f32 m2c_fbits;
 #endif
 
 s32 sprintf();
-extern s16 D_80022094;
-extern s16 D_80022098;
+extern s16 gPhase;
+extern s16 gPhaseIndex;
 extern s16 D_8002209A;
-extern s32 D_8002209C;
+extern s32 gPhaseFlags;
 extern f32 D_800220A0;
 extern s32 D_800220B4;
 extern f32 D_800B99E8;
@@ -58,13 +58,13 @@ void func_800CD5B0(void) {
     
 
     { do {  } while (0); }
-    (((Rec_func_800CD5B0_temp_t0 *) ((D_800220B4 * 4) + D_800DD65C))->m4) = (s32) gMissionNameTable[D_80022098][D_800220B4];
+    (((Rec_func_800CD5B0_temp_t0 *) ((D_800220B4 * 4) + D_800DD65C))->m4) = (s32) gMissionNameTable[gPhaseIndex][D_800220B4];
 
     sprintf((((Rec_func_800CD5B0_temp_t0 *) ((D_800220B4 * 4) + D_800DD65C))->m38), "%s%s", *(s32 *)((D_800220B4 * 4) + D_800DD7C8), D_800DD804[temp_fv1 = (s32) M2C_FIELD(((char *)((((Rec_func_800CD5B0_D_800DD65C *) D_800DD65C)->m64))), f32 *, 4)][D_800220B4]);
     if (temp_fv1 != 0) {
-        D_8002209C |= 0x400;
+        gPhaseFlags |= 0x400;
     } else {
-        D_8002209C &= ~0x400;
+        gPhaseFlags &= ~0x400;
     }
     
     temp_fv1 = (s32) M2C_FIELD((((Rec_func_800CD5B0_D_800DD65C *) D_800DD65C)->m98), f32 *, 4);
@@ -77,9 +77,9 @@ void func_800CD5B0(void) {
         goto loop_goto_1;
     }
     if (temp_fv1 != 0) {
-        D_8002209C |= 0x800;
+        gPhaseFlags |= 0x800;
     } else {
-        D_8002209C &= ~0x800;
+        gPhaseFlags &= ~0x800;
     }
     temp_fv1 = (s32) M2C_FIELD((((Rec_func_800CD5B0_D_800DD65C *) D_800DD65C)->mCC), f32 *, 4);
     
@@ -87,6 +87,6 @@ void func_800CD5B0(void) {
     
     temp = (f32) temp_fv1 * D_800B99E8;
     D_800220A0 = temp;
-    sprintf(M2C_FIELD(((D_800220B4 * 4) + D_800DD65C), s32 *, 0xD4), "%s%d", *(s32 *)((D_800220B4 * 4) + ((D_80022094 * 0x14) + D_800DD4D0)), (temp_fv1 = (s32) M2C_FIELD((((Rec_func_800CD5B0_D_800DD65C *) D_800DD65C)->m100), f32 *, 4)));
+    sprintf(M2C_FIELD(((D_800220B4 * 4) + D_800DD65C), s32 *, 0xD4), "%s%d", *(s32 *)((D_800220B4 * 4) + ((gPhase * 0x14) + D_800DD4D0)), (temp_fv1 = (s32) M2C_FIELD((((Rec_func_800CD5B0_D_800DD65C *) D_800DD65C)->m100), f32 *, 4)));
     D_8002209A = (s16) temp_fv1;
 }

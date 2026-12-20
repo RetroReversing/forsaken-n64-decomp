@@ -20,7 +20,7 @@ typedef struct Q {
 
 extern Q spTaskQueue;
 extern void *pfsErrorMsg;
-extern char D_80000730[];
+extern char gNoRdpBufferErrorText[];
 
 void func_8000DAB0(void);
 void osSpTaskLoad(Sync *);
@@ -61,7 +61,7 @@ block_14:
             }
             if (spTaskQueue.m4 != NULL && spTaskQueue.m4 != spTaskQueue.m0) {
                 if (spTaskQueue.m4->sync->p28 == NULL) {
-                    pfsErrorMsg = D_80000730;
+                    pfsErrorMsg = gNoRdpBufferErrorText;
                     *(s32 *)NULL = -1;
                 }
             }

@@ -19,14 +19,14 @@ extern f32 m2c_fbits;
 extern unsigned int D_8004827C;
 extern unsigned short D_8004827E;
 void * alAudioFrame(void *, s32 *, s16 *, s32); /* matched callee */
-void func_800081BC();
+void audioReclaimIdleVoices();
 s32 func_80018920();
 s32 osVirtualToPhysical(s32); /* matched callee */
 s32 func_80007494();
 s32 func_80007B54();
 s32 func_8000DAB0();
 s32 osSendMesg();
-extern char D_80000824[];
+extern char gNoTaskListErrorText[];
 extern char D_80002F40[];
 extern char sRspUcodeDataStart[];
 extern char D_80005430[];
@@ -101,7 +101,7 @@ void func_800070D0(void) {
         (((Rec_func_800070D0_temp_v1 *) temp_v1)->m0) = 0;
         do { func_8000DAB0(temp_a0); } while (0);
         osSendMesg(D_80046568, (D_800233F0 * 0x14) + __base_D_80047DB0, 0);
-        func_800081BC();
+        audioReclaimIdleVoices();
         D_800233F0 ^= 1;
         D_800233EC += 1;
     }
@@ -123,7 +123,7 @@ void func_800070D0(void) {
     func_80007B54();
     func_80007494();
     if (sp10 == 0) {
-        pfsErrorMsg = D_80000824;
+        pfsErrorMsg = gNoTaskListErrorText;
         *(s32 *)sp10 = -1;
     } else {
         D_800233F4 = 1;

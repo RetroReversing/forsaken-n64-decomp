@@ -17,7 +17,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8000E570(s32);                             /* extern */
+s32 osSetIntMask(s32);                             /* extern */
 M2C_UNK alLink(void *, void *);              /* extern */
 M2C_UNK alUnlink(void *);                      /* extern */
 
@@ -26,7 +26,7 @@ void _removeEvents(void *arg0, s32 arg1) {
     void *temp_s1;
     void *var_s0;
 
-    temp_s4 = func_8000E570(1);
+    temp_s4 = osSetIntMask(1);
     var_s0 = M2C_FIELD(arg0, void **, 8);
     if (var_s0 != NULL) {
         do {
@@ -41,5 +41,5 @@ void _removeEvents(void *arg0, s32 arg1) {
             var_s0 = temp_s1;
         } while (var_s0 != NULL);
     }
-    func_8000E570(temp_s4);
+    osSetIntMask(temp_s4);
 }

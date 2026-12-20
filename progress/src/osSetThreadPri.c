@@ -16,11 +16,11 @@ s32 __osEnqueueThread();
 s32 __osDisableInt();
 s32 __osRestoreInt();
 s32 __osDequeueThread();
-extern void *D_80028A88;
+extern void *__osRunQueue;
 extern void *__osRunningThread;
 static inline s32 *inline_fn(int arg0)
 {
-  return (s32 *) (((char *) D_80028A88) + arg0);
+  return (s32 *) (((char *) __osRunQueue) + arg0);
 }
 
 void osSetThreadPri(void *arg0, s32 arg1)
@@ -45,7 +45,7 @@ void osSetThreadPri(void *arg0, s32 arg1)
     if ((*((s32 *) (((char *) __osRunningThread) + 4))) < (*inline_fn(4)))
     {
       *((s16 *) (((char *) __osRunningThread) + 0x10)) = 2;
-      __osEnqueueAndYield(&D_80028A88);
+      __osEnqueueAndYield(&__osRunQueue);
     }
   }
   __osRestoreInt(temp_s2);

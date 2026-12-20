@@ -1,9 +1,9 @@
-s32 func_80002E50();
-s32 func_8000BDE4();
+s32 debugPrintf();
+s32 pfsRequest();
 s32 func_800C5580();
 extern char D_80022090[];
 extern u8 D_80022099;
-extern s32 D_8002209C;
+extern s32 gPhaseFlags;
 extern s32 D_800220B4;
 extern f32 D_800220BC;
 extern f32 D_800220C0;
@@ -76,7 +76,7 @@ void func_800CFB54(void) {
     } while (var_t4_2 >= 0);
     func_800C5580("FORSAKEN", sp128);
     func_800C5580(gSaveFileTagStr, sp140);
-    var_t7 = func_8000BDE4(0x10, D_800E5650, 0x3531, 0x4E464F45, sp128, sp140, (u8 *)0x100, &sp148, 0);
+    var_t7 = pfsRequest(0x10, D_800E5650, 0x3531, 0x4E464F45, sp128, sp140, (u8 *)0x100, &sp148, 0);
     var_t4_3 = 0;
     var_v1 = sp28;
     do {
@@ -101,7 +101,7 @@ void func_800CFB54(void) {
     sp4C = M2C_UNALIGNED32(D_8004013C);
     sp58 = D_800233F8;
     sp5C = D_800233FC;
-    sp64 = D_8002209C;
+    sp64 = gPhaseFlags;
     sp68 = D_800220B4;
     sp6C = 0xC0D0FACE;
     sp50 = D_800220C0;
@@ -116,7 +116,7 @@ void func_800CFB54(void) {
     } while (var_t4_5 >= 0);
     sp70 = var_t6;
     if (var_t7 == 0) {
-        var_t7 = func_8000BDE4(0xF, D_800E5650, sp148, 1, NULL, (s32 *)0x100, sp28, NULL, 0);
+        var_t7 = pfsRequest(0xF, D_800E5650, sp148, 1, NULL, (s32 *)0x100, sp28, NULL, 0);
         if (var_t7 != 0) {
             var_a0 = D_800C4474;
             goto block_15;
@@ -126,7 +126,7 @@ void func_800CFB54(void) {
     }
     var_a0 = D_800C4490;
 block_15:
-    func_80002E50(var_a0, var_t7);
+    debugPrintf(var_a0, var_t7);
     gActiveDataPtr = gSaveStatusMenuRecord;
     gSaveFileMissingFlag = 0;
     gSceneStateFlags |= 0xA;

@@ -11,7 +11,7 @@
 /* identical to func_80035DDC in Waialae Country Club (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alEvtqNextEvent in Iggy's Reckin' Balls (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alEvtqNextEvent in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
-s32 func_8000E570(s32);
+s32 osSetIntMask(s32);
 s32 alLink(void *, void *);
 s32 alUnlink(void *);
 s32 alCopy(void *, s16 *, s32);
@@ -21,7 +21,7 @@ s32 alEvtqNextEvent(void *arg0, s16 *arg1) {
     s32 var_s0;
     s32 *temp_s0;
 
-    temp_s3 = func_8000E570(1);
+    temp_s3 = osSetIntMask(1);
     temp_s0 = *(s32 **)((s8 *)arg0 + 8);
     if (temp_s0 != NULL) {
         alUnlink(temp_s0);
@@ -32,6 +32,6 @@ s32 alEvtqNextEvent(void *arg0, s16 *arg1) {
         *arg1 = -1;
         var_s0 = 0;
     }
-    func_8000E570(temp_s3);
+    osSetIntMask(temp_s3);
     return var_s0;
 }

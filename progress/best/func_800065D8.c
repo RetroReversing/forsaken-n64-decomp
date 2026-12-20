@@ -12,7 +12,7 @@ int func_8000BD88(int, float *, float *, int);
 int func_8000DAB0(void);
 int osSendMesg(void *, int, int);
 int osViGetCurrentMode(void);
-extern int D_80000740;
+extern int gOnlyGfxAudioTasksErrorText;
 extern int D_80022090;
 extern float D_800220BC;
 extern float D_800220C0;

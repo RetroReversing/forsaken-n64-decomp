@@ -19,9 +19,9 @@ extern f32 m2c_fbits;
 u32 guRandom(void); /* matched callee */
 M2C_UNK func_800073F0();        /* extern */
 M2C_UNK func_800082C0();                            /* extern */
-extern volatile s16 D_80022094;
-extern s16 D_80022096;
-extern s16 D_80022098;
+extern volatile s16 gPhase;
+extern s16 gPhaseArg;
+extern s16 gPhaseIndex;
 extern s16 D_8002209A;
 extern u8 D_800220A8;
 extern u32 D_800220B0;
@@ -86,63 +86,63 @@ s32 func_80002064(void) {
     if (var_v0 != 0) {
         switch (D_800220B0) {
         case 1:
-            D_80022094 = 9;
-            D_80022096 = 8;
+            gPhase = 9;
+            gPhaseArg = 8;
             D_80040178 = 0;
             D_8004010E = 0;
             var_v0_2 = 0xE;
 block_4:
-            D_80022098 = var_v0_2;
+            gPhaseIndex = var_v0_2;
             D_8002209A = 0xA;
             func_800082C0();
             func_800073F0(2, 0x100);
             return 0;
         case 2:
-            D_80022094 = 9;
-            D_80022096 = 8;
+            gPhase = 9;
+            gPhaseArg = 8;
             D_80040178 = 0;
             D_8004010E = 0;
             var_v0_2 = 5;
             goto block_4;
         case 3:
-            D_80022094 = 9;
-            D_80022096 = 8;
+            gPhase = 9;
+            gPhaseArg = 8;
             D_80040178 = 0;
             D_8004010E = 0;
-            D_80022098 = 3;
+            gPhaseIndex = 3;
             D_8002209A = 0xA;
             func_800082C0();
             func_800073F0(2, 0x100);
             D_800220B0 = 4;
             return 1;
         case 4:
-            D_80022094 = 7;
-            D_80022096 = 0;
+            gPhase = 7;
+            gPhaseArg = 0;
             D_80040178 = -1;
             D_8004010E = 0;
-            D_80022098 = 0x19;
+            gPhaseIndex = 0x19;
             D_8002209A = 0xA;
             D_800220B0 = 5;
             return 1;
         case 5:
-            D_80022094 = 7;
-            D_80022096 = 0;
+            gPhase = 7;
+            gPhaseArg = 0;
             D_80040178 = -1;
             D_8004010E = 0;
-            D_80022098 = 0x1D;
+            gPhaseIndex = 0x1D;
             D_8002209A = 0xA;
             D_800220B0 = 6;
             return 1;
         case 6:
-            D_80022094 = 7;
-            D_80022096 = 0;
+            gPhase = 7;
+            gPhaseArg = 0;
             D_80040178 = -1;
             D_8004010E = 0;
-            D_80022098 = 0x1A;
+            gPhaseIndex = 0x1A;
             D_8002209A = 0xA;
             return 0;
         case 0:
-            if ((D_80022094 == 2) || (D_80022094 == 7) || (var_v0 = 0, (D_80022094 == 9))) {
+            if ((gPhase == 2) || (gPhase == 7) || (var_v0 = 0, (gPhase == 9))) {
                 var_s7 = 1;
                 if (D_800220C8 != 1) {
                     if (D_800220C8 >= 2) {
@@ -150,10 +150,10 @@ block_4:
                             if (D_800220C8 != 3) {
                                 goto block_16;
                             }
-                            D_80022094 = 2;
+                            gPhase = 2;
                             D_80040178 = -1;
                             D_8004010E = 0;
-                            D_80022098 = 0x16;
+                            gPhaseIndex = 0x16;
                         } else {
                             var_v0_3 = guRandom();
                             temp_v1 = var_v0_3;
@@ -189,12 +189,12 @@ block_4:
                                 var_v0_8 = temp_a0 + 8;
                             }
                             M2C_FIELD(&D_80040150, s16 *, 6) = (s16) ((temp_v1_4 - ((var_v0_8 >> 3) * 8)) + 8);
-                            D_80022094 = 2;
+                            gPhase = 2;
                             D_80040178 = -1;
                             D_8004010E = (guRandom() % 3) + 2;
                             temp_a0_2 = *((guRandom() % 5) + D_800220CC);
                             D_8002209A = 0xA;
-                            D_80022098 = (s16) temp_a0_2;
+                            gPhaseIndex = (s16) temp_a0_2;
                             guRandom();
                             func_800073F0(1, 0x100);
                         }
@@ -213,8 +213,8 @@ block_16:
                                 var_v0_9 = temp_a1 + 7;
                             }
                             M2C_FIELD(&D_80040150, s16 *, 0) = temp_a1 - (((s32) var_v0_9 >> 3) * 8);
-                            D_80022094 = 9;
-                            D_80022096 = 7;
+                            gPhase = 9;
+                            gPhaseArg = 7;
                             D_80040178 = -1;
                             D_8004010E = 1;
                             var_v0_10 = guRandom();
@@ -257,7 +257,7 @@ loop_31:
                                   var_s0_2 += 1;
                                 } while (var_s0_2 < var_s3);
                             }
-                            D_80022094 = 7;
+                            gPhase = 7;
                             D_80040178 = -1;
                             D_8004010E = var_s3;
                             var_v0_10 = guRandom();
@@ -266,7 +266,7 @@ loop_31:
                         }
                         temp_a2 = *(u8 *)((var_v0_10 - ((var_hi >> 1) * 3)) + &D_800220D4);
                         D_8002209A = 0xA;
-                        D_80022098 = (s16) temp_a2;
+                        gPhaseIndex = (s16) temp_a2;
                         func_800073F0(var_a0, 0x100, temp_a2);
                     }
                 } else {
@@ -296,10 +296,10 @@ loop_31:
                         var_v0_15 = temp_a0_4 + 0xA;
                     }
                     M2C_FIELD(&D_80040150, s16 *, 6) = (s16) (temp_a1_4 - ((var_v0_15 >> 3) * 8));
-                    D_80022094 = 2;
+                    gPhase = 2;
                     D_80040178 = -1;
                     D_8004010E = 3;
-                    D_80022098 = 0x14;
+                    gPhaseIndex = 0x14;
                     D_8002209A = 0xA;
                 }
                 temp_a0_5 = D_800220DC + (guRandom() % 2);

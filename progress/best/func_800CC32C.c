@@ -1,8 +1,8 @@
 extern s32 gMissionBriefingTextSlots[];
 s32 sprintf();
 s32 func_800C6044();
-extern u16 D_80022098;
-extern s32 D_8002209C;
+extern u16 gPhaseIndex;
+extern s32 gPhaseFlags;
 extern s32 D_800220B4;
 extern u8 D_800400F0[];
 extern s16 D_80040158;
@@ -49,25 +49,25 @@ void func_800CC32C(void) {
     q += 3;
     p += 3;
   }
-  D_8002209C |= 0x2000;
+  gPhaseFlags |= 0x2000;
   __base_D_800DC724 = D_800DC724;
   temp = __base_D_800DC724 + D_8004015A * 12;
-  D_80022098 = *(u16 *)(((char *)((temp + D_80040158 * 4) + 2)));
+  gPhaseIndex = *(u16 *)(((char *)((temp + D_80040158 * 4) + 2)));
   for (i = 0; i < 30; i++)
   {
     func_800C6044(D_800E54C0[D_800DD484[i]].f0, 1, D_800DD4A4);
   }
-  func_800C6044(D_800E54C0[D_800DD484[(s16)D_80022098]].f0, 0);
-  sprintf(gMissionBriefingTextSlots[0], gMissionTitleFmt, gMissionNameTable[(s16)D_80022098][D_800220B4]);
-  sprintf(gMissionBriefingTextSlots[1], gMissionTitleFmt, gMissionNameTable[(s16)D_80022098][D_800220B4]);
-  sprintf(gMissionBriefingTextSlots[2], (gMissionTitleFmt + 0x10), gMissionNameTable[(s16)D_80022098][D_800220B4]);
-  sprintf(gMissionBriefingTextSlots[3], (gMissionTitleFmt + 0x20), gMissionNameTable[(s16)D_80022098][D_800220B4]);
-  sprintf(gMissionBriefingTextSlots[4], gMissionTitleFmtItalian, gMissionNameTable[(s16)D_80022098][D_800220B4]);
-  sprintf(gMissionBriefingTextSlots[9], gStatusLineFmt, gMissionStatusStrTable[D_800400F0[(s16)D_80022098]][D_800220B4]);
-  sprintf(gMissionBriefingTextSlots[10], gStatusLineFmtFrench, gMissionStatusStrTable[D_800400F0[(s16)D_80022098]][D_800220B4]);
-  sprintf(gMissionBriefingTextSlots[11], gStatusLineFmt, gMissionStatusStrTable[D_800400F0[(s16)D_80022098]][D_800220B4]);
-  sprintf(gMissionBriefingTextSlots[12], gStatusLineFmtSpanish, gMissionStatusStrTable[D_800400F0[(s16)D_80022098]][D_800220B4]);
-  sprintf(gMissionBriefingTextSlots[13], gStatusLineFmt, gMissionStatusStrTable[D_800400F0[(s16)D_80022098]][D_800220B4]);
+  func_800C6044(D_800E54C0[D_800DD484[(s16)gPhaseIndex]].f0, 0);
+  sprintf(gMissionBriefingTextSlots[0], gMissionTitleFmt, gMissionNameTable[(s16)gPhaseIndex][D_800220B4]);
+  sprintf(gMissionBriefingTextSlots[1], gMissionTitleFmt, gMissionNameTable[(s16)gPhaseIndex][D_800220B4]);
+  sprintf(gMissionBriefingTextSlots[2], (gMissionTitleFmt + 0x10), gMissionNameTable[(s16)gPhaseIndex][D_800220B4]);
+  sprintf(gMissionBriefingTextSlots[3], (gMissionTitleFmt + 0x20), gMissionNameTable[(s16)gPhaseIndex][D_800220B4]);
+  sprintf(gMissionBriefingTextSlots[4], gMissionTitleFmtItalian, gMissionNameTable[(s16)gPhaseIndex][D_800220B4]);
+  sprintf(gMissionBriefingTextSlots[9], gStatusLineFmt, gMissionStatusStrTable[D_800400F0[(s16)gPhaseIndex]][D_800220B4]);
+  sprintf(gMissionBriefingTextSlots[10], gStatusLineFmtFrench, gMissionStatusStrTable[D_800400F0[(s16)gPhaseIndex]][D_800220B4]);
+  sprintf(gMissionBriefingTextSlots[11], gStatusLineFmt, gMissionStatusStrTable[D_800400F0[(s16)gPhaseIndex]][D_800220B4]);
+  sprintf(gMissionBriefingTextSlots[12], gStatusLineFmtSpanish, gMissionStatusStrTable[D_800400F0[(s16)gPhaseIndex]][D_800220B4]);
+  sprintf(gMissionBriefingTextSlots[13], gStatusLineFmt, gMissionStatusStrTable[D_800400F0[(s16)gPhaseIndex]][D_800220B4]);
   gMenuCarouselAngle = gMenuAnglePerSlot * (f32)D_8004015A;
 }
 

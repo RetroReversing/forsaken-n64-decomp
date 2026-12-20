@@ -11,7 +11,7 @@
 /* identical to func_80035FF8 in Waialae Country Club (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alEvtqFlushType in Iggy's Reckin' Balls (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alEvtqFlushType in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
-s32 func_8000E570(s32);
+s32 osSetIntMask(s32);
 void alLink(void *, void *);
 void alUnlink(void *);
 
@@ -20,7 +20,7 @@ void alEvtqFlushType(void *arg0, s16 arg1) {
     void *temp_s1;
     void *var_s0;
 
-    temp_s4 = func_8000E570(1);
+    temp_s4 = osSetIntMask(1);
     var_s0 = *(void **)((s8 *)arg0 + 8);
     while (var_s0 != NULL) {
         temp_s1 = *(void **)var_s0;
@@ -33,5 +33,5 @@ void alEvtqFlushType(void *arg0, s16 arg1) {
         }
         var_s0 = temp_s1;
     }
-    func_8000E570(temp_s4);
+    osSetIntMask(temp_s4);
 }

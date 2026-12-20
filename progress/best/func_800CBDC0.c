@@ -20,7 +20,7 @@ M2C_UNK sprintf(s32, M2C_UNK *, s8, s8);      /* extern */
 extern u8 D_8002208C[];
 extern s8 *D_800DD1C0;
 extern u8 D_800DD1E4[];
-extern u8 D_800E53A0[];
+extern u8 gSaveSlotTable[];
 extern s8 gPlayerSelectAvailableCount;
 
 void func_800CBDC0(void) {
@@ -40,7 +40,7 @@ char *__repair_addr;
     var_s3 = gPlayerSelectAvailableCount = 0;
 do
 {
-__repair_addr = (char *)((((var_s3 << 0x18) >> 0x16) + D_800E53A0));
+__repair_addr = (char *)((((var_s3 << 0x18) >> 0x16) + gSaveSlotTable));
 
         if (M2C_FIELD(__repair_addr, u8 *, 3) != 8)
         {

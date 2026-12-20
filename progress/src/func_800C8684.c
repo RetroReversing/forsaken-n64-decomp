@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800C82EC(s16, s16, s16, u8, s32, s32, s32, s32, s32, s32, s32, s32); /* extern */
+M2C_UNK queueSpriteDraw(s16, s16, s16, u8, s32, s32, s32, s32, s32, s32, s32, s32); /* extern */
 
 s32 func_800C8684(void *arg0, s16 arg1, s16 arg2, s32 arg3, u8 arg4, u8 arg5, u8 arg6, u8 arg7) {
     s32 temp_s0;
@@ -30,7 +30,7 @@ s32 func_800C8684(void *arg0, s16 arg1, s16 arg2, s32 arg3, u8 arg4, u8 arg5, u8
     temp_v0 = arg0 + (temp_s0 * 8);
     temp_v1 = M2C_FIELD(temp_v0, s32 *, 0xE4);
     if (temp_v1 != 0) {
-        func_800C82EC(arg1, arg2, M2C_FIELD(temp_v0, s16 *, 0xE0), M2C_FIELD(arg0, u8 *, 0), temp_v1, 3, 0, (s32) arg4, (s32) arg5, (s32) arg6, (s32) arg7, 0);
+        queueSpriteDraw(arg1, arg2, M2C_FIELD(temp_v0, s16 *, 0xE0), M2C_FIELD(arg0, u8 *, 0), temp_v1, 3, 0, (s32) arg4, (s32) arg5, (s32) arg6, (s32) arg7, 0);
     }
     return M2C_FIELD((arg0 + temp_s0), u8 *, 1) + 1;
 }

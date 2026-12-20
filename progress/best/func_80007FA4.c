@@ -13,11 +13,11 @@ typedef struct Pool {
 } Pool;
 
 extern Node *D_8007B994;
-extern Pool D_8007B990;
-extern s32 D_80023404;
-extern s32 D_80023408;
-extern char D_800008A8[];
-extern char D_80046730[];
+extern Pool audioNodeList;
+extern s32 sPendingDmaCount;
+extern s32 audioFrameCounter;
+extern char gAudioDmaQueueDebugText[];
+extern char audioMsgQueue[];
 extern char D_80046A70[];
 extern void *pfsErrorMsg;
 
@@ -46,13 +46,13 @@ s32 func_80007FA4(s32 arg0, s32 arg1) {
             break;
         }
         if (lim >= end) {
-            s0->mC = D_80023408;
+            s0->mC = audioFrameCounter;
             return osVirtualToPhysical((void *)(s0->phys + arg0 - s0->start));
         }
         s1 = s0;
         s0 = s0->next;
     }
-    pool = &D_8007B990;
+    pool = &audioNodeList;
     s0 = pool->head;
     if (s0 == NULL) {
         return osVirtualToPhysical(pool->tail);
@@ -76,18 +76,18 @@ s32 func_80007FA4(s32 arg0, s32 arg1) {
     }
     __repair_end_1 = arg0;
     __repair_end_1 &= 1;
-    if (D_80023404 >= 0xC8) {
-        pfsErrorMsg = D_800008A8;
+    if (sPendingDmaCount >= 0xC8) {
+        pfsErrorMsg = gAudioDmaQueueDebugText;
         *(s32 *)NULL = -1;
     }
     arg0 -= __repair_end_1;
     s0->start = arg0;
-    s0->mC = D_80023408;
+    s0->mC = audioFrameCounter;
     s1_1 = s0->phys;
-    osPiStartDma(D_80046A70 + D_80023404 * 0x18, 0, 0, arg0, s0->phys, 0x200, D_80046730);
-    D_80023404 += 1;
-    if (D_80023404 >= 0xC8) {
-        pfsErrorMsg = D_800008A8;
+    osPiStartDma(D_80046A70 + sPendingDmaCount * 0x18, 0, 0, arg0, s0->phys, 0x200, audioMsgQueue);
+    sPendingDmaCount += 1;
+    if (sPendingDmaCount >= 0xC8) {
+        pfsErrorMsg = gAudioDmaQueueDebugText;
         *(s32 *)NULL = -1;
     }
     return osVirtualToPhysical(s1_1) + __repair_end_1;

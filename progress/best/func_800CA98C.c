@@ -22,8 +22,8 @@ M2C_UNK func_800C656C(s32, M2C_UNK);                /* extern */
 M2C_UNK func_800C9F64(M2C_UNK *);                   /* extern */
 M2C_UNK func_800CAC18();                            /* extern */
 M2C_UNK guPerspective(M2C_UNK *, M2C_UNK *, f32, f32, f32, f32, f32); /* extern */
-extern u16 D_80022094;
-extern u16 D_80022096;
+extern u16 gPhase;
+extern u16 gPhaseArg;
 extern f32 D_800B8D50;
 extern f32 D_800B8D54;
 extern f32 D_800B8D58;
@@ -127,5 +127,5 @@ void func_800CA98C(void) {
       }
   }
     osRecvMesg(&gFrameSyncMesgQueue, NULL, 1);
-    D_80022096 = D_80022094;
+    gPhaseArg = gPhase;
 }

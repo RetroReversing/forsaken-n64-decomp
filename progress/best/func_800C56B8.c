@@ -16,14 +16,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80002E50(M2C_UNK *, void *);           /* extern */
-s32 func_8000BDE4(M2C_UNK, M2C_UNK *, s32, M2C_UNK *, s32, s32, s32, s32, s32); /* extern */
+M2C_UNK debugPrintf(M2C_UNK *, void *);           /* extern */
+s32 pfsRequest(M2C_UNK, M2C_UNK *, s32, M2C_UNK *, s32, s32, s32, s32, s32); /* extern */
 s32 func_800C5498(u8);                              /* extern */
 s32 func_800C55F8(M2C_UNK *, void *);               /* extern */
 M2C_UNK sprintf(void *, M2C_UNK *);                 /* extern */
 extern M2C_UNK D_800B8A84;
 extern M2C_UNK D_800E5650;
-extern M2C_UNK D_800E56C0;
+extern M2C_UNK gSaveRecords;
 extern s32 D_800E5A40;
 extern M2C_UNK gSaveFileTagStr;
 extern M2C_UNK gStorageFreeSpace;
@@ -48,13 +48,13 @@ int func_800C56B8(void) {
     void *var_s3;
 
     var_s2 = 0;
-    var_s0 = &D_800E56C0;
-    var_s3 = (void *)(&D_800E56C0); var_s3 = (void *)((char *)var_s3 + (s32)(0x20));
+    var_s0 = &gSaveRecords;
+    var_s3 = (void *)(&gSaveRecords); var_s3 = (void *)((char *)var_s3 + (s32)(0x20));
     do {
 D_800E5A40 = 0;
 loop_1:
     gSaveFileSizeTotal = 0;
-    { M2C_UNK *__fence_var_s0; { __fence_var_s0 = var_s0; } temp_v0 = func_8000BDE4(0x12, &D_800E5650, var_s2, __fence_var_s0, 0, 0, 0, 0, 0); }
+    { M2C_UNK *__fence_var_s0; { __fence_var_s0 = var_s0; } temp_v0 = pfsRequest(0x12, &D_800E5650, var_s2, __fence_var_s0, 0, 0, 0, 0, 0); }
     if (temp_v0 == 0) {
         if (func_800C55F8(var_s0, var_s3) & 0xFF) {
             sprintf(var_s3, "OTHER-GAME");
@@ -69,7 +69,7 @@ join_0:
         sprintf(var_s3, "EMPTY");
 block_7:
         M2C_FIELD(var_s0, s8 *, 0x36) = temp_v0;
-        func_80002E50(&D_800B8A84, var_s3);
+        debugPrintf(&D_800B8A84, var_s3);
         var_s3 += 0x38;
         M2C_FIELD(var_s0, s8 *, 0x37) = 0;
         var_s0 += 14;
@@ -77,12 +77,12 @@ block_7:
         var_s2--;
         if (var_s2 >= 0x10) {
             int var_s2_a1;
-            var_s2_a1 = func_8000BDE4(0x13, &D_800E5650, &gStorageFreeSpace, NULL, 0, 0, 0, 0, 0);
+            var_s2_a1 = pfsRequest(0x13, &D_800E5650, &gStorageFreeSpace, NULL, 0, 0, 0, 0, 0);
             if (var_s2_a1 == 0) {
                 var_s1 = 0;
                 gMatchingSaveFileCount = 0;
                 var_s2_2 = 0;
-                var_s0 = &D_800E56C0;
+                var_s0 = &gSaveRecords;
                 do {
                     do { do { do { if (M2C_FIELD(var_s0, u8 *, 0x36) == 5) {
                         var_s2_2 += 1;
@@ -103,7 +103,7 @@ block_7:
                 M2C_FIELD(&gSaveFileTagStr, s8 *, 1) = 0;
                 M2C_FIELD(&gSaveFileTagStr, u8 *, 0) = size;
                 for (;;) {
-                    do { var_s0_2 = &D_800E56C0; } while (0);
+                    do { var_s0_2 = &gSaveRecords; } while (0);
 loop_23:
                     if ((M2C_FIELD(var_s0_2, u8 *, 0x36) == 5)) {
                         var_s1 += 1;

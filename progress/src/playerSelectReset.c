@@ -1,4 +1,4 @@
-extern s16 D_80022094;
+extern s16 gPhase;
 extern u16 D_8004010E;
 extern u16 D_80040150[];
 extern u16 D_80040178;
@@ -17,7 +17,7 @@ int sprintf();
     s32 selectNamePtr;
 
     gPlayerSelectIndex = 0;
-    if (D_80022094 == 1 || D_80022094 == 3) {
+    if (gPhase == 1 || gPhase == 3) {
         D_80040178 = 0;
         D_8004010E = 0;
         gPlayerSelectNumber = 1;

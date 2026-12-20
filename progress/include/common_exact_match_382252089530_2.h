@@ -7058,7 +7058,7 @@ extern void		osSetEventMesg(OSEvent, OSMesgQueue *, OSMesg);
 /* Interrupt operations */
 
 extern OSIntMask	osGetIntMask(void);
-extern OSIntMask	func_8000E570(OSIntMask);
+extern OSIntMask	osSetIntMask(OSIntMask);
 
 /* RDB port operations */
 

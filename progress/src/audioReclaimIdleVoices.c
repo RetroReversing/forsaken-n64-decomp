@@ -19,16 +19,16 @@ extern f32 m2c_fbits;
 void alLink(void *, void **); /* matched callee */
 void alUnlink(void *); /* matched callee */
 s32 osRecvMesg(void *, void *, s32); /* matched callee */
-extern s32 D_80023404;
-extern u32 D_80023408;
-extern M2C_UNK D_80046730;
+extern s32 sPendingDmaCount;
+extern u32 audioFrameCounter;
+extern M2C_UNK audioMsgQueue;
 
 typedef struct {
     char pad0[0x4];
     void *m4;
     void *m8;
 } Rec_func_800081BC_D_8007B990;
-extern Rec_func_800081BC_D_8007B990 D_8007B990;
+extern Rec_func_800081BC_D_8007B990 audioNodeList;
 typedef struct {
     void *m0;
     s32 m4;
@@ -36,35 +36,35 @@ typedef struct {
     s32 mC;
 } Rec_func_800081BC_var_s0_2;
 
-void func_800081BC(void) {
+void audioReclaimIdleVoices(void) {
     M2C_UNK sp10;
     s32 var_s0;
     void **temp_s1;
     void **var_s0_2;
 
     var_s0 = 0;
-    if (D_80023404 > 0) {
+    if (sPendingDmaCount > 0) {
         do {
-            osRecvMesg(&D_80046730, &sp10, 0);
+            osRecvMesg(&audioMsgQueue, &sp10, 0);
             var_s0 += 1;
-        } while (var_s0 < D_80023404);
+        } while (var_s0 < sPendingDmaCount);
     }
-    var_s0_2 = D_8007B990.m4;
+    var_s0_2 = audioNodeList.m4;
     if (var_s0_2 != NULL) {
         do {
             temp_s1 = (((Rec_func_800081BC_var_s0_2 *) var_s0_2)->m0);
-            if ((u32) ((((Rec_func_800081BC_var_s0_2 *) var_s0_2)->mC) + 2) < (u32) D_80023408) {
-                if (D_8007B990.m4 == var_s0_2) {
-                    D_8007B990.m4 = temp_s1;
+            if ((u32) ((((Rec_func_800081BC_var_s0_2 *) var_s0_2)->mC) + 2) < (u32) audioFrameCounter) {
+                if (audioNodeList.m4 == var_s0_2) {
+                    audioNodeList.m4 = temp_s1;
                 }
                 alUnlink(var_s0_2);
-                if (D_8007B990.m8 == NULL) {
-                    D_8007B990.m8 = var_s0_2;
+                if (audioNodeList.m8 == NULL) {
+                    audioNodeList.m8 = var_s0_2;
                     (((Rec_func_800081BC_var_s0_2 *) var_s0_2)->m0) = NULL;
                     (((Rec_func_800081BC_var_s0_2 *) var_s0_2)->m4) = 0;
                     goto block_13;
                 }
-                alLink(var_s0_2, D_8007B990.m8);
+                alLink(var_s0_2, audioNodeList.m8);
                 var_s0_2 = temp_s1;
             } else {
 block_13:
@@ -72,6 +72,6 @@ block_13:
             }
         } while (var_s0_2 != NULL);
     }
-    D_80023404 = 0;
-    D_80023408 += 1;
+    sPendingDmaCount = 0;
+    audioFrameCounter += 1;
 }

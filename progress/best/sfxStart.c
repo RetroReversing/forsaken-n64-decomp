@@ -12,15 +12,15 @@ typedef struct Slot {
 extern Slot D_80047E40[16];
 extern u16 D_800233B2;
 extern f32 D_800233F8;
-extern f32 D_80000894;
-extern f32 D_80000898;
-extern f32 D_8000089C;
+extern f32 gSfxSlotDefaultTimeF32;
+extern f32 gSfxLifeScaleLowId;
+extern f32 gSfxScaleIdHighF32;
 extern u32 D_80000880;
 extern void *pfsErrorMsg;
 extern u32 D_80047DE0;
 extern s32 osSendMesg(void *mq, void *msg, s32 flag);
 
-void func_80007798(u32 arg0, void (*arg1)(u32, Slot *, s32), f32 arg2) {
+void sfxStart(u32 arg0, void (*arg1)(u32, Slot *, s32), f32 arg2) {
     u8 dead_count_0;
     u8 dead_count_1;
     u8 dead_count_2;

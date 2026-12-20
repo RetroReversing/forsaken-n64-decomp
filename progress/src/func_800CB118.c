@@ -20,8 +20,8 @@ void func_800CB56C(void); /* matched callee */
 u32 guRandom(void); /* matched callee */
 M2C_UNK func_800C656C(M2C_UNK *, M2C_UNK);   /* extern */
 M2C_UNK func_800CC024(s32);                         /* extern */
-extern s16 D_80022094;
-extern s16 D_80022098;
+extern s16 gPhase;
+extern s16 gPhaseIndex;
 extern s16 D_8004010E;
 extern s16 D_80040178;
 extern s32 D_80040190;
@@ -45,12 +45,12 @@ void func_800CB118(void) {
     D_8008ED40.m2 = 0;
     D_8008ED40.m0 = 0;
     D_80040190 = 0;
-    D_80022094 = 2;
+    gPhase = 2;
     D_80040178 = -1;
     D_8004010E = 4;
     gSceneStateFlags |= 9;
     func_800C656C(&gSceneFloatBlock, 0);
-    D_80022098 = 0;
+    gPhaseIndex = 0;
     func_800CB56C();
     func_800CC024(guRandom() % 150);
 }

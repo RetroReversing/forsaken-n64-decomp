@@ -16,7 +16,7 @@ s32 osPiRawReadIo(s32, M2C_UNK);                    /* extern */
 M2C_UNK func_8001F514();                            /* extern */
 M2C_UNK func_8001F580();                            /* extern */
 
-s32 func_8001F5B0(s32 arg0, M2C_UNK arg1) {
+s32 piReadWord(s32 arg0, M2C_UNK arg1) {
     s32 temp_s0;
 
     func_8001F514();

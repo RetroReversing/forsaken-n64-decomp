@@ -1,7 +1,7 @@
 s32 sprintf();
 s32 func_800C5A24();
-extern s16 D_80022098;
-extern s32 D_8002209C;
+extern s16 gPhaseIndex;
+extern s32 gPhaseFlags;
 extern f32 D_800220A0;
 extern s32 D_800220B4;
 extern s16 D_8004010E;
@@ -36,16 +36,16 @@ char *__repair_addr;
     do {
 __repair_addr = (char *)((D_800220B4 * 0x10) + (var_s1 * 0x50) + (s32)recs);
 
-        if ((*(s32 *)(__repair_addr)) == D_80022098) {
+        if ((*(s32 *)(__repair_addr)) == gPhaseIndex) {
             sprintf(*(char **)((base + 0x24) + D_800220B4 * 4), "%s%s", *(s32 *)(D_800220B4 * 4 + D_800E3D04), gMissionNameTable[*(s32 *)((D_800220B4 * 0x10) + (var_s1 * 0x50) + recs)][D_800220B4]);
             D_80176320 = var_s1;
             temp_v0 = (D_800220B4 * 0x10) + (var_s1 * 0x50) + recs;
             func_800C5A24(((__repair_record_temp_v0 *)temp_v0)->field_4, base + 0x48, ((__repair_record_temp_v0 *)temp_v0)->field_8);
             temp_lo = D_8004010E * var_s1;
-            D_8002209C |= 0x800;
+            gPhaseFlags |= 0x800;
             temp_v0 = (D_800220B4 * 0x10) + (var_s1 * 0x50) + recs;
             D_800220A0 = ((__repair_record_temp_v0 *)temp_v0)->field_C;
-            D_80022098 = (s16)((__repair_record_temp_v0 *)temp_v0)->field_2;
+            gPhaseIndex = (s16)((__repair_record_temp_v0 *)temp_v0)->field_2;
             D_80040150.m2 = (s16)(temp_lo & 0xF);
             D_80040150.m4 = (s16)((temp_lo + 1) & 0xF);
             D_80040150.m6 = (s16)((temp_lo + 2) & 0xF);
