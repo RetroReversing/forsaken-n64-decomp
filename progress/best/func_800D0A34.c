@@ -21,7 +21,7 @@ extern int gMenuRowBase;
 unsigned char *func_80002F08(unsigned char *);
 float cosf(float);
 void queueSpriteDraw(short, short, int, int, int, int);
-int func_800CFFD0(int);
+int saveRecordFindUsed(int);
 
 void func_800D0A34(void) {
     char *__base_D_800E53A0;
@@ -53,7 +53,7 @@ void func_800D0A34(void) {
         temp_s1 = (short *)(var_s2 + (s32)__base_D_800E4954);
         *temp_s1 = 0x100;
         { (void)&temp_v0;
-        temp_v0 = func_800CFFD0(var_s0 + gMenuRowBase); }
+        temp_v0 = saveRecordFindUsed(var_s0 + gMenuRowBase); }
         if (temp_v0 != 0)
         {
             var_s2 += 0x34;

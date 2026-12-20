@@ -14,7 +14,7 @@ extern s32 gZBufferMegBoundaryErrorText;
 extern s16 gPhase;
 extern s16 gPhaseIndex;
 extern u8 D_800220A4[];
-extern s32 D_800220B0;
+extern s32 phaseState;
 extern s32 D_800220B8;
 extern u32 *pfsErrorMsg;
 extern f32 gSortKeys[];
@@ -75,7 +75,7 @@ void func_8000295C(void) {
             func_800C4780();
         }
         D_800220B8 = 0;
-        if (D_800220B0 != 0) {
+        if (phaseState != 0) {
             s32 i_a1;
             D_800220B8 = cap;
             for (i_a1 = 0; i_a1 < 4; i_a1++) {
@@ -116,9 +116,9 @@ void func_8000295C(void) {
             { u16 *pg_; do { pg_ = &D_80040178; D_8004010E = D_8004017A; } while (0);
             *pg_ = D_8004014C; }
         }
-        if (D_800220B0 != 0) {
+        if (phaseState != 0) {
             func_80008314();
-            D_800220B0 = 7;
+            phaseState = 7;
             gPhase = 1;
             D_800220A4[0] = 1;
             gPhaseIndex = saved;

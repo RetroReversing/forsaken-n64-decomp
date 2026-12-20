@@ -15,14 +15,14 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK __osContRamWrite(s32, s32, M2C_UNK, u8 *, s32); /* extern */
 
-void __osPfsSelectBank(void *arg0) {
+/* Copies the 32-byte bank block at offset 101 of the pfs state into a local buffer and writes it to controller RAM at the pfs address fields (+4, +8). */ void __osPfsSelectBank(void *pfs) {
     u8 __repair_fill_buffer[32];
     s32 __repair_fill_index;
 
     __repair_fill_index = 0;
     do {
-        __repair_fill_buffer[__repair_fill_index] = M2C_FIELD(arg0, u8 *, 101);
+        __repair_fill_buffer[__repair_fill_index] = M2C_FIELD(pfs, u8 *, 101);
         __repair_fill_index += 1;
     } while (__repair_fill_index < 32);
-    __osContRamWrite(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8), 1024, __repair_fill_buffer, 0);
+    __osContRamWrite(M2C_FIELD(pfs, s32 *, 4), M2C_FIELD(pfs, s32 *, 8), 1024, __repair_fill_buffer, 0);
 }

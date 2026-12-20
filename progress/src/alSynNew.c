@@ -4215,7 +4215,7 @@ extern void __assert(const char *, const char *, int);
 
 
 static s32 __nextSampleTime(ALSynth *drvr, ALPlayer **client);
-static s32 _timeToSamplesNoRound(ALSynth *ALSynth, s32 micros);
+static s32 timeToSamplesNoRound(ALSynth *ALSynth, s32 micros);
 
  
 
@@ -4240,7 +4240,7 @@ void _freePVoice(ALSynth *drvr, PVoice *pvoice);
 
 
 
-s32 _timeToSamplesNoRound(ALSynth *synth, s32 micros);
+s32 timeToSamplesNoRound(ALSynth *synth, s32 micros);
 s32 _timeToSamples(ALSynth *synth, s32 micros);
 
 

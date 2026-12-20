@@ -1130,7 +1130,7 @@ typedef struct ALFilter_s {
     s16 outp;
     s32 type;
 } ALFilter;
-void func_80016E20(ALFilter *f, ALCmdHandler h, ALSetParam s, s32 type);
+void alSaveInit(ALFilter *f, ALCmdHandler h, ALSetParam s, s32 type);
 typedef struct {
     ALFilter filter;
     ADPCM_STATE *D_800B8284;
@@ -1785,7 +1785,7 @@ void func_8005ED30(ALLowPass *lp)
     s32 *param = 0;
     ALFilter *f = (ALFilter *) r;
     ALDelay *d;
-    func_80016E20(f, 0, func_80017610, AL_FX);
+    alSaveInit(f, 0, func_80017610, AL_FX);
     f->handler = alFxPull;
     r->paramHdl = (ALSetFXParam)alFxParamHdl;
     switch (c->fxType) {
@@ -1839,7 +1839,7 @@ void func_8005ED30(ALLowPass *lp)
 }
 void func_8005F26C(ALEnvMixer *e, ALHeap *hp)
 {
-    func_80016E20((ALFilter *) e, func_80060180, func_80060680, AL_ENVMIX);
+    alSaveInit((ALFilter *) e, func_80060180, func_80060680, AL_ENVMIX);
     e->D_800B8284 = alHeapDBAlloc(0, 0,(hp),(1),(sizeof(ENVMIX_STATE)));
     e->first = 1;
     e->motion = 0;
@@ -1865,7 +1865,7 @@ void func_8005F324(ALLoadFilter *f, ALDMANew dmaNew, ALHeap *hp)
 {
     s32
         i;
-    func_80016E20((ALFilter *) f, func_8005F560, func_8005FD40, AL_ADPCM);
+    alSaveInit((ALFilter *) f, func_8005F560, func_8005FD40, AL_ADPCM);
     f->D_800B8284 = alHeapDBAlloc(0, 0,(hp),(1),(sizeof(ADPCM_STATE)));
     f->lstate = alHeapDBAlloc(0, 0,(hp),(1),(sizeof(ADPCM_STATE)));
     f->dma = dmaNew(&f->dmaState);
@@ -1875,7 +1875,7 @@ void func_8005F324(ALLoadFilter *f, ALDMANew dmaNew, ALHeap *hp)
 }
 void func_8005F3D4(ALResampler *r, ALHeap *hp)
 {
-    func_80016E20((ALFilter *) r, func_80060FC0, func_800611AC, AL_RESAMPLE);
+    alSaveInit((ALFilter *) r, func_80060FC0, func_800611AC, AL_RESAMPLE);
     r->D_800B8284 = alHeapDBAlloc(0, 0,(hp),(1),(sizeof(RESAMPLE_STATE)));
     r->delta = 0.0;
     r->first = 1;
@@ -1887,21 +1887,21 @@ void func_8005F3D4(ALResampler *r, ALHeap *hp)
 }
 void func_8005F460(ALAuxBus *m, void *sources, s32 maxSources)
 {
-    func_80016E20((ALFilter *) m, func_80060070, func_8006014C, AL_AUXBUS);
+    alSaveInit((ALFilter *) m, func_80060070, func_8006014C, AL_AUXBUS);
     m->sourceCount = 0;
     m->maxSources = maxSources;
     m->sources = (ALFilter **)sources;
 }
 void func_8005F4BC(ALMainBus *m, void *sources, s32 maxSources)
 {
-    func_80016E20((ALFilter *) m, func_80060E50, func_80060F90, AL_MAINBUS);
+    alSaveInit((ALFilter *) m, func_80060E50, func_80060F90, AL_MAINBUS);
     m->sourceCount = 0;
     m->maxSources = maxSources;
     m->sources = (ALFilter **)sources;
 }
 void func_8005F518(ALSave *f)
 {
-    func_80016E20((ALFilter *) f, func_80061E10, func_80061EB8, AL_SAVE);
+    alSaveInit((ALFilter *) f, func_80061E10, func_80061EB8, AL_SAVE);
     f->dramout = 0;
     f->first = 1;
 }

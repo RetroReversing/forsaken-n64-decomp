@@ -3,7 +3,7 @@ s32 debugPrintf();
 s32 pakCheckSaveFiles();
 s32 func_800CFB54();
 s32 func_800CFDC4();
-void *func_800CFFD0();
+void *saveRecordFindUsed();
 extern s32 D_800220B4;
 extern char D_800C44B0[];
 extern char D_800C44D4[];
@@ -44,7 +44,7 @@ void func_800D0018(void) {
     if ((gCurrentMenuPtr == gDefaultDataSet) || (gCurrentMenuPtr == gSelectionMenuRecord)) {
         gCurrentRecordIndex = (gMenuRowBase + *(s16 *)((char *)gCurrentMenuPtr + 6)) - 3;
     } else if (gCurrentMenuPtr == gMenuPageInfo) {
-        gCurrentRecordIndex = *(u8 *)((char *)func_800CFFD0((gMenuRowBase + *(s16 *)((char *)gCurrentMenuPtr + 6)) - 2) + 0x35);
+        gCurrentRecordIndex = *(u8 *)((char *)saveRecordFindUsed((gMenuRowBase + *(s16 *)((char *)gCurrentMenuPtr + 6)) - 2) + 0x35);
     }
     switch ((u32)gMenuMode) {
     case 0:

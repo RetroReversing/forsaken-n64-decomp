@@ -9,7 +9,7 @@ void __osRestoreInt(s32);
 extern void *__osViCurr;
 
 /* Sets the VI controller's Y scale and turns on the scale enable bit, with interrupts off. */
-void osViSetYScale(f32 yScale)
+/* Sets the Y scale (+0x24) of the current VI context and turns on scaling (bit 0x4 of the control word at +0), with interrupts disabled. */ void osViSetYScale(f32 yScale)
 {
     s32 savedInt;
 

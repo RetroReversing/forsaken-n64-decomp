@@ -24,13 +24,13 @@ static inline char *inline_fn()
   return ((char *) __osRunningThread) + 0x10;
 }
 
-void osYieldThread(void)
+/* Yields the running thread: disables interrupts, sets its state (+0x10) to 2, puts it on the run queue and switches threads, then restores the saved interrupt state. */ void osYieldThread(void)
 {
-  int new_var;
-  s32 temp_s0;
-  temp_s0 = __osDisableInt();
-  new_var = 2;
-  *((s16 *) inline_fn()) = new_var;
+  int yieldState;
+  s32 savedInt;
+  savedInt = __osDisableInt();
+  yieldState = 2;
+  *((s16 *) inline_fn()) = yieldState;
   __osEnqueueAndYield(&__osRunQueue, 2);
-  __osRestoreInt(temp_s0);
+  __osRestoreInt(savedInt);
 }

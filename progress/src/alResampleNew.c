@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80016E20();
+s32 alSaveInit();
 s32 alHeapDBAlloc();
 extern s32 alResamplePull;
 extern s32 alResampleParam;
@@ -22,7 +22,7 @@ extern s32 alResampleParam;
  * and sets the rate ratio to 1.0. */
 void alResampleNew(void *resample, s32 size)
 {
-    func_80016E20(resample, &alResamplePull, &alResampleParam, 1);
+    alSaveInit(resample, &alResamplePull, &alResampleParam, 1);
     M2C_FIELD(resample, s32 *, 0x14) = alHeapDBAlloc(0, 0, size, 1, 0x20);
     M2C_FIELD(resample, s32 *, 0x20) = 0;
     M2C_FIELD(resample, s32 *, 0x24) = 1;

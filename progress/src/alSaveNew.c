@@ -29,12 +29,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80016E20();
+s32 alSaveInit();
 extern s32 alSaveParam;
 extern s32 alSavePull;
 
-void alSaveNew(void *arg0) {
-    func_80016E20(arg0, &alSavePull, &alSaveParam, 3);
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
-    M2C_FIELD(arg0, s32 *, 0x18) = 1;
+/* Initialises a new save object with its pull and param slots, then sets the two fields at 0x14 and 0x18. */ void alSaveNew(void *save) {
+    alSaveInit(save, &alSavePull, &alSaveParam, 3);
+    M2C_FIELD(save, s32 *, 0x14) = 0;
+    M2C_FIELD(save, s32 *, 0x18) = 1;
 }

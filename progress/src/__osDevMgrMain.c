@@ -24,7 +24,7 @@ extern void     osYieldThread(void);
 extern s32      osSendMesg(OSMesgQueue *, OSMesg, s32);
 extern s32      osRecvMesg(OSMesgQueue *, OSMesg *, s32);
 extern void     func_8001F150(u32);
-extern void     func_8001F100(u32);
+extern void     clearIntMaskBits(u32);
 extern s32 osEpiWriteIo (struct OSPiHandle_s *, u32 , u32);
 extern s32 osEpiReadIo (struct OSPiHandle_s *, u32 , u32 *);
 
@@ -141,7 +141,7 @@ typedef struct {
             }
 
             osRecvMesg(devmgr->acsQueue, &acs_msg, 1);
-            func_8001F100(LEO_INTR_MASK);
+            clearIntMaskBits(LEO_INTR_MASK);
             osEpiWriteIo(io_msg->piHandle, LEO_BM_CTL_REG, (info->bmCtlShadow | LEO_BM_CTL_FAST));
 
         readblock1:

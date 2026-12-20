@@ -1941,7 +1941,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:bda4e8a45391f6cae5fb1571bc3801b69b660ef5fb46b6a87c2ed6ba3c4da0a9"
  },
  {
-  "function": "func_800C533C",
+  "function": "sceneSlotCountdownReverse",
   "text": "Best 20 (98.8%): `if (D_800220AC != 0) { u16 b = D_80040158; u16 a = D_8004015A; D_8004015A = a - 1; D_80040158 = b + 1; return; } D_8004015A += 1;`. Only diff: lui register assignment. Target uses $a0 for D_8004015A and $a1 for D_80040158; candidate swaps them. Tried: a-first declaration (60, load order wrong), a-first with stores swapped (70), store order swapped (270, a mistake in my own store order). Same register-swap problem as func_800C51B8 (sibling using the same D_8004015A/D_80040158/D_800220AC globals). Next step: try a pointer-based form such as `u16 *pa = &D_8004015A;` for the first-loaded address, or try_local_repairs with families pointer_integer_phase_union / paired_integer_lifetimes on revision e7b404abdc26b246ed27.",
   "by": "claude-haiku-62",
   "created_at": 1797181740.484602,
@@ -1968,7 +1968,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:26de8cfbb6bccf90f11c79f704cb3b93690429ed229ea38726eda9515b628ad3"
  },
  {
-  "function": "func_800CFFD0",
+  "function": "saveRecordFindUsed",
   "text": "Best 35 (98.1%, -O1 profile; use try_compiler/compile_and_diff, the function's profile is -O1): `u8 *p; s32 count; s32 i; count = 0; i = -1; p = D_800E56C0; while (count < 16) { if (p[0x37] == 0) count++; else { i++; if (i == arg0) return p; count++; } p += 0x38; } return NULL;`. Note the stride is 0x38 (not 14). Remaining diff is only register allocation: target has count in $a2 and i in $a1, candidate swaps them. Tried: the other declaration/assignment orders (250, 315, 185 with p += 14 and wrong stride), and try_local_repairs families (no applicable repairs on the 35 revision). Next step: try a for-loop form, or write the -1 counter as `i = arg0 ... ` style so that the compare is against a different expression, to flip the allocation.",
   "by": "claude-haiku-62",
   "created_at": 1797182024.948546,

@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1797794197.089876,
- "revision": 2627,
+ "saved_at": 1797794612.167252,
+ "revision": 2637,
  "title": "Forsaken",
  "platform": "n64",
  "game": {
@@ -1917,8 +1917,7 @@
     "-mgas",
     "-meb",
     "-mhard-float"
-   ],
-   "timeout": 20
+   ]
   },
   "8442344:2148291736": {
    "vram": 2148291736,
@@ -1961,7 +1960,7 @@
   },
   "8441996:2148291388": {
    "vram": 2148291388,
-   "function": "func_800C533C",
+   "function": "sceneSlotCountdownReverse",
    "toolchain": "sn-n64-272-0004",
    "flags": [
     "-G0",
@@ -3218,7 +3217,7 @@
   },
   "8486176:2148335568": {
    "vram": 2148335568,
-   "function": "func_800CFFD0",
+   "function": "saveRecordFindUsed",
    "toolchain": "sn-n64-272-0004",
    "flags": [
     "-G0",
@@ -3922,7 +3921,7 @@
   },
   "8441760:2148291152": {
    "vram": 2148291152,
-   "function": "func_800C5250",
+   "function": "phaseCycle",
    "toolchain": "sn-n64-272-0004",
    "flags": [
     "-G0",
@@ -3935,7 +3934,7 @@
   },
   "8442108:2148291500": {
    "vram": 2148291500,
-   "function": "func_800C53AC",
+   "function": "phaseCycleAlt",
    "toolchain": "sn-n64-272-0004",
    "flags": [
     "-G0",
@@ -4739,8 +4738,7 @@
   "local_source_382252089941": "common_local_source_382252089941.h",
   "local_source_382252089943": "common_local_source_382252089943.h",
   "local_source_382252089945": "common_local_source_382252089945.h",
-  "local_source_382252089946": "common_local_source_382252089946.h",
-  "code_80006250": "common_code_80006250.h"
+  "local_source_382252089946": "common_local_source_382252089946.h"
  },
  "functions": {
   "main": {
@@ -5441,7 +5439,7 @@
   "alHeapDBAlloc": {
    "vram": 2147547216,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "alCSeqNew": {
    "vram": 2147547296,
@@ -5676,7 +5674,7 @@
   "__vsPan": {
    "vram": 2147561508,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "__seqpReleaseVoice": {
    "vram": 2147561576,
@@ -5888,15 +5886,15 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "_timeToSamplesNoRound": {
+  "timeToSamplesNoRound": {
    "vram": 2147568484,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "_timeToSamples": {
    "vram": 2147568556,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "__nextSampleTime": {
    "vram": 2147568632,
@@ -5941,7 +5939,7 @@
   "alSaveNew": {
    "vram": 2147570824,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "alAdpcmPull": {
    "vram": 2147570896,
@@ -6008,7 +6006,7 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80016E20": {
+  "alSaveInit": {
    "vram": 2147577376,
    "matched_by": "autopilot",
    "readable": false
@@ -6211,9 +6209,9 @@
   "osSpTaskYielded": {
    "vram": 2147585440,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "func_80018DF0": {
+  "spReadStatus": {
    "vram": 2147585520,
    "matched_by": "autopilot",
    "readable": false
@@ -6261,7 +6259,7 @@
   "osViSetMode": {
    "vram": 2147586848,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "osViSetSpecialFeatures": {
    "vram": 2147586928,
@@ -6271,12 +6269,12 @@
   "osViSetYScale": {
    "vram": 2147587296,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "osViSwapBuffer": {
    "vram": 2147587376,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "__osViSwapContext": {
    "vram": 2147587456,
@@ -6396,7 +6394,7 @@
   "__osContAddressCrc": {
    "vram": 2147593088,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "__osContDataCrc": {
    "vram": 2147593160,
@@ -6441,7 +6439,7 @@
   "__osPfsSelectBank": {
    "vram": 2147595884,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "__osContRamRead": {
    "vram": 2147595968,
@@ -6608,10 +6606,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_8001F100": {
+  "clearIntMaskBits": {
    "vram": 2147610880,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_8001F150": {
    "vram": 2147610960,
@@ -6621,7 +6619,7 @@
   "osYieldThread": {
    "vram": 2147611024,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "osEpiReadIo": {
    "vram": 2147611104,
@@ -6643,7 +6641,7 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_8001F580": {
+  "piMutexRelease": {
    "vram": 2147612032,
    "matched_by": "autopilot",
    "readable": false
@@ -6651,7 +6649,7 @@
   "piReadWord": {
    "vram": 2147612080,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "osPiStartDma": {
    "vram": 2147612160,
@@ -6863,10 +6861,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_800C5250": {
+  "phaseCycle": {
    "vram": 2148291152,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "advanceSlotMark": {
    "vram": 2148291224,
@@ -6888,10 +6886,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_800C533C": {
+  "sceneSlotCountdownReverse": {
    "vram": 2148291388,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "func_800C5384": {
    "vram": 2148291460,
@@ -6903,10 +6901,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_800C53AC": {
+  "phaseCycleAlt": {
    "vram": 2148291500,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_800C53F4": {
    "vram": 2148291572,
@@ -7518,10 +7516,10 @@
    "best_score": 2080,
    "best_by": ""
   },
-  "func_800CFFD0": {
+  "saveRecordFindUsed": {
    "vram": 2148335568,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "func_800D0018": {
    "vram": 2148335640,
@@ -9298,7 +9296,7 @@
    "status": "open"
   },
   {
-   "name": "_timeToSamplesNoRound",
+   "name": "timeToSamplesNoRound",
    "vram": 2147568484,
    "size": 72,
    "status": "open"
@@ -9442,7 +9440,7 @@
    "status": "open"
   },
   {
-   "name": "func_80016E20",
+   "name": "alSaveInit",
    "vram": 2147577376,
    "size": 28,
    "status": "open"
@@ -9688,7 +9686,7 @@
    "status": "open"
   },
   {
-   "name": "func_80018DF0",
+   "name": "spReadStatus",
    "vram": 2147585520,
    "size": 16,
    "status": "open"
@@ -10162,7 +10160,7 @@
    "status": "open"
   },
   {
-   "name": "func_8001F100",
+   "name": "clearIntMaskBits",
    "vram": 2147610880,
    "size": 72,
    "status": "open"
@@ -10204,7 +10202,7 @@
    "status": "open"
   },
   {
-   "name": "func_8001F580",
+   "name": "piMutexRelease",
    "vram": 2147612032,
    "size": 40,
    "status": "open"
@@ -10480,7 +10478,7 @@
    "status": "open"
   },
   {
-   "name": "func_800C5250",
+   "name": "phaseCycle",
    "vram": 2148291152,
    "size": 72,
    "status": "open"
@@ -10510,7 +10508,7 @@
    "status": "open"
   },
   {
-   "name": "func_800C533C",
+   "name": "sceneSlotCountdownReverse",
    "vram": 2148291388,
    "size": 72,
    "status": "open"
@@ -10528,7 +10526,7 @@
    "status": "open"
   },
   {
-   "name": "func_800C53AC",
+   "name": "phaseCycleAlt",
    "vram": 2148291500,
    "size": 72,
    "status": "open"
@@ -11266,7 +11264,7 @@
    "status": "open"
   },
   {
-   "name": "func_800CFFD0",
+   "name": "saveRecordFindUsed",
    "vram": 2148335568,
    "size": 72,
    "status": "open"
@@ -13164,7 +13162,7 @@
    "kind": "func"
   },
   {
-   "name": "_timeToSamplesNoRound",
+   "name": "timeToSamplesNoRound",
    "address": 2147568484,
    "size": 72,
    "kind": "func"
@@ -13299,6 +13297,12 @@
    "name": "_getVol",
    "address": 2147577236,
    "size": 132,
+   "kind": "func"
+  },
+  {
+   "name": "alSaveInit",
+   "address": 2147577376,
+   "size": 28,
    "kind": "func"
   },
   {
@@ -13503,6 +13507,12 @@
    "name": "osSpTaskYielded",
    "address": 2147585440,
    "size": 76,
+   "kind": "func"
+  },
+  {
+   "name": "spReadStatus",
+   "address": 2147585520,
+   "size": 16,
    "kind": "func"
   },
   {
@@ -13962,6 +13972,12 @@
    "kind": "func"
   },
   {
+   "name": "clearIntMaskBits",
+   "address": 2147610880,
+   "size": 72,
+   "kind": "func"
+  },
+  {
    "name": "osYieldThread",
    "address": 2147611024,
    "size": 72,
@@ -13989,6 +14005,12 @@
    "name": "piMutexAcquire",
    "address": 2147611924,
    "size": 108,
+   "kind": "func"
+  },
+  {
+   "name": "piMutexRelease",
+   "address": 2147612032,
+   "size": 40,
    "kind": "func"
   },
   {
@@ -14142,6 +14164,12 @@
    "kind": "data"
   },
   {
+   "name": "phaseState",
+   "address": 2147623088,
+   "size": 4,
+   "kind": "data"
+  },
+  {
    "name": "sndMasterLevel",
    "address": 2147628028,
    "size": 4,
@@ -14193,6 +14221,12 @@
    "name": "voiceRecords",
    "address": 2147649808,
    "size": 2,
+   "kind": "data"
+  },
+  {
+   "name": "gIntMask",
+   "address": 2147650160,
+   "size": 4,
    "kind": "data"
   },
   {
@@ -14652,9 +14686,27 @@
    "kind": "func"
   },
   {
+   "name": "phaseCycle",
+   "address": 2148291152,
+   "size": 72,
+   "kind": "func"
+  },
+  {
    "name": "advanceSlotMark",
    "address": 2148291224,
    "size": 104,
+   "kind": "func"
+  },
+  {
+   "name": "sceneSlotCountdownReverse",
+   "address": 2148291388,
+   "size": 72,
+   "kind": "func"
+  },
+  {
+   "name": "phaseCycleAlt",
+   "address": 2148291500,
+   "size": 72,
    "kind": "func"
   },
   {
@@ -14919,6 +14971,12 @@
    "name": "controllerPakMenuInit",
    "address": 2148334036,
    "size": 316,
+   "kind": "func"
+  },
+  {
+   "name": "saveRecordFindUsed",
+   "address": 2148335568,
+   "size": 72,
    "kind": "func"
   },
   {
@@ -16450,6 +16508,11 @@
    "source": "match"
   },
   {
+   "address": 2147623088,
+   "type": "s32",
+   "source": "match"
+  },
+  {
    "address": 2147628028,
    "type": "f32",
    "source": "match"
@@ -16492,6 +16555,11 @@
   {
    "address": 2147649808,
    "type": "s16",
+   "source": "match"
+  },
+  {
+   "address": 2147650160,
+   "type": "s32",
    "source": "match"
   },
   {
@@ -17416,7 +17484,7 @@
   },
   {
    "address": 2148423360,
-   "type": "char[]",
+   "type": "u8[]",
    "source": "match"
   },
   {

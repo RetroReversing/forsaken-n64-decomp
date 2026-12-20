@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 
 s32 osPiRawReadIo(s32, M2C_UNK);                    /* extern */
 M2C_UNK piMutexAcquire();                            /* extern */
-M2C_UNK func_8001F580();                            /* extern */
+M2C_UNK piMutexRelease();                            /* extern */
 
-s32 piReadWord(s32 arg0, M2C_UNK arg1) {
-    s32 temp_s0;
+/* Reads one word from a PI device address while holding the PI mutex. */ s32 piReadWord(s32 devAddr, M2C_UNK data) {
+    s32 value;
 
     piMutexAcquire();
-    temp_s0 = osPiRawReadIo(arg0, arg1);
-    func_8001F580();
-    return temp_s0;
+    value = osPiRawReadIo(devAddr, data);
+    piMutexRelease();
+    return value;
 }

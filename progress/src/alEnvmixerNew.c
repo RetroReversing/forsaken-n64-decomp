@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80016E20();
+s32 alSaveInit();
 s32 alHeapDBAlloc();
 extern s32 alEnvmixerPull;
 extern s32 alEnvmixerParam;
@@ -20,7 +20,7 @@ extern s32 alEnvmixerParam;
 /* Initialises an envmixer object: sets up its base, allocates its buffer from
  * the heap and resets the mixing state to defaults. */
 void alEnvmixerNew(AlEnvmixer *envmixer, s32 heap) {
-    func_80016E20(envmixer, &alEnvmixerPull, &alEnvmixerParam, 4);
+    alSaveInit(envmixer, &alEnvmixerPull, &alEnvmixerParam, 4);
     envmixer->buffer = alHeapDBAlloc(0, 0, heap, 1, 0x50);
     envmixer->unk38 = 1;
     envmixer->unk48 = 0;

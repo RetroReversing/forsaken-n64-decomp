@@ -15,13 +15,13 @@
 /* identical to alLoadNew in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alLoadNew in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alLoadNew in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-s32 func_80016E20(void *a0, void *fn2, void *fn3, s32 n4);
+s32 alSaveInit(void *a0, void *fn2, void *fn3, s32 n4);
 s32 alHeapDBAlloc(s32, s32, s32, s32, s32);
 extern void *alAdpcmPull;
 extern void *alLoadParam;
 
 /* Initialises an audio load object: sets up its parameter block through the callback, allocates two 0x20-byte DB entries from the heap, and clears the load's state fields. */ void alLoadNew(void *load, s32 (*arg1)(void *), s32 heap) {
-    func_80016E20(load, &alAdpcmPull, &alLoadParam, 0);
+    alSaveInit(load, &alAdpcmPull, &alLoadParam, 0);
     *(s32 *)((s8 *)load + 0x14) = alHeapDBAlloc(0, 0, heap, 1, 0x20);
     *(s32 *)((s8 *)load + 0x18) = alHeapDBAlloc(0, 0, heap, 1, 0x20);
     *(s32 *)((s8 *)load + 0x30) = arg1((s8 *)load + 0x34);

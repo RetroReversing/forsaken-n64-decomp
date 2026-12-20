@@ -29,6 +29,6 @@ typedef s32 M2C_UNK32;
 extern f64 gMicrosecondsPerSecond;
 extern f64 gTimeRoundingBias;
 
-s32 _timeToSamples(void *arg0, s32 arg1) {
-    return (s32) (f32) (((f64) ((f32) arg1 * (f32) M2C_FIELD(arg0, s32 *, 0x44)) / gMicrosecondsPerSecond) + gTimeRoundingBias) & ~0xF;
+/* Converts a time in microseconds to a sample count at the synth's rate (field 0x44), rounded and aligned down to a multiple of 16 samples. */ s32 _timeToSamples(void *synth, s32 time) {
+    return (s32) (f32) (((f64) ((f32) time * (f32) M2C_FIELD(synth, s32 *, 0x44)) / gMicrosecondsPerSecond) + gTimeRoundingBias) & ~0xF;
 }

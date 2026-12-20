@@ -29,12 +29,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80016E20();
+s32 alSaveInit();
 extern s32 alAuxBusPull;
 extern s32 func_800160BC;
 
 /* Initialises an aux sound bus and stores its id and output id. */ void alAuxBusNew(void *bus, s32 id, s32 outId) {
-    func_80016E20(bus, &alAuxBusPull, &func_800160BC, 6);
+    alSaveInit(bus, &alAuxBusPull, &func_800160BC, 6);
     M2C_FIELD(bus, s32 *, 0x14) = 0;
     M2C_FIELD(bus, s32 *, 0x18) = outId;
     M2C_FIELD(bus, s32 *, 0x1C) = id;

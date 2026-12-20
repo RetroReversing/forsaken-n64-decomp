@@ -11,7 +11,7 @@ extern s32 gPhaseFlags;
 extern s8 D_800220A4;
 extern u8 D_800220AB;
 extern s8 D_800220AC;
-extern s32 D_800220B0;
+extern s32 phaseState;
 extern s8 D_8004013C;
 extern char D_800DBAA0[];
 extern char gCrashFramebuffer[];
@@ -32,18 +32,18 @@ void func_800C4780(void) {
         u8 cnt = D_800220AB;
         temp_a0 = cnt & 0xFF;
         if (temp_a0 == 4) {
-            if (D_800220B0 == 7) {
+            if (phaseState == 7) {
                 gPhaseFlags = temp_a1 | 0x10000;
                 gPhaseIndex = 0x1D;
-                D_800220B0 = 0;
+                phaseState = 0;
                 func_800CA024();
-                if (D_800220B0 == 0) {
+                if (phaseState == 0) {
                     func_800CA98C(gCrashFramebuffer);
                 }
                 goto tail;
             }
             gPhaseFlags = temp_a1 | 0x10000;
-            D_800220B0 = 3;
+            phaseState = 3;
         } else {
             D_800220AB += 1;
             {
@@ -54,7 +54,7 @@ void func_800C4780(void) {
     } else {
         func_800CA024();
     }
-    if (D_800220B0 == 0) {
+    if (phaseState == 0) {
         func_800CA98C(gCrashFramebuffer);
     }
 tail:

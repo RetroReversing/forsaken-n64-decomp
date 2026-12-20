@@ -24,7 +24,7 @@ extern s16 gPhaseArg;
 extern s16 gPhaseIndex;
 extern s16 D_8002209A;
 extern u8 D_800220A8;
-extern u32 D_800220B0;
+extern u32 phaseState;
 extern s32 D_800220C8;
 extern u8 D_800220CC[];
 extern M2C_UNK D_800220D4;
@@ -82,9 +82,9 @@ s32 func_80002064(void) {
     u8 temp_a2;
     u8 var_s2;
 
-    var_v0 = (u32) D_800220B0 < 7U;
+    var_v0 = (u32) phaseState < 7U;
     if (var_v0 != 0) {
-        switch (D_800220B0) {
+        switch (phaseState) {
         case 1:
             gPhase = 9;
             gPhaseArg = 8;
@@ -113,7 +113,7 @@ block_4:
             D_8002209A = 0xA;
             sndStopAndResetLevel();
             sndPostRequest(2, 0x100);
-            D_800220B0 = 4;
+            phaseState = 4;
             return 1;
         case 4:
             gPhase = 7;
@@ -122,7 +122,7 @@ block_4:
             D_8004010E = 0;
             gPhaseIndex = 0x19;
             D_8002209A = 0xA;
-            D_800220B0 = 5;
+            phaseState = 5;
             return 1;
         case 5:
             gPhase = 7;
@@ -131,7 +131,7 @@ block_4:
             D_8004010E = 0;
             gPhaseIndex = 0x1D;
             D_8002209A = 0xA;
-            D_800220B0 = 6;
+            phaseState = 6;
             return 1;
         case 6:
             gPhase = 7;
