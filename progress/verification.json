@@ -38250,6 +38250,102 @@
    "vram": 2148300688,
    "unit": "local_source_382252089836",
    "mode": "rom"
+  },
+  "func_8000AD90": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "7c670b224acfa960df902c866febb679806cb3fb"
+   },
+   "symbols_sha256": "a10f224d872ecaaf5b8569e760d36bad0dad84c1c99224a00a54f9207f4412dd",
+   "recorded_at": 1797887997.396307,
+   "attempt_id": 382252099902,
+   "source_sha256": "2ead0dc6725f576879cf402032e28addf0e90749bda4992807a6172bd3d59137",
+   "header_sha256": "ef50537ec77316eb192f158f3d32bf754164d7075a43c62f8fe0b366d851fff3",
+   "context_version": 259,
+   "compiler": {
+    "toolchain": "sn-n64-272-0006",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mhard-float"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-272-0006",
+    "registry_sha256": "512c2c5d983b75afa69fa0a535bf279b937474828af0baa3c97aab695eeb0539",
+    "install_sha256": "0ab5a4aa859c6f14d7e0f32f49d8a61121298707bd4983b7feaca83576bee247",
+    "executables": {
+     "cc1n64.exe": "b214ac010442ce04d00f6b7dd854a8f057b71a8d1c4348b8a65b0c5b9903b1c6"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-272-0006",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mhard-float"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "7c670b224acfa960df902c866febb679806cb3fb",
+     "game_code": "NFOE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/mcp-gateway/decomp-mcp-gateway",
+     "sn64",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cc1n64.exe",
+     "--cxx",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cc1pln64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mhard-float"
+    ],
+    "language": "c",
+    "context_unit": "local_source_382252089425",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "ef50537ec77316eb192f158f3d32bf754164d7075a43c62f8fe0b366d851fff3"
+   },
+   "target_sha256": "0ce217d55311d5314a89de31d48258e5d4e258b69d17906c7c906e5ff7ffdd11",
+   "relocations_sha256": "aaee3189821d1bc9dcdd71aade71a6dfcd5393326d8e3074f0a9ada7675edd69",
+   "vram": 2147528080,
+   "unit": "local_source_382252089425",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -38769,7 +38865,8 @@
   "be102a119138ab38d7b83e4f45c9241df91b486338fe333c631dc21dc7366f3a": "typedef struct { s32 a; s32 b; s32 c; } SlotEntry;\nextern f32 gSceneTimerSeconds;\nextern u16 gSlotCountdown;\nextern u16 slotFrameCount;\nextern u8 slotStates[];\nextern SlotEntry slotTable[];\n\nvoid func_800C5070(void) {\n    f32 t = gSceneTimerSeconds;\n\n    if (t <= 100.0f) {\n        gSlotCountdown++;\n        slotFrameCount++;\n        slotStates[slotTable[(s16)slotFrameCount].a] = 2;\n        slotStates[slotTable[(s16)slotFrameCount].b] = 2;\n    } else if (t <= 150.0f) {\n        slotFrameCount++;\n        slotStates[slotTable[(s16)slotFrameCount].a] = 2;\n    } else {\n        gSlotCountdown--;\n        slotFrameCount++;\n    }\n}\n",
   "9bc518e7ccdbbb0d556f55a679d26229beba616bf520a60c9c3246deab7b391f": "typedef struct SaveRecord {\n    s32 size;           /* 0x00 */\n    s32 code;           /* 0x04 */\n    u16 tag;            /* 0x08 */\n    u8 ext;             /* 0x0A */\n    u8 pad0B[0x15];     /* 0x0B */\n    char name[0x15];    /* 0x20 */\n    s8 index;           /* 0x35 */\n    u8 status;          /* 0x36 */\n    u8 match;           /* 0x37 */\n} SaveRecord;\n\nextern SaveRecord gSaveRecords[16];\nextern u8 gSaveFileTagStr[4];\nextern s32 gPakRequestBuf;\nextern s32 gStorageFreeSpace;\nextern s32 D_800E5A40;\nextern s32 gSaveFileSizeTotal;\nextern s32 gMatchingSaveFileCount;\nextern char D_800B8A84[];\n\ns32 pfsRequest(s32, void *, s32, void *, s32, s32, s32, s32, s32);\nu8 func_800C55F8(SaveRecord *, char *);\ns32 sprintf(char *, const char *, ...);\nvoid debugPrintf(const char *, ...);\ns32 textCodeToAscii(s32);\n\ns32 func_800C56B8(void) {\n    s32 i;\n    s32 j;\n    s32 ret;\n\n    D_800E5A40 = 0;\n    gSaveFileSizeTotal = 0;\n    for (i = 0; i < 16; i++) {\n        ret = pfsRequest(0x12, &gPakRequestBuf, i, &gSaveRecords[i], 0, 0, 0, 0, 0);\n        if (ret == 0) {\n            if (func_800C55F8(&gSaveRecords[i], gSaveRecords[i].name)) {\n                sprintf(gSaveRecords[i].name, \"OTHER-GAME\");\n            }\n            gSaveFileSizeTotal += gSaveRecords[i].size;\n            gSaveRecords[i].index = i;\n            D_800E5A40++;\n        } else if (ret == 5) {\n            sprintf(gSaveRecords[i].name, \"EMPTY\");\n        } else {\n            return ret;\n        }\n        gSaveRecords[i].status = ret;\n        debugPrintf(D_800B8A84, gSaveRecords[i].name);\n        gSaveRecords[i].match = 0;\n    }\n    ret = pfsRequest(0x13, &gPakRequestBuf, (s32)&gStorageFreeSpace, NULL, 0, 0, 0, 0, 0);\n    if (ret != 0) {\n        return ret;\n    }\n    gMatchingSaveFileCount = 0;\n    for (i = 0; i < 16; i++) {\n        if (gSaveRecords[i].status != 5 && gSaveRecords[i].code == 0x4E464F45 && gSaveRecords[i].tag == 0x3531) {\n            gMatchingSaveFileCount++;\n            gSaveRecords[i].match = 1;\n        }\n    }\n    gSaveFileTagStr[0] = 'A';\n    gSaveFileTagStr[1] = gSaveFileTagStr[2] = gSaveFileTagStr[3] = 0;\n    for (gSaveFileTagStr[0] = 'A'; gSaveFileTagStr[0] < 0x5B; gSaveFileTagStr[0]++) {\n        for (j = 0; j < 16; j++) {\n            if (gSaveRecords[j].status != 5 && gSaveRecords[j].code == 0x4E464F45 && gSaveRecords[j].tag == 0x3531\n                && (u8)textCodeToAscii(gSaveRecords[j].ext) == gSaveFileTagStr[0]) {\n                break;\n            }\n        }\n        if (j == 16) {\n            break;\n        }\n    }\n    return 0;\n}\n",
   "cc8f9f250eb71a397ea64541f8dfa9b7e80877393d0dc47d7f6bea223dc98f9f": "typedef struct { u8 height; u8 width[1]; } Font_;\ns32 drawFontChar(Font_ *, s16, s16, u8, u8, u8, u8, u8);\nextern u16 gSceneStateFlags;\nextern s16 gFadeAlpha;\n\nvoid func_800C8418(Font_ *font, u8 *text, s16 x, s32 y, u8 r, u8 g, u8 b, s32 alpha) {\n    s16 startX = x;\n    u8 a;\n\n    if ((u8)alpha <= gFadeAlpha) {\n        a = 0;\n    } else {\n        a = alpha - gFadeAlpha;\n    }\n    if (gSceneStateFlags & 8) {\n        if (a != 0) {\n            a = (u32)(a * 0.6666667f);\n        }\n    }\n    while (*text != 0) {\n        if (gSceneStateFlags & 8) {\n            drawFontChar(font, x - gFadeAlpha / 30, y, *text - 0x20, r, g, b, a);\n            x += drawFontChar(font, x + gFadeAlpha / 30, y, *text - 0x20, r, g, b, a);\n        } else {\n            x += drawFontChar(font, x, y, *text - 0x20, r, g, b, a);\n        }\n        text++;\n        if (*text == '\\n') {\n            text++;\n            x = startX;\n            y += font->height;\n        }\n    }\n}\n",
-  "b4d9a56d56693321dca2af4ade8b85627c080732fd8537eb5ab9a00198578f3b": "typedef struct { u32 w0; u32 w1; } Gfx_;\nextern s16 gMatrixBufferIndex;\nextern u8 D_800E5AD0[];\nextern Gfx_ gRdpStaticCmdBuf[][20];\nextern void *D_800E6110;\nextern Gfx_ *gRdpListState;\nextern u8 gFullscreenBuffer[];\nextern Gfx_ gMainDisplayListBuf[][9047];\nextern void *gCurrentFrameBufferPtr;\nextern Gfx_ *gDisplayListWritePtr;\nextern s16 gFullscreenStripCursor;\nextern u8 D_8011C29A;\nextern Gfx_ gRdpMainCmdBuf[][20486];\nextern Gfx_ *gDrawListWritePtr;\nextern s32 gDrawQueueCount;\nextern s32 D_80176308;\n\nvoid func_800C7790(void) {\n    gFullscreenStripCursor = 0;\n    D_8011C29A = 0;\n    gDrawQueueCount = 0;\n    D_80176308 = 0;\n    gDisplayListWritePtr = gMainDisplayListBuf[gMatrixBufferIndex];\n    gCurrentFrameBufferPtr = &gFullscreenBuffer[gMatrixBufferIndex * 0x9600];\n    gRdpListState = gRdpStaticCmdBuf[gMatrixBufferIndex];\n    D_800E6110 = &D_800E5AD0[gMatrixBufferIndex * 0x280];\n    gDrawListWritePtr = gRdpMainCmdBuf[gMatrixBufferIndex];\n    { Gfx_ *g = gDisplayListWritePtr++; g->w0 = 0xE7000000; g->w1 = 0; }\n    { Gfx_ *g = gDisplayListWritePtr++; g->w0 = 0xBA000C02; g->w1 = 0x2000; }\n    { Gfx_ *g = gDisplayListWritePtr++; g->w0 = 0xBA000E02; g->w1 = 0; }\n    { Gfx_ *g = gDisplayListWritePtr++; g->w0 = 0xFC119623; g->w1 = 0xFF2FFFFF; }\n    { Gfx_ *g = gDisplayListWritePtr++; g->w0 = 0xBB000001; g->w1 = 0x80008000; }\n    { Gfx_ *g = gDisplayListWritePtr++; g->w0 = 0xB900031D; g->w1 = 0x504A50; }\n    { Gfx_ *g = gDisplayListWritePtr++; g->w0 = 0xB6000000; g->w1 = 0x3000; }\n    { Gfx_ *g = gRdpListState++; g->w0 = 0xE7000000; g->w1 = 0; }\n    { Gfx_ *g = gRdpListState++; g->w0 = 0xFCFFFFFF; g->w1 = 0xFFFE793C; }\n    { Gfx_ *g = gRdpListState++; g->w0 = 0xBB000000; g->w1 = 0x80008000; }\n    { Gfx_ *g = gRdpListState++; g->w0 = 0xB900031D; g->w1 = 0x504A50; }\n    { Gfx_ *g = gRdpListState++; g->w0 = 0xB6000000; g->w1 = 0x3000; }\n    { Gfx_ *g = gDrawListWritePtr++; g->w0 = 0xBA001301; g->w1 = 0; }\n    { Gfx_ *g = gDrawListWritePtr++; g->w0 = 0xBB000001; g->w1 = 0x80008000; }\n    { Gfx_ *g = gDrawListWritePtr++; g->w0 = 0xB900031D; g->w1 = 0x504A50; }\n    { Gfx_ *g = gDrawListWritePtr++; g->w0 = 0xFC119623; g->w1 = 0xFF2FFFFF; }\n}\n"
+  "b4d9a56d56693321dca2af4ade8b85627c080732fd8537eb5ab9a00198578f3b": "typedef struct { u32 w0; u32 w1; } Gfx_;\nextern s16 gMatrixBufferIndex;\nextern u8 D_800E5AD0[];\nextern Gfx_ gRdpStaticCmdBuf[][20];\nextern void *D_800E6110;\nextern Gfx_ *gRdpListState;\nextern u8 gFullscreenBuffer[];\nextern Gfx_ gMainDisplayListBuf[][9047];\nextern void *gCurrentFrameBufferPtr;\nextern Gfx_ *gDisplayListWritePtr;\nextern s16 gFullscreenStripCursor;\nextern u8 D_8011C29A;\nextern Gfx_ gRdpMainCmdBuf[][20486];\nextern Gfx_ *gDrawListWritePtr;\nextern s32 gDrawQueueCount;\nextern s32 D_80176308;\n\nvoid func_800C7790(void) {\n    gFullscreenStripCursor = 0;\n    D_8011C29A = 0;\n    gDrawQueueCount = 0;\n    D_80176308 = 0;\n    gDisplayListWritePtr = gMainDisplayListBuf[gMatrixBufferIndex];\n    gCurrentFrameBufferPtr = &gFullscreenBuffer[gMatrixBufferIndex * 0x9600];\n    gRdpListState = gRdpStaticCmdBuf[gMatrixBufferIndex];\n    D_800E6110 = &D_800E5AD0[gMatrixBufferIndex * 0x280];\n    gDrawListWritePtr = gRdpMainCmdBuf[gMatrixBufferIndex];\n    { Gfx_ *g = gDisplayListWritePtr++; g->w0 = 0xE7000000; g->w1 = 0; }\n    { Gfx_ *g = gDisplayListWritePtr++; g->w0 = 0xBA000C02; g->w1 = 0x2000; }\n    { Gfx_ *g = gDisplayListWritePtr++; g->w0 = 0xBA000E02; g->w1 = 0; }\n    { Gfx_ *g = gDisplayListWritePtr++; g->w0 = 0xFC119623; g->w1 = 0xFF2FFFFF; }\n    { Gfx_ *g = gDisplayListWritePtr++; g->w0 = 0xBB000001; g->w1 = 0x80008000; }\n    { Gfx_ *g = gDisplayListWritePtr++; g->w0 = 0xB900031D; g->w1 = 0x504A50; }\n    { Gfx_ *g = gDisplayListWritePtr++; g->w0 = 0xB6000000; g->w1 = 0x3000; }\n    { Gfx_ *g = gRdpListState++; g->w0 = 0xE7000000; g->w1 = 0; }\n    { Gfx_ *g = gRdpListState++; g->w0 = 0xFCFFFFFF; g->w1 = 0xFFFE793C; }\n    { Gfx_ *g = gRdpListState++; g->w0 = 0xBB000000; g->w1 = 0x80008000; }\n    { Gfx_ *g = gRdpListState++; g->w0 = 0xB900031D; g->w1 = 0x504A50; }\n    { Gfx_ *g = gRdpListState++; g->w0 = 0xB6000000; g->w1 = 0x3000; }\n    { Gfx_ *g = gDrawListWritePtr++; g->w0 = 0xBA001301; g->w1 = 0; }\n    { Gfx_ *g = gDrawListWritePtr++; g->w0 = 0xBB000001; g->w1 = 0x80008000; }\n    { Gfx_ *g = gDrawListWritePtr++; g->w0 = 0xB900031D; g->w1 = 0x504A50; }\n    { Gfx_ *g = gDrawListWritePtr++; g->w0 = 0xFC119623; g->w1 = 0xFF2FFFFF; }\n}\n",
+  "2ead0dc6725f576879cf402032e28addf0e90749bda4992807a6172bd3d59137": "typedef struct {\n    f32 *out;\n    s64 time;\n} Rec;\n\nextern u32 D_80023830;\nextern Rec D_8008C250[];\ns64 osGetTime(void);\n\nvoid func_8000AD90(f32 *out, s32 mode) {\n    s16 i;\n    f32 now;\n    f32 start;\n    f32 diff;\n\n    for (i = 0; (u32) i < D_80023830; i++) {\n        if (D_8008C250[i].out == out) {\n            if (D_8008C250[i].time == -1) {\n                return;\n            }\n            now = (u64) osGetTime();\n            start = (u64) D_8008C250[i].time;\n            D_8008C250[i].time = -1;\n            diff = now - start;\n            switch (mode) {\n            case 0:\n                *D_8008C250[i].out = diff * 1.2787724e-06f;\n                break;\n            case 1:\n                *D_8008C250[i].out = diff;\n                break;\n            case 2:\n                *D_8008C250[i].out = (((u64) diff * 64) / 3000);\n                break;\n            case 3:\n                *D_8008C250[i].out = (((u64) diff * 64) / 3);\n                break;\n            }\n        }\n    }\n}\n"
  },
  "headers": {
   "cf2bb7e9a177b70e11bb7a64aa872d3a35df3372b69c60d17d346f8a4fa4410f": "/* context.h for Forsaken: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n\n/* Audio envelope mixer object (alEnvmixer). Fields after 0x14 are named only by\n * their offsets so far; the base object at 0x00-0x13 is set up by its constructor. */\ntypedef struct AlEnvmixer {\n    u8 base[0x14];\n    s32 buffer;      /* 0x14: heap block from alHeapDBAlloc */\n    s16 unk18;\n    s16 unk1A;\n    s16 unk1C;\n    s16 unk1E;\n    s16 unk20;\n    s16 unk22;\n    s16 unk24;\n    s16 unk26;\n    s16 unk28;\n    s16 unk2A;\n    s16 unk2C;\n    s16 unk2E;\n    s32 unk30;\n    s32 unk34;\n    s32 unk38;\n    s32 unk3C;\n    s32 unk40;\n    s32 unk44;\n    s32 unk48;\n} AlEnvmixer;\n",

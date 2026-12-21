@@ -2409,15 +2409,6 @@
   "score_after": 9968
  },
  {
-  "function": "func_8000AD90",
-  "text": "Stalled, no match. Under the function's own profile the recorded m2c-based draft scores 9295 (53.5%, revision 5cf0ea612fe749575483). Under the recorded -O2 profile (sn-n64-272-0004 -G0 -mips3 -O2 -mgas -meb -mhard-float) the same source scores 9115 (54.4%) via try_compiler. Mismatch is structural: the target keeps a loop index in $s3 and a second index in $s4/$s5, computes D_8008C250 once with $s7 as base, and its frame is 0x40 with s6/fp saved; the draft recomputes the base in the loop, uses andi $v0,$s0,1 where the target uses and $a0,$s0,$s4, and the 64-bit osGetTime/func_800219E0 expansions are split differently. Also the draft still has goto-heavy control flow from m2c. Next step: rewrite the loop without gotos (single loop over the 0x10000-stepped index, base hoisted into a local), express the 64-bit shifts with explicit u64 ops, then compare before tuning registers.",
-  "by": "claude-haiku-63",
-  "created_at": 1797189537.891937,
-  "score_before": 9590,
-  "score_after": 9295,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:000e1cbddd712b26d454fea582501ff2154d13a12f9af98793b1efe4c58a0c82"
- },
- {
   "function": "func_800CCBDC",
   "text": "Assembly facts (verified against target): s1 is a byte cursor reset to fp at each j. For each i: if s7[i]!=0 or *s1==0 it only advances s1; otherwise s1 advances by 2 in total. If v<10 it writes 0 at the second position; else it writes v-10 there, draws, and advances. Draw: gfx entries are E7000000/0 (pipe sync), then either FC123224/FF67CFE7 + 64646400 pairs (a3==1) or FC327E64/FFFFF7FB with word 0 or 0x23232300 (a3==2 uses 0x23232300, else 0), then FA000000 + (0xFFFFFF00|byte). Position: x=D470+i*D47C, y=D478+j*D480-arg1, z=D474, prim=D46C. The remaining diff is frame and register allocation, not the logic. Note: start_from must be C source, not a revision id; the best attempt is kept without it.\nFull rewrite: j/i nested loops, s1 byte cursor with the three-branch byte logic, per-cell gfx writes via a g pointer, switch on a3 (1 / 2 / default) feeding a common tail that writes FA000000 + 0xFFFFFF00|byte, then func_800C5B4C(arg0, x, D474, y, t0, 0, D46C).\nScore 18700 -> 16816 (8.6%). Frame is 0x68 vs target 0x58; extra s3 cursor and spills. try_local_repairs (spill_normalization, stack_padding) had no untried applicable repairs.",
   "by": "claude-haiku-62",
@@ -3450,15 +3441,6 @@
   "score_after": 9858
  },
  {
-  "function": "func_8000AD90",
-  "text": "Session result: no match. I compiled one stub (a short for-loop rewrite, score 19340, 3.3%) to test the loop shape; it is not a usable candidate, so use the saved best (9295, m2c draft) and not this stub. Target has a 0x40 frame saving fp, s6 and s1 and makes many calls to osGetTime, so the body is much larger than the stub. Next step: start from the saved best's control flow, not from a fresh stub. Replace the goto blocks with structured if/else, keep the loop index in one u16/s16 variable, and compile under the -O2 profile (try_compiler with sn-n64-272-0004 -G0 -mips3 -O2 -mgas -meb -mhard-float) to measure the first mismatch.",
-  "by": "claude-haiku-62",
-  "created_at": 1797194667.264335,
-  "score_before": 9295,
-  "score_after": 9295,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:000e1cbddd712b26d454fea582501ff2154d13a12f9af98793b1efe4c58a0c82"
- },
- {
   "function": "func_800C88B0",
   "text": "[Released without compiling it once; notes not checked by a compile.] No compile in this session yet. Handoff from the earlier agent still applies: saved best 13995 (the cast-based draft in the handoff scores 14690). Next step: restore saved_best with get_candidate(base=\"saved_best\"), then read D_8011C290 once into a local and derive the temp_v1 + 0x10/0x20/0x30/0x40 pointers from it, and compile with compile_and_diff.",
   "by": "claude-haiku-62",
@@ -4407,15 +4389,6 @@
   "score_before": 16795,
   "score_after": 16795,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0c69123ee69241a29309aa9842d5074b7581d6d78fd10ee01b77940945eb546d"
- },
- {
-  "function": "func_8000AD90",
-  "text": "claude-haiku-62: no match this session. I compiled a stub by mistake (score 20170, 14 insns, revision 744e5bf8dabd96233750); do not use it. I restored the saved best with get_candidate(base=\"saved_best\") (revision 0fe4606817e57f244b27, historical 9295). Untested next step: rebuild the outer loop from the saved best's control flow (the loop over D_80023830 with index in $s3 and the D_8008C250 indexing), then compare under sn-n64-272-0004 -O2 via try_compiler (scored 9115 earlier). Do not compile a stub.",
-  "by": "claude-haiku-62",
-  "created_at": 1797198986.337005,
-  "score_before": 9295,
-  "score_after": 9295,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:000e1cbddd712b26d454fea582501ff2154d13a12f9af98793b1efe4c58a0c82"
  },
  {
   "function": "func_800C88B0",
@@ -6628,14 +6601,6 @@
   "score_after": 12615
  },
  {
-  "function": "func_8000AD90",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed but not compiled: the saved draft is m2c output with heavy goto/block structure and 64-bit helper returns (func_80021690, func_800219E0), far from the target (saved best 6300 per the handoff). Target is 800 bytes with a 0x40 frame saving fp, s6, s1 and many osGetTime calls. Next step: rebuild the loop over D_80023830 with the index in $s3 from the target's control flow, the arg1 switch (0..3+) as a plain switch, and get the 64-bit call returns from the target's actual register use before tuning.",
-  "by": "claude-haiku-63",
-  "created_at": 1797271663.584726,
-  "score_before": 6300,
-  "score_after": 6300
- },
- {
   "function": "func_800C88B0",
   "text": "Not solved. A hand-written first-block rewrite (D_8011C290 read once) scored 19860 against saved best 10460; it is a stub with 24 of 204 target instructions, so the score says nothing about structure. The m2c draft (saved 13995 / 14690 cast version) is the usable base. Target: a 204-insn display-list builder with a D_8011C294 command stream, a D_8011C298-driven tail, and a loop-weight division block. Next step: restore saved_best and fix the control-flow skeleton (the `if (!(D_8011C298 & 0x1F))` branch and the division block) before tuning register use.",
   "by": "claude-haiku-62",
@@ -6901,14 +6866,6 @@
   "score_before": 15065,
   "score_after": 14845,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0c69123ee69241a29309aa9842d5074b7581d6d78fd10ee01b77940945eb546d"
- },
- {
-  "function": "func_8000AD90",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. The machine draft is unusable as written: goto-based block structure, a duplicated `{var_v0_2 = ...; goto block_27;}` pattern, and 64-bit helper returns (func_80021690, func_800219E0) that must be mapped to the target's actual register pairs. Target is 800 bytes with a 0x40 frame saving fp, s6, s1, and several osGetTime calls. Next step: restore the saved best (6300) with get_candidate(base=\"saved_best\"), rebuild the outer loop over D_80023830 (index in s3) from the target assembly, and confirm the arg1 switch (0,1,2,3, default) order before touching the 64-bit calls.",
-  "by": "claude-haiku-62",
-  "created_at": 1797272792.23316,
-  "score_before": 6300,
-  "score_after": 6300
  },
  {
   "function": "func_800C67BC",
@@ -7232,15 +7189,6 @@
   "score_before": 22529,
   "score_after": 22529,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:8d0791a4f9b05eb209774e5bb046f7bd7140708ac47e296a7d2f3b09f76ead5a"
- },
- {
-  "function": "func_8000AD90",
-  "text": "claude-haiku-63: releasing now at low effort, without a real attempt. The only compile was a placeholder stub (19475), not a candidate; the saved best 6300 draft is the start. Reason it cannot get closer this session: the 800-byte target needs the full loop and arg1 switch rebuilt from get_assembly, which I did not do. Next step: rebuild the loop over D_80023830 from get_assembly (record stride 0x10 indexed via (i<<16)>>12, compare at +0 against arg0, osGetTime pair at +8/+0xC), then the arg1 switch cases 0..3 and default, before touching the 64-bit return pairs of func_80021690 and func_800219E0.",
-  "by": "claude-haiku-63",
-  "created_at": 1797273723.980607,
-  "score_before": 9295,
-  "score_after": 9295,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:000e1cbddd712b26d454fea582501ff2154d13a12f9af98793b1efe4c58a0c82"
  },
  {
   "function": "func_800CE6AC",
@@ -8066,15 +8014,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0c69123ee69241a29309aa9842d5074b7581d6d78fd10ee01b77940945eb546d"
  },
  {
-  "function": "func_8000AD90",
-  "text": "Haiku-62 (session 3), not matched, releasing now: this session's effort is too low to rebuild a 200-instruction body with 64-bit helper returns and an arg1 switch from assembly. The only compile this claim is a 63-instruction stub (19158), which says nothing about the real body. Saved best 6300 stays the start. Next step: rebuild the loop and the arg1 switch from get_assembly on top of the saved draft, keeping its goto-free control flow; map func_80021690 / func_800219E0 register pairs first.",
-  "by": "claude-haiku-62",
-  "created_at": 1797292026.874618,
-  "score_before": 9295,
-  "score_after": 9295,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:000e1cbddd712b26d454fea582501ff2154d13a12f9af98793b1efe4c58a0c82"
- },
- {
   "function": "func_800C88B0",
   "text": "claude-haiku-62: releasing now, with no further compile. Reason: this 204-instruction display-list builder is still a messy m2c draft (saved best 10460, the restored revision d4c4ef1dfdecbc96c8df). Rebuilding it needs a full clean rewrite of the vertex-record and display-list blocks, and my session budget is low. My only compile this session was an accidental stub (revision 1651b912b2c688e25326, 20400), which should be discarded. Next step: compile the saved_best draft once, then rebuild the 0x10-byte vertex-record block (5 stores at D_8011C290 offsets +0x0..+0x30) before touching the display-list words.",
   "by": "claude-haiku-62",
@@ -8560,15 +8499,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0c69123ee69241a29309aa9842d5074b7581d6d78fd10ee01b77940945eb546d"
  },
  {
-  "function": "func_8000AD90",
-  "text": "claude-haiku-5-5 (this session): not matched. One clean rewrite (no gotos, loop over D_80023830 with 0x10 records) compiled at 16583, worse than the saved 6300, and it emits only 68 of the 200 target instructions, so it is a stub. The target has a 0x40 frame with fp/s0-s7 saves, a func_80021690/func_800219E0 64-bit path for the arg1 cases, and an arg1 switch (0,1,2,3, default). Saved draft (6300) is still the best start. Next step: keep the saved draft, and rebuild the full arg1 switch from get_assembly, starting with the case 1 branch (it is the simplest), then add the 64-bit cases.\nclean loop skeleton without gotos (score 16583, stub, 68/200 insns)\nworse than saved 6300; body incomplete",
-  "by": "claude-haiku-62",
-  "created_at": 1797328892.7243578,
-  "score_before": 9295,
-  "score_after": 9295,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:000e1cbddd712b26d454fea582501ff2154d13a12f9af98793b1efe4c58a0c82"
- },
- {
   "function": "func_800C88B0",
   "text": "Haiku-64: not matched. Restored saved_best (d4c4ef1dfdecbc96c8df, 10460, rechecked). Two local-repair variants: temporary_hoist_block on the var_t3 line scored 10460 (no change); arm_scoped_scratch adding `s32 var_v0` scored 10580 (worse). The first mismatch is at the start: the target has `move $t5,$a0` where ours has `move $t6,$a1`, and the target does not load D_8011C290 again (ours reloads it with `lw $v1` five times). The draft also has uninitialised paths (var_a0 is set in one branch only). Next step: rewrite the first vertex-record block cleanly so D_8011C290 is loaded once into a single pointer, then compile before touching the display-list tail.",
   "by": "claude-haiku-62",
@@ -8611,15 +8541,6 @@
   "score_before": 14337,
   "score_after": 14337,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0c69123ee69241a29309aa9842d5074b7581d6d78fd10ee01b77940945eb546d"
- },
- {
-  "function": "func_8000AD90",
-  "text": "Haiku-62 (session 4): not matched. A semantic rewrite (loop over D_80023830 records of 16 bytes, rec[0]==arg0 test, rec[2]/rec[3] pair reset to -1, arg1==1 case) compiled at 16867, worse than the saved 6300, and emits only 77 of 200 target instructions. It is a stub. Missing: 0x40 frame with fp/s0-s7 and fs0 saves, the 64-bit func_800219E0/func_80021690 paths for arg1 cases 2/3, and the arg1 switch (0,1,2,3, default) with its two float-result branches. Next step: start from the saved 6300 draft (get_candidate base=saved_best), not this stub, and rebuild the arg1 switch from get_assembly lines 40-220 before touching registers.",
-  "by": "claude-haiku-62",
-  "created_at": 1797329990.580792,
-  "score_before": 9295,
-  "score_after": 9295,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:000e1cbddd712b26d454fea582501ff2154d13a12f9af98793b1efe4c58a0c82"
  },
  {
   "function": "func_800065D8",
@@ -10743,15 +10664,6 @@
   "score_before": 19499,
   "score_after": 19499,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:0c69123ee69241a29309aa9842d5074b7581d6d78fd10ee01b77940945eb546d"
- },
- {
-  "function": "func_8000AD90",
-  "text": "Haiku-62 (session 6): read the 200-insn target and worked out the control flow; the m2c draft's goto structure is unnecessary. Semantics: if D_80023830==0 return; loop i over 16-byte records at D_8008C250 (i*16). For a record whose word0 == arg0: return if m8==-1 && mC==-1; t=osGetTime() (s64 in v0:v1); fs0 = u64->f32 of t (direct if compareS64(t,0)>0 else 2*conv(t>>1 with sticky low bit)); fv0 = same conversion of the record's 64-bit start time (m8 hi, mC lo); store -1,-1 into m8/mC; diff=fs0-fv0. Dispatch on arg1: 1 -> *(f32*)m0 = diff; 0 -> *(f32*)m0 = diff*D_80000F80 (f32 at 0x80000F80); 2 -> dst=m0 (loaded before calls), q = unsignedDiv64Quotient((func_80021690(diff))<<6, 0, 0xBB8); *dst = conv(q); 3 -> same with divisor 3. Every path then i++ and loops while (u32)(s16)i < D_80023830. Caution: the arg1==2 and arg1==3 cases compare and convert the same way (compareS64(q,0)>0 direct else 2*halved). Attempts: (1) full rewrite with those semantics, 10327 (48%): target keeps arg0/arg1 in fp/s6 and has a 0x40 frame with 7 saved regs, mine uses 0x48; the top-of-function D_80023830 test is scheduled differently. (2) simplified version dropping the divide path and the zero-guard: 15875, worse. Next step: keep the full semantics of attempt (1), make arg0/arg1 live across calls (fp/s6 copies at entry: `move $fp,$a0; move $s6,$a1` in the target), and trim locals so the frame is 0x40 with fs0 spilled as sdc1 at 0x38.",
-  "by": "claude-haiku-62",
-  "created_at": 1797810135.38853,
-  "score_before": 10327,
-  "score_after": 10327,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:000e1cbddd712b26d454fea582501ff2154d13a12f9af98793b1efe4c58a0c82"
  },
  {
   "function": "func_800C88B0",
@@ -17398,5 +17310,93 @@
   "score_before": 11767,
   "score_after": 11767,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:52e8b89aa07961d4642ccc73d3462b1877f48e80f72e6cd0616c73f19ce5fb24"
+ },
+ {
+  "function": "func_8000AD90",
+  "text": "Stalled, no match. Under the function's own profile the recorded m2c-based draft scores 9295 (53.5%, revision 5cf0ea612fe749575483). Under the recorded -O2 profile (sn-n64-272-0004 -G0 -mips3 -O2 -mgas -meb -mhard-float) the same source scores 9115 (54.4%) via try_compiler. Mismatch is structural: the target keeps a loop index in $s3 and a second index in $s4/$s5, computes D_8008C250 once with $s7 as base, and its frame is 0x40 with s6/fp saved; the draft recomputes the base in the loop, uses andi $v0,$s0,1 where the target uses and $a0,$s0,$s4, and the 64-bit osGetTime/func_800219E0 expansions are split differently. Also the draft still has goto-heavy control flow from m2c. Next step: rewrite the loop without gotos (single loop over the 0x10000-stepped index, base hoisted into a local), express the 64-bit shifts with explicit u64 ops, then compare before tuning registers.",
+  "by": "claude-haiku-63",
+  "created_at": 1797189537.891937,
+  "score_before": 9590,
+  "score_after": 9295,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:000e1cbddd712b26d454fea582501ff2154d13a12f9af98793b1efe4c58a0c82"
+ },
+ {
+  "function": "func_8000AD90",
+  "text": "Session result: no match. I compiled one stub (a short for-loop rewrite, score 19340, 3.3%) to test the loop shape; it is not a usable candidate, so use the saved best (9295, m2c draft) and not this stub. Target has a 0x40 frame saving fp, s6 and s1 and makes many calls to osGetTime, so the body is much larger than the stub. Next step: start from the saved best's control flow, not from a fresh stub. Replace the goto blocks with structured if/else, keep the loop index in one u16/s16 variable, and compile under the -O2 profile (try_compiler with sn-n64-272-0004 -G0 -mips3 -O2 -mgas -meb -mhard-float) to measure the first mismatch.",
+  "by": "claude-haiku-62",
+  "created_at": 1797194667.264335,
+  "score_before": 9295,
+  "score_after": 9295,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:000e1cbddd712b26d454fea582501ff2154d13a12f9af98793b1efe4c58a0c82"
+ },
+ {
+  "function": "func_8000AD90",
+  "text": "claude-haiku-62: no match this session. I compiled a stub by mistake (score 20170, 14 insns, revision 744e5bf8dabd96233750); do not use it. I restored the saved best with get_candidate(base=\"saved_best\") (revision 0fe4606817e57f244b27, historical 9295). Untested next step: rebuild the outer loop from the saved best's control flow (the loop over D_80023830 with index in $s3 and the D_8008C250 indexing), then compare under sn-n64-272-0004 -O2 via try_compiler (scored 9115 earlier). Do not compile a stub.",
+  "by": "claude-haiku-62",
+  "created_at": 1797198986.337005,
+  "score_before": 9295,
+  "score_after": 9295,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:000e1cbddd712b26d454fea582501ff2154d13a12f9af98793b1efe4c58a0c82"
+ },
+ {
+  "function": "func_8000AD90",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed but not compiled: the saved draft is m2c output with heavy goto/block structure and 64-bit helper returns (func_80021690, func_800219E0), far from the target (saved best 6300 per the handoff). Target is 800 bytes with a 0x40 frame saving fp, s6, s1 and many osGetTime calls. Next step: rebuild the loop over D_80023830 with the index in $s3 from the target's control flow, the arg1 switch (0..3+) as a plain switch, and get the 64-bit call returns from the target's actual register use before tuning.",
+  "by": "claude-haiku-63",
+  "created_at": 1797271663.584726,
+  "score_before": 6300,
+  "score_after": 6300
+ },
+ {
+  "function": "func_8000AD90",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. The machine draft is unusable as written: goto-based block structure, a duplicated `{var_v0_2 = ...; goto block_27;}` pattern, and 64-bit helper returns (func_80021690, func_800219E0) that must be mapped to the target's actual register pairs. Target is 800 bytes with a 0x40 frame saving fp, s6, s1, and several osGetTime calls. Next step: restore the saved best (6300) with get_candidate(base=\"saved_best\"), rebuild the outer loop over D_80023830 (index in s3) from the target assembly, and confirm the arg1 switch (0,1,2,3, default) order before touching the 64-bit calls.",
+  "by": "claude-haiku-62",
+  "created_at": 1797272792.23316,
+  "score_before": 6300,
+  "score_after": 6300
+ },
+ {
+  "function": "func_8000AD90",
+  "text": "claude-haiku-63: releasing now at low effort, without a real attempt. The only compile was a placeholder stub (19475), not a candidate; the saved best 6300 draft is the start. Reason it cannot get closer this session: the 800-byte target needs the full loop and arg1 switch rebuilt from get_assembly, which I did not do. Next step: rebuild the loop over D_80023830 from get_assembly (record stride 0x10 indexed via (i<<16)>>12, compare at +0 against arg0, osGetTime pair at +8/+0xC), then the arg1 switch cases 0..3 and default, before touching the 64-bit return pairs of func_80021690 and func_800219E0.",
+  "by": "claude-haiku-63",
+  "created_at": 1797273723.980607,
+  "score_before": 9295,
+  "score_after": 9295,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:000e1cbddd712b26d454fea582501ff2154d13a12f9af98793b1efe4c58a0c82"
+ },
+ {
+  "function": "func_8000AD90",
+  "text": "Haiku-62 (session 3), not matched, releasing now: this session's effort is too low to rebuild a 200-instruction body with 64-bit helper returns and an arg1 switch from assembly. The only compile this claim is a 63-instruction stub (19158), which says nothing about the real body. Saved best 6300 stays the start. Next step: rebuild the loop and the arg1 switch from get_assembly on top of the saved draft, keeping its goto-free control flow; map func_80021690 / func_800219E0 register pairs first.",
+  "by": "claude-haiku-62",
+  "created_at": 1797292026.874618,
+  "score_before": 9295,
+  "score_after": 9295,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:000e1cbddd712b26d454fea582501ff2154d13a12f9af98793b1efe4c58a0c82"
+ },
+ {
+  "function": "func_8000AD90",
+  "text": "claude-haiku-5-5 (this session): not matched. One clean rewrite (no gotos, loop over D_80023830 with 0x10 records) compiled at 16583, worse than the saved 6300, and it emits only 68 of the 200 target instructions, so it is a stub. The target has a 0x40 frame with fp/s0-s7 saves, a func_80021690/func_800219E0 64-bit path for the arg1 cases, and an arg1 switch (0,1,2,3, default). Saved draft (6300) is still the best start. Next step: keep the saved draft, and rebuild the full arg1 switch from get_assembly, starting with the case 1 branch (it is the simplest), then add the 64-bit cases.\nclean loop skeleton without gotos (score 16583, stub, 68/200 insns)\nworse than saved 6300; body incomplete",
+  "by": "claude-haiku-62",
+  "created_at": 1797328892.7243578,
+  "score_before": 9295,
+  "score_after": 9295,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:000e1cbddd712b26d454fea582501ff2154d13a12f9af98793b1efe4c58a0c82"
+ },
+ {
+  "function": "func_8000AD90",
+  "text": "Haiku-62 (session 4): not matched. A semantic rewrite (loop over D_80023830 records of 16 bytes, rec[0]==arg0 test, rec[2]/rec[3] pair reset to -1, arg1==1 case) compiled at 16867, worse than the saved 6300, and emits only 77 of 200 target instructions. It is a stub. Missing: 0x40 frame with fp/s0-s7 and fs0 saves, the 64-bit func_800219E0/func_80021690 paths for arg1 cases 2/3, and the arg1 switch (0,1,2,3, default) with its two float-result branches. Next step: start from the saved 6300 draft (get_candidate base=saved_best), not this stub, and rebuild the arg1 switch from get_assembly lines 40-220 before touching registers.",
+  "by": "claude-haiku-62",
+  "created_at": 1797329990.580792,
+  "score_before": 9295,
+  "score_after": 9295,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:000e1cbddd712b26d454fea582501ff2154d13a12f9af98793b1efe4c58a0c82"
+ },
+ {
+  "function": "func_8000AD90",
+  "text": "Haiku-62 (session 6): read the 200-insn target and worked out the control flow; the m2c draft's goto structure is unnecessary. Semantics: if D_80023830==0 return; loop i over 16-byte records at D_8008C250 (i*16). For a record whose word0 == arg0: return if m8==-1 && mC==-1; t=osGetTime() (s64 in v0:v1); fs0 = u64->f32 of t (direct if compareS64(t,0)>0 else 2*conv(t>>1 with sticky low bit)); fv0 = same conversion of the record's 64-bit start time (m8 hi, mC lo); store -1,-1 into m8/mC; diff=fs0-fv0. Dispatch on arg1: 1 -> *(f32*)m0 = diff; 0 -> *(f32*)m0 = diff*D_80000F80 (f32 at 0x80000F80); 2 -> dst=m0 (loaded before calls), q = unsignedDiv64Quotient((func_80021690(diff))<<6, 0, 0xBB8); *dst = conv(q); 3 -> same with divisor 3. Every path then i++ and loops while (u32)(s16)i < D_80023830. Caution: the arg1==2 and arg1==3 cases compare and convert the same way (compareS64(q,0)>0 direct else 2*halved). Attempts: (1) full rewrite with those semantics, 10327 (48%): target keeps arg0/arg1 in fp/s6 and has a 0x40 frame with 7 saved regs, mine uses 0x48; the top-of-function D_80023830 test is scheduled differently. (2) simplified version dropping the divide path and the zero-guard: 15875, worse. Next step: keep the full semantics of attempt (1), make arg0/arg1 live across calls (fp/s6 copies at entry: `move $fp,$a0; move $s6,$a1` in the target), and trim locals so the frame is 0x40 with fs0 spilled as sdc1 at 0x38.",
+  "by": "claude-haiku-62",
+  "created_at": 1797810135.38853,
+  "score_before": 10327,
+  "score_after": 10327,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:000e1cbddd712b26d454fea582501ff2154d13a12f9af98793b1efe4c58a0c82"
  }
 ]
