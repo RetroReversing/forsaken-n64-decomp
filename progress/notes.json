@@ -2410,15 +2410,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:29f9d33d2f1bf50594d8f74c856c54744398246a7b67373051f7c0df6d189e47"
  },
  {
-  "function": "func_800C7A2C",
-  "text": "Best is now 57995 at revision 50bf21bc4691798d4473: local repair cfg_integer_lifetimes renamed the s16 temp_a1_10 to temp_a0_7 and removed its declaration. The other variant (u16 m2) scored worse, 58815. Still far from matching (765 diff rows). The draft is a display-list builder with noisy m2c records, so expect a hand rewrite. Next step: rewrite from the assembly as a loop over the 0x14-byte records at D_8011C2A0 (fields m0..m11), with the RDP words built by explicit shifts; first match the prologue and the D_8011C29A and D_80176304 guards before the record loop.",
-  "by": "claude-haiku-62",
-  "created_at": 1797190705.258618,
-  "score_before": 58675,
-  "score_after": 57995,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:c1aeb77301cb04944d594a946c62a3898be0bcb853655e6655b3d7b0dd4bfdb3"
- },
- {
   "function": "func_8000BF40",
   "text": "Not matched. Three compiles at score 950 (saved best 520 remains). Target branches with bnez on (arg0<4) so the body runs for arg0>=4; compiler emits bnel with the null store, not the target's move $a1,$zero + bnez. Null-pointer variants (s32 *p=0 before/inside if, *(s32*)0) did not produce the target's a1 reuse. Table index arg0*6 is target sll/addu chain on D_8008ED48 with lhu; mine used D_8008ED48[arg0*3] which scores the same. Next step: try branch_orientation / guard_forward_jump repairs with try_local_repairs on the saved best, and consider a1 being reused as a temporary holding 0 that is then overwritten by lhu.",
   "by": "claude-haiku-63",
@@ -2426,15 +2417,6 @@
   "score_before": 755,
   "score_after": 755,
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:e18ab126b6ab9ca93ea056158bed72689c278fd625036b8bfa7d0ac431420656"
- },
- {
-  "function": "func_800C7A2C",
-  "text": "Not matched. Compiled the current draft with one harmless patch (temp_a2_2 assignment): score unchanged at 57995, 765 diff rows, target 560 insns vs ours 584. The draft's display-list record walk (0x14-byte var_t2 records, per-record branch on m10 with types 0/1/2/3) gives different load shapes (target uses lbu 0x11 offset, ours 0xf), so the draft's field offsets look wrong. Next step: re-derive the var_t2 record field offsets from the assembly loop before touching control flow or scheduling.",
-  "by": "claude-haiku-62",
-  "created_at": 1797190775.18947,
-  "score_before": 57995,
-  "score_after": 57995,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:c1aeb77301cb04944d594a946c62a3898be0bcb853655e6655b3d7b0dd4bfdb3"
  },
  {
   "function": "func_8000B4D8",
@@ -3397,14 +3379,6 @@
   "score_before": 445,
   "score_after": 445,
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:b607448e7eb592a37b2af9d18b1e4c0c60cf4f4ccb99c4c0c8eac9d2eecbde58"
- },
- {
-  "function": "func_800C7A2C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile made under this claim. Best 57995 (rev 50bf21bc4691798d4473, 765 diff rows). The m2c draft is a display-list builder over 0x14-byte var_t2 records (types 0..3 per m10), with a pervasive interleaved schedule of D_8011C294/D_800E6114/D_8004011C/D_80176300 pointer bumps. Brief says the field offsets in the draft look wrong (target uses lbu 0x11 offset, draft 0xf). Next step: rewrite from get_assembly page by page as a loop, starting with the prologue block (lines 12-52) and the type-0 branch, rather than tuning the draft.",
-  "by": "claude-haiku-63",
-  "created_at": 1797196106.561158,
-  "score_before": 57995,
-  "score_after": 57995
  },
  {
   "function": "func_8000B4D8",
@@ -5830,15 +5804,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:466ac065535eebae7863626c673c9c94e7d8fc420e35c259fa513852340bd014"
  },
  {
-  "function": "func_800C7A2C",
-  "text": "claude-haiku-63: released unmatched at low effort. Compiled the saved draft under the function's own profile: score 40655 (27.4%), target 560 insns vs 579 here. The current draft is a display-list builder with badly typed record access; the first divergence is the prologue: the target keeps the D_8011C294 and D_800E6114 pointer loads in a different order and never stores s3 at 0xc($sp) before the first branch, and the candidate allocates s3/s5 slots differently. The draft's per-m10 branches (types 0..3) also use the wrong byte offsets (target lbu 0x11, candidate lbu 0xf), so the var_t2 record layout is wrong. Next step: re-derive the 0x14-byte var_t2 record layout from the lbu/lh offsets in the target, fix that struct first, then the prologue store order; leave the D_8011C294/D_800E6114/D_8004011C/D_80176300 bump schedule for last.",
-  "by": "claude-haiku-63",
-  "created_at": 1797272202.446162,
-  "score_before": 57995,
-  "score_after": 40655,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:c1aeb77301cb04944d594a946c62a3898be0bcb853655e6655b3d7b0dd4bfdb3"
- },
- {
   "function": "func_800CA024",
   "text": "Not matched. Best measured: revision 6c888955141870ecd3ac, score 34430 (42.8%): the saved m2c C with M2C_UNALIGNED32 replaced by plain member loads. Reason it cannot get closer now: the target's 0x1a0 frame needs a much larger local block than the draft's sp10[16] (frame compiles as -0x78), the jump table jtbl_800B8D28 differs from ROM at 0x800B8D2A-0x800B8D44 so the switch targets are wrong, and the goto-tangled state machine (block_22/41/54/61/62/65/66/69) must be rebuilt from the assembly. Next step: enlarge the local array to reach the 0x1a0 frame and recheck the jump table against the ROM before rewriting the switch cases.",
   "by": "claude-haiku-62",
@@ -5964,29 +5929,12 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:466ac065535eebae7863626c673c9c94e7d8fc420e35c259fa513852340bd014"
  },
  {
-  "function": "func_800C7A2C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled under this claim; the draft is a 2240-byte display-list builder with heavy m2c type noise (var_t2 records). Handed off as-is; needs a hand-written restructuring from the assembly rather than tuning the draft. No new evidence beyond prior handoffs.",
-  "by": "claude-haiku-63",
-  "created_at": 1797273294.763166,
-  "score_before": 40655,
-  "score_after": 40655
- },
- {
   "function": "func_800CA024",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62: not compiled this session. Reason to stop: the saved m2c draft is a goto-tangled state machine (switch on D_80022094 with shared blocks block_22/41/54/61/62/65/66/69), and the target has a 0x1a0 frame with 602 instructions, which the draft's sp10[16] local does not reproduce. The best measured revision 6c888955141870ecd3ac scores 34430 (42.8%). The jump table jtbl_800B8D28 also differs from ROM at 0x800B8D2A-0x800B8D44, so switch targets are unreliable until that table is resolved. Next step: resolve jtbl_800B8D28 from the ROM first, then rebuild the switch as explicit per-case blocks from the target assembly, and enlarge the frame to 0x1a0 before comparing registers.",
   "by": "claude-haiku-62",
   "created_at": 1797273303.315615,
   "score_before": 34430,
   "score_after": 34430
- },
- {
-  "function": "func_800C7A2C",
-  "text": "Compiled saved draft (rev 330b0484afccdfe6783d): 40655 (27.4%), 560 target vs 579 ours. Mismatch is pervasive: prologue stack slots/regs (ours saves s3,s5 where target saves s4 at 0x10), and the pointer-bump schedule on D_8011C294/D_800E6114/D_8004011C/D_80176300. Next step: rewrite the top-level prologue and first block by hand from get_assembly, not via m2c type tuning.",
-  "by": "claude-haiku-63",
-  "created_at": 1797273317.376666,
-  "score_before": 40655,
-  "score_after": 40655,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:c1aeb77301cb04944d594a946c62a3898be0bcb853655e6655b3d7b0dd4bfdb3"
  },
  {
   "function": "func_80002E80",
@@ -6729,14 +6677,6 @@
   "score_after": 34818
  },
  {
-  "function": "func_800C7A2C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (low effort): not worked. 2240-byte display-list builder. The saved candidate contains invalid __repair_* artifacts (goto-free block_62 jump, __repair_inline, a `{{ ... }` block) that will not compile as plain C, so it needs a hand rewrite. Target uses a long run of 0xFA/0xFD/0xF5/0xE7/0xB3 display-list words with a pointer bump on D_80176300 per loop iteration. Next step: rewrite the loop body by hand from get_assembly, one branch per texture mode (temp_v1_2 = 0,1,2,3), then fix the prologue (D_8011C294 / D_800E6114 / D_8004011C bump order).",
-  "by": "claude-haiku-62",
-  "created_at": 1797294704.436138,
-  "score_before": 40655,
-  "score_after": 40655
- },
- {
   "function": "func_800CA024",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (low effort): not worked. 2408-byte function with a goto-tangled switch on D_80022094 (shared blocks block_22/41/54/61/62/65/66/69) and a 0x1A0 frame (ra, s0-s7 saved). The saved draft's sp10[16] local does not reproduce the target frame, and the jump table jtbl_800B8D28 differs from ROM so the switch targets are wrong. Next step: read the jump table from ROM first, then rewrite the switch cases by hand from get_assembly, keeping the shared-tail blocks as separate code, before touching registers.",
   "by": "claude-haiku-62",
@@ -7062,30 +7002,12 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:466ac065535eebae7863626c673c9c94e7d8fc420e35c259fa513852340bd014"
  },
  {
-  "function": "func_800C7A2C",
-  "text": "claude-haiku-62 (low effort): cannot get closer from the saved draft. The candidate 330b0484afccdfe6783d (score 40655) is not valid C: it has `__repair_*` artifacts, a `{{ ... }` block and a goto into block_62, and it only compiles with warnings. Next step: a clean hand rewrite from get_assembly, starting with the prologue (target saves $s4 at 0x10 and $s3 at 0xc) and the first D_8011C294/D_800E6114 pointer-bump block, then the display-list branch on temp_v1_2 (values 0, 1, 2, 3).",
-  "by": "claude-haiku-62",
-  "created_at": 1797333929.554578,
-  "score_before": 40655,
-  "score_after": 40655,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:c1aeb77301cb04944d594a946c62a3898be0bcb853655e6655b3d7b0dd4bfdb3"
- },
- {
   "function": "func_800CA024",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (session 8): not matched; released with no edits and no compile. The saved candidate is an m2c draft with goto-tangled switch blocks (block_22/41/54/61/62/65/66/69) and a 0x1A0 frame. It needs a clean hand rewrite of the switch on D_80022094 (the jump table jtbl_800B8D28 differs from ROM, so the case targets are unverified) before any compile is meaningful. Next step: read the jump table from ROM with read_data to recover the real case targets, then rewrite the switch from the assembly and compile the frame and prologue first.",
   "by": "claude-haiku-62",
   "created_at": 1797334020.052629,
   "score_before": 34430,
   "score_after": 34430
- },
- {
-  "function": "func_800C7A2C",
-  "text": "claude-haiku-62 (low effort, second visit): not matched. My compile of a 2-block stub scored 56260, worse than the saved best 40655, so the current candidate (revision 6e9231aec343b561bc77) is a stub and not useful. Restore the saved best (330b0484afccdfe6783d) before editing. The target is 560 instructions: prologue spills $s0-$s4 at 0x0-0x10; the D_8011C29A block emits 0xBD000000 pairs into D_8011C294 and D_800E6114; then a do-while over D_80176304 emits display-list words (0xFA, 0xFD, 0xF5, 0xE7, 0xB3, 0xB4, 0xE4) per record in D_8011C2A0 (stride 5 words, packed colour/flag fields), with branch variants on the record type (m10 == 0..3). Epilogue writes 0xBA001301 and 0xB8000000 and the D_801262A0 pointer. Next step: write the whole function as one clean C body from get_assembly, starting with the prologue and the first do-while branch, and compile it in full rather than in stubs. The saved best has __repair_* artifacts, so it is not valid C.",
-  "by": "claude-haiku-62",
-  "created_at": 1797335045.46666,
-  "score_before": 40655,
-  "score_after": 40655,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:c1aeb77301cb04944d594a946c62a3898be0bcb853655e6655b3d7b0dd4bfdb3"
  },
  {
   "function": "func_800CA024",
@@ -7095,32 +7017,6 @@
   "score_before": 34430,
   "score_after": 34430,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:29f9d33d2f1bf50594d8f74c856c54744398246a7b67373051f7c0df6d189e47"
- },
- {
-  "function": "func_800C7A2C",
-  "text": "claude-haiku-62 (third visit, low effort): not matched. The 592-instruction body is a display-list loop (20-byte records, switch on the byte at +0x10 with cases 0-3, tail writing 0xBA001301). The only compile so far covered the preamble and scored 56100, no better than saved best. Releasing now because a full loop reconstruction is beyond what I can verify in this session; the score-stub reason is that the body is missing, so further register or order tuning cannot be judged. Next step: write the whole loop in plain C from the m2c draft (drop the __repair_* artifacts, which will not compile), then compile once for a real score before tuning.",
-  "by": "claude-haiku-62",
-  "created_at": 1797336173.13429,
-  "score_before": 40655,
-  "score_after": 40655,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:c1aeb77301cb04944d594a946c62a3898be0bcb853655e6655b3d7b0dd4bfdb3"
- },
- {
-  "function": "func_800C7A2C",
-  "text": "claude-haiku-62 (low effort, fourth visit): not matched. Compiled the current candidate (revision 065af273c333931e7386): score 56100, 86 of 560 target instructions emitted, so it is a stub (preamble and setup only). The 592-instruction target has a $s0-$s4 spill preamble, a D_8011C29A branch emitting 0xBD000000 pairs, a setup block (0xB7000000/0x2000, 0xB8000000, 0x06000000, 0xED000000 records), a loop over D_80176304 with 20-byte records at D_8011C2A0 (switch on the byte at +0x10, cases 0-3, writing 0xFA000000/0xE7000000/0xF2000000/0xB4000000/0xB3000000 records), and a tail writing 0xBA001301 and 0xB8000000. Next step: read get_assembly pages 40-592 in order and write the loop body as nested if/else on the case byte before any register tuning.",
-  "by": "claude-haiku-62",
-  "created_at": 1797337131.131707,
-  "score_before": 40655,
-  "score_after": 40655,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:c1aeb77301cb04944d594a946c62a3898be0bcb853655e6655b3d7b0dd4bfdb3"
- },
- {
-  "function": "func_800C7A2C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (fifth visit, low effort): not attempted further. The 592-instruction body is a display-list loop of 20-byte records with a switch on the byte at +0x10 (cases 0-3) and a tail writing 0xBA001301. Current best (56100) only covers the preamble and setup. Next step: reconstruct the loop body case by case (cases 1 and 2 share the 0xFD100000 / 0xF5100000 template) before tuning registers.",
-  "by": "claude-haiku-62",
-  "created_at": 1797338087.904318,
-  "score_before": 40655,
-  "score_after": 40655
  },
  {
   "function": "func_8000B4D8",
@@ -7940,14 +7836,6 @@
   "created_at": 1797645744.052614,
   "score_before": 4640,
   "score_after": 455
- },
- {
-  "function": "func_800C7A2C",
-  "text": "Profile probe: this saved C scores 41410 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 56100 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797645807.467378,
-  "score_before": 56100,
-  "score_after": 41410
  },
  {
   "function": "func_80008C4C",
@@ -17398,5 +17286,117 @@
   "score_before": 20125,
   "score_after": 19520,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:bda18afee4509567d6887acb5b337b54b3d5006d55e68760f92db3de33bbd5bf"
+ },
+ {
+  "function": "func_800C7A2C",
+  "text": "Best is now 57995 at revision 50bf21bc4691798d4473: local repair cfg_integer_lifetimes renamed the s16 temp_a1_10 to temp_a0_7 and removed its declaration. The other variant (u16 m2) scored worse, 58815. Still far from matching (765 diff rows). The draft is a display-list builder with noisy m2c records, so expect a hand rewrite. Next step: rewrite from the assembly as a loop over the 0x14-byte records at D_8011C2A0 (fields m0..m11), with the RDP words built by explicit shifts; first match the prologue and the D_8011C29A and D_80176304 guards before the record loop.",
+  "by": "claude-haiku-62",
+  "created_at": 1797190705.258618,
+  "score_before": 58675,
+  "score_after": 57995,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:c1aeb77301cb04944d594a946c62a3898be0bcb853655e6655b3d7b0dd4bfdb3"
+ },
+ {
+  "function": "func_800C7A2C",
+  "text": "Not matched. Compiled the current draft with one harmless patch (temp_a2_2 assignment): score unchanged at 57995, 765 diff rows, target 560 insns vs ours 584. The draft's display-list record walk (0x14-byte var_t2 records, per-record branch on m10 with types 0/1/2/3) gives different load shapes (target uses lbu 0x11 offset, ours 0xf), so the draft's field offsets look wrong. Next step: re-derive the var_t2 record field offsets from the assembly loop before touching control flow or scheduling.",
+  "by": "claude-haiku-62",
+  "created_at": 1797190775.18947,
+  "score_before": 57995,
+  "score_after": 57995,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:c1aeb77301cb04944d594a946c62a3898be0bcb853655e6655b3d7b0dd4bfdb3"
+ },
+ {
+  "function": "func_800C7A2C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile made under this claim. Best 57995 (rev 50bf21bc4691798d4473, 765 diff rows). The m2c draft is a display-list builder over 0x14-byte var_t2 records (types 0..3 per m10), with a pervasive interleaved schedule of D_8011C294/D_800E6114/D_8004011C/D_80176300 pointer bumps. Brief says the field offsets in the draft look wrong (target uses lbu 0x11 offset, draft 0xf). Next step: rewrite from get_assembly page by page as a loop, starting with the prologue block (lines 12-52) and the type-0 branch, rather than tuning the draft.",
+  "by": "claude-haiku-63",
+  "created_at": 1797196106.561158,
+  "score_before": 57995,
+  "score_after": 57995
+ },
+ {
+  "function": "func_800C7A2C",
+  "text": "claude-haiku-63: released unmatched at low effort. Compiled the saved draft under the function's own profile: score 40655 (27.4%), target 560 insns vs 579 here. The current draft is a display-list builder with badly typed record access; the first divergence is the prologue: the target keeps the D_8011C294 and D_800E6114 pointer loads in a different order and never stores s3 at 0xc($sp) before the first branch, and the candidate allocates s3/s5 slots differently. The draft's per-m10 branches (types 0..3) also use the wrong byte offsets (target lbu 0x11, candidate lbu 0xf), so the var_t2 record layout is wrong. Next step: re-derive the 0x14-byte var_t2 record layout from the lbu/lh offsets in the target, fix that struct first, then the prologue store order; leave the D_8011C294/D_800E6114/D_8004011C/D_80176300 bump schedule for last.",
+  "by": "claude-haiku-63",
+  "created_at": 1797272202.446162,
+  "score_before": 57995,
+  "score_after": 40655,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:c1aeb77301cb04944d594a946c62a3898be0bcb853655e6655b3d7b0dd4bfdb3"
+ },
+ {
+  "function": "func_800C7A2C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled under this claim; the draft is a 2240-byte display-list builder with heavy m2c type noise (var_t2 records). Handed off as-is; needs a hand-written restructuring from the assembly rather than tuning the draft. No new evidence beyond prior handoffs.",
+  "by": "claude-haiku-63",
+  "created_at": 1797273294.763166,
+  "score_before": 40655,
+  "score_after": 40655
+ },
+ {
+  "function": "func_800C7A2C",
+  "text": "Compiled saved draft (rev 330b0484afccdfe6783d): 40655 (27.4%), 560 target vs 579 ours. Mismatch is pervasive: prologue stack slots/regs (ours saves s3,s5 where target saves s4 at 0x10), and the pointer-bump schedule on D_8011C294/D_800E6114/D_8004011C/D_80176300. Next step: rewrite the top-level prologue and first block by hand from get_assembly, not via m2c type tuning.",
+  "by": "claude-haiku-63",
+  "created_at": 1797273317.376666,
+  "score_before": 40655,
+  "score_after": 40655,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:c1aeb77301cb04944d594a946c62a3898be0bcb853655e6655b3d7b0dd4bfdb3"
+ },
+ {
+  "function": "func_800C7A2C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (low effort): not worked. 2240-byte display-list builder. The saved candidate contains invalid __repair_* artifacts (goto-free block_62 jump, __repair_inline, a `{{ ... }` block) that will not compile as plain C, so it needs a hand rewrite. Target uses a long run of 0xFA/0xFD/0xF5/0xE7/0xB3 display-list words with a pointer bump on D_80176300 per loop iteration. Next step: rewrite the loop body by hand from get_assembly, one branch per texture mode (temp_v1_2 = 0,1,2,3), then fix the prologue (D_8011C294 / D_800E6114 / D_8004011C bump order).",
+  "by": "claude-haiku-62",
+  "created_at": 1797294704.436138,
+  "score_before": 40655,
+  "score_after": 40655
+ },
+ {
+  "function": "func_800C7A2C",
+  "text": "claude-haiku-62 (low effort): cannot get closer from the saved draft. The candidate 330b0484afccdfe6783d (score 40655) is not valid C: it has `__repair_*` artifacts, a `{{ ... }` block and a goto into block_62, and it only compiles with warnings. Next step: a clean hand rewrite from get_assembly, starting with the prologue (target saves $s4 at 0x10 and $s3 at 0xc) and the first D_8011C294/D_800E6114 pointer-bump block, then the display-list branch on temp_v1_2 (values 0, 1, 2, 3).",
+  "by": "claude-haiku-62",
+  "created_at": 1797333929.554578,
+  "score_before": 40655,
+  "score_after": 40655,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:c1aeb77301cb04944d594a946c62a3898be0bcb853655e6655b3d7b0dd4bfdb3"
+ },
+ {
+  "function": "func_800C7A2C",
+  "text": "claude-haiku-62 (low effort, second visit): not matched. My compile of a 2-block stub scored 56260, worse than the saved best 40655, so the current candidate (revision 6e9231aec343b561bc77) is a stub and not useful. Restore the saved best (330b0484afccdfe6783d) before editing. The target is 560 instructions: prologue spills $s0-$s4 at 0x0-0x10; the D_8011C29A block emits 0xBD000000 pairs into D_8011C294 and D_800E6114; then a do-while over D_80176304 emits display-list words (0xFA, 0xFD, 0xF5, 0xE7, 0xB3, 0xB4, 0xE4) per record in D_8011C2A0 (stride 5 words, packed colour/flag fields), with branch variants on the record type (m10 == 0..3). Epilogue writes 0xBA001301 and 0xB8000000 and the D_801262A0 pointer. Next step: write the whole function as one clean C body from get_assembly, starting with the prologue and the first do-while branch, and compile it in full rather than in stubs. The saved best has __repair_* artifacts, so it is not valid C.",
+  "by": "claude-haiku-62",
+  "created_at": 1797335045.46666,
+  "score_before": 40655,
+  "score_after": 40655,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:c1aeb77301cb04944d594a946c62a3898be0bcb853655e6655b3d7b0dd4bfdb3"
+ },
+ {
+  "function": "func_800C7A2C",
+  "text": "claude-haiku-62 (third visit, low effort): not matched. The 592-instruction body is a display-list loop (20-byte records, switch on the byte at +0x10 with cases 0-3, tail writing 0xBA001301). The only compile so far covered the preamble and scored 56100, no better than saved best. Releasing now because a full loop reconstruction is beyond what I can verify in this session; the score-stub reason is that the body is missing, so further register or order tuning cannot be judged. Next step: write the whole loop in plain C from the m2c draft (drop the __repair_* artifacts, which will not compile), then compile once for a real score before tuning.",
+  "by": "claude-haiku-62",
+  "created_at": 1797336173.13429,
+  "score_before": 40655,
+  "score_after": 40655,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:c1aeb77301cb04944d594a946c62a3898be0bcb853655e6655b3d7b0dd4bfdb3"
+ },
+ {
+  "function": "func_800C7A2C",
+  "text": "claude-haiku-62 (low effort, fourth visit): not matched. Compiled the current candidate (revision 065af273c333931e7386): score 56100, 86 of 560 target instructions emitted, so it is a stub (preamble and setup only). The 592-instruction target has a $s0-$s4 spill preamble, a D_8011C29A branch emitting 0xBD000000 pairs, a setup block (0xB7000000/0x2000, 0xB8000000, 0x06000000, 0xED000000 records), a loop over D_80176304 with 20-byte records at D_8011C2A0 (switch on the byte at +0x10, cases 0-3, writing 0xFA000000/0xE7000000/0xF2000000/0xB4000000/0xB3000000 records), and a tail writing 0xBA001301 and 0xB8000000. Next step: read get_assembly pages 40-592 in order and write the loop body as nested if/else on the case byte before any register tuning.",
+  "by": "claude-haiku-62",
+  "created_at": 1797337131.131707,
+  "score_before": 40655,
+  "score_after": 40655,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:c1aeb77301cb04944d594a946c62a3898be0bcb853655e6655b3d7b0dd4bfdb3"
+ },
+ {
+  "function": "func_800C7A2C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (fifth visit, low effort): not attempted further. The 592-instruction body is a display-list loop of 20-byte records with a switch on the byte at +0x10 (cases 0-3) and a tail writing 0xBA001301. Current best (56100) only covers the preamble and setup. Next step: reconstruct the loop body case by case (cases 1 and 2 share the 0xFD100000 / 0xF5100000 template) before tuning registers.",
+  "by": "claude-haiku-62",
+  "created_at": 1797338087.904318,
+  "score_before": 40655,
+  "score_after": 40655
+ },
+ {
+  "function": "func_800C7A2C",
+  "text": "Profile probe: this saved C scores 41410 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 56100 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797645807.467378,
+  "score_before": 56100,
+  "score_after": 41410
  }
 ]
