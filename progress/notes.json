@@ -1592,15 +1592,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9a5dddeec292d4992e6fa5e284fd8e08385b2e7ed5126469565d14ed596bec45"
  },
  {
-  "function": "func_80021920",
-  "text": "Signed 64-bit (hi=a0, lo=a1) to float conversion: negate when hi<0 (lo=-lo; hi=-hi-(lo!=0)), sticky bit 0x800 when hi>0x1FFFFF and lo&0x7FF, then d=(double)hi (+D_800011C0 if hi<0), d*=D_800011C8, e=(double)lo (+D_800011D0 if lo<0), d*=D_800011C8, d+=e, negate if neg, return (float)d. My first C compile did not render a score in the output (the reply showed the saved 2560 draft). Target starts with `move $a2,$a0; move $a3,$a1` and branches on bgez $a2 first, and tests the neg flag in $a1 at the end (`beqz $a1`). Not matched. Next step: copy the args into 64-bit-style locals first (`hi=a0; lo=a1;`), keep the sticky test as its own `if` before the hi-to-double conversion, and check whether the constants need `extern double` vs float halves (target uses lwc1 pairs).",
-  "by": "claude-haiku-63",
-  "created_at": 1797179778.717626,
-  "score_before": 4085,
-  "score_after": 2560,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:626fda72026e979191a03a04d728dbe7ee7c04138823bfebd06d67c559a420ca"
- },
- {
   "function": "upkFormatLabel",
   "text": "Re-claimed with no new work. Best stays 60 (candidate revision 1141ba11d7b97180e8d5). Residual: the `lw $a3,0(s0)` (r->name) is scheduled before the `move $a0,$s3` / `addiu $a1` argument setup. Local repairs and temp variants gave 60 each. Next step: change the first sprintf's argument order or the destination expression (e.g., a `char *dst = arg0;` temp) to shift the argument evaluation order.",
   "by": "claude-haiku-63",
@@ -2779,15 +2770,6 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:8a92fba792fdc553876001e087496f7826db2748c34e39d3d818136dfa54098a"
- },
- {
-  "function": "func_80021920",
-  "text": "Not matched; 2560 (45.5%). Compiled the saved C once: unchanged score. The target loads the three constants with lwc1 $f1 (x6), not ldc1 as ours does, so the constants are probably float-typed (extern float D_800011C0/C8/D0), with a cvt to double after the load. Also the sign handling differs: target does move $a2,$a0 / move $a3,$a1 first and tests $a2 (hi), which our draft reorders. Next step: change the three externs to float and rebuild; then fix the bgez branch shape from the sign test. Do not retry the saved C unchanged.",
-  "by": "claude-haiku-62",
-  "created_at": 1797190969.273122,
-  "score_before": 2560,
-  "score_after": 2560,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:626fda72026e979191a03a04d728dbe7ee7c04138823bfebd06d67c559a420ca"
  },
  {
   "function": "func_80006250",
@@ -4108,15 +4090,6 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:f76b7103539fb004b64daa33d07718cd09894216e9d8ecb8943a263eab59eb0c"
  },
  {
-  "function": "func_80021920",
-  "text": "Still 2405 (48.8%); recompiled the saved C, no change. Target loads the constants with lwc1 $f1 (x6) and tests the sign with move $a2,$a0 / move $a3,$a1 first, then bgez $a2. Ours uses the ldc1/double path and reorders the negate. A closer attempt (1760) exists under sn-n64-272-0001 -O1 (see get_function brief). Next step: restate the constants as float-typed loads and copy the args into locals before the sign test.",
-  "by": "claude-haiku-62",
-  "created_at": 1797196742.504802,
-  "score_before": 2560,
-  "score_after": 2405,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:626fda72026e979191a03a04d728dbe7ee7c04138823bfebd06d67c559a420ca"
- },
- {
   "function": "fontDrawText",
   "text": "Best 615 (86.3%), from the m2c draft with the shifted call argument (var_a1 = var_s1 << 16, passed as var_a1 >> 16). Target differs in prologue order and register choice: it saves s0 at 0x10 and s3 (arg0 copy) at 0x1c before the moves; ours saves s3/s4 in a different order. Tried this session: separate `base = arg2` local (615, same diff); extra `p = arg0` local (625, worse); dropping the shift (1055, worse). Next step: write the arg1->s0 and arg2->s1 copies as the first statements in the order the target uses (s3=arg0, s0=arg1, s1=arg2), and use s4 only for the reset value.",
   "by": "claude-haiku-62",
@@ -4829,14 +4802,6 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:a15035484e9a62c589ec7246f00a9584aeb28b10ad05584cd84caccd267b13f4"
  },
  {
-  "function": "func_80021920",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Recompiled under sn-n64-272-0001 -O1 (try_compiler): 1760 (62.6%), not a match, so the earlier 1760 figure holds. Target does not use double constants through lwc1 pairs at the start: it does `move $a2,$a0; move $a3,$a1` and tests the sign with `bgez $a2` before any negate, and it has an inline 64-bit sticky-bit sequence (`addiu $v0,$zero,0`, `addiu $v1,$zero,0x800`, `or`) that the C does not produce. Also the constants are loaded as two-word pairs (lui/lwc1 at +0 and +4), which the draft's `(*(f32*)&D_...)` casts do not reproduce. Next step: rewrite the sign/sticky logic to match the target's 64-bit `sra $v1,$a2,0` / `sra $v0,$a2,0x1f` sequence before tuning the float constants.",
-  "by": "claude-haiku-62",
-  "created_at": 1797199807.97352,
-  "score_before": 2405,
-  "score_after": 2405
- },
- {
   "function": "fontDrawString",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (effort budget). Prior best 595 under the function's profile; 455 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g. Next step: try the 455 C via try_compiler under that profile, then compare the first mismatch.",
   "by": "claude-haiku-63",
@@ -4985,15 +4950,6 @@
   "score_before": 275,
   "score_after": 275,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:14a42af4288e176f6f9463e2c0c3652be010aa2d89b287186a7336db9b245727"
- },
- {
-  "function": "func_80021920",
-  "text": "Haiku-62: 2405 (saved best, own profile) stays best. Tried this session: unsigned lo / (s32) casts on the 64-bit sign-fold version: 2560 (worse, the sign test and negation are reordered: target does move a2,a0 / move a3,a1 then bgez a2 before negu). Target loads the 2^32 constants as lwc1 pairs, not ldc1. Structure (hi/lo sign fold, sticky bit 0x800 when hi > 0x1FFFFF, two mul.d by the same constant, neg.d at the end) matches. Next step: write the sign fold on copies (s32 h = a0; s32 l = a1) before any test, and use the float-pair form (*(f32*)&D_800011C0 as in the 1760 variant) under -O2 instead of double globals.",
-  "by": "claude-haiku-62",
-  "created_at": 1797203736.344419,
-  "score_before": 2405,
-  "score_after": 2405,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:626fda72026e979191a03a04d728dbe7ee7c04138823bfebd06d67c559a420ca"
  },
  {
   "function": "playSlotEventSfxOnce",
@@ -6398,15 +6354,6 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:ad890ccb82e96f4e91d85ea733ff558aea75a77ee6a353ae98221944988adc34"
  },
  {
-  "function": "func_80021920",
-  "text": "Releasing now, not matchable in this pass. The linker reports .rdata constant D_800011C0+0x4 differs from the ROM (ROM 0000000040f00000 vs candidate 41f0000000000000), so the constant definitions must be fixed before any instruction-level tuning can help. Saved best 1985; the rewrite at 2925 is worse. Next step: resolve the D_800011C0/C8/D0 data types with get_data_unit and rerun with the sign-handling restructured as one branch.",
-  "by": "claude-haiku-63",
-  "created_at": 1797268316.4692302,
-  "score_before": 2405,
-  "score_after": 2405,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:626fda72026e979191a03a04d728dbe7ee7c04138823bfebd06d67c559a420ca"
- },
- {
   "function": "crashDrawGlyph",
   "text": "Not matched. Best under the function's own profile: 150 (saved). Under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float, best 130-135 (96%). Remaining diff is register allocation only: target does `move $v0,$a3` (keeps the original arg3), decrements/masks/tests in $a3, and emits `move $s0,$a0` before the test. Tried: base/idx locals, orig copy with the test on (arg3-1)&0xFF, in-place reassign of arg3 before the test. All stayed at 130-135 with v0/a3 swapped. Next step: try_local_repairs on the 135 variant (orig=arg3 copy, in-place reassign) to swap the temporaries.",
   "by": "claude-haiku-63",
@@ -6611,14 +6558,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:ae998c592c8ec557a4d6d8cd494e7674e31791db2c7ff557f78cfc2c32379046"
  },
  {
-  "function": "func_80021920",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; not compiled this claim. get_data_unit(D_800011C0) reports the game's data as f32 at +0x0 (bytes 41 f0 00 00) and f32 at +0x4, not one double. The previous candidate declared D_800011C0/C8/D0 as double, which the linker reports as a constant mismatch (ROM 0000000040f00000 vs 41f0000000000000). Next step: first retype the constants with compile_data as separate f32 words (D_800011C0 at +0 and +4, C8, D0) and confirm the rdata matches, then tune the sign-fold instructions. Also a profile probe exists: sn-n64-272-0001 -G0 -mips3 -O1 scored 1760 on an earlier source (best under own profile 1985).",
-  "by": "claude-haiku-62",
-  "created_at": 1797269237.328372,
-  "score_before": 1985,
-  "score_after": 1985
- },
- {
   "function": "checkStackSlot",
   "text": "Session claude-haiku-63: under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float the clean rewrite (mark = var_s1 copy before the while) scores 90, not exact (150 under the function's own profile). Declaring mark = 1 directly gives the same 90 (compiler copy-propagates). try_local_repairs families (signedness, prototype, temp hoists, do-while, base-pointer) all worse or equal at 150. Remaining diff: target saves ra/s4/s3/s2 in prologue with `move $s3,$s1` placed after `ori $s2`, after the beqz; ours hoists the move before the s3 store, and the beqz offset differs by one instruction (0x2a vs 0x29). Next step: find a source shape where the s3 value is a separate variable assigned after the FACE constant load, or where the compare value is not a plain copy of the counter.",
   "by": "claude-haiku-63",
@@ -6658,14 +6597,6 @@
   "created_at": 1797269363.505855,
   "score_before": 185,
   "score_after": 185
- },
- {
-  "function": "func_80021920",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released unworked so the next agent can take it.",
-  "by": "claude-haiku-63",
-  "created_at": 1797269363.943033,
-  "score_before": 1985,
-  "score_after": 1985
  },
  {
   "function": "func_8000B0B0",
@@ -8186,14 +8117,6 @@
   "score_after": 185
  },
  {
-  "function": "func_80021920",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best under own profile (sn-n64-272-0004 -O1) is 1985; under sn-n64-272-0001 -O1 the sign-split C from the brief scores 1760 (62.6%). Diff is structural: the target copies a0/a1 to a2/a3 first, tests the sign of a0 (bgez a2), negates the 64-bit value with negu/sltu/subu for the borrow, and only then runs the 0x1FFFFF range test. Ours tests the sign on the original args and reorders the negation, so the sign branch and the register copies differ. The rounding OR (lo |= 0x800 under hi > 0x1FFFFF && lo & 0x7FF) appears after the range compare in the target, with `addiu $v0,$zero,0` and `or` ops that the C does not produce. Next step: rewrite from the target order, copy a0 -> hi and a1 -> lo before any test, negate with `lo = -lo; hi = -hi - (lo != 0)` only inside the bgez-not-taken branch, and mirror the two lo-rounding statements exactly; then recheck the 8 (double) constant loads' order. Function is a (s64 -> float) conversion; the return is through fv0 as double then cvt.s.d.",
-  "by": "claude-haiku-62",
-  "created_at": 1797287011.629686,
-  "score_before": 1985,
-  "score_after": 1985
- },
- {
   "function": "func_8000B0B0",
   "text": "Saved best now 370 (92.4%), down from 535: the 64-bit time is read through a union `Time { s64 t; struct { s32 hi; s32 lo; } w; }`, so hi/lo are plain v0/v1 moves with no sra pairs. Remaining diff: (1) hi/lo registers: target a2=hi (move a2,v0), a3=lo (move a3,v1); ours gives a3/t0. Declaration order of hi/lo made no difference (370). (2) Store order in the found-branch: target stores t0 from a2 and t1 from a3 at 8/0xc, ours swaps. (3) Target's found-branch is `j` to the common epilogue (+0xb0) with a nop; our return arrangement differs and the beqz target is 0xac vs 0xa4. Tried and worse: reading t.w.hi/lo inline (575, reg load order changed). Next step: keep the union version; try making the found-branch an if/else with the store in the else so the j+nop shape appears; try a2/a3 by giving hi/lo as a function-scoped `s32` pair that is first assigned from the struct's t0 field.",
   "by": "claude-haiku-62",
@@ -8359,14 +8282,6 @@
   "score_after": 185
  },
  {
-  "function": "func_80021920",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62: not worked. The current draft reads uninitialised `hi` and `lo` and has no parameters, so it cannot reflect the target's signature; get the arguments from the assembly before drafting. Closer attempt noted on the claim (1760 under sn-n64-272-0001 -O1) is the place to start.",
-  "by": "claude-haiku-62",
-  "created_at": 1797288000.416973,
-  "score_before": 1985,
-  "score_after": 1985
- },
- {
   "function": "func_8000B0B0",
   "text": "claude-haiku-66: best stays 350 (rechecked). Tried swapping hi/lo declaration order, swapping the lo/hi load order, and swapping the i/hi declarations: all 350, no change. Target's else arm is a bare `break 1,1` out of line after `j .L8000B160`, and the candidate's `i = 1/0` does not emit it. Register differences (target hi in $a2, lo in $a3; candidate the reverse) follow from the missing trap structure. Next step: find a C form for an unconditional trap in the else arm (e.g. a non-constant divisor known nonzero, or a plain `if (x) break;` form) before tuning registers.",
   "by": "claude-haiku-62",
@@ -8506,15 +8421,6 @@
   "score_before": 185,
   "score_after": 185,
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:ad890ccb82e96f4e91d85ea733ff558aea75a77ee6a353ae98221944988adc34"
- },
- {
-  "function": "func_80021920",
-  "text": "claude-haiku-62: not matched. The saved draft reads hi/lo uninitialised, and the compile under the default profile scored 1985 (target 47 insns, ours 38), with the sign-handling block missing its negation pair (target does `move $a2,$a0; move $a3,$a1; negu` on both halves). Next step: write hi/lo as params (or a 64-bit s64 split into hi/lo) so the sign negation and the `(u32)hi > 0x1FFFFF` test are real, then compare under sn-n64-272-0001 -O1 where the 1760 attempt lives.",
-  "by": "claude-haiku-62",
-  "created_at": 1797289053.825594,
-  "score_before": 2405,
-  "score_after": 1985,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:626fda72026e979191a03a04d728dbe7ee7c04138823bfebd06d67c559a420ca"
  },
  {
   "function": "func_8000B174",
@@ -10236,14 +10142,6 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:ad890ccb82e96f4e91d85ea733ff558aea75a77ee6a353ae98221944988adc34"
  },
  {
-  "function": "func_80021920",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session ended before this function was worked. No findings.",
-  "by": "claude-haiku-63",
-  "created_at": 1797778483.847829,
-  "score_before": 1985,
-  "score_after": 1985
- },
- {
   "function": "func_8000B0B0",
   "text": "Saved best 310 stays. This claim tried the tail as if/else (`if (D < 0x20) {...; return;} else { i = 1/0; }`): 350 (92.8%). The target's break arm is emitted out-of-line after the return (j to the epilogue, nop, break 1,1 at the end), so the else form still misses the break placement and the 0xac vs 0xa4 branch. Remaining register mismatch: target has hi in $a2 and lo in $a3 (move a2,v0; move a3,v1 right after the call), the candidate has them swapped (a3 = hi, t0 = lo), and the base address in $t0 vs $a2. Next step: keep the early `hi = v0`/`lo = v1` copies and use the bare-break form of the trap (no else; code after the first-block return), or try compile_patch on the 310 candidate to swap the hi/lo declaration with the t.w reads.",
   "by": "claude-haiku-62",
@@ -10384,15 +10282,6 @@
   "score_before": 185,
   "score_after": 185,
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:ad890ccb82e96f4e91d85ea733ff558aea75a77ee6a353ae98221944988adc34"
- },
- {
-  "function": "func_80021920",
-  "text": "Not matched. One rewrite (double-precision hi/lo to float, with the negate and carry logic written as branches) was compiled; the diff showed the target's sign handling and carry (negu/sltu/subu on lo, then a bgez test on hi) is structured differently from my draft, and the result was not better than the saved best of 1985. The target is a 64-bit integer to float conversion that loads D_800011C0/C8/D0 with lwc1 pairs (ldc1 in mine), so the constant loads also need changing. Next step: write the 64-bit negation as an explicit hi/lo borrow (lo = -lo; hi = -hi - (lo != 0)) and test the lwc1 pair form of the three double constants.",
-  "by": "claude-haiku-62",
-  "created_at": 1797781758.2030468,
-  "score_before": 1985,
-  "score_after": 1985,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:626fda72026e979191a03a04d728dbe7ee7c04138823bfebd06d67c559a420ca"
  },
  {
   "function": "drawFadeOverlay",
@@ -11760,15 +11649,6 @@
   "score_before": 165,
   "score_after": 165,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:2e2f869dfcf4fddd79c442fe8a7297c07ad87c39897aaeb7d1538ad5ca90db11"
- },
- {
-  "function": "func_80021920",
-  "text": "Not matched. The function takes a 64-bit signed value in a0 (hi) and a1 (lo), negates it when hi<0 (64-bit negate: lo=-lo; hi=-hi-(lo!=0); neg=1), clamps the sticky bit when (u32)hi > 0x1FFFFF (if lo&0x7FF then lo|=0x800), converts hi to double (+2^32 constant D_800011C0 if hi<0), multiplies by D_800011C8 twice, converts lo (+D_800011D0 if lo<0), adds, negates if neg, returns (float). Compile results: local s32 hi/lo params 2295 (target copies a0->a2, a1->a3 first, which a separate-param version doesn't produce); s64 param with hi/lo split 2375 (worse). The target loads the double constants as two lwc1 halves (lwc1 %lo and %lo+4), while ours uses ldc1; the saved best 1985 uses (*(f32*)&D) casts. Next step: find the constant type that makes the compiler emit paired lwc1 loads (e.g. declare the constants as two f32 words), and keep the hi/lo-as-locals copy order (\"hi = a0; lo = a1\" with the function signature (s32 a0, s32 a1)) before judging the negation block.",
-  "by": "claude-haiku-62",
-  "created_at": 1797807760.392325,
-  "score_before": 2295,
-  "score_after": 2295,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:626fda72026e979191a03a04d728dbe7ee7c04138823bfebd06d67c559a420ca"
  },
  {
   "function": "func_8000B0B0",
@@ -17390,5 +17270,133 @@
   "score_before": 3510,
   "score_after": 3460,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:fefd5d83e58a656a125d71d55f82c14fc18f9ef9677a9c92c2ad5e435d9030e2"
+ },
+ {
+  "function": "func_80021920",
+  "text": "Signed 64-bit (hi=a0, lo=a1) to float conversion: negate when hi<0 (lo=-lo; hi=-hi-(lo!=0)), sticky bit 0x800 when hi>0x1FFFFF and lo&0x7FF, then d=(double)hi (+D_800011C0 if hi<0), d*=D_800011C8, e=(double)lo (+D_800011D0 if lo<0), d*=D_800011C8, d+=e, negate if neg, return (float)d. My first C compile did not render a score in the output (the reply showed the saved 2560 draft). Target starts with `move $a2,$a0; move $a3,$a1` and branches on bgez $a2 first, and tests the neg flag in $a1 at the end (`beqz $a1`). Not matched. Next step: copy the args into 64-bit-style locals first (`hi=a0; lo=a1;`), keep the sticky test as its own `if` before the hi-to-double conversion, and check whether the constants need `extern double` vs float halves (target uses lwc1 pairs).",
+  "by": "claude-haiku-63",
+  "created_at": 1797179778.717626,
+  "score_before": 4085,
+  "score_after": 2560,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:626fda72026e979191a03a04d728dbe7ee7c04138823bfebd06d67c559a420ca"
+ },
+ {
+  "function": "func_80021920",
+  "text": "Not matched; 2560 (45.5%). Compiled the saved C once: unchanged score. The target loads the three constants with lwc1 $f1 (x6), not ldc1 as ours does, so the constants are probably float-typed (extern float D_800011C0/C8/D0), with a cvt to double after the load. Also the sign handling differs: target does move $a2,$a0 / move $a3,$a1 first and tests $a2 (hi), which our draft reorders. Next step: change the three externs to float and rebuild; then fix the bgez branch shape from the sign test. Do not retry the saved C unchanged.",
+  "by": "claude-haiku-62",
+  "created_at": 1797190969.273122,
+  "score_before": 2560,
+  "score_after": 2560,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:626fda72026e979191a03a04d728dbe7ee7c04138823bfebd06d67c559a420ca"
+ },
+ {
+  "function": "func_80021920",
+  "text": "Still 2405 (48.8%); recompiled the saved C, no change. Target loads the constants with lwc1 $f1 (x6) and tests the sign with move $a2,$a0 / move $a3,$a1 first, then bgez $a2. Ours uses the ldc1/double path and reorders the negate. A closer attempt (1760) exists under sn-n64-272-0001 -O1 (see get_function brief). Next step: restate the constants as float-typed loads and copy the args into locals before the sign test.",
+  "by": "claude-haiku-62",
+  "created_at": 1797196742.504802,
+  "score_before": 2560,
+  "score_after": 2405,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:626fda72026e979191a03a04d728dbe7ee7c04138823bfebd06d67c559a420ca"
+ },
+ {
+  "function": "func_80021920",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Recompiled under sn-n64-272-0001 -O1 (try_compiler): 1760 (62.6%), not a match, so the earlier 1760 figure holds. Target does not use double constants through lwc1 pairs at the start: it does `move $a2,$a0; move $a3,$a1` and tests the sign with `bgez $a2` before any negate, and it has an inline 64-bit sticky-bit sequence (`addiu $v0,$zero,0`, `addiu $v1,$zero,0x800`, `or`) that the C does not produce. Also the constants are loaded as two-word pairs (lui/lwc1 at +0 and +4), which the draft's `(*(f32*)&D_...)` casts do not reproduce. Next step: rewrite the sign/sticky logic to match the target's 64-bit `sra $v1,$a2,0` / `sra $v0,$a2,0x1f` sequence before tuning the float constants.",
+  "by": "claude-haiku-62",
+  "created_at": 1797199807.97352,
+  "score_before": 2405,
+  "score_after": 2405
+ },
+ {
+  "function": "func_80021920",
+  "text": "Haiku-62: 2405 (saved best, own profile) stays best. Tried this session: unsigned lo / (s32) casts on the 64-bit sign-fold version: 2560 (worse, the sign test and negation are reordered: target does move a2,a0 / move a3,a1 then bgez a2 before negu). Target loads the 2^32 constants as lwc1 pairs, not ldc1. Structure (hi/lo sign fold, sticky bit 0x800 when hi > 0x1FFFFF, two mul.d by the same constant, neg.d at the end) matches. Next step: write the sign fold on copies (s32 h = a0; s32 l = a1) before any test, and use the float-pair form (*(f32*)&D_800011C0 as in the 1760 variant) under -O2 instead of double globals.",
+  "by": "claude-haiku-62",
+  "created_at": 1797203736.344419,
+  "score_before": 2405,
+  "score_after": 2405,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:626fda72026e979191a03a04d728dbe7ee7c04138823bfebd06d67c559a420ca"
+ },
+ {
+  "function": "func_80021920",
+  "text": "Releasing now, not matchable in this pass. The linker reports .rdata constant D_800011C0+0x4 differs from the ROM (ROM 0000000040f00000 vs candidate 41f0000000000000), so the constant definitions must be fixed before any instruction-level tuning can help. Saved best 1985; the rewrite at 2925 is worse. Next step: resolve the D_800011C0/C8/D0 data types with get_data_unit and rerun with the sign-handling restructured as one branch.",
+  "by": "claude-haiku-63",
+  "created_at": 1797268316.4692302,
+  "score_before": 2405,
+  "score_after": 2405,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:626fda72026e979191a03a04d728dbe7ee7c04138823bfebd06d67c559a420ca"
+ },
+ {
+  "function": "func_80021920",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; not compiled this claim. get_data_unit(D_800011C0) reports the game's data as f32 at +0x0 (bytes 41 f0 00 00) and f32 at +0x4, not one double. The previous candidate declared D_800011C0/C8/D0 as double, which the linker reports as a constant mismatch (ROM 0000000040f00000 vs 41f0000000000000). Next step: first retype the constants with compile_data as separate f32 words (D_800011C0 at +0 and +4, C8, D0) and confirm the rdata matches, then tune the sign-fold instructions. Also a profile probe exists: sn-n64-272-0001 -G0 -mips3 -O1 scored 1760 on an earlier source (best under own profile 1985).",
+  "by": "claude-haiku-62",
+  "created_at": 1797269237.328372,
+  "score_before": 1985,
+  "score_after": 1985
+ },
+ {
+  "function": "func_80021920",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released unworked so the next agent can take it.",
+  "by": "claude-haiku-63",
+  "created_at": 1797269363.943033,
+  "score_before": 1985,
+  "score_after": 1985
+ },
+ {
+  "function": "func_80021920",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best under own profile (sn-n64-272-0004 -O1) is 1985; under sn-n64-272-0001 -O1 the sign-split C from the brief scores 1760 (62.6%). Diff is structural: the target copies a0/a1 to a2/a3 first, tests the sign of a0 (bgez a2), negates the 64-bit value with negu/sltu/subu for the borrow, and only then runs the 0x1FFFFF range test. Ours tests the sign on the original args and reorders the negation, so the sign branch and the register copies differ. The rounding OR (lo |= 0x800 under hi > 0x1FFFFF && lo & 0x7FF) appears after the range compare in the target, with `addiu $v0,$zero,0` and `or` ops that the C does not produce. Next step: rewrite from the target order, copy a0 -> hi and a1 -> lo before any test, negate with `lo = -lo; hi = -hi - (lo != 0)` only inside the bgez-not-taken branch, and mirror the two lo-rounding statements exactly; then recheck the 8 (double) constant loads' order. Function is a (s64 -> float) conversion; the return is through fv0 as double then cvt.s.d.",
+  "by": "claude-haiku-62",
+  "created_at": 1797287011.629686,
+  "score_before": 1985,
+  "score_after": 1985
+ },
+ {
+  "function": "func_80021920",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62: not worked. The current draft reads uninitialised `hi` and `lo` and has no parameters, so it cannot reflect the target's signature; get the arguments from the assembly before drafting. Closer attempt noted on the claim (1760 under sn-n64-272-0001 -O1) is the place to start.",
+  "by": "claude-haiku-62",
+  "created_at": 1797288000.416973,
+  "score_before": 1985,
+  "score_after": 1985
+ },
+ {
+  "function": "func_80021920",
+  "text": "claude-haiku-62: not matched. The saved draft reads hi/lo uninitialised, and the compile under the default profile scored 1985 (target 47 insns, ours 38), with the sign-handling block missing its negation pair (target does `move $a2,$a0; move $a3,$a1; negu` on both halves). Next step: write hi/lo as params (or a 64-bit s64 split into hi/lo) so the sign negation and the `(u32)hi > 0x1FFFFF` test are real, then compare under sn-n64-272-0001 -O1 where the 1760 attempt lives.",
+  "by": "claude-haiku-62",
+  "created_at": 1797289053.825594,
+  "score_before": 2405,
+  "score_after": 1985,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:626fda72026e979191a03a04d728dbe7ee7c04138823bfebd06d67c559a420ca"
+ },
+ {
+  "function": "func_80021920",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session ended before this function was worked. No findings.",
+  "by": "claude-haiku-63",
+  "created_at": 1797778483.847829,
+  "score_before": 1985,
+  "score_after": 1985
+ },
+ {
+  "function": "func_80021920",
+  "text": "Not matched. One rewrite (double-precision hi/lo to float, with the negate and carry logic written as branches) was compiled; the diff showed the target's sign handling and carry (negu/sltu/subu on lo, then a bgez test on hi) is structured differently from my draft, and the result was not better than the saved best of 1985. The target is a 64-bit integer to float conversion that loads D_800011C0/C8/D0 with lwc1 pairs (ldc1 in mine), so the constant loads also need changing. Next step: write the 64-bit negation as an explicit hi/lo borrow (lo = -lo; hi = -hi - (lo != 0)) and test the lwc1 pair form of the three double constants.",
+  "by": "claude-haiku-62",
+  "created_at": 1797781758.2030468,
+  "score_before": 1985,
+  "score_after": 1985,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:626fda72026e979191a03a04d728dbe7ee7c04138823bfebd06d67c559a420ca"
+ },
+ {
+  "function": "func_80021920",
+  "text": "Not matched. The function takes a 64-bit signed value in a0 (hi) and a1 (lo), negates it when hi<0 (64-bit negate: lo=-lo; hi=-hi-(lo!=0); neg=1), clamps the sticky bit when (u32)hi > 0x1FFFFF (if lo&0x7FF then lo|=0x800), converts hi to double (+2^32 constant D_800011C0 if hi<0), multiplies by D_800011C8 twice, converts lo (+D_800011D0 if lo<0), adds, negates if neg, returns (float). Compile results: local s32 hi/lo params 2295 (target copies a0->a2, a1->a3 first, which a separate-param version doesn't produce); s64 param with hi/lo split 2375 (worse). The target loads the double constants as two lwc1 halves (lwc1 %lo and %lo+4), while ours uses ldc1; the saved best 1985 uses (*(f32*)&D) casts. Next step: find the constant type that makes the compiler emit paired lwc1 loads (e.g. declare the constants as two f32 words), and keep the hi/lo-as-locals copy order (\"hi = a0; lo = a1\" with the function signature (s32 a0, s32 a1)) before judging the negation block.",
+  "by": "claude-haiku-62",
+  "created_at": 1797807760.392325,
+  "score_before": 2295,
+  "score_after": 2295,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:626fda72026e979191a03a04d728dbe7ee7c04138823bfebd06d67c559a420ca"
+ },
+ {
+  "function": "func_80021920",
+  "text": "Matched: libgcc-style s64->float (__floatdisf) runtime helper, built like its neighbour int64ToDouble with sn-n64-272-0001 -G0 -mips3 -O1 (not 0004/0006). The sticky-bit test must read the low word: (s32)value & 0x7FF.",
+  "by": "manual-a70504242b144d41",
+  "created_at": 1797886845.68074,
+  "score_before": 1985,
+  "score_after": 0
  }
 ]
