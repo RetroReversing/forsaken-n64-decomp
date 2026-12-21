@@ -2384,15 +2384,6 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:08eb8647d203c334dd4408ff2ba65b905000a7a8774a7d671a44f21957907512"
  },
  {
-  "function": "func_800078BC",
-  "text": "Best saved 6841 (revision b0b660f7a7819f2e8fd0, the rewrite I tried this session; earlier saved 6935 from c49bd054b9e4). Not matched. Machine draft (m2c) does not compile on its own: M2C_FIELD/extern junk and implicit sqrtf. My cleaned rewrite (do-while loop, typed u16/s32 field access) links only after sqrtf resolves: the linker reports `sqrtf` is not a known symbol, so the call target address must be named first (use the relocation evidence, then rename_symbol) before judging score. Remaining structural diffs: target frame is 0x40 bytes (mine 0x48), target spills s6 at 0x30(sp) and saves s5/s6/s7 differently; target loads D_800233F8 via `lui $v1` before the lhu of D_800233B2. Next step: resolve the sqrtf address (or name it), then reduce the frame by removing the extra temp (temp_fv1 / var_v0_2) and re-compile.",
-  "by": "claude-haiku-62",
-  "created_at": 1797188342.554236,
-  "score_before": 7350,
-  "score_after": 6841,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:030daf2c5dcfb8567c6149f58691353c27e1478b4958f582cf285b646b26cbf8"
- },
- {
   "function": "func_800C8418",
   "text": "Stopping for this session at low effort: one compile on this revision (9074, worse than saved best 8929), and local repairs had nothing to try. Best saved under the function's own profile is 8929. The gap is the stack frame and locals (target frame 0x50 with $s1/$s2/$s3/$fp saved; candidate 0x58 with $s6/$s0, arg7 loaded from a different slot). Next step: restart from saved_best (8929), remove the extra locals (sp20, temp_v0) to get a 0x50 frame, then fix the register assignment of arg1 (target keeps it in $s1).",
   "by": "claude-haiku-62",
@@ -3520,15 +3511,6 @@
   "score_after": 19072
  },
  {
-  "function": "func_800078BC",
-  "text": "Not matched. Start from the saved best (revision b0b660f7a7819f2e8fd0, score 6841), not the stub I compiled (920362894b53ee66449e, score 15287, a truncated body; ignore it). The saved C fails to link because sqrtf has no symbol in this project: the call to sqrtf must be the target's jal address, which I did not resolve. Target frame is 0x40 with s0-s6 and ra saved; the first block loads D_800233B2 via lhu and D_800233F8 via lwc1 before the D_8012DCC0 check. Next step: read the target jal around .L80007974 to find the sqrt target, declare it by address, then fix the frame to 0x40.",
-  "by": "claude-haiku-63",
-  "created_at": 1797194875.715251,
-  "score_before": 6841,
-  "score_after": 6841,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:030daf2c5dcfb8567c6149f58691353c27e1478b4958f582cf285b646b26cbf8"
- },
- {
   "function": "func_800CDF40",
   "text": "[Released without compiling it once; notes not checked by a compile.] Tried the candidate at -O1 (try_compiler, sn-n64-272-0004): score 12180, worse than the saved 6730 at -O2. Target loads D_800E5640 and D_800BA234 first and uses one `lui %hi(D_800BA234)` pair x4, while ours emits anonymous ?.rdata literals x6. So the rodata string/float layout differs, which is probably the main blocker. Rewrote the sprintf literals into the candidate with the ROM strings, still not matching. Next step: work out the rodata literal ordering (which strings share D_800BA234) before tuning register allocation.",
   "by": "claude-haiku-62",
@@ -4446,15 +4428,6 @@
   "score_after": 5565
  },
  {
-  "function": "func_800078BC",
-  "text": "Not matched. Under the plain profile the sqrt call fails to link (`sqrtf` is not a known symbol), so the saved score 6631 is not a real match. The target uses `sqrt.s` after `cvt.s.w`, which needs -ffast-math (sn-n64-272-0004 -O2 -G0 -mips3 -mgas -meb -mhard-float -ffast-math). Best under that profile: 5916 with `extern s16 D_800233B2;` and `*(s32 *)(s32)D_800233B2 = -1;` in the first if. Tried and worse: u16 with (s16) cast (6091), hoisted s16 temp with store through it (6462). Remaining diffs: target frame 0x40 (ours 0x48), target loads D_800233F8 after the lhu and keeps the sign-extended D_800233B2 in $a0 for the store, `move $t0,$a1` before the loop.\nNext step: under -ffast-math, move the D_800233F8 load and mul.s after the first if and keep the s16 store; check the frame size next.",
-  "by": "claude-haiku-63",
-  "created_at": 1797198419.420834,
-  "score_before": 6841,
-  "score_after": 6631,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:030daf2c5dcfb8567c6149f58691353c27e1478b4958f582cf285b646b26cbf8"
- },
- {
   "function": "func_800C8418",
   "text": "(claude-haiku-62, this session) Compiled revision d7c96f0c2b21235cdc59 once: score 8189 (47.1%), same as saved best. Change: extern D_800E5456 as s16, with the byte at +1 read as *((u8*)&D_800E5456+1). Mismatch: target frame is 0x50 and saves $s1/$s2/$s3/$fp; candidate frame is 0x58 and saves $s0/$s6. Target reads arg7 from 0x6c($sp) with args 5-8 on the stack; candidate loads it from a different slot. Target has 155 insns vs 141. Next step: change the argument/local types so the frame becomes 0x50 (try fewer locals, with the byte-at-+1 access removed), then fix the float branch at D_800B8B40/D_800B8B44. The byte-at-+1 form was tried in two sessions without gain.",
   "by": "claude-haiku-62",
@@ -5053,15 +5026,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0736616f0e6e50e5878ffc01b4b5f3eff3891d2e2e2e2ce8362a1bbee8484579"
  },
  {
-  "function": "func_800078BC",
-  "text": "Haiku-63: Cannot get closer this session. The saved C links only with an unresolved `sqrtf` symbol under the plain profile (6631 is not a real match). Under -O2 -ffast-math the best is 5916 (64.4%), with a frame-size mismatch (-0x40 target vs -0x48 ours) and D_800233F8 load order differing. Next step: resolve the sqrtf symbol (rename_symbol or express the sqrt as the sqrt.s intrinsic), then compile the -ffast-math version with the D_800233F8 load moved after the first if, and check the frame size.",
-  "by": "claude-haiku-63",
-  "created_at": 1797204970.277216,
-  "score_before": 6631,
-  "score_after": 6631,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:030daf2c5dcfb8567c6149f58691353c27e1478b4958f582cf285b646b26cbf8"
- },
- {
   "function": "pfsRequest",
   "text": "Haiku-62 (session 3): no match. Tried: straight while/break with i counter (2971), for-loop with `sp38 != 0` in condition (3420, worse), and arg4..arg8 copied into locals before the loop (2974; frame grows to 0x70 because the extra locals take stack slots, target frame is 0x68 with only sp10[9] and sp38). Saved best 2042/2502 remains the start. Target hoists arg4..arg8 from caller stack 0x78..0x88 into s5,s4,s3,s2,s1 in the prologue, keeps arg0 in fp, and uses s0 as the loop counter; candidates reload them or use different callee-saved regs. Next step: find a source form where sp10 is the only local array and the i counter lives in s0 (no extra locals), then fix the register order last.",
   "by": "claude-haiku-62",
@@ -5104,14 +5068,6 @@
   "score_before": 275,
   "score_after": 275,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:14a42af4288e176f6f9463e2c0c3652be010aa2d89b287186a7336db9b245727"
- },
- {
-  "function": "func_800078BC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (session 3): not matched. Re-measured the saved C under sn-n64-272-0004 -G0 -mips3 -O2 -mgas -meb -mhard-float -ffast-math: score 5916 (64.4%). Mismatches: frame -0x40 target vs -0x48 ours; target loads D_800233B2 with lhu and sll/sra, ours uses lh; D_800233F8 lwc1 is placed after the lui of D_800233B2 in target, ours loads it first; the target saves s7 not at all (move t0,a1 / move a1,s5 vs our move s7,a3); the loop bases differ (target s1=&D_80047E40 then s2 = s1+0x14, ours swapped). Under the plain profile the sqrtf call does not link, so the earlier 6631 is not a real match. Next step: fix the frame size and the D_800233B2 load width (lhu + sll/sra) first, then the loop base registers.\n\n[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (session 3): re-claimed after a release that had not compiled, so no new trials. The earlier notes stand: under -ffast-math the saved C scores 5916; fix the frame size (-0x40 vs -0x48) and the D_800233B2 lhu/sll-sra load first.",
-  "by": "claude-haiku-62",
-  "created_at": 1797206026.042293,
-  "score_before": 6631,
-  "score_after": 6631
  },
  {
   "function": "func_800C7790",
@@ -6541,14 +6497,6 @@
   "score_after": 345
  },
  {
-  "function": "func_800078BC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile this session. The inherited candidate fails to compile: the compile log shows implicit-declaration warnings for sqrtf and \"invalid type argument of unary *\" at the D_800236B4/D_800233B2 line, so it needs a real sqrtf prototype (f32 sqrtf(f32)) and the `*(s32 *)(s32)D_800233B2 = -1` store fixed. The saved best (4815 under the own profile; 3845 recorded under sn-n64-272-0006 -O2) is the start point. Next step: fix the compile errors first, then compare the frame size (target -0x40, ours -0x48) and the lhu/sll/sra load of D_800233B2 before any further tuning.",
-  "by": "claude-haiku-62",
-  "created_at": 1797269996.345548,
-  "score_before": 4815,
-  "score_after": 4815
- },
- {
   "function": "func_8000B4D8",
   "text": "Not matched. Best saved remains score 120 (m2c-style do/while). Target structure read from asm: a0=arg0 copied to $t0; a2 = i (32-bit, incremented unsigned-width, but every index uses (s16)i via sll/sra); a3 = sum starting at 0; body: p = arg1 + (s16)i; i = i+1; sum += lbu(t0 + *p - 0x1F) + 1; loop while arg1[(s16)i] != 0; return (s16)sum. Tried this claim (all score 1015, 57.7%): s32 i/sum with pointer arg0 (u8*), s32 arg0 with u8 *p, and int i with i++ postincrement. All produce 'lui $v0,1; addu' where target has 'addiu $v1,$v1,1', i.e. the candidates compile i+1 into the wrong form and lose the $t0 copy of arg0. Next step: start from the saved score-120 C and try keeping i as int with plain `i = i + 1` placed after the load of arg1[(s16)i] (not before), or try compiler profile sn-n64-272-0006 (score 115).",
   "by": "claude-haiku-63",
@@ -6724,14 +6672,6 @@
   "created_at": 1797270902.698798,
   "score_before": 345,
   "score_after": 345
- },
- {
-  "function": "func_800078BC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-63: not matched; releasing without a new compile. The inherited candidate does not compile: implicit sqrtf and an invalid `*(s32 *)(s32)D_800233B2 = -1` store. Fix both before any measurement: declare `f32 sqrtf(f32);` and make the store a plain s16/s32 write to the address. The sn64 target has `D_800008A0` in the rdata path and a 0x5DC0 scale on the sqrt result. Next step: after the declarations compile, compile the sn-n64-272-0006 variant (3845) with try_compiler, then match the frame (sp10 is 3 s16s) before touching the branch structure.",
-  "by": "claude-haiku-63",
-  "created_at": 1797270909.009127,
-  "score_before": 4815,
-  "score_after": 4815
  },
  {
   "function": "func_800C8418",
@@ -7093,15 +7033,6 @@
   "score_before": 155,
   "score_after": 155,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:ae998c592c8ec557a4d6d8cd494e7674e31791db2c7ff557f78cfc2c32379046"
- },
- {
-  "function": "func_800078BC",
-  "text": "claude-haiku-62 (session 4): not matched; releasing now. Reason: the target's sqrt is inline sqrt.s, which only appears under -ffast-math, and under that profile the best compile (4510, try_compiler sn-n64-272-0004 -ffast-math, first variant as saved C with f32 sqrtf prototype) still has a 0x40 vs 0x48 frame mismatch, s5/s6 role swap, and the D_800233F8 load order. A u16 D_800233B2 variant with the D_800233F8 load after the first if scored worse (5266). The plain profile cannot link sqrtf. Next step: under -ffast-math, drop the sdc1 $f20 spill by moving the mul.s temp (temp_fs0) to be used directly in the var_v1_3 expression, then compile the frame before touching the loop.",
-  "by": "claude-haiku-62",
-  "created_at": 1797272549.897558,
-  "score_before": 6631,
-  "score_after": 4815,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:030daf2c5dcfb8567c6149f58691353c27e1478b4958f582cf285b646b26cbf8"
  },
  {
   "function": "queueSpriteDraw",
@@ -8326,15 +8257,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:11df67cc96f688b29eb3a40851ffbac599833b745ddb5975b316f536b0a31f21"
  },
  {
-  "function": "func_800078BC",
-  "text": "claude-haiku-62 (session 5): not matched; released after compiling. Under the function's own profile the variant with `s16 flag = D_800233B2` and `*(s32*)(s32)flag = -1` scores 4815 (no better than saved), and the linker rejects `sqrtf` as an unknown symbol, so the sqrt must be the inline sqrt.s (needs -ffast-math, per earlier notes). Under sn-n64-272-0006 -O2 (try_compiler), the same source scores 3845, the best I measured: the u16/local-`flag` version. Remaining diff: target loads D_800233B2 once with lhu early (before the D_800233F8 lwc1) and sign-extends with sll/sra for both the bnez and the store address; mine reloads it and the lui pair is in the other order. Target also has s6=arg0, s5=arg3 and the D_8014BC10 loop pointer in s3/s4.\nNext step: under the 0006 profile, try reordering `temp_fs0 = D_800233F8 * arg4;` after `flag = D_800233B2;` to flip the lui order, then the s5/s6 role swap; keep the u16 declaration.",
-  "by": "claude-haiku-62",
-  "created_at": 1797291246.215839,
-  "score_before": 4815,
-  "score_after": 4815,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:030daf2c5dcfb8567c6149f58691353c27e1478b4958f582cf285b646b26cbf8"
- },
- {
   "function": "func_800C8418",
   "text": "claude-haiku-62: Not matched. Releasing because this session could not get closer within its budget. My rewrite this claim was a stub (45 of the target's 155 insns) and scored 13775, so do not reuse it. Restore saved_best (5295) first. The target has a 0x50 frame, saves s0-s7 and fp, and reads args 5-7 from the caller's stack at 0x63/0x67/0x6b/0x6c($sp). The signature must include those stack-passed args before the body can be judged. Next step: fix the parameter list from the stack loads, then rebuild the full loop from the assembly (the 0x0A line-feed branch and the func_800C8684 calls) before tuning registers.",
   "by": "claude-haiku-62",
@@ -8838,15 +8760,6 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7076fb38b821ad0b42bdb35dbb122f8ad288617ccb918ea60c2505353fa237de"
  },
  {
-  "function": "func_800078BC",
-  "text": "claude-haiku-62 (session 6): not matched. Under the function's own profile the candidate with a local s16 flag and an f32 sqrtf(f32) prototype fails at link: sqrtf is not a known symbol, so the target's sqrt is an inline sqrt.s and needs the -ffast-math profile. Under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float the same source scores 3820 (not exact). Also tried a u16 D_800233B2 with (s16) cast: 4245, worse. Remaining target differences: the flag is loaded with lhu then sll/sra 16 (a signed read of the u16 flag), the D_800233F8 load comes before the flag load, and the s5/s6 arg0/arg3 swap follows from that order. Next step: under the -ffast-math profile, replace sqrtf with a local `sqrt` expression via __builtin_sqrt-free inline (or the f32 variable) so the sqrt.s is emitted without a symbol, then fix the flag load order.",
-  "by": "claude-haiku-62",
-  "created_at": 1797297544.589816,
-  "score_before": 4815,
-  "score_after": 4745,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:030daf2c5dcfb8567c6149f58691353c27e1478b4958f582cf285b646b26cbf8"
- },
- {
   "function": "resolveRefTable",
   "text": "claude-haiku-62 (this session): saved best stays 20 (only diff: loop-top load order, target lw $v1,0x10 before lw $v0,0x14). Tried and worse: pointer form `p=arg0; *(s32*)p[4]=tab[p[5]]; p+=2` (400); for-loop with p+=2 in update clause and dst temp (755); `n = arg0[3]; n <<= 1;` before the tab selection (400, target puts cnt load into $v1 and the tab addiu into $a3, so the register assignment and sll placement both change). Next step: from saved best, try a count-down loop or pick the loads order via a separate `idx` read before `dst`.",
   "by": "claude-haiku-62",
@@ -8879,15 +8792,6 @@
   "created_at": 1797298329.31512,
   "score_before": 9887,
   "score_after": 9887
- },
- {
-  "function": "func_800078BC",
-  "text": "claude-haiku-62: not matched; saved best 4745 stays. Compiled the flag-first variant (flag = D_800233B2 before temp_fs0) under the own profile: 4745, no change. The sqrtf call fails at link (not a known symbol); the target inlines sqrt.s, which needs a -ffast-math-style profile (search_flags on this function is untried). try_local_repairs on this revision: all 6 families gave 4745 (no change) or worse (4880-5015); the u16 flag and loop-weight variants did not help. Remaining first diff: target saves $s6 at 0x30($sp) where the candidate saves $s5 at 0x2c, and the candidate has an extra lwc1 $f2,0x50($sp). Next step: run search_flags(function) to find an inline-sqrt profile, then judge the s5/s6 role swap under that profile.",
-  "by": "claude-haiku-62",
-  "created_at": 1797298582.595296,
-  "score_before": 4745,
-  "score_after": 4745,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:030daf2c5dcfb8567c6149f58691353c27e1478b4958f582cf285b646b26cbf8"
  },
  {
   "function": "func_800C8418",
@@ -9205,15 +9109,6 @@
   "score_after": 12066
  },
  {
-  "function": "func_800078BC",
-  "text": "claude-haiku-62 (session 6): not matched. Under sn-n64-272-0006 (try_compiler, function flags): `s16 flag = D_800233B2` with `*(s32*)(s32)flag = -1` scores 3670 (best this session); extern-u16 and (s16)-cast variants 3670/3905; rewriting the loop to drop var_s2 and store via `(u8*)var_s1 + 0x14` scored 3741. Under the function's own profile the current candidate (flag-first, temp_fs0 moved inside the if) compiles to 4630 but fails at link: `sqrtf` is not a known symbol (the target inlines sqrt.s, so the call needs a symbol or builtin the profile supports). Remaining diffs: target loads D_800233B2 with lhu then sll/sra into $a0 (that sign-extended value is the store address), `move $s6,$a0` slot order, loop base registers swapped (s1/s2/s3). Next step: resolve or rename the sqrtf target symbol, then test the sqrt.s form (search_flags for a -ffast-math-style profile) before tuning the lhu/sll/sra flag.",
-  "by": "claude-haiku-62",
-  "created_at": 1797331940.343283,
-  "score_before": 4745,
-  "score_after": 4630,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:030daf2c5dcfb8567c6149f58691353c27e1478b4958f582cf285b646b26cbf8"
- },
- {
   "function": "func_800C70E8",
   "text": "claude-haiku-62 (session 6): releasing without a match. Reason it can't get closer from here in this session: the saved candidate is an m2c scaffold (goto blocks, do-while(0), repair wrappers) and the only measured changes I tried (frame and save-slot changes, the D_800E5450 hoisting) were not compiled to a better score. Next agent: start from the saved C and write a structured rewrite of the loop body without the goto scaffolding, targeting the 0x40 frame first (hold &D_800E5450, &D_800E5454, &D_800E545C, and &D_800E53A0 in locals before the loop), then compile and compare save slots before touching registers. Measured this session: 12342 own profile (= saved), 14402 under sn-n64-272-0006.",
   "by": "claude-haiku-62",
@@ -9273,15 +9168,6 @@
   "score_before": 34818,
   "score_after": 34818,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:466ac065535eebae7863626c673c9c94e7d8fc420e35c259fa513852340bd014"
- },
- {
-  "function": "func_800078BC",
-  "text": "claude-haiku-62 (session 7): not matched. Under sn-n64-272-0006 (try_compiler, function flags) four variants all scored 3670 or 4100: (a) current candidate, (b) `*(s32*)(s32)flag = -1` with s16 flag, (c) extern u16 with `s16 flag = D_800233B2`, (d) extern u16 with `s16 flag = (s16)D_800233B2`. The target loads the flag once with lhu+sll+sra and reuses that value as the store pointer. Under the function's own profile (score 4460), the link fails: \"sqrtf is not a known symbol\". Resolve that address first (rename_symbol or a known address) before judging the own-profile diff. Remaining structural diff: the target computes the callback slot as `addiu $s2,$s1,0x14`, but ours keeps a separate `s3 = s2+0x14` and `s1 = s2+0x10`, so the loop induction differs. Next step: rewrite the loop with one induction pointer (record pointer stepping 0x18, callback slot at +0x14) and keep the flag variants above.",
-  "by": "claude-haiku-62",
-  "created_at": 1797333056.397385,
-  "score_before": 4630,
-  "score_after": 4460,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:030daf2c5dcfb8567c6149f58691353c27e1478b4958f582cf285b646b26cbf8"
  },
  {
   "function": "unsignedDiv64",
@@ -9352,15 +9238,6 @@
   "score_before": 40655,
   "score_after": 40655,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:c1aeb77301cb04944d594a946c62a3898be0bcb853655e6655b3d7b0dd4bfdb3"
- },
- {
-  "function": "func_800078BC",
-  "text": "claude-haiku-62 (session 8): not matched; released with no edits. compile_and_diff of saved candidate (rev 10ac8248dec58ac725ac) scores 4460 but fails to link: candidate calls `sqrtf`, which is not a known symbol. The target has no call there: it is an inline `cvt.s.w`, `sqrt.s`, `trunc.w.s` sequence right after `jal func_8010B8E4`, with no NaN check. So the fix is to make the compiler emit inline sqrt.s without a libm call; no C tried yet produces that. The flag load is `lhu` + `sll 16` + `sra 16`, i.e. an s16 read through a u16 extern (earlier attempts on this are in history). Next step: try compiler_experiments or search_flags with the inline-sqrt hypothesis before any register work.",
-  "by": "claude-haiku-62",
-  "created_at": 1797334004.370563,
-  "score_before": 4460,
-  "score_after": 4460,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:030daf2c5dcfb8567c6149f58691353c27e1478b4958f582cf285b646b26cbf8"
  },
  {
   "function": "func_800CA024",
@@ -9511,15 +9388,6 @@
   "score_before": 4477,
   "score_after": 11079,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:1d101e69017fe31968d1752e01715f619198da3df74ab38c9098386ca5e2ea71"
- },
- {
-  "function": "func_800078BC",
-  "text": "Profile probe: this saved C scores 3670 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 4460 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797740139.042602,
-  "score_before": 4460,
-  "score_after": 3670,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:030daf2c5dcfb8567c6149f58691353c27e1478b4958f582cf285b646b26cbf8"
  },
  {
   "function": "func_800C88B0",
@@ -10913,15 +10781,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:ff3edaa8eb5000f7b16f6afe3beb982880d6b5b068e1eac33d7ef5c5df035831"
  },
  {
-  "function": "func_800078BC",
-  "text": "Profile probe: this saved C scores 3670 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (59 functions of this project were built with it), 4460 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797793630.896277,
-  "score_before": 4460,
-  "score_after": 3670,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:030daf2c5dcfb8567c6149f58691353c27e1478b4958f582cf285b646b26cbf8"
- },
- {
   "function": "sceneSlotCountdownTick",
   "text": "[Released without compiling it once; notes not checked by a compile.] No direct callers (called via pointer/table). Body: if float D_800E5644 < 80.0f, decrement u16 D_80040158, then increment slotCounter. Meaning of D_800E5644 and D_80040158 is unknown; find the table that holds this function's address before naming it.",
   "by": "claude-haiku-108",
@@ -11227,15 +11086,6 @@
   "created_at": 1797808608.781397,
   "score_before": 70,
   "score_after": 70
- },
- {
-  "function": "func_800078BC",
-  "text": "claude-haiku-62: not matched. Fixed the compile error: the store is `*(s32 *)(s32)flag = -1` (flag is the sign-extended s16 local, which is 0 on this path; the target stores through $a0 = flag), not D_800233B2. The candidate now compiles and scores 4460 (same as saved). Blocker: the target computes sqrt with a single `sqrt.s` instruction (no jal), but the candidate calls sqrtf, which the linker cannot resolve (\"sqrtf is not a known symbol\"). The single-precision sqrt needs an inline form that the SN compiler emits as sqrt.s. No look-alike functions exist (find_similar empty). Remaining diffs: prologue register and stack layout (target saves s6 at 0x30 and the arg order differs), and the lhu/lh of D_800233B2. Next step: find an intrinsic or cast that makes the compiler emit sqrt.s for the (s32)sqrt expression, then rebuild the prologue.\nfixed the s16 flag store and kept sqrtf as the call\ncompiles and scores 4460; link error on sqrtf",
-  "by": "claude-haiku-62",
-  "created_at": 1797809221.138557,
-  "score_before": 4460,
-  "score_after": 4460,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:030daf2c5dcfb8567c6149f58691353c27e1478b4958f582cf285b646b26cbf8"
  },
  {
   "function": "func_800C8418",
@@ -17398,5 +17248,155 @@
   "score_before": 5125,
   "score_after": 5125,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:7b3fd481eeb81b46f22c7e0f3ed6466bca703cfb310a1c3f8d2e83b48aeed78f"
+ },
+ {
+  "function": "func_800078BC",
+  "text": "Best saved 6841 (revision b0b660f7a7819f2e8fd0, the rewrite I tried this session; earlier saved 6935 from c49bd054b9e4). Not matched. Machine draft (m2c) does not compile on its own: M2C_FIELD/extern junk and implicit sqrtf. My cleaned rewrite (do-while loop, typed u16/s32 field access) links only after sqrtf resolves: the linker reports `sqrtf` is not a known symbol, so the call target address must be named first (use the relocation evidence, then rename_symbol) before judging score. Remaining structural diffs: target frame is 0x40 bytes (mine 0x48), target spills s6 at 0x30(sp) and saves s5/s6/s7 differently; target loads D_800233F8 via `lui $v1` before the lhu of D_800233B2. Next step: resolve the sqrtf address (or name it), then reduce the frame by removing the extra temp (temp_fv1 / var_v0_2) and re-compile.",
+  "by": "claude-haiku-62",
+  "created_at": 1797188342.554236,
+  "score_before": 7350,
+  "score_after": 6841,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:030daf2c5dcfb8567c6149f58691353c27e1478b4958f582cf285b646b26cbf8"
+ },
+ {
+  "function": "func_800078BC",
+  "text": "Not matched. Start from the saved best (revision b0b660f7a7819f2e8fd0, score 6841), not the stub I compiled (920362894b53ee66449e, score 15287, a truncated body; ignore it). The saved C fails to link because sqrtf has no symbol in this project: the call to sqrtf must be the target's jal address, which I did not resolve. Target frame is 0x40 with s0-s6 and ra saved; the first block loads D_800233B2 via lhu and D_800233F8 via lwc1 before the D_8012DCC0 check. Next step: read the target jal around .L80007974 to find the sqrt target, declare it by address, then fix the frame to 0x40.",
+  "by": "claude-haiku-63",
+  "created_at": 1797194875.715251,
+  "score_before": 6841,
+  "score_after": 6841,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:030daf2c5dcfb8567c6149f58691353c27e1478b4958f582cf285b646b26cbf8"
+ },
+ {
+  "function": "func_800078BC",
+  "text": "Not matched. Under the plain profile the sqrt call fails to link (`sqrtf` is not a known symbol), so the saved score 6631 is not a real match. The target uses `sqrt.s` after `cvt.s.w`, which needs -ffast-math (sn-n64-272-0004 -O2 -G0 -mips3 -mgas -meb -mhard-float -ffast-math). Best under that profile: 5916 with `extern s16 D_800233B2;` and `*(s32 *)(s32)D_800233B2 = -1;` in the first if. Tried and worse: u16 with (s16) cast (6091), hoisted s16 temp with store through it (6462). Remaining diffs: target frame 0x40 (ours 0x48), target loads D_800233F8 after the lhu and keeps the sign-extended D_800233B2 in $a0 for the store, `move $t0,$a1` before the loop.\nNext step: under -ffast-math, move the D_800233F8 load and mul.s after the first if and keep the s16 store; check the frame size next.",
+  "by": "claude-haiku-63",
+  "created_at": 1797198419.420834,
+  "score_before": 6841,
+  "score_after": 6631,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:030daf2c5dcfb8567c6149f58691353c27e1478b4958f582cf285b646b26cbf8"
+ },
+ {
+  "function": "func_800078BC",
+  "text": "Haiku-63: Cannot get closer this session. The saved C links only with an unresolved `sqrtf` symbol under the plain profile (6631 is not a real match). Under -O2 -ffast-math the best is 5916 (64.4%), with a frame-size mismatch (-0x40 target vs -0x48 ours) and D_800233F8 load order differing. Next step: resolve the sqrtf symbol (rename_symbol or express the sqrt as the sqrt.s intrinsic), then compile the -ffast-math version with the D_800233F8 load moved after the first if, and check the frame size.",
+  "by": "claude-haiku-63",
+  "created_at": 1797204970.277216,
+  "score_before": 6631,
+  "score_after": 6631,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:030daf2c5dcfb8567c6149f58691353c27e1478b4958f582cf285b646b26cbf8"
+ },
+ {
+  "function": "func_800078BC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (session 3): not matched. Re-measured the saved C under sn-n64-272-0004 -G0 -mips3 -O2 -mgas -meb -mhard-float -ffast-math: score 5916 (64.4%). Mismatches: frame -0x40 target vs -0x48 ours; target loads D_800233B2 with lhu and sll/sra, ours uses lh; D_800233F8 lwc1 is placed after the lui of D_800233B2 in target, ours loads it first; the target saves s7 not at all (move t0,a1 / move a1,s5 vs our move s7,a3); the loop bases differ (target s1=&D_80047E40 then s2 = s1+0x14, ours swapped). Under the plain profile the sqrtf call does not link, so the earlier 6631 is not a real match. Next step: fix the frame size and the D_800233B2 load width (lhu + sll/sra) first, then the loop base registers.\n\n[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (session 3): re-claimed after a release that had not compiled, so no new trials. The earlier notes stand: under -ffast-math the saved C scores 5916; fix the frame size (-0x40 vs -0x48) and the D_800233B2 lhu/sll-sra load first.",
+  "by": "claude-haiku-62",
+  "created_at": 1797206026.042293,
+  "score_before": 6631,
+  "score_after": 6631
+ },
+ {
+  "function": "func_800078BC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile this session. The inherited candidate fails to compile: the compile log shows implicit-declaration warnings for sqrtf and \"invalid type argument of unary *\" at the D_800236B4/D_800233B2 line, so it needs a real sqrtf prototype (f32 sqrtf(f32)) and the `*(s32 *)(s32)D_800233B2 = -1` store fixed. The saved best (4815 under the own profile; 3845 recorded under sn-n64-272-0006 -O2) is the start point. Next step: fix the compile errors first, then compare the frame size (target -0x40, ours -0x48) and the lhu/sll/sra load of D_800233B2 before any further tuning.",
+  "by": "claude-haiku-62",
+  "created_at": 1797269996.345548,
+  "score_before": 4815,
+  "score_after": 4815
+ },
+ {
+  "function": "func_800078BC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-63: not matched; releasing without a new compile. The inherited candidate does not compile: implicit sqrtf and an invalid `*(s32 *)(s32)D_800233B2 = -1` store. Fix both before any measurement: declare `f32 sqrtf(f32);` and make the store a plain s16/s32 write to the address. The sn64 target has `D_800008A0` in the rdata path and a 0x5DC0 scale on the sqrt result. Next step: after the declarations compile, compile the sn-n64-272-0006 variant (3845) with try_compiler, then match the frame (sp10 is 3 s16s) before touching the branch structure.",
+  "by": "claude-haiku-63",
+  "created_at": 1797270909.009127,
+  "score_before": 4815,
+  "score_after": 4815
+ },
+ {
+  "function": "func_800078BC",
+  "text": "claude-haiku-62 (session 4): not matched; releasing now. Reason: the target's sqrt is inline sqrt.s, which only appears under -ffast-math, and under that profile the best compile (4510, try_compiler sn-n64-272-0004 -ffast-math, first variant as saved C with f32 sqrtf prototype) still has a 0x40 vs 0x48 frame mismatch, s5/s6 role swap, and the D_800233F8 load order. A u16 D_800233B2 variant with the D_800233F8 load after the first if scored worse (5266). The plain profile cannot link sqrtf. Next step: under -ffast-math, drop the sdc1 $f20 spill by moving the mul.s temp (temp_fs0) to be used directly in the var_v1_3 expression, then compile the frame before touching the loop.",
+  "by": "claude-haiku-62",
+  "created_at": 1797272549.897558,
+  "score_before": 6631,
+  "score_after": 4815,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:030daf2c5dcfb8567c6149f58691353c27e1478b4958f582cf285b646b26cbf8"
+ },
+ {
+  "function": "func_800078BC",
+  "text": "claude-haiku-62 (session 5): not matched; released after compiling. Under the function's own profile the variant with `s16 flag = D_800233B2` and `*(s32*)(s32)flag = -1` scores 4815 (no better than saved), and the linker rejects `sqrtf` as an unknown symbol, so the sqrt must be the inline sqrt.s (needs -ffast-math, per earlier notes). Under sn-n64-272-0006 -O2 (try_compiler), the same source scores 3845, the best I measured: the u16/local-`flag` version. Remaining diff: target loads D_800233B2 once with lhu early (before the D_800233F8 lwc1) and sign-extends with sll/sra for both the bnez and the store address; mine reloads it and the lui pair is in the other order. Target also has s6=arg0, s5=arg3 and the D_8014BC10 loop pointer in s3/s4.\nNext step: under the 0006 profile, try reordering `temp_fs0 = D_800233F8 * arg4;` after `flag = D_800233B2;` to flip the lui order, then the s5/s6 role swap; keep the u16 declaration.",
+  "by": "claude-haiku-62",
+  "created_at": 1797291246.215839,
+  "score_before": 4815,
+  "score_after": 4815,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:030daf2c5dcfb8567c6149f58691353c27e1478b4958f582cf285b646b26cbf8"
+ },
+ {
+  "function": "func_800078BC",
+  "text": "claude-haiku-62 (session 6): not matched. Under the function's own profile the candidate with a local s16 flag and an f32 sqrtf(f32) prototype fails at link: sqrtf is not a known symbol, so the target's sqrt is an inline sqrt.s and needs the -ffast-math profile. Under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float the same source scores 3820 (not exact). Also tried a u16 D_800233B2 with (s16) cast: 4245, worse. Remaining target differences: the flag is loaded with lhu then sll/sra 16 (a signed read of the u16 flag), the D_800233F8 load comes before the flag load, and the s5/s6 arg0/arg3 swap follows from that order. Next step: under the -ffast-math profile, replace sqrtf with a local `sqrt` expression via __builtin_sqrt-free inline (or the f32 variable) so the sqrt.s is emitted without a symbol, then fix the flag load order.",
+  "by": "claude-haiku-62",
+  "created_at": 1797297544.589816,
+  "score_before": 4815,
+  "score_after": 4745,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:030daf2c5dcfb8567c6149f58691353c27e1478b4958f582cf285b646b26cbf8"
+ },
+ {
+  "function": "func_800078BC",
+  "text": "claude-haiku-62: not matched; saved best 4745 stays. Compiled the flag-first variant (flag = D_800233B2 before temp_fs0) under the own profile: 4745, no change. The sqrtf call fails at link (not a known symbol); the target inlines sqrt.s, which needs a -ffast-math-style profile (search_flags on this function is untried). try_local_repairs on this revision: all 6 families gave 4745 (no change) or worse (4880-5015); the u16 flag and loop-weight variants did not help. Remaining first diff: target saves $s6 at 0x30($sp) where the candidate saves $s5 at 0x2c, and the candidate has an extra lwc1 $f2,0x50($sp). Next step: run search_flags(function) to find an inline-sqrt profile, then judge the s5/s6 role swap under that profile.",
+  "by": "claude-haiku-62",
+  "created_at": 1797298582.595296,
+  "score_before": 4745,
+  "score_after": 4745,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:030daf2c5dcfb8567c6149f58691353c27e1478b4958f582cf285b646b26cbf8"
+ },
+ {
+  "function": "func_800078BC",
+  "text": "claude-haiku-62 (session 6): not matched. Under sn-n64-272-0006 (try_compiler, function flags): `s16 flag = D_800233B2` with `*(s32*)(s32)flag = -1` scores 3670 (best this session); extern-u16 and (s16)-cast variants 3670/3905; rewriting the loop to drop var_s2 and store via `(u8*)var_s1 + 0x14` scored 3741. Under the function's own profile the current candidate (flag-first, temp_fs0 moved inside the if) compiles to 4630 but fails at link: `sqrtf` is not a known symbol (the target inlines sqrt.s, so the call needs a symbol or builtin the profile supports). Remaining diffs: target loads D_800233B2 with lhu then sll/sra into $a0 (that sign-extended value is the store address), `move $s6,$a0` slot order, loop base registers swapped (s1/s2/s3). Next step: resolve or rename the sqrtf target symbol, then test the sqrt.s form (search_flags for a -ffast-math-style profile) before tuning the lhu/sll/sra flag.",
+  "by": "claude-haiku-62",
+  "created_at": 1797331940.343283,
+  "score_before": 4745,
+  "score_after": 4630,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:030daf2c5dcfb8567c6149f58691353c27e1478b4958f582cf285b646b26cbf8"
+ },
+ {
+  "function": "func_800078BC",
+  "text": "claude-haiku-62 (session 7): not matched. Under sn-n64-272-0006 (try_compiler, function flags) four variants all scored 3670 or 4100: (a) current candidate, (b) `*(s32*)(s32)flag = -1` with s16 flag, (c) extern u16 with `s16 flag = D_800233B2`, (d) extern u16 with `s16 flag = (s16)D_800233B2`. The target loads the flag once with lhu+sll+sra and reuses that value as the store pointer. Under the function's own profile (score 4460), the link fails: \"sqrtf is not a known symbol\". Resolve that address first (rename_symbol or a known address) before judging the own-profile diff. Remaining structural diff: the target computes the callback slot as `addiu $s2,$s1,0x14`, but ours keeps a separate `s3 = s2+0x14` and `s1 = s2+0x10`, so the loop induction differs. Next step: rewrite the loop with one induction pointer (record pointer stepping 0x18, callback slot at +0x14) and keep the flag variants above.",
+  "by": "claude-haiku-62",
+  "created_at": 1797333056.397385,
+  "score_before": 4630,
+  "score_after": 4460,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:030daf2c5dcfb8567c6149f58691353c27e1478b4958f582cf285b646b26cbf8"
+ },
+ {
+  "function": "func_800078BC",
+  "text": "claude-haiku-62 (session 8): not matched; released with no edits. compile_and_diff of saved candidate (rev 10ac8248dec58ac725ac) scores 4460 but fails to link: candidate calls `sqrtf`, which is not a known symbol. The target has no call there: it is an inline `cvt.s.w`, `sqrt.s`, `trunc.w.s` sequence right after `jal func_8010B8E4`, with no NaN check. So the fix is to make the compiler emit inline sqrt.s without a libm call; no C tried yet produces that. The flag load is `lhu` + `sll 16` + `sra 16`, i.e. an s16 read through a u16 extern (earlier attempts on this are in history). Next step: try compiler_experiments or search_flags with the inline-sqrt hypothesis before any register work.",
+  "by": "claude-haiku-62",
+  "created_at": 1797334004.370563,
+  "score_before": 4460,
+  "score_after": 4460,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:030daf2c5dcfb8567c6149f58691353c27e1478b4958f582cf285b646b26cbf8"
+ },
+ {
+  "function": "func_800078BC",
+  "text": "Profile probe: this saved C scores 3670 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 4460 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797740139.042602,
+  "score_before": 4460,
+  "score_after": 3670,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:030daf2c5dcfb8567c6149f58691353c27e1478b4958f582cf285b646b26cbf8"
+ },
+ {
+  "function": "func_800078BC",
+  "text": "Profile probe: this saved C scores 3670 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (59 functions of this project were built with it), 4460 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797793630.896277,
+  "score_before": 4460,
+  "score_after": 3670,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:030daf2c5dcfb8567c6149f58691353c27e1478b4958f582cf285b646b26cbf8"
+ },
+ {
+  "function": "func_800078BC",
+  "text": "claude-haiku-62: not matched. Fixed the compile error: the store is `*(s32 *)(s32)flag = -1` (flag is the sign-extended s16 local, which is 0 on this path; the target stores through $a0 = flag), not D_800233B2. The candidate now compiles and scores 4460 (same as saved). Blocker: the target computes sqrt with a single `sqrt.s` instruction (no jal), but the candidate calls sqrtf, which the linker cannot resolve (\"sqrtf is not a known symbol\"). The single-precision sqrt needs an inline form that the SN compiler emits as sqrt.s. No look-alike functions exist (find_similar empty). Remaining diffs: prologue register and stack layout (target saves s6 at 0x30 and the arg order differs), and the lhu/lh of D_800233B2. Next step: find an intrinsic or cast that makes the compiler emit sqrt.s for the (s32)sqrt expression, then rebuild the prologue.\nfixed the s16 flag store and kept sqrtf as the call\ncompiles and scores 4460; link error on sqrtf",
+  "by": "claude-haiku-62",
+  "created_at": 1797809221.138557,
+  "score_before": 4460,
+  "score_after": 4460,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:030daf2c5dcfb8567c6149f58691353c27e1478b4958f582cf285b646b26cbf8"
  }
 ]
