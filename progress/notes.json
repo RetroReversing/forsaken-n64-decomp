@@ -1296,15 +1296,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:2d549a99eda7026b0e81feb63fbbb3550d48746ee86e027b6e745726e8310a3d"
  },
  {
-  "function": "func_800CC32C",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 13680 under sn-n64-272-0004 -G0 -mips3 -O1 -mgas -meb -mhard-float (another optimisation level of its compiler), 16140 under its own settings (the saved C: 14304); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797178612.229078,
-  "score_before": 14304,
-  "score_after": 13680,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:3f4bb80464281f1d4ad08867ba79b72b97b6ed544ef35c7863c6a1cf2a7146b0"
- },
- {
   "function": "func_800C8F7C",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 13191 under sn-n64-272-0004 -G0 -mips3 -O1 -mgas -meb -mhard-float (another optimisation level of its compiler), 16282 under its own settings (the saved C: 13091); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -2631,15 +2622,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:5093012534b319a439585e0320d8eae9699fbb79bd13931831ead83665b5ea31"
  },
  {
-  "function": "func_800CC32C",
-  "text": "Best saved: 12100 (revision 0cfb6adc76d4ba1fd50c; pointer-walk 10x3 loop with pp/qq locals, format strings as data symbols D_800B9470/9480/9490/949C/94AC/94B8/94C4, D_800DD354 as s32[] array with indices 0-4 and 9-13). The m2c draft does not compile as written (`*((s16) D_80022098 + D_800400F0)` is invalid), so rewrite from the assembly. Tried and worse: `((u16*)(base))[1]` for D_80022098 (12500); moving `D_8002209C |= 0x2000` after the D_80022098 store (12420). Both reverted in spirit; the saved best is the 12100 revision. Remaining diffs: the frame is right (0x30, s0-s5 + ra). Loop 2 (30 iterations reading D_800DD484 as u8 indices, base D_800E54C0*8) is scheduled after the 0x2000 store in target but before it in ours; the target computes D_800DC724 index math with sll/addu chains (v*12 then *4, and lui %hi(D_800DC724) folded into addiu). Next step: write the D_800E54C0/D_800DD484 pointer setup as locals (s32 *tbl = D_800E54C0; u8 *idx = D_800DD484) before the first func_800C6044 loop, so the 0x2000 store lands after them.",
-  "by": "claude-haiku-63",
-  "created_at": 1797190128.332333,
-  "score_before": 12248,
-  "score_after": 12100,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:3f4bb80464281f1d4ad08867ba79b72b97b6ed544ef35c7863c6a1cf2a7146b0"
- },
- {
   "function": "func_800CDF40",
   "text": "Current best still saved at 6730 (own profile -O2). This trimmed C scores 7760 at -O2 and 12790 at -O1 (try_compiler). Link diagnostics show the `&D_800BA2CC`-style args are rodata string literals whose ROM bytes differ from what our source makes: D_800BA2CC is \"ABSCH\\xdcSSE IN %d\" in the ROM, D_800BA30C is \"NBRE DE TIRS %d\"-like text, and D_800BA31C holds the \"DISPAROS REALIZADOS\"/\"NBRE DE TIRS\" block. So the arguments should be literal strings matching the ROM bytes, not extern data symbols, and the first sprintf argument order differs (target loads D_800DDAF8 base before the float loads). Also `% 60` is computed with a 0x88888889 multiply (lui $a3,0x8888; ori; mult) in the target, which our version places later. Next step: read the ROM strings at D_800BA2CC..D_800BA460 (read_data) and write them as literals in the original order, then fix the `% 60` placement.",
   "by": "claude-haiku-63",
@@ -3728,15 +3710,6 @@
   "created_at": 1797194894.754126,
   "score_before": 5700,
   "score_after": 5700
- },
- {
-  "function": "func_800CC32C",
-  "text": "Not matched. Compiled the saved best at the function's own profile (sn-n64-272-0004 -O2): 12100, unchanged. At -O1 (try_compiler): 13075, worse.\nRemaining diff: the zeroing loop (10 x 3 pointer walk) is laid out differently. The target keeps the loop counter in $t1 and the two pointers in $a2/$a3 with $t0 derived from the D_800DD4C4 global, and saves $ra at 0x28 after $s0-$s5 in a different order. Ours uses $s0 as the counter and loads the globals inside the loop. Calls to sprintf/func_800C6044 match in count and order.\nNext step: rewrite the zeroing loop with an explicit int counter `t` (not `i` shared with the other loops) and pointer locals declared at loop scope, then compile once. Leave the sprintf section alone until the loop matches.",
-  "by": "claude-haiku-62",
-  "created_at": 1797194908.720608,
-  "score_before": 12100,
-  "score_after": 12100,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:3f4bb80464281f1d4ad08867ba79b72b97b6ed544ef35c7863c6a1cf2a7146b0"
  },
  {
   "function": "gfxSubmitFrame",
@@ -4902,15 +4875,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:de7e260127a42323d6f6160da69b6a588e5b792ed83139dda91bffb00f99583b"
  },
  {
-  "function": "func_800CC32C",
-  "text": "Not matched; saved best stays 12100. Tried this session: at -O1 (try_compiler) the t-counter loop scored 13070, pp/qq 13075, and a hoisted `tb = D_800E54C0` for the 30-call loop 12770. At -O2 a do-while outer loop for the zeroing (i++ at end) scored 12115, 15 worse than the saved best. Remaining diff: the target zeroes the outer counter (t1) first, loads D_800DD4C4 into t0 and D_800DD4A4 into a3 before the inner loop, uses a fresh inner counter a0 with pointer copies a2/a1, and keeps D_800E54C0 in s2 and D_800DD484 in s1 across the calls. Next step: at -O2, start from the saved best, not the do-while variant, and try declaring the pointer locals in the order that puts D_800DD4A4 in a3 and D_800DD4C4 in t0 before the outer loop; compile once before changing the call section.",
-  "by": "claude-haiku-62",
-  "created_at": 1797199175.206995,
-  "score_before": 12100,
-  "score_after": 12100,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:3f4bb80464281f1d4ad08867ba79b72b97b6ed544ef35c7863c6a1cf2a7146b0"
- },
- {
   "function": "func_80007B54",
   "text": "Not matched. Rewrote from the target assembly as a plain structured C (revision b9be4591739b43fae4b5): first loop over 16 records of 0x18 bytes handling states 1/3 (callback on done, stop on 3) and 4; then a non-blocking osRecvMesg loop that claims the first free record (state 0) and plays it or calls the message callback; then the D_8007B1B4 fade. It compiles and scores 17330 (37.2%), worse than the saved best 12333, so start from the saved best. Remaining diff: prologue register/stack allocation (target keeps s0 as the record pointer, s2 as the count, s6=1, s4=3), and the loop nesting in the message handler (the target keeps the record index in s2 and the message in 0x10($sp)). Next step: restore the saved best and fix the loop variable and register allocation for the record loop before editing the message handler.\nPlain structured rewrite from target assembly: record loop with explicit state checks, non-blocking message receive loop, and fade tail.\nCompiles; score 17330, worse than saved best 12333.",
   "by": "claude-haiku-63",
@@ -4926,15 +4890,6 @@
   "created_at": 1797199360.797465,
   "score_before": 14566,
   "score_after": 14566
- },
- {
-  "function": "func_800CC32C",
-  "text": "Not matched. Saved best 11820 (t-counter zeroing loop, revision b351c2ada74ea5bd9d21; earlier best 12100). Tried on top of it: hoisting tb = D_800E54C0 / ix = D_800DD484 before the 30-call loop: 12140 (worse, s1/s2 allocation shifts). Rewriting the D_80022098 load as ((u16 *)base)[1]: 12220 (worse; target keeps the +2 as lhu offset but ours folds it into a lui/addiu constant on D_800DC726 \u2014 the [1] form did not change that). Routing the sprintf array through `s32 *out = D_800DD354` and out[k]: still 11820, no change (the sll-by-2 difference is not produced by D_800DD354 indexing). Remaining diff: the target loads D_800E54C0 into s2 and D_800DD484 into s1 right after `move s0,$zero`, before the 30-call loop; ours does this later and uses s0/s2 differently. Next step: try the 30-call loop with an `s32 k` declared at function scope and the base pointers computed right after the zeroing loop as `tb` (char *) with `ix` (u8 *), without changing the rest of the source, and compare the register lines for s1/s2 only.",
-  "by": "claude-haiku-62",
-  "created_at": 1797199362.664551,
-  "score_before": 12100,
-  "score_after": 11820,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:3f4bb80464281f1d4ad08867ba79b72b97b6ed544ef35c7863c6a1cf2a7146b0"
  },
  {
   "function": "func_800C94A0",
@@ -5641,15 +5596,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:2d549a99eda7026b0e81feb63fbbb3550d48746ee86e027b6e745726e8310a3d"
  },
  {
-  "function": "func_800CC32C",
-  "text": "Not matched. This session: fresh -O1 drafts via try_compiler scored 13075 (p-store first) and 13070 (q-store first), both worse than the -O2 best. Re-compiled the saved best (revision b351c2ada74ea5bd9d21) at -O2: 11820, unchanged; that source was already judged 3 times, so it is a plateau. Diff facts: target's 11 `sll $v0,$v0,2` are the `x * 0x14` index scaling (x*5 then <<2) in the 11 sprintf argument loads from D_800DC410 / D_800DD318; target's lhu offset is +2 on the D_800DC724 base (ours folds +2 into the lui/addiu constant, giving 0x800DC726). Target's zeroing loop keeps the outer counter in $t1 separate from pointers $t0 (q) and $a3 (p), with the inner loop copying them to $a2 (p) and $a1 (q), j in $a0, p stored before q. Next step: fix the D_800DC724 read first, writing it as a u16 pointer read at byte offset 2 on the base (e.g. `*(u16 *)((char *)D_800DC724 + ... + 2)` with the +2 kept as a separate term so it is not folded into the constant), then the zeroing loop registers.",
-  "by": "claude-haiku-63",
-  "created_at": 1797206862.197669,
-  "score_before": 11820,
-  "score_after": 11820,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:3f4bb80464281f1d4ad08867ba79b72b97b6ed544ef35c7863c6a1cf2a7146b0"
- },
- {
   "function": "func_800C9CE0",
   "text": "Haiku-63 session 3, 2 compiles, no improvement. (1) Inherited candidate rev 2e909343877156a459f2: 3570. (2) Tried the D_800DCDD8 wrap test as `if (D_800DCDD8 > D_800B8B88)` (changed comparison direction): score unchanged at 3570, the mismatch is the same ($a1 vs $a0 for hi(D_800DCDD8), $v1 for hi(D_800B8B88) instead of a fresh $at lui). Stopping: the remaining gap is the register/lui reuse across the D_800DCDD8 update and the wrap-around stores, which the first-block structure does not reach by source-level edits alone. Next step: try_local_repairs (scratch_role_reuse) on the D_800DCDD8 block, forcing a separate `f32 t = D_800DCDD8` load before the first store; the nop after the bc1f in the target suggests the branch sits in a different block than ours.",
   "by": "claude-haiku-63",
@@ -5818,14 +5764,6 @@
   "created_at": 1797207794.960652,
   "score_before": 1255,
   "score_after": 1255
- },
- {
-  "function": "func_800CC32C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-63: claimed late in the session and released without a compile, to avoid holding it. Prior notes stand: the -O2 best (11820) is a plateau. Next step: start from the -O1 draft via try_compiler (sn-n64-272-0004 -O1) and rewrite the zeroing loop with an explicit int counter, as the haiku-62 note suggests, before touching the sprintf section.",
-  "by": "claude-haiku-63",
-  "created_at": 1797207821.749922,
-  "score_before": 11820,
-  "score_after": 11820
  },
  {
   "function": "playerSelectReset",
@@ -7598,14 +7536,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4b932ac8bfdbf56b46fa6eed50db67b6577ae1de1cde45c4d606ce43fc3b79d6"
  },
  {
-  "function": "func_800CC32C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best is the saved 1980 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (own profile sn-n64-272-0004 best 5890). I tried three rewrites of the address computation this session, all worse than 1980 under 0006: (a) `temp = base + D_80040158*4; temp + D_8004015A*12 + 2` in the saved form gave 1980; (b) inline `(base + D_8004015A*12) + D_80040158*4 + 2` gave 2345; (c) `char *addr` with `*(u16*)(addr+2)`, pointer locals hoisted out of the loop, gave 2610 and 2680. The `+2` is correctly `lhu 2($v1)` in (c), so the arithmetic order is right; the remaining diff is register and scheduling in the loop: target keeps &D_800E54C0 in $s2 and D_800DD484 in $s1 with `lui $a0, %hi(D_8002209C)` first, while ours hoists D_800DD484 and D_800DD4A4 into s2/s1. Also a stray `}` in the source of the sprintf block was kept from the draft.\nNext step: keep the 1980 source and try try_local_repairs (register family) on the first loop: declare `Slot_800E54C0 *sl = D_800E54C0` before the 30-iteration loop so the base is computed once into $s2 and the index into $s1, then recheck the lui order.",
-  "by": "claude-haiku-63",
-  "created_at": 1797271875.9669042,
-  "score_before": 5890,
-  "score_after": 5890
- },
- {
   "function": "func_800065D8",
   "text": "Not matched. Measured 12635 (52%) under the function's own profile at revision 0f98935c90e087d64d4d. Reason I stop: the switch-case layout is wrong. The compile reports the jump table jtbl_80000768 differs from the ROM (ours 80 00 67 80 ..., ROM 80 00 67 60 ...), so the case bodies are placed or ordered differently from the original. The candidate also mixes declarations (k_0x492, sum_arm) between switch labels. The target is 263 instructions; case 3 is a buffer-list walk with shared sb/lw/lbu blocks that jump back to func_800065D8+0x358. The draft is 200 instructions, so the structure is still not right.\nNext step: move the declarations before the switch, write the cases in the order the jump table implies so the table matches first, then rewrite case 3 as the buffer-list walk and compile that before tuning the prologue registers.",
   "by": "claude-haiku-62",
@@ -7966,14 +7896,6 @@
   "score_after": 5315
  },
  {
-  "function": "func_800CC32C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Saved 1980 source re-checked under sn-n64-272-0006: 1980 (91.9%). Remaining diff is the register/order of the first 30-iteration loop and the zeroing loop. Target sets up the bases after the D_8002209C/D_80040158 work: `lui s2 D_800E54C0`, `addiu s2`, `lui s1 D_800DD484`, `addiu s1`, then uses `addu v0, s0, s1` for ids[i]. Tried hoisting `sl = D_800E54C0` and `ids = D_800DD484` before the loop (2325, worse): our version computes them at function start, before the zeroing loop, so the order is wrong. Next step: move the sl/ids declarations and assignments to just before the 30-iteration loop, after the D_80022098 store, and recompile under 0006.",
-  "by": "claude-haiku-63",
-  "created_at": 1797272944.453188,
-  "score_before": 5890,
-  "score_after": 5890
- },
- {
   "function": "func_800D0A34",
   "text": "Not matched. Probes: sn-n64-272-0004 -O1 scores 17014 (worse than the -O2 saved best 14228). sn-n64-272-0006 -O2 with the candidate C reproduces 12997 (46%). Structure differs more than register allocation: the target's first loop puts the beqz else-branch far down (0x174), has addiu $a1,$v0,0x20 before the func_80002F08 call, and keeps 0x100 and 0x68 in saved regs with sh $s6,($s1). Our frame is 0x58 (target 0x50). Next step: rewrite only the first for(;;) loop (row setup from var_s2=0x68 stepping 0x34, func_800CFFD0 test, else branch setting the 0x40 flag on row var_s0+1) under sn-n64-272-0006 -O2, get the frame to 0x50, then tune the second loop.",
   "by": "claude-haiku-62",
@@ -8275,14 +8197,6 @@
   "created_at": 1797273581.52013,
   "score_before": 5315,
   "score_after": 5315
- },
- {
-  "function": "func_800CC32C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; released to keep the session short. The saved source is malformed (stray braces, repair-address temporaries) and the best under sn-n64-272-0006 (1980) was recorded earlier, not recompiled here. Untested next step: rewrite the source cleanly with the 0006 profile, starting from the 1980 candidate. Keep the zeroing loop with its own counter, hoist D_800E54C0[] indexing for the 30-iteration loop, and check the register assignment of D_800E54C0 and D_800DD484 with try_local_repairs before changing the sprintf section.",
-  "by": "claude-haiku-62",
-  "created_at": 1797273589.166671,
-  "score_before": 5890,
-  "score_after": 5890
  },
  {
   "function": "func_800C8418",
@@ -9413,15 +9327,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:ff3edaa8eb5000f7b16f6afe3beb982880d6b5b068e1eac33d7ef5c5df035831"
  },
  {
-  "function": "func_800CC32C",
-  "text": "claude-haiku-62: clean rewrite (zeroing loop with explicit int t, pointer locals p/q at function scope, single base computed once, idx local for the (s16) D_80022098 index) compiled under own profile: 15359 (36.7%), worse than saved best 5890. Target frame is 0x30 with saves $s0-$s5, $ra and an extra $t1 counter; candidate frame is 0x28 with 5 saves. Not matched; saved best left in place.\nclean rewrite with explicit t loop counter and idx local\nscore 15359 (36.7%), worse than saved best 5890; frame 0x28 vs target 0x30",
-  "by": "claude-haiku-62",
-  "created_at": 1797292410.869075,
-  "score_before": 11820,
-  "score_after": 11820,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:3f4bb80464281f1d4ad08867ba79b72b97b6ed544ef35c7863c6a1cf2a7146b0"
- },
- {
   "function": "func_800CC7E0",
   "text": "Not matched (claude-haiku-62, this session). A compile attempt with a rewritten skeleton failed to build: M2C_UNK is not defined in my source, and the arg0 scope was wrong. No measured score was obtained this session; prior best 19310 stands. Target is ~255 instructions, 0x50 frame, with f32 arg2 live across the func_800C5B4C call. Next step: start from the saved best, not my skeleton. Add the typedef for M2C_UNK (or use s32) and the Gfx union, rebuild the arg0 == 0 branch as its own block, and compile that alone before adding the k == 1 and k == 2 paths.",
   "by": "claude-haiku-62",
@@ -10160,15 +10065,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:ff3edaa8eb5000f7b16f6afe3beb982880d6b5b068e1eac33d7ef5c5df035831"
  },
  {
-  "function": "func_800CC32C",
-  "text": "Not matched; no improvement over the saved best (5890). This session's compiles: the cleaned source under sn-n64-272-0006 scored 1490 (try_compiler); under the function's own profile the rewritten candidate scored 7410 (compile_and_diff, revision 990bdd0f83f2b3094980). The first mismatch is the argument setup before the first func_800C6044 call (target: move $a0,$zero / $a2,$a3 / $a1,$t0; yours is permuted). Also, the target loads D_800DC724 via the D_8004015A/D_80040158 address math in a different order. Next step: restore saved_best and fix only the argument registers for the first loop, then recheck the D_800DC724 address expression.",
-  "by": "claude-haiku-62",
-  "created_at": 1797329719.360294,
-  "score_before": 11820,
-  "score_after": 7410,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:3f4bb80464281f1d4ad08867ba79b72b97b6ed544ef35c7863c6a1cf2a7146b0"
- },
- {
   "function": "func_800CC7E0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. I only reselected saved_best (revision 366beb1b3ae12a7beeda, historical 19310) and did not compile it this session, so no measured score exists for this session. The saved best is the raw m2c draft with its M2C_UNK typedefs and goto block_12, which is not a usable decompilation. Target is about 255 instructions with a 0x50 frame and an f32 arg2 live across the func_800C5B4C call. Next step: write a fresh skeleton from the target assembly, not from this draft. Start with the arg0 == 0 branch (one gDPSetCombine on D_8004011C, then the func_800C5B4C loop), compile that alone, and check the frame size before adding the k == 1 and k == 2 paths.",
   "by": "claude-haiku-62",
@@ -10301,15 +10197,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0c69123ee69241a29309aa9842d5074b7581d6d78fd10ee01b77940945eb546d"
  },
  {
-  "function": "func_800CC32C",
-  "text": "Haiku-62 (session 5): improved own-profile score 5890 -> 5495 (77.3%) with the temp chain `temp = D_800DC724 + D_8004015A*12; __repair_addr = temp + D_80040158*4 + 2`. Still not matched. Tried and worse: pointer-local map/sl form of the first 30-iteration loop (5940); the sn-n64-272-0006 profile on the 5495 source (1870); try_local_repairs on revision 2a4fb36 (assignment_at_use, field_width, loop_weight_scope): none beat 5495. Remaining diff: the target keeps the D_800E54C0 base in $s2 and the D_800DD484 base in $s1 across the first loop; the sprintf args take the D_800B9470 address via $s1 with `move $a1,$s1`, while yours recomputes `addiu $a1,$s1,0x10/0x20`. Next step: restructure the sprintf calls so the D_800B9470 base is computed once into a local `char *fmt = D_800B9470;` and the D_800DC410/D_800DD318 row pointers are local, then compile.",
-  "by": "claude-haiku-62",
-  "created_at": 1797330816.501425,
-  "score_before": 7410,
-  "score_after": 5495,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:3f4bb80464281f1d4ad08867ba79b72b97b6ed544ef35c7863c6a1cf2a7146b0"
- },
- {
   "function": "func_800CC7E0",
   "text": "Haiku-62 (session 5): not matched, and I am releasing it early because this session's effort is low and the rewrite is far from the target. Clean rewrite scored 21328 (16%), worse than the saved best 19310 (raw m2c draft, which is not usable C). Target is 255 instructions with a 0x50 frame: $s1/$s2/$s7 hold the D_80040158 base, arg0 and arg1 across calls, with an sdc1 $f20 spill. Next step: restore saved_best (revision 366beb1b3ae12a7beeda), keep the arg0==0 branch as its own block, and fix the callee-saved set ($s2 = arg0, $s7 = arg1, $s1 = D_80040158 base) before touching the k==1/k==2 paths.",
   "by": "claude-haiku-62",
@@ -10432,14 +10319,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0c69123ee69241a29309aa9842d5074b7581d6d78fd10ee01b77940945eb546d"
  },
  {
-  "function": "func_800CC32C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float: the 1980 source scores 1980; the same source with `temp = base + D_8004015A*12; __repair_addr = temp + D_80040158*4 + 2` scores 1870 (best of this session); hoisting `idx = D_800DD484` / `sl = D_800E54C0` pointers scores 2650 (worse, reorders the loop base into s1/s2 wrongly). Remaining diff: the target keeps D_800E54C0 base in $s2 and D_800DD484 base in $s1 across the 30-iteration loop, with a1=1 set after the lbu/sll; our loop computes D_800DD4A4 into $s1 first. Also the sprintf argument registers (a0/a1/a2 order) at the start (move $a0,$zero / $a2,$a3 / $a1,$t0) differ.\nNext step: try the 1870 temp-order variant and write the zeroing loop with the pointer locals declared at loop scope; try_local_repairs on register family for the 30-loop only after the temp order matches.",
-  "by": "claude-haiku-62",
-  "created_at": 1797331815.433678,
-  "score_before": 5495,
-  "score_after": 5495
- },
- {
   "function": "func_800D0560",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. The saved candidate fails to compile under sn-n64-272-0006 (wibo exit 33; warnings at 'assignment from incompatible pointer type' lines 393-419 and 'invalid operands to binary -' line 434), so its score is not trustworthy. Best saved is 12066 under the function's own profile; frame is 0x58 in the target vs 0x50 in the candidate. Next step: first fix the compile errors (declare the View/cell pointer types consistently, avoid mixing s16* and u8* arithmetic), then compare the frame size before tuning the loop.",
   "by": "claude-haiku-62",
@@ -10533,14 +10412,6 @@
   "score_before": 34818,
   "score_after": 34818,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:466ac065535eebae7863626c673c9c94e7d8fc420e35c259fa513852340bd014"
- },
- {
-  "function": "func_800CC32C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (low effort): one try_compiler run of the 1435 source under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float gave score 1870 (not a match). Diff: the first loop's base is computed differently. Target keeps the pointer in $s2 from `lui $v0, %hi(D_800E54C0)` and reloads D_800DD484 at a different point. Register assignment for the lui/addiu pairs (D_800DD484, D_800DD4A4, D_8002209C) is swapped, and the `bnez` loop-back is emitted as `bnel` in the candidate. Next step: restructure the 30-iteration loop so the D_800E54C0 base is hoisted into a local pointer declared at loop scope, then compare lui order via last_diff.",
-  "by": "claude-haiku-62",
-  "created_at": 1797332851.905647,
-  "score_before": 5495,
-  "score_after": 5495
  },
  {
   "function": "func_800078BC",
@@ -11418,14 +11289,6 @@
   "score_after": 7587
  },
  {
-  "function": "func_800CC32C",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 13680 under sn-n64-272-0004 -G0 -mips3 -O1 -mgas -meb -mhard-float (another optimisation level of its compiler), 16140 under its own settings (the saved C: 11820); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797251802.877899,
-  "score_before": 11820,
-  "score_after": 13680
- },
- {
   "function": "func_800C6B0C",
   "text": "Profile probe: this saved C scores 23140 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 27969 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -11730,14 +11593,6 @@
   "score_after": 17143
  },
  {
-  "function": "func_800CC32C",
-  "text": "Profile probe: this saved C scores 2770 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (41 functions of this project were built with it), 6250 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797253731.540761,
-  "score_before": 6250,
-  "score_after": 2770
- },
- {
   "function": "func_800CDF40",
   "text": "Profile probe: this saved C scores 455 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (41 functions of this project were built with it), 5630 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -11938,14 +11793,6 @@
   "score_after": 10520
  },
  {
-  "function": "func_800CC32C",
-  "text": "Profile probe: this saved C scores 1435 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (57 functions of this project were built with it), 5495 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797645750.254685,
-  "score_before": 5495,
-  "score_after": 1435
- },
- {
   "function": "func_800C993C",
   "text": "Profile probe: this saved C scores 2260 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (57 functions of this project were built with it), 5315 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -12112,14 +11959,6 @@
   "created_at": 1797648000.390643,
   "score_before": 4450,
   "score_after": 3915
- },
- {
-  "function": "func_800CC32C",
-  "text": "Profile probe: this saved C scores 1435 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 5485 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797648061.297602,
-  "score_before": 5485,
-  "score_after": 1435
  },
  {
   "function": "func_800CCEBC",
@@ -12505,15 +12344,6 @@
   "score_before": 3288,
   "score_after": 2260,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:2d549a99eda7026b0e81feb63fbbb3550d48746ee86e027b6e745726e8310a3d"
- },
- {
-  "function": "func_800CC32C",
-  "text": "Profile probe: this saved C scores 1435 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (59 functions of this project were built with it), 5485 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797793631.506321,
-  "score_before": 5485,
-  "score_after": 1435,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:3f4bb80464281f1d4ad08867ba79b72b97b6ed544ef35c7863c6a1cf2a7146b0"
  },
  {
   "function": "sceneSlotCountdownTick",
@@ -17390,5 +17220,175 @@
   "created_at": 1797809351.735706,
   "score_before": 4800,
   "score_after": 4800
+ },
+ {
+  "function": "func_800CC32C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 13680 under sn-n64-272-0004 -G0 -mips3 -O1 -mgas -meb -mhard-float (another optimisation level of its compiler), 16140 under its own settings (the saved C: 14304); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797178612.229078,
+  "score_before": 14304,
+  "score_after": 13680,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:3f4bb80464281f1d4ad08867ba79b72b97b6ed544ef35c7863c6a1cf2a7146b0"
+ },
+ {
+  "function": "func_800CC32C",
+  "text": "Best saved: 12100 (revision 0cfb6adc76d4ba1fd50c; pointer-walk 10x3 loop with pp/qq locals, format strings as data symbols D_800B9470/9480/9490/949C/94AC/94B8/94C4, D_800DD354 as s32[] array with indices 0-4 and 9-13). The m2c draft does not compile as written (`*((s16) D_80022098 + D_800400F0)` is invalid), so rewrite from the assembly. Tried and worse: `((u16*)(base))[1]` for D_80022098 (12500); moving `D_8002209C |= 0x2000` after the D_80022098 store (12420). Both reverted in spirit; the saved best is the 12100 revision. Remaining diffs: the frame is right (0x30, s0-s5 + ra). Loop 2 (30 iterations reading D_800DD484 as u8 indices, base D_800E54C0*8) is scheduled after the 0x2000 store in target but before it in ours; the target computes D_800DC724 index math with sll/addu chains (v*12 then *4, and lui %hi(D_800DC724) folded into addiu). Next step: write the D_800E54C0/D_800DD484 pointer setup as locals (s32 *tbl = D_800E54C0; u8 *idx = D_800DD484) before the first func_800C6044 loop, so the 0x2000 store lands after them.",
+  "by": "claude-haiku-63",
+  "created_at": 1797190128.332333,
+  "score_before": 12248,
+  "score_after": 12100,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:3f4bb80464281f1d4ad08867ba79b72b97b6ed544ef35c7863c6a1cf2a7146b0"
+ },
+ {
+  "function": "func_800CC32C",
+  "text": "Not matched. Compiled the saved best at the function's own profile (sn-n64-272-0004 -O2): 12100, unchanged. At -O1 (try_compiler): 13075, worse.\nRemaining diff: the zeroing loop (10 x 3 pointer walk) is laid out differently. The target keeps the loop counter in $t1 and the two pointers in $a2/$a3 with $t0 derived from the D_800DD4C4 global, and saves $ra at 0x28 after $s0-$s5 in a different order. Ours uses $s0 as the counter and loads the globals inside the loop. Calls to sprintf/func_800C6044 match in count and order.\nNext step: rewrite the zeroing loop with an explicit int counter `t` (not `i` shared with the other loops) and pointer locals declared at loop scope, then compile once. Leave the sprintf section alone until the loop matches.",
+  "by": "claude-haiku-62",
+  "created_at": 1797194908.720608,
+  "score_before": 12100,
+  "score_after": 12100,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:3f4bb80464281f1d4ad08867ba79b72b97b6ed544ef35c7863c6a1cf2a7146b0"
+ },
+ {
+  "function": "func_800CC32C",
+  "text": "Not matched; saved best stays 12100. Tried this session: at -O1 (try_compiler) the t-counter loop scored 13070, pp/qq 13075, and a hoisted `tb = D_800E54C0` for the 30-call loop 12770. At -O2 a do-while outer loop for the zeroing (i++ at end) scored 12115, 15 worse than the saved best. Remaining diff: the target zeroes the outer counter (t1) first, loads D_800DD4C4 into t0 and D_800DD4A4 into a3 before the inner loop, uses a fresh inner counter a0 with pointer copies a2/a1, and keeps D_800E54C0 in s2 and D_800DD484 in s1 across the calls. Next step: at -O2, start from the saved best, not the do-while variant, and try declaring the pointer locals in the order that puts D_800DD4A4 in a3 and D_800DD4C4 in t0 before the outer loop; compile once before changing the call section.",
+  "by": "claude-haiku-62",
+  "created_at": 1797199175.206995,
+  "score_before": 12100,
+  "score_after": 12100,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:3f4bb80464281f1d4ad08867ba79b72b97b6ed544ef35c7863c6a1cf2a7146b0"
+ },
+ {
+  "function": "func_800CC32C",
+  "text": "Not matched. Saved best 11820 (t-counter zeroing loop, revision b351c2ada74ea5bd9d21; earlier best 12100). Tried on top of it: hoisting tb = D_800E54C0 / ix = D_800DD484 before the 30-call loop: 12140 (worse, s1/s2 allocation shifts). Rewriting the D_80022098 load as ((u16 *)base)[1]: 12220 (worse; target keeps the +2 as lhu offset but ours folds it into a lui/addiu constant on D_800DC726 \u2014 the [1] form did not change that). Routing the sprintf array through `s32 *out = D_800DD354` and out[k]: still 11820, no change (the sll-by-2 difference is not produced by D_800DD354 indexing). Remaining diff: the target loads D_800E54C0 into s2 and D_800DD484 into s1 right after `move s0,$zero`, before the 30-call loop; ours does this later and uses s0/s2 differently. Next step: try the 30-call loop with an `s32 k` declared at function scope and the base pointers computed right after the zeroing loop as `tb` (char *) with `ix` (u8 *), without changing the rest of the source, and compare the register lines for s1/s2 only.",
+  "by": "claude-haiku-62",
+  "created_at": 1797199362.664551,
+  "score_before": 12100,
+  "score_after": 11820,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:3f4bb80464281f1d4ad08867ba79b72b97b6ed544ef35c7863c6a1cf2a7146b0"
+ },
+ {
+  "function": "func_800CC32C",
+  "text": "Not matched. This session: fresh -O1 drafts via try_compiler scored 13075 (p-store first) and 13070 (q-store first), both worse than the -O2 best. Re-compiled the saved best (revision b351c2ada74ea5bd9d21) at -O2: 11820, unchanged; that source was already judged 3 times, so it is a plateau. Diff facts: target's 11 `sll $v0,$v0,2` are the `x * 0x14` index scaling (x*5 then <<2) in the 11 sprintf argument loads from D_800DC410 / D_800DD318; target's lhu offset is +2 on the D_800DC724 base (ours folds +2 into the lui/addiu constant, giving 0x800DC726). Target's zeroing loop keeps the outer counter in $t1 separate from pointers $t0 (q) and $a3 (p), with the inner loop copying them to $a2 (p) and $a1 (q), j in $a0, p stored before q. Next step: fix the D_800DC724 read first, writing it as a u16 pointer read at byte offset 2 on the base (e.g. `*(u16 *)((char *)D_800DC724 + ... + 2)` with the +2 kept as a separate term so it is not folded into the constant), then the zeroing loop registers.",
+  "by": "claude-haiku-63",
+  "created_at": 1797206862.197669,
+  "score_before": 11820,
+  "score_after": 11820,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:3f4bb80464281f1d4ad08867ba79b72b97b6ed544ef35c7863c6a1cf2a7146b0"
+ },
+ {
+  "function": "func_800CC32C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-63: claimed late in the session and released without a compile, to avoid holding it. Prior notes stand: the -O2 best (11820) is a plateau. Next step: start from the -O1 draft via try_compiler (sn-n64-272-0004 -O1) and rewrite the zeroing loop with an explicit int counter, as the haiku-62 note suggests, before touching the sprintf section.",
+  "by": "claude-haiku-63",
+  "created_at": 1797207821.749922,
+  "score_before": 11820,
+  "score_after": 11820
+ },
+ {
+  "function": "func_800CC32C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best is the saved 1980 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (own profile sn-n64-272-0004 best 5890). I tried three rewrites of the address computation this session, all worse than 1980 under 0006: (a) `temp = base + D_80040158*4; temp + D_8004015A*12 + 2` in the saved form gave 1980; (b) inline `(base + D_8004015A*12) + D_80040158*4 + 2` gave 2345; (c) `char *addr` with `*(u16*)(addr+2)`, pointer locals hoisted out of the loop, gave 2610 and 2680. The `+2` is correctly `lhu 2($v1)` in (c), so the arithmetic order is right; the remaining diff is register and scheduling in the loop: target keeps &D_800E54C0 in $s2 and D_800DD484 in $s1 with `lui $a0, %hi(D_8002209C)` first, while ours hoists D_800DD484 and D_800DD4A4 into s2/s1. Also a stray `}` in the source of the sprintf block was kept from the draft.\nNext step: keep the 1980 source and try try_local_repairs (register family) on the first loop: declare `Slot_800E54C0 *sl = D_800E54C0` before the 30-iteration loop so the base is computed once into $s2 and the index into $s1, then recheck the lui order.",
+  "by": "claude-haiku-63",
+  "created_at": 1797271875.9669042,
+  "score_before": 5890,
+  "score_after": 5890
+ },
+ {
+  "function": "func_800CC32C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Saved 1980 source re-checked under sn-n64-272-0006: 1980 (91.9%). Remaining diff is the register/order of the first 30-iteration loop and the zeroing loop. Target sets up the bases after the D_8002209C/D_80040158 work: `lui s2 D_800E54C0`, `addiu s2`, `lui s1 D_800DD484`, `addiu s1`, then uses `addu v0, s0, s1` for ids[i]. Tried hoisting `sl = D_800E54C0` and `ids = D_800DD484` before the loop (2325, worse): our version computes them at function start, before the zeroing loop, so the order is wrong. Next step: move the sl/ids declarations and assignments to just before the 30-iteration loop, after the D_80022098 store, and recompile under 0006.",
+  "by": "claude-haiku-63",
+  "created_at": 1797272944.453188,
+  "score_before": 5890,
+  "score_after": 5890
+ },
+ {
+  "function": "func_800CC32C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; released to keep the session short. The saved source is malformed (stray braces, repair-address temporaries) and the best under sn-n64-272-0006 (1980) was recorded earlier, not recompiled here. Untested next step: rewrite the source cleanly with the 0006 profile, starting from the 1980 candidate. Keep the zeroing loop with its own counter, hoist D_800E54C0[] indexing for the 30-iteration loop, and check the register assignment of D_800E54C0 and D_800DD484 with try_local_repairs before changing the sprintf section.",
+  "by": "claude-haiku-62",
+  "created_at": 1797273589.166671,
+  "score_before": 5890,
+  "score_after": 5890
+ },
+ {
+  "function": "func_800CC32C",
+  "text": "claude-haiku-62: clean rewrite (zeroing loop with explicit int t, pointer locals p/q at function scope, single base computed once, idx local for the (s16) D_80022098 index) compiled under own profile: 15359 (36.7%), worse than saved best 5890. Target frame is 0x30 with saves $s0-$s5, $ra and an extra $t1 counter; candidate frame is 0x28 with 5 saves. Not matched; saved best left in place.\nclean rewrite with explicit t loop counter and idx local\nscore 15359 (36.7%), worse than saved best 5890; frame 0x28 vs target 0x30",
+  "by": "claude-haiku-62",
+  "created_at": 1797292410.869075,
+  "score_before": 11820,
+  "score_after": 11820,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:3f4bb80464281f1d4ad08867ba79b72b97b6ed544ef35c7863c6a1cf2a7146b0"
+ },
+ {
+  "function": "func_800CC32C",
+  "text": "Not matched; no improvement over the saved best (5890). This session's compiles: the cleaned source under sn-n64-272-0006 scored 1490 (try_compiler); under the function's own profile the rewritten candidate scored 7410 (compile_and_diff, revision 990bdd0f83f2b3094980). The first mismatch is the argument setup before the first func_800C6044 call (target: move $a0,$zero / $a2,$a3 / $a1,$t0; yours is permuted). Also, the target loads D_800DC724 via the D_8004015A/D_80040158 address math in a different order. Next step: restore saved_best and fix only the argument registers for the first loop, then recheck the D_800DC724 address expression.",
+  "by": "claude-haiku-62",
+  "created_at": 1797329719.360294,
+  "score_before": 11820,
+  "score_after": 7410,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:3f4bb80464281f1d4ad08867ba79b72b97b6ed544ef35c7863c6a1cf2a7146b0"
+ },
+ {
+  "function": "func_800CC32C",
+  "text": "Haiku-62 (session 5): improved own-profile score 5890 -> 5495 (77.3%) with the temp chain `temp = D_800DC724 + D_8004015A*12; __repair_addr = temp + D_80040158*4 + 2`. Still not matched. Tried and worse: pointer-local map/sl form of the first 30-iteration loop (5940); the sn-n64-272-0006 profile on the 5495 source (1870); try_local_repairs on revision 2a4fb36 (assignment_at_use, field_width, loop_weight_scope): none beat 5495. Remaining diff: the target keeps the D_800E54C0 base in $s2 and the D_800DD484 base in $s1 across the first loop; the sprintf args take the D_800B9470 address via $s1 with `move $a1,$s1`, while yours recomputes `addiu $a1,$s1,0x10/0x20`. Next step: restructure the sprintf calls so the D_800B9470 base is computed once into a local `char *fmt = D_800B9470;` and the D_800DC410/D_800DD318 row pointers are local, then compile.",
+  "by": "claude-haiku-62",
+  "created_at": 1797330816.501425,
+  "score_before": 7410,
+  "score_after": 5495,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:3f4bb80464281f1d4ad08867ba79b72b97b6ed544ef35c7863c6a1cf2a7146b0"
+ },
+ {
+  "function": "func_800CC32C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float: the 1980 source scores 1980; the same source with `temp = base + D_8004015A*12; __repair_addr = temp + D_80040158*4 + 2` scores 1870 (best of this session); hoisting `idx = D_800DD484` / `sl = D_800E54C0` pointers scores 2650 (worse, reorders the loop base into s1/s2 wrongly). Remaining diff: the target keeps D_800E54C0 base in $s2 and D_800DD484 base in $s1 across the 30-iteration loop, with a1=1 set after the lbu/sll; our loop computes D_800DD4A4 into $s1 first. Also the sprintf argument registers (a0/a1/a2 order) at the start (move $a0,$zero / $a2,$a3 / $a1,$t0) differ.\nNext step: try the 1870 temp-order variant and write the zeroing loop with the pointer locals declared at loop scope; try_local_repairs on register family for the 30-loop only after the temp order matches.",
+  "by": "claude-haiku-62",
+  "created_at": 1797331815.433678,
+  "score_before": 5495,
+  "score_after": 5495
+ },
+ {
+  "function": "func_800CC32C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (low effort): one try_compiler run of the 1435 source under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float gave score 1870 (not a match). Diff: the first loop's base is computed differently. Target keeps the pointer in $s2 from `lui $v0, %hi(D_800E54C0)` and reloads D_800DD484 at a different point. Register assignment for the lui/addiu pairs (D_800DD484, D_800DD4A4, D_8002209C) is swapped, and the `bnez` loop-back is emitted as `bnel` in the candidate. Next step: restructure the 30-iteration loop so the D_800E54C0 base is hoisted into a local pointer declared at loop scope, then compare lui order via last_diff.",
+  "by": "claude-haiku-62",
+  "created_at": 1797332851.905647,
+  "score_before": 5495,
+  "score_after": 5495
+ },
+ {
+  "function": "func_800CC32C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 13680 under sn-n64-272-0004 -G0 -mips3 -O1 -mgas -meb -mhard-float (another optimisation level of its compiler), 16140 under its own settings (the saved C: 11820); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797251802.877899,
+  "score_before": 11820,
+  "score_after": 13680
+ },
+ {
+  "function": "func_800CC32C",
+  "text": "Profile probe: this saved C scores 2770 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (41 functions of this project were built with it), 6250 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797253731.540761,
+  "score_before": 6250,
+  "score_after": 2770
+ },
+ {
+  "function": "func_800CC32C",
+  "text": "Profile probe: this saved C scores 1435 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (57 functions of this project were built with it), 5495 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797645750.254685,
+  "score_before": 5495,
+  "score_after": 1435
+ },
+ {
+  "function": "func_800CC32C",
+  "text": "Profile probe: this saved C scores 1435 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 5485 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797648061.297602,
+  "score_before": 5485,
+  "score_after": 1435
+ },
+ {
+  "function": "func_800CC32C",
+  "text": "Profile probe: this saved C scores 1435 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (59 functions of this project were built with it), 5485 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797793631.506321,
+  "score_before": 5485,
+  "score_after": 1435,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:3f4bb80464281f1d4ad08867ba79b72b97b6ed544ef35c7863c6a1cf2a7146b0"
  }
 ]
