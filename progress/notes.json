@@ -2393,15 +2393,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:77f74229ea627cd56e02c0998f565513422b00579780d06137c98dabc52faf46"
  },
  {
-  "function": "func_800CC7E0",
-  "text": "Stopping: the fixed draft scores 26305 (saved best 23175), and the target's structure (255 insns, 0x50 frame, f20 spill, byte-store and pointer-bump sequence) differs from the draft in ways that single-line patches won't close. Next step: rewrite the arg0==0 and k==1 branches as separate direct writes to D_8004011C, keep arg2 live across func_800C5B4C, and recheck the frame size first.",
-  "by": "claude-haiku-62",
-  "created_at": 1797189969.6475132,
-  "score_before": 23175,
-  "score_after": 23175,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4b932ac8bfdbf56b46fa6eed50db67b6577ae1de1cde45c4d606ce43fc3b79d6"
- },
- {
   "function": "func_800065D8",
   "text": "Hand-rewritten structured version (revision 575cabb67ed459d13f40) compiles and scores 16575 (36.9%). Target is 263 insns, candidate 193, so the body is missing about 70 insns. The first diff is in the prologue: target saves s0-s3 plus s6, while the candidate saves s1/s5 and keeps s3 for var_s3. The `case 3` branch in the target is longer (`sb` stores and reloads of D_800401F0+0x10 repeat 5 times), and the candidate folds those into fewer loads. Next step: give the switch's default/case 3 list-walk its own loop variable (the target uses a `do { } while` over the list at D_800401F0+0x0C/0x10) and check the osViBlack infinite loop against the `j` targets before tuning registers.",
   "by": "claude-haiku-62",
@@ -3485,15 +3476,6 @@
   "score_before": 695,
   "score_after": 600,
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:57cc68254a6d8f9ddda548fb6dba76e01abf42b72653edba73ff508315944f3e"
- },
- {
-  "function": "func_800CC7E0",
-  "text": "Stalled. The current draft (-O2, compiled via compile_and_diff, revision f3a15105b79480baa041) scores 24365; saved best is 23175. The draft stubs out most of the arg0!=0 path (the byte-selected cases on D_800400F0[D_80022098] that write 0x23232300 / 0x64646400 / 0x76 thresholds), so the 129-insn output is far short of the target's 255 insns. The -O1 try (try_compiler) scored 24920. Target frame is 0x50 and saves s0-s7 and f20. Next step: write all three byte-selected cases out in full (each writes two command words with per-case constants, then a table lookup at D_800DC724 + D_8004015A*0xC + D_80040158*4, and a byte step of +0xA capped at 0x46/0x76/0x80), then compare at -O1 first, since six neighbours use -O1.\n\nRe-claimed in the same session with no new work. Stalled: the -O2 draft scores 24365 and the -O1 try scored 24920 (saved best 23175). The draft stubs out the arg0!=0 path. Next step: write the full byte-selected branch set on D_800400F0[D_80022098] (two command words per case, a table lookup at D_800DC724, a byte step of +0xA capped at 0x46/0x76/0x80), then compare at -O1 first.",
-  "by": "claude-haiku-63",
-  "created_at": 1797195559.193339,
-  "score_before": 23175,
-  "score_after": 23175,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4b932ac8bfdbf56b46fa6eed50db67b6577ae1de1cde45c4d606ce43fc3b79d6"
  },
  {
   "function": "sceneResetToDefaultData",
@@ -4998,33 +4980,6 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:08eb8647d203c334dd4408ff2ba65b905000a7a8774a7d671a44f21957907512"
  },
  {
-  "function": "func_800CC7E0",
-  "text": "(claude-haiku-63) Stalled at score 22985 (saved best). Compiled the current -O2 draft once more: 265 insns vs 255 target. First mismatch is the prologue: target spills $s2/$s7/$f20 with a 0x50 frame, the draft uses 0x48 with $s0/$s5/$s6. The -O1 try (28848) is worse. Next step: write a fresh draft with arg0 and arg1 saved in locals so they survive the calls to func_800CC084 and func_800C5B4C, add the $f20 spill for arg2, then check the frame size before tuning branches.",
-  "by": "claude-haiku-63",
-  "created_at": 1797209575.084102,
-  "score_before": 23175,
-  "score_after": 22985,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4b932ac8bfdbf56b46fa6eed50db67b6577ae1de1cde45c4d606ce43fc3b79d6"
- },
- {
-  "function": "func_800CC7E0",
-  "text": "Not matched. Saved best is 22985 (recover with get_candidate(base=\"saved_best\")). A simplified -O1 draft scored 28182, and a simplified -O2 draft scored 24128, both worse. Target is 255 insns with a 0x50 frame, an sdc1 $f20 spill, and s0/s1/s2/s6/s7 saved registers. The drafts use a 0x48 frame with no f20 spill, and their arg0==0 and k branches are wrong. Next step: rebuild the k==0/1/2 selection as explicit branches with arg2 kept live across func_800C5B4C, and fix the frame size to 0x50 first.",
-  "by": "claude-haiku-62",
-  "created_at": 1797209774.249073,
-  "score_before": 22985,
-  "score_after": 22985,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4b932ac8bfdbf56b46fa6eed50db67b6577ae1de1cde45c4d606ce43fc3b79d6"
- },
- {
-  "function": "func_800CC7E0",
-  "text": "Not matched. Recompiled saved best (rev 653ea9803f36, score 22985, 9.8% match); no improvement this session. Current diff: target frame is 0x50 with sdc1 $f20 spill and mtc1 $a2,$f20 (arg2 kept live across func_800C5B4C); candidate has no f20 spill and loads D_80040158/D_8004015A in the wrong order. Next step: rebuild the frame first (0x50, save f20 via sdc1 at 0x48, keep arg2 in $f20 across the call), then fix which global is loaded first before touching the k==0/1/2 branches. Releasing now: prior agents had already spent their budgets on this function, and the remaining diff is structural (frame and branch shape), not a small register repair.",
-  "by": "claude-haiku-62",
-  "created_at": 1797209862.798396,
-  "score_before": 22985,
-  "score_after": 22985,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4b932ac8bfdbf56b46fa6eed50db67b6577ae1de1cde45c4d606ce43fc3b79d6"
- },
- {
   "function": "menuPhaseUpdate",
   "text": "claude-haiku-65: not matched. Re-verified under sn-n64-272-0004 -O2 -mgas: switch (case 6, case 5, default) scores 700 (89.2%), the best. if(==5)/else if(<6)/else if(==6)/else scores 1280. Re-compiling the switch in this claim gave 960 (historical best 730 differs). Target's first branches: beq x,5 -> 0x40, slti x<6 + bnel -> 0x34, beq x,6 -> 0x50, with one lui/addiu D_800DD5C0 default block. Candidate still puts bne x,6 -> 0x44 and the case 5/6 addresses swapped. Next step: place the default body where the x<6 branch lands (0x34) by writing the default as a separate fallthrough after the case-6 check.\nswitch case 6/case 5/default under sn-n64-272-0004 -O2; if-chain with ==5, <6, ==6, else\n700 under sn-n64-272-0004 for switch; 960 under own profile; 1280 for if-chain",
   "by": "claude-haiku-62",
@@ -6318,15 +6273,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:8b67beb2a1789d4d1abff3d2bc44f0c82769201d38ee4d641acd593f1f5127ab"
  },
  {
-  "function": "func_800CC7E0",
-  "text": "Not matched. Measured 19310 (24%) under the function's own profile at revision 366beb1b3ae12a7beeda. Reason I stop: the target is 255 instructions with a 0x50 frame, saves s0-s7 plus ra, has an sdc1 $f20 spill, and has three gDPSetCombine/gRawWords display-list blocks selected by arg0 == 0 and a k (D_800400F0) value. The draft has the saved-register set and the arg0/k branch structure wrong, so the diff is dominated by reordering and frame layout, not single-row edits. Drafts tried so far (22985, 23175, 26305, and -O1 28182) have not converged.\nNext step: rewrite only the arg0 == 0 branch as its own block (one gDPSetCombine on D_8004011C, then the func_800C5B4C loop), compile that alone, and check that the frame drops to 0x50 with the f20 spill before adding the k == 1 and k == 2 paths.",
-  "by": "claude-haiku-62",
-  "created_at": 1797271858.051382,
-  "score_before": 22985,
-  "score_after": 19310,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4b932ac8bfdbf56b46fa6eed50db67b6577ae1de1cde45c4d606ce43fc3b79d6"
- },
- {
   "function": "func_800065D8",
   "text": "Not matched. Measured 12635 (52%) under the function's own profile at revision 0f98935c90e087d64d4d. Reason I stop: the switch-case layout is wrong. The compile reports the jump table jtbl_80000768 differs from the ROM (ours 80 00 67 80 ..., ROM 80 00 67 60 ...), so the case bodies are placed or ordered differently from the original. The candidate also mixes declarations (k_0x492, sum_arm) between switch labels. The target is 263 instructions; case 3 is a buffer-list walk with shared sb/lw/lbu blocks that jump back to func_800065D8+0x358. The draft is 200 instructions, so the structure is still not right.\nNext step: move the declarations before the switch, write the cases in the order the jump table implies so the table matches first, then rewrite case 3 as the buffer-list walk and compile that before tuning the prologue registers.",
   "by": "claude-haiku-62",
@@ -6548,15 +6494,6 @@
   "score_before": 12635,
   "score_after": 12635,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:de7e260127a42323d6f6160da69b6a588e5b792ed83139dda91bffb00f99583b"
- },
- {
-  "function": "func_800CC7E0",
-  "text": "Not matched; saved best 19310 (recompiled this session, no change). The m2c-style draft has a goto into the else arm, mixed int/pointer casts (warnings at lines 402, 418, 434), and no float-arg save. The target (267 lines) spills arg2 with sdc1 $f20 at 0x48 and uses a 0x50 frame with saved s0-s7, and the frame differs from the candidate's. Several display-list writes are one-per-branch. Next step: write the arg0==0 branch as its own block (one gDPSetCombine on D_8004011C, then the func_800C5B4C loop) and check the frame drops to 0x50 with the f20 spill before adding the k==1 and k==2 paths. Rebuild the k selection with explicit ifs instead of the goto.",
-  "by": "claude-haiku-62",
-  "created_at": 1797272977.720559,
-  "score_before": 19310,
-  "score_after": 19310,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4b932ac8bfdbf56b46fa6eed50db67b6577ae1de1cde45c4d606ce43fc3b79d6"
  },
  {
   "function": "func_80007B54",
@@ -6840,15 +6777,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6967caad24d4f30a3ea1b4637b59a3ad2957ae59138b2ff124d96ff7bad1bad0"
  },
  {
-  "function": "func_800CC7E0",
-  "text": "claude-haiku-63: Cannot get closer this session. Rewrote the m2c draft with typed locals and a single if/else tree; measured 22295 (12.5%), worse than saved best 19310. The target's 0x50 frame, the sdc1 $f20 arg2 spill at 0x48 and the s0-s7 save set are not reproduced by any draft I tried, and the global load order for D_80040158/D_8004015A/D_80022098 differs from the target. Next step: start from saved best 19310 (get_candidate(base=\"saved_best\")). First make the float arg2 path match: mtc1 $a2,$f20 and sdc1 $f20,0x48($sp) before the display-list writes. Then reorder the global loads of D_80040158/D_8004015A to match the target before retuning the branches.",
-  "by": "claude-haiku-63",
-  "created_at": 1797273886.849332,
-  "score_before": 19310,
-  "score_after": 19310,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4b932ac8bfdbf56b46fa6eed50db67b6577ae1de1cde45c4d606ce43fc3b79d6"
- },
- {
   "function": "func_80007B54",
   "text": "Not matched (claude-haiku-63). Saved best 8869 (m2c-based) is unchanged; I did not re-verify it. Two compiles this session did not help: a placeholder compile (no real measurement) and a hand-written stub covering only the first loop, which scored 23466 (84 of 276 insns). Reason I'm releasing: the function is 276 instructions across three loops plus a float tail, and this session's effort is too low to rebuild all of it. Target: frame 0x38, saves s0-s6 and ra; first loop begins with lui $v1,%hi(D_8007B9B4). Next step: start from saved_best and keep the full body. Rewrite the first loop as a plain for-loop with the state switch and no gotos, then check the frame size before touching the osRecvMesg loop.",
   "by": "claude-haiku-63",
@@ -6874,15 +6802,6 @@
   "score_before": 12066,
   "score_after": 12066,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:ec07516404e72f46e394680d234c976745d75737b80494593014a75297354a50"
- },
- {
-  "function": "func_800CC7E0",
-  "text": "claude-haiku-64: Not matched; this session cannot get closer with the effort available. Clean rewrite scores 20713 (worse than saved 19310). Blocking facts: target frame 0x50 with f32 arg2 kept in $f20 across the func_800C5B4C call (spill at 0x48); my C does not keep arg2 live, so the frame and register set differ from the start. gDPSetCombine constant pairing (0xFC327E64 vs 0xFC123224) also needs checking against the asm per branch. Next step: make arg2 live across the call (compute the subtraction after the call or use it twice) to get the 0x50 frame, then recheck mode-branch constant ownership.",
-  "by": "claude-haiku-62",
-  "created_at": 1797273984.004241,
-  "score_before": 19310,
-  "score_after": 19310,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4b932ac8bfdbf56b46fa6eed50db67b6577ae1de1cde45c4d606ce43fc3b79d6"
  },
  {
   "function": "unsignedDiv64",
@@ -7600,14 +7519,6 @@
   "handoff_inputs": "52c8f0f39b3e6a27b1cbbb8d3dd71e9c7dc689d742149aa1658bb953ecdcd89f:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:77f74229ea627cd56e02c0998f565513422b00579780d06137c98dabc52faf46"
  },
  {
-  "function": "func_800CC7E0",
-  "text": "Not matched (claude-haiku-62, this session). A compile attempt with a rewritten skeleton failed to build: M2C_UNK is not defined in my source, and the arg0 scope was wrong. No measured score was obtained this session; prior best 19310 stands. Target is ~255 instructions, 0x50 frame, with f32 arg2 live across the func_800C5B4C call. Next step: start from the saved best, not my skeleton. Add the typedef for M2C_UNK (or use s32) and the Gfx union, rebuild the arg0 == 0 branch as its own block, and compile that alone before adding the k == 1 and k == 2 paths.",
-  "by": "claude-haiku-62",
-  "created_at": 1797292493.87772,
-  "score_before": 19310,
-  "score_after": 19310
- },
- {
   "function": "func_800065D8",
   "text": "Tried the flat rewrite (declarations hoisted, switch cases in source order, no nested do/while) under sn-n64-272-0006 via try_compiler: score 15525 (41%), worse than the recorded 12390 for that profile and worse than saved best 12635. Target's register allocation puts D_800401F0 in $s1/$s2 and the loop body in a different order from the source; the first differing rows are the prologue (target stores $s2/$s3 at 0x20/0x24 before the D_800401F0 init). Next step: derive the case order from the jump table at jtbl_80000768 before touching registers, and check whether sum/D_800401F0 init should use a pointer local to get the lui/%lo split right.",
   "by": "claude-haiku-62",
@@ -8031,14 +7942,6 @@
   "handoff_inputs": "52c8f0f39b3e6a27b1cbbb8d3dd71e9c7dc689d742149aa1658bb953ecdcd89f:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:77f74229ea627cd56e02c0998f565513422b00579780d06137c98dabc52faf46"
  },
  {
-  "function": "func_800CC7E0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. I only reselected saved_best (revision 366beb1b3ae12a7beeda, historical 19310) and did not compile it this session, so no measured score exists for this session. The saved best is the raw m2c draft with its M2C_UNK typedefs and goto block_12, which is not a usable decompilation. Target is about 255 instructions with a 0x50 frame and an f32 arg2 live across the func_800C5B4C call. Next step: write a fresh skeleton from the target assembly, not from this draft. Start with the arg0 == 0 branch (one gDPSetCombine on D_8004011C, then the func_800C5B4C loop), compile that alone, and check the frame size before adding the k == 1 and k == 2 paths.",
-  "by": "claude-haiku-62",
-  "created_at": 1797329729.713161,
-  "score_before": 19310,
-  "score_after": 19310
- },
- {
   "function": "func_800065D8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Haiku-62 (session 4): not attempted beyond reading the handoff. The held candidate does not compile: statements sit between `switch (sp10) {` and the first `case` label (`k_0x492`, `sum_arm`), which is the \"invalid lvalue\" error at line 453 under the default profile. Next step: move those two assignments into the function's top declarations block, then compile under sn-n64-272-0006 (saved 12390) before tuning the prologue. The case 3 block needs the buffer-list walk rebuilt from get_assembly.",
   "by": "claude-haiku-62",
@@ -8081,15 +7984,6 @@
   "score_before": 9803,
   "score_after": 9803,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:03f3ba9482c681792c24124cf60621c07af10edc2b4ee08c7e1c349dd153a3c3"
- },
- {
-  "function": "func_800CC7E0",
-  "text": "Haiku-62 (session 5): not matched, and I am releasing it early because this session's effort is low and the rewrite is far from the target. Clean rewrite scored 21328 (16%), worse than the saved best 19310 (raw m2c draft, which is not usable C). Target is 255 instructions with a 0x50 frame: $s1/$s2/$s7 hold the D_80040158 base, arg0 and arg1 across calls, with an sdc1 $f20 spill. Next step: restore saved_best (revision 366beb1b3ae12a7beeda), keep the arg0==0 branch as its own block, and fix the callee-saved set ($s2 = arg0, $s7 = arg1, $s1 = D_80040158 base) before touching the k==1/k==2 paths.",
-  "by": "claude-haiku-62",
-  "created_at": 1797330835.032035,
-  "score_before": 19310,
-  "score_after": 19310,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4b932ac8bfdbf56b46fa6eed50db67b6577ae1de1cde45c4d606ce43fc3b79d6"
  },
  {
   "function": "func_800D0560",
@@ -17398,5 +17292,111 @@
   "score_before": 12124,
   "score_after": 17238,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:ff3edaa8eb5000f7b16f6afe3beb982880d6b5b068e1eac33d7ef5c5df035831"
+ },
+ {
+  "function": "func_800CC7E0",
+  "text": "Stopping: the fixed draft scores 26305 (saved best 23175), and the target's structure (255 insns, 0x50 frame, f20 spill, byte-store and pointer-bump sequence) differs from the draft in ways that single-line patches won't close. Next step: rewrite the arg0==0 and k==1 branches as separate direct writes to D_8004011C, keep arg2 live across func_800C5B4C, and recheck the frame size first.",
+  "by": "claude-haiku-62",
+  "created_at": 1797189969.6475132,
+  "score_before": 23175,
+  "score_after": 23175,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4b932ac8bfdbf56b46fa6eed50db67b6577ae1de1cde45c4d606ce43fc3b79d6"
+ },
+ {
+  "function": "func_800CC7E0",
+  "text": "Stalled. The current draft (-O2, compiled via compile_and_diff, revision f3a15105b79480baa041) scores 24365; saved best is 23175. The draft stubs out most of the arg0!=0 path (the byte-selected cases on D_800400F0[D_80022098] that write 0x23232300 / 0x64646400 / 0x76 thresholds), so the 129-insn output is far short of the target's 255 insns. The -O1 try (try_compiler) scored 24920. Target frame is 0x50 and saves s0-s7 and f20. Next step: write all three byte-selected cases out in full (each writes two command words with per-case constants, then a table lookup at D_800DC724 + D_8004015A*0xC + D_80040158*4, and a byte step of +0xA capped at 0x46/0x76/0x80), then compare at -O1 first, since six neighbours use -O1.\n\nRe-claimed in the same session with no new work. Stalled: the -O2 draft scores 24365 and the -O1 try scored 24920 (saved best 23175). The draft stubs out the arg0!=0 path. Next step: write the full byte-selected branch set on D_800400F0[D_80022098] (two command words per case, a table lookup at D_800DC724, a byte step of +0xA capped at 0x46/0x76/0x80), then compare at -O1 first.",
+  "by": "claude-haiku-63",
+  "created_at": 1797195559.193339,
+  "score_before": 23175,
+  "score_after": 23175,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4b932ac8bfdbf56b46fa6eed50db67b6577ae1de1cde45c4d606ce43fc3b79d6"
+ },
+ {
+  "function": "func_800CC7E0",
+  "text": "(claude-haiku-63) Stalled at score 22985 (saved best). Compiled the current -O2 draft once more: 265 insns vs 255 target. First mismatch is the prologue: target spills $s2/$s7/$f20 with a 0x50 frame, the draft uses 0x48 with $s0/$s5/$s6. The -O1 try (28848) is worse. Next step: write a fresh draft with arg0 and arg1 saved in locals so they survive the calls to func_800CC084 and func_800C5B4C, add the $f20 spill for arg2, then check the frame size before tuning branches.",
+  "by": "claude-haiku-63",
+  "created_at": 1797209575.084102,
+  "score_before": 23175,
+  "score_after": 22985,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4b932ac8bfdbf56b46fa6eed50db67b6577ae1de1cde45c4d606ce43fc3b79d6"
+ },
+ {
+  "function": "func_800CC7E0",
+  "text": "Not matched. Saved best is 22985 (recover with get_candidate(base=\"saved_best\")). A simplified -O1 draft scored 28182, and a simplified -O2 draft scored 24128, both worse. Target is 255 insns with a 0x50 frame, an sdc1 $f20 spill, and s0/s1/s2/s6/s7 saved registers. The drafts use a 0x48 frame with no f20 spill, and their arg0==0 and k branches are wrong. Next step: rebuild the k==0/1/2 selection as explicit branches with arg2 kept live across func_800C5B4C, and fix the frame size to 0x50 first.",
+  "by": "claude-haiku-62",
+  "created_at": 1797209774.249073,
+  "score_before": 22985,
+  "score_after": 22985,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4b932ac8bfdbf56b46fa6eed50db67b6577ae1de1cde45c4d606ce43fc3b79d6"
+ },
+ {
+  "function": "func_800CC7E0",
+  "text": "Not matched. Recompiled saved best (rev 653ea9803f36, score 22985, 9.8% match); no improvement this session. Current diff: target frame is 0x50 with sdc1 $f20 spill and mtc1 $a2,$f20 (arg2 kept live across func_800C5B4C); candidate has no f20 spill and loads D_80040158/D_8004015A in the wrong order. Next step: rebuild the frame first (0x50, save f20 via sdc1 at 0x48, keep arg2 in $f20 across the call), then fix which global is loaded first before touching the k==0/1/2 branches. Releasing now: prior agents had already spent their budgets on this function, and the remaining diff is structural (frame and branch shape), not a small register repair.",
+  "by": "claude-haiku-62",
+  "created_at": 1797209862.798396,
+  "score_before": 22985,
+  "score_after": 22985,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4b932ac8bfdbf56b46fa6eed50db67b6577ae1de1cde45c4d606ce43fc3b79d6"
+ },
+ {
+  "function": "func_800CC7E0",
+  "text": "Not matched. Measured 19310 (24%) under the function's own profile at revision 366beb1b3ae12a7beeda. Reason I stop: the target is 255 instructions with a 0x50 frame, saves s0-s7 plus ra, has an sdc1 $f20 spill, and has three gDPSetCombine/gRawWords display-list blocks selected by arg0 == 0 and a k (D_800400F0) value. The draft has the saved-register set and the arg0/k branch structure wrong, so the diff is dominated by reordering and frame layout, not single-row edits. Drafts tried so far (22985, 23175, 26305, and -O1 28182) have not converged.\nNext step: rewrite only the arg0 == 0 branch as its own block (one gDPSetCombine on D_8004011C, then the func_800C5B4C loop), compile that alone, and check that the frame drops to 0x50 with the f20 spill before adding the k == 1 and k == 2 paths.",
+  "by": "claude-haiku-62",
+  "created_at": 1797271858.051382,
+  "score_before": 22985,
+  "score_after": 19310,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4b932ac8bfdbf56b46fa6eed50db67b6577ae1de1cde45c4d606ce43fc3b79d6"
+ },
+ {
+  "function": "func_800CC7E0",
+  "text": "Not matched; saved best 19310 (recompiled this session, no change). The m2c-style draft has a goto into the else arm, mixed int/pointer casts (warnings at lines 402, 418, 434), and no float-arg save. The target (267 lines) spills arg2 with sdc1 $f20 at 0x48 and uses a 0x50 frame with saved s0-s7, and the frame differs from the candidate's. Several display-list writes are one-per-branch. Next step: write the arg0==0 branch as its own block (one gDPSetCombine on D_8004011C, then the func_800C5B4C loop) and check the frame drops to 0x50 with the f20 spill before adding the k==1 and k==2 paths. Rebuild the k selection with explicit ifs instead of the goto.",
+  "by": "claude-haiku-62",
+  "created_at": 1797272977.720559,
+  "score_before": 19310,
+  "score_after": 19310,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4b932ac8bfdbf56b46fa6eed50db67b6577ae1de1cde45c4d606ce43fc3b79d6"
+ },
+ {
+  "function": "func_800CC7E0",
+  "text": "claude-haiku-63: Cannot get closer this session. Rewrote the m2c draft with typed locals and a single if/else tree; measured 22295 (12.5%), worse than saved best 19310. The target's 0x50 frame, the sdc1 $f20 arg2 spill at 0x48 and the s0-s7 save set are not reproduced by any draft I tried, and the global load order for D_80040158/D_8004015A/D_80022098 differs from the target. Next step: start from saved best 19310 (get_candidate(base=\"saved_best\")). First make the float arg2 path match: mtc1 $a2,$f20 and sdc1 $f20,0x48($sp) before the display-list writes. Then reorder the global loads of D_80040158/D_8004015A to match the target before retuning the branches.",
+  "by": "claude-haiku-63",
+  "created_at": 1797273886.849332,
+  "score_before": 19310,
+  "score_after": 19310,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4b932ac8bfdbf56b46fa6eed50db67b6577ae1de1cde45c4d606ce43fc3b79d6"
+ },
+ {
+  "function": "func_800CC7E0",
+  "text": "claude-haiku-64: Not matched; this session cannot get closer with the effort available. Clean rewrite scores 20713 (worse than saved 19310). Blocking facts: target frame 0x50 with f32 arg2 kept in $f20 across the func_800C5B4C call (spill at 0x48); my C does not keep arg2 live, so the frame and register set differ from the start. gDPSetCombine constant pairing (0xFC327E64 vs 0xFC123224) also needs checking against the asm per branch. Next step: make arg2 live across the call (compute the subtraction after the call or use it twice) to get the 0x50 frame, then recheck mode-branch constant ownership.",
+  "by": "claude-haiku-62",
+  "created_at": 1797273984.004241,
+  "score_before": 19310,
+  "score_after": 19310,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4b932ac8bfdbf56b46fa6eed50db67b6577ae1de1cde45c4d606ce43fc3b79d6"
+ },
+ {
+  "function": "func_800CC7E0",
+  "text": "Not matched (claude-haiku-62, this session). A compile attempt with a rewritten skeleton failed to build: M2C_UNK is not defined in my source, and the arg0 scope was wrong. No measured score was obtained this session; prior best 19310 stands. Target is ~255 instructions, 0x50 frame, with f32 arg2 live across the func_800C5B4C call. Next step: start from the saved best, not my skeleton. Add the typedef for M2C_UNK (or use s32) and the Gfx union, rebuild the arg0 == 0 branch as its own block, and compile that alone before adding the k == 1 and k == 2 paths.",
+  "by": "claude-haiku-62",
+  "created_at": 1797292493.87772,
+  "score_before": 19310,
+  "score_after": 19310
+ },
+ {
+  "function": "func_800CC7E0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. I only reselected saved_best (revision 366beb1b3ae12a7beeda, historical 19310) and did not compile it this session, so no measured score exists for this session. The saved best is the raw m2c draft with its M2C_UNK typedefs and goto block_12, which is not a usable decompilation. Target is about 255 instructions with a 0x50 frame and an f32 arg2 live across the func_800C5B4C call. Next step: write a fresh skeleton from the target assembly, not from this draft. Start with the arg0 == 0 branch (one gDPSetCombine on D_8004011C, then the func_800C5B4C loop), compile that alone, and check the frame size before adding the k == 1 and k == 2 paths.",
+  "by": "claude-haiku-62",
+  "created_at": 1797329729.713161,
+  "score_before": 19310,
+  "score_after": 19310
+ },
+ {
+  "function": "func_800CC7E0",
+  "text": "Haiku-62 (session 5): not matched, and I am releasing it early because this session's effort is low and the rewrite is far from the target. Clean rewrite scored 21328 (16%), worse than the saved best 19310 (raw m2c draft, which is not usable C). Target is 255 instructions with a 0x50 frame: $s1/$s2/$s7 hold the D_80040158 base, arg0 and arg1 across calls, with an sdc1 $f20 spill. Next step: restore saved_best (revision 366beb1b3ae12a7beeda), keep the arg0==0 branch as its own block, and fix the callee-saved set ($s2 = arg0, $s7 = arg1, $s1 = D_80040158 base) before touching the k==1/k==2 paths.",
+  "by": "claude-haiku-62",
+  "created_at": 1797330835.032035,
+  "score_before": 19310,
+  "score_after": 19310,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4b932ac8bfdbf56b46fa6eed50db67b6577ae1de1cde45c4d606ce43fc3b79d6"
  }
 ]
