@@ -40,22 +40,21 @@ typedef struct {
     s32 p1;
     s32 magic;
     s32 sum;
+    u8 pad4C[0xB4];
 } FsRec;
 
 typedef struct { char c[4]; } Tag4;
 
 void func_800CFB54(void) {
     FsRec rec;
-    u8 pad74[0xAC];
     char sp128[0x11];
     char sp140[4];
     s32 sp148;
     s32 i;
     s32 sum;
     s32 r;
-    char *msg;
     u8 *q;
-    u8 tmp;
+    s32 tmp;
     char *p;
     char *p2;
 
@@ -85,17 +84,17 @@ void func_800CFB54(void) {
     rec.b0 = gSceneStepTable[1];
     rec.b1 = gPhaseIndex[1];
     *(Tag4 *)rec.pak = *(Tag4 *)D_8004013C;
+    rec.f0 = D_800220C0;
+    rec.f1 = D_800220BC;
     rec.f2 = gSfxVolumeLevel;
     rec.f3 = sndMasterLevel;
+    rec.u0 = gSlotCountdown;
+    rec.u1 = slotFrameCount;
     rec.p0 = gPhaseFlags;
     rec.p1 = gLanguageIndex;
     rec.magic = 0xC0D0FACE;
-    rec.f0 = D_800220C0;
-    rec.f1 = D_800220BC;
-    rec.u0 = gSlotCountdown;
-    rec.u1 = slotFrameCount;
-    sum = 0;
     q = (u8 *)&rec;
+    sum = 0;
     i = 0x47;
     do {
         tmp = *q;
@@ -106,15 +105,15 @@ void func_800CFB54(void) {
     rec.sum = sum;
     if (r == 0) {
         r = pfsRequest(0xF, gPakRequestBuf, sp148, 1, NULL, (void *)0x100, &rec, NULL, 0);
-        if (r == 0) {
+        if (r != 0) {
+            debugPrintf(s_PAK_readwrite_error_d_800C4474, r);
+        } else {
             gSaveFileMissingFlag = 1;
             return;
         }
-        msg = s_PAK_readwrite_error_d_800C4474;
     } else {
-        msg = s_PAK_allocatefile_error_d_800C4490;
+        debugPrintf(s_PAK_allocatefile_error_d_800C4490, r);
     }
-    debugPrintf(msg, r);
     gActiveDataPtr = (s32 *)gSaveStatusMenuRecord;
     gSaveFileMissingFlag = 0;
     gSceneStateFlags |= 0xA;
