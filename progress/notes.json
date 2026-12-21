@@ -2242,15 +2242,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0736616f0e6e50e5878ffc01b4b5f3eff3891d2e2e2e2ce8362a1bbee8484579"
  },
  {
-  "function": "func_800CC6F8",
-  "text": "Best 1675 (revision 358f587b70777343366d): do-while i=0..0x1E calling func_800C6044(D_800E54C0[D_800DD484[i]*2], 0), then p = D_800DC6E8 + D_8004015A*6 + D_80040158*2; D_800220A9 = p[1]; then the D_80022098==0x1D block (D_800E5460=&D_800E2FB8; D_8002209C &= ~0x2000). Remaining diff: target keeps D_800E54C0 in s2 and D_800DD484 in s1; candidate swaps them. Tried and worse: local pointer t=D_800E54C0 (2260), for-loop with p[i] (2825), reordered p terms (1870), local q=D_800DD484 pointer (2120). Next step: try a pointer-iterating loop (u8 *q = D_800DD484 + i, advance q per iteration) or split D_800220A9 store before the loop.",
-  "by": "claude-haiku-63",
-  "created_at": 1797185406.2017658,
-  "score_before": 2570,
-  "score_after": 1675,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:002d0975c106e59b57201e4cbc7775850d2a8bb3ff59bd291c50c651702e4153"
- },
- {
   "function": "memBlockPoolInit",
   "text": "Still open. Best under own -O2 profile: 2005 (the source in start_from; the loop uses n=i+1 with (s16)n<0x40 cond). Tried: (s16) cast on loop index inside the multiply (2175, worse); -O1 rewrite of my own (2455, worse than the recorded -O1 draft at 1540). Target loop: counter in a0, base pointer in a1 via addiu of %lo(D_800E4D80), counter compare with sll/sra 16. Remaining diff: register choice for the base pointer and the tail D_80022070/D_80000318 load order. Next step: under -O1, start from the recorded 1540 draft and fix the base-pointer register allocation (a1 vs a2) before touching the tail.\n(The best attempt is now C that does what the game does, score 2005: the lower-scoring C before it doesn't.)",
   "by": "claude-haiku-62",
@@ -3578,15 +3569,6 @@
   "score_before": 985,
   "score_after": 0,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:57d66e6fe6ac09f30ef375293801b4cec2494dfc2b294145b52f67ad5bbf582c"
- },
- {
-  "function": "func_800CC6F8",
-  "text": "Best stays 1675 (revision 358f587b70777343366d). Remaining diff: target keeps D_800E54C0 base in $s2 (hoisted before loop, sw $s2 at 0x18) and D_800DD484 base in $s1; candidate swaps them. Tried, no score change: local pointer t=D_800E54C0 (worse per earlier notes); for-loop instead of do-while (1675, same diff); moving extern D_800E54C0 before D_800DD484 (1675); (s32) cast on the D_800DD484[i] index (1675). Next step: try an explicit temporary holding D_800DD484 base declared before the loop, or a loop with a pointer walking D_800DD484, to change which base gets the higher callee-saved register.",
-  "by": "claude-haiku-62",
-  "created_at": 1797192872.81512,
-  "score_before": 1675,
-  "score_after": 1675,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:002d0975c106e59b57201e4cbc7775850d2a8bb3ff59bd291c50c651702e4153"
  },
  {
   "function": "func_800CB4C8",
@@ -4964,15 +4946,6 @@
   "score_before": 1650,
   "score_after": 1595,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4381178660bbad658861726cdb1ac52a13121b24b7b066c3a3b58ce9adb80a1a"
- },
- {
-  "function": "func_800CC6F8",
-  "text": "Still best 1675 at revision 358f587b70777343366d; no new match. Tried this session: local pointer q=D_800DD484 indexed as q[i] scored 2120 (worse). Earlier agents also tried local pointer for D_800E54C0, for-loop form, declaration reordering and (s32) index cast; all stayed at 1675 or worse. The remaining diff is purely register assignment (target: D_800E54C0 base in $s2, D_800DD484 base in $s1; ours swaps them), with no operand or structure difference left, so no C-level hypothesis here has been found. Next step: try a compiler_experiments or flag-level check of the register order before more source edits.",
-  "by": "claude-haiku-62",
-  "created_at": 1797197471.9753,
-  "score_before": 1675,
-  "score_after": 1675,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:002d0975c106e59b57201e4cbc7775850d2a8bb3ff59bd291c50c651702e4153"
  },
  {
   "function": "pakSelectStorageDataSet",
@@ -8084,15 +8057,6 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0a4d59ae705e629bc62d78953d501fac4e012eb27d0ff6b88a5350401c67846f"
  },
  {
-  "function": "func_800CC6F8",
-  "text": "Not matched; best stays 685 (rev 1897597bd5ee6e3b4589 with p = (D_800DC6E8 + D_8004015A*6) + D_80040158*2 ordering, which matches the target's address arithmetic order). Remaining diff: loop base registers swapped. Target keeps D_800E54C0 in $s2 and D_800DD484 in $s1, ours the reverse. Tried: local tbl/idx pointers (1310, worse, prologue changed), (s32) cast on index (no effect), explicit loop-goto and loop-weight repair variants (865 to 1988, worse). Next step: try declaring D_800E54C0 usage before D_800DD484 via a single statement, or try a u8 index temp that is loaded before the call-loop, from the 685 candidate.",
-  "by": "claude-haiku-62",
-  "created_at": 1797269173.578861,
-  "score_before": 1675,
-  "score_after": 685,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:002d0975c106e59b57201e4cbc7775850d2a8bb3ff59bd291c50c651702e4153"
- },
- {
   "function": "pakSelectStorageDataSet",
   "text": "No match this session. Best stays 2835 (historical saved best; rechecked 2360 under the current baseline). Tried a merged condition `t == 0xA || (u32)(t-3) < 2U || t == 6` with one shared store block and an else-if for t != 0: scored 3265 (worse). The earlier merged-|| variant was 4395, so merged conditions remain worse. Target keeps the three cases distinct: case 6 jumps into the middle of the shared store block (.L800CF91C), and the t==0xA and (t-3)<2 paths go through its top (.L800CF918). Next step: restore saved_best and try a goto-free reconstruction where the t==6 arm carries its own `lui $v0,%hi(D_800E4000)` in its delay-slot position, rather than sharing the store block.",
   "by": "claude-haiku-63",
@@ -8493,15 +8457,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d2c19ea1033533c8cd169e4829ad3598e834c81853f16481f75e736d3ed385c6"
  },
  {
-  "function": "func_800CC6F8",
-  "text": "Not matched. Best stays 685 (rev 34c05ccdf15a41b1f4d8). Remaining diff: loop base register swap (target `addiu $s2,$v0,%lo(D_800E54C0)`, `$s1`=D_800DD484; ours reversed) and the D_800DC6E8/D_8004015A address-arithmetic order in the second half. Tried this claim: flattened rewrite with mode/p locals (1870); try_local_repairs compare with explicit_loop_backedge, loop_weight_scope, loop_goto_form (1848, 865, 1848; none better). Releasing because the remaining candidates are all structurally worse. Next step: read the array index first (e.g. compute D_800DD484[i]*2 into a local before the call) to flip which global gets $s2, or try the 0006 profile via try_compiler on the 685 C.",
-  "by": "claude-haiku-62",
-  "created_at": 1797270110.729419,
-  "score_before": 685,
-  "score_after": 685,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:002d0975c106e59b57201e4cbc7775850d2a8bb3ff59bd291c50c651702e4153"
- },
- {
   "function": "pakSelectStorageDataSet",
   "text": "Not matched. Saved best 2360 remains (rechecked; my if/else-if rewrite compiled to 2470, not better). Structural blocker: target has three cases t-3<2, t==6, t==0xA sharing one store block, and case 6 enters the middle of it: `addiu $v0,$zero,6; beq $a0,$v0,.L800CF91C` with `lui $v0,%hi(D_800E4000)` in the delay slot, so the lui is hoisted above the tests and the block tail starts at .L800CF91C. Plain if/else-if chains put each case's own lui/stores after its test and give 2470-3365. Next step: a goto-based shape with a label inside the shared block, or ordering the t==6 test first with shared stores after the else chain. Do not use the merged || condition (4395 and 3265 in earlier tries). Released now because the remaining shapes all need a goto-into-block structure that plain C has not reproduced in four compiles.",
   "by": "claude-haiku-62",
@@ -8875,15 +8830,6 @@
   "created_at": 1797271044.413299,
   "score_before": 780,
   "score_after": 780
- },
- {
-  "function": "func_800CC6F8",
-  "text": "Not matched; best stays 685 (rev 34c05ccdf15a41b1f4d8). Re-measured this session: 685, 58 insns each. Only diff is the two base registers: target holds &D_800E54C0 in $s2 and D_800DD484 in $s1; ours is the reverse. This session tried: the *(D_800E54C0 + D_800DD484[i]*2) spelling (still 685, same asm). Previously tried: local tbl/idx pointers (worse), (s32) index cast (no effect), loop-goto forms. Next step: change which base is loaded first, e.g. write the loop with D_800DD484 as a local pointer declared before the loop, or swap the order of the two loads in the loop-invariant part.\n*(D_800E54C0 + idx*2) spelling in the loop\nunchanged 685; base register assignment still swapped",
-  "by": "claude-haiku-62",
-  "created_at": 1797271053.4348118,
-  "score_before": 685,
-  "score_after": 685,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:002d0975c106e59b57201e4cbc7775850d2a8bb3ff59bd291c50c651702e4153"
  },
  {
   "function": "pakSelectStorageDataSet",
@@ -10833,15 +10779,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0736616f0e6e50e5878ffc01b4b5f3eff3891d2e2e2e2ce8362a1bbee8484579"
  },
  {
-  "function": "func_800CC6F8",
-  "text": "Not matched; saved best 685 (rev 34c05ccdf15a) remains the lowest. This session: a for-loop rewrite of the first loop scored 1680 (worse, same asm shape). Base-register swap is unchanged in every variant: target puts &D_800E54C0 in $s2 and D_800DD484 in $s1 (the first lui in the target is D_800E54C0). Next step: try declaring/using D_800E54C0 before D_800DD484 in source order (e.g. a file-scope or local typed alias referenced first in the function), starting from saved_best, not the 1680 candidate.",
-  "by": "claude-haiku-62",
-  "created_at": 1797288487.299716,
-  "score_before": 685,
-  "score_after": 685,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:002d0975c106e59b57201e4cbc7775850d2a8bb3ff59bd291c50c651702e4153"
- },
- {
   "function": "pakSelectStorageDataSet",
   "text": "Not matched. Compiled the current candidate (revision 01e3121d7ffeba8691f6) again: 2330, same as saved best, so no progress this pass. Blocker: case 6 enters the shared store block mid-way. The target hoists `lui $v0,%hi(D_800E4000)` into the beq delay slot of `addiu $v0,$zero,6; beq $a0,$v0,.L800CF91C`, and the block tail starts at that label. Merged-|| forms scored 3125 to 4395; if/else rewrites scored 2470. Next step: write the store block as a labelled tail that the case-6 branch jumps into, with the lui placed in the delay slot.",
   "by": "claude-haiku-62",
@@ -11111,15 +11048,6 @@
   "score_before": 335,
   "score_after": 335,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0736616f0e6e50e5878ffc01b4b5f3eff3891d2e2e2e2ce8362a1bbee8484579"
- },
- {
-  "function": "func_800CC6F8",
-  "text": "claude-haiku-62 (low effort): stopping here. Simplified source scored 1465 vs saved 685. The base-register swap (target: &D_800E54C0 in $s2, D_800DD484 in $s1) persists across all variants tried, including the simplified form. Next step: from the saved 685 source, try `s32 idx` temp for D_800DD484[i]*2 before the call, keeping the do-while wrappers.",
-  "by": "claude-haiku-62",
-  "created_at": 1797290040.122039,
-  "score_before": 685,
-  "score_after": 685,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:002d0975c106e59b57201e4cbc7775850d2a8bb3ff59bd291c50c651702e4153"
  },
  {
   "function": "pakSelectStorageDataSet",
@@ -11839,15 +11767,6 @@
   "score_before": 255,
   "score_after": 255,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:f2c171ba50023b08c3a9e5e741bc96debebfe056146ca113af954937b237bd95"
- },
- {
-  "function": "func_800CC6F8",
-  "text": "Haiku-62 session 4: no match. Saved best 685 (rev 34c05ccdf15a) stays. Tried: (a) reordered externs with D_800E54C0 declared before D_800DD484: 1465 (also dropped the do-while wrappers, so that is not a clean test). (b) keep saved source but index through local pointers tab=D_800E54C0, idx=D_800DD484: 910. Target puts &D_800E54C0 in $s2 and &D_800DD484 in $s1 with the first lui being D_800E54C0, and saves s0/s1/s2 in the prologue; the local-pointer version stores s0 first and loses the s2 base. Next step: from the 685 source, keep the do-while wrappers and only change the first-loop base expression; try try_local_repairs on the saved revision before writing new sources.",
-  "by": "claude-haiku-62",
-  "created_at": 1797295285.457443,
-  "score_before": 685,
-  "score_after": 685,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:002d0975c106e59b57201e4cbc7775850d2a8bb3ff59bd291c50c651702e4153"
  },
  {
   "function": "pakSelectStorageDataSet",
@@ -14259,14 +14178,6 @@
   "score_after": 210
  },
  {
-  "function": "func_800CC6F8",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 2005 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (32 functions of this project were built with it), 2720 under its own settings (the saved C: 685); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797253427.063671,
-  "score_before": 685,
-  "score_after": 2005
- },
- {
   "function": "checkStackSlot",
   "text": "Profile probe: this saved C scores 135 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (32 functions of this project were built with it), 195 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -14603,14 +14514,6 @@
   "score_after": 200
  },
  {
-  "function": "func_800CC6F8",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 2005 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (51 functions of this project were built with it), 2720 under its own settings (the saved C: 685); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797645646.0238981,
-  "score_before": 685,
-  "score_after": 2005
- },
- {
   "function": "func_8000B5D0",
   "text": "Profile probe: this saved C scores 447 under sn-n64-272-0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (another optimisation level of its compiler), 2173 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -14929,14 +14832,6 @@
   "created_at": 1797645807.467378,
   "score_before": 56100,
   "score_after": 41410
- },
- {
-  "function": "func_800CC6F8",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 2005 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 2720 under its own settings (the saved C: 675); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797645986.537902,
-  "score_before": 675,
-  "score_after": 2005
  },
  {
   "function": "func_800CE484",
@@ -15463,15 +15358,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:4d1fd25b01f818bba03a1bd37177d76040c3772ad9eb4bca3b502191cbc05ba0:7b15268f684731e57a382f1b5dc3278b6848864c822d29244007646bbbcc24c5"
  },
  {
-  "function": "func_800CC6F8",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 2005 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (59 functions of this project were built with it), 2720 under its own settings (the saved C: 675); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797793622.330771,
-  "score_before": 675,
-  "score_after": 2005,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:002d0975c106e59b57201e4cbc7775850d2a8bb3ff59bd291c50c651702e4153"
- },
- {
   "function": "func_800CE484",
   "text": "Profile probe: this saved C scores 1360 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (9 of its 12 nearest matched neighbours were built with it), 3115 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -15984,14 +15870,6 @@
   "score_before": 335,
   "score_after": 335,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:0736616f0e6e50e5878ffc01b4b5f3eff3891d2e2e2e2ce8362a1bbee8484579"
- },
- {
-  "function": "func_800CC6F8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claude Haiku session: tried the saved C under sn-n64-272-0006 via try_compiler with mode loaded once (mode = gPhaseIndex before the if): score 720, worse than the function's own profile (675). Diff shows the target loads D_800E54C0 before D_800DD484 and gSlotCountdown before slotFrameCount, i.e. the global access order is reversed from mine, and gPhaseIndex is loaded after the D_800220A9 store. Next step: under sn-n64-272-0006 try the saved C with the two array indexes swapped in source order, and move the gPhaseIndex read to after the D_800220A9 store.",
-  "by": "claude-haiku-62",
-  "created_at": 1797808398.551087,
-  "score_before": 675,
-  "score_after": 675
  },
  {
   "function": "func_80007FA4",
@@ -17390,5 +17268,127 @@
   "score_before": 1860,
   "score_after": 1860,
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:cd2f2418642e38ebb58c2e6178175ea15cb3d6a3602e5fbc73dac7e074fe34d9"
+ },
+ {
+  "function": "func_800CC6F8",
+  "text": "Best 1675 (revision 358f587b70777343366d): do-while i=0..0x1E calling func_800C6044(D_800E54C0[D_800DD484[i]*2], 0), then p = D_800DC6E8 + D_8004015A*6 + D_80040158*2; D_800220A9 = p[1]; then the D_80022098==0x1D block (D_800E5460=&D_800E2FB8; D_8002209C &= ~0x2000). Remaining diff: target keeps D_800E54C0 in s2 and D_800DD484 in s1; candidate swaps them. Tried and worse: local pointer t=D_800E54C0 (2260), for-loop with p[i] (2825), reordered p terms (1870), local q=D_800DD484 pointer (2120). Next step: try a pointer-iterating loop (u8 *q = D_800DD484 + i, advance q per iteration) or split D_800220A9 store before the loop.",
+  "by": "claude-haiku-63",
+  "created_at": 1797185406.2017658,
+  "score_before": 2570,
+  "score_after": 1675,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:002d0975c106e59b57201e4cbc7775850d2a8bb3ff59bd291c50c651702e4153"
+ },
+ {
+  "function": "func_800CC6F8",
+  "text": "Best stays 1675 (revision 358f587b70777343366d). Remaining diff: target keeps D_800E54C0 base in $s2 (hoisted before loop, sw $s2 at 0x18) and D_800DD484 base in $s1; candidate swaps them. Tried, no score change: local pointer t=D_800E54C0 (worse per earlier notes); for-loop instead of do-while (1675, same diff); moving extern D_800E54C0 before D_800DD484 (1675); (s32) cast on the D_800DD484[i] index (1675). Next step: try an explicit temporary holding D_800DD484 base declared before the loop, or a loop with a pointer walking D_800DD484, to change which base gets the higher callee-saved register.",
+  "by": "claude-haiku-62",
+  "created_at": 1797192872.81512,
+  "score_before": 1675,
+  "score_after": 1675,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:002d0975c106e59b57201e4cbc7775850d2a8bb3ff59bd291c50c651702e4153"
+ },
+ {
+  "function": "func_800CC6F8",
+  "text": "Still best 1675 at revision 358f587b70777343366d; no new match. Tried this session: local pointer q=D_800DD484 indexed as q[i] scored 2120 (worse). Earlier agents also tried local pointer for D_800E54C0, for-loop form, declaration reordering and (s32) index cast; all stayed at 1675 or worse. The remaining diff is purely register assignment (target: D_800E54C0 base in $s2, D_800DD484 base in $s1; ours swaps them), with no operand or structure difference left, so no C-level hypothesis here has been found. Next step: try a compiler_experiments or flag-level check of the register order before more source edits.",
+  "by": "claude-haiku-62",
+  "created_at": 1797197471.9753,
+  "score_before": 1675,
+  "score_after": 1675,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:002d0975c106e59b57201e4cbc7775850d2a8bb3ff59bd291c50c651702e4153"
+ },
+ {
+  "function": "func_800CC6F8",
+  "text": "Not matched; best stays 685 (rev 1897597bd5ee6e3b4589 with p = (D_800DC6E8 + D_8004015A*6) + D_80040158*2 ordering, which matches the target's address arithmetic order). Remaining diff: loop base registers swapped. Target keeps D_800E54C0 in $s2 and D_800DD484 in $s1, ours the reverse. Tried: local tbl/idx pointers (1310, worse, prologue changed), (s32) cast on index (no effect), explicit loop-goto and loop-weight repair variants (865 to 1988, worse). Next step: try declaring D_800E54C0 usage before D_800DD484 via a single statement, or try a u8 index temp that is loaded before the call-loop, from the 685 candidate.",
+  "by": "claude-haiku-62",
+  "created_at": 1797269173.578861,
+  "score_before": 1675,
+  "score_after": 685,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:002d0975c106e59b57201e4cbc7775850d2a8bb3ff59bd291c50c651702e4153"
+ },
+ {
+  "function": "func_800CC6F8",
+  "text": "Not matched. Best stays 685 (rev 34c05ccdf15a41b1f4d8). Remaining diff: loop base register swap (target `addiu $s2,$v0,%lo(D_800E54C0)`, `$s1`=D_800DD484; ours reversed) and the D_800DC6E8/D_8004015A address-arithmetic order in the second half. Tried this claim: flattened rewrite with mode/p locals (1870); try_local_repairs compare with explicit_loop_backedge, loop_weight_scope, loop_goto_form (1848, 865, 1848; none better). Releasing because the remaining candidates are all structurally worse. Next step: read the array index first (e.g. compute D_800DD484[i]*2 into a local before the call) to flip which global gets $s2, or try the 0006 profile via try_compiler on the 685 C.",
+  "by": "claude-haiku-62",
+  "created_at": 1797270110.729419,
+  "score_before": 685,
+  "score_after": 685,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:002d0975c106e59b57201e4cbc7775850d2a8bb3ff59bd291c50c651702e4153"
+ },
+ {
+  "function": "func_800CC6F8",
+  "text": "Not matched; best stays 685 (rev 34c05ccdf15a41b1f4d8). Re-measured this session: 685, 58 insns each. Only diff is the two base registers: target holds &D_800E54C0 in $s2 and D_800DD484 in $s1; ours is the reverse. This session tried: the *(D_800E54C0 + D_800DD484[i]*2) spelling (still 685, same asm). Previously tried: local tbl/idx pointers (worse), (s32) index cast (no effect), loop-goto forms. Next step: change which base is loaded first, e.g. write the loop with D_800DD484 as a local pointer declared before the loop, or swap the order of the two loads in the loop-invariant part.\n*(D_800E54C0 + idx*2) spelling in the loop\nunchanged 685; base register assignment still swapped",
+  "by": "claude-haiku-62",
+  "created_at": 1797271053.4348118,
+  "score_before": 685,
+  "score_after": 685,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:002d0975c106e59b57201e4cbc7775850d2a8bb3ff59bd291c50c651702e4153"
+ },
+ {
+  "function": "func_800CC6F8",
+  "text": "Not matched; saved best 685 (rev 34c05ccdf15a) remains the lowest. This session: a for-loop rewrite of the first loop scored 1680 (worse, same asm shape). Base-register swap is unchanged in every variant: target puts &D_800E54C0 in $s2 and D_800DD484 in $s1 (the first lui in the target is D_800E54C0). Next step: try declaring/using D_800E54C0 before D_800DD484 in source order (e.g. a file-scope or local typed alias referenced first in the function), starting from saved_best, not the 1680 candidate.",
+  "by": "claude-haiku-62",
+  "created_at": 1797288487.299716,
+  "score_before": 685,
+  "score_after": 685,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:002d0975c106e59b57201e4cbc7775850d2a8bb3ff59bd291c50c651702e4153"
+ },
+ {
+  "function": "func_800CC6F8",
+  "text": "claude-haiku-62 (low effort): stopping here. Simplified source scored 1465 vs saved 685. The base-register swap (target: &D_800E54C0 in $s2, D_800DD484 in $s1) persists across all variants tried, including the simplified form. Next step: from the saved 685 source, try `s32 idx` temp for D_800DD484[i]*2 before the call, keeping the do-while wrappers.",
+  "by": "claude-haiku-62",
+  "created_at": 1797290040.122039,
+  "score_before": 685,
+  "score_after": 685,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:002d0975c106e59b57201e4cbc7775850d2a8bb3ff59bd291c50c651702e4153"
+ },
+ {
+  "function": "func_800CC6F8",
+  "text": "Haiku-62 session 4: no match. Saved best 685 (rev 34c05ccdf15a) stays. Tried: (a) reordered externs with D_800E54C0 declared before D_800DD484: 1465 (also dropped the do-while wrappers, so that is not a clean test). (b) keep saved source but index through local pointers tab=D_800E54C0, idx=D_800DD484: 910. Target puts &D_800E54C0 in $s2 and &D_800DD484 in $s1 with the first lui being D_800E54C0, and saves s0/s1/s2 in the prologue; the local-pointer version stores s0 first and loses the s2 base. Next step: from the 685 source, keep the do-while wrappers and only change the first-loop base expression; try try_local_repairs on the saved revision before writing new sources.",
+  "by": "claude-haiku-62",
+  "created_at": 1797295285.457443,
+  "score_before": 685,
+  "score_after": 685,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:002d0975c106e59b57201e4cbc7775850d2a8bb3ff59bd291c50c651702e4153"
+ },
+ {
+  "function": "func_800CC6F8",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2005 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (32 functions of this project were built with it), 2720 under its own settings (the saved C: 685); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797253427.063671,
+  "score_before": 685,
+  "score_after": 2005
+ },
+ {
+  "function": "func_800CC6F8",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2005 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (51 functions of this project were built with it), 2720 under its own settings (the saved C: 685); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797645646.0238981,
+  "score_before": 685,
+  "score_after": 2005
+ },
+ {
+  "function": "func_800CC6F8",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2005 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 2720 under its own settings (the saved C: 675); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797645986.537902,
+  "score_before": 675,
+  "score_after": 2005
+ },
+ {
+  "function": "func_800CC6F8",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2005 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (59 functions of this project were built with it), 2720 under its own settings (the saved C: 675); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797793622.330771,
+  "score_before": 675,
+  "score_after": 2005,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:002d0975c106e59b57201e4cbc7775850d2a8bb3ff59bd291c50c651702e4153"
+ },
+ {
+  "function": "func_800CC6F8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claude Haiku session: tried the saved C under sn-n64-272-0006 via try_compiler with mode loaded once (mode = gPhaseIndex before the if): score 720, worse than the function's own profile (675). Diff shows the target loads D_800E54C0 before D_800DD484 and gSlotCountdown before slotFrameCount, i.e. the global access order is reversed from mine, and gPhaseIndex is loaded after the D_800220A9 store. Next step: under sn-n64-272-0006 try the saved C with the two array indexes swapped in source order, and move the gPhaseIndex read to after the D_800220A9 store.",
+  "by": "claude-haiku-62",
+  "created_at": 1797808398.551087,
+  "score_before": 675,
+  "score_after": 675
  }
 ]
