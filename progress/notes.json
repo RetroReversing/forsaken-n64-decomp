@@ -1197,15 +1197,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:ef0d95faacbee50996ae4c6cef3d1ea81e5e60f06847852271ae154bb656f101"
  },
  {
-  "function": "func_800CBD78",
-  "text": "Profile probe: this saved C scores 1610 under sn-n64-272-0004 -G0 -mips3 -O1 -mgas -meb -mhard-float (another optimisation level of its compiler), 1845 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797178578.645427,
-  "score_before": 1845,
-  "score_after": 1610,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:26de8cfbb6bccf90f11c79f704cb3b93690429ed229ea38726eda9515b628ad3"
- },
- {
   "function": "piDmaRequest",
   "text": "Profile probe: this saved C scores 110 under sn-n64-272-0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (another optimisation level of its compiler), 830 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -1957,15 +1948,6 @@
   "score_before": 275,
   "score_after": 275,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:a97df2f8073b569f1ef3cfb3f30f9f72518954f067c998d60d35c167e12d5b61"
- },
- {
-  "function": "func_800CBD78",
-  "text": "Target shape (-O2 default profile): lhu D_800DD286; a=(s16)?(D+1) kept in a0 and stored to D_80040178 in a delay slot of a branch; v = (s16)a - (lb D_80176316 - 1); if (v < 0) v = 0 as a real branch (bgez + move, not branchless nor/sra/and); D_8004010E = v; D_80040178 = a - v. Tried: m2c draft (1845); s32 a/v with (s16) cast at -O2 (1000, best; branchless clamp and wrong load width); same at -O1 (1060); s16 a/v (1845, worse, lbu instead of lb). Next step: get the clamp to be a branch: try `if (v >= 0) goto` style or `v = v < 0 ? 0 : v` ... untested; and the lb must be signed (D_80176316 as s8 is right, check it's not u8 in the source).",
-  "by": "claude-haiku-62",
-  "created_at": 1797181801.165375,
-  "score_before": 1845,
-  "score_after": 1000,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:26de8cfbb6bccf90f11c79f704cb3b93690429ed229ea38726eda9515b628ad3"
  },
  {
   "function": "saveRecordFindUsed",
@@ -3527,14 +3509,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:12e0d4b77f848b329a5745dc76b075ad6cff67b19440e6ac072b47a0c3ff8404"
  },
  {
-  "function": "func_800CBD78",
-  "text": "[Released without compiling it once; notes not checked by a compile.] -O1 (neighbour profile) tried: `s16 a = D_800DD286 + 1; s32 v = a - (D_80176316 - 1); if (v<0) {D_80040178 = a; v = 0;} D_8004010E = v; D_80040178 = a - v;` gives 845; the if-with-store form is the right control shape (target stores a only on the negative branch), but the sll/sra truncation of a is compiled as a different sequence. Variant `s32 a = (s16)(D_800DD286 + 1)` goes branchless (1385). -O2 best 1000. Next step: keep `s16 a` and write the subtraction as `(s16)(a - (D_80176316 - 1))` to recover the sra before the lb, or try s16 for v.",
-  "by": "claude-haiku-63",
-  "created_at": 1797192255.916828,
-  "score_before": 1000,
-  "score_after": 1000
- },
- {
   "function": "menuPollCursorInput",
   "text": "Best saved 1555 (64.6%) from the m2c draft. Tried this session: if/else-if with shared store tail and goto skip (1555, same as best); `p = D_800E53A0 + D_800E5454; flags = p[10];` with s32 array decl (1555, same); `s16 *dp = &D_80022098` used for the call args and store (1645, worse). Remaining diff: target saves $s0 (lui $s0 %hi(D_80022098) per arm, store via 0(s0)) and places the first flag test (lhu D_800E5450) before the frame; ours never keeps s0 live, and the sw ra goes at 0x10 rather than 0x14. The `dp` pointer version does get s0 live but adds an extra lui/addiu and 'lui $v1 D_800E53A0' is lost. Next step: keep the if/else-if shape, declare `s16 *dp = &D_80022098` only inside each arm (so the lui is emitted in the arm, as the target does), and check the 0x200 / 0x100 arm ordering that puts `andi v0,v1,0x100` after the first branch.",
   "by": "claude-haiku-62",
@@ -4595,15 +4569,6 @@
   "score_before": 1410,
   "score_after": 955,
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:720dc226864c7b151f896452b68d594c942b7f6837b7b3735f580b6cc5730fb5"
- },
- {
-  "function": "func_800CBD78",
-  "text": "Own-profile best stays 1000 (rev 099079e70eabbd2d4d0c). Under the -O1 profile (neighbours' profile, try_compiler), plain C gives 1060; `s16 a` gives 1145; `n = D_80176316-1` temp gives 1085. None match. Differences: the target clamp is a real branch (bgez + move $v1,0) but mine becomes branchless nor/sra/and; the target also computes (lb-1) with addiu before subu and stores D_80040178=a after the clamp. Next step: try `v = (s16)a - D_80176316; v = v + 1` shape, or a clamp written as `v = v < 0 ? 0 : v` under -O1 to get the bgez form.",
-  "by": "claude-haiku-62",
-  "created_at": 1797195846.407001,
-  "score_before": 1000,
-  "score_after": 1000,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:26de8cfbb6bccf90f11c79f704cb3b93690429ed229ea38726eda9515b628ad3"
  },
  {
   "function": "sceneUseDefaultFloatsOnMenu",
@@ -8156,15 +8121,6 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:e18ab126b6ab9ca93ea056158bed72689c278fd625036b8bfa7d0ac431420656"
  },
  {
-  "function": "func_800CBD78",
-  "text": "Target: a=(u16)D_800DD286+1 in a0; v=(s16)a - (s8)D_80176316-1 (32-bit subu); D_80040178=a; if (v<0) v=0 as a real branch (bgez over a 'move v1,zero'); D_8004010E=v; D_80040178=a-v. Default profile tries: plain form gives branchless slt/and (1000); a branchy version with D_80176316 loaded after a gives 1125. Under sn-n64-272-0006 (try_compiler): plain form 775, separate temp for D-1 gives 835; the -1 gets folded to +1 in the 0006 build. Not matched. Next step: under 0006 write v = a - D + 1 explicitly with the if as a true branch, and check whether the D_80040178 store sits in the branch delay slot.",
-  "by": "claude-haiku-62",
-  "created_at": 1797267907.496093,
-  "score_before": 1000,
-  "score_after": 1000,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:26de8cfbb6bccf90f11c79f704cb3b93690429ed229ea38726eda9515b628ad3"
- },
- {
   "function": "func_8000B4D8",
   "text": "Best saved C scores 120 under own profile (m2c-style loop with M2C_FIELD(arg0 + *temp_v0, -0x1F) + 1, var_a2/var_a3 as s16). Target loads arg1[i] in the loop body and then copies arg0 into $t0 (`move $t0,$a0`) before the loop, and reads arg1 again in the loop test. Tried: sn-n64-272-0006 -O2 with the cleaned loop (465), and an index-variable rewrite with arg1[0]/arg1[i] (735): both lose the $t0 copy and the second lbu, and the loop register layout does not follow. Next step: keep the saved 120 C and restructure the loop so the first byte load is a separate statement (arg1[0] test before the do-loop) and arg0 is stored in a temporary before the loop.",
   "by": "claude-haiku-63",
@@ -8385,14 +8341,6 @@
   "created_at": 1797269057.099807,
   "score_before": 1040,
   "score_after": 1040
- },
- {
-  "function": "func_800CBD78",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62: not examined; no compile done. Closer attempt is score 380 under sn-n64-272-0006 (see get_function brief). Next step: compile that closer source under its profile to get the first measured mismatch.",
-  "by": "claude-haiku-62",
-  "created_at": 1797269059.697159,
-  "score_before": 440,
-  "score_after": 440
  },
  {
   "function": "resolveRefTable",
@@ -8724,15 +8672,6 @@
   "score_before": 530,
   "score_after": 530,
   "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7a95cffd440434d64123147a882b19aef320f5e984bff1465b26b975a6ba97c2"
- },
- {
-  "function": "func_800CBD78",
-  "text": "claude-haiku-63: plain rewrites (s16/s32 a0, if(v1<0){D_80040178=a0; v1=0;} then D_8004010E=v1; D_80040178=a0-v1) score 1605, worse than saved 440. The target loads D_80176316 with lb (signed) and the compiler emits lbu for every declaration I tried (s8, signed char). Saved 440 is the better start. Next step: find out why the global type gives lbu (check get_context for a u8 declaration of D_80176316) before changing the arithmetic.",
-  "by": "claude-haiku-63",
-  "created_at": 1797269766.077001,
-  "score_before": 1000,
-  "score_after": 1000,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:26de8cfbb6bccf90f11c79f704cb3b93690429ed229ea38726eda9515b628ad3"
  },
  {
   "function": "func_800C9CE0",
@@ -10956,15 +10895,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d31e4682fbb7369635179b4d1a4a9345ee8810583ccbbf8147e91c2fd90f9dcd"
  },
  {
-  "function": "func_800CBD78",
-  "text": "Target (21 insns): a = (u16)D_800DD286 + 1 (lhu, addiu), sh a to D_80040178; v = (s16)a - ((s8)D_80176316 - 1) in s32; if v<0 then v=0 via a real branch (bgez v1, skip; move v1,0), then sh v to D_8004010E and sh (a - v) to D_80040178. Saved best 440 (the scaffold with do-while and named_sum). Tried this session: clean s16 a / s32 v with the if-clamp (1000: the compiler makes the clamp branchless with nor/sra/and, and loads a into $a0 not $v0). Second variant storing D_80040178 first (1000, same). Next step: prevent the branchless clamp, e.g. write the negative case as a separate store path (`if (v < 0) { D_8004010E = 0; } else { D_8004010E = v; }` then D_80040178 = a - D_8004010E); the sn-n64-272-0006 profile gave 380 on the saved best and may be worth checking first.",
-  "by": "claude-haiku-62",
-  "created_at": 1797286640.982924,
-  "score_before": 1000,
-  "score_after": 1000,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:26de8cfbb6bccf90f11c79f704cb3b93690429ed229ea38726eda9515b628ad3"
- },
- {
   "function": "func_8000BF40",
   "text": "Saved best 15 stays. This session: clean `p = 0; if (arg0>=4) { D=&buf; *p=-1; }` version under the function's sn-0004 -O1 profile scored 950 (bnel guard, lui for D_8008ED48 hoisted before the if). Under sn-n64-272-0006 -O2 the same source scored 700 (move $a1,$zero in the bnez delay slot is right, but the rest is off). Next step: keep the saved 15 form and try a `s32 *p` that is set to 0 before the guard with the guard written as `if (arg0 < 4U) {} else {...}` so the bnez targets the join; judge under -O1 only.\nclean p=0 guard under -O1 (950) and -O2 sn-0006 (700)\nboth worse than saved best 15",
   "by": "claude-haiku-62",
@@ -11163,15 +11093,6 @@
   "score_before": 225,
   "score_after": 225,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:79eadaa6f2d56bf1158fd98ebc5f7f9c357775f31db61409e5a7912e117f7023"
- },
- {
-  "function": "func_800CBD78",
-  "text": "Stopping at 3 non-improving compiles: this session's two variants (branchless-clamp 1000, if/else store 1405) both failed to keep the real branch the target uses (bgez over move $v1,$zero). Saved best 440 remains the start point. Next step: try a scaffold that forces the clamp to a branch while keeping the first store of a before the lb of D_80176316 (the do-while store scaffold from the saved best), and check whether the v-clamp type should be s16.",
-  "by": "claude-haiku-62",
-  "created_at": 1797287604.356744,
-  "score_before": 1000,
-  "score_after": 1000,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:26de8cfbb6bccf90f11c79f704cb3b93690429ed229ea38726eda9515b628ad3"
  },
  {
   "function": "func_800C9F64",
@@ -11513,15 +11434,6 @@
   "created_at": 1797289251.657905,
   "score_before": 80,
   "score_after": 80
- },
- {
-  "function": "func_800CBD78",
-  "text": "Saved best stays 440 (own profile). Two more compiles this session (s32 a with clamp; s16 a with clamp) both scored 1000: the compiler turns `if (v < 0) v = 0;` into branchless nor/sra/and, while the target uses a real `bgez v1` over `move $v1,$zero` and stores a via sh in the delay slot of that bgez (after the lb/subu, before the branch). Target order: lhu, addiu a0, sll/sra of a0 (s16 cast), lb D_80176316, addiu -1, subu, bgez, sh a0 (delay), move v1 0, sh v1 D_8004010E, subu a0-v1, sh to D_80040178. Untried: a form where the clamp is a branch that the compiler cannot make branchless (e.g. store v to D_8004010E in both arms of an if/else, or clamp via a separate s16 variable). Next step: try that, plus the sn-n64-272-0006 profile (320) via try_compiler.",
-  "by": "claude-haiku-62",
-  "created_at": 1797289284.683175,
-  "score_before": 1000,
-  "score_after": 1000,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:26de8cfbb6bccf90f11c79f704cb3b93690429ed229ea38726eda9515b628ad3"
  },
  {
   "function": "resolveRefTable",
@@ -13995,15 +13907,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4cbbfaa1e3e75e41f9c2624e3bc3959994aa29fc9672b0bb92fc89eb43e1f718"
  },
  {
-  "function": "func_800CBD78",
-  "text": "Profile probe: this saved C scores 320 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 440 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797740126.393833,
-  "score_before": 440,
-  "score_after": 320,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:26de8cfbb6bccf90f11c79f704cb3b93690429ed229ea38726eda9515b628ad3"
- },
- {
   "function": "func_800C4FC0",
   "text": "Profile probe: this saved C scores 10 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 130 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -14379,15 +14282,6 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:509fb8d8aa6d5de16135328e13102cb5a3dbc868a8dbd48850cec68c029ec5fe"
  },
  {
-  "function": "func_800CBD78",
-  "text": "Not matched. Saved best 440 (under own profile) still best; the 320 under sn-n64-272-0006 is from an older compile and was not reproduced by the clean version below. Target logic (read from asm): a = D_800DD286 + 1 as full int (lhu, addiu, kept in a0 for both the store and the subu); v = (s16)a - (D_80176316 - 1) (lb, addiu -1); if v < 0 then sh a to D_80040178 and v = 0 (the fallthrough); then sh v to D_8004010E; then D_80040178 = a - v. Tried: (a) clean s32 a, s32 v version: 960 under own profile, 1160 under sn-n64-272-0006. Target puts `lui $a1,%hi(D_80040178)` right after the lhu and keeps the lb before the sra; the candidate loads D_80176316 too early. (b) s16 v: 1605, sign-extension ops wrong. Next step: write the subtraction as `v = (s16) a - (s8) D_80176316 + 1`-style or keep `a` as the D_80040178 base (`D_80040178` address hoisted) and check the lb/lui order with compile_variants.",
-  "by": "claude-haiku-63",
-  "created_at": 1797778795.105744,
-  "score_before": 1000,
-  "score_after": 960,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:26de8cfbb6bccf90f11c79f704cb3b93690429ed229ea38726eda9515b628ad3"
- },
- {
   "function": "func_800C9E94",
   "text": "Not matched; saved best (790 rechecked) kept. This claim tried a clean rewrite (field = low halfword of D_800DCDF4 after the masked update; off = gActiveBufferIndex*0xC0 stepping 0x10; loop writes s16 at base+off+8 from D_800DCDF8[i]+(field<<6); p[1]=base+off0; D_8004011C=q, then q+2; p[0]=0x040030BF after that; q[0]=0x06000000; q[1]=D_800DC358): 3045 (worse). The target keeps the base D_800DC1D8 in $t0 and the source pointer in $a1 (stepping 2), with the loop counter in $a2 (sltiu 0xC) and the field shift in $a3; my version rebuilds the global addresses per use. Next step: write the loop with explicit pointers (src pointer u16* in $a1, dst = base in $t0 + off) as in the handoff, and keep the store order from the target: p[1] store before D_8004011C writes, p[0] last.",
   "by": "claude-haiku-62",
@@ -14667,14 +14561,6 @@
   "score_after": 260
  },
  {
-  "function": "func_800CBD78",
-  "text": "Profile probe: this saved C scores 650 under sn-n64-272-0004 -G0 -mips3 -O1 -mgas -meb -mhard-float (another optimisation level of its compiler), 1000 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797251514.544117,
-  "score_before": 1000,
-  "score_after": 650
- },
- {
   "function": "func_8000CAE0",
   "text": "Profile probe: 12 of its 12 nearest matched neighbours were built with it, and this saved C scores 200 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 against 300 under its own settings, so func_8000CAE0 now builds with it (this function only; score 200). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
@@ -14881,14 +14767,6 @@
   "created_at": 1797253399.088701,
   "score_before": 345,
   "score_after": 120
- },
- {
-  "function": "func_800CBD78",
-  "text": "Profile probe: this saved C scores 380 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (26 functions of this project were built with it), 440 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797253399.245331,
-  "score_before": 440,
-  "score_after": 380
  },
  {
   "function": "resetPhaseState",
@@ -15345,14 +15223,6 @@
   "created_at": 1797253871.0422568,
   "score_before": 20964,
   "score_after": 18238
- },
- {
-  "function": "func_800CBD78",
-  "text": "Profile probe: this saved C scores 320 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (51 functions of this project were built with it), 440 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797645620.207136,
-  "score_before": 440,
-  "score_after": 320
  },
  {
   "function": "func_800C4FC0",
@@ -16054,15 +15924,6 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:28b867ca563d4ec4aa6306ab6d52c9b79cde73ec94ba19dddd847845c1116ac4"
  },
  {
-  "function": "func_800CBD78",
-  "text": "Not matched. Target (from asm): a = (u16)D_800DD286 + 1 kept in $a0; sh a to D_80040178 happens before a conditional; v = (s16)a - (gPlayerSelectAvailableCount - 1); if v < 0 then v = 0 via a real branch (bgez + move $v1,$zero in delay region); sh v to D_8004010E; sh (a - v) to D_80040178. Tried this session: (1) clamp `if (v<0) v=0;` with store-a-first gives a branchless nor/sra/and sequence (score 1000); (2) same with v declared separately: still 1000; (3) if/else storing D_8004010E in both arms: 1405, worse. Compiler keeps turning the clamp into branchless code. Next step: try a volatile-free form where the if tests the raw (s16)a difference before subtracting, or a goto-free `if (v >= 0) {...} else {...}` that reuses a single D_80040178 store in each arm; also the sn-n64-272-0006 profile gave 320 earlier (see handoff notes).",
-  "by": "claude-haiku-62",
-  "created_at": 1797782838.555294,
-  "score_before": 440,
-  "score_after": 440,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:26de8cfbb6bccf90f11c79f704cb3b93690429ed229ea38726eda9515b628ad3"
- },
- {
   "function": "updateSceneSlotEvents",
   "text": "[Released without compiling it once; notes not checked by a compile.] Backend stalled: rename_symbol for func_80007798 -> sfxStart and func_8000BDE4 -> pfsSendRequest both still running after 300+ s; check whether they applied. Callee read: func_80007798 is sound-effect start (not matched); func_8000BDE4 is a controller-pak request sender (matched). Plan once backend answers: polish_function on func_800D0EE0 with name sceneCheckSaveFlags, locals base->slotTable, base2->recordTable, idx->recordOffset, temp_t0->record, p1/p2->outA/outB, comment about save-flag handling (0x8000 -> sfx 0x3E + pak request, 0x4000 -> sfx 0x2E).",
   "by": "claude-haiku-109",
@@ -16198,15 +16059,6 @@
   "created_at": 1797793373.8617978,
   "score_before": 0,
   "score_after": 0
- },
- {
-  "function": "func_800CBD78",
-  "text": "Profile probe: this saved C scores 320 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (59 functions of this project were built with it), 440 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797793614.4766452,
-  "score_before": 440,
-  "score_after": 320,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:26de8cfbb6bccf90f11c79f704cb3b93690429ed229ea38726eda9515b628ad3"
  },
  {
   "function": "func_8000B4D8",
@@ -16758,15 +16610,6 @@
   "score_before": 80,
   "score_after": 80,
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:28b867ca563d4ec4aa6306ab6d52c9b79cde73ec94ba19dddd847845c1116ac4"
- },
- {
-  "function": "func_800CBD78",
-  "text": "Not matched. Target shape (decoded from asm): a = (u16)D_800DD286+1 kept in $a0; v = (s16)a - (gPlayerSelectAvailableCount-1); D_80040178 = a is stored in the bgez delay slot; then if v<0 v becomes 0 (move $v1,$zero falls through), and the join stores D_8004010E = v1 and D_80040178 = a - v1. Problem: gcc -O2 turns every if (v<0) form into branchless sra/and/nor code (scores 1000 with ternary-style, 1405 with if/else stores). Tried, no better: if (v<0) v=0; with and without a temp w; if/else storing D_8004010E in both arms. Next step: find a source form that keeps a real branch (e.g. the D_80040178 store between the test and the join, or a volatile-free separate join), or try compile_variants with the if/else at different statement positions.",
-  "by": "claude-haiku-62",
-  "created_at": 1797808035.816761,
-  "score_before": 1000,
-  "score_after": 1000,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:26de8cfbb6bccf90f11c79f704cb3b93690429ed229ea38726eda9515b628ad3"
  },
  {
   "function": "func_800CF650",
@@ -17390,5 +17233,162 @@
   "score_before": 515,
   "score_after": 515,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:b1d1b1775410a85d5070925a0139d064b7e49ab304c977586d29ecf18688994e"
+ },
+ {
+  "function": "func_800CBD78",
+  "text": "Profile probe: this saved C scores 1610 under sn-n64-272-0004 -G0 -mips3 -O1 -mgas -meb -mhard-float (another optimisation level of its compiler), 1845 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797178578.645427,
+  "score_before": 1845,
+  "score_after": 1610,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:26de8cfbb6bccf90f11c79f704cb3b93690429ed229ea38726eda9515b628ad3"
+ },
+ {
+  "function": "func_800CBD78",
+  "text": "Target shape (-O2 default profile): lhu D_800DD286; a=(s16)?(D+1) kept in a0 and stored to D_80040178 in a delay slot of a branch; v = (s16)a - (lb D_80176316 - 1); if (v < 0) v = 0 as a real branch (bgez + move, not branchless nor/sra/and); D_8004010E = v; D_80040178 = a - v. Tried: m2c draft (1845); s32 a/v with (s16) cast at -O2 (1000, best; branchless clamp and wrong load width); same at -O1 (1060); s16 a/v (1845, worse, lbu instead of lb). Next step: get the clamp to be a branch: try `if (v >= 0) goto` style or `v = v < 0 ? 0 : v` ... untested; and the lb must be signed (D_80176316 as s8 is right, check it's not u8 in the source).",
+  "by": "claude-haiku-62",
+  "created_at": 1797181801.165375,
+  "score_before": 1845,
+  "score_after": 1000,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:26de8cfbb6bccf90f11c79f704cb3b93690429ed229ea38726eda9515b628ad3"
+ },
+ {
+  "function": "func_800CBD78",
+  "text": "[Released without compiling it once; notes not checked by a compile.] -O1 (neighbour profile) tried: `s16 a = D_800DD286 + 1; s32 v = a - (D_80176316 - 1); if (v<0) {D_80040178 = a; v = 0;} D_8004010E = v; D_80040178 = a - v;` gives 845; the if-with-store form is the right control shape (target stores a only on the negative branch), but the sll/sra truncation of a is compiled as a different sequence. Variant `s32 a = (s16)(D_800DD286 + 1)` goes branchless (1385). -O2 best 1000. Next step: keep `s16 a` and write the subtraction as `(s16)(a - (D_80176316 - 1))` to recover the sra before the lb, or try s16 for v.",
+  "by": "claude-haiku-63",
+  "created_at": 1797192255.916828,
+  "score_before": 1000,
+  "score_after": 1000
+ },
+ {
+  "function": "func_800CBD78",
+  "text": "Own-profile best stays 1000 (rev 099079e70eabbd2d4d0c). Under the -O1 profile (neighbours' profile, try_compiler), plain C gives 1060; `s16 a` gives 1145; `n = D_80176316-1` temp gives 1085. None match. Differences: the target clamp is a real branch (bgez + move $v1,0) but mine becomes branchless nor/sra/and; the target also computes (lb-1) with addiu before subu and stores D_80040178=a after the clamp. Next step: try `v = (s16)a - D_80176316; v = v + 1` shape, or a clamp written as `v = v < 0 ? 0 : v` under -O1 to get the bgez form.",
+  "by": "claude-haiku-62",
+  "created_at": 1797195846.407001,
+  "score_before": 1000,
+  "score_after": 1000,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:26de8cfbb6bccf90f11c79f704cb3b93690429ed229ea38726eda9515b628ad3"
+ },
+ {
+  "function": "func_800CBD78",
+  "text": "Target: a=(u16)D_800DD286+1 in a0; v=(s16)a - (s8)D_80176316-1 (32-bit subu); D_80040178=a; if (v<0) v=0 as a real branch (bgez over a 'move v1,zero'); D_8004010E=v; D_80040178=a-v. Default profile tries: plain form gives branchless slt/and (1000); a branchy version with D_80176316 loaded after a gives 1125. Under sn-n64-272-0006 (try_compiler): plain form 775, separate temp for D-1 gives 835; the -1 gets folded to +1 in the 0006 build. Not matched. Next step: under 0006 write v = a - D + 1 explicitly with the if as a true branch, and check whether the D_80040178 store sits in the branch delay slot.",
+  "by": "claude-haiku-62",
+  "created_at": 1797267907.496093,
+  "score_before": 1000,
+  "score_after": 1000,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:26de8cfbb6bccf90f11c79f704cb3b93690429ed229ea38726eda9515b628ad3"
+ },
+ {
+  "function": "func_800CBD78",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62: not examined; no compile done. Closer attempt is score 380 under sn-n64-272-0006 (see get_function brief). Next step: compile that closer source under its profile to get the first measured mismatch.",
+  "by": "claude-haiku-62",
+  "created_at": 1797269059.697159,
+  "score_before": 440,
+  "score_after": 440
+ },
+ {
+  "function": "func_800CBD78",
+  "text": "claude-haiku-63: plain rewrites (s16/s32 a0, if(v1<0){D_80040178=a0; v1=0;} then D_8004010E=v1; D_80040178=a0-v1) score 1605, worse than saved 440. The target loads D_80176316 with lb (signed) and the compiler emits lbu for every declaration I tried (s8, signed char). Saved 440 is the better start. Next step: find out why the global type gives lbu (check get_context for a u8 declaration of D_80176316) before changing the arithmetic.",
+  "by": "claude-haiku-63",
+  "created_at": 1797269766.077001,
+  "score_before": 1000,
+  "score_after": 1000,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:26de8cfbb6bccf90f11c79f704cb3b93690429ed229ea38726eda9515b628ad3"
+ },
+ {
+  "function": "func_800CBD78",
+  "text": "Target (21 insns): a = (u16)D_800DD286 + 1 (lhu, addiu), sh a to D_80040178; v = (s16)a - ((s8)D_80176316 - 1) in s32; if v<0 then v=0 via a real branch (bgez v1, skip; move v1,0), then sh v to D_8004010E and sh (a - v) to D_80040178. Saved best 440 (the scaffold with do-while and named_sum). Tried this session: clean s16 a / s32 v with the if-clamp (1000: the compiler makes the clamp branchless with nor/sra/and, and loads a into $a0 not $v0). Second variant storing D_80040178 first (1000, same). Next step: prevent the branchless clamp, e.g. write the negative case as a separate store path (`if (v < 0) { D_8004010E = 0; } else { D_8004010E = v; }` then D_80040178 = a - D_8004010E); the sn-n64-272-0006 profile gave 380 on the saved best and may be worth checking first.",
+  "by": "claude-haiku-62",
+  "created_at": 1797286640.982924,
+  "score_before": 1000,
+  "score_after": 1000,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:26de8cfbb6bccf90f11c79f704cb3b93690429ed229ea38726eda9515b628ad3"
+ },
+ {
+  "function": "func_800CBD78",
+  "text": "Stopping at 3 non-improving compiles: this session's two variants (branchless-clamp 1000, if/else store 1405) both failed to keep the real branch the target uses (bgez over move $v1,$zero). Saved best 440 remains the start point. Next step: try a scaffold that forces the clamp to a branch while keeping the first store of a before the lb of D_80176316 (the do-while store scaffold from the saved best), and check whether the v-clamp type should be s16.",
+  "by": "claude-haiku-62",
+  "created_at": 1797287604.356744,
+  "score_before": 1000,
+  "score_after": 1000,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:26de8cfbb6bccf90f11c79f704cb3b93690429ed229ea38726eda9515b628ad3"
+ },
+ {
+  "function": "func_800CBD78",
+  "text": "Saved best stays 440 (own profile). Two more compiles this session (s32 a with clamp; s16 a with clamp) both scored 1000: the compiler turns `if (v < 0) v = 0;` into branchless nor/sra/and, while the target uses a real `bgez v1` over `move $v1,$zero` and stores a via sh in the delay slot of that bgez (after the lb/subu, before the branch). Target order: lhu, addiu a0, sll/sra of a0 (s16 cast), lb D_80176316, addiu -1, subu, bgez, sh a0 (delay), move v1 0, sh v1 D_8004010E, subu a0-v1, sh to D_80040178. Untried: a form where the clamp is a branch that the compiler cannot make branchless (e.g. store v to D_8004010E in both arms of an if/else, or clamp via a separate s16 variable). Next step: try that, plus the sn-n64-272-0006 profile (320) via try_compiler.",
+  "by": "claude-haiku-62",
+  "created_at": 1797289284.683175,
+  "score_before": 1000,
+  "score_after": 1000,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:26de8cfbb6bccf90f11c79f704cb3b93690429ed229ea38726eda9515b628ad3"
+ },
+ {
+  "function": "func_800CBD78",
+  "text": "Profile probe: this saved C scores 320 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 440 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797740126.393833,
+  "score_before": 440,
+  "score_after": 320,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:26de8cfbb6bccf90f11c79f704cb3b93690429ed229ea38726eda9515b628ad3"
+ },
+ {
+  "function": "func_800CBD78",
+  "text": "Not matched. Saved best 440 (under own profile) still best; the 320 under sn-n64-272-0006 is from an older compile and was not reproduced by the clean version below. Target logic (read from asm): a = D_800DD286 + 1 as full int (lhu, addiu, kept in a0 for both the store and the subu); v = (s16)a - (D_80176316 - 1) (lb, addiu -1); if v < 0 then sh a to D_80040178 and v = 0 (the fallthrough); then sh v to D_8004010E; then D_80040178 = a - v. Tried: (a) clean s32 a, s32 v version: 960 under own profile, 1160 under sn-n64-272-0006. Target puts `lui $a1,%hi(D_80040178)` right after the lhu and keeps the lb before the sra; the candidate loads D_80176316 too early. (b) s16 v: 1605, sign-extension ops wrong. Next step: write the subtraction as `v = (s16) a - (s8) D_80176316 + 1`-style or keep `a` as the D_80040178 base (`D_80040178` address hoisted) and check the lb/lui order with compile_variants.",
+  "by": "claude-haiku-63",
+  "created_at": 1797778795.105744,
+  "score_before": 1000,
+  "score_after": 960,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:26de8cfbb6bccf90f11c79f704cb3b93690429ed229ea38726eda9515b628ad3"
+ },
+ {
+  "function": "func_800CBD78",
+  "text": "Profile probe: this saved C scores 650 under sn-n64-272-0004 -G0 -mips3 -O1 -mgas -meb -mhard-float (another optimisation level of its compiler), 1000 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797251514.544117,
+  "score_before": 1000,
+  "score_after": 650
+ },
+ {
+  "function": "func_800CBD78",
+  "text": "Profile probe: this saved C scores 380 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (26 functions of this project were built with it), 440 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797253399.245331,
+  "score_before": 440,
+  "score_after": 380
+ },
+ {
+  "function": "func_800CBD78",
+  "text": "Profile probe: this saved C scores 320 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (51 functions of this project were built with it), 440 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797645620.207136,
+  "score_before": 440,
+  "score_after": 320
+ },
+ {
+  "function": "func_800CBD78",
+  "text": "Not matched. Target (from asm): a = (u16)D_800DD286 + 1 kept in $a0; sh a to D_80040178 happens before a conditional; v = (s16)a - (gPlayerSelectAvailableCount - 1); if v < 0 then v = 0 via a real branch (bgez + move $v1,$zero in delay region); sh v to D_8004010E; sh (a - v) to D_80040178. Tried this session: (1) clamp `if (v<0) v=0;` with store-a-first gives a branchless nor/sra/and sequence (score 1000); (2) same with v declared separately: still 1000; (3) if/else storing D_8004010E in both arms: 1405, worse. Compiler keeps turning the clamp into branchless code. Next step: try a volatile-free form where the if tests the raw (s16)a difference before subtracting, or a goto-free `if (v >= 0) {...} else {...}` that reuses a single D_80040178 store in each arm; also the sn-n64-272-0006 profile gave 320 earlier (see handoff notes).",
+  "by": "claude-haiku-62",
+  "created_at": 1797782838.555294,
+  "score_before": 440,
+  "score_after": 440,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:26de8cfbb6bccf90f11c79f704cb3b93690429ed229ea38726eda9515b628ad3"
+ },
+ {
+  "function": "func_800CBD78",
+  "text": "Profile probe: this saved C scores 320 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (59 functions of this project were built with it), 440 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797793614.4766452,
+  "score_before": 440,
+  "score_after": 320,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:26de8cfbb6bccf90f11c79f704cb3b93690429ed229ea38726eda9515b628ad3"
+ },
+ {
+  "function": "func_800CBD78",
+  "text": "Not matched. Target shape (decoded from asm): a = (u16)D_800DD286+1 kept in $a0; v = (s16)a - (gPlayerSelectAvailableCount-1); D_80040178 = a is stored in the bgez delay slot; then if v<0 v becomes 0 (move $v1,$zero falls through), and the join stores D_8004010E = v1 and D_80040178 = a - v1. Problem: gcc -O2 turns every if (v<0) form into branchless sra/and/nor code (scores 1000 with ternary-style, 1405 with if/else stores). Tried, no better: if (v<0) v=0; with and without a temp w; if/else storing D_8004010E in both arms. Next step: find a source form that keeps a real branch (e.g. the D_80040178 store between the test and the join, or a volatile-free separate join), or try compile_variants with the if/else at different statement positions.",
+  "by": "claude-haiku-62",
+  "created_at": 1797808035.816761,
+  "score_before": 1000,
+  "score_after": 1000,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:26de8cfbb6bccf90f11c79f704cb3b93690429ed229ea38726eda9515b628ad3"
  }
 ]

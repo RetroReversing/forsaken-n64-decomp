@@ -33377,6 +33377,102 @@
    "vram": 2148329020,
    "unit": "local_source_382252089906",
    "mode": "rom"
+  },
+  "func_800CBD78": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "7c670b224acfa960df902c866febb679806cb3fb"
+   },
+   "symbols_sha256": "544d79c185553074be58bab5443aa824d8504a450f1fbeadc42728141e9361f5",
+   "recorded_at": 1797878072.721332,
+   "attempt_id": 382252099806,
+   "source_sha256": "bc5a830337ca91515c48b11942ead008d855d3800a7f310bd1cc34bb3c4aab1d",
+   "header_sha256": "ef50537ec77316eb192f158f3d32bf754164d7075a43c62f8fe0b366d851fff3",
+   "context_version": 214,
+   "compiler": {
+    "toolchain": "sn-n64-272-0006",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mhard-float"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-272-0006",
+    "registry_sha256": "512c2c5d983b75afa69fa0a535bf279b937474828af0baa3c97aab695eeb0539",
+    "install_sha256": "0ab5a4aa859c6f14d7e0f32f49d8a61121298707bd4983b7feaca83576bee247",
+    "executables": {
+     "cc1n64.exe": "b214ac010442ce04d00f6b7dd854a8f057b71a8d1c4348b8a65b0c5b9903b1c6"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-272-0006",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mhard-float"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "7c670b224acfa960df902c866febb679806cb3fb",
+     "game_code": "NFOE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/mcp-gateway/decomp-mcp-gateway",
+     "sn64",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cc1n64.exe",
+     "--cxx",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cc1pln64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mhard-float"
+    ],
+    "language": "c",
+    "context_unit": "local_source_382252089881",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "ef50537ec77316eb192f158f3d32bf754164d7075a43c62f8fe0b366d851fff3"
+   },
+   "target_sha256": "170ff482459376adaac185c1397247fb1498a2680ee3e5bf30e41e23406652e8",
+   "relocations_sha256": "8ec2f8e88518f50be40b77c7bcbc721c2b5b7ec5817232a2049550ab0bae5ff4",
+   "vram": 2148318584,
+   "unit": "local_source_382252089881",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -33845,7 +33941,8 @@
   "0a57b0a3fe3a4947033689e69bb4c2927f916e15ece21fb0248442b343c15efe": "u32 viGetCurrentLine(void);\nextern char D_8038F828[];\nextern char D_803B5028[];\n\n/* Paints a 2-pixel span of 16-bit 5551 colour (r 0-31, g 0-31, b 0-255) on the framebuffer row for the current VI scanline, in both buffers; the row cycles through 240 lines. */ void videoPaintRasterLine(u32 r, u32 g, u32 b) {\n    char *bufB;\n    char *bufA;\n    u32 rowOffset;\n    u32 row;\n    u32 px;\n    s16 pixel;\n    u32 rgbBits;\n\n    row = viGetCurrentLine() >> 1;\n    px = row * 4;\n    if (row >= 0xF0U) {\n        do {\n            row -= 0xF0;\n        } while (row >= 0xF0U);\n        px = row * 4;\n    }\n    rowOffset = (px + row) << 7;\n    bufA = rowOffset + D_8038F828;\n    bufB = rowOffset + D_803B5028;\n    rgbBits = ((r << 8) & 0xF800) | ((g * 8) & 0x7C0);\n    pixel = (((b >> 2) & 0x3E) | rgbBits) | 1;\n    for (px = 0; (px & 0xFFFF) < 2U; px++) {\n        *(s16 *)bufA = pixel;\n        bufA += 2;\n        *(s16 *)bufB = pixel;\n        bufB += 2;\n    }\n}\n",
   "8a07a2551677bc921471c3753218499d8ae03a493c44609342e86b1c54b57d11": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid osCreateMesgQueue(void *, s32, s32); /* matched callee */\nvoid osStartThread(void *); /* matched callee */\nM2C_UNK osCreateThread(M2C_UNK *, M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK *, s32); /* extern */\nextern M2C_UNK gCrashThread;\nextern M2C_UNK gCrashThreadStack;\nextern M2C_UNK gCrashMsgQueue;\nextern M2C_UNK gCrashMsgBuf;\nextern M2C_UNK crashHandlerThread;\n\n/* Creates the crash handler's message queue and thread (priority 50) and starts it. */ void createCrashHandlerThread(void) {\n    osCreateMesgQueue(&gCrashMsgQueue, (s32) &gCrashMsgBuf, 1);\n    osCreateThread(&gCrashThread, 7, &crashHandlerThread, 0, &gCrashThreadStack, 0x32);\n    osStartThread(&gCrashThread);\n}\n",
   "d5f47759372ffa15ba3b88d86f19ec25eed57e0263100c6caa08cfbc8bbc434e": "s16 func_8000B180(s32 font, u8 *text) {\n    s16 width;\n\n    for (width = 0; *text != 0; ) {\n        if (*text == '\\n') break;\n        width += *(u8 *)(font + *text++ - 0x1F) + 1;\n    }\n    return width;\n}\n",
-  "7a0573d5e0be054621d2b1662056cb392d098a7d605fdf9eec349a577faa3395": "typedef struct { s32 *values; u16 count; } SlotList;\ntypedef struct { SlotList *list; s32 unk4; } SlotEntry;\ns32 recordStoreSlotWords();\nextern s16 gPhaseIndex;\nextern s32 gLanguageIndex;\nextern char D_800E22FC[];\nextern SlotEntry D_800E23E4[][5];\nextern SlotEntry *D_80176318;\nextern s16 gListSelectedIndex;\n\nvoid func_800CE63C(void) {\n    gListSelectedIndex = 0;\n    D_80176318 = &D_800E23E4[gPhaseIndex][gLanguageIndex];\n    recordStoreSlotWords(D_80176318->list->values, D_800E22FC, D_80176318->list->count);\n}\n"
+  "7a0573d5e0be054621d2b1662056cb392d098a7d605fdf9eec349a577faa3395": "typedef struct { s32 *values; u16 count; } SlotList;\ntypedef struct { SlotList *list; s32 unk4; } SlotEntry;\ns32 recordStoreSlotWords();\nextern s16 gPhaseIndex;\nextern s32 gLanguageIndex;\nextern char D_800E22FC[];\nextern SlotEntry D_800E23E4[][5];\nextern SlotEntry *D_80176318;\nextern s16 gListSelectedIndex;\n\nvoid func_800CE63C(void) {\n    gListSelectedIndex = 0;\n    D_80176318 = &D_800E23E4[gPhaseIndex][gLanguageIndex];\n    recordStoreSlotWords(D_80176318->list->values, D_800E22FC, D_80176318->list->count);\n}\n",
+  "bc5a830337ca91515c48b11942ead008d855d3800a7f310bd1cc34bb3c4aab1d": "extern s16 D_8004010E;\nextern s16 D_80040178;\nextern u16 D_800DD286;\nextern s8 gPlayerSelectAvailableCount;\n\nvoid func_800CBD78(void) {\n    s32 v;\n    s32 n;\n    D_80040178 = D_800DD286 + 1;\n    v = D_80040178;\n    n = gPlayerSelectAvailableCount - 1;\n    v -= n;\n    if (v < 0) {\n        v = 0;\n    }\n    D_8004010E = v;\n    D_80040178 -= v;\n}\n"
  },
  "headers": {
   "cf2bb7e9a177b70e11bb7a64aa872d3a35df3372b69c60d17d346f8a4fa4410f": "/* context.h for Forsaken: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n\n/* Audio envelope mixer object (alEnvmixer). Fields after 0x14 are named only by\n * their offsets so far; the base object at 0x00-0x13 is set up by its constructor. */\ntypedef struct AlEnvmixer {\n    u8 base[0x14];\n    s32 buffer;      /* 0x14: heap block from alHeapDBAlloc */\n    s16 unk18;\n    s16 unk1A;\n    s16 unk1C;\n    s16 unk1E;\n    s16 unk20;\n    s16 unk22;\n    s16 unk24;\n    s16 unk26;\n    s16 unk28;\n    s16 unk2A;\n    s16 unk2C;\n    s16 unk2E;\n    s32 unk30;\n    s32 unk34;\n    s32 unk38;\n    s32 unk3C;\n    s32 unk40;\n    s32 unk44;\n    s32 unk48;\n} AlEnvmixer;\n",
