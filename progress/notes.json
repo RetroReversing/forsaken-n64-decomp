@@ -2438,15 +2438,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7b3fd481eeb81b46f22c7e0f3ed6466bca703cfb310a1c3f8d2e83b48aeed78f"
  },
  {
-  "function": "func_8000BF9C",
-  "text": "Stopping at best candidate e98785b60103ce1fa6ea (score 6746, 62.9%). The proposed explicit `if (t < 0) t += 0x7F` form was not actually tested: I resubmitted the unchanged source, so the score stayed 6746. Still open: the loop's register layout (target keeps the first guRandom result in s0 and the D_8008ED70 base in s3), the `bgez` vs `bltzl` at the %128 step, and the second `%128` ordering. Next step: write the first random's adjustment as a real branch on a temp (`t = (s32) guRandom(); if (t < 0) t += 127; r1 = t - ((t >> 7) << 7) + 0x7F;`) and compare only that one change.",
-  "by": "claude-haiku-63",
-  "created_at": 1797188479.167743,
-  "score_before": 8781,
-  "score_after": 6746,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:187c4a26cfc70114aad43605ffd6faceb64fac1fe4c358be891bdfb1caf0a5be"
- },
- {
   "function": "func_800CBDC0",
   "text": "Rewrote the m2c draft as clean C: s8 loop counter, D_800E53A0 indexed by i*4+3, D_8002208C as u8[], five sprintf calls for the per-player strings. Compiled at -O1 with try_compiler (7328) and at project default via compile_and_diff (6925).\nStill not matching. The target keeps the loop counter and table bases in callee-saved s3/s4/s5 across the sprintf calls and uses a 0x30 frame; my candidate uses a0/a1/a3 and 0x28. The saved best is 5700 and it is a different source, so it is not a verified baseline.",
   "by": "claude-haiku-62",
@@ -3565,15 +3556,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:b5977ad52bd7c1630abe18e39b456eebcb54d292a982189bab03abf87e3f5991"
  },
  {
-  "function": "func_8000BF9C",
-  "text": "Best 6661 (63.4%, revision b3aaf96bd659e677cd15): variant 3 from try_local_repairs (first func_800C8EA4 result stored in temp_v0 instead of temp_s0). Remaining: target saves ra at 0x40 and uses s0-s7 + ra; mine also uses fp (one extra live value across calls), and the register order of the second func_800C8EA4 result/subu differs (target keeps it in s0, mine in s3). Tried: temp_s0_2 -> temp_v0 (6866, worse), temp_s0 in both blocks. Next step: remove one live value across the guRandom calls (e.g. recompute D_8008ED70 after func_800C8418 instead of keeping the base) and check that the second block's subu uses the s0 result.",
-  "by": "claude-haiku-62",
-  "created_at": 1797194400.053979,
-  "score_before": 6746,
-  "score_after": 6661,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:187c4a26cfc70114aad43605ffd6faceb64fac1fe4c358be891bdfb1caf0a5be"
- },
- {
   "function": "optionsUpdateVolumeRows",
   "text": "Stalled (claude-haiku-63, own -O2 profile, 4 compiles, best stays 2070 at revision 4c13f4fa112d81e58a9c). Ruled out: (1) sprintf prototype (char *, char *, s32, f64) with casts: 2070, no effect. (2) format hoisted into local fmt: 2070, no effect. (3) shared index i = D_800220B4 computed once before the first call: 3865, worse (it changed the prologue to a 0x38 frame with s1/s3, far from target). Remaining diff is structural: target saves $s0/$s1/$s2 with frame 0x30, loads D_800220B4 into $s2 before the first call, and keeps &D_800C0508 in $s1 across the three sprintf calls; the candidate's frame and callee-saved assignment do not follow. Note the raw address rows (D_800E29DC, D_800E29F0, D_800E2A04 expected at candidate offsets) suggest the array bases for the 3 sprintf arguments may be a single struct/array; the exact layout is unknown. Next step: restore the saved best (4c13f4fa112d81e58a9c) and test a single struct type for the 0x30/0x64/0x98 field chain (base as a struct pointer with s32 fields), or read the base table as one array of (ptr,ptr,s32) records, before more call-argument edits.",
   "by": "claude-haiku-63",
@@ -4680,15 +4662,6 @@
   "score_after": 5700
  },
  {
-  "function": "func_8000BF9C",
-  "text": "Not matched. Best 5536 (revision 122afbad15e492c14f3b): keep func_8000BF40(0) as the first statement, and put each guRandom()%128+0x7F inline in the func_800C8418 argument list (no r1/r2/r3 temporaries). That removed the extra live value. Still differs: our frame saves fp at 0x40 and ra at 0x44 (target: ra at 0x40, frame 0x48, no fp); the loop puts the func_800C8EA4 result in s5 and computes via s0, while the target keeps it in s7; and the bgez/move $v1 sequence at the %128-style step differs (target: `move $v1,$v0; bgez $v1`, ours: `bltzl $a1`). Tried and worse: moving the func_8000BF40 call after the D_8008ED70 block (7242). try_local_repairs: no gain. Next step: try `temp_s7` used as the result of func_800C8EA4 (not func_8000BF40), or compile `temp_v0` as the first func_800C8EA4 result in the second block so it reuses s7 rather than spilling.",
-  "by": "claude-haiku-63",
-  "created_at": 1797198492.2090921,
-  "score_before": 6661,
-  "score_after": 5536,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:187c4a26cfc70114aad43605ffd6faceb64fac1fe4c358be891bdfb1caf0a5be"
- },
- {
   "function": "func_800CBDC0",
   "text": "Not matched. My clean rewrite (for-loops over D_800E53A0 with byte index i*4+3, five sprintf calls per player count, string loop) scored 8572, worse than the saved 5700; the target keeps the loop counter in s3 with a 0x30 frame, and the table pointers are reloaded with lui/addiu inside the loop. The draft's data addressing is wrong: the rewrite takes &D_8002208C as D_800E53A0+3 in one place. Next step: check the D_8002208C table indexing (it is an s32 array, the draft used byte index) before changing the loop structure, and keep the saved 5700 source as the starting point.\nclean for-loop rewrite of the m2c draft\n8572 (worse than saved 5700); no match",
   "by": "claude-haiku-63",
@@ -5384,15 +5357,6 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7076fb38b821ad0b42bdb35dbb122f8ad288617ccb918ea60c2505353fa237de"
  },
  {
-  "function": "func_8000BF9C",
-  "text": "Releasing now. Not matched; best 5536 (69.5%, revision 122afbad15e492c14f3b). This session: 6 local repair variants and 1 compile, none better. Reason it cannot get closer with local edits: the remaining gap is a whole-function live-register/frame structure (extra $fp live across calls, frame 0x48 with ra at 0x40), not a single expression. Next step: restructure the loop so no value is live across the func_8000BF40 and func_800C8EA4 calls (re-read D_8008ED70 and the second func_800C8418 args from memory), then check whether fp disappears.",
-  "by": "claude-haiku-63",
-  "created_at": 1797205123.232218,
-  "score_before": 5536,
-  "score_after": 5536,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:187c4a26cfc70114aad43605ffd6faceb64fac1fe4c358be891bdfb1caf0a5be"
- },
- {
   "function": "func_800C8418",
   "text": "Haiku-62 (session 3): no match. Tried a simplified loop (while c!=0, call func_800C8684 under D_800E5450&8, no newline/else handling): 8501, worse than saved 8189, and the loop body is missing the second call and the 0x0A line-advance path, so it isn't a fair test. Target facts: frame 0x50; caller stack args arg4 at 0x60 (lbu 0x63), arg5 at 0x64 (lbu 0x67), arg6 at 0x68 (lbu 0x6B), arg7 s32 at 0x6C; saves s0-s7, fp, ra. Next step: keep saved_best 8189 and fix the frame/saved-reg layout first (target keeps arg1 in s1, arg3 in s3, the 0x0A newline path resets to sp20 and adds *arg0 to the y value), then the float branch (D_800B8B40/D_800B8B44 with branch-likely c.le.s).",
   "by": "claude-haiku-62",
@@ -5459,15 +5423,6 @@
   "score_before": 11172,
   "score_after": 11172,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:52e8b89aa07961d4642ccc73d3462b1877f48e80f72e6cd0616c73f19ce5fb24"
- },
- {
-  "function": "func_8000BF9C",
-  "text": "claude-haiku-63 (low effort): not matched. Best 5536 (rev 122afbad15e492c14f3b) rechecked. Tried moving the var_s0 declaration only (rev 4df23a008caf88c56622): same 5536 output, no change. Remaining gap is frame layout: target saves ra at 0x40 with frame 0x48 and no fp; candidate saves fp at 0x40 and ra at 0x44, so an extra value stays live across the calls. Next step: restructure the loop so no pointer is carried in a saved register across func_800C8418 (for example recompute D_80028910 + index each iteration instead of var_s0), then compare the frame size before touching registers.",
-  "by": "claude-haiku-63",
-  "created_at": 1797206096.011537,
-  "score_before": 5536,
-  "score_after": 5536,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:187c4a26cfc70114aad43605ffd6faceb64fac1fe4c358be891bdfb1caf0a5be"
  },
  {
   "function": "func_800C8418",
@@ -7267,15 +7222,6 @@
   "score_after": 2380
  },
  {
-  "function": "func_8000BF9C",
-  "text": "claude-haiku-63: not matched. Under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float the saved C scores 1780 (90.2%). The first diff is the var_s3 selection: the target keeps D_80001174 as the default and puts the 0x11 case (D_80001170) out of line at 0x148 with a jump back. Tried: (a) if/else with D_80001170 in the then-branch and D_80001174 in the else-branch: 2273 under 0006 (worse; frame becomes 0x40 and D_800D84A8 is hoisted). (b) saved default-then-override form under the function's own profile: 2950, unchanged. Remaining gap: frame size 0x48 vs 0x40, ra/s7 save slots, and temporary register choice (s5/s6 vs s6/s5). Under the own profile the diff starts at `addiu $v0,$v0,-1` (target keeps the decremented value in v0, saved C uses s0) and `move $v1,$v0`/`bgez` vs `bltzl`. Next step: under 0006, keep the default-then-override form and make the decremented D_80028A10 value a second use of temp_v0 (not a new temp) so it stays in v0 and the frame shrinks to 0x48.",
-  "by": "claude-haiku-63",
-  "created_at": 1797270881.588337,
-  "score_before": 5536,
-  "score_after": 2950,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:187c4a26cfc70114aad43605ffd6faceb64fac1fe4c358be891bdfb1caf0a5be"
- },
- {
   "function": "func_800CBDC0",
   "text": "claude-haiku-63: not matched; releasing early. My plain-C rewrite scored 7845 against the saved best 2028, and the saved best is the one to keep. The remaining gap needs the five long sprintf literals and a 0x30 frame with s3/s4/s5 held across calls, which my rewrite does not reproduce. Next step: start from saved_best (2028), fix the first loop's table address (D_800E53A0 base plus 3, stride 4, compare with 8) and keep the loop counter in s3 across the sprintf calls.",
   "by": "claude-haiku-63",
@@ -7741,15 +7687,6 @@
   "handoff_inputs": "52c8f0f39b3e6a27b1cbbb8d3dd71e9c7dc689d742149aa1658bb953ecdcd89f:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:85cfc9a080521e6ac1e60c2a03d3baae3e382277230146025db0263391be683f"
  },
  {
-  "function": "func_8000BF9C",
-  "text": "Not matched. Own-profile compile of the saved draft: 2950 (83.7%). Under sn-n64-272-0006 it is 1780 (90.2%). Ternary form for var_s3 under 0006 is 2273 (worse, frame 0x40 vs 0x48). Residual: the target keeps D_80001174 as the fall-through default and puts the 0x11 case out of line (jump back at +0x14c); register set differs (s5/s6 for 0x140/0xff, s7 for the guRandom/temp_s7 result). Next step: under the 0006 profile, separate the guRandom result into its own local so the frame grows to 0x48, then retry the goto-based out-of-line layout for var_s3.",
-  "by": "claude-haiku-63",
-  "created_at": 1797272601.220632,
-  "score_before": 2950,
-  "score_after": 2950,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:187c4a26cfc70114aad43605ffd6faceb64fac1fe4c358be891bdfb1caf0a5be"
- },
- {
   "function": "func_800C8418",
   "text": "Not matched; releasing early. Saved best 5295 remains (restore with get_candidate(base=\"saved_best\") before reuse). My clean rewrite scores 10565 on its own profile, worse. The parameter list is wrong: target frame is -0x50, saves s0-s7/fp, and args 5-7 are read from the caller's stack at 0x63/0x67/0x6b/0x6c($sp), so the signature needs stack-passed args before the body can be judged. Next step: fix the parameter list first (frame -0x50), then match the first-call argument setup (lbu $t0,0x67($sp), lw $a1,0x6c($sp)) before the loop structure.",
   "by": "claude-haiku-62",
@@ -8063,14 +8000,6 @@
   "score_after": 200
  },
  {
-  "function": "func_8000BF9C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-5-5: released unworked at effort limit. Saved best 2950 under the function's own profile, 1780 under sn-n64-272-0006 (see prior notes). Residual: the var_s3 default/0x11 selection and the register set around D_80028A10 (target uses $s0 for the decremented count). Next step: compile under the 0006 profile with try_compiler and fix the var_s3 selection first.",
-  "by": "claude-haiku-62",
-  "created_at": 1797273357.674106,
-  "score_before": 2950,
-  "score_after": 2950
- },
- {
   "function": "func_8000BF40",
   "text": "Saved best stays 15 (rev f7efe94ae6f5f73c6912). Asm: `sltiu v0,a0,4; bnez v0,skip; move a1,zero` (the zero is in the delay slot, before the test), then the if-body stores D_800236B4 and `sw v0,0(a1)` (= *NULL = -1), then the table lookup `lhu a1` runs on both paths and the return is a1 & ~old. Rewriting the guard with z=0 before the if, or z=0 inside it, gives bnel and 950 (worse). Next step: find a body shape the compiler will emit as bnez with the store in the fall-through, e.g. a separate noinline-style pointer or the old m2c guard with the table lookup moved after the if.",
   "by": "claude-haiku-63",
@@ -8095,14 +8024,6 @@
   "created_at": 1797273394.426942,
   "score_before": 345,
   "score_after": 345
- },
- {
-  "function": "func_8000BF9C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No compile this claim. Saved best 2950 (own profile) / 1780 (sn-n64-272-0006) stays. Prior handoff residual: D_80028A10 decrement register ($s0 vs $v0) and the 0x11 default-selection block placed out of line. Deep Permuter trials already exhausted the local rewrites. Next step: test the 0006 profile with the saved C via try_compiler, then fix the var_s3 selection order.",
-  "by": "claude-haiku-63",
-  "created_at": 1797273398.917366,
-  "score_before": 2950,
-  "score_after": 2950
  },
  {
   "function": "func_800C56B8",
@@ -9118,14 +9039,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7b3fd481eeb81b46f22c7e0f3ed6466bca703cfb310a1c3f8d2e83b48aeed78f"
  },
  {
-  "function": "func_8000BF9C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (session 5): not matched; released. Under sn-n64-272-0006 the saved C scores 1780 (best kept). My clean rewrite (plain D_8008ED70 assignments, no do-while) under 0006 scores 2180; an if/else form for var_s3 (bne on 0x11 selects D_80001170, else D_80001174) scores 2673, worse. Target frame is 0x48 with sw $s7 and sw $ra at 0x40, and the decremented count stays in $v0 (bgtz $v0) while mine keeps it in $s0. Next step: restore the saved 0006 C and try the frame size first (force an extra live temp to get s7 and an extra saved register), then the decrement temp.",
-  "by": "claude-haiku-62",
-  "created_at": 1797291433.186948,
-  "score_before": 2950,
-  "score_after": 2950
- },
- {
   "function": "func_800CBDC0",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (session 5): released unworked; no compile this claim, so it does not count. Saved best 2028 (permuter output with __repair_addr scaffolding and one concatenated sprintf literal) stays. Reason to stop here: the function is dominated by the pooled rodata literal layout for the four later sprintf calls, and the earlier plain rewrite (9204) was far worse. Next step: first confirm with read_data or get_data_unit how the \\0-separated literal is laid out at the sprintf string addresses, then write the sprintf calls against those addresses instead of one literal.",
   "by": "claude-haiku-62",
@@ -9706,15 +9619,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7b3fd481eeb81b46f22c7e0f3ed6466bca703cfb310a1c3f8d2e83b48aeed78f"
  },
  {
-  "function": "func_8000BF9C",
-  "text": "claude-haiku-62 (session 6): not matched; released. Own profile: saved C scores 2950 (83.7%); under sn-n64-272-0006 (-G0 -mips3 -O2 -mgas -meb -mhard-float) it scores 1780 (90.2%), the best overall, still not exact. Tried the if/else form for var_s3 with the D_80001170 arm first under 0006: 2273, worse (frame becomes 0x40 instead of 0x48; s7/ra spill slots missing; 0x140/0xff move to other registers). Remaining diffs under 0006: target keeps D_80001174 as the fall-through default with the D_80001170 assignment out of line and a `j` back; target spills s7 and ra at 0x3c/0x40; regalloc differs (target s7 for the guRandom result, s5 for 0x140, s6 for 0xff; ours s5/s0/s4). Under the own profile the mismatch is the `bltzl $a1` / `bgez $v1` pair at rows 47-48 versus the target's `move $v1,$v0`/`bgez $v1`. Next step: under 0006, keep the saved C and add a second local `u8 *sel` temporary in the else branch to force the 0x48 frame and the s7 spill before retrying the default-selection layout. Not yet tested.",
-  "by": "claude-haiku-62",
-  "created_at": 1797297637.534866,
-  "score_before": 2950,
-  "score_after": 2950,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:187c4a26cfc70114aad43605ffd6faceb64fac1fe4c358be891bdfb1caf0a5be"
- },
- {
   "function": "func_800CBDC0",
   "text": "claude-haiku-62 (session 6): rewrote the function as two do-while loops over an s8 index with the D_800E53A0 test at index*4+3, plus five sprintf calls per row and a final string-build loop. Scores over four compiles: 7685, then 4375, then 3525 (best this session). All are worse than the saved best 2028, so I did not keep them. Remaining differences: the D_800E53A0 base is emitted as D_800E53A0+3 (target loads the plain base and uses lbu 3(...)), the sll/sra index shape differs (target sll 24 / sra 22 with offset 3 on the load), and the sprintf argument registers are reloaded per call. Next step: write the D_800E53A0 access as ((u8 *)D_800E53A0)[(i<<2)+3] with i as s8 so the lui/addiu target the plain base, then fix the sprintf argument order.",
   "by": "claude-haiku-62",
@@ -9782,15 +9686,6 @@
   "score_before": 5605,
   "score_after": 5605,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7b3fd481eeb81b46f22c7e0f3ed6466bca703cfb310a1c3f8d2e83b48aeed78f"
- },
- {
-  "function": "func_8000BF9C",
-  "text": "claude-haiku-62 (session 7): not matched; releasing early. Only 1 compile was run. The `--D_80028A10` form scores 3380, worse than saved best 2950 (revision 7e2cd844a2691571e6a5). The remaining diff is register assignment for D_8008ED70 (target `lui $s3`, draft `lui $s2`) and the temp_v0 lifetime, which is the same pattern as earlier notes. Next step: start from the saved C under sn-n64-272-0006 (1780) and change only the temp_s0_2 / var_s3 assignment order, leaving the decrement as in the saved C.",
-  "by": "claude-haiku-62",
-  "created_at": 1797298831.125409,
-  "score_before": 2950,
-  "score_after": 2950,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:187c4a26cfc70114aad43605ffd6faceb64fac1fe4c358be891bdfb1caf0a5be"
  },
  {
   "function": "func_800CBDC0",
@@ -10636,15 +10531,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:030daf2c5dcfb8567c6149f58691353c27e1478b4958f582cf285b646b26cbf8"
  },
  {
-  "function": "func_8000BF9C",
-  "text": "Profile probe: this saved C scores 1780 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 2950 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797740139.107844,
-  "score_before": 2950,
-  "score_after": 1780,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:187c4a26cfc70114aad43605ffd6faceb64fac1fe4c358be891bdfb1caf0a5be"
- },
- {
   "function": "func_800C88B0",
   "text": "Profile probe: this saved C scores 7225 under sn-n64-272-0004 -G0 -mips3 -O2 -mgas -meb -mhard-float -mno-check-zero-division (its target divides with no divide-by-zero check (`break 7`), which asn64 adds unless the driver writes it bare), 8125 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -11474,14 +11360,6 @@
   "score_after": 2891
  },
  {
-  "function": "func_8000BF9C",
-  "text": "Profile probe: this saved C scores 1975 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (41 functions of this project were built with it), 3145 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797253624.466945,
-  "score_before": 3145,
-  "score_after": 1975
- },
- {
   "function": "func_800C67BC",
   "text": "Profile probe: this saved C scores 9090 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (41 functions of this project were built with it), 10233 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -11632,14 +11510,6 @@
   "created_at": 1797645691.922797,
   "score_before": 2380,
   "score_after": 3589
- },
- {
-  "function": "func_8000BF9C",
-  "text": "Profile probe: this saved C scores 1780 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (55 functions of this project were built with it), 2950 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797645707.568987,
-  "score_before": 2950,
-  "score_after": 1780
  },
  {
   "function": "func_800C8418",
@@ -12601,15 +12471,6 @@
   "score_before": 5125,
   "score_after": 5125,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:7b3fd481eeb81b46f22c7e0f3ed6466bca703cfb310a1c3f8d2e83b48aeed78f"
- },
- {
-  "function": "func_8000BF9C",
-  "text": "claude-haiku-62 (this session): not matched. Under the function's own profile the saved C scores 2950; under sn-n64-272-0006 it scores 1780 (best kept). Tried explicit if/else for var_s3 (voiceSlotMap==0x11 -> D_80001170 else D_80001174) under 0006: 2273, worse. Target frame is 0x48 with an extra sw $s7 and sw $ra at 0x40; saved C uses 0x40 and holds the count in $s5. Next step: make the frame 0x48 by keeping temp_s7 live across the loop and the 0x140 width in a separate saved register.",
-  "by": "claude-haiku-62",
-  "created_at": 1797809300.078196,
-  "score_before": 2950,
-  "score_after": 2950,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:187c4a26cfc70114aad43605ffd6faceb64fac1fe4c358be891bdfb1caf0a5be"
  },
  {
   "function": "func_800CBDC0",
@@ -17390,5 +17251,144 @@
   "created_at": 1797810050.685718,
   "score_before": 2550,
   "score_after": 2550
+ },
+ {
+  "function": "func_8000BF9C",
+  "text": "Stopping at best candidate e98785b60103ce1fa6ea (score 6746, 62.9%). The proposed explicit `if (t < 0) t += 0x7F` form was not actually tested: I resubmitted the unchanged source, so the score stayed 6746. Still open: the loop's register layout (target keeps the first guRandom result in s0 and the D_8008ED70 base in s3), the `bgez` vs `bltzl` at the %128 step, and the second `%128` ordering. Next step: write the first random's adjustment as a real branch on a temp (`t = (s32) guRandom(); if (t < 0) t += 127; r1 = t - ((t >> 7) << 7) + 0x7F;`) and compare only that one change.",
+  "by": "claude-haiku-63",
+  "created_at": 1797188479.167743,
+  "score_before": 8781,
+  "score_after": 6746,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:187c4a26cfc70114aad43605ffd6faceb64fac1fe4c358be891bdfb1caf0a5be"
+ },
+ {
+  "function": "func_8000BF9C",
+  "text": "Best 6661 (63.4%, revision b3aaf96bd659e677cd15): variant 3 from try_local_repairs (first func_800C8EA4 result stored in temp_v0 instead of temp_s0). Remaining: target saves ra at 0x40 and uses s0-s7 + ra; mine also uses fp (one extra live value across calls), and the register order of the second func_800C8EA4 result/subu differs (target keeps it in s0, mine in s3). Tried: temp_s0_2 -> temp_v0 (6866, worse), temp_s0 in both blocks. Next step: remove one live value across the guRandom calls (e.g. recompute D_8008ED70 after func_800C8418 instead of keeping the base) and check that the second block's subu uses the s0 result.",
+  "by": "claude-haiku-62",
+  "created_at": 1797194400.053979,
+  "score_before": 6746,
+  "score_after": 6661,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:187c4a26cfc70114aad43605ffd6faceb64fac1fe4c358be891bdfb1caf0a5be"
+ },
+ {
+  "function": "func_8000BF9C",
+  "text": "Not matched. Best 5536 (revision 122afbad15e492c14f3b): keep func_8000BF40(0) as the first statement, and put each guRandom()%128+0x7F inline in the func_800C8418 argument list (no r1/r2/r3 temporaries). That removed the extra live value. Still differs: our frame saves fp at 0x40 and ra at 0x44 (target: ra at 0x40, frame 0x48, no fp); the loop puts the func_800C8EA4 result in s5 and computes via s0, while the target keeps it in s7; and the bgez/move $v1 sequence at the %128-style step differs (target: `move $v1,$v0; bgez $v1`, ours: `bltzl $a1`). Tried and worse: moving the func_8000BF40 call after the D_8008ED70 block (7242). try_local_repairs: no gain. Next step: try `temp_s7` used as the result of func_800C8EA4 (not func_8000BF40), or compile `temp_v0` as the first func_800C8EA4 result in the second block so it reuses s7 rather than spilling.",
+  "by": "claude-haiku-63",
+  "created_at": 1797198492.2090921,
+  "score_before": 6661,
+  "score_after": 5536,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:187c4a26cfc70114aad43605ffd6faceb64fac1fe4c358be891bdfb1caf0a5be"
+ },
+ {
+  "function": "func_8000BF9C",
+  "text": "Releasing now. Not matched; best 5536 (69.5%, revision 122afbad15e492c14f3b). This session: 6 local repair variants and 1 compile, none better. Reason it cannot get closer with local edits: the remaining gap is a whole-function live-register/frame structure (extra $fp live across calls, frame 0x48 with ra at 0x40), not a single expression. Next step: restructure the loop so no value is live across the func_8000BF40 and func_800C8EA4 calls (re-read D_8008ED70 and the second func_800C8418 args from memory), then check whether fp disappears.",
+  "by": "claude-haiku-63",
+  "created_at": 1797205123.232218,
+  "score_before": 5536,
+  "score_after": 5536,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:187c4a26cfc70114aad43605ffd6faceb64fac1fe4c358be891bdfb1caf0a5be"
+ },
+ {
+  "function": "func_8000BF9C",
+  "text": "claude-haiku-63 (low effort): not matched. Best 5536 (rev 122afbad15e492c14f3b) rechecked. Tried moving the var_s0 declaration only (rev 4df23a008caf88c56622): same 5536 output, no change. Remaining gap is frame layout: target saves ra at 0x40 with frame 0x48 and no fp; candidate saves fp at 0x40 and ra at 0x44, so an extra value stays live across the calls. Next step: restructure the loop so no pointer is carried in a saved register across func_800C8418 (for example recompute D_80028910 + index each iteration instead of var_s0), then compare the frame size before touching registers.",
+  "by": "claude-haiku-63",
+  "created_at": 1797206096.011537,
+  "score_before": 5536,
+  "score_after": 5536,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:187c4a26cfc70114aad43605ffd6faceb64fac1fe4c358be891bdfb1caf0a5be"
+ },
+ {
+  "function": "func_8000BF9C",
+  "text": "claude-haiku-63: not matched. Under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float the saved C scores 1780 (90.2%). The first diff is the var_s3 selection: the target keeps D_80001174 as the default and puts the 0x11 case (D_80001170) out of line at 0x148 with a jump back. Tried: (a) if/else with D_80001170 in the then-branch and D_80001174 in the else-branch: 2273 under 0006 (worse; frame becomes 0x40 and D_800D84A8 is hoisted). (b) saved default-then-override form under the function's own profile: 2950, unchanged. Remaining gap: frame size 0x48 vs 0x40, ra/s7 save slots, and temporary register choice (s5/s6 vs s6/s5). Under the own profile the diff starts at `addiu $v0,$v0,-1` (target keeps the decremented value in v0, saved C uses s0) and `move $v1,$v0`/`bgez` vs `bltzl`. Next step: under 0006, keep the default-then-override form and make the decremented D_80028A10 value a second use of temp_v0 (not a new temp) so it stays in v0 and the frame shrinks to 0x48.",
+  "by": "claude-haiku-63",
+  "created_at": 1797270881.588337,
+  "score_before": 5536,
+  "score_after": 2950,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:187c4a26cfc70114aad43605ffd6faceb64fac1fe4c358be891bdfb1caf0a5be"
+ },
+ {
+  "function": "func_8000BF9C",
+  "text": "Not matched. Own-profile compile of the saved draft: 2950 (83.7%). Under sn-n64-272-0006 it is 1780 (90.2%). Ternary form for var_s3 under 0006 is 2273 (worse, frame 0x40 vs 0x48). Residual: the target keeps D_80001174 as the fall-through default and puts the 0x11 case out of line (jump back at +0x14c); register set differs (s5/s6 for 0x140/0xff, s7 for the guRandom/temp_s7 result). Next step: under the 0006 profile, separate the guRandom result into its own local so the frame grows to 0x48, then retry the goto-based out-of-line layout for var_s3.",
+  "by": "claude-haiku-63",
+  "created_at": 1797272601.220632,
+  "score_before": 2950,
+  "score_after": 2950,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:187c4a26cfc70114aad43605ffd6faceb64fac1fe4c358be891bdfb1caf0a5be"
+ },
+ {
+  "function": "func_8000BF9C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-5-5: released unworked at effort limit. Saved best 2950 under the function's own profile, 1780 under sn-n64-272-0006 (see prior notes). Residual: the var_s3 default/0x11 selection and the register set around D_80028A10 (target uses $s0 for the decremented count). Next step: compile under the 0006 profile with try_compiler and fix the var_s3 selection first.",
+  "by": "claude-haiku-62",
+  "created_at": 1797273357.674106,
+  "score_before": 2950,
+  "score_after": 2950
+ },
+ {
+  "function": "func_8000BF9C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No compile this claim. Saved best 2950 (own profile) / 1780 (sn-n64-272-0006) stays. Prior handoff residual: D_80028A10 decrement register ($s0 vs $v0) and the 0x11 default-selection block placed out of line. Deep Permuter trials already exhausted the local rewrites. Next step: test the 0006 profile with the saved C via try_compiler, then fix the var_s3 selection order.",
+  "by": "claude-haiku-63",
+  "created_at": 1797273398.917366,
+  "score_before": 2950,
+  "score_after": 2950
+ },
+ {
+  "function": "func_8000BF9C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (session 5): not matched; released. Under sn-n64-272-0006 the saved C scores 1780 (best kept). My clean rewrite (plain D_8008ED70 assignments, no do-while) under 0006 scores 2180; an if/else form for var_s3 (bne on 0x11 selects D_80001170, else D_80001174) scores 2673, worse. Target frame is 0x48 with sw $s7 and sw $ra at 0x40, and the decremented count stays in $v0 (bgtz $v0) while mine keeps it in $s0. Next step: restore the saved 0006 C and try the frame size first (force an extra live temp to get s7 and an extra saved register), then the decrement temp.",
+  "by": "claude-haiku-62",
+  "created_at": 1797291433.186948,
+  "score_before": 2950,
+  "score_after": 2950
+ },
+ {
+  "function": "func_8000BF9C",
+  "text": "claude-haiku-62 (session 6): not matched; released. Own profile: saved C scores 2950 (83.7%); under sn-n64-272-0006 (-G0 -mips3 -O2 -mgas -meb -mhard-float) it scores 1780 (90.2%), the best overall, still not exact. Tried the if/else form for var_s3 with the D_80001170 arm first under 0006: 2273, worse (frame becomes 0x40 instead of 0x48; s7/ra spill slots missing; 0x140/0xff move to other registers). Remaining diffs under 0006: target keeps D_80001174 as the fall-through default with the D_80001170 assignment out of line and a `j` back; target spills s7 and ra at 0x3c/0x40; regalloc differs (target s7 for the guRandom result, s5 for 0x140, s6 for 0xff; ours s5/s0/s4). Under the own profile the mismatch is the `bltzl $a1` / `bgez $v1` pair at rows 47-48 versus the target's `move $v1,$v0`/`bgez $v1`. Next step: under 0006, keep the saved C and add a second local `u8 *sel` temporary in the else branch to force the 0x48 frame and the s7 spill before retrying the default-selection layout. Not yet tested.",
+  "by": "claude-haiku-62",
+  "created_at": 1797297637.534866,
+  "score_before": 2950,
+  "score_after": 2950,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:187c4a26cfc70114aad43605ffd6faceb64fac1fe4c358be891bdfb1caf0a5be"
+ },
+ {
+  "function": "func_8000BF9C",
+  "text": "claude-haiku-62 (session 7): not matched; releasing early. Only 1 compile was run. The `--D_80028A10` form scores 3380, worse than saved best 2950 (revision 7e2cd844a2691571e6a5). The remaining diff is register assignment for D_8008ED70 (target `lui $s3`, draft `lui $s2`) and the temp_v0 lifetime, which is the same pattern as earlier notes. Next step: start from the saved C under sn-n64-272-0006 (1780) and change only the temp_s0_2 / var_s3 assignment order, leaving the decrement as in the saved C.",
+  "by": "claude-haiku-62",
+  "created_at": 1797298831.125409,
+  "score_before": 2950,
+  "score_after": 2950,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:187c4a26cfc70114aad43605ffd6faceb64fac1fe4c358be891bdfb1caf0a5be"
+ },
+ {
+  "function": "func_8000BF9C",
+  "text": "Profile probe: this saved C scores 1780 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 2950 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797740139.107844,
+  "score_before": 2950,
+  "score_after": 1780,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:187c4a26cfc70114aad43605ffd6faceb64fac1fe4c358be891bdfb1caf0a5be"
+ },
+ {
+  "function": "func_8000BF9C",
+  "text": "Profile probe: this saved C scores 1975 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (41 functions of this project were built with it), 3145 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797253624.466945,
+  "score_before": 3145,
+  "score_after": 1975
+ },
+ {
+  "function": "func_8000BF9C",
+  "text": "Profile probe: this saved C scores 1780 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (55 functions of this project were built with it), 2950 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797645707.568987,
+  "score_before": 2950,
+  "score_after": 1780
+ },
+ {
+  "function": "func_8000BF9C",
+  "text": "claude-haiku-62 (this session): not matched. Under the function's own profile the saved C scores 2950; under sn-n64-272-0006 it scores 1780 (best kept). Tried explicit if/else for var_s3 (voiceSlotMap==0x11 -> D_80001170 else D_80001174) under 0006: 2273, worse. Target frame is 0x48 with an extra sw $s7 and sw $ra at 0x40; saved C uses 0x40 and holds the count in $s5. Next step: make the frame 0x48 by keeping temp_s7 live across the loop and the 0x140 width in a separate saved register.",
+  "by": "claude-haiku-62",
+  "created_at": 1797809300.078196,
+  "score_before": 2950,
+  "score_after": 2950,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:187c4a26cfc70114aad43605ffd6faceb64fac1fe4c358be891bdfb1caf0a5be"
  }
 ]
