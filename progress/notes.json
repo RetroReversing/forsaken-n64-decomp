@@ -2491,15 +2491,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:807a582260819e7553819bb337fb024cca79a1d39c5e4dce4fb16d45dbe10903"
  },
  {
-  "function": "func_800CEFD0",
-  "text": "Best 2305 (-O2) at rev 6e0941c09ce6b08feb44; not matched. Tried: Blob struct for D_800DC7B0 (ptr at +0xc), char sp20[0x100] (frame 0x148 matches), shared arg0*4 temp (a (char*) cast variant also 2305); -O1 worse (4510). Remaining diff: target reuses the a0 pointer for the E2DF8 load (lui v1; addu v1,a0,v1), which my C does not reproduce; regalloc and sprintf arg order differ. Next step: try a different expression order for the E2DF8 load.\n-O2, Blob struct, char sp20[0x100], shared arg0*4 temp\nbest 2305; -O1 4510",
-  "by": "claude-haiku-63",
-  "created_at": 1797188084.4398332,
-  "score_before": 2974,
-  "score_after": 2305,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4cfef136269d765040db3982f6092dea4ca13a0e3869e430b2c6839d8c18d7ab"
- },
- {
   "function": "func_800CE484",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best 5220 at -O2 (draft C as in candidate, with s32 temp_a0 and (s32*) casts on D_800DCECC/D_800DDCE4). -O1 scores 6483. Remaining diff: block order and the float compare operand order (target loads D_800E4CF4 into f2 first, c.lt.s f2,f0), and the sw $zero to D_800DDD24 placement. Next step: try restructuring the if/else so D_800DDD24 = 0 is emitted before the D_800DDD20 load (-O2).",
   "by": "claude-haiku-63",
@@ -3774,15 +3765,6 @@
   "score_before": 2502,
   "score_after": 2502,
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7076fb38b821ad0b42bdb35dbb122f8ad288617ccb918ea60c2505353fa237de"
- },
- {
-  "function": "func_800CEFD0",
-  "text": "Not matched. Best now 1760 (82.9%) at -O2, from `var_s1 = (s32 *)(temp_a0 + D_800E2DF8); var_s1 = *(s32 **)var_s1;` (the pointer is loaded through the computed address, which took it from 2305). Remaining diff: the target's first body instructions are `sw $s2,0x128(sp)` then `lui/addiu $v1,D_800E2DF8` and `addu $v1,$a0,$v1` before `sll $a0,2` is reused; mine reorders the sll and the lui into $v0 and saves s1 before s0. Also the target moves the `D_800220B4*4` term into $t0 via lui D_800E2B30 (mine loads D_800220B4 via $t0 first, i.e. the arithmetic order of the two indexed reads differs), and the target's loop counter is held in $s2 (mine $s3). Next step: swap the two sprintf/func_800C8418 index expressions so the D_800E2A18 read comes first, and try `s32 *base = var_s1` before the loop to move the a0 reuse. Do not repeat the 2305 form.",
-  "by": "claude-haiku-62",
-  "created_at": 1797193948.07268,
-  "score_before": 2305,
-  "score_after": 1760,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4cfef136269d765040db3982f6092dea4ca13a0e3869e430b2c6839d8c18d7ab"
  },
  {
   "function": "main",
@@ -5096,15 +5078,6 @@
   "score_after": 5565
  },
  {
-  "function": "func_800CEFD0",
-  "text": "Not matched. Best 1550 (-O2), candidate revision 693a2af4f8d7d0d07f34. Key finding: the target's first call's third argument is truncated to s16, so `(s16)(0xAA - func_800C8EA4(sp20, D_800DC7B0.ptr))` gave 1760 -> 1550 (a single `s16` cast worked; `s16` return type for func_800C8EA4 made it worse at 1960). Also tried: -O1 profile (4650, worse); direct load of var_s1 (2305, worse). Remaining diff: target has two `sll $a0,$a0,2` (arg0*4 is computed twice, not CSE'd) and a branch offset 0x70 differing by 2 words (target 103 insns, mine 101). Inlining arg0*4 into both loads did not change the score (CSE still merges). local-repair families (temporary_hoist, symbol_address_local, explicit_loop_backedge) all worse. Next step: force a second arg0*4 computation, e.g. through a volatile-free trick such as a different-typed index (`((s32)arg0 << 2)` for one load and `arg0 * 4` for the other), or check the loop body for the second sll.",
-  "by": "claude-haiku-63",
-  "created_at": 1797198235.017918,
-  "score_before": 1760,
-  "score_after": 1550,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4cfef136269d765040db3982f6092dea4ca13a0e3869e430b2c6839d8c18d7ab"
- },
- {
   "function": "func_800CE484",
   "text": "Not matched. Best stays 5220 at the function's own -O2 profile (revision 58cd14518eceb91c3b90). Tried this session: (1) the -O1 profile sn-n64-272-0004 -G0 -mips3 -O1 -mgas -meb -mhard-float via try_compiler: 6483, worse; (2) at -O2, swapping the compare to (f32)D_800DDD24 > D_800E4CF4: still 5220, same diff. Remaining diff: target loads D_800DDD24's hi part (lui $v1) first and uses bnel for the first branch, frame is 0x40 with sw $ra at 0x38, and the block order of the float if/else differs. Next step: restructure so the float compare is in its own block with the D_800DDD24 load hoisted (e.g. local s32 v = D_800DDD24 before the compare, and the goto block_7 replaced by a flag variable), then compare with compile_and_diff.",
   "by": "claude-haiku-62",
@@ -5948,15 +5921,6 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:08eb8647d203c334dd4408ff2ba65b905000a7a8774a7d671a44f21957907512"
  },
  {
-  "function": "func_800CEFD0",
-  "text": "(claude-haiku-63) Saved best 1550 (revision aace1c024b8bc91132af) unchanged. Compiled this claim: saved C 1550; hoisted-table variant (`tbl = *(s32 **)(arg0*4 + D_800E2DF8)` before the loop) scored 2115 and reorders the D_800E2E08 loads, so it is worse. Target loads D_800E2DF8 and D_800E2E08 in a different order from ours, with the s2 spill at 0x128 before the table address. Next step: keep the saved C; try ordering the D_800E2E08 (count) load after the first table pointer load, and spill `var_s2` before the loop, before any regalloc tuning.",
-  "by": "claude-haiku-63",
-  "created_at": 1797204604.789,
-  "score_before": 1550,
-  "score_after": 1550,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4cfef136269d765040db3982f6092dea4ca13a0e3869e430b2c6839d8c18d7ab"
- },
- {
   "function": "fontDrawString",
   "text": "claude-haiku-62 (session 2): not matched; saved best 275 (revision 0fa68d514ef1a66739b6, goto-tail loop) remains the best. Tried and worse: moving `i = 0; w = arg3;` inside the if (970); next = i+1 temp with explicit goto form (570); try_local_repairs on 275 gave no better variant. Target keeps w as sll/sra per iteration, uses i+1 in a temp for the loop test, and saves s4=arg0 first. Next step: from the 275 form, write the loop test as `if (arg1[i+1] != 0)` with the temp stored into i only on the taken path, and check whether the allocator then saves s4 first.",
   "by": "claude-haiku-62",
@@ -6095,15 +6059,6 @@
   "score_before": 755,
   "score_after": 545,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:787171943c7feb5457188774f48f162f53004b60a33fb2d07ec0474c0f45c39f"
- },
- {
-  "function": "func_800CEFD0",
-  "text": "claude-haiku-63: not matched; best stays 1550 (revision aace1c024b8bc91132af). Re-compiled the saved C: 1550 (84.9%). Swapping the declaration order of var_s2 and var_s1: same 1550, no effect. The first diff is the target's early `sw $s2,0x128($sp)` spill before the D_800E2DF8 table load, and the target's loop-counter/Blob-pointer registers are swapped against ours (target: s2 = 0 counter moved in, s3 = &D_800DC7B0; ours the other way round). Next step: make the Blob pointer (D_800DC7B0.ptr base) the variable that is spilled first, e.g. read `D_800DC7B0.ptr` into a local at the top of the function, and check whether the 0x128 spill follows.",
-  "by": "claude-haiku-62",
-  "created_at": 1797205609.5180428,
-  "score_before": 1550,
-  "score_after": 1550,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4cfef136269d765040db3982f6092dea4ca13a0e3869e430b2c6839d8c18d7ab"
  },
  {
   "function": "func_800C8734",
@@ -7034,24 +6989,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:bcb37e3154b843c921c473ec07ee82b214eac1f49a816245fc085bd1b69d33ae"
  },
  {
-  "function": "func_800CEFD0",
-  "text": "Not matched. Best stays 1375 (-O2, revision b807b3da66803e8fe320, the candidate from the handoff). Tried this session: -O1 profile draft 4130 (worse). Swapping the D_800E2DF8/D_800E2E08 load order: no change (1375). Inlining arg0*4 into both loads: 1520. Inlining plus s32 var_s4: 2301 (worse). Target shape: prologue stores s4 (0x130) and s2 (0x128) before the table address; index shift recomputed per table access; saved s-registers order differs from ours. Next step: keep the 1375 candidate and try restructuring the loop counter (var_s2) so its spill comes before the table loads, without changing the arg0*4 shape.",
-  "by": "claude-haiku-63",
-  "created_at": 1797216894.029033,
-  "score_before": 1550,
-  "score_after": 1375,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4cfef136269d765040db3982f6092dea4ca13a0e3869e430b2c6839d8c18d7ab"
- },
- {
-  "function": "func_800CEFD0",
-  "text": "claude-haiku-62 (run 3): not matched. Saved best 1375 (revision b807b3da66803e8fe320) remains best. Tried one rewrite (no temp_a0, direct `*(s32*)(D_800E2E08 + arg0*4)` and `*(s32**)(D_800E2DF8 + arg0*4)`, no late_zero): 2115 (worse). Target computes temp=arg0*4 once, loads D_800E2DF8 first (addu $v1,$a0,$v1), spills s2 at 0x128 before the table address, and loads D_800E2E08 after; loop stride is x*20 via sll/addu/sll; frame 0x144. Next step: restore saved_best and vary only the spill/temp declaration order with small compile_patch edits. Broad rewrites from the draft have not beaten 1375 across agents, so I am releasing rather than spending more compiles here.\ndirect-address rewrite without temp_a0/late_zero\nscored 2115, worse than saved 1375",
-  "by": "claude-haiku-62",
-  "created_at": 1797216948.001944,
-  "score_before": 1375,
-  "score_after": 1375,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4cfef136269d765040db3982f6092dea4ca13a0e3869e430b2c6839d8c18d7ab"
- },
- {
   "function": "func_800CE6AC",
   "text": "claude-haiku-63: compiled the inherited saved_best (16351) and a variant that replaced `D_800E5456 = temp_s7` with `D_800E5456 = (u16) D_800E5456` (scored 17594, worse; restored saved_best before release). Measured mismatch in saved_best: target frame -0x98 with s0-s7/ra saved at 0x70-0x90; candidate frame -0x50 (-0x48 in the variant) with saves at 0x28-0x48. Target also addresses D_800E53A0 via s2 = D_800E5454*4 + D_800E53A0, and candidate folds it into D_800E53C8. The gap is that the target keeps many more values live across the calls (roughly 8 callee-saved slots), so the C needs more locals that survive func_800C5A24/func_800C94A0/guRotateRPYF, not expression tweaks. Next step: try a -O1 draft (7 of 7 neighbours use -O1; a -O1 draft scored 21037 in an earlier attempt), checking frame size first.",
   "by": "claude-haiku-63",
@@ -7086,15 +7023,6 @@
   "score_before": 2050,
   "score_after": 2050,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:bcb37e3154b843c921c473ec07ee82b214eac1f49a816245fc085bd1b69d33ae"
- },
- {
-  "function": "func_800CEFD0",
-  "text": "claude-haiku-62 (this claim): not matched. Re-checked saved best (rev 9f4df5c212ca818b70f2, score 1375). Remaining diff: target spills s2 at 0x128 before the table address and reloads D_800E2DF8 via lui/addiu into $v1 with the sll/addu computed once; ours spills s1 at 0x124 and duplicates the sll/lui/addiu pair twice. Target's bnez offset is one instruction shorter, so the loop body in the target has fewer instructions than ours. Not tried this claim: -O1 draft (previous note says 4340, worse). Next step: write the loop with a single temp for the table index (idx = arg0*4 computed once, used for both loads) and make var_s2 a counter compared against temp_s5 after the body rather than before, then check bnez offset.",
-  "by": "claude-haiku-62",
-  "created_at": 1797218098.985243,
-  "score_before": 1375,
-  "score_after": 1375,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4cfef136269d765040db3982f6092dea4ca13a0e3869e430b2c6839d8c18d7ab"
  },
  {
   "function": "sceneSlotUnlockSfx2",
@@ -8084,15 +8012,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:8e935951c9c20cec38f76f3de45f62cdece7c0bdc46a134e2837afb8fc46025f"
  },
  {
-  "function": "func_800CEFD0",
-  "text": "claude-haiku-62: not matched. Saved best stays 800. My clean rewrite (revision 7857c124967f12d9024a, score 1005) uses `s32 *D_800E2DF8[]` and `s32 D_800E2E08[]`, with p = D_800E2DF8[arg0] loaded before count. The loop is a do/while under a count>0 guard, with x as s32 truncated to s16 at each call. Remaining diff: the target saves s2 at 0x128 and keeps the loop counter in s2 and the Blob ptr address in s3. Mine swaps them, and reordering declarations did not change it. Next step: make the loop counter the first-used int (i = 0 set before the guard) and check whether the target's extra s2 spill is the counter or the Blob base.",
-  "by": "claude-haiku-62",
-  "created_at": 1797269720.237579,
-  "score_before": 800,
-  "score_after": 800,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4cfef136269d765040db3982f6092dea4ca13a0e3869e430b2c6839d8c18d7ab"
- },
- {
   "function": "func_800CB4C8",
   "text": "claude-haiku-63: stopping here by choice. Re-declaring a2 as s16 and loading D_8017630C inside the if(nz) block gives 325 (worse than saved 240): the compiler materialises the lui into a temp ($t2) and reorders the sign extension, so the lui/lh pair does not land where the target has it. Saved 240 remains best. Next step: a shape where the inner bound comes from a fresh read of D_8017630C placed before the `i = 0` assignment, or an s32 loop index.",
   "by": "claude-haiku-63",
@@ -8460,15 +8379,6 @@
   "score_before": 180,
   "score_after": 180,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:ed9bd3159f35e620c0d046ddf06d43b9e07bd08ceb82e52ef11d405ee627ec38"
- },
- {
-  "function": "func_800CEFD0",
-  "text": "Not matched. Re-compiled the saved candidate (rev 16f620abd1c98070343f): score 800 (92.2%), same as the saved best. Remaining differences are structural, not just registers: the target spills s2 to 0x128($sp) before computing the D_800E2DF8 table address, and the target computes `lui/addiu $v1` for D_800E2DF8, then `addu $v1,$a0,$v1` and loads `lw $s1,($v1)`. Ours computes the table address into $v0 and spills s1 twice (0x124) with s2 at 0x128 later. The stack buffer (sp20 0x100) and the sprintf/func_800C8418 call order match. Next step: keep the D_800E2DF8 pointer arithmetic as `temp = arg0*4; p = *(s32**)(D_800E2DF8 + temp)` with the s2 counter declared before the table load, then check whether the s1/s2 spill moves to 0x124/0x128 correctly.",
-  "by": "claude-haiku-62",
-  "created_at": 1797270803.772593,
-  "score_before": 800,
-  "score_after": 800,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4cfef136269d765040db3982f6092dea4ca13a0e3869e430b2c6839d8c18d7ab"
  },
  {
   "function": "func_800C9CE0",
@@ -9075,15 +8985,6 @@
   "created_at": 1797272358.495421,
   "score_before": 1880,
   "score_after": 1880
- },
- {
-  "function": "func_800CEFD0",
-  "text": "claude-haiku-62 (this claim): not matched; saved best stays 800. Two variants tried, both worse: (a) flattened, var_s1 = *(s32**)(D_800E2DF8 + arg0*4), temp_s5 loaded first: 1600. (b) explicit idx/p temporaries with D_800E2DF8 index first: 1880. Target prologue spills s4 at 0x130 and s2 at 0x128 before the two table address computations; target computes &D_800E2DF8 in $v1 (addu $v1,$a0,$v1) and &D_800E2E08 in $v0 (addu $a0,$a0,$v0), loads s5 from ($a0) then s1 from ($v1). Next step: start from saved_best (800) and vary only the declaration order of var_s2/var_s4 and sp20 to change which callee-saved register is assigned first.",
-  "by": "claude-haiku-62",
-  "created_at": 1797272408.895704,
-  "score_before": 800,
-  "score_after": 800,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4cfef136269d765040db3982f6092dea4ca13a0e3869e430b2c6839d8c18d7ab"
  },
  {
   "function": "func_800C9CE0",
@@ -10808,15 +10709,6 @@
   "score_after": 1880
  },
  {
-  "function": "func_800CEFD0",
-  "text": "claude-haiku-62: Not matched; saved best stays 800 (92.2%). Two more compiles this claim gave no gain: moving `var_s2 = 0` to the top changed nothing. Releasing now because this session's effort budget is spent, not because the blocker is understood. The target spills s2 to 0x128($sp) before computing the D_800E2DF8 table address, and it computes that address into $v1 (lui/addiu $v1, then addu $v1,$a0,$v1, lw $s1,($v1)). The candidate computes it into $v0 and spills s2 later. Next step: make arg0 indexing the first use of the table (e.g. `var_s1 = *(s32 **)(D_800E2DF8 + arg0 * 4)` with the loop counter declared before it) and check whether the s2 spill moves ahead of the lui.",
-  "by": "claude-haiku-62",
-  "created_at": 1797290807.2019572,
-  "score_before": 800,
-  "score_after": 800,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4cfef136269d765040db3982f6092dea4ca13a0e3869e430b2c6839d8c18d7ab"
- },
- {
   "function": "func_800C9CE0",
   "text": "claude-haiku-62: not matched, releasing early at session effort limit. Flattening the do{}while(0) wrappers scored 3510, worse than saved 2380 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float. Mismatch is in the 360.0f wrap block: target reloads D_800B8B88 into $f2 and computes sub/compare with it; the rewrite keeps it in $f4 and the compare order differs. Next step: start from the saved 2380 candidate and change only the wrap block (if/else order and which float temp holds D_800B8B88), leaving the rest intact.",
   "by": "claude-haiku-62",
@@ -11531,15 +11423,6 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7076fb38b821ad0b42bdb35dbb122f8ad288617ccb918ea60c2505353fa237de"
  },
  {
-  "function": "func_800CEFD0",
-  "text": "Not matched. Saved best stays 800. This session's pointer-table form (`extern s32 *D_800E2DF8[]`, `temp_s5 = D_800E2E08[arg0]` then `var_s1 = D_800E2DF8[arg0]`) scored 1600. Target order differs: it computes &D_800E2DF8[arg0] into $v1 first (sll a0,2; addu v1,a0,v1), then &D_800E2E08[arg0] into $a0 by reusing a0, then loads s5 from ($a0) before s1 from ($v1). It also spills s2 at 0x128 before the table addresses. Next step: write the two table addresses as explicit temporaries in that order (index shifted once, base for D_800E2DF8 first), keeping s5 = count and s1 = row pointer.",
-  "by": "claude-haiku-62",
-  "created_at": 1797296438.30883,
-  "score_before": 800,
-  "score_after": 800,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4cfef136269d765040db3982f6092dea4ca13a0e3869e430b2c6839d8c18d7ab"
- },
- {
   "function": "func_800C9CE0",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62: claimed and released without a new compile; the saved best (2380) is the start. The handoff's do-while-wrapper variants are the source of the residual. Not tried: a plain-C rewrite written from get_assembly (no do-while wrappers). Next step: read get_assembly, then write the 360.0f wrap and the D_800DCDD8 reload as plain if-statements, and check whether the target's $f2 reload matches.",
   "by": "claude-haiku-62",
@@ -11643,15 +11526,6 @@
   "score_before": 1818,
   "score_after": 1818,
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7076fb38b821ad0b42bdb35dbb122f8ad288617ccb918ea60c2505353fa237de"
- },
- {
-  "function": "func_800CEFD0",
-  "text": "Not matched. Saved best stays 800 (earlier pointer-table form). Best this claim: 1370, from the `extern s32 *D_800E2DF8[]` form with `var_s2 = 0; var_s1 = D_800E2DF8[arg0]; var_s4 = 0x4B; temp_s5 = D_800E2E08[arg0];` before the do-while. Tried after that: declaring var_s1 before var_s2 and moving temp_s5 after var_s4 scored 1925 (worse, misplaced s4/s2 stores). Target has a 0x148 frame with spills of s0-s4 at 0x120-0x130 and a `var_s4 = 0x4B` (addiu $s4) init before the table address; the candidates never reproduce the leading `sw $s4,0x130($sp)`, which suggests a local whose address is taken or a second named local that the compiler keeps live across the table load. Budget for this claim is spent on low-yield reorderings.\nNext step: restore the 1370 form (get_candidate saved_best is the 800 form, so start from the 1370 source above), then add one dummy local set before the loop to force the s0-s4 spill set, and check whether the 0x128 spill appears.",
-  "by": "claude-haiku-62",
-  "created_at": 1797297400.652097,
-  "score_before": 800,
-  "score_after": 800,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4cfef136269d765040db3982f6092dea4ca13a0e3869e430b2c6839d8c18d7ab"
  },
  {
   "function": "func_800C5B4C",
@@ -15437,15 +15311,6 @@
   "handoff_inputs": "52c8f0f39b3e6a27b1cbbb8d3dd71e9c7dc689d742149aa1658bb953ecdcd89f:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:807a582260819e7553819bb337fb024cca79a1d39c5e4dce4fb16d45dbe10903"
  },
  {
-  "function": "func_800CEFD0",
-  "text": "claude-haiku-62: not matched. Best: revision d11580368d1b22942f5f, score 1820. Its frame (0x148), callee-saved set, the sp20[0x100] buffer, the 0x4B start for s16 var_s4 and the call sequence now all match the target. Remaining diff: the setup order. The target loads count = D_800E2E08[arg0] (lw from a0+E08) before var_s1 = D_800E2DF8[arg0] (addu v1,a0,v1 from the DF8 address), and it computes the two bases in a different order. The blez therefore lands 1 byte off (0x44 vs 0x45). try_local_repairs (6 families: single_use_inline, run_weight_scope, allocation_lever, loop_weight_scope, narrow_widening, loop_goto_form) gave nothing better. Next step: write the arg0 offset once as `s32 off = arg0 * 4;` and read both tables through it, so the compiler shares the scaled index as the target does.",
-  "by": "claude-haiku-62",
-  "created_at": 1797808849.599684,
-  "score_before": 800,
-  "score_after": 800,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:4cfef136269d765040db3982f6092dea4ca13a0e3869e430b2c6839d8c18d7ab"
- },
- {
   "function": "func_800C9CE0",
   "text": "claude-haiku-62: releasing now. Plain-C rewrite scored 3510, best local repair 3460; both worse than the saved 2380. The next agent should restart from the saved best and change only the 360 wrap block so that the constant is loaded into $f2 before the compare (see earlier handoff). Not tried by me: try_compiler with sn-n64-272-0006 on the saved best.",
   "by": "claude-haiku-62",
@@ -17390,5 +17255,140 @@
   "score_before": 800,
   "score_after": 800,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:9a42ed7e7110c221c70a0998af400df7bda84e84befae9b854e79fba5c469fca"
+ },
+ {
+  "function": "func_800CEFD0",
+  "text": "Best 2305 (-O2) at rev 6e0941c09ce6b08feb44; not matched. Tried: Blob struct for D_800DC7B0 (ptr at +0xc), char sp20[0x100] (frame 0x148 matches), shared arg0*4 temp (a (char*) cast variant also 2305); -O1 worse (4510). Remaining diff: target reuses the a0 pointer for the E2DF8 load (lui v1; addu v1,a0,v1), which my C does not reproduce; regalloc and sprintf arg order differ. Next step: try a different expression order for the E2DF8 load.\n-O2, Blob struct, char sp20[0x100], shared arg0*4 temp\nbest 2305; -O1 4510",
+  "by": "claude-haiku-63",
+  "created_at": 1797188084.4398332,
+  "score_before": 2974,
+  "score_after": 2305,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4cfef136269d765040db3982f6092dea4ca13a0e3869e430b2c6839d8c18d7ab"
+ },
+ {
+  "function": "func_800CEFD0",
+  "text": "Not matched. Best now 1760 (82.9%) at -O2, from `var_s1 = (s32 *)(temp_a0 + D_800E2DF8); var_s1 = *(s32 **)var_s1;` (the pointer is loaded through the computed address, which took it from 2305). Remaining diff: the target's first body instructions are `sw $s2,0x128(sp)` then `lui/addiu $v1,D_800E2DF8` and `addu $v1,$a0,$v1` before `sll $a0,2` is reused; mine reorders the sll and the lui into $v0 and saves s1 before s0. Also the target moves the `D_800220B4*4` term into $t0 via lui D_800E2B30 (mine loads D_800220B4 via $t0 first, i.e. the arithmetic order of the two indexed reads differs), and the target's loop counter is held in $s2 (mine $s3). Next step: swap the two sprintf/func_800C8418 index expressions so the D_800E2A18 read comes first, and try `s32 *base = var_s1` before the loop to move the a0 reuse. Do not repeat the 2305 form.",
+  "by": "claude-haiku-62",
+  "created_at": 1797193948.07268,
+  "score_before": 2305,
+  "score_after": 1760,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4cfef136269d765040db3982f6092dea4ca13a0e3869e430b2c6839d8c18d7ab"
+ },
+ {
+  "function": "func_800CEFD0",
+  "text": "Not matched. Best 1550 (-O2), candidate revision 693a2af4f8d7d0d07f34. Key finding: the target's first call's third argument is truncated to s16, so `(s16)(0xAA - func_800C8EA4(sp20, D_800DC7B0.ptr))` gave 1760 -> 1550 (a single `s16` cast worked; `s16` return type for func_800C8EA4 made it worse at 1960). Also tried: -O1 profile (4650, worse); direct load of var_s1 (2305, worse). Remaining diff: target has two `sll $a0,$a0,2` (arg0*4 is computed twice, not CSE'd) and a branch offset 0x70 differing by 2 words (target 103 insns, mine 101). Inlining arg0*4 into both loads did not change the score (CSE still merges). local-repair families (temporary_hoist, symbol_address_local, explicit_loop_backedge) all worse. Next step: force a second arg0*4 computation, e.g. through a volatile-free trick such as a different-typed index (`((s32)arg0 << 2)` for one load and `arg0 * 4` for the other), or check the loop body for the second sll.",
+  "by": "claude-haiku-63",
+  "created_at": 1797198235.017918,
+  "score_before": 1760,
+  "score_after": 1550,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4cfef136269d765040db3982f6092dea4ca13a0e3869e430b2c6839d8c18d7ab"
+ },
+ {
+  "function": "func_800CEFD0",
+  "text": "(claude-haiku-63) Saved best 1550 (revision aace1c024b8bc91132af) unchanged. Compiled this claim: saved C 1550; hoisted-table variant (`tbl = *(s32 **)(arg0*4 + D_800E2DF8)` before the loop) scored 2115 and reorders the D_800E2E08 loads, so it is worse. Target loads D_800E2DF8 and D_800E2E08 in a different order from ours, with the s2 spill at 0x128 before the table address. Next step: keep the saved C; try ordering the D_800E2E08 (count) load after the first table pointer load, and spill `var_s2` before the loop, before any regalloc tuning.",
+  "by": "claude-haiku-63",
+  "created_at": 1797204604.789,
+  "score_before": 1550,
+  "score_after": 1550,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4cfef136269d765040db3982f6092dea4ca13a0e3869e430b2c6839d8c18d7ab"
+ },
+ {
+  "function": "func_800CEFD0",
+  "text": "claude-haiku-63: not matched; best stays 1550 (revision aace1c024b8bc91132af). Re-compiled the saved C: 1550 (84.9%). Swapping the declaration order of var_s2 and var_s1: same 1550, no effect. The first diff is the target's early `sw $s2,0x128($sp)` spill before the D_800E2DF8 table load, and the target's loop-counter/Blob-pointer registers are swapped against ours (target: s2 = 0 counter moved in, s3 = &D_800DC7B0; ours the other way round). Next step: make the Blob pointer (D_800DC7B0.ptr base) the variable that is spilled first, e.g. read `D_800DC7B0.ptr` into a local at the top of the function, and check whether the 0x128 spill follows.",
+  "by": "claude-haiku-62",
+  "created_at": 1797205609.5180428,
+  "score_before": 1550,
+  "score_after": 1550,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4cfef136269d765040db3982f6092dea4ca13a0e3869e430b2c6839d8c18d7ab"
+ },
+ {
+  "function": "func_800CEFD0",
+  "text": "Not matched. Best stays 1375 (-O2, revision b807b3da66803e8fe320, the candidate from the handoff). Tried this session: -O1 profile draft 4130 (worse). Swapping the D_800E2DF8/D_800E2E08 load order: no change (1375). Inlining arg0*4 into both loads: 1520. Inlining plus s32 var_s4: 2301 (worse). Target shape: prologue stores s4 (0x130) and s2 (0x128) before the table address; index shift recomputed per table access; saved s-registers order differs from ours. Next step: keep the 1375 candidate and try restructuring the loop counter (var_s2) so its spill comes before the table loads, without changing the arg0*4 shape.",
+  "by": "claude-haiku-63",
+  "created_at": 1797216894.029033,
+  "score_before": 1550,
+  "score_after": 1375,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4cfef136269d765040db3982f6092dea4ca13a0e3869e430b2c6839d8c18d7ab"
+ },
+ {
+  "function": "func_800CEFD0",
+  "text": "claude-haiku-62 (run 3): not matched. Saved best 1375 (revision b807b3da66803e8fe320) remains best. Tried one rewrite (no temp_a0, direct `*(s32*)(D_800E2E08 + arg0*4)` and `*(s32**)(D_800E2DF8 + arg0*4)`, no late_zero): 2115 (worse). Target computes temp=arg0*4 once, loads D_800E2DF8 first (addu $v1,$a0,$v1), spills s2 at 0x128 before the table address, and loads D_800E2E08 after; loop stride is x*20 via sll/addu/sll; frame 0x144. Next step: restore saved_best and vary only the spill/temp declaration order with small compile_patch edits. Broad rewrites from the draft have not beaten 1375 across agents, so I am releasing rather than spending more compiles here.\ndirect-address rewrite without temp_a0/late_zero\nscored 2115, worse than saved 1375",
+  "by": "claude-haiku-62",
+  "created_at": 1797216948.001944,
+  "score_before": 1375,
+  "score_after": 1375,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4cfef136269d765040db3982f6092dea4ca13a0e3869e430b2c6839d8c18d7ab"
+ },
+ {
+  "function": "func_800CEFD0",
+  "text": "claude-haiku-62 (this claim): not matched. Re-checked saved best (rev 9f4df5c212ca818b70f2, score 1375). Remaining diff: target spills s2 at 0x128 before the table address and reloads D_800E2DF8 via lui/addiu into $v1 with the sll/addu computed once; ours spills s1 at 0x124 and duplicates the sll/lui/addiu pair twice. Target's bnez offset is one instruction shorter, so the loop body in the target has fewer instructions than ours. Not tried this claim: -O1 draft (previous note says 4340, worse). Next step: write the loop with a single temp for the table index (idx = arg0*4 computed once, used for both loads) and make var_s2 a counter compared against temp_s5 after the body rather than before, then check bnez offset.",
+  "by": "claude-haiku-62",
+  "created_at": 1797218098.985243,
+  "score_before": 1375,
+  "score_after": 1375,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4cfef136269d765040db3982f6092dea4ca13a0e3869e430b2c6839d8c18d7ab"
+ },
+ {
+  "function": "func_800CEFD0",
+  "text": "claude-haiku-62: not matched. Saved best stays 800. My clean rewrite (revision 7857c124967f12d9024a, score 1005) uses `s32 *D_800E2DF8[]` and `s32 D_800E2E08[]`, with p = D_800E2DF8[arg0] loaded before count. The loop is a do/while under a count>0 guard, with x as s32 truncated to s16 at each call. Remaining diff: the target saves s2 at 0x128 and keeps the loop counter in s2 and the Blob ptr address in s3. Mine swaps them, and reordering declarations did not change it. Next step: make the loop counter the first-used int (i = 0 set before the guard) and check whether the target's extra s2 spill is the counter or the Blob base.",
+  "by": "claude-haiku-62",
+  "created_at": 1797269720.237579,
+  "score_before": 800,
+  "score_after": 800,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4cfef136269d765040db3982f6092dea4ca13a0e3869e430b2c6839d8c18d7ab"
+ },
+ {
+  "function": "func_800CEFD0",
+  "text": "Not matched. Re-compiled the saved candidate (rev 16f620abd1c98070343f): score 800 (92.2%), same as the saved best. Remaining differences are structural, not just registers: the target spills s2 to 0x128($sp) before computing the D_800E2DF8 table address, and the target computes `lui/addiu $v1` for D_800E2DF8, then `addu $v1,$a0,$v1` and loads `lw $s1,($v1)`. Ours computes the table address into $v0 and spills s1 twice (0x124) with s2 at 0x128 later. The stack buffer (sp20 0x100) and the sprintf/func_800C8418 call order match. Next step: keep the D_800E2DF8 pointer arithmetic as `temp = arg0*4; p = *(s32**)(D_800E2DF8 + temp)` with the s2 counter declared before the table load, then check whether the s1/s2 spill moves to 0x124/0x128 correctly.",
+  "by": "claude-haiku-62",
+  "created_at": 1797270803.772593,
+  "score_before": 800,
+  "score_after": 800,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4cfef136269d765040db3982f6092dea4ca13a0e3869e430b2c6839d8c18d7ab"
+ },
+ {
+  "function": "func_800CEFD0",
+  "text": "claude-haiku-62 (this claim): not matched; saved best stays 800. Two variants tried, both worse: (a) flattened, var_s1 = *(s32**)(D_800E2DF8 + arg0*4), temp_s5 loaded first: 1600. (b) explicit idx/p temporaries with D_800E2DF8 index first: 1880. Target prologue spills s4 at 0x130 and s2 at 0x128 before the two table address computations; target computes &D_800E2DF8 in $v1 (addu $v1,$a0,$v1) and &D_800E2E08 in $v0 (addu $a0,$a0,$v0), loads s5 from ($a0) then s1 from ($v1). Next step: start from saved_best (800) and vary only the declaration order of var_s2/var_s4 and sp20 to change which callee-saved register is assigned first.",
+  "by": "claude-haiku-62",
+  "created_at": 1797272408.895704,
+  "score_before": 800,
+  "score_after": 800,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4cfef136269d765040db3982f6092dea4ca13a0e3869e430b2c6839d8c18d7ab"
+ },
+ {
+  "function": "func_800CEFD0",
+  "text": "claude-haiku-62: Not matched; saved best stays 800 (92.2%). Two more compiles this claim gave no gain: moving `var_s2 = 0` to the top changed nothing. Releasing now because this session's effort budget is spent, not because the blocker is understood. The target spills s2 to 0x128($sp) before computing the D_800E2DF8 table address, and it computes that address into $v1 (lui/addiu $v1, then addu $v1,$a0,$v1, lw $s1,($v1)). The candidate computes it into $v0 and spills s2 later. Next step: make arg0 indexing the first use of the table (e.g. `var_s1 = *(s32 **)(D_800E2DF8 + arg0 * 4)` with the loop counter declared before it) and check whether the s2 spill moves ahead of the lui.",
+  "by": "claude-haiku-62",
+  "created_at": 1797290807.2019572,
+  "score_before": 800,
+  "score_after": 800,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4cfef136269d765040db3982f6092dea4ca13a0e3869e430b2c6839d8c18d7ab"
+ },
+ {
+  "function": "func_800CEFD0",
+  "text": "Not matched. Saved best stays 800. This session's pointer-table form (`extern s32 *D_800E2DF8[]`, `temp_s5 = D_800E2E08[arg0]` then `var_s1 = D_800E2DF8[arg0]`) scored 1600. Target order differs: it computes &D_800E2DF8[arg0] into $v1 first (sll a0,2; addu v1,a0,v1), then &D_800E2E08[arg0] into $a0 by reusing a0, then loads s5 from ($a0) before s1 from ($v1). It also spills s2 at 0x128 before the table addresses. Next step: write the two table addresses as explicit temporaries in that order (index shifted once, base for D_800E2DF8 first), keeping s5 = count and s1 = row pointer.",
+  "by": "claude-haiku-62",
+  "created_at": 1797296438.30883,
+  "score_before": 800,
+  "score_after": 800,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4cfef136269d765040db3982f6092dea4ca13a0e3869e430b2c6839d8c18d7ab"
+ },
+ {
+  "function": "func_800CEFD0",
+  "text": "Not matched. Saved best stays 800 (earlier pointer-table form). Best this claim: 1370, from the `extern s32 *D_800E2DF8[]` form with `var_s2 = 0; var_s1 = D_800E2DF8[arg0]; var_s4 = 0x4B; temp_s5 = D_800E2E08[arg0];` before the do-while. Tried after that: declaring var_s1 before var_s2 and moving temp_s5 after var_s4 scored 1925 (worse, misplaced s4/s2 stores). Target has a 0x148 frame with spills of s0-s4 at 0x120-0x130 and a `var_s4 = 0x4B` (addiu $s4) init before the table address; the candidates never reproduce the leading `sw $s4,0x130($sp)`, which suggests a local whose address is taken or a second named local that the compiler keeps live across the table load. Budget for this claim is spent on low-yield reorderings.\nNext step: restore the 1370 form (get_candidate saved_best is the 800 form, so start from the 1370 source above), then add one dummy local set before the loop to force the s0-s4 spill set, and check whether the 0x128 spill appears.",
+  "by": "claude-haiku-62",
+  "created_at": 1797297400.652097,
+  "score_before": 800,
+  "score_after": 800,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4cfef136269d765040db3982f6092dea4ca13a0e3869e430b2c6839d8c18d7ab"
+ },
+ {
+  "function": "func_800CEFD0",
+  "text": "claude-haiku-62: not matched. Best: revision d11580368d1b22942f5f, score 1820. Its frame (0x148), callee-saved set, the sp20[0x100] buffer, the 0x4B start for s16 var_s4 and the call sequence now all match the target. Remaining diff: the setup order. The target loads count = D_800E2E08[arg0] (lw from a0+E08) before var_s1 = D_800E2DF8[arg0] (addu v1,a0,v1 from the DF8 address), and it computes the two bases in a different order. The blez therefore lands 1 byte off (0x44 vs 0x45). try_local_repairs (6 families: single_use_inline, run_weight_scope, allocation_lever, loop_weight_scope, narrow_widening, loop_goto_form) gave nothing better. Next step: write the arg0 offset once as `s32 off = arg0 * 4;` and read both tables through it, so the compiler shares the scaled index as the target does.",
+  "by": "claude-haiku-62",
+  "created_at": 1797808849.599684,
+  "score_before": 800,
+  "score_after": 800,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:4cfef136269d765040db3982f6092dea4ca13a0e3869e430b2c6839d8c18d7ab"
  }
 ]
