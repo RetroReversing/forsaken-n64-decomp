@@ -2393,15 +2393,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:77f74229ea627cd56e02c0998f565513422b00579780d06137c98dabc52faf46"
  },
  {
-  "function": "func_800CCBDC",
-  "text": "Assembly facts (verified against target): s1 is a byte cursor reset to fp at each j. For each i: if s7[i]!=0 or *s1==0 it only advances s1; otherwise s1 advances by 2 in total. If v<10 it writes 0 at the second position; else it writes v-10 there, draws, and advances. Draw: gfx entries are E7000000/0 (pipe sync), then either FC123224/FF67CFE7 + 64646400 pairs (a3==1) or FC327E64/FFFFF7FB with word 0 or 0x23232300 (a3==2 uses 0x23232300, else 0), then FA000000 + (0xFFFFFF00|byte). Position: x=D470+i*D47C, y=D478+j*D480-arg1, z=D474, prim=D46C. The remaining diff is frame and register allocation, not the logic. Note: start_from must be C source, not a revision id; the best attempt is kept without it.\nFull rewrite: j/i nested loops, s1 byte cursor with the three-branch byte logic, per-cell gfx writes via a g pointer, switch on a3 (1 / 2 / default) feeding a common tail that writes FA000000 + 0xFFFFFF00|byte, then func_800C5B4C(arg0, x, D474, y, t0, 0, D46C).\nScore 18700 -> 16816 (8.6%). Frame is 0x68 vs target 0x58; extra s3 cursor and spills. try_local_repairs (spill_normalization, stack_padding) had no untried applicable repairs.",
-  "by": "claude-haiku-62",
-  "created_at": 1797189606.6157298,
-  "score_before": 18700,
-  "score_after": 16816,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0c69123ee69241a29309aa9842d5074b7581d6d78fd10ee01b77940945eb546d"
- },
- {
   "function": "func_800D0A34",
   "text": "-O1 try (sn-n64-272-0004, -G0 -mips3 -O1): score 18975, worse than -O2 best 18262. Target frame is 0x50 with s0-s6 and ra saved, and it keeps the loop state in s0/s2/s3/s4/s5/s6 across the func_800CFFD0 and func_80002F08 calls. The candidate's frame is 0x40 with fewer saved regs, so the local set is wrong, not just the registers. Next step: rewrite the first loop with more live locals (e.g. separate pointers for the 0x34-stride table base, D_800E4954 + var_s2, and D_8017632C) so the saved set matches s0-s6, then recheck at -O2.",
   "by": "claude-haiku-62",
@@ -3450,24 +3441,6 @@
   "score_after": 26275
  },
  {
-  "function": "func_800CCBDC",
-  "text": "Releasing now. Best is 16795 (saved 16816 under the function's own profile), about 209 differing rows. The target's frame (0x58, saves s6, uses move $s6,$zero) and its lui/ori constant placement don't follow from simple local edits of this C; the -O1 neighbour profile does not reduce the gap (18215 fresh draft). Stopping here because further compiles of local edits are not showing a path to a match. Next step: test a restructured loop where the j-loop index lives in s6 and the inner gfx stores are emitted via a single pointer local, then compare the frame size first.",
-  "by": "claude-haiku-63",
-  "created_at": 1797195184.889469,
-  "score_before": 16816,
-  "score_after": 16795,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0c69123ee69241a29309aa9842d5074b7581d6d78fd10ee01b77940945eb546d"
- },
- {
-  "function": "func_800CCBDC",
-  "text": "(claude-haiku-63, session 2) Fresh -O1 draft via try_compiler scored 20048 (worse than the -O2 best 16795). Re-compiled the saved candidate at its own profile: still 16795, 209 differing rows. Mismatch: target frame is 0x58 with s6 saved and move $s6,$zero; candidate frame is 0x60. Loop order and lui/ori constant placement also differ. No match path found from local edits. Next step: rewrite the j loop to use s6 as the index register so the frame drops to 0x58 and sdc1 $f20 lands at 0x50.",
-  "by": "claude-haiku-63",
-  "created_at": 1797195241.12499,
-  "score_before": 16795,
-  "score_after": 16795,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0c69123ee69241a29309aa9842d5074b7581d6d78fd10ee01b77940945eb546d"
- },
- {
   "function": "unsignedDiv64",
   "text": "No match this session. Compiles: saved -O2 candidate scored 15500 (recorded best 15070); the same source under sn-n64-272-0001 -O1 scored 14395 (recorded -O1 best 13975). Both are far from 0, and the diff is dominated by register allocation and order. Key structural clues from the target: entry does `move $t1,$a3; move $t3,$a1; move $a1,$a0` and `addiu $sp,-8; sw $s0/$s1` with the 5th arg (result pointer) read at 0x18($sp) after the frame. So the target keeps the values live in callee-saved regs, which our draft does not. Next step: rewrite the top of the function with explicit u64 locals for num (a0:a1) and den (a2:a3), keep the one (u64) multiply at the end, and check whether the s0/s1 save appears before judging the division loops.",
   "by": "claude-haiku-62",
@@ -4300,15 +4273,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:77f74229ea627cd56e02c0998f565513422b00579780d06137c98dabc52faf46"
  },
  {
-  "function": "func_800CCBDC",
-  "text": "(claude-haiku-63, session 3) Tried -O1 with two drafts: local-pointer version (g = D_8004011C) scored 16665; direct-global version (D_8004011C[i] writes) scored 20048. Also tried holding t1 in a separate s32 zeroed outside the j loop: 17270 at -O2, worse than the saved best 16795. Target frame is 0x58 and saves s0-s6 plus fp; the t1 accumulator is in s6 (move $s6,$zero; move $t1,$s6) and the base is loaded via lui $s0,%hi(D_8004011C) before the stores. Candidates here use 0x60-0x68 frames with different save sets, so register roles differ across the whole body. Next step: derive the save set from the target prologue first (which of s0-s7/fp are saved and in what order), then match frame size and the t1/s6 role before touching the store expressions.",
-  "by": "claude-haiku-63",
-  "created_at": 1797198912.706903,
-  "score_before": 16795,
-  "score_after": 16795,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0c69123ee69241a29309aa9842d5074b7581d6d78fd10ee01b77940945eb546d"
- },
- {
   "function": "func_800D0A34",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released so the claim doesn't sit idle. Prior handoffs stand: best -O2 score 18262, -O1 draft 18245. Frame and live-variable set are wrong (target frame 0x50, saves ra and s0-s6). Next step: rewrite the first for(;;) loop with separate loop-state locals so the callee-saved set matches the target before tuning registers.",
   "by": "claude-haiku-62",
@@ -5068,24 +5032,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4b932ac8bfdbf56b46fa6eed50db67b6577ae1de1cde45c4d606ce43fc3b79d6"
  },
  {
-  "function": "func_800CCBDC",
-  "text": "Not matched. Best under the function's own profile is the saved rev d23a4d85dc6784eb463e at 15065 (18.1%). Re-compiled it this session: 199 differing rows, frame 0x60 vs target 0x58. Target keeps the t1 accumulator in s6 (sw $s6,0x40($sp); move $s6,$zero; move $t1,$s6) and has no extra spill of s4; candidate uses move $t0,$zero and an extra s4/s3 pair. Tried -O1 draft (try_compiler): 19288, worse. Next step: write the t1 accumulator as a loop-carried variable initialised from a zeroed register that is copied into the j-loop index (move $t1,$s6) and drop the separate t0 variable, then recheck the frame size.",
-  "by": "claude-haiku-62",
-  "created_at": 1797209596.9837399,
-  "score_before": 16795,
-  "score_after": 15065,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0c69123ee69241a29309aa9842d5074b7581d6d78fd10ee01b77940945eb546d"
- },
- {
-  "function": "func_800CCBDC",
-  "text": "(claude-haiku-63) Compiled the saved -O2 best (rev 01f051c9697f0e2006f8, score 15065, 18.1%). Not matched. Target frame is 0x58 and has an extra spill of s6 (sw $s6,0x40($sp); move $s6,$zero; move $t1,$s6) that the candidate lacks; the candidate has frame 0x60 with extra s4/s3 saves and move $t0,$zero. The t1 accumulator and loop-invariant base (lui $s3, D_8004011C) are the key register choices. A separate t1 local was already tried (17270, worse). Next step: hold the D_8004011C base in a local pointer taken before the j loop so the s3 pair disappears, and keep the t1 accumulator as s6 copied to t1 each iteration.",
-  "by": "claude-haiku-63",
-  "created_at": 1797209652.05676,
-  "score_before": 15065,
-  "score_after": 15065,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0c69123ee69241a29309aa9842d5074b7581d6d78fd10ee01b77940945eb546d"
- },
- {
   "function": "func_800CC7E0",
   "text": "Not matched. Saved best is 22985 (recover with get_candidate(base=\"saved_best\")). A simplified -O1 draft scored 28182, and a simplified -O2 draft scored 24128, both worse. Target is 255 insns with a 0x50 frame, an sdc1 $f20 spill, and s0/s1/s2/s6/s7 saved registers. The drafts use a 0x48 frame with no f20 spill, and their arg0==0 and k branches are wrong. Next step: rebuild the k==0/1/2 selection as explicit branches with arg2 kept live across func_800C5B4C, and fix the frame size to 0x50 first.",
   "by": "claude-haiku-62",
@@ -5129,15 +5075,6 @@
   "score_before": 1555,
   "score_after": 1110,
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6892ac315d27d91764cd6715f40649c2e95a8788f4377f7c930a0ca5fca244ef"
- },
- {
-  "function": "func_800CCBDC",
-  "text": "Cannot get closer from here in this session. Saved best rev d23a4d85dc6784eb463e at 15065 (18.1%) is the baseline; recompiled it this session, still 15065 (target 184 insns, ours 163; frame 0x58 vs our 0x60). -O1 via try_compiler: 19288, and the target layout is clearly not -O1 (it hoists the D_8004011C display-list constants into s-registers), so keep the -O2 profile. Open diffs: the t1 accumulator (target: sw $s6,0x40($sp); move $s6,$zero; move $t1,$s6), the loop-invariant base for D_8004011C in s0/s3, and an extra s4/s3 save in the candidate. Next step: a structural rewrite of the inner loop where the display-list stores go through one base pointer per iteration; check the order of the two 0xBC00 constants before touching registers.",
-  "by": "claude-haiku-62",
-  "created_at": 1797210532.49881,
-  "score_before": 15065,
-  "score_after": 15065,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0c69123ee69241a29309aa9842d5074b7581d6d78fd10ee01b77940945eb546d"
  },
  {
   "function": "menuPollCursorInput",
@@ -6432,14 +6369,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:8b67beb2a1789d4d1abff3d2bc44f0c82769201d38ee4d641acd593f1f5127ab"
  },
  {
-  "function": "func_800CCBDC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and reviewed the saved C (score 12615, revision ff3c40ce823cf0836ab8) but did not compile a new attempt; the saved C is far from the target (score in the thousands to tens of thousands, the handoff's 16795 and 20048 were older drafts). Prior notes: target frame 0x58 saving s0-s6 and fp, t1 accumulator in s6 (move $s6,$zero; move $t1,$s6), base loaded via lui; ours has frame 0x60. Next step: rebuild the j/i loop from the target's control flow with s6 as t1 before trying the switch arms; do not start from the permuter output.",
-  "by": "claude-haiku-63",
-  "created_at": 1797271647.345126,
-  "score_before": 12615,
-  "score_after": 12615
- },
- {
   "function": "func_800D0A34",
   "text": "Not matched. Measured 14228 (41%) under the function's own profile at revision 9e73e392273948f0d216. Reason I stop here: the score is limited by the structure, not by small edits. Target frame is 0x50 with saves through s6 and the D_800E4954 base in s3/s6; my draft uses frame 0x58, saves s7, and runs the 0x34-byte row loops with the wrong induction variable. Patching single rows will not close that gap.\nNext step: rewrite the first loop from scratch (row setup from var_s2 = 0x68 stepping 0x34, the func_800CFFD0 test, and the else branch that sets the 0x40 flag on row var_s0+1), compile it, then tune the second loop and the stack frame. Try -O1 once via try_compiler, since 7 of 7 matched neighbours use -O1 and a -O1 draft scored 16674 under the earlier profile.",
   "by": "claude-haiku-62",
@@ -6670,15 +6599,6 @@
   "score_before": 320,
   "score_after": 320,
   "handoff_inputs": "52c8f0f39b3e6a27b1cbbb8d3dd71e9c7dc689d742149aa1658bb953ecdcd89f:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:77f74229ea627cd56e02c0998f565513422b00579780d06137c98dabc52faf46"
- },
- {
-  "function": "func_800CCBDC",
-  "text": "Recompiled the saved C (12615) and a cleaned-up variant without the do-while wrappers (14845, worse). Target is 184 insns, the draft 170. Diff shows the target keeps the output-pointer stores in one block with the lui of D_8004011C hoisted; the draft reloads it per record. Target saves s0-s6 and fp, with t1 in a register (move $t1,$s6) rather than t0. Next step: rebuild the frame and loop-top flag tests from the target assembly before touching the display-list stores; do not rely on the 'do { switch } while(0)' wrapper, which did not help.",
-  "by": "claude-haiku-62",
-  "created_at": 1797272784.480973,
-  "score_before": 15065,
-  "score_after": 14845,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0c69123ee69241a29309aa9842d5074b7581d6d78fd10ee01b77940945eb546d"
  },
  {
   "function": "func_800D0A34",
@@ -6942,14 +6862,6 @@
   "score_before": 320,
   "score_after": 320,
   "handoff_inputs": "52c8f0f39b3e6a27b1cbbb8d3dd71e9c7dc689d742149aa1658bb953ecdcd89f:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:77f74229ea627cd56e02c0998f565513422b00579780d06137c98dabc52faf46"
- },
- {
-  "function": "func_800CCBDC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Haiku-63 (session 2): claimed and read the saved draft, did not compile. The draft is a display-list writer with a do/while/switch shape that is unlikely to match as written. Earlier saved scores (12615 to 20048) are far from matched. Next step: get_assembly for the loop body, then rebuild the per-record store block (D_8004011C writes) and the D_800400F0 switch before tuning registers.",
-  "by": "claude-haiku-63",
-  "created_at": 1797273672.424262,
-  "score_before": 12615,
-  "score_after": 12615
  },
  {
   "function": "func_800C8F7C",
@@ -7766,15 +7678,6 @@
   "handoff_inputs": "52c8f0f39b3e6a27b1cbbb8d3dd71e9c7dc689d742149aa1658bb953ecdcd89f:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:77f74229ea627cd56e02c0998f565513422b00579780d06137c98dabc52faf46"
  },
  {
-  "function": "func_800CCBDC",
-  "text": "Haiku-62 (session 3): two more variants, both worse than saved best 12615. (a) Unfolded switch with do/while wrappers removed and D_8004011C re-read per record: 16109. (b) Single local `out` pointer for the record block, written back to D_8004011C once per record: 14337. Target frame is 0x58 with s6 zeroed at 0x40 (`move $s6,$zero` before the j loop), fp at 0x48, s5 at 0x3c, s4 at 0x38, ra at 0x4c; candidates use 0x60 and set t0 instead of t1 for the counter. The target's lui of D_8004011C goes into a register held across the loop, which the candidates don't do. Next step: start from saved_best, not from these; make `t1` (the 12-byte table offset) a loop-carried variable initialised to 0 and keep j as a separate counter, then fix the frame size; the switch body is probably fine as written.",
-  "by": "claude-haiku-62",
-  "created_at": 1797291978.072966,
-  "score_before": 14845,
-  "score_after": 14337,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0c69123ee69241a29309aa9842d5074b7581d6d78fd10ee01b77940945eb546d"
- },
- {
   "function": "func_800D0A34",
   "text": "claude-haiku-62: -O1 draft of the handoff C scored 16855 (worse than saved -O2 best 14228). The -O2 candidate compiled under the own profile scores 14537 (worse than 14228). Target frame is 0x50 with saves $s0-$s6 and $ra; candidate frame is 0x40 with the loop setup reordered (row offset $s2 starts at 0x68 late, $s3 base set before the loop). Not matched; no source change accepted.\n-O1 draft (sn-n64-272-0004) and recompile of the handoff -O2 candidate under own profile\n-O1: 16855 (30.4%); -O2 candidate: 14537 (39.9%), both worse than saved best 14228",
   "by": "claude-haiku-62",
@@ -8215,15 +8118,6 @@
   "handoff_inputs": "52c8f0f39b3e6a27b1cbbb8d3dd71e9c7dc689d742149aa1658bb953ecdcd89f:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:77f74229ea627cd56e02c0998f565513422b00579780d06137c98dabc52faf46"
  },
  {
-  "function": "func_800CCBDC",
-  "text": "Haiku-62 (session 4): 3 compiles, none better than saved best 12615 (17054, 20461; the 17010 start candidate was also worse). Findings from reading the target asm:\n(1) The call to func_800C5B4C passes 7 args: (arg0, x=ft1, D_800DD474, y=fv1, t0 at 0x10(sp), 0 at 0x14(sp), D_800DD46C at 0x18(sp)). Earlier drafts drop the last f32 (D_800DD46C), so the call is wrong.\n(2) The s1 pointer logic in the drafts is off by one. In the target, v=*p is tested at p with no pre-increment: v==0 -> s1++; v<10 -> *p=0, s1++; else *p=v-10, record written, call made, then s1++ (delay slot of the final j). The drafts zero and read p+1 instead.\n(3) Target frame is 0x58: s6=j, t1 starts from s6 (move $t1,$s6), s2=i, s3=base+t1+4i (advanced by 4 per i), s5/s4 hold 0xBC00200A/0xBC00240A, fp=s1 base, s7=flag table. Drafts with extra locals (temp, base, out, t0, a3) push the frame to 0x60/0x70 and lose the register layout.\nNext step: restore saved_best, then fix (2) and (1) with the rest of the draft unchanged, and keep loop counters as s6/s2 with no extra locals before the switch.",
-  "by": "claude-haiku-62",
-  "created_at": 1797328753.753345,
-  "score_before": 14337,
-  "score_after": 14337,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0c69123ee69241a29309aa9842d5074b7581d6d78fd10ee01b77940945eb546d"
- },
- {
   "function": "func_800D0A34",
   "text": "claude-haiku-62 (session 3): not matched. Compiled the saved candidate (9e73e392273948f0d216) under the function's own profile: 14228, unchanged. The handoff's -O1 suggestion was not tried this session. Target frame is -0x50 with $ra at 0x4c and saves $s0 to $s6 at 0x30 to 0x48. The candidate is -0x58 with $ra at 0x50 and $s7 at 0x4c. The target holds D_800E4954 in $s3 (addiu $s3,$v0,%lo) and loads 0x68 into $s2 before the first loop; yours loads 0x34 into $s2 and 0x68 into $s3. The first loop's row setup and the second loop's stores are also out of order. Next step: try the -O1 draft via try_compiler(compiler=\"sn-n64-272-0004\", flags=\"-G0 -mips3 -O1 -mgas -meb -mhard-float\") as the neighbours suggest, then fix the frame size and $s2/$s3 setup first.",
   "by": "claude-haiku-62",
@@ -8239,15 +8133,6 @@
   "created_at": 1797329729.713161,
   "score_before": 19310,
   "score_after": 19310
- },
- {
-  "function": "func_800CCBDC",
-  "text": "Not matched. Compiled this session's candidate (the single-`out`-pointer rewrite, revision 545fd0e41c51455e5128) under the function's own profile: score 14337, same as the saved best, and no better than the handoff. The remaining diff is the frame: the target has frame 0x58 with `sw $s6,0x40($sp)` / `move $s6,$zero` before the j loop and `sw $fp,0x48($sp)`; yours has frame 0x60 and extra `s5`/`s7` spills, so the locals are live across the func_800C5B4C call differently. Also the target's switch loads D_8004011C once into a register, while yours reloads it. Next step: keep the j loop counter in `s6` (declare it as the outermost loop variable and zero it before the loop), drop the `s5` local, and recheck the frame size before touching the switch body.",
-  "by": "claude-haiku-62",
-  "created_at": 1797329826.710455,
-  "score_before": 14337,
-  "score_after": 14337,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0c69123ee69241a29309aa9842d5074b7581d6d78fd10ee01b77940945eb546d"
  },
  {
   "function": "func_800065D8",
@@ -8301,15 +8186,6 @@
   "score_before": 14228,
   "score_after": 14228,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:ff3edaa8eb5000f7b16f6afe3beb982880d6b5b068e1eac33d7ef5c5df035831"
- },
- {
-  "function": "func_800CCBDC",
-  "text": "Haiku-62 (session 5): not matched. Results this session: (a) candidate under sn-n64-272-0006 -G0 -mips3 -O2 scored 13588 (recorded 12820 for that profile is still the best there). (b) Direct D_8004011C[k] stores instead of the `out` local scored 16513 under the function's own profile, worse than the saved best 14337. The target uses a 0x58 frame with $s6 holding the j counter (`move $s6,$zero` before the loop), and keeps $s7/$fp/$s5 spills in a different order. Next step: restore saved best (get_candidate base=saved_best), keep the `out` version, and change only the loop counter to live in $s6 (declare j outside the for, as the saved C does), then compile.",
-  "by": "claude-haiku-62",
-  "created_at": 1797330757.745668,
-  "score_before": 14337,
-  "score_after": 14337,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0c69123ee69241a29309aa9842d5074b7581d6d78fd10ee01b77940945eb546d"
  },
  {
   "function": "func_800CC7E0",
@@ -8396,15 +8272,6 @@
   "score_before": 10875,
   "score_after": 10875,
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d4de3e9dc78fd2f37bc5d398219b9982939623af9be0bfd0c2a6d84a697e437e"
- },
- {
-  "function": "func_800CCBDC",
-  "text": "Not matched. Measured this session: saved candidate revision 6f193551f8565c22e16c under the claim profile = 14337 (22.0%, 166 vs 184 insns). Identical source already judged twice. Mismatch is stack layout: target frame is 0x58 with `sw $s6,0x40($sp)` and `move $s6,$zero` before the j loop; candidate uses 0x60 frame and `sw $fp,0x50($sp)`. Output-table stores are correct in shape (the 0xFC/0xBC/0xFA word constants match, D_8004011C advanced by 2 and 6 and 2 words), so remaining diffs are regalloc and frame. Next step: try_local_repairs(spill_normalization, stack_padding) on this revision, and try the sn-n64-272-0006 -G0 -mips3 -O2 profile noted in the earlier handoff (recorded 12820) with the loop counter moved to s6 and no extra locals before the switch.",
-  "by": "claude-haiku-62",
-  "created_at": 1797331681.070004,
-  "score_before": 14337,
-  "score_after": 14337,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0c69123ee69241a29309aa9842d5074b7581d6d78fd10ee01b77940945eb546d"
  },
  {
   "function": "func_800D0560",
@@ -9528,14 +9395,6 @@
   "score_after": 1915
  },
  {
-  "function": "func_800CCBDC",
-  "text": "Profile probe: this saved C scores 12820 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (55 functions of this project were built with it), 14337 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797645728.021781,
-  "score_before": 14337,
-  "score_after": 12820
- },
- {
   "function": "func_800C8F7C",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 13191 under sn-n64-272-0004 -G0 -mips3 -O1 -mgas -meb -mhard-float (another optimisation level of its compiler), 16282 under its own settings (the saved C: 8356); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -10211,15 +10070,6 @@
   "score_before": 20,
   "score_after": 20,
   "handoff_inputs": "52c8f0f39b3e6a27b1cbbb8d3dd71e9c7dc689d742149aa1658bb953ecdcd89f:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:77f74229ea627cd56e02c0998f565513422b00579780d06137c98dabc52faf46"
- },
- {
-  "function": "func_800CCBDC",
-  "text": "claude-haiku-62 (session 4): not matched. Wrote C from the asm: outer j<10 (t1 += 12, fp += 3, s7 += 3), inner i<3 with the s1 cursor. Per cell: s7[i]!=0 -> s1++; v=*s1; v==0 -> s1++; v<10 -> *s1=0, s1++; else *s1=v-10, body, then s1++ after the call. Body: E7000000/0 pipe-sync pair, D+=2, x = gMenuGridBaseX + i*gMenuCellColumnStep, y = gMenuCarouselBaseOffset + j*gMenuAnglePerSlot - arg1, idx = slotTable[12*j + 4*i] (word), t0 = D_800DD484[idx], a3 = slotStates[idx], switch a3 (1 / 2 / default) writing 6 words, D+=6, FA000000 + (0xFFFFFF00|*s1) at D, D+=2, then func_800C5B4C(arg0, x, gMenuCellFixedCoord, y, t0, 0, gMenuCellScale) with a 7th f32 stack arg. Important: the earlier draft wrote 0 at D[1] after D+=2 (should be P[1] before D+=2) and wrote the FA/callArg words at D+2 instead of the current D; both are fixed in the candidate. Scores: 19499 with the current candidate (worse than the saved 12325). Remaining diff is the frame: target 0x58, mine 0x68, with spills of s6/fp/s7/s5-s0 and t1 saved over the call. Addresses to check: the compile reports gMenuCellFadeLevels as 0x800DD4C4 and slotTable as 0x800DC724 (target) but my build placed fp at D_800DD4A4 and the slotTable load at D_800DD484; renaming the externs to D_800DD4C4 / D_800DC724 did not change the score (19499), so the symbol names are not the cause. Next step: fix the frame first (declare t1 and the fp/s7 cursors as u8 pointers used only in the loops, and make the call the last statement in the cell so the 7-arg frame is 0x58), then reorder the 6-word switch stores to the target order (case 1: [2],[3],[4],[5] before [0],[1]).",
-  "by": "claude-haiku-62",
-  "created_at": 1797810016.789975,
-  "score_before": 19499,
-  "score_after": 19499,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:0c69123ee69241a29309aa9842d5074b7581d6d78fd10ee01b77940945eb546d"
  },
  {
   "function": null,
@@ -17398,5 +17248,155 @@
   "score_before": 8010,
   "score_after": 8010,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:986e2f5594c1867a2266ea3783221053598236a8b1e2dcd4b2a00970cd4e1c89"
+ },
+ {
+  "function": "func_800CCBDC",
+  "text": "Assembly facts (verified against target): s1 is a byte cursor reset to fp at each j. For each i: if s7[i]!=0 or *s1==0 it only advances s1; otherwise s1 advances by 2 in total. If v<10 it writes 0 at the second position; else it writes v-10 there, draws, and advances. Draw: gfx entries are E7000000/0 (pipe sync), then either FC123224/FF67CFE7 + 64646400 pairs (a3==1) or FC327E64/FFFFF7FB with word 0 or 0x23232300 (a3==2 uses 0x23232300, else 0), then FA000000 + (0xFFFFFF00|byte). Position: x=D470+i*D47C, y=D478+j*D480-arg1, z=D474, prim=D46C. The remaining diff is frame and register allocation, not the logic. Note: start_from must be C source, not a revision id; the best attempt is kept without it.\nFull rewrite: j/i nested loops, s1 byte cursor with the three-branch byte logic, per-cell gfx writes via a g pointer, switch on a3 (1 / 2 / default) feeding a common tail that writes FA000000 + 0xFFFFFF00|byte, then func_800C5B4C(arg0, x, D474, y, t0, 0, D46C).\nScore 18700 -> 16816 (8.6%). Frame is 0x68 vs target 0x58; extra s3 cursor and spills. try_local_repairs (spill_normalization, stack_padding) had no untried applicable repairs.",
+  "by": "claude-haiku-62",
+  "created_at": 1797189606.6157298,
+  "score_before": 18700,
+  "score_after": 16816,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0c69123ee69241a29309aa9842d5074b7581d6d78fd10ee01b77940945eb546d"
+ },
+ {
+  "function": "func_800CCBDC",
+  "text": "Releasing now. Best is 16795 (saved 16816 under the function's own profile), about 209 differing rows. The target's frame (0x58, saves s6, uses move $s6,$zero) and its lui/ori constant placement don't follow from simple local edits of this C; the -O1 neighbour profile does not reduce the gap (18215 fresh draft). Stopping here because further compiles of local edits are not showing a path to a match. Next step: test a restructured loop where the j-loop index lives in s6 and the inner gfx stores are emitted via a single pointer local, then compare the frame size first.",
+  "by": "claude-haiku-63",
+  "created_at": 1797195184.889469,
+  "score_before": 16816,
+  "score_after": 16795,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0c69123ee69241a29309aa9842d5074b7581d6d78fd10ee01b77940945eb546d"
+ },
+ {
+  "function": "func_800CCBDC",
+  "text": "(claude-haiku-63, session 2) Fresh -O1 draft via try_compiler scored 20048 (worse than the -O2 best 16795). Re-compiled the saved candidate at its own profile: still 16795, 209 differing rows. Mismatch: target frame is 0x58 with s6 saved and move $s6,$zero; candidate frame is 0x60. Loop order and lui/ori constant placement also differ. No match path found from local edits. Next step: rewrite the j loop to use s6 as the index register so the frame drops to 0x58 and sdc1 $f20 lands at 0x50.",
+  "by": "claude-haiku-63",
+  "created_at": 1797195241.12499,
+  "score_before": 16795,
+  "score_after": 16795,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0c69123ee69241a29309aa9842d5074b7581d6d78fd10ee01b77940945eb546d"
+ },
+ {
+  "function": "func_800CCBDC",
+  "text": "(claude-haiku-63, session 3) Tried -O1 with two drafts: local-pointer version (g = D_8004011C) scored 16665; direct-global version (D_8004011C[i] writes) scored 20048. Also tried holding t1 in a separate s32 zeroed outside the j loop: 17270 at -O2, worse than the saved best 16795. Target frame is 0x58 and saves s0-s6 plus fp; the t1 accumulator is in s6 (move $s6,$zero; move $t1,$s6) and the base is loaded via lui $s0,%hi(D_8004011C) before the stores. Candidates here use 0x60-0x68 frames with different save sets, so register roles differ across the whole body. Next step: derive the save set from the target prologue first (which of s0-s7/fp are saved and in what order), then match frame size and the t1/s6 role before touching the store expressions.",
+  "by": "claude-haiku-63",
+  "created_at": 1797198912.706903,
+  "score_before": 16795,
+  "score_after": 16795,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0c69123ee69241a29309aa9842d5074b7581d6d78fd10ee01b77940945eb546d"
+ },
+ {
+  "function": "func_800CCBDC",
+  "text": "Not matched. Best under the function's own profile is the saved rev d23a4d85dc6784eb463e at 15065 (18.1%). Re-compiled it this session: 199 differing rows, frame 0x60 vs target 0x58. Target keeps the t1 accumulator in s6 (sw $s6,0x40($sp); move $s6,$zero; move $t1,$s6) and has no extra spill of s4; candidate uses move $t0,$zero and an extra s4/s3 pair. Tried -O1 draft (try_compiler): 19288, worse. Next step: write the t1 accumulator as a loop-carried variable initialised from a zeroed register that is copied into the j-loop index (move $t1,$s6) and drop the separate t0 variable, then recheck the frame size.",
+  "by": "claude-haiku-62",
+  "created_at": 1797209596.9837399,
+  "score_before": 16795,
+  "score_after": 15065,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0c69123ee69241a29309aa9842d5074b7581d6d78fd10ee01b77940945eb546d"
+ },
+ {
+  "function": "func_800CCBDC",
+  "text": "(claude-haiku-63) Compiled the saved -O2 best (rev 01f051c9697f0e2006f8, score 15065, 18.1%). Not matched. Target frame is 0x58 and has an extra spill of s6 (sw $s6,0x40($sp); move $s6,$zero; move $t1,$s6) that the candidate lacks; the candidate has frame 0x60 with extra s4/s3 saves and move $t0,$zero. The t1 accumulator and loop-invariant base (lui $s3, D_8004011C) are the key register choices. A separate t1 local was already tried (17270, worse). Next step: hold the D_8004011C base in a local pointer taken before the j loop so the s3 pair disappears, and keep the t1 accumulator as s6 copied to t1 each iteration.",
+  "by": "claude-haiku-63",
+  "created_at": 1797209652.05676,
+  "score_before": 15065,
+  "score_after": 15065,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0c69123ee69241a29309aa9842d5074b7581d6d78fd10ee01b77940945eb546d"
+ },
+ {
+  "function": "func_800CCBDC",
+  "text": "Cannot get closer from here in this session. Saved best rev d23a4d85dc6784eb463e at 15065 (18.1%) is the baseline; recompiled it this session, still 15065 (target 184 insns, ours 163; frame 0x58 vs our 0x60). -O1 via try_compiler: 19288, and the target layout is clearly not -O1 (it hoists the D_8004011C display-list constants into s-registers), so keep the -O2 profile. Open diffs: the t1 accumulator (target: sw $s6,0x40($sp); move $s6,$zero; move $t1,$s6), the loop-invariant base for D_8004011C in s0/s3, and an extra s4/s3 save in the candidate. Next step: a structural rewrite of the inner loop where the display-list stores go through one base pointer per iteration; check the order of the two 0xBC00 constants before touching registers.",
+  "by": "claude-haiku-62",
+  "created_at": 1797210532.49881,
+  "score_before": 15065,
+  "score_after": 15065,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0c69123ee69241a29309aa9842d5074b7581d6d78fd10ee01b77940945eb546d"
+ },
+ {
+  "function": "func_800CCBDC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and reviewed the saved C (score 12615, revision ff3c40ce823cf0836ab8) but did not compile a new attempt; the saved C is far from the target (score in the thousands to tens of thousands, the handoff's 16795 and 20048 were older drafts). Prior notes: target frame 0x58 saving s0-s6 and fp, t1 accumulator in s6 (move $s6,$zero; move $t1,$s6), base loaded via lui; ours has frame 0x60. Next step: rebuild the j/i loop from the target's control flow with s6 as t1 before trying the switch arms; do not start from the permuter output.",
+  "by": "claude-haiku-63",
+  "created_at": 1797271647.345126,
+  "score_before": 12615,
+  "score_after": 12615
+ },
+ {
+  "function": "func_800CCBDC",
+  "text": "Recompiled the saved C (12615) and a cleaned-up variant without the do-while wrappers (14845, worse). Target is 184 insns, the draft 170. Diff shows the target keeps the output-pointer stores in one block with the lui of D_8004011C hoisted; the draft reloads it per record. Target saves s0-s6 and fp, with t1 in a register (move $t1,$s6) rather than t0. Next step: rebuild the frame and loop-top flag tests from the target assembly before touching the display-list stores; do not rely on the 'do { switch } while(0)' wrapper, which did not help.",
+  "by": "claude-haiku-62",
+  "created_at": 1797272784.480973,
+  "score_before": 15065,
+  "score_after": 14845,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0c69123ee69241a29309aa9842d5074b7581d6d78fd10ee01b77940945eb546d"
+ },
+ {
+  "function": "func_800CCBDC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Haiku-63 (session 2): claimed and read the saved draft, did not compile. The draft is a display-list writer with a do/while/switch shape that is unlikely to match as written. Earlier saved scores (12615 to 20048) are far from matched. Next step: get_assembly for the loop body, then rebuild the per-record store block (D_8004011C writes) and the D_800400F0 switch before tuning registers.",
+  "by": "claude-haiku-63",
+  "created_at": 1797273672.424262,
+  "score_before": 12615,
+  "score_after": 12615
+ },
+ {
+  "function": "func_800CCBDC",
+  "text": "Haiku-62 (session 3): two more variants, both worse than saved best 12615. (a) Unfolded switch with do/while wrappers removed and D_8004011C re-read per record: 16109. (b) Single local `out` pointer for the record block, written back to D_8004011C once per record: 14337. Target frame is 0x58 with s6 zeroed at 0x40 (`move $s6,$zero` before the j loop), fp at 0x48, s5 at 0x3c, s4 at 0x38, ra at 0x4c; candidates use 0x60 and set t0 instead of t1 for the counter. The target's lui of D_8004011C goes into a register held across the loop, which the candidates don't do. Next step: start from saved_best, not from these; make `t1` (the 12-byte table offset) a loop-carried variable initialised to 0 and keep j as a separate counter, then fix the frame size; the switch body is probably fine as written.",
+  "by": "claude-haiku-62",
+  "created_at": 1797291978.072966,
+  "score_before": 14845,
+  "score_after": 14337,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0c69123ee69241a29309aa9842d5074b7581d6d78fd10ee01b77940945eb546d"
+ },
+ {
+  "function": "func_800CCBDC",
+  "text": "Haiku-62 (session 4): 3 compiles, none better than saved best 12615 (17054, 20461; the 17010 start candidate was also worse). Findings from reading the target asm:\n(1) The call to func_800C5B4C passes 7 args: (arg0, x=ft1, D_800DD474, y=fv1, t0 at 0x10(sp), 0 at 0x14(sp), D_800DD46C at 0x18(sp)). Earlier drafts drop the last f32 (D_800DD46C), so the call is wrong.\n(2) The s1 pointer logic in the drafts is off by one. In the target, v=*p is tested at p with no pre-increment: v==0 -> s1++; v<10 -> *p=0, s1++; else *p=v-10, record written, call made, then s1++ (delay slot of the final j). The drafts zero and read p+1 instead.\n(3) Target frame is 0x58: s6=j, t1 starts from s6 (move $t1,$s6), s2=i, s3=base+t1+4i (advanced by 4 per i), s5/s4 hold 0xBC00200A/0xBC00240A, fp=s1 base, s7=flag table. Drafts with extra locals (temp, base, out, t0, a3) push the frame to 0x60/0x70 and lose the register layout.\nNext step: restore saved_best, then fix (2) and (1) with the rest of the draft unchanged, and keep loop counters as s6/s2 with no extra locals before the switch.",
+  "by": "claude-haiku-62",
+  "created_at": 1797328753.753345,
+  "score_before": 14337,
+  "score_after": 14337,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0c69123ee69241a29309aa9842d5074b7581d6d78fd10ee01b77940945eb546d"
+ },
+ {
+  "function": "func_800CCBDC",
+  "text": "Not matched. Compiled this session's candidate (the single-`out`-pointer rewrite, revision 545fd0e41c51455e5128) under the function's own profile: score 14337, same as the saved best, and no better than the handoff. The remaining diff is the frame: the target has frame 0x58 with `sw $s6,0x40($sp)` / `move $s6,$zero` before the j loop and `sw $fp,0x48($sp)`; yours has frame 0x60 and extra `s5`/`s7` spills, so the locals are live across the func_800C5B4C call differently. Also the target's switch loads D_8004011C once into a register, while yours reloads it. Next step: keep the j loop counter in `s6` (declare it as the outermost loop variable and zero it before the loop), drop the `s5` local, and recheck the frame size before touching the switch body.",
+  "by": "claude-haiku-62",
+  "created_at": 1797329826.710455,
+  "score_before": 14337,
+  "score_after": 14337,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0c69123ee69241a29309aa9842d5074b7581d6d78fd10ee01b77940945eb546d"
+ },
+ {
+  "function": "func_800CCBDC",
+  "text": "Haiku-62 (session 5): not matched. Results this session: (a) candidate under sn-n64-272-0006 -G0 -mips3 -O2 scored 13588 (recorded 12820 for that profile is still the best there). (b) Direct D_8004011C[k] stores instead of the `out` local scored 16513 under the function's own profile, worse than the saved best 14337. The target uses a 0x58 frame with $s6 holding the j counter (`move $s6,$zero` before the loop), and keeps $s7/$fp/$s5 spills in a different order. Next step: restore saved best (get_candidate base=saved_best), keep the `out` version, and change only the loop counter to live in $s6 (declare j outside the for, as the saved C does), then compile.",
+  "by": "claude-haiku-62",
+  "created_at": 1797330757.745668,
+  "score_before": 14337,
+  "score_after": 14337,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0c69123ee69241a29309aa9842d5074b7581d6d78fd10ee01b77940945eb546d"
+ },
+ {
+  "function": "func_800CCBDC",
+  "text": "Not matched. Measured this session: saved candidate revision 6f193551f8565c22e16c under the claim profile = 14337 (22.0%, 166 vs 184 insns). Identical source already judged twice. Mismatch is stack layout: target frame is 0x58 with `sw $s6,0x40($sp)` and `move $s6,$zero` before the j loop; candidate uses 0x60 frame and `sw $fp,0x50($sp)`. Output-table stores are correct in shape (the 0xFC/0xBC/0xFA word constants match, D_8004011C advanced by 2 and 6 and 2 words), so remaining diffs are regalloc and frame. Next step: try_local_repairs(spill_normalization, stack_padding) on this revision, and try the sn-n64-272-0006 -G0 -mips3 -O2 profile noted in the earlier handoff (recorded 12820) with the loop counter moved to s6 and no extra locals before the switch.",
+  "by": "claude-haiku-62",
+  "created_at": 1797331681.070004,
+  "score_before": 14337,
+  "score_after": 14337,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0c69123ee69241a29309aa9842d5074b7581d6d78fd10ee01b77940945eb546d"
+ },
+ {
+  "function": "func_800CCBDC",
+  "text": "Profile probe: this saved C scores 12820 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (55 functions of this project were built with it), 14337 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797645728.021781,
+  "score_before": 14337,
+  "score_after": 12820
+ },
+ {
+  "function": "func_800CCBDC",
+  "text": "claude-haiku-62 (session 4): not matched. Wrote C from the asm: outer j<10 (t1 += 12, fp += 3, s7 += 3), inner i<3 with the s1 cursor. Per cell: s7[i]!=0 -> s1++; v=*s1; v==0 -> s1++; v<10 -> *s1=0, s1++; else *s1=v-10, body, then s1++ after the call. Body: E7000000/0 pipe-sync pair, D+=2, x = gMenuGridBaseX + i*gMenuCellColumnStep, y = gMenuCarouselBaseOffset + j*gMenuAnglePerSlot - arg1, idx = slotTable[12*j + 4*i] (word), t0 = D_800DD484[idx], a3 = slotStates[idx], switch a3 (1 / 2 / default) writing 6 words, D+=6, FA000000 + (0xFFFFFF00|*s1) at D, D+=2, then func_800C5B4C(arg0, x, gMenuCellFixedCoord, y, t0, 0, gMenuCellScale) with a 7th f32 stack arg. Important: the earlier draft wrote 0 at D[1] after D+=2 (should be P[1] before D+=2) and wrote the FA/callArg words at D+2 instead of the current D; both are fixed in the candidate. Scores: 19499 with the current candidate (worse than the saved 12325). Remaining diff is the frame: target 0x58, mine 0x68, with spills of s6/fp/s7/s5-s0 and t1 saved over the call. Addresses to check: the compile reports gMenuCellFadeLevels as 0x800DD4C4 and slotTable as 0x800DC724 (target) but my build placed fp at D_800DD4A4 and the slotTable load at D_800DD484; renaming the externs to D_800DD4C4 / D_800DC724 did not change the score (19499), so the symbol names are not the cause. Next step: fix the frame first (declare t1 and the fp/s7 cursors as u8 pointers used only in the loops, and make the call the last statement in the cell so the 7-arg frame is 0x58), then reorder the 6-word switch stores to the target order (case 1: [2],[3],[4],[5] before [0],[1]).",
+  "by": "claude-haiku-62",
+  "created_at": 1797810016.789975,
+  "score_before": 19499,
+  "score_after": 19499,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:0c69123ee69241a29309aa9842d5074b7581d6d78fd10ee01b77940945eb546d"
  }
 ]
