@@ -2251,15 +2251,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6046ed59ee82d8d6621b9b8d7c443fc1403d8f0eba942206e34c2af2ab7d7e3d"
  },
  {
-  "function": "func_800C55F8",
-  "text": "Best under the function's own profile: revision b34858f7d528fab03086, score 305 (93.6%), down from 790. C: src pointer (arg0+0xE) declared first, buffer sp10 second, count third, separate char c for the 0x0A-byte case. Remaining diff: target's save order and register map (buffer in $s1, src in $s0, count in $s2, with move $s2,$zero), and the arg0 copy into $s3 (move $s3,$a0 after sw). Four compiles since this change with no better score. Stopping for session budget. Next step: try declaring the buffer pointer before the src pointer (the earlier -O1 declaration order put the buffer on $s0), or move the count init before the src init.",
-  "by": "claude-haiku-62",
-  "created_at": 1797184302.123393,
-  "score_before": 790,
-  "score_after": 305,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:79eadaa6f2d56bf1158fd98ebc5f7f9c357775f31db61409e5a7912e117f7023"
- },
- {
   "function": "rasterBarDraw",
   "text": "Session 63 (claude-haiku-63): no improvement over saved best 30. -O1 draft scores 655 (worse, confirms -O2). Variant with u32 loop counter scores 130 (worse). Variant with px as u32 and for-loop was not run separately. Variant splitting px into two ORs (hi|arg1 first, then arg2 term) keeps score 30, same residual diff: target has `andi $v0,$v1,0xffff` (counter/px in v1/a0 swapped relative to mine). Next step: try an expression with the arg2 term computed into a temporary before hi|arg1 (reverse the OR operand order) with local repairs on register staging; the remaining diff is purely register allocation.",
   "by": "claude-haiku-63",
@@ -3750,15 +3741,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:878653eb57ff64197c783ed74d0af68f400285b0f2d45046f8f121a90f6be1e4"
  },
  {
-  "function": "func_800C55F8",
-  "text": "Stalled at saved best 300 (revision 1f7b11b626ff8bb55050). Three more shapes this session all worse: -O1 draft 1025, base=arg0 local + while 1005, for(;;) form with post-loop reassignment 1470. try_local_repairs on best: no gain (310, 765 worse). Target keeps arg0 in $s3 (move $s3,$a0 before arg1 copy to $s4) and recomputes src as addiu $s0,$s3,0xe after the buffer pointer setup; my forms always start with the loop, so the register map never matches. Next step: write the function with arg0 reassigned into a fresh local first thing, e.g. s8 *p = arg0 at top, with buffer pointer declared before the src pointer.",
-  "by": "claude-haiku-63",
-  "created_at": 1797193142.691819,
-  "score_before": 305,
-  "score_after": 305,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:79eadaa6f2d56bf1158fd98ebc5f7f9c357775f31db61409e5a7912e117f7023"
- },
- {
   "function": "checkStackSlot",
   "text": "Best stays 427 (saved, same source as the original candidate). Remaining diff: target keeps a copy of the loop counter in $s3 (`move $s3,$s1` before the loop compare, bne $v1,$s3) and the D_800008C0 address in $s4 (lui $s4 hoisted before the loop); frame is 0x24 with sw $s4/$s3/$s2 at 0x20/0x1c/0x18. Ours uses $s3 for the address and compares against $s1. Tried this session: hoisting `msg = D_800008C0` to the top (896, worse; it put the address in $s3 and moved the sll/addu order). Earlier sessions: copy-of-counter and local repairs (best 427). Next step: keep the address in a local declared but used only inside the mismatch branch, and copy the counter into a local `s32 n = var_s1;` used for the bne, to force $s3 = counter and $s4 = address.",
   "by": "claude-haiku-62",
@@ -5065,15 +5047,6 @@
   "score_after": 335
  },
  {
-  "function": "func_800C55F8",
-  "text": "Saved best 300 (93.7%) is the loop form with sp10[0x18], var_s0 = arg0+0xE, var_s1 = sp10, var_s2 counter, goto loop_1. Diff is register assignment only: the target keeps the pointer in s0, buffer in s1 (addiu s1,sp,0x10), counter in s2 (move s2,zero), and the pointer used with arg0 on s3. Tried this session: declaration reorder (300, same); while-loop with break (975); buffer/pointer init moved before the counter (725, the s3 move moves). None beat 300. Next step: keep the saved 300 and try a plain `u8 *buf = sp10` with the loop unchanged, or compile_patch on the sp10 initialiser only, to move the buffer register to s1.",
-  "by": "claude-haiku-62",
-  "created_at": 1797197231.484191,
-  "score_before": 305,
-  "score_after": 300,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:79eadaa6f2d56bf1158fd98ebc5f7f9c357775f31db61409e5a7912e117f7023"
- },
- {
   "function": "sceneCheckSlotEventBlend",
   "text": "Best 190 (92.4%, rev 987be1983f6b1e36dee9): saved best with `u16 flags = D_800E5450` read once and `D_800E5450 = flags | 9`. Remaining diff: first `bnez` to the epilogue encodes 0x10 vs ours 0x0f (target body one instruction longer between that branch and the epilogue); D_800E53A0 lui/addiu ordering differs. Tried: `if (flags & 8) return;` early-return form (190, same diff); `*(s32*)(D_800E53A0 + idx*4 + 0x28)` form at -O1 (635); local repairs (signedness, temp hoists, address temps) gave 190 or worse. Next step: try the epilogue-side store as `D_800E5450 |= 9` after the call, or give the cached flags a second read to make the extra instruction.",
   "by": "claude-haiku-63",
@@ -6117,15 +6090,6 @@
   "score_before": 335,
   "score_after": 335,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0736616f0e6e50e5878ffc01b4b5f3eff3891d2e2e2e2ce8362a1bbee8484579"
- },
- {
-  "function": "func_800C55F8",
-  "text": "claude-haiku-63 (session 3): stalled, saved best 300 unchanged. Tried: try_compiler at -O1 with the saved 300 source \u2192 1025 (worse, confirms -O2). Tried: arg0 copied to local `u8 *base` first, buffer ptr and `var_s0 = base+0xE` after \u2192 715 (worse). Target saves s3 (arg0) before s4 (arg1) and does `move $s3,$a0` then `move $s4,$a1` first; ours saves s4 first. Next step: keep the saved-300 source and try `s32 *`-free reorder where arg0 is moved to a local before the arg1 copy (declaration order of the locals matters for s3/s4 allocation), using try_local_repairs on revision 1f7b11b626ff8bb55050.",
-  "by": "claude-haiku-63",
-  "created_at": 1797203920.308067,
-  "score_before": 300,
-  "score_after": 300,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:79eadaa6f2d56bf1158fd98ebc5f7f9c357775f31db61409e5a7912e117f7023"
  },
  {
   "function": "optionsRefreshLabels",
@@ -8279,15 +8243,6 @@
   "score_before": 200,
   "score_after": 200,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:8e32bf7dd26191abefa276e06b24bb5ba600cdb05669b70b9a11a1c737148191"
- },
- {
-  "function": "func_800C55F8",
-  "text": "(claude-haiku-62) Not matched. Best: revision d47923dfe3604fdb17e4, score 300 (93.7%). Its source is the saved-best m2c shape with `return 0` (the target returns 0, not the count), `sprintf(arg1, D_800B8A6C, sp10)` (the format is a global string, not a literal), `arg0[0xA]` read as u8, and `var_s0 = arg0 + 0xE`. Remaining: target's loop pointer is s0 and output pointer s1, with the count in s2 and `move $a0,$v0` copying the char. Ours puts out in s0, count in s1, and in in s2, and has no `move $a0,$v0`. Declaring the count first (variant) scored 715, worse; the other variant with the same ordering scored 1355. Next step: start from revision d47923dfe3604fdb17e4 and try a temp `s32 c = temp_v0;` for the call argument, to get the `move` and shift the register allocation.",
-  "by": "claude-haiku-62",
-  "created_at": 1797268910.845392,
-  "score_before": 225,
-  "score_after": 225,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:79eadaa6f2d56bf1158fd98ebc5f7f9c357775f31db61409e5a7912e117f7023"
  },
  {
   "function": "pfsPostRequest",
@@ -11102,15 +11057,6 @@
   "score_after": 915
  },
  {
-  "function": "func_800C55F8",
-  "text": "claude-haiku-62: not matched. Tried at -O1 (try_compiler): if/for-break loop 1715; do-while with pre-read 1670; for-loop with c0 and break-after-count variant via compile_and_diff 1105 (best -O1 result, still worse than saved -O2 best 225). Target loop shape: lbu, beqz to exit, move a0,v0, addiu s0, jal, addiu s2 (count), sb, slti s2,0x10, bnez back to loop head; s1 increments in bnez delay slot. Target keeps s0=char ptr, s1=output ptr, s2=count, s3=arg0 (saved before s4=arg1). Next step: restore saved -O2 best (225/300) via get_candidate(base=\"saved_best\") and change only the prologue save order (`move $s3,$a0` before `move $s4,$a1`), leaving the loop as is.",
-  "by": "claude-haiku-62",
-  "created_at": 1797287492.483026,
-  "score_before": 225,
-  "score_after": 225,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:79eadaa6f2d56bf1158fd98ebc5f7f9c357775f31db61409e5a7912e117f7023"
- },
- {
   "function": "func_800CBD78",
   "text": "Stopping at 3 non-improving compiles: this session's two variants (branchless-clamp 1000, if/else store 1405) both failed to keep the real branch the target uses (bgez over move $v1,$zero). Saved best 440 remains the start point. Next step: try a scaffold that forces the clamp to a branch while keeping the first store of a before the lb of D_80176316 (the do-while store scaffold from the saved best), and check whether the v-clamp type should be s16.",
   "by": "claude-haiku-62",
@@ -11536,15 +11482,6 @@
   "created_at": 1797289593.805402,
   "score_before": 1040,
   "score_after": 1040
- },
- {
-  "function": "func_800C55F8",
-  "text": "claude-haiku-62: not matched. Two variants tried this session, both worse than saved 225: (a) for(;;) loop with break-on-zero before s0++ and break at s2>=0x10: 1060; (b) while (*s0 != 0) with s0++ and s0[-1] load, break at s2>=0x10: 1120. Both compile only with `extern s8 D_800B8A6C[];` at file scope. Both get the pointer/counter registers swapped (s1 used as the string pointer, s2 as the count) and the early `slti` placed too early. Target returns 0 and the sprintf output pointer is arg1 (`move $s4,$a1`). Next step: start from the saved -O2 best (225), keep its loop, and only change the tail (arg0[0xA] branch) to match the `lbu $v0,0xA($s3)` / `sb $zero,0x1($s1)` shape. Also try the -O1 profile hint from the handoff.",
-  "by": "claude-haiku-62",
-  "created_at": 1797289693.381953,
-  "score_before": 225,
-  "score_after": 225,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:79eadaa6f2d56bf1158fd98ebc5f7f9c357775f31db61409e5a7912e117f7023"
  },
  {
   "function": "func_800C9F64",
@@ -12326,15 +12263,6 @@
   "created_at": 1797295024.334029,
   "score_before": 1040,
   "score_after": 1040
- },
- {
-  "function": "func_800C55F8",
-  "text": "claude-haiku-62: not matched. Four compiles this claim, none better than saved 225. Tried: -O1 do-while/for-break (1850); -O2 do-while with buffer/source roles swapped (1035, same as with roles unswapped); -O2 with arg0 copied to a local base pointer (1290, worse: adds a move $s3,$a0 the target has but in the wrong place). Target prologue saves s3=arg0 and s4=arg1 before the loop, s1=sp+0x10 buffer, s0=arg0+0xE source, s2 count. Next step: from the saved 225 draft, make the local copy of arg0 the first statement and keep the source pointer declared before the buffer, so the allocator matches s0/s1.",
-  "by": "claude-haiku-62",
-  "created_at": 1797295106.284555,
-  "score_before": 225,
-  "score_after": 225,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:79eadaa6f2d56bf1158fd98ebc5f7f9c357775f31db61409e5a7912e117f7023"
  },
  {
   "function": "func_800C9F64",
@@ -16733,15 +16661,6 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:cd2f2418642e38ebb58c2e6178175ea15cb3d6a3602e5fbc73dac7e074fe34d9"
  },
  {
-  "function": "func_800C55F8",
-  "text": "Claude Haiku session: target returns constant 0 (`addu v0,zero,zero` after sprintf), not the loop count, so `return 0`. Loop shape is the bottom-test form: store textCodeToAscii(c) to buf, then s1++ in the delay slot of `slti s2,16; bnez`. Four compiles tried, all worse than saved 225: 1060 (do-while with break), 1460 (for(;;) with s2 and buffer as s0), 1460 (renamed src/dst). Remaining difference is register allocation: target has s0 = buffer (sp+0x10), s1 = string ptr (arg0+0xE), s2 = count, s3 = arg0 copy, s4 = arg1 copy, and the compiler keeps the buffer in s1 and the source in s0. Next step: start from saved 225 and only change how the string pointer and buffer are declared (try a `char *buf` declared before `u8 *src`, or hoisting arg0 into a local `u8 *base`), leaving the loop as is.",
-  "by": "claude-haiku-62",
-  "created_at": 1797808260.354843,
-  "score_before": 225,
-  "score_after": 225,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:79eadaa6f2d56bf1158fd98ebc5f7f9c357775f31db61409e5a7912e117f7023"
- },
- {
   "function": "func_800C9F64",
   "text": "Claude Haiku session: near-match, score 25 (99.4%), register-only diffs. Saved best is the m2c draft with M2C_FIELD accesses; reloading arg0 for every field and the 0x34 stride matches. Remaining 5 rows: target computes e = list + i*0x34 as `addu $v1,$a1,$v0` (stride in a1, list in v0), then `lhu $v0,0($v1)`, `andi $v0,$v0,1`, and the flags test reuses v0; mine emits `addu $v0,$v0,$a1` and puts flags in v1. Tried: Entry* pointer, u8* base with i*0x34 (both 25), flags hoisted into a local (25). Struct-only rewrite with list[i] per access scores 1970 (wrong: compiler constant-hoists the 0x64/0xFF/0x5A/0xC8/0x80 values differently). Next step: try_local_repairs on the 07d18 revision with the scratch_role_reuse family was declined; try swapping the operand order by writing `(u8 *)arg0->list + i * 0x34` as `i * 0x34 + (u8 *)arg0->list`, or introducing a temp for the flags-test base only.",
   "by": "claude-haiku-62",
@@ -17382,5 +17301,86 @@
   "score_before": 165,
   "score_after": 165,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:2e2f869dfcf4fddd79c442fe8a7297c07ad87c39897aaeb7d1538ad5ca90db11"
+ },
+ {
+  "function": "func_800C55F8",
+  "text": "Best under the function's own profile: revision b34858f7d528fab03086, score 305 (93.6%), down from 790. C: src pointer (arg0+0xE) declared first, buffer sp10 second, count third, separate char c for the 0x0A-byte case. Remaining diff: target's save order and register map (buffer in $s1, src in $s0, count in $s2, with move $s2,$zero), and the arg0 copy into $s3 (move $s3,$a0 after sw). Four compiles since this change with no better score. Stopping for session budget. Next step: try declaring the buffer pointer before the src pointer (the earlier -O1 declaration order put the buffer on $s0), or move the count init before the src init.",
+  "by": "claude-haiku-62",
+  "created_at": 1797184302.123393,
+  "score_before": 790,
+  "score_after": 305,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:79eadaa6f2d56bf1158fd98ebc5f7f9c357775f31db61409e5a7912e117f7023"
+ },
+ {
+  "function": "func_800C55F8",
+  "text": "Stalled at saved best 300 (revision 1f7b11b626ff8bb55050). Three more shapes this session all worse: -O1 draft 1025, base=arg0 local + while 1005, for(;;) form with post-loop reassignment 1470. try_local_repairs on best: no gain (310, 765 worse). Target keeps arg0 in $s3 (move $s3,$a0 before arg1 copy to $s4) and recomputes src as addiu $s0,$s3,0xe after the buffer pointer setup; my forms always start with the loop, so the register map never matches. Next step: write the function with arg0 reassigned into a fresh local first thing, e.g. s8 *p = arg0 at top, with buffer pointer declared before the src pointer.",
+  "by": "claude-haiku-63",
+  "created_at": 1797193142.691819,
+  "score_before": 305,
+  "score_after": 305,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:79eadaa6f2d56bf1158fd98ebc5f7f9c357775f31db61409e5a7912e117f7023"
+ },
+ {
+  "function": "func_800C55F8",
+  "text": "Saved best 300 (93.7%) is the loop form with sp10[0x18], var_s0 = arg0+0xE, var_s1 = sp10, var_s2 counter, goto loop_1. Diff is register assignment only: the target keeps the pointer in s0, buffer in s1 (addiu s1,sp,0x10), counter in s2 (move s2,zero), and the pointer used with arg0 on s3. Tried this session: declaration reorder (300, same); while-loop with break (975); buffer/pointer init moved before the counter (725, the s3 move moves). None beat 300. Next step: keep the saved 300 and try a plain `u8 *buf = sp10` with the loop unchanged, or compile_patch on the sp10 initialiser only, to move the buffer register to s1.",
+  "by": "claude-haiku-62",
+  "created_at": 1797197231.484191,
+  "score_before": 305,
+  "score_after": 300,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:79eadaa6f2d56bf1158fd98ebc5f7f9c357775f31db61409e5a7912e117f7023"
+ },
+ {
+  "function": "func_800C55F8",
+  "text": "claude-haiku-63 (session 3): stalled, saved best 300 unchanged. Tried: try_compiler at -O1 with the saved 300 source \u2192 1025 (worse, confirms -O2). Tried: arg0 copied to local `u8 *base` first, buffer ptr and `var_s0 = base+0xE` after \u2192 715 (worse). Target saves s3 (arg0) before s4 (arg1) and does `move $s3,$a0` then `move $s4,$a1` first; ours saves s4 first. Next step: keep the saved-300 source and try `s32 *`-free reorder where arg0 is moved to a local before the arg1 copy (declaration order of the locals matters for s3/s4 allocation), using try_local_repairs on revision 1f7b11b626ff8bb55050.",
+  "by": "claude-haiku-63",
+  "created_at": 1797203920.308067,
+  "score_before": 300,
+  "score_after": 300,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:79eadaa6f2d56bf1158fd98ebc5f7f9c357775f31db61409e5a7912e117f7023"
+ },
+ {
+  "function": "func_800C55F8",
+  "text": "(claude-haiku-62) Not matched. Best: revision d47923dfe3604fdb17e4, score 300 (93.7%). Its source is the saved-best m2c shape with `return 0` (the target returns 0, not the count), `sprintf(arg1, D_800B8A6C, sp10)` (the format is a global string, not a literal), `arg0[0xA]` read as u8, and `var_s0 = arg0 + 0xE`. Remaining: target's loop pointer is s0 and output pointer s1, with the count in s2 and `move $a0,$v0` copying the char. Ours puts out in s0, count in s1, and in in s2, and has no `move $a0,$v0`. Declaring the count first (variant) scored 715, worse; the other variant with the same ordering scored 1355. Next step: start from revision d47923dfe3604fdb17e4 and try a temp `s32 c = temp_v0;` for the call argument, to get the `move` and shift the register allocation.",
+  "by": "claude-haiku-62",
+  "created_at": 1797268910.845392,
+  "score_before": 225,
+  "score_after": 225,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:79eadaa6f2d56bf1158fd98ebc5f7f9c357775f31db61409e5a7912e117f7023"
+ },
+ {
+  "function": "func_800C55F8",
+  "text": "claude-haiku-62: not matched. Tried at -O1 (try_compiler): if/for-break loop 1715; do-while with pre-read 1670; for-loop with c0 and break-after-count variant via compile_and_diff 1105 (best -O1 result, still worse than saved -O2 best 225). Target loop shape: lbu, beqz to exit, move a0,v0, addiu s0, jal, addiu s2 (count), sb, slti s2,0x10, bnez back to loop head; s1 increments in bnez delay slot. Target keeps s0=char ptr, s1=output ptr, s2=count, s3=arg0 (saved before s4=arg1). Next step: restore saved -O2 best (225/300) via get_candidate(base=\"saved_best\") and change only the prologue save order (`move $s3,$a0` before `move $s4,$a1`), leaving the loop as is.",
+  "by": "claude-haiku-62",
+  "created_at": 1797287492.483026,
+  "score_before": 225,
+  "score_after": 225,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:79eadaa6f2d56bf1158fd98ebc5f7f9c357775f31db61409e5a7912e117f7023"
+ },
+ {
+  "function": "func_800C55F8",
+  "text": "claude-haiku-62: not matched. Two variants tried this session, both worse than saved 225: (a) for(;;) loop with break-on-zero before s0++ and break at s2>=0x10: 1060; (b) while (*s0 != 0) with s0++ and s0[-1] load, break at s2>=0x10: 1120. Both compile only with `extern s8 D_800B8A6C[];` at file scope. Both get the pointer/counter registers swapped (s1 used as the string pointer, s2 as the count) and the early `slti` placed too early. Target returns 0 and the sprintf output pointer is arg1 (`move $s4,$a1`). Next step: start from the saved -O2 best (225), keep its loop, and only change the tail (arg0[0xA] branch) to match the `lbu $v0,0xA($s3)` / `sb $zero,0x1($s1)` shape. Also try the -O1 profile hint from the handoff.",
+  "by": "claude-haiku-62",
+  "created_at": 1797289693.381953,
+  "score_before": 225,
+  "score_after": 225,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:79eadaa6f2d56bf1158fd98ebc5f7f9c357775f31db61409e5a7912e117f7023"
+ },
+ {
+  "function": "func_800C55F8",
+  "text": "claude-haiku-62: not matched. Four compiles this claim, none better than saved 225. Tried: -O1 do-while/for-break (1850); -O2 do-while with buffer/source roles swapped (1035, same as with roles unswapped); -O2 with arg0 copied to a local base pointer (1290, worse: adds a move $s3,$a0 the target has but in the wrong place). Target prologue saves s3=arg0 and s4=arg1 before the loop, s1=sp+0x10 buffer, s0=arg0+0xE source, s2 count. Next step: from the saved 225 draft, make the local copy of arg0 the first statement and keep the source pointer declared before the buffer, so the allocator matches s0/s1.",
+  "by": "claude-haiku-62",
+  "created_at": 1797295106.284555,
+  "score_before": 225,
+  "score_after": 225,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:79eadaa6f2d56bf1158fd98ebc5f7f9c357775f31db61409e5a7912e117f7023"
+ },
+ {
+  "function": "func_800C55F8",
+  "text": "Claude Haiku session: target returns constant 0 (`addu v0,zero,zero` after sprintf), not the loop count, so `return 0`. Loop shape is the bottom-test form: store textCodeToAscii(c) to buf, then s1++ in the delay slot of `slti s2,16; bnez`. Four compiles tried, all worse than saved 225: 1060 (do-while with break), 1460 (for(;;) with s2 and buffer as s0), 1460 (renamed src/dst). Remaining difference is register allocation: target has s0 = buffer (sp+0x10), s1 = string ptr (arg0+0xE), s2 = count, s3 = arg0 copy, s4 = arg1 copy, and the compiler keeps the buffer in s1 and the source in s0. Next step: start from saved 225 and only change how the string pointer and buffer are declared (try a `char *buf` declared before `u8 *src`, or hoisting arg0 into a local `u8 *base`), leaving the loop as is.",
+  "by": "claude-haiku-62",
+  "created_at": 1797808260.354843,
+  "score_before": 225,
+  "score_after": 225,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:79eadaa6f2d56bf1158fd98ebc5f7f9c357775f31db61409e5a7912e117f7023"
  }
 ]
