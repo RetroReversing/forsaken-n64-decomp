@@ -1,0 +1,51 @@
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
+typedef struct { u32 w0; u32 w1; } Gfx_;
+extern Gfx_ *D_8004011C;
+extern u16 gSceneStateFlags;
+extern s16 gFadeAlpha;
+extern u32 *D_800E54C0[][2];
+void guScaleF(void *, f32, f32, f32);
+void guTranslateF(void *, f32, f32, f32);
+s32 matrixPoolAlloc(void);
+void guMtxCatF(void *, void *, void *);
+void guMtxF2L(void *, s32);
+
+void func_800C5B4C(void *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4, s16 arg5, f32 arg6) {
+    f32 sp10[4][4];
+    f32 sp50[4][4];
+    f32 scale;
+    s32 mtx;
+    f32 f;
+
+    mtx = matrixPoolAlloc();
+    scale = arg6 * 0.75f;
+    if (gSceneStateFlags & 8) {
+        f = gFadeAlpha;
+        f *= 0.023529414f;
+        arg5 = f;
+    }
+    if (arg5 != 6) {
+        if (arg5 != 0) {
+            if (arg5 >= 7) {
+                arg5 = arg5 - 5;
+            } else {
+                arg5 = 5 - arg5;
+            }
+            f = scale * (arg5 * 0.2f);
+        } else {
+            f = scale;
+        }
+        guTranslateF(sp10, arg1, arg2, arg3);
+        if (arg0 != NULL) {
+            guMtxCatF(arg0, sp10, sp10);
+        }
+        guScaleF(sp50, f, f, f);
+        guMtxCatF(sp50, sp10, sp10);
+        guMtxF2L(sp10, mtx);
+        { Gfx_ *g = D_8004011C++; g->w0 = 0x01040040; g->w1 = mtx; }
+        { Gfx_ *g = D_8004011C++; g->w0 = 0x06000000; g->w1 = *D_800E54C0[arg4][0]; }
+        { Gfx_ *g = D_8004011C++; g->w0 = 0xBD000000; g->w1 = 0; }
+    }
+}
+
