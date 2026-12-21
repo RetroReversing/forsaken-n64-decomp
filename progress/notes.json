@@ -2464,14 +2464,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:09945415a0833bcd9529714ee3b12b39b9021ff3e05f335910b909dcbfa9c71a"
  },
  {
-  "function": "func_80009AD8",
-  "text": "Not solved. Candidate still fails to compile after removing `0 = -1`: remaining errors are the `memcpy` prototype (conflicts with the built-in; drop the local declaration) and an invalid lvalue at the `sp12C`/`var_s3` line near the end (`var_s3 = (u8) *temp_v0 + 1` pattern). The control flow is goto-heavy m2c output over a tagged-chunk reader (tags 0x524E4301, 0x524E5801/5802, 0x524E4302, 0x52415721, 0x46494C4C, 0x454E4421). Next step: rewrite as a loop with a switch on the tag, fix the memcpy prototype, then compile and diff.",
-  "by": "claude-haiku-63",
-  "created_at": 1797188299.498354,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "func_800078BC",
   "text": "Best saved 6841 (revision b0b660f7a7819f2e8fd0, the rewrite I tried this session; earlier saved 6935 from c49bd054b9e4). Not matched. Machine draft (m2c) does not compile on its own: M2C_FIELD/extern junk and implicit sqrtf. My cleaned rewrite (do-while loop, typed u16/s32 field access) links only after sqrtf resolves: the linker reports `sqrtf` is not a known symbol, so the call target address must be named first (use the relocation evidence, then rename_symbol) before judging score. Remaining structural diffs: target frame is 0x40 bytes (mine 0x48), target spills s6 at 0x30(sp) and saves s5/s6/s7 differently; target loads D_800233F8 via `lui $v1` before the lhu of D_800233B2. Next step: resolve the sqrtf address (or name it), then reduce the frame by removing the extra temp (temp_fv1 / var_v0_2) and re-compile.",
   "by": "claude-haiku-62",
@@ -3724,15 +3716,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:86d777197ba2f2f7f426bed4373a1f0fce092ca7a3239993f3a75d7dcfbb71a9"
  },
  {
-  "function": "func_80009AD8",
-  "text": "Still unsolved; best 7220 (revision cfa6bbc4593f66b487cf). Since the first release, I compiled the declaration-order swap (var_s3 before var_s2): unchanged at 7220. Earlier notes stand: the target's dispatch is a binary tree, and nested-if versions shift the frame (0x160/0x150). Next step: use the nested tree with sp18 as s8[8] and a temp_s1 declared after var_s0_2, or accept 7220 and leave it for a register-allocation pass.",
-  "by": "claude-haiku-62",
-  "created_at": 1797194343.594821,
-  "score_before": 7220,
-  "score_after": 7220,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:8d449fa967405f13fde8f35268c384598d969e13a14903f881e246019aed4a49"
- },
- {
   "function": "controllerPakMenuInit",
   "text": "Probe result (claude-haiku-63): try_compiler sn-n64-272-0004 -O1 with the saved candidate scores 2570 (worse than saved 1545). Own-profile recompile (-O2) of the saved candidate gives 1545, unchanged. Target loads each string from its own .rdata symbol (D_800C4390, D_800C3918, D_800C38E8, D_800C3900, D_800C38D0, D_800C38B4) and stores them to D_800E4728 / D_800E4650 fields; a single concatenated literal yields one ?.rdata address and reorders the stores. Linker reports the candidate's .rdata+0x0 has no ROM address. Not closer without the individual string literals split per symbol. Next step: split the strings into separate literals at the offsets the target's lui/addiu pairs reference (D_800C4390 first in the D_800E4728.m14 block, then D_800C3918, D_800C38E8, D_800C3900, D_800C38D0, D_800C38B4), then compile at -O2 (the function's own profile) before trying -O1 again.",
   "by": "claude-haiku-63",
@@ -4946,14 +4929,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:09945415a0833bcd9529714ee3b12b39b9021ff3e05f335910b909dcbfa9c71a"
  },
  {
-  "function": "func_80009AD8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best saved score 7220 at revision cfa6bbc4593f66b487cf, but that candidate does not compile in this session: the local `memcpy` prototype conflicts with the built-in (drop it), and two `invalid lvalue` errors at the `var_s3 = (u8) *temp_v0 + 1` lines inside the 0x52415721 arm (m2c output; the real loop probably accumulates into a different variable). Also `syntax error before '.'` near the `*(s32 *) 0 = -1` error path is suspect. Tagged-chunk reader: tags 0x524E4301/0x524E5801/0x524E5802/0x524E4302/0x46494C4C/0x52415721/0x454E4421 dispatched through a tree. Not attempted further this session (low effort budget).\nNext step: first get a compiling version (remove the memcpy prototype, fix the 0x52415721 arm's lvalue by using a separate u8 temp), then compare the frame size (0x160/0x150 shift noted earlier) before reworking the dispatch tree.",
-  "by": "claude-haiku-62",
-  "created_at": 1797198363.89574,
-  "score_before": 7220,
-  "score_after": 7220
- },
- {
   "function": "func_800078BC",
   "text": "Not matched. Under the plain profile the sqrt call fails to link (`sqrtf` is not a known symbol), so the saved score 6631 is not a real match. The target uses `sqrt.s` after `cvt.s.w`, which needs -ffast-math (sn-n64-272-0004 -O2 -G0 -mips3 -mgas -meb -mhard-float -ffast-math). Best under that profile: 5916 with `extern s16 D_800233B2;` and `*(s32 *)(s32)D_800233B2 = -1;` in the first if. Tried and worse: u16 with (s16) cast (6091), hoisted s16 temp with store through it (6462). Remaining diffs: target frame 0x40 (ours 0x48), target loads D_800233F8 after the lhu and keeps the sign-extended D_800233B2 in $a0 for the store, `move $t0,$a1` before the loop.\nNext step: under -ffast-math, move the D_800233F8 load and mul.s after the first if and keep the s16 store; check the frame size next.",
   "by": "claude-haiku-63",
@@ -5779,15 +5754,6 @@
   "score_before": 6631,
   "score_after": 6631,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:030daf2c5dcfb8567c6149f58691353c27e1478b4958f582cf285b646b26cbf8"
- },
- {
-  "function": "func_80009AD8",
-  "text": "Not matched. Compiling version now exists (rev 865748610a775b62f479, score 7940): the memcpy call is removed (its result is discarded, so the copy call is missing from the diff), the 0x52415721 lvalue is fixed with a u8 temp, and the body is otherwise the saved-best structure. Saved best 7220 (rev cfa6bbc4593f66b487cf) doesn't compile. Remaining diffs: the prologue saves (target spills s3 at 0x13c, uses s3 for arg1 copy; candidate spills s4) and the 0x454E4421 constant is loaded early in the target. The target also has the `sw $fp,0x150` order before the 0x128 spill. Next step: restore the memcpy-equivalent call with the real copy routine (look for the callee at the 0x46494C4C/0x524E5801 arm in the ROM), then fix the save order by declaring var_s3 before temp_s0.",
-  "by": "claude-haiku-62",
-  "created_at": 1797204993.069132,
-  "score_before": 7220,
-  "score_after": 7220,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:8d449fa967405f13fde8f35268c384598d969e13a14903f881e246019aed4a49"
  },
  {
   "function": "pfsRequest",
@@ -7946,15 +7912,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:11df67cc96f688b29eb3a40851ffbac599833b745ddb5975b316f536b0a31f21"
  },
  {
-  "function": "func_80009AD8",
-  "text": "Best now 1951 (rev 9e877e9de93203073733), down from 5355 saved under 0004. Key change: rewriting the if/else-if chain on var_s5 as a switch matches the target's binary-tree dispatch (sltu/beq trees); the 0006 profile is 4955 with the if chain. Remaining diff: stack/temp layout around sp128 (target stores 0x524E4301 to 0x128($sp) and compares var_s5 against it before the tree; the switch version uses constants so sp128 is dead) and the addiu t0,sp,0x18 placement. Local repairs (temporary_hoist, declaration order, sp128 as temp, constant local) gave no improvement; the case-group move was 4831 (worse). Next step: keep the switch, and reintroduce sp128 as the compared value in the first case (e.g. if (var_s5 == sp128) before the switch) to recover the store at 0x128 before the addiu t0,sp,0x18.",
-  "by": "claude-haiku-63",
-  "created_at": 1797270652.044282,
-  "score_before": 7220,
-  "score_after": 1951,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:8d449fa967405f13fde8f35268c384598d969e13a14903f881e246019aed4a49"
- },
- {
   "function": "func_80007494",
   "text": "claude-haiku-62: not matched. Compiled the restructured version (no `D_80023400 = 0` at top, shared tail clears it, no `return` in case 0): 6025, worse than the saved 5785. The linker also reports jtbl_80000868 differs from the ROM (case targets are 4 bytes off, so the case bodies are laid out differently), which blocks an exact match until the case-body lengths match. Remaining diff: the target reloads D_8007B9A0.state into $v1 at the top, and the struct pointer base is $v1 in the target and $v0 in mine. Struct layout confirmed: state +0, vol +4, step +8 (u16), idx +0xC, req +0x10. Next step: keep the case 2/3 volume math in the original form (`(s16)step + vol` through a local) and check the case 0 block's order against the ROM with get_assembly(focus=\"mismatch\") before touching the jump table.",
   "by": "claude-haiku-62",
@@ -8551,15 +8508,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:09945415a0833bcd9529714ee3b12b39b9021ff3e05f335910b909dcbfa9c71a"
  },
  {
-  "function": "func_80009AD8",
-  "text": "Best 1690 at rev dc6aa6da7c2c79fe55be (sp12C removed, tail loop uses &sp18[var_s0]; was 1951). Tried volatile sp128 (2319, frame 0x160 vs target 0x158): rejected and reverted. Remaining diff: target loads 0x128($sp) after the func_8000A0E4 call, and its tail uses `beqz $v0` / `move` differently from ours (`move $a1,$s0`). Frame size matches at best. Local repair families are exhausted for dc6aa. Next step: restructure the 0x52415721 case (compute the remainder `temp_s1 & 3` as a separate local and use it in the second loop) rather than touching sp128 or volatile.",
-  "by": "claude-haiku-63",
-  "created_at": 1797272547.310382,
-  "score_before": 1951,
-  "score_after": 1690,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:8d449fa967405f13fde8f35268c384598d969e13a14903f881e246019aed4a49"
- },
- {
   "function": "func_800078BC",
   "text": "claude-haiku-62 (session 4): not matched; releasing now. Reason: the target's sqrt is inline sqrt.s, which only appears under -ffast-math, and under that profile the best compile (4510, try_compiler sn-n64-272-0004 -ffast-math, first variant as saved C with f32 sqrtf prototype) still has a 0x40 vs 0x48 frame mismatch, s5/s6 role swap, and the D_800233F8 load order. A u16 D_800233B2 variant with the D_800233F8 load after the first if scored worse (5266). The plain profile cannot link sqrtf. Next step: under -ffast-math, drop the sdc1 $f20 spill by moving the mul.s temp (temp_fs0) to be used directly in the var_v1_3 expression, then compile the frame before touching the loop.",
   "by": "claude-haiku-62",
@@ -8997,14 +8945,6 @@
   "score_after": 200
  },
  {
-  "function": "func_80009AD8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-5-5: claimed at saved best 1690 (rev dc6aa6da7c2c79fe55be); did not compile again this round, releasing at effort limit. Open issues: the tail loop in the RAW-chunk case (0x52415721) is a placeholder, `var_s3 = (u8)*temp_v0; var_s3 += 1;` is not the original semantics, so it should be rewritten from the assembly before tuning registers. Also target loads 0x128($sp) after the func_8000A0E4 call, and the tail beqz/move differs. Next step: rewrite the 0x52415721 case body from the target assembly, then match the sp128 temp.",
-  "by": "claude-haiku-62",
-  "created_at": 1797273350.39812,
-  "score_before": 1690,
-  "score_after": 1690
- },
- {
   "function": "func_8000BF9C",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-5-5: released unworked at effort limit. Saved best 2950 under the function's own profile, 1780 under sn-n64-272-0006 (see prior notes). Residual: the var_s3 default/0x11 selection and the register set around D_80028A10 (target uses $s0 for the decremented count). Next step: compile under the 0006 profile with try_compiler and fix the var_s3 selection first.",
   "by": "claude-haiku-62",
@@ -9120,15 +9060,6 @@
   "created_at": 1797273589.166671,
   "score_before": 5890,
   "score_after": 5890
- },
- {
-  "function": "func_80009AD8",
-  "text": "claude-haiku-63 (this round): tried two tail rewrites. (a) do-while over sp18[var_s0-1] with bound temp_s1_2, sp128 kept: 2530. (b) saved-best structure with sp128 removed: 2379. Both worse than saved 1690. Both have frame 0x160 vs target 0x158. Target keeps constant 0x524E4301 in a stack slot at 0x128 (loaded for the first case compare) and has no 0x12c slot. Next step: find which local adds the extra 8 bytes of frame before touching the tail.",
-  "by": "claude-haiku-63",
-  "created_at": 1797273590.762653,
-  "score_before": 1690,
-  "score_after": 1690,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:8d449fa967405f13fde8f35268c384598d969e13a14903f881e246019aed4a49"
  },
  {
   "function": "func_800C8418",
@@ -9436,15 +9367,6 @@
   "created_at": 1797274189.944357,
   "score_before": 34430,
   "score_after": 34430
- },
- {
-  "function": "func_80009AD8",
-  "text": "claude-haiku-62: releasing at low effort budget, saved best stays 1690. Measured this round: (1) the RAW-chunk tail reading sp18 through a local `u8 *sp12C = sp18` pointer scored 2616 and grew the frame to 0x160 (target 0x158), so the extra pointer local is wrong. (2) Asm confirms the tail is `lbu s3,0(p); addiu s3,s3,1` over p = &sp18[var_s0] for var_s0 < temp_s1 - (var_v0*4), with 0x12c holding the sp18 address and 0x128 holding constant 0x524E4301, so the target has a 4-word local block at 0x120..0x12c plus sp18 at 0x18. Next step: keep saved best 1690 and try declaring sp128 as the 0x524E4301 constant (not a local) while removing the sp12C pointer, measuring frame size first (must be 0x158).",
-  "by": "claude-haiku-62",
-  "created_at": 1797274276.854399,
-  "score_before": 1690,
-  "score_after": 1690,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:8d449fa967405f13fde8f35268c384598d969e13a14903f881e246019aed4a49"
  },
  {
   "function": "func_800CE6AC",
@@ -10208,15 +10130,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:030daf2c5dcfb8567c6149f58691353c27e1478b4958f582cf285b646b26cbf8"
  },
  {
-  "function": "func_80009AD8",
-  "text": "claude-haiku-62 (session 5): not matched; releasing at this session's effort budget. Best measured under sn-n64-272-0006 -O2 (try_compiler): a clean rewrite (no fence hacks, no duplicate decls) scores 630 (96.3%). Under the own profile the same source scores 930 (saved best 810 stays). Remaining diff under 0006: the target reloads D_80089FCC after the size call (`lui t0; lw a1,D_80089FCC` right before `jal memcpy`), while mine loads it once early into s0 and reuses it for func_8000A1A0; the tail loop uses temp_s1 directly (target: srl/sll/subu on temp_s1, no temp_s1_2 variable), and the s0/s1/s4 register roles are swapped.\nNext step: under 0006, make memcpy's source a fresh read (separate it from the func_8000A1A0 argument), then drop temp_s1_2 so the tail bound is `temp_s1 - (var_v0*4)` computed inline.",
-  "by": "claude-haiku-62",
-  "created_at": 1797291291.417249,
-  "score_before": 930,
-  "score_after": 930,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:8d449fa967405f13fde8f35268c384598d969e13a14903f881e246019aed4a49"
- },
- {
   "function": "func_80007494",
   "text": "claude-haiku-62 (session 5): not matched; released. Clean switch rewrite (no __repair scaffolding, D_80023400=0 moved to the final if, plain breaks) scores 6770 under the function's own profile, worse than saved 5785. Jump table jtbl_80000868 differs: target case entries are 0x800074d4, 0x800076c8, 0x800075d4, 0x80007624, 0x800076a8, 0x80007568 while mine are 0x800074d0, 0x80007680, 0x800075a0, 0x800075f4, 0x80007660, 0x80007538, so case bodies are laid out differently (target case 0 is 4 bytes longer before its jump target). Target loads D_8007B9A0 via lui $v1 and keeps the struct pointer in $v1; mine uses $v0/$s0. Next step: start from the saved 0006 C (5620) and check whether the case-0 prologue (lui $s0 before jal) and the case-2 var_v0 select compile as a branch-free select.",
   "by": "claude-haiku-62",
@@ -10918,15 +10831,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:030daf2c5dcfb8567c6149f58691353c27e1478b4958f582cf285b646b26cbf8"
  },
  {
-  "function": "func_80009AD8",
-  "text": "claude-haiku-62 (session 6): not matched; releasing at this session's effort budget, not a dead end. The fence-free rewrite scores 1960 under the own profile, worse than the saved 810. The 630 result was under sn-n64-272-0006, and its source is not in this candidate. Next step: start from the saved 810/630 C, not this rewrite; the switch arms' `j` offset (+0x218 target vs +0x214 mine) means one extra instruction before the common tail, so check the tail in the 0006 profile first.",
-  "by": "claude-haiku-62",
-  "created_at": 1797297560.551164,
-  "score_before": 810,
-  "score_after": 810,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:8d449fa967405f13fde8f35268c384598d969e13a14903f881e246019aed4a49"
- },
- {
   "function": "func_80007494",
   "text": "claude-haiku-62 (session 6): not matched; released. Baseline candidate (revision b770b3535b5cf09e1df2) scores 6025 under the function's profile, the same as the saved best. Tried hoisting the D_80023400 flag read to the top of the function as a local u8: 8286, worse. It adds a `lbu` and a spill of $s2 before the switch that the target does not have. Remaining diffs: target reads D_8007B9A0 via `lui $v1` (candidate uses $v0/$s0 for the struct pointer and the 0x10 req load); target hoists `lui $s0, %hi(D_80023400)` before the case-0 jal; jtbl_80000868 entries are each one instruction off the target (target 0x800074d4/0x800076c8/0x800075d4/0x80007624/0x800076a8/0x80007568). Next step: keep the saved-best source, and try making the case-0 call's arguments come from the `s0` struct pointer so the flag address is materialised after the first jal rather than before. Not yet tested.",
   "by": "claude-haiku-62",
@@ -11046,15 +10950,6 @@
   "score_before": 4745,
   "score_after": 4745,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:030daf2c5dcfb8567c6149f58691353c27e1478b4958f582cf285b646b26cbf8"
- },
- {
-  "function": "func_80009AD8",
-  "text": "claude-haiku-62: not matched; saved best stays 810 (get_candidate base=saved_best). Compiled the clean memcpy rewrite under the own profile: 2219 (worse). Then removed the unused sp128 local (and its assignment): still 2219, frame stays 0x160 vs target 0x158, so the frame excess comes from elsewhere (sp20[256] / sp18 / saved registers). Next step: start from the saved 810 C, not this rewrite; try shrinking sp20 by 8 bytes or moving sp18 out of the frame to get the 0x158 frame before touching register order.",
-  "by": "claude-haiku-62",
-  "created_at": 1797298705.645379,
-  "score_before": 810,
-  "score_after": 810,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:8d449fa967405f13fde8f35268c384598d969e13a14903f881e246019aed4a49"
  },
  {
   "function": "func_80007494",
@@ -12153,15 +12048,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:1d101e69017fe31968d1752e01715f619198da3df74ab38c9098386ca5e2ea71"
  },
  {
-  "function": "func_80009AD8",
-  "text": "Profile probe: this saved C scores 630 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 810 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797740138.9683998,
-  "score_before": 810,
-  "score_after": 630,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:8d449fa967405f13fde8f35268c384598d969e13a14903f881e246019aed4a49"
- },
- {
   "function": "func_800078BC",
   "text": "Profile probe: this saved C scores 3670 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 4460 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -13042,14 +12928,6 @@
   "score_after": 380
  },
  {
-  "function": "func_80009AD8",
-  "text": "Profile probe: this saved C scores 5165 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (41 functions of this project were built with it), 6065 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797253601.34371,
-  "score_before": 6065,
-  "score_after": 5165
- },
- {
   "function": "func_80007494",
   "text": "Profile probe: this saved C scores 5620 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (41 functions of this project were built with it), 6695 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -13240,14 +13118,6 @@
   "created_at": 1797645665.15407,
   "score_before": 150,
   "score_after": 90
- },
- {
-  "function": "func_80009AD8",
-  "text": "Profile probe: this saved C scores 630 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (53 functions of this project were built with it), 810 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797645668.306829,
-  "score_before": 810,
-  "score_after": 630
  },
  {
   "function": "func_800C8BE0",
@@ -14042,15 +13912,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:1d101e69017fe31968d1752e01715f619198da3df74ab38c9098386ca5e2ea71"
  },
  {
-  "function": "func_80009AD8",
-  "text": "Profile probe: this saved C scores 630 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (59 functions of this project were built with it), 810 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797793625.648623,
-  "score_before": 810,
-  "score_after": 630,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:4d1fd25b01f818bba03a1bd37177d76040c3772ad9eb4bca3b502191cbc05ba0:8d449fa967405f13fde8f35268c384598d969e13a14903f881e246019aed4a49"
- },
- {
   "function": "func_800C8418",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 6519 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (59 functions of this project were built with it), 8929 under its own settings (the saved C: 3507); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -14516,14 +14377,6 @@
   "score_before": 4460,
   "score_after": 4460,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:030daf2c5dcfb8567c6149f58691353c27e1478b4958f582cf285b646b26cbf8"
- },
- {
-  "function": "func_80009AD8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62: not matched. Under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float, the cleaned source (no fence temporaries, memcpy as a plain call, the RAW-chunk tail written as arg1 = (u8)*temp_v0 with +1) scores 640 (96.2%), not better than the saved 630. Remaining diffs: register allocation for the romReadWord results (target keeps the size in $s1 via move $s1,$v0, then srl/beqz on $s1 and loop bound on $s4) and the order of the D_80089FCC load before the memcpy. Also the RAW tail loop semantics are still a placeholder, so the arg1 update is probably wrong. Next step: rewrite the 0x52415721 case from the assembly (the loop that stores byte values to arg1 with arg1 += 1) and keep the size in a single temp used for both the loop bound and the remainder.",
-  "by": "claude-haiku-62",
-  "created_at": 1797809238.753533,
-  "score_before": 810,
-  "score_after": 810
  },
  {
   "function": "func_80007494",
@@ -17390,5 +17243,152 @@
   "created_at": 1797808702.474637,
   "score_before": 1650,
   "score_after": 1650
+ },
+ {
+  "function": "func_80009AD8",
+  "text": "Not solved. Candidate still fails to compile after removing `0 = -1`: remaining errors are the `memcpy` prototype (conflicts with the built-in; drop the local declaration) and an invalid lvalue at the `sp12C`/`var_s3` line near the end (`var_s3 = (u8) *temp_v0 + 1` pattern). The control flow is goto-heavy m2c output over a tagged-chunk reader (tags 0x524E4301, 0x524E5801/5802, 0x524E4302, 0x52415721, 0x46494C4C, 0x454E4421). Next step: rewrite as a loop with a switch on the tag, fix the memcpy prototype, then compile and diff.",
+  "by": "claude-haiku-63",
+  "created_at": 1797188299.498354,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_80009AD8",
+  "text": "Still unsolved; best 7220 (revision cfa6bbc4593f66b487cf). Since the first release, I compiled the declaration-order swap (var_s3 before var_s2): unchanged at 7220. Earlier notes stand: the target's dispatch is a binary tree, and nested-if versions shift the frame (0x160/0x150). Next step: use the nested tree with sp18 as s8[8] and a temp_s1 declared after var_s0_2, or accept 7220 and leave it for a register-allocation pass.",
+  "by": "claude-haiku-62",
+  "created_at": 1797194343.594821,
+  "score_before": 7220,
+  "score_after": 7220,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:8d449fa967405f13fde8f35268c384598d969e13a14903f881e246019aed4a49"
+ },
+ {
+  "function": "func_80009AD8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best saved score 7220 at revision cfa6bbc4593f66b487cf, but that candidate does not compile in this session: the local `memcpy` prototype conflicts with the built-in (drop it), and two `invalid lvalue` errors at the `var_s3 = (u8) *temp_v0 + 1` lines inside the 0x52415721 arm (m2c output; the real loop probably accumulates into a different variable). Also `syntax error before '.'` near the `*(s32 *) 0 = -1` error path is suspect. Tagged-chunk reader: tags 0x524E4301/0x524E5801/0x524E5802/0x524E4302/0x46494C4C/0x52415721/0x454E4421 dispatched through a tree. Not attempted further this session (low effort budget).\nNext step: first get a compiling version (remove the memcpy prototype, fix the 0x52415721 arm's lvalue by using a separate u8 temp), then compare the frame size (0x160/0x150 shift noted earlier) before reworking the dispatch tree.",
+  "by": "claude-haiku-62",
+  "created_at": 1797198363.89574,
+  "score_before": 7220,
+  "score_after": 7220
+ },
+ {
+  "function": "func_80009AD8",
+  "text": "Not matched. Compiling version now exists (rev 865748610a775b62f479, score 7940): the memcpy call is removed (its result is discarded, so the copy call is missing from the diff), the 0x52415721 lvalue is fixed with a u8 temp, and the body is otherwise the saved-best structure. Saved best 7220 (rev cfa6bbc4593f66b487cf) doesn't compile. Remaining diffs: the prologue saves (target spills s3 at 0x13c, uses s3 for arg1 copy; candidate spills s4) and the 0x454E4421 constant is loaded early in the target. The target also has the `sw $fp,0x150` order before the 0x128 spill. Next step: restore the memcpy-equivalent call with the real copy routine (look for the callee at the 0x46494C4C/0x524E5801 arm in the ROM), then fix the save order by declaring var_s3 before temp_s0.",
+  "by": "claude-haiku-62",
+  "created_at": 1797204993.069132,
+  "score_before": 7220,
+  "score_after": 7220,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:8d449fa967405f13fde8f35268c384598d969e13a14903f881e246019aed4a49"
+ },
+ {
+  "function": "func_80009AD8",
+  "text": "Best now 1951 (rev 9e877e9de93203073733), down from 5355 saved under 0004. Key change: rewriting the if/else-if chain on var_s5 as a switch matches the target's binary-tree dispatch (sltu/beq trees); the 0006 profile is 4955 with the if chain. Remaining diff: stack/temp layout around sp128 (target stores 0x524E4301 to 0x128($sp) and compares var_s5 against it before the tree; the switch version uses constants so sp128 is dead) and the addiu t0,sp,0x18 placement. Local repairs (temporary_hoist, declaration order, sp128 as temp, constant local) gave no improvement; the case-group move was 4831 (worse). Next step: keep the switch, and reintroduce sp128 as the compared value in the first case (e.g. if (var_s5 == sp128) before the switch) to recover the store at 0x128 before the addiu t0,sp,0x18.",
+  "by": "claude-haiku-63",
+  "created_at": 1797270652.044282,
+  "score_before": 7220,
+  "score_after": 1951,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:8d449fa967405f13fde8f35268c384598d969e13a14903f881e246019aed4a49"
+ },
+ {
+  "function": "func_80009AD8",
+  "text": "Best 1690 at rev dc6aa6da7c2c79fe55be (sp12C removed, tail loop uses &sp18[var_s0]; was 1951). Tried volatile sp128 (2319, frame 0x160 vs target 0x158): rejected and reverted. Remaining diff: target loads 0x128($sp) after the func_8000A0E4 call, and its tail uses `beqz $v0` / `move` differently from ours (`move $a1,$s0`). Frame size matches at best. Local repair families are exhausted for dc6aa. Next step: restructure the 0x52415721 case (compute the remainder `temp_s1 & 3` as a separate local and use it in the second loop) rather than touching sp128 or volatile.",
+  "by": "claude-haiku-63",
+  "created_at": 1797272547.310382,
+  "score_before": 1951,
+  "score_after": 1690,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:8d449fa967405f13fde8f35268c384598d969e13a14903f881e246019aed4a49"
+ },
+ {
+  "function": "func_80009AD8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-5-5: claimed at saved best 1690 (rev dc6aa6da7c2c79fe55be); did not compile again this round, releasing at effort limit. Open issues: the tail loop in the RAW-chunk case (0x52415721) is a placeholder, `var_s3 = (u8)*temp_v0; var_s3 += 1;` is not the original semantics, so it should be rewritten from the assembly before tuning registers. Also target loads 0x128($sp) after the func_8000A0E4 call, and the tail beqz/move differs. Next step: rewrite the 0x52415721 case body from the target assembly, then match the sp128 temp.",
+  "by": "claude-haiku-62",
+  "created_at": 1797273350.39812,
+  "score_before": 1690,
+  "score_after": 1690
+ },
+ {
+  "function": "func_80009AD8",
+  "text": "claude-haiku-63 (this round): tried two tail rewrites. (a) do-while over sp18[var_s0-1] with bound temp_s1_2, sp128 kept: 2530. (b) saved-best structure with sp128 removed: 2379. Both worse than saved 1690. Both have frame 0x160 vs target 0x158. Target keeps constant 0x524E4301 in a stack slot at 0x128 (loaded for the first case compare) and has no 0x12c slot. Next step: find which local adds the extra 8 bytes of frame before touching the tail.",
+  "by": "claude-haiku-63",
+  "created_at": 1797273590.762653,
+  "score_before": 1690,
+  "score_after": 1690,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:8d449fa967405f13fde8f35268c384598d969e13a14903f881e246019aed4a49"
+ },
+ {
+  "function": "func_80009AD8",
+  "text": "claude-haiku-62: releasing at low effort budget, saved best stays 1690. Measured this round: (1) the RAW-chunk tail reading sp18 through a local `u8 *sp12C = sp18` pointer scored 2616 and grew the frame to 0x160 (target 0x158), so the extra pointer local is wrong. (2) Asm confirms the tail is `lbu s3,0(p); addiu s3,s3,1` over p = &sp18[var_s0] for var_s0 < temp_s1 - (var_v0*4), with 0x12c holding the sp18 address and 0x128 holding constant 0x524E4301, so the target has a 4-word local block at 0x120..0x12c plus sp18 at 0x18. Next step: keep saved best 1690 and try declaring sp128 as the 0x524E4301 constant (not a local) while removing the sp12C pointer, measuring frame size first (must be 0x158).",
+  "by": "claude-haiku-62",
+  "created_at": 1797274276.854399,
+  "score_before": 1690,
+  "score_after": 1690,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:8d449fa967405f13fde8f35268c384598d969e13a14903f881e246019aed4a49"
+ },
+ {
+  "function": "func_80009AD8",
+  "text": "claude-haiku-62 (session 5): not matched; releasing at this session's effort budget. Best measured under sn-n64-272-0006 -O2 (try_compiler): a clean rewrite (no fence hacks, no duplicate decls) scores 630 (96.3%). Under the own profile the same source scores 930 (saved best 810 stays). Remaining diff under 0006: the target reloads D_80089FCC after the size call (`lui t0; lw a1,D_80089FCC` right before `jal memcpy`), while mine loads it once early into s0 and reuses it for func_8000A1A0; the tail loop uses temp_s1 directly (target: srl/sll/subu on temp_s1, no temp_s1_2 variable), and the s0/s1/s4 register roles are swapped.\nNext step: under 0006, make memcpy's source a fresh read (separate it from the func_8000A1A0 argument), then drop temp_s1_2 so the tail bound is `temp_s1 - (var_v0*4)` computed inline.",
+  "by": "claude-haiku-62",
+  "created_at": 1797291291.417249,
+  "score_before": 930,
+  "score_after": 930,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:8d449fa967405f13fde8f35268c384598d969e13a14903f881e246019aed4a49"
+ },
+ {
+  "function": "func_80009AD8",
+  "text": "claude-haiku-62 (session 6): not matched; releasing at this session's effort budget, not a dead end. The fence-free rewrite scores 1960 under the own profile, worse than the saved 810. The 630 result was under sn-n64-272-0006, and its source is not in this candidate. Next step: start from the saved 810/630 C, not this rewrite; the switch arms' `j` offset (+0x218 target vs +0x214 mine) means one extra instruction before the common tail, so check the tail in the 0006 profile first.",
+  "by": "claude-haiku-62",
+  "created_at": 1797297560.551164,
+  "score_before": 810,
+  "score_after": 810,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:8d449fa967405f13fde8f35268c384598d969e13a14903f881e246019aed4a49"
+ },
+ {
+  "function": "func_80009AD8",
+  "text": "claude-haiku-62: not matched; saved best stays 810 (get_candidate base=saved_best). Compiled the clean memcpy rewrite under the own profile: 2219 (worse). Then removed the unused sp128 local (and its assignment): still 2219, frame stays 0x160 vs target 0x158, so the frame excess comes from elsewhere (sp20[256] / sp18 / saved registers). Next step: start from the saved 810 C, not this rewrite; try shrinking sp20 by 8 bytes or moving sp18 out of the frame to get the 0x158 frame before touching register order.",
+  "by": "claude-haiku-62",
+  "created_at": 1797298705.645379,
+  "score_before": 810,
+  "score_after": 810,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:8d449fa967405f13fde8f35268c384598d969e13a14903f881e246019aed4a49"
+ },
+ {
+  "function": "func_80009AD8",
+  "text": "Profile probe: this saved C scores 630 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 810 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797740138.9683998,
+  "score_before": 810,
+  "score_after": 630,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:8d449fa967405f13fde8f35268c384598d969e13a14903f881e246019aed4a49"
+ },
+ {
+  "function": "func_80009AD8",
+  "text": "Profile probe: this saved C scores 5165 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (41 functions of this project were built with it), 6065 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797253601.34371,
+  "score_before": 6065,
+  "score_after": 5165
+ },
+ {
+  "function": "func_80009AD8",
+  "text": "Profile probe: this saved C scores 630 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (53 functions of this project were built with it), 810 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797645668.306829,
+  "score_before": 810,
+  "score_after": 630
+ },
+ {
+  "function": "func_80009AD8",
+  "text": "Profile probe: this saved C scores 630 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (59 functions of this project were built with it), 810 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797793625.648623,
+  "score_before": 810,
+  "score_after": 630,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:4d1fd25b01f818bba03a1bd37177d76040c3772ad9eb4bca3b502191cbc05ba0:8d449fa967405f13fde8f35268c384598d969e13a14903f881e246019aed4a49"
+ },
+ {
+  "function": "func_80009AD8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62: not matched. Under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float, the cleaned source (no fence temporaries, memcpy as a plain call, the RAW-chunk tail written as arg1 = (u8)*temp_v0 with +1) scores 640 (96.2%), not better than the saved 630. Remaining diffs: register allocation for the romReadWord results (target keeps the size in $s1 via move $s1,$v0, then srl/beqz on $s1 and loop bound on $s4) and the order of the D_80089FCC load before the memcpy. Also the RAW tail loop semantics are still a placeholder, so the arg1 update is probably wrong. Next step: rewrite the 0x52415721 case from the assembly (the loop that stores byte values to arg1 with arg1 += 1) and keep the size in a single temp used for both the loop bound and the remainder.",
+  "by": "claude-haiku-62",
+  "created_at": 1797809238.753533,
+  "score_before": 810,
+  "score_after": 810
  }
 ]
