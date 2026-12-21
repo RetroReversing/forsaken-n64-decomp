@@ -1681,15 +1681,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:8e32bf7dd26191abefa276e06b24bb5ba600cdb05669b70b9a11a1c737148191"
  },
  {
-  "function": "func_8000B0B0",
-  "text": "Best 1330 (revision 03b67ecbc444d0a44825). Structure is right: u64 t = osGetTime(); s16 i; do/while over D_8008C250[i] (16-byte Rec: id, pad, u32 t0, u32 t1); found path stores t0/t1 and returns; append when count < 0x20. Still differs: the target's trap is `break 1,1` (no jal). __builtin_trap fails to link; `zero=0; i=1/zero;` gives a different trap shape. Also the target indexes with ((s32)i<<16)>>12 rather than i*16, and its loop-entry register layout differs. Tried and worse: pointer-walking loop (1995), explicit goto loop (2410), declaration reorder (1615), local-repair families (none better). Next step: find a C idiom that emits `break 1,1` in this compiler, and try the index form ((s32)i << 16) >> 12.",
-  "by": "claude-haiku-63",
-  "created_at": 1797179985.83558,
-  "score_before": 2840,
-  "score_after": 1330,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:16b01e1ebcb2ad76a870952ccee60c277c5df733a77069734d1665a59235040e"
- },
- {
   "function": "func_8000858C",
   "text": "Target stores a2/a3 to 8($sp)/0xC($sp) before `addiu $sp,-0x128` and undoes the adjust straight after, with nothing in between. A C compiler does not emit stores before its own frame setup, so this looks hand-written (not_c). Best C attempt scored 201 (frame and stores can't be made to match). Verdict: not C; boundary/stub check may be worthwhile.",
   "by": "claude-haiku-62",
@@ -3151,15 +3142,6 @@
   "score_before": 2560,
   "score_after": 2560,
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:626fda72026e979191a03a04d728dbe7ee7c04138823bfebd06d67c559a420ca"
- },
- {
-  "function": "func_8000B0B0",
-  "text": "Best stays 1325 (72.9%, saved). Target keeps i in $a1 and count in $a0; candidates swap these. Trap tail (`break 1,1`) still not reproduced: __builtin_trap fails to link, `1/zero` shape differs. Stopping: budget spent. Start from saved best 1325.\nlocal repairs (temp hoist, goto backedge, u32 id) and three rewrites: separate n=D_80023830 local (1520), i=D_80023830 index in append path (1720), direct D_80023830 use (1325 best)\nNo variant beat 1325; every rewrite changed register assignment or added moves; trap tail and count register not reproduced",
-  "by": "claude-haiku-62",
-  "created_at": 1797191075.4825542,
-  "score_before": 1330,
-  "score_after": 1325,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:16b01e1ebcb2ad76a870952ccee60c277c5df733a77069734d1665a59235040e"
  },
  {
   "function": "func_8000B5D0",
@@ -4717,15 +4699,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6e65b70549899c2b78f35e6f3a3a7937835e76abffb096300db8cdebe0160647"
  },
  {
-  "function": "func_8000B0B0",
-  "text": "claude-haiku-63: saved best stays 1325 (revision 9567ab278bb4c33224c9); restore it with get_candidate(base=\"saved_best\"). Tried: (a) trap tail `*(volatile s32 *)0 = 0;` \u2192 2045; (b) `volatile s32 zero; zero=0; i=1/zero;` \u2192 1791, stack frame 0x20 vs target 0x18 and an extra spill. Target trap is `beqz $a0` + `break 1,1` with no jal, so the trap shape is the blocker. Next step: find a C form that emits a divide-by-zero break with a single 0x18 frame (try a divisor taken from D_80023830 or arg0 rather than a constant zero), and keep count in $a0 before the bounds check.",
-  "by": "claude-haiku-63",
-  "created_at": 1797196503.008351,
-  "score_before": 1325,
-  "score_after": 1325,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:16b01e1ebcb2ad76a870952ccee60c277c5df733a77069734d1665a59235040e"
- },
- {
   "function": "upkFormatLabel",
   "text": "claude-haiku-62: two more variants on this claim, both worse than the saved 60 (revision 1141ba11d7b97180e8d5): (a) `r = arg3;` moved after the first sprintf scored 600; (b) `char *dst = arg0;` used only for the second sprintf scored 487 (the callee-saved assignment shifts to s5/s6). Saved 60 remains the best. Next step: none of these temps helps; the likely fix is in the argument/save order of the first sprintf call, not in the temps. Try an explicit cast-free rewrite of the loop as `for (r = arg3; r->mask != 0; r++)` on the saved 60 only.",
   "by": "claude-haiku-62",
@@ -4733,15 +4706,6 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:8a92fba792fdc553876001e087496f7826db2748c34e39d3d818136dfa54098a"
- },
- {
-  "function": "func_8000B0B0",
-  "text": "claude-haiku-63 (session 2): tried `i = 1 / (s32)(D_80023830 - D_80023830)` in the else arm; scored 1325, no gain. The target's else arm is only `break 1, 1`, reached via `beqz $v0` on the `sltiu count,0x20` result and placed out of line after `j .L8000B160`. There is no divisor check, so the trap is not a divide-by-zero. Unresolved: a C form that emits an unconditional `break 1,1` in the else arm (ASSERT-style trap) with a 0x18 frame. Next step: find a compiler form that lowers to break 1,1 without a call; if none, leave at 1325.",
-  "by": "claude-haiku-63",
-  "created_at": 1797196558.942206,
-  "score_before": 1325,
-  "score_after": 1325,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:16b01e1ebcb2ad76a870952ccee60c277c5df733a77069734d1665a59235040e"
  },
  {
   "function": "romReadWord",
@@ -8041,15 +8005,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:bfb55b4197e896e2e09a6eaf6673966cde1bfa5cb75649205944db75b09fae66"
  },
  {
-  "function": "func_8000B0B0",
-  "text": "Not matched. Best score 945 under the function's profile (revision 1d906a8b0d0073cec9e9, `i = 1 / (s32)(arg0 - arg0);` in the else arm). sn-n64-272-0006 gives 885 on the same source, still not a match. Remaining difference is the trap: target has `beqz $v0` on the sltiu result, out-of-line `break 1, 1` with no jal, and the stack frame is 0x18. Tried: divide by constant 0 (1325 earlier), divide by (arg0-arg0), volatile zero (1791, extra spill and frame 0x20), `*(volatile s32*)0 = 0` (2045). Next step: find a C form that emits a lone `break` in a separate block (for example a block with no side effects that the compiler can't fold), or check whether the else arm in the original is a SDK assert macro.",
-  "by": "claude-haiku-62",
-  "created_at": 1797268413.974882,
-  "score_before": 1325,
-  "score_after": 945,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:16b01e1ebcb2ad76a870952ccee60c277c5df733a77069734d1665a59235040e"
- },
- {
   "function": "startIoThread",
   "text": "Releasing now: not matchable from here. Best 325 (93%). Two source variants (direct D_8008C040 and a local `char *thr`) and six local_repairs variants all returned 325 or worse (325 is the best seen; variants 415-1194). The remaining diff is register/spill allocation: target spills $s1 and $ra and keeps D_8008C040's address in $s1 across the calls, candidate uses $a0/$s0. Next step: force the address to live across two calls (use it after osStartThread for func_80008800(... -0x2000)), or test a volatile on D_8008C040.",
   "by": "claude-haiku-63",
@@ -8342,15 +8297,6 @@
   "created_at": 1797269363.943033,
   "score_before": 1985,
   "score_after": 1985
- },
- {
-  "function": "func_8000B0B0",
-  "text": "claude-haiku-62 (session 3): tried `while (1) { i++; }` as the out-of-line else arm (score 995, worse than saved best 945). The target's else arm is a lone `break 1, 1` reached via `beqz $v0` after `sltiu $v0,$a0,0x20`, placed out of line after `j .L8000B160`. No C form tried so far has produced a break instruction; the divide-by-zero forms (945/885) emit a different trap. Not matched. Next step: try a C form that makes the compiler emit a trap-only block, or use search_flags on this function to see whether a flag set changes trap emission.",
-  "by": "claude-haiku-62",
-  "created_at": 1797269394.842164,
-  "score_before": 945,
-  "score_after": 945,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:16b01e1ebcb2ad76a870952ccee60c277c5df733a77069734d1665a59235040e"
  },
  {
   "function": "func_8000B398",
@@ -8761,15 +8707,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:388b18417f897366f5abb988e5881b3874a44b3876a08dbf3f4dc7d2ac830e96"
  },
  {
-  "function": "func_8000B0B0",
-  "text": "Not matched. Best score 535 (89% match): hi = (s32)(t >> 32) and lo = (s32)t computed right after osGetTime, stored as t0 = hi, t1 = lo. Earlier saved draft stored one temp into both t0 and t1 (wrong, 945). Worse: hi/lo computed inline at each store (1330-1340); (u64)t >> 32 with lo first (660); i = 1/zero with s32 zero (still 535, same diff). Remaining diff: the 64-bit shifts emit two extra sra instructions after osGetTime that the target does not have; the target's else arm ends with beqz $v0; j <else>; nop; break 1,1 (out-of-line break). No C form has produced a break instruction; divide-by-zero forms emit no break. Next step: find a C form where the compiler uses the osGetTime halves directly as hi=$v0, lo=$v1 with no sra, then test a guard that lowers to an out-of-line break 1,1.",
-  "by": "claude-haiku-62",
-  "created_at": 1797270407.333413,
-  "score_before": 945,
-  "score_after": 535,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:16b01e1ebcb2ad76a870952ccee60c277c5df733a77069734d1665a59235040e"
- },
- {
   "function": "sfxStart",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; released at low effort. The inherited candidate is broken (func.sn.i:351 invalid unary * from `*(s32 *)(s16)D_800233B2 = -1`) and is full of dead_count_* locals, so it is not a usable baseline. Saved best 2440 stands. Target shape from get_assembly: prologue stores D_800236B4 = &D_80000880 and `sw -1` at 0($a2) (a2 is the head pointer from a load of D_800233B2) when arg0 >= 0x87; the slot scan loop at .L800077E4 is 16 slots with stride 0x10 (state at 0, id at 4, time at 0xC, life/b12/b13 at 0x10 range, cb at 8 in the struct as written); `sltiu $t1,$a0,0x44` picks scale 20000.0f vs 32767.0f; the life value is trunc.w.s(D_800233F8 * arg2 * scale) then sh. Next step: rewrite from scratch using a Slot struct with those offsets (not the dead_count locals), keep the head load as a plain `s16 head = D_800233B2` read, and check the 0x87 and 0x44 branch order against the assembly before tuning registers.",
   "by": "claude-haiku-62",
@@ -9124,15 +9061,6 @@
   "score_before": 1125,
   "score_after": 1125,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d7e466e99e8e1237fe051a19cafda172a10796d2f9f158d8cb0e7d5e5d9d120f"
- },
- {
-  "function": "func_8000B0B0",
-  "text": "Session claude-haiku-65: compiled the saved candidate unchanged: 535 (same). Target tail is `beqz $v0` on `sltiu count,0x20` with an out-of-line `break 1,1` arm, and the candidate emits `sra $a2/$a3` 64-bit shifts for `hi/lo` that the target does not have at that point. The `i = 1/0` trap form is not the same idiom: the target's arm is a bare break with no divide check. Next step: test an else arm that is a bare trap-like side effect (e.g. a `*(s32 *)NULL = -1` store or an explicit call) rather than 1/0, and move the hi/lo computation to after the id-match loop so the shifts land in the store arm only.\nhi/lo from t computed once before the loop; 1/0 trap arm\nunchanged 535; trap arm scores 1325",
-  "by": "claude-haiku-62",
-  "created_at": 1797271328.0088708,
-  "score_before": 535,
-  "score_after": 535,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:16b01e1ebcb2ad76a870952ccee60c277c5df733a77069734d1665a59235040e"
  },
  {
   "function": "rncCopyChunk",
@@ -9494,15 +9422,6 @@
   "score_before": 36174,
   "score_after": 34430,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:29f9d33d2f1bf50594d8f74c856c54744398246a7b67373051f7c0df6d189e47"
- },
- {
-  "function": "func_8000B0B0",
-  "text": "Not matched; best stays at score 535 (rev 1b6e97ccdc9cf47c6109, 89%). Session tried unsigned hi/lo: still 535, diff unchanged. Why it cannot get closer now: the target has no 64-bit shift before its beqz; the candidate splits t immediately after osGetTime (sra $a3/$a2 pairs), and the only variants that avoid this (inline hi/lo per store) were already scored at 1330+ in earlier sessions. Next step: write the store block to take t directly (u64 local, store (s32)(t>>32) inside the found-id branch) and check whether the split moves after the beqz; if not, the osGetTime return handling needs a different C shape.",
-  "by": "claude-haiku-62",
-  "created_at": 1797272249.920065,
-  "score_before": 535,
-  "score_after": 535,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:16b01e1ebcb2ad76a870952ccee60c277c5df733a77069734d1665a59235040e"
  },
  {
   "function": "resolveRefTable",
@@ -10775,15 +10694,6 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:dfac42b91551528e041f688374c67b17466feaa4caa59db128a10bf464e37350"
  },
  {
-  "function": "func_8000B0B0",
-  "text": "Saved best now 370 (92.4%), down from 535: the 64-bit time is read through a union `Time { s64 t; struct { s32 hi; s32 lo; } w; }`, so hi/lo are plain v0/v1 moves with no sra pairs. Remaining diff: (1) hi/lo registers: target a2=hi (move a2,v0), a3=lo (move a3,v1); ours gives a3/t0. Declaration order of hi/lo made no difference (370). (2) Store order in the found-branch: target stores t0 from a2 and t1 from a3 at 8/0xc, ours swaps. (3) Target's found-branch is `j` to the common epilogue (+0xb0) with a nop; our return arrangement differs and the beqz target is 0xac vs 0xa4. Tried and worse: reading t.w.hi/lo inline (575, reg load order changed). Next step: keep the union version; try making the found-branch an if/else with the store in the else so the j+nop shape appears; try a2/a3 by giving hi/lo as a function-scoped `s32` pair that is first assigned from the struct's t0 field.",
-  "by": "claude-haiku-62",
-  "created_at": 1797287093.663041,
-  "score_before": 535,
-  "score_after": 370,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:16b01e1ebcb2ad76a870952ccee60c277c5df733a77069734d1665a59235040e"
- },
- {
   "function": "func_8000B174",
   "text": "[Released without compiling it once; notes not checked by a compile.] Blocked by the start-boundary review, not tuned. The first three target words (0x8000B174-0x8000B17B) are `lb` loads from fixed low addresses right after func_8000B0B0's `jr $ra`; the body proper starts at 0x8000B17C. The pending change (start later, archive the words before the entry) must be decided by a person before this function can match. Compile not done for this extent. Do not retune the C until the boundary is settled.",
   "by": "claude-haiku-62",
@@ -10945,24 +10855,6 @@
   "created_at": 1797288000.416973,
   "score_before": 1985,
   "score_after": 1985
- },
- {
-  "function": "func_8000B0B0",
-  "text": "claude-haiku-66: best stays 350 (rechecked). Tried swapping hi/lo declaration order, swapping the lo/hi load order, and swapping the i/hi declarations: all 350, no change. Target's else arm is a bare `break 1,1` out of line after `j .L8000B160`, and the candidate's `i = 1/0` does not emit it. Register differences (target hi in $a2, lo in $a3; candidate the reverse) follow from the missing trap structure. Next step: find a C form for an unconditional trap in the else arm (e.g. a non-constant divisor known nonzero, or a plain `if (x) break;` form) before tuning registers.",
-  "by": "claude-haiku-62",
-  "created_at": 1797288046.058394,
-  "score_before": 370,
-  "score_after": 350,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:16b01e1ebcb2ad76a870952ccee60c277c5df733a77069734d1665a59235040e"
- },
- {
-  "function": "func_8000B0B0",
-  "text": "claude-haiku-62: Two more trap-form probes, both worse than saved 350. `D_80023830 = 1 / D_80023830` scored 1965: the divide emits `div` plus `break 7` (divide-by-zero check), so the target's `break 1, 1` is not an IDO division check. `i = 1 / (D_80023830 - D_80023830)` gave the same divide-check shape (not kept). Conclusion: the trailing else trap is a non-division break; no C divide form reproduces it. Next step: find a source construct that IDO lowers to a bare `break 1,1` (for example an SDK ASSERT-style macro), not divide forms. Saved candidate is revision 99e1facd854c5d1ac597 (score 350).",
-  "by": "claude-haiku-62",
-  "created_at": 1797288113.893902,
-  "score_before": 350,
-  "score_after": 350,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:16b01e1ebcb2ad76a870952ccee60c277c5df733a77069734d1665a59235040e"
  },
  {
   "function": "func_8000B174",
@@ -11174,15 +11066,6 @@
   "score_before": 370,
   "score_after": 370,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:bfb55b4197e896e2e09a6eaf6673966cde1bfa5cb75649205944db75b09fae66"
- },
- {
-  "function": "func_8000B0B0",
-  "text": "claude-haiku-62: releasing at 350 (92.8%). Best stays the saved C. Remaining diff is the out-of-line tail `j .L8000B0B0+0xb0; nop; break 1,1` after the else arm, plus register choice (target hi in $a2, lo in $a3; ours reversed). Earlier attempts: `1/0` scores 1965 (emits div + break 7, wrong); `1/(x-x)` gives the same divide check; declaration and load-order swaps stay at 350. Next step: find a C form that emits a bare `break 1,1` without the div check; if none, the trap is the blocker and this stays at 350.",
-  "by": "claude-haiku-62",
-  "created_at": 1797289085.36089,
-  "score_before": 350,
-  "score_after": 350,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:16b01e1ebcb2ad76a870952ccee60c277c5df733a77069734d1665a59235040e"
  },
  {
   "function": "func_8000B398",
@@ -13950,15 +13833,6 @@
   "score_after": 565
  },
  {
-  "function": "func_8000B0B0",
-  "text": "Saved best 310 stays. This claim tried the tail as if/else (`if (D < 0x20) {...; return;} else { i = 1/0; }`): 350 (92.8%). The target's break arm is emitted out-of-line after the return (j to the epilogue, nop, break 1,1 at the end), so the else form still misses the break placement and the 0xac vs 0xa4 branch. Remaining register mismatch: target has hi in $a2 and lo in $a3 (move a2,v0; move a3,v1 right after the call), the candidate has them swapped (a3 = hi, t0 = lo), and the base address in $t0 vs $a2. Next step: keep the early `hi = v0`/`lo = v1` copies and use the bare-break form of the trap (no else; code after the first-block return), or try compile_patch on the 310 candidate to swap the hi/lo declaration with the t.w reads.",
-  "by": "claude-haiku-62",
-  "created_at": 1797778532.166671,
-  "score_before": 310,
-  "score_after": 310,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:16b01e1ebcb2ad76a870952ccee60c277c5df733a77069734d1665a59235040e"
- },
- {
   "function": "func_8000B398",
   "text": "Saved best 60 (98.7%) stays. This claim tried a rewrite with pos = (u32)((0x140-call_r) + sign-bias) >> 1 and a `do {} while (arg1[i] != 0)` loop: 850 (worse; register roles of arg0/arg2 swapped: target keeps arg0 in $s4 and arg2 in $s3, with `sll $s3,$s3,16` applied to arg2 once before the loop, and `sra $a2,$s3,16` used per iteration). Target order in the loop: a0=s4; a1=(s16)s0 computed first; a2=(s16)s3 after the lbu; a3=byte-0x20. Keep the saved C's structure; the only remaining known diff is the sra $a1 position (target after the loop tail sra $a2). Next step: try arg2 as s16 pre-shifted (s3 = arg2 << 16 done once, as the target does) with the saved C's loop, and compare with compile_patch on the 60 candidate.",
   "by": "claude-haiku-62",
@@ -14211,15 +14085,6 @@
   "score_before": 275,
   "score_after": 275,
   "handoff_inputs": "52c8f0f39b3e6a27b1cbbb8d3dd71e9c7dc689d742149aa1658bb953ecdcd89f:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:fb063779ccf3681c11efbc1085a6b387a802fef1da1fe2d61a987fccecd613c6"
- },
- {
-  "function": "func_8000B0B0",
-  "text": "Saved best 310 stays (if/else tail with `i = 1/0`, branch target 0xa4 vs 0xac). Tried this claim: `i = D_80023830 / 0` in the tail (350, no break emitted), restructured tail with `else { i = arg0 % 0; }` (350, no effect). Neither emits the target's out-of-line `break 1,1` after `j .L8000B160`, so the trap arm is missing. Register diff (target hi in $a2, lo in $a3, candidate reversed) follows from that. Next step: find a C form that keeps a live divide-by-zero trap in the else arm of the `D_80023830 < 0x20` test, e.g. volatile divisor, and then compare the branch target.",
-  "by": "claude-haiku-63",
-  "created_at": 1797782087.120192,
-  "score_before": 310,
-  "score_after": 310,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:16b01e1ebcb2ad76a870952ccee60c277c5df733a77069734d1665a59235040e"
  },
  {
   "function": "func_8000CAE0",
@@ -16263,15 +16128,6 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:d8f71aa958699fea6ae78a811d96daf784140acd27b7c1fcc5efdad8ae18b584"
  },
  {
-  "function": "func_8000B0B0",
-  "text": "Still unmatched; saved best 310 stays. This claim: (a) `if (D!=0) do{...}while((u32)i<(u32)D)` with the tail and `i = 1/0` for the trap -> 350 (92.8%, the closest form; compiles the loop as `beqz a0` with the unsigned index compare). (b) `while (i < D)` form -> 750. (c) swapping the hi/lo copy order in 350-version -> 350 (no change). Remaining diffs: the register allocation of hi/lo/&D_8008C250 (target: hi=$a2, lo=$a3, base=$t0; ours shifts them), the exit branch (beqz to 0xac vs 0xa4), and the trailing `j epilogue; nop; break 1,1` which the trap form does not reproduce (no break emitted for i = 1/0). Next step: find the C expression that the SN compiler lowers to `break 1,1` out of line (e.g. an explicit trap/assert helper in the project's headers) before tuning registers.",
-  "by": "claude-haiku-62",
-  "created_at": 1797807856.315102,
-  "score_before": 310,
-  "score_after": 310,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:16b01e1ebcb2ad76a870952ccee60c277c5df733a77069734d1665a59235040e"
- },
- {
   "function": "func_800C5070",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. The draft uses absolute addresses (0x80040158 u16 counter, 0x8004015A u16 index, 0x800400F0 byte base, 0x800DC724 table of 12-byte entries with two s32 words at +0/+4, float thresholds at 0x800E5640 / 0x800B8930 / 0x800B8934). Asm: float compare \u2192 branch 1 (incr both counters, two sb of 2 through the table, the second index re-read from 0x8004015A) \u2192 branch 2 (incr 0x8004015A only, one sb) \u2192 else (decr 0x80040158, incr 0x8004015A). Neighbours build at -O1, so I tried try_compiler at -O1: scores 7395 and 7920, far off, because the loads are reordered and the table/base addresses are recomputed as lui/addiu per use. Next step: write the table base as one u8 *base = (u8*)0x80040000 and the counters as u16 locals loaded once, then compare at -O1; the draft's temp_v1 naming does not fit this flow.",
   "by": "claude-haiku-62",
@@ -17382,5 +17238,149 @@
   "score_before": 315,
   "score_after": 315,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:12e0d4b77f848b329a5745dc76b075ad6cff67b19440e6ac072b47a0c3ff8404"
+ },
+ {
+  "function": "func_8000B0B0",
+  "text": "Best 1330 (revision 03b67ecbc444d0a44825). Structure is right: u64 t = osGetTime(); s16 i; do/while over D_8008C250[i] (16-byte Rec: id, pad, u32 t0, u32 t1); found path stores t0/t1 and returns; append when count < 0x20. Still differs: the target's trap is `break 1,1` (no jal). __builtin_trap fails to link; `zero=0; i=1/zero;` gives a different trap shape. Also the target indexes with ((s32)i<<16)>>12 rather than i*16, and its loop-entry register layout differs. Tried and worse: pointer-walking loop (1995), explicit goto loop (2410), declaration reorder (1615), local-repair families (none better). Next step: find a C idiom that emits `break 1,1` in this compiler, and try the index form ((s32)i << 16) >> 12.",
+  "by": "claude-haiku-63",
+  "created_at": 1797179985.83558,
+  "score_before": 2840,
+  "score_after": 1330,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:16b01e1ebcb2ad76a870952ccee60c277c5df733a77069734d1665a59235040e"
+ },
+ {
+  "function": "func_8000B0B0",
+  "text": "Best stays 1325 (72.9%, saved). Target keeps i in $a1 and count in $a0; candidates swap these. Trap tail (`break 1,1`) still not reproduced: __builtin_trap fails to link, `1/zero` shape differs. Stopping: budget spent. Start from saved best 1325.\nlocal repairs (temp hoist, goto backedge, u32 id) and three rewrites: separate n=D_80023830 local (1520), i=D_80023830 index in append path (1720), direct D_80023830 use (1325 best)\nNo variant beat 1325; every rewrite changed register assignment or added moves; trap tail and count register not reproduced",
+  "by": "claude-haiku-62",
+  "created_at": 1797191075.4825542,
+  "score_before": 1330,
+  "score_after": 1325,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:16b01e1ebcb2ad76a870952ccee60c277c5df733a77069734d1665a59235040e"
+ },
+ {
+  "function": "func_8000B0B0",
+  "text": "claude-haiku-63: saved best stays 1325 (revision 9567ab278bb4c33224c9); restore it with get_candidate(base=\"saved_best\"). Tried: (a) trap tail `*(volatile s32 *)0 = 0;` \u2192 2045; (b) `volatile s32 zero; zero=0; i=1/zero;` \u2192 1791, stack frame 0x20 vs target 0x18 and an extra spill. Target trap is `beqz $a0` + `break 1,1` with no jal, so the trap shape is the blocker. Next step: find a C form that emits a divide-by-zero break with a single 0x18 frame (try a divisor taken from D_80023830 or arg0 rather than a constant zero), and keep count in $a0 before the bounds check.",
+  "by": "claude-haiku-63",
+  "created_at": 1797196503.008351,
+  "score_before": 1325,
+  "score_after": 1325,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:16b01e1ebcb2ad76a870952ccee60c277c5df733a77069734d1665a59235040e"
+ },
+ {
+  "function": "func_8000B0B0",
+  "text": "claude-haiku-63 (session 2): tried `i = 1 / (s32)(D_80023830 - D_80023830)` in the else arm; scored 1325, no gain. The target's else arm is only `break 1, 1`, reached via `beqz $v0` on the `sltiu count,0x20` result and placed out of line after `j .L8000B160`. There is no divisor check, so the trap is not a divide-by-zero. Unresolved: a C form that emits an unconditional `break 1,1` in the else arm (ASSERT-style trap) with a 0x18 frame. Next step: find a compiler form that lowers to break 1,1 without a call; if none, leave at 1325.",
+  "by": "claude-haiku-63",
+  "created_at": 1797196558.942206,
+  "score_before": 1325,
+  "score_after": 1325,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:16b01e1ebcb2ad76a870952ccee60c277c5df733a77069734d1665a59235040e"
+ },
+ {
+  "function": "func_8000B0B0",
+  "text": "Not matched. Best score 945 under the function's profile (revision 1d906a8b0d0073cec9e9, `i = 1 / (s32)(arg0 - arg0);` in the else arm). sn-n64-272-0006 gives 885 on the same source, still not a match. Remaining difference is the trap: target has `beqz $v0` on the sltiu result, out-of-line `break 1, 1` with no jal, and the stack frame is 0x18. Tried: divide by constant 0 (1325 earlier), divide by (arg0-arg0), volatile zero (1791, extra spill and frame 0x20), `*(volatile s32*)0 = 0` (2045). Next step: find a C form that emits a lone `break` in a separate block (for example a block with no side effects that the compiler can't fold), or check whether the else arm in the original is a SDK assert macro.",
+  "by": "claude-haiku-62",
+  "created_at": 1797268413.974882,
+  "score_before": 1325,
+  "score_after": 945,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:16b01e1ebcb2ad76a870952ccee60c277c5df733a77069734d1665a59235040e"
+ },
+ {
+  "function": "func_8000B0B0",
+  "text": "claude-haiku-62 (session 3): tried `while (1) { i++; }` as the out-of-line else arm (score 995, worse than saved best 945). The target's else arm is a lone `break 1, 1` reached via `beqz $v0` after `sltiu $v0,$a0,0x20`, placed out of line after `j .L8000B160`. No C form tried so far has produced a break instruction; the divide-by-zero forms (945/885) emit a different trap. Not matched. Next step: try a C form that makes the compiler emit a trap-only block, or use search_flags on this function to see whether a flag set changes trap emission.",
+  "by": "claude-haiku-62",
+  "created_at": 1797269394.842164,
+  "score_before": 945,
+  "score_after": 945,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:16b01e1ebcb2ad76a870952ccee60c277c5df733a77069734d1665a59235040e"
+ },
+ {
+  "function": "func_8000B0B0",
+  "text": "Not matched. Best score 535 (89% match): hi = (s32)(t >> 32) and lo = (s32)t computed right after osGetTime, stored as t0 = hi, t1 = lo. Earlier saved draft stored one temp into both t0 and t1 (wrong, 945). Worse: hi/lo computed inline at each store (1330-1340); (u64)t >> 32 with lo first (660); i = 1/zero with s32 zero (still 535, same diff). Remaining diff: the 64-bit shifts emit two extra sra instructions after osGetTime that the target does not have; the target's else arm ends with beqz $v0; j <else>; nop; break 1,1 (out-of-line break). No C form has produced a break instruction; divide-by-zero forms emit no break. Next step: find a C form where the compiler uses the osGetTime halves directly as hi=$v0, lo=$v1 with no sra, then test a guard that lowers to an out-of-line break 1,1.",
+  "by": "claude-haiku-62",
+  "created_at": 1797270407.333413,
+  "score_before": 945,
+  "score_after": 535,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:16b01e1ebcb2ad76a870952ccee60c277c5df733a77069734d1665a59235040e"
+ },
+ {
+  "function": "func_8000B0B0",
+  "text": "Session claude-haiku-65: compiled the saved candidate unchanged: 535 (same). Target tail is `beqz $v0` on `sltiu count,0x20` with an out-of-line `break 1,1` arm, and the candidate emits `sra $a2/$a3` 64-bit shifts for `hi/lo` that the target does not have at that point. The `i = 1/0` trap form is not the same idiom: the target's arm is a bare break with no divide check. Next step: test an else arm that is a bare trap-like side effect (e.g. a `*(s32 *)NULL = -1` store or an explicit call) rather than 1/0, and move the hi/lo computation to after the id-match loop so the shifts land in the store arm only.\nhi/lo from t computed once before the loop; 1/0 trap arm\nunchanged 535; trap arm scores 1325",
+  "by": "claude-haiku-62",
+  "created_at": 1797271328.0088708,
+  "score_before": 535,
+  "score_after": 535,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:16b01e1ebcb2ad76a870952ccee60c277c5df733a77069734d1665a59235040e"
+ },
+ {
+  "function": "func_8000B0B0",
+  "text": "Not matched; best stays at score 535 (rev 1b6e97ccdc9cf47c6109, 89%). Session tried unsigned hi/lo: still 535, diff unchanged. Why it cannot get closer now: the target has no 64-bit shift before its beqz; the candidate splits t immediately after osGetTime (sra $a3/$a2 pairs), and the only variants that avoid this (inline hi/lo per store) were already scored at 1330+ in earlier sessions. Next step: write the store block to take t directly (u64 local, store (s32)(t>>32) inside the found-id branch) and check whether the split moves after the beqz; if not, the osGetTime return handling needs a different C shape.",
+  "by": "claude-haiku-62",
+  "created_at": 1797272249.920065,
+  "score_before": 535,
+  "score_after": 535,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:16b01e1ebcb2ad76a870952ccee60c277c5df733a77069734d1665a59235040e"
+ },
+ {
+  "function": "func_8000B0B0",
+  "text": "Saved best now 370 (92.4%), down from 535: the 64-bit time is read through a union `Time { s64 t; struct { s32 hi; s32 lo; } w; }`, so hi/lo are plain v0/v1 moves with no sra pairs. Remaining diff: (1) hi/lo registers: target a2=hi (move a2,v0), a3=lo (move a3,v1); ours gives a3/t0. Declaration order of hi/lo made no difference (370). (2) Store order in the found-branch: target stores t0 from a2 and t1 from a3 at 8/0xc, ours swaps. (3) Target's found-branch is `j` to the common epilogue (+0xb0) with a nop; our return arrangement differs and the beqz target is 0xac vs 0xa4. Tried and worse: reading t.w.hi/lo inline (575, reg load order changed). Next step: keep the union version; try making the found-branch an if/else with the store in the else so the j+nop shape appears; try a2/a3 by giving hi/lo as a function-scoped `s32` pair that is first assigned from the struct's t0 field.",
+  "by": "claude-haiku-62",
+  "created_at": 1797287093.663041,
+  "score_before": 535,
+  "score_after": 370,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:16b01e1ebcb2ad76a870952ccee60c277c5df733a77069734d1665a59235040e"
+ },
+ {
+  "function": "func_8000B0B0",
+  "text": "claude-haiku-66: best stays 350 (rechecked). Tried swapping hi/lo declaration order, swapping the lo/hi load order, and swapping the i/hi declarations: all 350, no change. Target's else arm is a bare `break 1,1` out of line after `j .L8000B160`, and the candidate's `i = 1/0` does not emit it. Register differences (target hi in $a2, lo in $a3; candidate the reverse) follow from the missing trap structure. Next step: find a C form for an unconditional trap in the else arm (e.g. a non-constant divisor known nonzero, or a plain `if (x) break;` form) before tuning registers.",
+  "by": "claude-haiku-62",
+  "created_at": 1797288046.058394,
+  "score_before": 370,
+  "score_after": 350,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:16b01e1ebcb2ad76a870952ccee60c277c5df733a77069734d1665a59235040e"
+ },
+ {
+  "function": "func_8000B0B0",
+  "text": "claude-haiku-62: Two more trap-form probes, both worse than saved 350. `D_80023830 = 1 / D_80023830` scored 1965: the divide emits `div` plus `break 7` (divide-by-zero check), so the target's `break 1, 1` is not an IDO division check. `i = 1 / (D_80023830 - D_80023830)` gave the same divide-check shape (not kept). Conclusion: the trailing else trap is a non-division break; no C divide form reproduces it. Next step: find a source construct that IDO lowers to a bare `break 1,1` (for example an SDK ASSERT-style macro), not divide forms. Saved candidate is revision 99e1facd854c5d1ac597 (score 350).",
+  "by": "claude-haiku-62",
+  "created_at": 1797288113.893902,
+  "score_before": 350,
+  "score_after": 350,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:16b01e1ebcb2ad76a870952ccee60c277c5df733a77069734d1665a59235040e"
+ },
+ {
+  "function": "func_8000B0B0",
+  "text": "claude-haiku-62: releasing at 350 (92.8%). Best stays the saved C. Remaining diff is the out-of-line tail `j .L8000B0B0+0xb0; nop; break 1,1` after the else arm, plus register choice (target hi in $a2, lo in $a3; ours reversed). Earlier attempts: `1/0` scores 1965 (emits div + break 7, wrong); `1/(x-x)` gives the same divide check; declaration and load-order swaps stay at 350. Next step: find a C form that emits a bare `break 1,1` without the div check; if none, the trap is the blocker and this stays at 350.",
+  "by": "claude-haiku-62",
+  "created_at": 1797289085.36089,
+  "score_before": 350,
+  "score_after": 350,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:16b01e1ebcb2ad76a870952ccee60c277c5df733a77069734d1665a59235040e"
+ },
+ {
+  "function": "func_8000B0B0",
+  "text": "Saved best 310 stays. This claim tried the tail as if/else (`if (D < 0x20) {...; return;} else { i = 1/0; }`): 350 (92.8%). The target's break arm is emitted out-of-line after the return (j to the epilogue, nop, break 1,1 at the end), so the else form still misses the break placement and the 0xac vs 0xa4 branch. Remaining register mismatch: target has hi in $a2 and lo in $a3 (move a2,v0; move a3,v1 right after the call), the candidate has them swapped (a3 = hi, t0 = lo), and the base address in $t0 vs $a2. Next step: keep the early `hi = v0`/`lo = v1` copies and use the bare-break form of the trap (no else; code after the first-block return), or try compile_patch on the 310 candidate to swap the hi/lo declaration with the t.w reads.",
+  "by": "claude-haiku-62",
+  "created_at": 1797778532.166671,
+  "score_before": 310,
+  "score_after": 310,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:16b01e1ebcb2ad76a870952ccee60c277c5df733a77069734d1665a59235040e"
+ },
+ {
+  "function": "func_8000B0B0",
+  "text": "Saved best 310 stays (if/else tail with `i = 1/0`, branch target 0xa4 vs 0xac). Tried this claim: `i = D_80023830 / 0` in the tail (350, no break emitted), restructured tail with `else { i = arg0 % 0; }` (350, no effect). Neither emits the target's out-of-line `break 1,1` after `j .L8000B160`, so the trap arm is missing. Register diff (target hi in $a2, lo in $a3, candidate reversed) follows from that. Next step: find a C form that keeps a live divide-by-zero trap in the else arm of the `D_80023830 < 0x20` test, e.g. volatile divisor, and then compare the branch target.",
+  "by": "claude-haiku-63",
+  "created_at": 1797782087.120192,
+  "score_before": 310,
+  "score_after": 310,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:16b01e1ebcb2ad76a870952ccee60c277c5df733a77069734d1665a59235040e"
+ },
+ {
+  "function": "func_8000B0B0",
+  "text": "Still unmatched; saved best 310 stays. This claim: (a) `if (D!=0) do{...}while((u32)i<(u32)D)` with the tail and `i = 1/0` for the trap -> 350 (92.8%, the closest form; compiles the loop as `beqz a0` with the unsigned index compare). (b) `while (i < D)` form -> 750. (c) swapping the hi/lo copy order in 350-version -> 350 (no change). Remaining diffs: the register allocation of hi/lo/&D_8008C250 (target: hi=$a2, lo=$a3, base=$t0; ours shifts them), the exit branch (beqz to 0xac vs 0xa4), and the trailing `j epilogue; nop; break 1,1` which the trap form does not reproduce (no break emitted for i = 1/0). Next step: find the C expression that the SN compiler lowers to `break 1,1` out of line (e.g. an explicit trap/assert helper in the project's headers) before tuning registers.",
+  "by": "claude-haiku-62",
+  "created_at": 1797807856.315102,
+  "score_before": 310,
+  "score_after": 310,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:16b01e1ebcb2ad76a870952ccee60c277c5df733a77069734d1665a59235040e"
  }
 ]
