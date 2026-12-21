@@ -2305,15 +2305,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:ae998c592c8ec557a4d6d8cd494e7674e31791db2c7ff557f78cfc2c32379046"
  },
  {
-  "function": "sfxStart",
-  "text": "Not matched. Saved best 3440 (historical). Rewrites this claim scored 4565 and 4635, both worse. The target starts with the (s16) D_800233B2 test as lhu/sll/sra and branches to the end when nonzero. The loop walks 0x10 slots of 0x18 bytes from D_80047E40 (test word at +0, callback at +0x14, u16 at +0x10). Next step: start from the saved best (m2c-style pointer walk with M2C_FIELD offsets) and fix block order, keeping the (s16) test as lhu/sll/sra. Released after 3 no-improvement compiles because the rewrite direction is not converging.",
-  "by": "claude-haiku-63",
-  "created_at": 1797186292.2624,
-  "score_before": 3580,
-  "score_after": 3580,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:5d5d17e4d485271966ba200b7f28154ef11df161574496a1d09b8890ec720801"
- },
- {
   "function": "main",
   "text": "Still 415 after 3 more variants this claim (no local pointer, operand swap, u8* p). The C body matches; the only difference is in the prologue/first call: target does 'sw ra; sw s1; jal osInitialize; sw s0' (s0 saved in the call's delay slot), ours saves s0 before the jal and has a nop there. Likely the original keeps s0 unused until after the if/else (it is only set to D_80039ED0 later), so the compiler's register saves differ, possibly from how D_80039ED0/D_80039D20 are addressed (target: lui s1 / addiu s1 = &D_80039D20 and lui s0 / addiu s0 = D_80039ED0 right before the calls). Next step: try computing 's0 = D_80039ED0' and '&D_80039D20' as locals declared after the if/else, or add a volatile-free temp for the osCreateThread stack arg (D_80039ED0 + 0x2000 stored at 0x10(sp)).",
   "by": "claude-haiku-62",
@@ -3561,15 +3552,6 @@
   "score_before": 25,
   "score_after": 25,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9a3a6052621ffe44906bffc04ed3013de94a580de648a82a1078cedb491482e5"
- },
- {
-  "function": "sfxStart",
-  "text": "Still not matched after more compiles; best remains score 2440 (revisions b8e9e60046e978c1d71d / 53718b4296be58e1d66b; callback typed (u32, void*, s32) is neutral). The first mismatch is the early D_800233B2 test: target is lhu/sll/sra with the sra value kept in a2 and reused for the `sw -1` store; the C forms tried either give a plain zero compare or an lh load (2510). Tried: local repairs (3 variants, none better), osSendMesg one-arg (worse). Next step: find a source form that keeps the s16 value live across the store (e.g. read the test word into an s16 local and store through it), and check whether arg1 should be moved to a3 before the test.",
-  "by": "claude-haiku-62",
-  "created_at": 1797193369.601055,
-  "score_before": 3580,
-  "score_after": 2440,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:5d5d17e4d485271966ba200b7f28154ef11df161574496a1d09b8890ec720801"
  },
  {
   "function": "phaseResetToStateFive",
@@ -4860,15 +4842,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7b15268f684731e57a382f1b5dc3278b6848864c822d29244007646bbbcc24c5"
  },
  {
-  "function": "sfxStart",
-  "text": "Not matched; saved best 2440 (revision b8e9e60046e978c1d71d). Tried the local-temp form (t = (s16)D_800233B2) -> 2510, worse. Writing the s16 cast directly gives lh rather than lhu/sll/sra. Moving on because repeated variants of the head test have not improved. Next step: start from the saved best, and try expressing the head as a u16 load cast to s16 in a separate statement so the sra value lives in a2 for both the bnez and the -1 store.",
-  "by": "claude-haiku-63",
-  "created_at": 1797197716.052657,
-  "score_before": 2440,
-  "score_after": 2440,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:5d5d17e4d485271966ba200b7f28154ef11df161574496a1d09b8890ec720801"
- },
- {
   "function": "assetTableInit",
   "text": "Not matched; saved best 4850 (revision e1683c89343bd72e6dfc). Tried: split `if (x&7)` tests (5385), an if/else-if on a&7 and b&7 (5070). Both worse. The target computes `subu $t3,$a0,$v1` twice (once in a delay slot before the break path and once after), and reloads D_B025EF10 with lui/addiu for the base after the diff, so the diff is probably computed separately in each path of the test. Next step: write the diff inside each branch of the a&7 / b&7 test rather than once before it, and keep base from a fresh reload of D_B025EF10.",
   "by": "claude-haiku-63",
@@ -5751,15 +5724,6 @@
   "score_before": 360,
   "score_after": 360,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:bda4e8a45391f6cae5fb1571bc3801b69b660ef5fb46b6a87c2ed6ba3c4da0a9"
- },
- {
-  "function": "sfxStart",
-  "text": "Compiled the suggested next step (s16 head local, `*(s32 *)head = -1`): 2510, worse than saved best 2440, and the head still compiles to lh/mtc1 ordering rather than lhu/sll/sra with the value in $a2. Saved best 2440 stands. Next step: the head needs the load to be an unsigned u16 read followed by an explicit (s16) cast in an expression (e.g. `s32 h = (s16)(u16)D_800233B2;`), and the store target must reuse that same value; try that before changing the loop.\n\nStopping here. Two compiles this claim (2510 both: head cast forms lh/sll-sra mismatch). Saved best 2440 stands. Next step: compiler_experiments on the head expression alone (u16 load then s16 cast, value reused by the store) before editing the loop body.",
-  "by": "claude-haiku-63",
-  "created_at": 1797204157.914135,
-  "score_before": 2440,
-  "score_after": 2440,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:5d5d17e4d485271966ba200b7f28154ef11df161574496a1d09b8890ec720801"
  },
  {
   "function": "func_80021690",
@@ -7763,14 +7727,6 @@
   "score_after": 1985
  },
  {
-  "function": "sfxStart",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; not compiled this claim. The current candidate in the claim does not compile (func.sn.i:351 invalid type argument of unary *, from the `*(s32 *)(s16)D_800233B2 = -1` store) and still has the dead_count_* locals that must be removed before any score is meaningful. Saved best 2440 (revision b8e9e60046e978c1d71d) is the source to start from. Previous agents' trials: local temp (s16) D_800233B2 -> 2510; direct s16 cast -> lh/mtc1 ordering instead of lhu/sll/sra. Next step: from saved best, rewrite the head as an explicit u16 load cast to s16 (lhu, sll, sra) with the shifted value kept in $a2, and drop the dead_count_* locals.",
-  "by": "claude-haiku-62",
-  "created_at": 1797269250.626339,
-  "score_before": 1215,
-  "score_after": 1215
- },
- {
   "function": "checkStackSlot",
   "text": "Session claude-haiku-63: under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float the clean rewrite (mark = var_s1 copy before the while) scores 90, not exact (150 under the function's own profile). Declaring mark = 1 directly gives the same 90 (compiler copy-propagates). try_local_repairs families (signedness, prototype, temp hoists, do-while, base-pointer) all worse or equal at 150. Remaining diff: target saves ra/s4/s3/s2 in prologue with `move $s3,$s1` placed after `ori $s2`, after the beqz; ours hoists the move before the s3 store, and the beqz offset differs by one instruction (0x2a vs 0x29). Next step: find a source shape where the s3 value is a separate variable assigned after the FACE constant load, or where the compare value is not a plain copy of the counter.",
   "by": "claude-haiku-63",
@@ -8139,14 +8095,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:16b01e1ebcb2ad76a870952ccee60c277c5df733a77069734d1665a59235040e"
  },
  {
-  "function": "sfxStart",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; released at low effort. The inherited candidate is broken (func.sn.i:351 invalid unary * from `*(s32 *)(s16)D_800233B2 = -1`) and is full of dead_count_* locals, so it is not a usable baseline. Saved best 2440 stands. Target shape from get_assembly: prologue stores D_800236B4 = &D_80000880 and `sw -1` at 0($a2) (a2 is the head pointer from a load of D_800233B2) when arg0 >= 0x87; the slot scan loop at .L800077E4 is 16 slots with stride 0x10 (state at 0, id at 4, time at 0xC, life/b12/b13 at 0x10 range, cb at 8 in the struct as written); `sltiu $t1,$a0,0x44` picks scale 20000.0f vs 32767.0f; the life value is trunc.w.s(D_800233F8 * arg2 * scale) then sh. Next step: rewrite from scratch using a Slot struct with those offsets (not the dead_count locals), keep the head load as a plain `s16 head = D_800233B2` read, and check the 0x87 and 0x44 branch order against the assembly before tuning registers.",
-  "by": "claude-haiku-62",
-  "created_at": 1797270415.401369,
-  "score_before": 1215,
-  "score_after": 1215
- },
- {
   "function": "updateSceneSlotEvents",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float, the handoff C with the __base_D_800E56C0 local (temp_v1 = D_80176334 loaded first, D_800E5460 stored before the branch) scores 170 (97.4%). Clean rewrite without the __base local scored 905. Tried under 0006: idx local (170), n = D_80176328 local (170), both same diff. Remaining diff is pure regalloc: target loads D_80176328 into $v1 and computes x*0x38 in $v0, ours loads into $v0 and computes in $v1; the sh of D_800E5450 is also placed differently. Next step: try the original's |= ordering with the 0x38 product as `D_80176328 * 56` (one literal), or make D_80176328 an s16/u16 to change the lw/sll shape.",
   "by": "claude-haiku-63",
@@ -8432,15 +8380,6 @@
   "score_before": 3105,
   "score_after": 3015,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:388b18417f897366f5abb988e5881b3874a44b3876a08dbf3f4dc7d2ac830e96"
- },
- {
-  "function": "sfxStart",
-  "text": "Not matched after 4 compiles. Best candidate scores 2600, worse than saved best 1215, so restore the saved best before continuing. Verified from target asm: struct Slot is 0x18 bytes (state@0, id@8, time@0xC, life@0x10 u16, b12@0x12, b13@0x13, cb@0x14). Scale is D_80000898 when arg0<0x44U, else D_8000089C (not literals). The 0.7f time is D_80000894. There is no second b13=0 store. The `if (arg0 >= 0x87U)` block stores `*(s32*)v = -1` with v = (s16)D_800233B2, which is 0 in that branch. Remaining diff: the target loads D_800233B2 with lhu, then sll/sra 16, then sra into a2, and that drives the register and branch diffs. Tried with no change in output: `v = (s16) D_800233B2`, `v = D_800233B2; v = (s16) v`, and `v = (s32)(s16)(u16)D_800233B2`. All stay at 2600. Next step: find a source form that yields lhu + sll + sra for the load, e.g. a u16 local copied into a s16 field, or a different declaration of D_800233B2 (u16 vs s16) in the header.",
-  "by": "claude-haiku-62",
-  "created_at": 1797271415.982039,
-  "score_before": 2440,
-  "score_after": 2440,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:5d5d17e4d485271966ba200b7f28154ef11df161574496a1d09b8890ec720801"
  },
  {
   "function": "updateSceneSlotEvents",
@@ -10223,15 +10162,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7b15268f684731e57a382f1b5dc3278b6848864c822d29244007646bbbcc24c5"
  },
  {
-  "function": "sfxStart",
-  "text": "Not matched. Verified from target asm: the 3rd arg is an f32 passed in $a2 (mtc1 $a2,$f0); arg1 (cb) is copied to $a3 at entry and stored at slot+0x14; the s16 value of D_800233B2 is kept in $a2 and reused as the address of `sw -1` (store to (s32*)0 in the branch arg0>=0x87). One b13=0 store only. Clean rewrite (no dead_count locals, no do-while wrappers) compiles: score 1675 (variant with s16 flag local: 1745). Both are worse than saved best 1215. Remaining diff is register allocation and the early `move $a3,$a1` / `sra`/`sll` sequence before the outer branch.\nClean rewrite of the function body, no extra locals; scale via ternary-free if; `if ((s16) D_800233B2 == 0)` outer guard.\nscore 1675 (76.9%); first mismatch is the entry prologue order: target copies a1 to a3 and computes the sra before the branch; candidate does not.",
-  "by": "claude-haiku-62",
-  "created_at": 1797288817.497202,
-  "score_before": 2440,
-  "score_after": 1675,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:5d5d17e4d485271966ba200b7f28154ef11df161574496a1d09b8890ec720801"
- },
- {
   "function": "func_80021690",
   "text": "Haiku-64: Two compiles this claim, both stuck at 3015 (saved best). (1) Saved C recompiled under its own profile: no change. (2) Typing D_80001180/D_80001188 as extern f32 with an f32 temporary for arg0: score unchanged, same diff. The target loads the constant as lwc1 pairs (%lo and +4) and spills arg0 with swc1 $f21/$f20 at 0x20/0x24($sp); ours uses ldc1/sdc1 and cvt.d.s $f20,$f12. Structural mismatch in the float-to-double and constant handling, not fixed by declaration changes alone. Next step: test the call-argument shape of int64ToDouble (the target appears to pass the 64-bit value in a pair of GPRs, which the current draft does not reproduce), or try a different sign/cast order for the (s64)(u32)y<<32 term.",
   "by": "claude-haiku-62",
@@ -10466,15 +10396,6 @@
   "created_at": 1797290186.709987,
   "score_before": 150,
   "score_after": 150
- },
- {
-  "function": "sfxStart",
-  "text": "Not matched. Clean rewrite (no dead_count locals, single b13=0 store, scale from D_80000898/D_8000089C via ternary, time from D_80000894) compiles at 2530 in this session; saved best 1215 is untouched. try_local_repairs (loop_goto, s16 extern, hoisted i=0) all worse than 2530. Target hoists mtc1 $a2 and the D_80000894 load ahead of the D_800233B2 test, and puts sw $ra in a delay-slot position after bnez; my output puts sw $ra first and loads later. Next step: try keeping arg2 and the 0.7f constant in locals loaded before the if, and check whether the ternary scale should be an if/else assignment; and test whether an explicit (s16) local for D_800233B2 changes the lhu/lui placement.\nclean rewrite with single b13 store, ternary scale, and four local_repairs families (loop_goto_form, global_scalar_type, allocation_lever)\n2530 unchanged across all variants; no variant beat baseline",
-  "by": "claude-haiku-62",
-  "created_at": 1797290241.4943948,
-  "score_before": 1675,
-  "score_after": 1675,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:5d5d17e4d485271966ba200b7f28154ef11df161574496a1d09b8890ec720801"
  },
  {
   "function": "func_80021690",
@@ -11117,15 +11038,6 @@
   "score_before": 150,
   "score_after": 150,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7b15268f684731e57a382f1b5dc3278b6848864c822d29244007646bbbcc24c5"
- },
- {
-  "function": "sfxStart",
-  "text": "Not matched. Clean rewrite (no dead_count locals; literal-free: time=D_80000894, scale from D_80000898/D_8000089C via if; life via D_800233F8) compiles at 2440 at revision b8e9e60046e978c1d71d. Local repairs (loop_goto, s16 extern, hoisted i=0) all worse (2510-2880). Saved best 1215 remains the best saved candidate. Target facts: cb stored at slot+0x14 (via v1=a1+0x10), b13 stored once at 0x13 before b12 at 0x12, state=2 stored last; target copies arg1 to $a3 before the bnez on D_800233B2; sw $ra is placed after the bnez; mtc1 $a2,$f0 is hoisted to the very top.\nclean rewrite with loop-goto forms, s16 extern, hoisted i=0\n2440 unchanged-by-repairs; all variants worse",
-  "by": "claude-haiku-62",
-  "created_at": 1797295509.617286,
-  "score_before": 1675,
-  "score_after": 1675,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:5d5d17e4d485271966ba200b7f28154ef11df161574496a1d09b8890ec720801"
  },
  {
   "function": "func_800C8734",
@@ -14847,15 +14759,6 @@
   "score_after": 150
  },
  {
-  "function": "sfxStart",
-  "text": "Fresh C draft compiles (score 2530-2600), worse than saved best 1215 (rev b8e9e60046e978c1d71d). Draft structure matches the target: the outer if on D_800233B2 == 0, then the arg0 >= 0x87 block that writes pfsErrorMsg and stores -1 through the loaded value, a 16-slot loop, and arg1(arg0, slot, i) at the end. Remaining diff: the target loads D_800233B2 with lhu, then sll/sra 16 into a2 (keeps the signed value in a2 for the store and the bnez), and it does mtc1 a2->f0 and move a3,a1 before the loop. The compiler folds (s16)/s32 locals to a direct lh, so none of the casts I tried reproduced the lhu+sll+sra. Also the arg2 f32 is read from $a2 first (mtc1 a2,f0), which I did not reproduce. Next step: try a u16 local copied from D_800233B2, then a signed cast to s32 that is used both in the store and the compare, and try arg2 declared as a separate f32 local initialized from the parameter at entry.",
-  "by": "claude-haiku-62",
-  "created_at": 1797807506.699455,
-  "score_before": 2600,
-  "score_after": 2530,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:5d5d17e4d485271966ba200b7f28154ef11df161574496a1d09b8890ec720801"
- },
- {
   "function": "gfxSubmitFrame",
   "text": "[Released without compiling it once; notes not checked by a compile.] Blocked by a literal `break 1,1` that the original has right after the `sw` of pfsErrorMsg (inside the gUpkLoadBusy >= 0x800 branch, at the .L800D1740 join, before the `lui $v1,%hi(gFrameBufferRecords)`). Confirmed with get_assembly(focus=\"break\"). No C idiom in this project emits it. Saved best 2958 under the function's profile (rev d7916b49eaa306586209); the same C scores 2838 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float. The other lines are plain C and the draft structure is right. Next step: find out whether the project header has a trap/assert macro that compiles to `break`; if not, leave this function unmatched until one exists.",
   "by": "claude-haiku-62",
@@ -17390,5 +17293,102 @@
   "score_before": 1125,
   "score_after": 1125,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:d7e466e99e8e1237fe051a19cafda172a10796d2f9f158d8cb0e7d5e5d9d120f"
+ },
+ {
+  "function": "sfxStart",
+  "text": "Not matched. Saved best 3440 (historical). Rewrites this claim scored 4565 and 4635, both worse. The target starts with the (s16) D_800233B2 test as lhu/sll/sra and branches to the end when nonzero. The loop walks 0x10 slots of 0x18 bytes from D_80047E40 (test word at +0, callback at +0x14, u16 at +0x10). Next step: start from the saved best (m2c-style pointer walk with M2C_FIELD offsets) and fix block order, keeping the (s16) test as lhu/sll/sra. Released after 3 no-improvement compiles because the rewrite direction is not converging.",
+  "by": "claude-haiku-63",
+  "created_at": 1797186292.2624,
+  "score_before": 3580,
+  "score_after": 3580,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:5d5d17e4d485271966ba200b7f28154ef11df161574496a1d09b8890ec720801"
+ },
+ {
+  "function": "sfxStart",
+  "text": "Still not matched after more compiles; best remains score 2440 (revisions b8e9e60046e978c1d71d / 53718b4296be58e1d66b; callback typed (u32, void*, s32) is neutral). The first mismatch is the early D_800233B2 test: target is lhu/sll/sra with the sra value kept in a2 and reused for the `sw -1` store; the C forms tried either give a plain zero compare or an lh load (2510). Tried: local repairs (3 variants, none better), osSendMesg one-arg (worse). Next step: find a source form that keeps the s16 value live across the store (e.g. read the test word into an s16 local and store through it), and check whether arg1 should be moved to a3 before the test.",
+  "by": "claude-haiku-62",
+  "created_at": 1797193369.601055,
+  "score_before": 3580,
+  "score_after": 2440,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:5d5d17e4d485271966ba200b7f28154ef11df161574496a1d09b8890ec720801"
+ },
+ {
+  "function": "sfxStart",
+  "text": "Not matched; saved best 2440 (revision b8e9e60046e978c1d71d). Tried the local-temp form (t = (s16)D_800233B2) -> 2510, worse. Writing the s16 cast directly gives lh rather than lhu/sll/sra. Moving on because repeated variants of the head test have not improved. Next step: start from the saved best, and try expressing the head as a u16 load cast to s16 in a separate statement so the sra value lives in a2 for both the bnez and the -1 store.",
+  "by": "claude-haiku-63",
+  "created_at": 1797197716.052657,
+  "score_before": 2440,
+  "score_after": 2440,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:5d5d17e4d485271966ba200b7f28154ef11df161574496a1d09b8890ec720801"
+ },
+ {
+  "function": "sfxStart",
+  "text": "Compiled the suggested next step (s16 head local, `*(s32 *)head = -1`): 2510, worse than saved best 2440, and the head still compiles to lh/mtc1 ordering rather than lhu/sll/sra with the value in $a2. Saved best 2440 stands. Next step: the head needs the load to be an unsigned u16 read followed by an explicit (s16) cast in an expression (e.g. `s32 h = (s16)(u16)D_800233B2;`), and the store target must reuse that same value; try that before changing the loop.\n\nStopping here. Two compiles this claim (2510 both: head cast forms lh/sll-sra mismatch). Saved best 2440 stands. Next step: compiler_experiments on the head expression alone (u16 load then s16 cast, value reused by the store) before editing the loop body.",
+  "by": "claude-haiku-63",
+  "created_at": 1797204157.914135,
+  "score_before": 2440,
+  "score_after": 2440,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:5d5d17e4d485271966ba200b7f28154ef11df161574496a1d09b8890ec720801"
+ },
+ {
+  "function": "sfxStart",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; not compiled this claim. The current candidate in the claim does not compile (func.sn.i:351 invalid type argument of unary *, from the `*(s32 *)(s16)D_800233B2 = -1` store) and still has the dead_count_* locals that must be removed before any score is meaningful. Saved best 2440 (revision b8e9e60046e978c1d71d) is the source to start from. Previous agents' trials: local temp (s16) D_800233B2 -> 2510; direct s16 cast -> lh/mtc1 ordering instead of lhu/sll/sra. Next step: from saved best, rewrite the head as an explicit u16 load cast to s16 (lhu, sll, sra) with the shifted value kept in $a2, and drop the dead_count_* locals.",
+  "by": "claude-haiku-62",
+  "created_at": 1797269250.626339,
+  "score_before": 1215,
+  "score_after": 1215
+ },
+ {
+  "function": "sfxStart",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; released at low effort. The inherited candidate is broken (func.sn.i:351 invalid unary * from `*(s32 *)(s16)D_800233B2 = -1`) and is full of dead_count_* locals, so it is not a usable baseline. Saved best 2440 stands. Target shape from get_assembly: prologue stores D_800236B4 = &D_80000880 and `sw -1` at 0($a2) (a2 is the head pointer from a load of D_800233B2) when arg0 >= 0x87; the slot scan loop at .L800077E4 is 16 slots with stride 0x10 (state at 0, id at 4, time at 0xC, life/b12/b13 at 0x10 range, cb at 8 in the struct as written); `sltiu $t1,$a0,0x44` picks scale 20000.0f vs 32767.0f; the life value is trunc.w.s(D_800233F8 * arg2 * scale) then sh. Next step: rewrite from scratch using a Slot struct with those offsets (not the dead_count locals), keep the head load as a plain `s16 head = D_800233B2` read, and check the 0x87 and 0x44 branch order against the assembly before tuning registers.",
+  "by": "claude-haiku-62",
+  "created_at": 1797270415.401369,
+  "score_before": 1215,
+  "score_after": 1215
+ },
+ {
+  "function": "sfxStart",
+  "text": "Not matched after 4 compiles. Best candidate scores 2600, worse than saved best 1215, so restore the saved best before continuing. Verified from target asm: struct Slot is 0x18 bytes (state@0, id@8, time@0xC, life@0x10 u16, b12@0x12, b13@0x13, cb@0x14). Scale is D_80000898 when arg0<0x44U, else D_8000089C (not literals). The 0.7f time is D_80000894. There is no second b13=0 store. The `if (arg0 >= 0x87U)` block stores `*(s32*)v = -1` with v = (s16)D_800233B2, which is 0 in that branch. Remaining diff: the target loads D_800233B2 with lhu, then sll/sra 16, then sra into a2, and that drives the register and branch diffs. Tried with no change in output: `v = (s16) D_800233B2`, `v = D_800233B2; v = (s16) v`, and `v = (s32)(s16)(u16)D_800233B2`. All stay at 2600. Next step: find a source form that yields lhu + sll + sra for the load, e.g. a u16 local copied into a s16 field, or a different declaration of D_800233B2 (u16 vs s16) in the header.",
+  "by": "claude-haiku-62",
+  "created_at": 1797271415.982039,
+  "score_before": 2440,
+  "score_after": 2440,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:5d5d17e4d485271966ba200b7f28154ef11df161574496a1d09b8890ec720801"
+ },
+ {
+  "function": "sfxStart",
+  "text": "Not matched. Verified from target asm: the 3rd arg is an f32 passed in $a2 (mtc1 $a2,$f0); arg1 (cb) is copied to $a3 at entry and stored at slot+0x14; the s16 value of D_800233B2 is kept in $a2 and reused as the address of `sw -1` (store to (s32*)0 in the branch arg0>=0x87). One b13=0 store only. Clean rewrite (no dead_count locals, no do-while wrappers) compiles: score 1675 (variant with s16 flag local: 1745). Both are worse than saved best 1215. Remaining diff is register allocation and the early `move $a3,$a1` / `sra`/`sll` sequence before the outer branch.\nClean rewrite of the function body, no extra locals; scale via ternary-free if; `if ((s16) D_800233B2 == 0)` outer guard.\nscore 1675 (76.9%); first mismatch is the entry prologue order: target copies a1 to a3 and computes the sra before the branch; candidate does not.",
+  "by": "claude-haiku-62",
+  "created_at": 1797288817.497202,
+  "score_before": 2440,
+  "score_after": 1675,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:5d5d17e4d485271966ba200b7f28154ef11df161574496a1d09b8890ec720801"
+ },
+ {
+  "function": "sfxStart",
+  "text": "Not matched. Clean rewrite (no dead_count locals, single b13=0 store, scale from D_80000898/D_8000089C via ternary, time from D_80000894) compiles at 2530 in this session; saved best 1215 is untouched. try_local_repairs (loop_goto, s16 extern, hoisted i=0) all worse than 2530. Target hoists mtc1 $a2 and the D_80000894 load ahead of the D_800233B2 test, and puts sw $ra in a delay-slot position after bnez; my output puts sw $ra first and loads later. Next step: try keeping arg2 and the 0.7f constant in locals loaded before the if, and check whether the ternary scale should be an if/else assignment; and test whether an explicit (s16) local for D_800233B2 changes the lhu/lui placement.\nclean rewrite with single b13 store, ternary scale, and four local_repairs families (loop_goto_form, global_scalar_type, allocation_lever)\n2530 unchanged across all variants; no variant beat baseline",
+  "by": "claude-haiku-62",
+  "created_at": 1797290241.4943948,
+  "score_before": 1675,
+  "score_after": 1675,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:5d5d17e4d485271966ba200b7f28154ef11df161574496a1d09b8890ec720801"
+ },
+ {
+  "function": "sfxStart",
+  "text": "Not matched. Clean rewrite (no dead_count locals; literal-free: time=D_80000894, scale from D_80000898/D_8000089C via if; life via D_800233F8) compiles at 2440 at revision b8e9e60046e978c1d71d. Local repairs (loop_goto, s16 extern, hoisted i=0) all worse (2510-2880). Saved best 1215 remains the best saved candidate. Target facts: cb stored at slot+0x14 (via v1=a1+0x10), b13 stored once at 0x13 before b12 at 0x12, state=2 stored last; target copies arg1 to $a3 before the bnez on D_800233B2; sw $ra is placed after the bnez; mtc1 $a2,$f0 is hoisted to the very top.\nclean rewrite with loop-goto forms, s16 extern, hoisted i=0\n2440 unchanged-by-repairs; all variants worse",
+  "by": "claude-haiku-62",
+  "created_at": 1797295509.617286,
+  "score_before": 1675,
+  "score_after": 1675,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:5d5d17e4d485271966ba200b7f28154ef11df161574496a1d09b8890ec720801"
+ },
+ {
+  "function": "sfxStart",
+  "text": "Fresh C draft compiles (score 2530-2600), worse than saved best 1215 (rev b8e9e60046e978c1d71d). Draft structure matches the target: the outer if on D_800233B2 == 0, then the arg0 >= 0x87 block that writes pfsErrorMsg and stores -1 through the loaded value, a 16-slot loop, and arg1(arg0, slot, i) at the end. Remaining diff: the target loads D_800233B2 with lhu, then sll/sra 16 into a2 (keeps the signed value in a2 for the store and the bnez), and it does mtc1 a2->f0 and move a3,a1 before the loop. The compiler folds (s16)/s32 locals to a direct lh, so none of the casts I tried reproduced the lhu+sll+sra. Also the arg2 f32 is read from $a2 first (mtc1 a2,f0), which I did not reproduce. Next step: try a u16 local copied from D_800233B2, then a signed cast to s32 that is used both in the store and the compare, and try arg2 declared as a separate f32 local initialized from the parameter at entry.",
+  "by": "claude-haiku-62",
+  "created_at": 1797807506.699455,
+  "score_before": 2600,
+  "score_after": 2530,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:5d5d17e4d485271966ba200b7f28154ef11df161574496a1d09b8890ec720801"
  }
 ]
