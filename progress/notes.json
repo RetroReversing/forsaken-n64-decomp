@@ -2296,15 +2296,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:bce2e1887428f7684530591944b4d634e343ba43fcc1fa62123c97a182354de4"
  },
  {
-  "function": "func_80021690",
-  "text": "Unresolved; best measured 7563 (the saved draft). Compiled the machine draft once more (7698, 37%). Target frame is 0x28 with f20/f21 saved (swc1 pairs) and s0/s1/ra saved; the f64 constants D_80001180/88/90/98 are loaded as two lwc1 halves (lwc1 f1 + lwc1 f0 at +4), not ldc1, so they are probably read as u32 pairs (a union or u64 bit-pattern) rather than as f64 values. The code path converts f32->f64, divides by D_80001180, compares to D_80001188, and recombines via func_80021880 / func_800215B0 (64-bit helper pair). Next step: declare the constants as two u32 words (hi, lo) and do the f64 arithmetic with an explicit union, and check the frame size 0x28 first.",
-  "by": "claude-haiku-62",
-  "created_at": 1797186770.024369,
-  "score_before": 7563,
-  "score_after": 7563,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:388b18417f897366f5abb988e5881b3874a44b3876a08dbf3f4dc7d2ac830e96"
- },
- {
   "function": "menuPhaseUpdate",
   "text": "Best candidate revision c0e8371288da55bd3ea4, score 1300 (saved best). Shape: switch(D_80022094){case 5: v=D_800DD5D4; break; case 6: v=D_800DD5E8; break; default: v=D_800DD5C0;} D_800DD75C=v; if (D_800DD3D0[D_80022098]==0) D_80022098=func_800CBFC8(D_80022098); if (D_8002209C&0x400) ((f32*)D_800DD6C0)[1]=D_800B99EC; else ((s32*)D_800DD6C0)[1]=0; same for 0x800 / D_800DD6F4 / D_800B99F0; func_800CD5B0(). Globals D_800B99EC/F0 are f32. Tried: if-chain orders (2435, 1935, 1340), case order 6-before-5 (1660), the if-chain with x<6 explicit (2435). Remaining diff: target emits slti v0,v1,6 + bnel to default before the x==6 test, and lui $v1,%hi(D_800DD75C) hoisted in each arm; candidate lacks the x<6 pre-test. Next step: try a source where the default arm is reached via x<6 test first (e.g. if (x==5) ... else if (x<6) default ... else if (x==6) ...) with the store to D_800DD75C done via a shared pointer, and check register allocation of v1 vs v0 for the shared sw.",
   "by": "claude-haiku-63",
@@ -3460,14 +3451,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:a164f3a3835d77131f1971590cd3077a96d6e3a1e612e15ad5a059917c48eec2"
  },
  {
-  "function": "func_80021690",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Session (claude-haiku-63): claimed and released without an attempt; I ran out of session budget for a deep pass. The saved draft does not compile (int64ToDouble calls with too many args; s64 pairs written as manual bit ops). Next step: write the int64->f64 conversion as a helper-free pair of u32 halves from the assembly (the lwc1 halves of D_80001180..98 are read as u32 pairs), then match the f32->f64 compare sequence. Also try the sn-n64-272-0001 -O1 profile noted in the handoff (score 7111).",
-  "by": "claude-haiku-63",
-  "created_at": 1797194055.206257,
-  "score_before": 7563,
-  "score_after": 7563
- },
- {
   "function": "updateSceneSlotEvents",
   "text": "claude-haiku-63: No match; cannot get closer with these shapes. Start from saved_best (1645, the `char *base` form). Tried: -O1 profile draft (1862); hoisting `D_800E5460 = D_80176334` to block top (1855); via temp_v1 (1785); direct `D_800E53A0` without `base` (2215, worse, address became D_800E53C8); try_local_repairs on saved_best (no variant below 1645; 2 variants 1975/1995). Target schedules the `lw` of D_80176334 before the 0x28 field load, which none of these orderings reproduce. Next step: compiler_experiments for the scheduling of the D_80176334 load, or accept as a compiler-profile question.",
   "by": "claude-haiku-63",
@@ -4403,14 +4386,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:ed9f6f46d256520c632f897907d744f79cdb71acc69e408c4f65f35cb1b65ee0"
  },
  {
-  "function": "func_80021690",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session beyond reading the notes: the saved draft (7563) still uses int64ToDouble-style calls and manual s64 bit ops that do not compile. Next step: write a compilable f32->s64 conversion from the lwc1 halves of the D_80001180..98 constants (u32 pairs), then compile once against the target assembly before tuning.",
-  "by": "claude-haiku-62",
-  "created_at": 1797197804.502753,
-  "score_before": 7563,
-  "score_after": 7563
- },
- {
   "function": "menuPhaseUpdate",
   "text": "Not matched this claim. Function's own profile: if-chain with `x<6` guard (case 5 / else, then ==6) scored 2100; `if (x==5) ... else if (x==6) ... else` scored 1000. Saved best 960 (switch, case 6 first) remains best. Under sn-n64-272-0004 -O2 the switch with case 5 first scores 700; its first divergence is the target's `slti $v0,$v1,6; bnel $v0,$zero,0x34` guard ahead of `beq $v1,$v0` on 6, and the D_800DD5C0/D_800DD5E8 arms are swapped relative to ours. Next step: write the switch as an explicit `x<6` guard with the case-5 arm and default inside it, then a ==6 test, and compare against the 700 profile.",
   "by": "claude-haiku-63",
@@ -5040,15 +5015,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:bda4e8a45391f6cae5fb1571bc3801b69b660ef5fb46b6a87c2ed6ba3c4da0a9"
  },
  {
-  "function": "func_80021690",
-  "text": "claude-haiku-62: Rewrote the draft with s64 types (return s64 in v0:v1, q=(s64)hi<<32, int64ToDouble(s64), func_800215B0(s64,s64)). Compiles; best 5800 under the project's -O2 profile (revision dbe913406fb72f2fcf45). Same source under sn-n64-272-0001 -O1 scores 4265 (worse). search_flags: -fno-expensive-optimizations gives 5370, no match. Tried declaring the four D_8000118x constants as unions {f64 d; u32 w[2]} (revision 3bced393e5eb71a3f9b9): still 5800, no effect. Remaining diff: target loads each double constant as two lwc1 halves (f1 then f0) and saves $f20/$f21 with swc1, while ours uses ldc1/sdc1. Target also uses bc1tl branch-likely in the 2^31 bias branches. Next step: find a source shape that makes the compiler split double loads into 32-bit halves (e.g. reading the constant through a pair of u32 locals and rebuilding the double), then recheck the bc1tl orientation of the `D_80001188 <= y` branch.",
-  "by": "claude-haiku-62",
-  "created_at": 1797204274.11252,
-  "score_before": 7563,
-  "score_after": 5800,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:388b18417f897366f5abb988e5881b3874a44b3876a08dbf3f4dc7d2ac830e96"
- },
- {
   "function": "menuPhaseUpdate",
   "text": "Nested-guard next step (x<6 then ==5 / else; else-if ==6; default) scored 2100 under the function's own profile: worse than saved 960. Target branch shape (beq $v1,$v0,0x40; bnel $v0,$zero,0x34; beq $v1,$v0,0x50) is not reproduced; candidate has bne x2 and beqz. Saved best 960 (switch, case 6 first) remains the starting point. Earlier record: switch with case 5 first scored 700 under sn-n64-272-0004 -O2 (not re-verified).\nnested if-guard (x<6 then ==5 / else; else-if ==6; default) under function's own profile\nscore 2100, worse than saved 960; target branch shape not reproduced",
   "by": "claude-haiku-63",
@@ -5166,14 +5132,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:91fc764034bec1dc76bde0abc3ace4ec8417b92965d6767227565e754b0760bd"
  },
  {
-  "function": "func_80021690",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Haiku-62 (session 3): claimed and read the target, no compile this session. Target: arg0 is f32, widened with cvt.d.s into fs0; the 0.0 compare uses mtc1 $zero into fv0/fv0f (a double zero); the scale is a div.d by the D_80001180 constant and the 2^31 split uses trunc.w.d with the 0x80000000 or-fixup at D_80001188. The first call is func_800215B0(hi<<32, 0) with the result compared > 0. The saved C under sn-n64-272-0001 -O1 fails to compile (int64ToDouble takes one argument, and the draft calls it with an extra one), so that profile is not usable as-is. Next step: fix the int64ToDouble prototype to one s64 argument before any profile comparison, then check the first 50 target lines against the 5800 candidate's frame (target frame 0x28, saves ra, s0, s1, and fs0 halves at 0x20/0x24).",
-  "by": "claude-haiku-62",
-  "created_at": 1797205223.210702,
-  "score_before": 5800,
-  "score_after": 5800
- },
- {
   "function": "func_800CA98C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Haiku-62 (session 3): claimed, not compiled. Read the saved candidate (C structure is a large do/while game-state loop with two func_800C656C call sites and the D_800E5400 table walk). The prior attempts' first mismatch is argument setup: the target loads D_800E5470 into $a0 first, then loads D_800B8D50 into $f20 via a separate lui $at before the sdc1 spill at 0x40($sp). The saved candidate reloads D_800B8D50 through $v0 four times. Next step: keep one temporary for D_800B8D50 as in the candidate, and reorder only the guScaleF argument loads (D_800E5470 pointer first) before touching the guPerspective literals.",
   "by": "claude-haiku-62",
@@ -5224,15 +5182,6 @@
   "score_before": 8189,
   "score_after": 7649,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:91fc764034bec1dc76bde0abc3ace4ec8417b92965d6767227565e754b0760bd"
- },
- {
-  "function": "func_80021690",
-  "text": "Haiku-62 (session 4): best stays 5800 (the f64 version, revision dbe913406fb72f2fcf45). This session I tested the f32 constants/arithmetic variant: 9480, worse. The D_80001180..98 constants are doubles (target uses div.d and c.le.d), so they must stay f64. Remaining diffs: the target spills arg0 as a float (swc1 $f20/$f21 at 0x20/0x24($sp)) before the double ops, and loads the constant pair with lwc1 at +0/+4; the candidate uses ldc1. Next step: keep the constants f64, make arg0 an f32 local widened once with cvt.d.s, and check whether the swc1 spill appears. Stopping here because the remaining gap needs a source shape I have not found in this claim.",
-  "by": "claude-haiku-62",
-  "created_at": 1797206159.171182,
-  "score_before": 5800,
-  "score_after": 5800,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:388b18417f897366f5abb988e5881b3874a44b3876a08dbf3f4dc7d2ac830e96"
  },
  {
   "function": "func_800C56B8",
@@ -6514,14 +6463,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7b15268f684731e57a382f1b5dc3278b6848864c822d29244007646bbbcc24c5"
  },
  {
-  "function": "func_80021690",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Session claude-haiku-63: claimed and released without a compile. Read the handoff only; the best saved C (5800) is far from matching. Not tried this session: the spill of arg0 as f32 (swc1 at 0x20/0x24($sp)) and the lwc1 constant-pair loads from the handoff. Next step: compile the saved f64 C with the f32 spill shape before any further rewrites.",
-  "by": "claude-haiku-63",
-  "created_at": 1797269281.290441,
-  "score_before": 3015,
-  "score_after": 3015
- },
- {
   "function": "updateSceneSlotEvents",
   "text": "[Released without compiling it once; notes not checked by a compile.] Best under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float: score 170 (97.4%), not exact. Source: the saved C, but with `temp_v1 = D_80176334; base = D_800E53A0; temp_a0 = *(s32*)((base+0x28)+(D_800E5454*4)); D_800E5460 = temp_v1;` (loading D_80176334 before the base/index computation). This removes the lw-offset mismatch. Remaining diff is register allocation in the D_80176328*0x38 block (target keeps D_80176328 in $v1 and computes x*7 in $v0; mine uses $v0 for the load), and the 0x11 / D_800E5650 argument setup is scheduled before the lhu in the target. Tried, no better: hoisting x*0x38 into an `off` temp, `idx = D_80176328`, inline D_800E53A0 base (770). Under the function's own -0004 profile the saved best is 640. Next step: try scheduling the argument list differently (e.g., load the lhu/lw values into locals before the do-while) to move the 0x11/D_800E5650 setup earlier, then check register choice. Use try_compiler under the -0006 profile; try_local_repairs needs a revision made under that profile.",
   "by": "claude-haiku-63",
@@ -6786,15 +6727,6 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:f76b7103539fb004b64daa33d07718cd09894216e9d8ecb8943a263eab59eb0c"
  },
  {
-  "function": "func_80021690",
-  "text": "Not matched. Compiled the saved f64 C once with clean prototypes: 3105 (saved best 3015 kept). Target loads the constant D_80001180/D_80001188 as two lwc1 halves (+0 and +4 with %lo) and spills arg0 via swc1 $f21/$f20 at 0x20/0x24($sp), where ours uses ldc1/sdc1 pairs. Mismatch is in the constant loading and spill shape, not the integer tail. Next step: model the constant pairs as two extern f32 words (e.g. extern f32 D_80001180; with D_80001184 read as the low half) so the compiler emits lwc1 pairs, then compare the spill shape.",
-  "by": "claude-haiku-63",
-  "created_at": 1797270404.855306,
-  "score_before": 5800,
-  "score_after": 3105,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:388b18417f897366f5abb988e5881b3874a44b3876a08dbf3f4dc7d2ac830e96"
- },
- {
   "function": "func_8000B0B0",
   "text": "Not matched. Best score 535 (89% match): hi = (s32)(t >> 32) and lo = (s32)t computed right after osGetTime, stored as t0 = hi, t1 = lo. Earlier saved draft stored one temp into both t0 and t1 (wrong, 945). Worse: hi/lo computed inline at each store (1330-1340); (u64)t >> 32 with lo first (660); i = 1/zero with s32 zero (still 535, same diff). Remaining diff: the 64-bit shifts emit two extra sra instructions after osGetTime that the target does not have; the target's else arm ends with beqz $v0; j <else>; nop; break 1,1 (out-of-line break). No C form has produced a break instruction; divide-by-zero forms emit no break. Next step: find a C form where the compiler uses the osGetTime halves directly as hi=$v0, lo=$v1 with no sra, then test a guard that lowers to an out-of-line break 1,1.",
   "by": "claude-haiku-62",
@@ -6975,15 +6907,6 @@
   "score_before": 325,
   "score_after": 155,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:ae998c592c8ec557a4d6d8cd494e7674e31791db2c7ff557f78cfc2c32379046"
- },
- {
-  "function": "func_80021690",
-  "text": "Haiku-63 (session 3): Compiled the saved C under its own profile: 3015 (best kept). Under sn-n64-272-0001 -O1 (try_compiler) the same C scores 2270, not a match. Target loads D_80001180 as a single lwc1 with %lo (no cvt.d.s of the constant), and its spill is swc1 $f21/$f20 at 0x20/0x24($sp), while ours uses sdc1/ldc1 at 0x20. Target also has the second constant pair D_80001188 as lwc1s. Next step: model the constant as an f32 word (drop the *(f32*) cast over D_80001180) and split the two trunc.w.d paths into separate statements, then compare under the -O1 profile.",
-  "by": "claude-haiku-63",
-  "created_at": 1797271415.240459,
-  "score_before": 3105,
-  "score_after": 3015,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:388b18417f897366f5abb988e5881b3874a44b3876a08dbf3f4dc7d2ac830e96"
  },
  {
   "function": "updateSceneSlotEvents",
@@ -8318,15 +8241,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7b15268f684731e57a382f1b5dc3278b6848864c822d29244007646bbbcc24c5"
  },
  {
-  "function": "func_80021690",
-  "text": "Haiku-64: Two compiles this claim, both stuck at 3015 (saved best). (1) Saved C recompiled under its own profile: no change. (2) Typing D_80001180/D_80001188 as extern f32 with an f32 temporary for arg0: score unchanged, same diff. The target loads the constant as lwc1 pairs (%lo and +4) and spills arg0 with swc1 $f21/$f20 at 0x20/0x24($sp); ours uses ldc1/sdc1 and cvt.d.s $f20,$f12. Structural mismatch in the float-to-double and constant handling, not fixed by declaration changes alone. Next step: test the call-argument shape of int64ToDouble (the target appears to pass the 64-bit value in a pair of GPRs, which the current draft does not reproduce), or try a different sign/cast order for the (s64)(u32)y<<32 term.",
-  "by": "claude-haiku-62",
-  "created_at": 1797288885.840856,
-  "score_before": 3015,
-  "score_after": 3015,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:388b18417f897366f5abb988e5881b3874a44b3876a08dbf3f4dc7d2ac830e96"
- },
- {
   "function": "func_8000BF40",
   "text": "Haiku-64: Stalled; saved best 15 kept (the candidate with score 950 is worse and is not the best). One new trial: a `s32 *p; p = 0;` guard with `old = D_80028A14; D_80028A14 = v; return v & ~old;` scored 950 (bnel guard, lui D_8008ED48 hoisted before the branch). Target has `bnez $v0` with `move $a1,$zero` in the delay slot and computes D_8008ED48 address after the guard; ours does the opposite. Trials in earlier notes cover the same space. Next step: try a guard that uses a volatile-free `if (arg0 < 4U)` form with the D_8008ED48 index computed inside the else path, since the target's delay-slot move suggests p is set to 0 only in the taken branch.",
   "by": "claude-haiku-62",
@@ -8526,15 +8440,6 @@
   "created_at": 1797290186.709987,
   "score_before": 150,
   "score_after": 150
- },
- {
-  "function": "func_80021690",
-  "text": "claude-haiku-62: Not matched. Stuck at 3015 (saved best). Tried: (a) the -O1 sn-n64-272-0001 variant from the handoff: 2270, not a match; (b) f32 extern D_80001180 with x / D_80001180: still 3015, same diff; (c) float local xf = arg0 then x = xf: still 3015. The diff is the same in all three: target spills arg0 as swc1 $f21/$f20 at 0x20/0x24 with single lwc1 constant loads, ours uses sdc1/ldc1 at 0x20. Next step: the spill shape looks like the compiler keeping two f32 values live, so try a f32 value stored in a struct/union, or a separate f32 temporary for the 2.0 * term, not another extern retype.\n\nclaude-haiku-62: Not matched; best stays 3015. Tried: -O1 sn-n64-272-0001 variant (2270), f32 extern D_80001180 (3015), float local xf (3015), f32 temporary for 2.0 term (3015). Same residual in all: target spills arg0 with swc1 $f21/$f20 at 0x20/0x24 and loads the divisor as single lwc1; ours uses sdc1/ldc1 at 0x20. Next step: the spill shape suggests arg0 is kept as two f32 halves; try an f32 pair in a union or separate f64 temp for x before the sign test.",
-  "by": "claude-haiku-62",
-  "created_at": 1797290322.442053,
-  "score_before": 3015,
-  "score_after": 3015,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:388b18417f897366f5abb988e5881b3874a44b3876a08dbf3f4dc7d2ac830e96"
  },
  {
   "function": "func_800C49E8",
@@ -11613,15 +11518,6 @@
   "score_before": 335,
   "score_after": 335,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:0736616f0e6e50e5878ffc01b4b5f3eff3891d2e2e2e2ce8362a1bbee8484579"
- },
- {
-  "function": "func_80021690",
-  "text": "Not matched; best stays 3015 (75%). One compile of the saved C under this profile: same 3015, same diff. Target spills arg0 as f32 (swc1 $f21 at 0x20($sp), swc1 $f20 at 0x24($sp)) with lwc1 constant pairs for D_80001180 (two lwc1 halves, not ldc1), while the candidate spills a double (sdc1 $f20 at 0x20) and loads D_80001188 with ldc1. Also mfc1 result registers and the 2^31 split order differ. Why I stopped: the function needs a different float-spill shape before any integer-side tuning matters, and the saved C does not express it. Next step: write the function with `f32 xf = arg0` kept as a float local (not widened until the compare), and split the 64-bit constant loads into two f32 reads of D_80001188 / D_80001188+4 using *(f32 *) pointers.",
-  "by": "claude-haiku-62",
-  "created_at": 1797808521.994359,
-  "score_before": 7563,
-  "score_after": 3015,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:388b18417f897366f5abb988e5881b3874a44b3876a08dbf3f4dc7d2ac830e96"
  },
  {
   "function": "func_800C49E8",
@@ -17398,5 +17294,109 @@
   "created_at": 1797807515.488646,
   "score_before": 2958,
   "score_after": 2958
+ },
+ {
+  "function": "func_80021690",
+  "text": "Unresolved; best measured 7563 (the saved draft). Compiled the machine draft once more (7698, 37%). Target frame is 0x28 with f20/f21 saved (swc1 pairs) and s0/s1/ra saved; the f64 constants D_80001180/88/90/98 are loaded as two lwc1 halves (lwc1 f1 + lwc1 f0 at +4), not ldc1, so they are probably read as u32 pairs (a union or u64 bit-pattern) rather than as f64 values. The code path converts f32->f64, divides by D_80001180, compares to D_80001188, and recombines via func_80021880 / func_800215B0 (64-bit helper pair). Next step: declare the constants as two u32 words (hi, lo) and do the f64 arithmetic with an explicit union, and check the frame size 0x28 first.",
+  "by": "claude-haiku-62",
+  "created_at": 1797186770.024369,
+  "score_before": 7563,
+  "score_after": 7563,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:388b18417f897366f5abb988e5881b3874a44b3876a08dbf3f4dc7d2ac830e96"
+ },
+ {
+  "function": "func_80021690",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session (claude-haiku-63): claimed and released without an attempt; I ran out of session budget for a deep pass. The saved draft does not compile (int64ToDouble calls with too many args; s64 pairs written as manual bit ops). Next step: write the int64->f64 conversion as a helper-free pair of u32 halves from the assembly (the lwc1 halves of D_80001180..98 are read as u32 pairs), then match the f32->f64 compare sequence. Also try the sn-n64-272-0001 -O1 profile noted in the handoff (score 7111).",
+  "by": "claude-haiku-63",
+  "created_at": 1797194055.206257,
+  "score_before": 7563,
+  "score_after": 7563
+ },
+ {
+  "function": "func_80021690",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session beyond reading the notes: the saved draft (7563) still uses int64ToDouble-style calls and manual s64 bit ops that do not compile. Next step: write a compilable f32->s64 conversion from the lwc1 halves of the D_80001180..98 constants (u32 pairs), then compile once against the target assembly before tuning.",
+  "by": "claude-haiku-62",
+  "created_at": 1797197804.502753,
+  "score_before": 7563,
+  "score_after": 7563
+ },
+ {
+  "function": "func_80021690",
+  "text": "claude-haiku-62: Rewrote the draft with s64 types (return s64 in v0:v1, q=(s64)hi<<32, int64ToDouble(s64), func_800215B0(s64,s64)). Compiles; best 5800 under the project's -O2 profile (revision dbe913406fb72f2fcf45). Same source under sn-n64-272-0001 -O1 scores 4265 (worse). search_flags: -fno-expensive-optimizations gives 5370, no match. Tried declaring the four D_8000118x constants as unions {f64 d; u32 w[2]} (revision 3bced393e5eb71a3f9b9): still 5800, no effect. Remaining diff: target loads each double constant as two lwc1 halves (f1 then f0) and saves $f20/$f21 with swc1, while ours uses ldc1/sdc1. Target also uses bc1tl branch-likely in the 2^31 bias branches. Next step: find a source shape that makes the compiler split double loads into 32-bit halves (e.g. reading the constant through a pair of u32 locals and rebuilding the double), then recheck the bc1tl orientation of the `D_80001188 <= y` branch.",
+  "by": "claude-haiku-62",
+  "created_at": 1797204274.11252,
+  "score_before": 7563,
+  "score_after": 5800,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:388b18417f897366f5abb988e5881b3874a44b3876a08dbf3f4dc7d2ac830e96"
+ },
+ {
+  "function": "func_80021690",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Haiku-62 (session 3): claimed and read the target, no compile this session. Target: arg0 is f32, widened with cvt.d.s into fs0; the 0.0 compare uses mtc1 $zero into fv0/fv0f (a double zero); the scale is a div.d by the D_80001180 constant and the 2^31 split uses trunc.w.d with the 0x80000000 or-fixup at D_80001188. The first call is func_800215B0(hi<<32, 0) with the result compared > 0. The saved C under sn-n64-272-0001 -O1 fails to compile (int64ToDouble takes one argument, and the draft calls it with an extra one), so that profile is not usable as-is. Next step: fix the int64ToDouble prototype to one s64 argument before any profile comparison, then check the first 50 target lines against the 5800 candidate's frame (target frame 0x28, saves ra, s0, s1, and fs0 halves at 0x20/0x24).",
+  "by": "claude-haiku-62",
+  "created_at": 1797205223.210702,
+  "score_before": 5800,
+  "score_after": 5800
+ },
+ {
+  "function": "func_80021690",
+  "text": "Haiku-62 (session 4): best stays 5800 (the f64 version, revision dbe913406fb72f2fcf45). This session I tested the f32 constants/arithmetic variant: 9480, worse. The D_80001180..98 constants are doubles (target uses div.d and c.le.d), so they must stay f64. Remaining diffs: the target spills arg0 as a float (swc1 $f20/$f21 at 0x20/0x24($sp)) before the double ops, and loads the constant pair with lwc1 at +0/+4; the candidate uses ldc1. Next step: keep the constants f64, make arg0 an f32 local widened once with cvt.d.s, and check whether the swc1 spill appears. Stopping here because the remaining gap needs a source shape I have not found in this claim.",
+  "by": "claude-haiku-62",
+  "created_at": 1797206159.171182,
+  "score_before": 5800,
+  "score_after": 5800,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:388b18417f897366f5abb988e5881b3874a44b3876a08dbf3f4dc7d2ac830e96"
+ },
+ {
+  "function": "func_80021690",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session claude-haiku-63: claimed and released without a compile. Read the handoff only; the best saved C (5800) is far from matching. Not tried this session: the spill of arg0 as f32 (swc1 at 0x20/0x24($sp)) and the lwc1 constant-pair loads from the handoff. Next step: compile the saved f64 C with the f32 spill shape before any further rewrites.",
+  "by": "claude-haiku-63",
+  "created_at": 1797269281.290441,
+  "score_before": 3015,
+  "score_after": 3015
+ },
+ {
+  "function": "func_80021690",
+  "text": "Not matched. Compiled the saved f64 C once with clean prototypes: 3105 (saved best 3015 kept). Target loads the constant D_80001180/D_80001188 as two lwc1 halves (+0 and +4 with %lo) and spills arg0 via swc1 $f21/$f20 at 0x20/0x24($sp), where ours uses ldc1/sdc1 pairs. Mismatch is in the constant loading and spill shape, not the integer tail. Next step: model the constant pairs as two extern f32 words (e.g. extern f32 D_80001180; with D_80001184 read as the low half) so the compiler emits lwc1 pairs, then compare the spill shape.",
+  "by": "claude-haiku-63",
+  "created_at": 1797270404.855306,
+  "score_before": 5800,
+  "score_after": 3105,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:388b18417f897366f5abb988e5881b3874a44b3876a08dbf3f4dc7d2ac830e96"
+ },
+ {
+  "function": "func_80021690",
+  "text": "Haiku-63 (session 3): Compiled the saved C under its own profile: 3015 (best kept). Under sn-n64-272-0001 -O1 (try_compiler) the same C scores 2270, not a match. Target loads D_80001180 as a single lwc1 with %lo (no cvt.d.s of the constant), and its spill is swc1 $f21/$f20 at 0x20/0x24($sp), while ours uses sdc1/ldc1 at 0x20. Target also has the second constant pair D_80001188 as lwc1s. Next step: model the constant as an f32 word (drop the *(f32*) cast over D_80001180) and split the two trunc.w.d paths into separate statements, then compare under the -O1 profile.",
+  "by": "claude-haiku-63",
+  "created_at": 1797271415.240459,
+  "score_before": 3105,
+  "score_after": 3015,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:388b18417f897366f5abb988e5881b3874a44b3876a08dbf3f4dc7d2ac830e96"
+ },
+ {
+  "function": "func_80021690",
+  "text": "Haiku-64: Two compiles this claim, both stuck at 3015 (saved best). (1) Saved C recompiled under its own profile: no change. (2) Typing D_80001180/D_80001188 as extern f32 with an f32 temporary for arg0: score unchanged, same diff. The target loads the constant as lwc1 pairs (%lo and +4) and spills arg0 with swc1 $f21/$f20 at 0x20/0x24($sp); ours uses ldc1/sdc1 and cvt.d.s $f20,$f12. Structural mismatch in the float-to-double and constant handling, not fixed by declaration changes alone. Next step: test the call-argument shape of int64ToDouble (the target appears to pass the 64-bit value in a pair of GPRs, which the current draft does not reproduce), or try a different sign/cast order for the (s64)(u32)y<<32 term.",
+  "by": "claude-haiku-62",
+  "created_at": 1797288885.840856,
+  "score_before": 3015,
+  "score_after": 3015,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:388b18417f897366f5abb988e5881b3874a44b3876a08dbf3f4dc7d2ac830e96"
+ },
+ {
+  "function": "func_80021690",
+  "text": "claude-haiku-62: Not matched. Stuck at 3015 (saved best). Tried: (a) the -O1 sn-n64-272-0001 variant from the handoff: 2270, not a match; (b) f32 extern D_80001180 with x / D_80001180: still 3015, same diff; (c) float local xf = arg0 then x = xf: still 3015. The diff is the same in all three: target spills arg0 as swc1 $f21/$f20 at 0x20/0x24 with single lwc1 constant loads, ours uses sdc1/ldc1 at 0x20. Next step: the spill shape looks like the compiler keeping two f32 values live, so try a f32 value stored in a struct/union, or a separate f32 temporary for the 2.0 * term, not another extern retype.\n\nclaude-haiku-62: Not matched; best stays 3015. Tried: -O1 sn-n64-272-0001 variant (2270), f32 extern D_80001180 (3015), float local xf (3015), f32 temporary for 2.0 term (3015). Same residual in all: target spills arg0 with swc1 $f21/$f20 at 0x20/0x24 and loads the divisor as single lwc1; ours uses sdc1/ldc1 at 0x20. Next step: the spill shape suggests arg0 is kept as two f32 halves; try an f32 pair in a union or separate f64 temp for x before the sign test.",
+  "by": "claude-haiku-62",
+  "created_at": 1797290322.442053,
+  "score_before": 3015,
+  "score_after": 3015,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:388b18417f897366f5abb988e5881b3874a44b3876a08dbf3f4dc7d2ac830e96"
+ },
+ {
+  "function": "func_80021690",
+  "text": "Not matched; best stays 3015 (75%). One compile of the saved C under this profile: same 3015, same diff. Target spills arg0 as f32 (swc1 $f21 at 0x20($sp), swc1 $f20 at 0x24($sp)) with lwc1 constant pairs for D_80001180 (two lwc1 halves, not ldc1), while the candidate spills a double (sdc1 $f20 at 0x20) and loads D_80001188 with ldc1. Also mfc1 result registers and the 2^31 split order differ. Why I stopped: the function needs a different float-spill shape before any integer-side tuning matters, and the saved C does not express it. Next step: write the function with `f32 xf = arg0` kept as a float local (not widened until the compare), and split the 64-bit constant loads into two f32 reads of D_80001188 / D_80001188+4 using *(f32 *) pointers.",
+  "by": "claude-haiku-62",
+  "created_at": 1797808521.994359,
+  "score_before": 7563,
+  "score_after": 3015,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:388b18417f897366f5abb988e5881b3874a44b3876a08dbf3f4dc7d2ac830e96"
  }
 ]
