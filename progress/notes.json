@@ -2393,14 +2393,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:77f74229ea627cd56e02c0998f565513422b00579780d06137c98dabc52faf46"
  },
  {
-  "function": "func_800CAC18",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Tried the m2c draft at the neighbours' -O1 profile (try_compiler, sn-n64-272-0004 -G0 -mips3 -O1): score 13318, worse than the -O1 best of 9968 recorded for this function. Mismatch is structural: target frame is 0x40 with s0-s7 and ra saved; the draft's frame is 0x28. The target hoists the address constants (D_800DCBF8, D_800DCCA0, D_800E54C0, D_800DCD00, lui 0x600) into saved registers, and it keeps D_800E545C and D_8004011C live across the calls. Non-reducible flowgraph in the draft, so the gotos may be the wrong shape. Next step: rebuild the control flow from get_assembly (the loop header at the 0x800CACxx entry and the three branches on D_800E5450 bits 1/3/8), then rewrite the body with those address constants as locals before tuning registers.",
-  "by": "claude-haiku-63",
-  "created_at": 1797189352.9794712,
-  "score_before": 9968,
-  "score_after": 9968
- },
- {
   "function": "func_800CCBDC",
   "text": "Assembly facts (verified against target): s1 is a byte cursor reset to fp at each j. For each i: if s7[i]!=0 or *s1==0 it only advances s1; otherwise s1 advances by 2 in total. If v<10 it writes 0 at the second position; else it writes v-10 there, draws, and advances. Draw: gfx entries are E7000000/0 (pipe sync), then either FC123224/FF67CFE7 + 64646400 pairs (a3==1) or FC327E64/FFFFF7FB with word 0 or 0x23232300 (a3==2 uses 0x23232300, else 0), then FA000000 + (0xFFFFFF00|byte). Position: x=D470+i*D47C, y=D478+j*D480-arg1, z=D474, prim=D46C. The remaining diff is frame and register allocation, not the logic. Note: start_from must be C source, not a revision id; the best attempt is kept without it.\nFull rewrite: j/i nested loops, s1 byte cursor with the three-branch byte logic, per-cell gfx writes via a g pointer, switch on a3 (1 / 2 / default) feeding a common tail that writes FA000000 + 0xFFFFFF00|byte, then func_800C5B4C(arg0, x, D474, y, t0, 0, D46C).\nScore 18700 -> 16816 (8.6%). Frame is 0x68 vs target 0x58; extra s3 cursor and spills. try_local_repairs (spill_normalization, stack_padding) had no untried applicable repairs.",
   "by": "claude-haiku-62",
@@ -3425,14 +3417,6 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:08eb8647d203c334dd4408ff2ba65b905000a7a8774a7d671a44f21957907512"
  },
  {
-  "function": "func_800CAC18",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-63: claimed but not compiled this session; released unattempted. Previous best 9858 (see the handoff). The m2c draft's frame is 0x28 vs target 0x40 (s0-s7 + ra saved), and the target hoists address constants into saved regs. Next step: compile the -O2 profile first (the draft was scored under -O1 only), then try 8-10 saved-reg local constants as in func_800C7790's approach.",
-  "by": "claude-haiku-62",
-  "created_at": 1797194569.440852,
-  "score_before": 9858,
-  "score_after": 9858
- },
- {
   "function": "func_800C88B0",
   "text": "[Released without compiling it once; notes not checked by a compile.] No compile in this session yet. Handoff from the earlier agent still applies: saved best 13995 (the cast-based draft in the handoff scores 14690). Next step: restore saved_best with get_candidate(base=\"saved_best\"), then read D_8011C290 once into a local and derive the temp_v1 + 0x10/0x20/0x30/0x40 pointers from it, and compile with compile_and_diff.",
   "by": "claude-haiku-62",
@@ -4350,14 +4334,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:77f74229ea627cd56e02c0998f565513422b00579780d06137c98dabc52faf46"
  },
  {
-  "function": "func_800CAC18",
-  "text": "Not matched; no scored compile. A hand sketch (display-list writes into a local pointer p, goto-based loop) failed to build because the globals were not declared; it was not a faithful rewrite, so no score is meaningful. Still open from the earlier handoff: the target frame is 0x40 with s0-s7 and ra saved, while the m2c draft (saved best 9858 at -O1) has a 0x28 frame and does not hoist the address constants into saved regs. Next step: compile the m2c draft with the full declarations from get_context at -O2 first, then fix the saved-register pressure by hoisting D_800DCBF8/D_800DCCA0/D_800DCD00 into locals.",
-  "by": "claude-haiku-62",
-  "created_at": 1797198789.86427,
-  "score_before": 9858,
-  "score_after": 9858
- },
- {
   "function": "func_800CCBDC",
   "text": "(claude-haiku-63, session 3) Tried -O1 with two drafts: local-pointer version (g = D_8004011C) scored 16665; direct-global version (D_8004011C[i] writes) scored 20048. Also tried holding t1 in a separate s32 zeroed outside the j loop: 17270 at -O2, worse than the saved best 16795. Target frame is 0x58 and saves s0-s6 plus fp; the t1 accumulator is in s6 (move $s6,$zero; move $t1,$s6) and the base is loaded via lui $s0,%hi(D_8004011C) before the stores. Candidates here use 0x60-0x68 frames with different save sets, so register roles differ across the whole body. Next step: derive the save set from the target prologue first (which of s0-s7/fp are saved and in what order), then match frame size and the t1/s6 role before touching the store expressions.",
   "by": "claude-haiku-63",
@@ -4919,15 +4895,6 @@
   "score_before": 275,
   "score_after": 275,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:14a42af4288e176f6f9463e2c0c3652be010aa2d89b287186a7336db9b245727"
- },
- {
-  "function": "func_800CAC18",
-  "text": "Unmatched; released by claude-haiku-63. Candidate 203afddb compiled at saved score 9858 (46.4%). The first mismatch is structural: the target frame is 0x40 with s0-s3 and ra saved, and it hoists the addresses of D_800E5450, D_800E545C and D_8004011C into saved registers at entry; the candidate has a 0x28 frame and reloads those addresses per use. Fixing this needs a rewrite of the display-list block, not a local edit, and this session's effort did not cover it. Next step: write a fresh C that keeps those three addresses in named locals across the calls so the prologue saves s0-s3, then compile at sn-n64-272-0004 -O2 before trying -O1.",
-  "by": "claude-haiku-63",
-  "created_at": 1797206334.9691148,
-  "score_before": 9858,
-  "score_after": 9858,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:5659d45f11fb31c9f5d7c3b5e6e2b90141a98d29b008d8b5b2541c42fbe98194"
  },
  {
   "function": "func_800CA98C",
@@ -6560,15 +6527,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:8b67beb2a1789d4d1abff3d2bc44f0c82769201d38ee4d641acd593f1f5127ab"
  },
  {
-  "function": "func_800CAC18",
-  "text": "claude-haiku-63: Two compiles under sn-n64-272-0006 -O2 style flags (function's own profile). First compile failed on undeclared globals; second, after adding externs, scored 12307 (saved best 6323). That source was a hand simplification that dropped the m2c draft's conditional blocks (the D_800E5450 & 8 branch and the D_800E5452 timer/callback section), so it is not a faithful rewrite and the score is not evidence about the real structure. Target has a 0x40 frame, s0-s3 and ra saved, and hoists D_800E5450, D_800E545C, D_8004011C and a 0x600 constant into saved registers. Next step: rebuild from the m2c draft keeping all its branches, declare the globals from get_function(section=\"declarations\") first, then compare frame size and address hoisting.",
-  "by": "claude-haiku-62",
-  "created_at": 1797271643.205879,
-  "score_before": 9858,
-  "score_after": 9858,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:5659d45f11fb31c9f5d7c3b5e6e2b90141a98d29b008d8b5b2541c42fbe98194"
- },
- {
   "function": "func_800CCBDC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and reviewed the saved C (score 12615, revision ff3c40ce823cf0836ab8) but did not compile a new attempt; the saved C is far from the target (score in the thousands to tens of thousands, the handoff's 16795 and 20048 were older drafts). Prior notes: target frame 0x58 saving s0-s6 and fp, t1 accumulator in s6 (move $s6,$zero; move $t1,$s6), base loaded via lui; ours has frame 0x60. Next step: rebuild the j/i loop from the target's control flow with s6 as t1 before trying the switch arms; do not start from the permuter output.",
   "by": "claude-haiku-63",
@@ -6825,14 +6783,6 @@
   "score_before": 320,
   "score_after": 320,
   "handoff_inputs": "52c8f0f39b3e6a27b1cbbb8d3dd71e9c7dc689d742149aa1658bb953ecdcd89f:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:77f74229ea627cd56e02c0998f565513422b00579780d06137c98dabc52faf46"
- },
- {
-  "function": "func_800CAC18",
-  "text": "claude-haiku-62 (this session): released at low effort with no usable compile. The one measured compile was my quick sketch, which failed to build because D_800E5450, D_800E5AC0, D_800E5468, D_8004011C and D_800E54B0 were undeclared. It is not a faithful rewrite, so its score means nothing. The candidate is currently that broken sketch; restore the saved best with get_candidate(base=\"saved_best\"). Still open: the target frame is 0x40 with s0-s7 and ra saved, while the m2c draft builds a 0x28 frame. Next step: add the global declarations from get_function(section=\"declarations\"), compile the m2c draft unchanged to get the first real mismatch, then fix the loop-top flag tests (D_800E5450 & 7, & 8, & 1) and the D_800E5AC0 < 0.99f guard before touching the display-list stores.",
-  "by": "claude-haiku-62",
-  "created_at": 1797272755.718701,
-  "score_before": 6323,
-  "score_after": 6323
  },
  {
   "function": "func_800CCBDC",
@@ -7131,14 +7081,6 @@
   "score_before": 320,
   "score_after": 320,
   "handoff_inputs": "52c8f0f39b3e6a27b1cbbb8d3dd71e9c7dc689d742149aa1658bb953ecdcd89f:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:77f74229ea627cd56e02c0998f565513422b00579780d06137c98dabc52faf46"
- },
- {
-  "function": "func_800CAC18",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Haiku-63 (session 2): not attempted in C. The saved draft is a goto-form m2c output (non-reducible flowgraph) scoring 6323 at best. Prior compiles of a hand sketch dropped the D_800E5450 & 8 branch and the D_800E5452 timer/callback section, so they are not evidence. Needs a full manual reconstruction of the 184-instruction body from the assembly, including the display-list writes to D_8004011C, before any compile is meaningful. Next step: restore saved best (get_candidate base=saved_best) and rebuild block by block from get_assembly, starting from the D_800E5450 & 7 / & 8 / & 1 entry tests.",
-  "by": "claude-haiku-63",
-  "created_at": 1797273665.304495,
-  "score_before": 6323,
-  "score_after": 6323
  },
  {
   "function": "func_800CCBDC",
@@ -7972,15 +7914,6 @@
   "handoff_inputs": "52c8f0f39b3e6a27b1cbbb8d3dd71e9c7dc689d742149aa1658bb953ecdcd89f:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:77f74229ea627cd56e02c0998f565513422b00579780d06137c98dabc52faf46"
  },
  {
-  "function": "func_800CAC18",
-  "text": "claude-haiku-62 (session 3): not matched. Saved best (m2c goto draft, 6323) remains the best; my two stub compiles (scores 12307 and 15993) are worse and should be discarded via get_candidate(base=\"saved_best\"). The target is a 184-insn body with a 0x40 frame; the stub only emits 29 insns, so no control-flow judgment was possible. Note: any sketch must declare D_800E5450 (u16), D_800E5AC0 (f32), D_800E5468 (s16) and the callees first, or it fails to build. Next step: write the full body from the asm, starting with the 0x40 prologue and the `lw $a0, D_800E545C` / `lui $s3, D_800E5450` pattern that repeats 13 times, then compile once.",
-  "by": "claude-haiku-62",
-  "created_at": 1797291921.373515,
-  "score_before": 9858,
-  "score_after": 9858,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:5659d45f11fb31c9f5d7c3b5e6e2b90141a98d29b008d8b5b2541c42fbe98194"
- },
- {
   "function": "func_800CCBDC",
   "text": "Haiku-62 (session 3): two more variants, both worse than saved best 12615. (a) Unfolded switch with do/while wrappers removed and D_8004011C re-read per record: 16109. (b) Single local `out` pointer for the record block, written back to D_8004011C once per record: 14337. Target frame is 0x58 with s6 zeroed at 0x40 (`move $s6,$zero` before the j loop), fp at 0x48, s5 at 0x3c, s4 at 0x38, ra at 0x4c; candidates use 0x60 and set t0 instead of t1 for the counter. The target's lui of D_8004011C goes into a register held across the loop, which the candidates don't do. Next step: start from saved_best, not from these; make `t1` (the 12-byte table offset) a loop-carried variable initialised to 0 and keep j as a separate counter, then fix the frame size; the switch body is probably fine as written.",
   "by": "claude-haiku-62",
@@ -8455,15 +8388,6 @@
   "score_before": 20,
   "score_after": 20,
   "handoff_inputs": "52c8f0f39b3e6a27b1cbbb8d3dd71e9c7dc689d742149aa1658bb953ecdcd89f:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:77f74229ea627cd56e02c0998f565513422b00579780d06137c98dabc52faf46"
- },
- {
-  "function": "func_800CAC18",
-  "text": "claude-haiku-62 (session 4): still not matched. Compiled the candidate C (revision 9c8666ae4441a59902cc, score 12233) with the header typedefs removed (u32/u16/s16/s32/f32 are already in the shared header; redefining them is a compile error). The frame is still wrong: target uses addiu $sp,-0x40 with s0-s7 saved, candidate uses -0x28. The target keeps the D_800E545C/D_800E5450 globals in callee-saved registers, so the candidate's reload-every-use pattern is the main structural gap. Saved best (6323, goto-form m2c draft) is still better; restore it with get_candidate(base=\"saved_best\") before any new work.\ncompiled the hand-written loop with typedefs removed\nscore 12233, frame 0x28 vs target 0x40; globals reloaded instead of held in s-registers",
-  "by": "claude-haiku-62",
-  "created_at": 1797328589.449387,
-  "score_before": 9858,
-  "score_after": 9858,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:5659d45f11fb31c9f5d7c3b5e6e2b90141a98d29b008d8b5b2541c42fbe98194"
  },
  {
   "function": "func_800CCBDC",
@@ -10572,15 +10496,6 @@
   "score_before": 20,
   "score_after": 20,
   "handoff_inputs": "52c8f0f39b3e6a27b1cbbb8d3dd71e9c7dc689d742149aa1658bb953ecdcd89f:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:77f74229ea627cd56e02c0998f565513422b00579780d06137c98dabc52faf46"
- },
- {
-  "function": "func_800CAC18",
-  "text": "claude-haiku-62 (session 4): not matched. Clean structured C written from the asm, 2 compiles under the project -O2 profile: while-form 10113 (45%), if+do-while form 9740 (47%); the saved best 6023 is still better. Control flow is right: the loop condition is ((flags&7)==0 || (flags&8) || ((flags&1) && gSceneBlendProgress < D_800B8D5C)), checked both at entry and at the bottom, body = func_800D1538, func_800C7790, gMatrixSlotIndex=0, func_800C70E8(gCurrentMenuPtr), display-list writes (0xBC00000E / gPerspectiveMtx; 0x06000000 with D_800DCBF8, D_800DCCA0, D_800DCD00 as words; 0x01020040 + sceneBlendUpdate() result), optional updateSceneFade if flags&8, func_800C8734(menu->m20, ...), the matrix-buffer call under !(menu->mC&1) (func_800C8F7C(0x12,0), then **(D_800E54C0 + gMatrixBufferIndex*4 + 0x90) into the word after 0x06000000, func_800C9E94), gMenuCachedValue countdown with m18 callback, m2C callback, func_800C94A0 with m20/m10/mE/m0/m2, func_800C993C, func_800C9CE0, func_800C7A2C, gfxEndFrame, sceneTransitionTimerTick, D_800400C0 += guRandom(), gSceneFrameCounter++. Remaining diff: the target hoists every global hi address (gSceneStateFlags s3, gCurrentMenuPtr s1, D_8004011C s0, 0x6000000 s2, D_800DCBF8 s7, D_800DCCA0 s6, D_800E54C0 s5, gMenuCachedValue s4) into callee-saved regs BEFORE the entry flag test, and uses a 0x40 frame; mine keeps them inline and uses a 0x28/0x38 frame, so the first ~12 rows are all prologue. Next step: write the function with local copies of those addresses declared at the top (e.g. u32 k6000000 = 0x06000000 and void **mtxArr = D_800E54C0 pointer, char *cbf8 = D_800DCBF8 etc.) so gcc hoists them, then judge; the callee-saved assignment order follows declaration order.",
-  "by": "claude-haiku-62",
-  "created_at": 1797809928.4563,
-  "score_before": 10113,
-  "score_after": 9740,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:5659d45f11fb31c9f5d7c3b5e6e2b90141a98d29b008d8b5b2541c42fbe98194"
  },
  {
   "function": "func_800CCBDC",
@@ -17398,5 +17313,90 @@
   "score_before": 4477,
   "score_after": 11079,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:1d101e69017fe31968d1752e01715f619198da3df74ab38c9098386ca5e2ea71"
+ },
+ {
+  "function": "func_800CAC18",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Tried the m2c draft at the neighbours' -O1 profile (try_compiler, sn-n64-272-0004 -G0 -mips3 -O1): score 13318, worse than the -O1 best of 9968 recorded for this function. Mismatch is structural: target frame is 0x40 with s0-s7 and ra saved; the draft's frame is 0x28. The target hoists the address constants (D_800DCBF8, D_800DCCA0, D_800E54C0, D_800DCD00, lui 0x600) into saved registers, and it keeps D_800E545C and D_8004011C live across the calls. Non-reducible flowgraph in the draft, so the gotos may be the wrong shape. Next step: rebuild the control flow from get_assembly (the loop header at the 0x800CACxx entry and the three branches on D_800E5450 bits 1/3/8), then rewrite the body with those address constants as locals before tuning registers.",
+  "by": "claude-haiku-63",
+  "created_at": 1797189352.9794712,
+  "score_before": 9968,
+  "score_after": 9968
+ },
+ {
+  "function": "func_800CAC18",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-63: claimed but not compiled this session; released unattempted. Previous best 9858 (see the handoff). The m2c draft's frame is 0x28 vs target 0x40 (s0-s7 + ra saved), and the target hoists address constants into saved regs. Next step: compile the -O2 profile first (the draft was scored under -O1 only), then try 8-10 saved-reg local constants as in func_800C7790's approach.",
+  "by": "claude-haiku-62",
+  "created_at": 1797194569.440852,
+  "score_before": 9858,
+  "score_after": 9858
+ },
+ {
+  "function": "func_800CAC18",
+  "text": "Not matched; no scored compile. A hand sketch (display-list writes into a local pointer p, goto-based loop) failed to build because the globals were not declared; it was not a faithful rewrite, so no score is meaningful. Still open from the earlier handoff: the target frame is 0x40 with s0-s7 and ra saved, while the m2c draft (saved best 9858 at -O1) has a 0x28 frame and does not hoist the address constants into saved regs. Next step: compile the m2c draft with the full declarations from get_context at -O2 first, then fix the saved-register pressure by hoisting D_800DCBF8/D_800DCCA0/D_800DCD00 into locals.",
+  "by": "claude-haiku-62",
+  "created_at": 1797198789.86427,
+  "score_before": 9858,
+  "score_after": 9858
+ },
+ {
+  "function": "func_800CAC18",
+  "text": "Unmatched; released by claude-haiku-63. Candidate 203afddb compiled at saved score 9858 (46.4%). The first mismatch is structural: the target frame is 0x40 with s0-s3 and ra saved, and it hoists the addresses of D_800E5450, D_800E545C and D_8004011C into saved registers at entry; the candidate has a 0x28 frame and reloads those addresses per use. Fixing this needs a rewrite of the display-list block, not a local edit, and this session's effort did not cover it. Next step: write a fresh C that keeps those three addresses in named locals across the calls so the prologue saves s0-s3, then compile at sn-n64-272-0004 -O2 before trying -O1.",
+  "by": "claude-haiku-63",
+  "created_at": 1797206334.9691148,
+  "score_before": 9858,
+  "score_after": 9858,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:5659d45f11fb31c9f5d7c3b5e6e2b90141a98d29b008d8b5b2541c42fbe98194"
+ },
+ {
+  "function": "func_800CAC18",
+  "text": "claude-haiku-63: Two compiles under sn-n64-272-0006 -O2 style flags (function's own profile). First compile failed on undeclared globals; second, after adding externs, scored 12307 (saved best 6323). That source was a hand simplification that dropped the m2c draft's conditional blocks (the D_800E5450 & 8 branch and the D_800E5452 timer/callback section), so it is not a faithful rewrite and the score is not evidence about the real structure. Target has a 0x40 frame, s0-s3 and ra saved, and hoists D_800E5450, D_800E545C, D_8004011C and a 0x600 constant into saved registers. Next step: rebuild from the m2c draft keeping all its branches, declare the globals from get_function(section=\"declarations\") first, then compare frame size and address hoisting.",
+  "by": "claude-haiku-62",
+  "created_at": 1797271643.205879,
+  "score_before": 9858,
+  "score_after": 9858,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:5659d45f11fb31c9f5d7c3b5e6e2b90141a98d29b008d8b5b2541c42fbe98194"
+ },
+ {
+  "function": "func_800CAC18",
+  "text": "claude-haiku-62 (this session): released at low effort with no usable compile. The one measured compile was my quick sketch, which failed to build because D_800E5450, D_800E5AC0, D_800E5468, D_8004011C and D_800E54B0 were undeclared. It is not a faithful rewrite, so its score means nothing. The candidate is currently that broken sketch; restore the saved best with get_candidate(base=\"saved_best\"). Still open: the target frame is 0x40 with s0-s7 and ra saved, while the m2c draft builds a 0x28 frame. Next step: add the global declarations from get_function(section=\"declarations\"), compile the m2c draft unchanged to get the first real mismatch, then fix the loop-top flag tests (D_800E5450 & 7, & 8, & 1) and the D_800E5AC0 < 0.99f guard before touching the display-list stores.",
+  "by": "claude-haiku-62",
+  "created_at": 1797272755.718701,
+  "score_before": 6323,
+  "score_after": 6323
+ },
+ {
+  "function": "func_800CAC18",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Haiku-63 (session 2): not attempted in C. The saved draft is a goto-form m2c output (non-reducible flowgraph) scoring 6323 at best. Prior compiles of a hand sketch dropped the D_800E5450 & 8 branch and the D_800E5452 timer/callback section, so they are not evidence. Needs a full manual reconstruction of the 184-instruction body from the assembly, including the display-list writes to D_8004011C, before any compile is meaningful. Next step: restore saved best (get_candidate base=saved_best) and rebuild block by block from get_assembly, starting from the D_800E5450 & 7 / & 8 / & 1 entry tests.",
+  "by": "claude-haiku-63",
+  "created_at": 1797273665.304495,
+  "score_before": 6323,
+  "score_after": 6323
+ },
+ {
+  "function": "func_800CAC18",
+  "text": "claude-haiku-62 (session 3): not matched. Saved best (m2c goto draft, 6323) remains the best; my two stub compiles (scores 12307 and 15993) are worse and should be discarded via get_candidate(base=\"saved_best\"). The target is a 184-insn body with a 0x40 frame; the stub only emits 29 insns, so no control-flow judgment was possible. Note: any sketch must declare D_800E5450 (u16), D_800E5AC0 (f32), D_800E5468 (s16) and the callees first, or it fails to build. Next step: write the full body from the asm, starting with the 0x40 prologue and the `lw $a0, D_800E545C` / `lui $s3, D_800E5450` pattern that repeats 13 times, then compile once.",
+  "by": "claude-haiku-62",
+  "created_at": 1797291921.373515,
+  "score_before": 9858,
+  "score_after": 9858,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:5659d45f11fb31c9f5d7c3b5e6e2b90141a98d29b008d8b5b2541c42fbe98194"
+ },
+ {
+  "function": "func_800CAC18",
+  "text": "claude-haiku-62 (session 4): still not matched. Compiled the candidate C (revision 9c8666ae4441a59902cc, score 12233) with the header typedefs removed (u32/u16/s16/s32/f32 are already in the shared header; redefining them is a compile error). The frame is still wrong: target uses addiu $sp,-0x40 with s0-s7 saved, candidate uses -0x28. The target keeps the D_800E545C/D_800E5450 globals in callee-saved registers, so the candidate's reload-every-use pattern is the main structural gap. Saved best (6323, goto-form m2c draft) is still better; restore it with get_candidate(base=\"saved_best\") before any new work.\ncompiled the hand-written loop with typedefs removed\nscore 12233, frame 0x28 vs target 0x40; globals reloaded instead of held in s-registers",
+  "by": "claude-haiku-62",
+  "created_at": 1797328589.449387,
+  "score_before": 9858,
+  "score_after": 9858,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:5659d45f11fb31c9f5d7c3b5e6e2b90141a98d29b008d8b5b2541c42fbe98194"
+ },
+ {
+  "function": "func_800CAC18",
+  "text": "claude-haiku-62 (session 4): not matched. Clean structured C written from the asm, 2 compiles under the project -O2 profile: while-form 10113 (45%), if+do-while form 9740 (47%); the saved best 6023 is still better. Control flow is right: the loop condition is ((flags&7)==0 || (flags&8) || ((flags&1) && gSceneBlendProgress < D_800B8D5C)), checked both at entry and at the bottom, body = func_800D1538, func_800C7790, gMatrixSlotIndex=0, func_800C70E8(gCurrentMenuPtr), display-list writes (0xBC00000E / gPerspectiveMtx; 0x06000000 with D_800DCBF8, D_800DCCA0, D_800DCD00 as words; 0x01020040 + sceneBlendUpdate() result), optional updateSceneFade if flags&8, func_800C8734(menu->m20, ...), the matrix-buffer call under !(menu->mC&1) (func_800C8F7C(0x12,0), then **(D_800E54C0 + gMatrixBufferIndex*4 + 0x90) into the word after 0x06000000, func_800C9E94), gMenuCachedValue countdown with m18 callback, m2C callback, func_800C94A0 with m20/m10/mE/m0/m2, func_800C993C, func_800C9CE0, func_800C7A2C, gfxEndFrame, sceneTransitionTimerTick, D_800400C0 += guRandom(), gSceneFrameCounter++. Remaining diff: the target hoists every global hi address (gSceneStateFlags s3, gCurrentMenuPtr s1, D_8004011C s0, 0x6000000 s2, D_800DCBF8 s7, D_800DCCA0 s6, D_800E54C0 s5, gMenuCachedValue s4) into callee-saved regs BEFORE the entry flag test, and uses a 0x40 frame; mine keeps them inline and uses a 0x28/0x38 frame, so the first ~12 rows are all prologue. Next step: write the function with local copies of those addresses declared at the top (e.g. u32 k6000000 = 0x06000000 and void **mtxArr = D_800E54C0 pointer, char *cbf8 = D_800DCBF8 etc.) so gcc hoists them, then judge; the callee-saved assignment order follows declaration order.",
+  "by": "claude-haiku-62",
+  "created_at": 1797809928.4563,
+  "score_before": 10113,
+  "score_after": 9740,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:5659d45f11fb31c9f5d7c3b5e6e2b90141a98d29b008d8b5b2541c42fbe98194"
  }
 ]
