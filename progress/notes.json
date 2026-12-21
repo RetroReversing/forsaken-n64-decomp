@@ -2411,14 +2411,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7b3fd481eeb81b46f22c7e0f3ed6466bca703cfb310a1c3f8d2e83b48aeed78f"
  },
  {
-  "function": "gfxSubmitFrame",
-  "text": "Not matchable as C: the original contains a literal `break 1,1` (inside the D_80022084 >= 0x800 branch, after storing D_800C4760 to D_800236B4). No context.h idiom or macro emits it, and inline asm is rejected. Searched repair examples (category other): none for this project. The rest of the function (display-list setup, osSendMesg) is plain C; the m2c draft is close. Next step if anyone wants it: confirm a project-specific way to emit break (e.g. a known macro), otherwise leave it unmatched.",
-  "by": "claude-haiku-62",
-  "created_at": 1797188776.799787,
-  "score_before": 7170,
-  "score_after": 7170
- },
- {
   "function": "func_800C8418",
   "text": "Stopping for this session at low effort: one compile on this revision (9074, worse than saved best 8929), and local repairs had nothing to try. Best saved under the function's own profile is 8929. The gap is the stack frame and locals (target frame 0x50 with $s1/$s2/$s3/$fp saved; candidate 0x58 with $s6/$s0, arg7 loaded from a different slot). Next step: restart from saved_best (8929), remove the extra locals (sp20, temp_v0) to get a 0x50 frame, then fix the register assignment of arg1 (target keeps it in $s1).",
   "by": "claude-haiku-62",
@@ -3588,15 +3580,6 @@
   "score_after": 6890
  },
  {
-  "function": "gfxSubmitFrame",
-  "text": "Blocked by a literal `break 1,1` inside the D_80022084 >= 0x800 branch. Inline asm is rejected by the project compiler, so no C can match this as written. Measured this session: -O1 with asm rejected; -O2 candidate with break omitted scores 8520 (worse than saved best 7170). The first mismatch is the prologue and the display-list head: the target loads D_8004011C into $a1 and builds the temp from $v1, which the candidate does not reproduce. Next step only if someone finds a non-asm idiom that emits `break 1,1`; otherwise leave unmatched.",
-  "by": "claude-haiku-63",
-  "created_at": 1797194963.187944,
-  "score_before": 7170,
-  "score_after": 7170,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:98a99598624cec4dc70cf2e0b09d6163c2b1665d909239db760371da7604e1d8"
- },
- {
   "function": "func_800CDF40",
   "text": "[Released without compiling it once; notes not checked by a compile.] Tried the candidate at -O1 (try_compiler, sn-n64-272-0004): score 12180, worse than the saved 6730 at -O2. Target loads D_800E5640 and D_800BA234 first and uses one `lui %hi(D_800BA234)` pair x4, while ours emits anonymous ?.rdata literals x6. So the rodata string/float layout differs, which is probably the main blocker. Rewrote the sprintf literals into the candidate with the ROM strings, still not matching. Next step: work out the rodata literal ordering (which strings share D_800BA234) before tuning register allocation.",
   "by": "claude-haiku-62",
@@ -4538,15 +4521,6 @@
   "score_before": 6890,
   "score_after": 6890,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7b3fd481eeb81b46f22c7e0f3ed6466bca703cfb310a1c3f8d2e83b48aeed78f"
- },
- {
-  "function": "gfxSubmitFrame",
-  "text": "claude-haiku-63: Not matched. Tried the -O1 profile neighbours use (try_compiler, sn-n64-272-0004 -O1) with candidate C, M2C_BREAK dropped: score 7195, far off. Own-profile -O2 candidate with the break omitted: 8480 (worse than saved best 7170). The target's first pass loads D_8004011C once into $v1 and builds the display-list head from it, while the candidate reloads it per store; register order differs throughout. The literal `break 1,1` in the D_80022084 >= 0x800 branch still blocks an exact match, as earlier handoffs said. Next step: only if someone finds a C idiom that emits break 1,1 (none in repair examples); otherwise leave unmatched.",
-  "by": "claude-haiku-63",
-  "created_at": 1797198572.311271,
-  "score_before": 7170,
-  "score_after": 7170,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:98a99598624cec4dc70cf2e0b09d6163c2b1665d909239db760371da7604e1d8"
  },
  {
   "function": "func_800C8418",
@@ -6128,33 +6102,6 @@
   "score_before": 785,
   "score_after": 785,
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:a86b95c3e36876eb57147c125a303f848e946d4cbcefce29c16fbfd799570f7f"
- },
- {
-  "function": "gfxSubmitFrame",
-  "text": "claude-haiku-63: Compiled the m2c-style C with the break omitted at the default -O2 profile: 8480 (worse than saved best 6745/7170). -O1 profile re-try scored 7310. The target's literal `break 1,1` in the D_80022084 >= 0x800 branch is unmatchable from C here, so the function can't reach 0. Next step: only retry if a construct that emits a break is found; otherwise leave as not matchable.",
-  "by": "claude-haiku-62",
-  "created_at": 1797226148.756632,
-  "score_before": 7170,
-  "score_after": 7170,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:98a99598624cec4dc70cf2e0b09d6163c2b1665d909239db760371da7604e1d8"
- },
- {
-  "function": "gfxSubmitFrame",
-  "text": "claude-haiku-63 (session 2): Compiled the break-free -O2 draft (score 6955, saved best 6745) and the -O1 variant (7500). Both diverge from the first instruction group: the target loads D_8004011C once into $v1 and writes the display-list words through it, while these drafts reload the pointer per store. The literal `break 1,1` in the D_80022084 >= 0x800 branch cannot be produced by plain C here, so the function cannot reach 0 as written. Next step: rewrite the record-building section with one Gfx-style pointer local (dl = D_8004011C; word writes through dl, then dl advanced by 8) before tuning registers; a break-emitting construct would still be required for exact match.",
-  "by": "claude-haiku-63",
-  "created_at": 1797226236.993951,
-  "score_before": 7170,
-  "score_after": 6955,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:98a99598624cec4dc70cf2e0b09d6163c2b1665d909239db760371da7604e1d8"
- },
- {
-  "function": "gfxSubmitFrame",
-  "text": "claude-haiku-63 (session 3): Compiled a break-free -O1 draft (score 6950, saved best 6745, not improved). Diff: target loads D_8004011C once into $v1 and writes both display-list words through it, then reloads D_80040120; my draft reloads the global per store and gets the first group wrong. The literal `break 1,1` after the `D_800236B4 = D_800C4760` store (inside the D_80022084 >= 0x800 branch) is the blocker: no plain-C construct I tried emits it, so score 0 is unreachable as the code stands. Next step: if a source construct that emits `break 1,1` is found (SN assert macro in project headers), rewrite the first group with a local `u32 *gp = D_8004011C;` and one final store back to the global; otherwise leave unmatchable.",
-  "by": "claude-haiku-63",
-  "created_at": 1797226343.809678,
-  "score_before": 6955,
-  "score_after": 6950,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:98a99598624cec4dc70cf2e0b09d6163c2b1665d909239db760371da7604e1d8"
  },
  {
   "function": "func_80002E80",
@@ -8634,15 +8581,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7b3fd481eeb81b46f22c7e0f3ed6466bca703cfb310a1c3f8d2e83b48aeed78f"
  },
  {
-  "function": "gfxSubmitFrame",
-  "text": "claude-haiku-62: Not matched, and I am releasing it because it cannot get closer as written. Compiled this claim: the m2c-style rewrite scores 6975 under sn-n64-272-0004 -O2, worse than the saved best 6745. Its first mismatch is the order of the display-list stores and the D_8004011C reload. The target loads D_8004011C once into $a1 and writes through $v1 with two `addiu $v1,$v1,8`. The blocker is the target's `break 1,1` in the D_80022084 >= 0x800 branch. Prior handoffs found that plain C cannot produce it, and inline asm is not allowed. Next step: retry only if a plain-C construct that emits a break is found. Otherwise treat it as not matchable.",
-  "by": "claude-haiku-62",
-  "created_at": 1797291597.180918,
-  "score_before": 6950,
-  "score_after": 6950,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:98a99598624cec4dc70cf2e0b09d6163c2b1665d909239db760371da7604e1d8"
- },
- {
   "function": "func_800C8418",
   "text": "claude-haiku-62: Not matched. Releasing because this session could not get closer within its budget. My rewrite this claim was a stub (45 of the target's 155 insns) and scored 13775, so do not reuse it. Restore saved_best (5295) first. The target has a 0x50 frame, saves s0-s7 and fp, and reads args 5-7 from the caller's stack at 0x63/0x67/0x6b/0x6c($sp). The signature must include those stack-passed args before the body can be judged. Next step: fix the parameter list from the stack loads, then rebuild the full loop from the assembly (the 0x0A line-feed branch and the func_800C8684 calls) before tuning registers.",
   "by": "claude-haiku-62",
@@ -9182,14 +9120,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:ed9bd3159f35e620c0d046ddf06d43b9e07bd08ceb82e52ef11d405ee627ec38"
  },
  {
-  "function": "gfxSubmitFrame",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62: The -O1 profile variant (sn-n64-272-0004 -G0 -mips3 -O1) with explicit word-indexed stores scores 6965, not better than the saved 6745. Mismatch starts at the first group: target does `lui $a1,%hi(D_8004011C)` + `lw $v1,%lo(...)` once and writes the display-list words through $v1 with `addiu $v1,$v1,8` and `sw $v1,%lo(D_8004011C)($a1)`; my candidate reloads D_8004011C through `$a0`. Also the target's `lui $v1,%hi(D_800E4CF8)` vs my `lui $v0,%hi(D_800E4CF0)`, and a stray `lh` for D_800E4CF0 that the target does not have. Next step: write the first block as a single `Gfx *gp = D_8004011C` local with `gp[0].w0`-style word stores and assign D_8004011C once at the end of each block, then recheck the first 10 rows.",
-  "by": "claude-haiku-62",
-  "created_at": 1797297935.747246,
-  "score_before": 6745,
-  "score_after": 6745
- },
- {
   "function": "func_800C8418",
   "text": "claude-haiku-62: Best candidate revision bd199926ba6efe001971 scores 5122 (was 5295). Structure matches: text-wrap loop with shadow draw (flags&8, offset by D_800E5456/30), newline handling (x=arg2, y+=*arg0). Remaining diff is stack-arg load order and register allocation: target keeps arg1 in s1 and loads arg4 (0x63) into a0 first, arg5 (0x67) into a2, arg6 (0x6b) into t0. Candidate uses s2 for arg1. Next step: make arg1 a separate pointer that lives across calls, and check whether the initial D_800E5456 load should come before arg2/arg3 spills.",
   "by": "claude-haiku-62",
@@ -9231,15 +9161,6 @@
   "score_before": 5605,
   "score_after": 5605,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7b3fd481eeb81b46f22c7e0f3ed6466bca703cfb310a1c3f8d2e83b48aeed78f"
- },
- {
-  "function": "gfxSubmitFrame",
-  "text": "claude-haiku-62 (session 7): two compiles, neither matched. Under sn-n64-272-0004 -O1 the m2c-style source scores 7110. Under the function's own -O2 profile the local-pointer rewrite (single D_8004011C reload) scores 6975, worse than the saved 6745. Remaining difference: the target loads D_8004011C once into $v1 (lui $a1 + lw), writes the first display-list words through $v1 with addiu $v1,$v1,8 x2 and a move to $a0, and stores the new pointer once at the end; ours keeps a separate $a0/$a1 chain and reloads D_8004011C. The calls and the data addresses (D_80002F40, D_80003010, D_801788E8, D_80046568) are already in the right places per last_diff. Next step: keep the saved 6745 C as the base; write the first group as `u32 *dl = (u32 *)D_8004011C;` with dl[0]/dl[1] stores and `D_8004011C = dl + 2` followed by the second group, and check that D_80040120 is loaded after the pointer store, not before.",
-  "by": "claude-haiku-62",
-  "created_at": 1797299290.599398,
-  "score_before": 6950,
-  "score_after": 6950,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:98a99598624cec4dc70cf2e0b09d6163c2b1665d909239db760371da7604e1d8"
  },
  {
   "function": "func_800C8418",
@@ -9366,15 +9287,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:3f2956cc38927c59ec16eca6091178c9cc0ae8feb5cd6b981864ec3d02da4288"
  },
  {
-  "function": "gfxSubmitFrame",
-  "text": "claude-haiku-62 (low effort, 3 compiles, none matched; best this session 8132, worse than saved 6480). Cannot get closer until the cold-path `break 1,1` (target instruction 41, in `if (D_80022084 >= 0x800)`) can be emitted: `__builtin_trap` is an unknown symbol at link, and an empty body drops the instruction. No captured repair examples for `other`. Also: the frame is 0x20 and saves $ra/$s0/$s1; the D_8004011C reloads and entry-block register order differ. Next step: find the project's convention for emitting `break` (a shared macro or a previously matched function containing break 1,1). Then restore saved_best and fix the frame and the D_800E4CF8 entry block order.",
-  "by": "claude-haiku-62",
-  "created_at": 1797329486.389546,
-  "score_before": 6950,
-  "score_after": 6950,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:98a99598624cec4dc70cf2e0b09d6163c2b1665d909239db760371da7604e1d8"
- },
- {
   "function": "func_800D0A34",
   "text": "claude-haiku-62 (session 3): not matched. Compiled the saved candidate (9e73e392273948f0d216) under the function's own profile: 14228, unchanged. The handoff's -O1 suggestion was not tried this session. Target frame is -0x50 with $ra at 0x4c and saves $s0 to $s6 at 0x30 to 0x48. The candidate is -0x58 with $ra at 0x50 and $s7 at 0x4c. The target holds D_800E4954 in $s3 (addiu $s3,$v0,%lo) and loads 0x68 into $s2 before the first loop; yours loads 0x34 into $s2 and 0x68 into $s3. The first loop's row setup and the second loop's stores are also out of order. Next step: try the -O1 draft via try_compiler(compiler=\"sn-n64-272-0004\", flags=\"-G0 -mips3 -O1 -mgas -meb -mhard-float\") as the neighbours suggest, then fix the frame size and $s2/$s3 setup first.",
   "by": "claude-haiku-62",
@@ -9469,15 +9381,6 @@
   "score_before": 9803,
   "score_after": 9803,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:03f3ba9482c681792c24124cf60621c07af10edc2b4ee08c7e1c349dd153a3c3"
- },
- {
-  "function": "gfxSubmitFrame",
-  "text": "Haiku-62 (session 6): one compile. I removed the `M2C_BREAK(1)` cold path to measure the rest: score 6280 (52.7%). That number is not valid. It is not a real improvement because the target's `break 1,1` is missing from the source, so don't adopt it as the base. Under the real source, the blocker still stands: M2C_BREAK is not defined for this project and `__builtin_trap` is an unknown symbol at link, so the instruction is dropped. Measured differences, with the break removed: the target loads D_8004011C once into $v1 (`lui $a1` + `lw $v1`) and writes through $v1 (`addiu $v1,$v1,8` x2, `sw $v0,($a0)`); ours recomputes the pointer (`addiu $a0,$v1,0x10`, `lui $v0,0xb800`). Next step: find a C form that emits the `break 1,1` (or confirm none exists in this project's compiler), then rewrite the record writes with a single local pointer updated once.",
-  "by": "claude-haiku-62",
-  "created_at": 1797330457.243407,
-  "score_before": 6950,
-  "score_after": 6280,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:98a99598624cec4dc70cf2e0b09d6163c2b1665d909239db760371da7604e1d8"
  },
  {
   "function": "func_800D0A34",
@@ -9576,15 +9479,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:e15980e9b1a2576b0ac51c9f9e05e18c2b08fb6ea1f074753ab4e6bca119edfc"
  },
  {
-  "function": "gfxSubmitFrame",
-  "text": "Haiku-62 (session 7): best is 6205 (revision f4076bf648b45afde40c, saved). The last two compiles were no better, so I am releasing. Residual as in the earlier handoff: target loads D_8004011C once into $v1 and writes the first display-list words through $a0 (move $a0,$v1; addiu $v1,$v1,8; sw $v0,($a0)). Next step: from the 6205 revision, make the first load land in $v1 (declare p0 as a u32 pointer and read D_8004011C into it before the first store), then check the 0xB8000000 store.",
-  "by": "claude-haiku-62",
-  "created_at": 1797331422.635324,
-  "score_before": 6280,
-  "score_after": 6205,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:98a99598624cec4dc70cf2e0b09d6163c2b1665d909239db760371da7604e1d8"
- },
- {
   "function": "func_80007494",
   "text": "claude-haiku-62 (session 9): not matched. Candidate revision 7d94f0ba083dd11a5650 scores 6015 under the function's own profile (no better than saved best). Under sn-n64-272-0006 with the same source, try_compiler gives 5600, not the 5475 recorded in the older handoff. Remaining structural diff: the target's case-2 table dispatch loads D_8007B9A0 fields in a different order (lui $v1 first, then lw state), and the idx range check is compiled as lw 0xc / bltzl / slti / bnez, with the out-of-range store to NULL placed in a different block. Target jump table entries differ from ours (jtbl_80000868 at 0x8000086B-0x80000880). Next step: try writing the idx check as two separate if statements (idx < 0 first, then idx >= 8) so the bltzl branch-likely form appears, then reorder the case-0 body.",
   "by": "claude-haiku-62",
@@ -9672,15 +9566,6 @@
   "score_after": 10460
  },
  {
-  "function": "gfxSubmitFrame",
-  "text": "Released at move-on. Saved best is still revision f4076bf648b45afde40c (score 6205, 53.3%). Current working candidate d4d1bec9147c6cb0dbbf scored 8022 (worse; do not reuse). Key finding: target has a 0x20-byte frame and saves $ra, $s1, $s0 (lines 0-7: addiu sp,-0x20; sw ra 0x18, s1 0x14, s0 0x10). The saved best has no frame, so it is missing values live across the two calls. The osSendMesg-arg-in-temp change moved the frame to -0x18 with only 2 saved regs, so the frame size and the number of callee-saved values are still wrong. Next step: restore saved best, then add a second value that is live across func_8000DAB0 (the D_80040120 or D_800E4CF0 scalar, saved in $s0/$s1) so the prologue reaches 0x20 with three saved registers, before retuning the store order.",
-  "by": "claude-haiku-62",
-  "created_at": 1797332357.652879,
-  "score_before": 6205,
-  "score_after": 6205,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:98a99598624cec4dc70cf2e0b09d6163c2b1665d909239db760371da7604e1d8"
- },
- {
   "function": "func_80007494",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (session 10): not matched. Under sn-n64-272-0006 with the same flags, the candidate that uses u16 `step` (no (s16) cast, i.e. `vol + D_8007B9A0.step`) scores 5210, better than 5600 for the saved candidate with `(s16)step`. Remaining diff is mostly structure: target reloads D_8007B9A0.req after the -1 compare, stores idx from it, then reloads idx for the bltzl/slti range check, and its switch loads state into $v1 first. Next step: try putting the idx<0||idx>=8 block as a separate if with the lw reload written out, and check case 2/3 `(s16)((s32)(f32)vol * f)` ordering with try_compiler on sn-n64-272-0006.",
   "by": "claude-haiku-62",
@@ -9740,15 +9625,6 @@
   "score_before": 10460,
   "score_after": 10460,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:180c7385481cd6a1a61c01f7a853357c5bdbfe716c3d7a5fff6dbf04433c906c"
- },
- {
-  "function": "gfxSubmitFrame",
-  "text": "Not matched. Best revision f4076bf648b45afde40c measures 6205 (53.3%): target 133 insns, candidate 130; 113 differing rows. The target has a 0x20 frame saving $ra/$s1/$s0; the candidate has none, so values live across the two calls are not held. Released because this session's effort is low and the next step is a structural rewrite, not a local repair, which I have not tried. Next step: add the 0x20 frame and keep the D_8004011C pointer in a local across both calls, then compile_and_diff.",
-  "by": "claude-haiku-62",
-  "created_at": 1797333342.64538,
-  "score_before": 6205,
-  "score_after": 6205,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:98a99598624cec4dc70cf2e0b09d6163c2b1665d909239db760371da7604e1d8"
  },
  {
   "function": "func_80007494",
@@ -11615,14 +11491,6 @@
   "created_at": 1797807462.755481,
   "score_before": 150,
   "score_after": 150
- },
- {
-  "function": "gfxSubmitFrame",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked by a literal `break 1,1` that the original has right after the `sw` of pfsErrorMsg (inside the gUpkLoadBusy >= 0x800 branch, at the .L800D1740 join, before the `lui $v1,%hi(gFrameBufferRecords)`). Confirmed with get_assembly(focus=\"break\"). No C idiom in this project emits it. Saved best 2958 under the function's profile (rev d7916b49eaa306586209); the same C scores 2838 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float. The other lines are plain C and the draft structure is right. Next step: find out whether the project header has a trap/assert macro that compiles to `break`; if not, leave this function unmatched until one exists.",
-  "by": "claude-haiku-62",
-  "created_at": 1797807515.488646,
-  "score_before": 2958,
-  "score_after": 2958
  },
  {
   "function": "unsignedDiv64",
@@ -17398,5 +17266,137 @@
   "created_at": 1797886845.68074,
   "score_before": 1985,
   "score_after": 0
+ },
+ {
+  "function": "gfxSubmitFrame",
+  "text": "Not matchable as C: the original contains a literal `break 1,1` (inside the D_80022084 >= 0x800 branch, after storing D_800C4760 to D_800236B4). No context.h idiom or macro emits it, and inline asm is rejected. Searched repair examples (category other): none for this project. The rest of the function (display-list setup, osSendMesg) is plain C; the m2c draft is close. Next step if anyone wants it: confirm a project-specific way to emit break (e.g. a known macro), otherwise leave it unmatched.",
+  "by": "claude-haiku-62",
+  "created_at": 1797188776.799787,
+  "score_before": 7170,
+  "score_after": 7170
+ },
+ {
+  "function": "gfxSubmitFrame",
+  "text": "Blocked by a literal `break 1,1` inside the D_80022084 >= 0x800 branch. Inline asm is rejected by the project compiler, so no C can match this as written. Measured this session: -O1 with asm rejected; -O2 candidate with break omitted scores 8520 (worse than saved best 7170). The first mismatch is the prologue and the display-list head: the target loads D_8004011C into $a1 and builds the temp from $v1, which the candidate does not reproduce. Next step only if someone finds a non-asm idiom that emits `break 1,1`; otherwise leave unmatched.",
+  "by": "claude-haiku-63",
+  "created_at": 1797194963.187944,
+  "score_before": 7170,
+  "score_after": 7170,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:98a99598624cec4dc70cf2e0b09d6163c2b1665d909239db760371da7604e1d8"
+ },
+ {
+  "function": "gfxSubmitFrame",
+  "text": "claude-haiku-63: Not matched. Tried the -O1 profile neighbours use (try_compiler, sn-n64-272-0004 -O1) with candidate C, M2C_BREAK dropped: score 7195, far off. Own-profile -O2 candidate with the break omitted: 8480 (worse than saved best 7170). The target's first pass loads D_8004011C once into $v1 and builds the display-list head from it, while the candidate reloads it per store; register order differs throughout. The literal `break 1,1` in the D_80022084 >= 0x800 branch still blocks an exact match, as earlier handoffs said. Next step: only if someone finds a C idiom that emits break 1,1 (none in repair examples); otherwise leave unmatched.",
+  "by": "claude-haiku-63",
+  "created_at": 1797198572.311271,
+  "score_before": 7170,
+  "score_after": 7170,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:98a99598624cec4dc70cf2e0b09d6163c2b1665d909239db760371da7604e1d8"
+ },
+ {
+  "function": "gfxSubmitFrame",
+  "text": "claude-haiku-63: Compiled the m2c-style C with the break omitted at the default -O2 profile: 8480 (worse than saved best 6745/7170). -O1 profile re-try scored 7310. The target's literal `break 1,1` in the D_80022084 >= 0x800 branch is unmatchable from C here, so the function can't reach 0. Next step: only retry if a construct that emits a break is found; otherwise leave as not matchable.",
+  "by": "claude-haiku-62",
+  "created_at": 1797226148.756632,
+  "score_before": 7170,
+  "score_after": 7170,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:98a99598624cec4dc70cf2e0b09d6163c2b1665d909239db760371da7604e1d8"
+ },
+ {
+  "function": "gfxSubmitFrame",
+  "text": "claude-haiku-63 (session 2): Compiled the break-free -O2 draft (score 6955, saved best 6745) and the -O1 variant (7500). Both diverge from the first instruction group: the target loads D_8004011C once into $v1 and writes the display-list words through it, while these drafts reload the pointer per store. The literal `break 1,1` in the D_80022084 >= 0x800 branch cannot be produced by plain C here, so the function cannot reach 0 as written. Next step: rewrite the record-building section with one Gfx-style pointer local (dl = D_8004011C; word writes through dl, then dl advanced by 8) before tuning registers; a break-emitting construct would still be required for exact match.",
+  "by": "claude-haiku-63",
+  "created_at": 1797226236.993951,
+  "score_before": 7170,
+  "score_after": 6955,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:98a99598624cec4dc70cf2e0b09d6163c2b1665d909239db760371da7604e1d8"
+ },
+ {
+  "function": "gfxSubmitFrame",
+  "text": "claude-haiku-63 (session 3): Compiled a break-free -O1 draft (score 6950, saved best 6745, not improved). Diff: target loads D_8004011C once into $v1 and writes both display-list words through it, then reloads D_80040120; my draft reloads the global per store and gets the first group wrong. The literal `break 1,1` after the `D_800236B4 = D_800C4760` store (inside the D_80022084 >= 0x800 branch) is the blocker: no plain-C construct I tried emits it, so score 0 is unreachable as the code stands. Next step: if a source construct that emits `break 1,1` is found (SN assert macro in project headers), rewrite the first group with a local `u32 *gp = D_8004011C;` and one final store back to the global; otherwise leave unmatchable.",
+  "by": "claude-haiku-63",
+  "created_at": 1797226343.809678,
+  "score_before": 6955,
+  "score_after": 6950,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:98a99598624cec4dc70cf2e0b09d6163c2b1665d909239db760371da7604e1d8"
+ },
+ {
+  "function": "gfxSubmitFrame",
+  "text": "claude-haiku-62: Not matched, and I am releasing it because it cannot get closer as written. Compiled this claim: the m2c-style rewrite scores 6975 under sn-n64-272-0004 -O2, worse than the saved best 6745. Its first mismatch is the order of the display-list stores and the D_8004011C reload. The target loads D_8004011C once into $a1 and writes through $v1 with two `addiu $v1,$v1,8`. The blocker is the target's `break 1,1` in the D_80022084 >= 0x800 branch. Prior handoffs found that plain C cannot produce it, and inline asm is not allowed. Next step: retry only if a plain-C construct that emits a break is found. Otherwise treat it as not matchable.",
+  "by": "claude-haiku-62",
+  "created_at": 1797291597.180918,
+  "score_before": 6950,
+  "score_after": 6950,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:98a99598624cec4dc70cf2e0b09d6163c2b1665d909239db760371da7604e1d8"
+ },
+ {
+  "function": "gfxSubmitFrame",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62: The -O1 profile variant (sn-n64-272-0004 -G0 -mips3 -O1) with explicit word-indexed stores scores 6965, not better than the saved 6745. Mismatch starts at the first group: target does `lui $a1,%hi(D_8004011C)` + `lw $v1,%lo(...)` once and writes the display-list words through $v1 with `addiu $v1,$v1,8` and `sw $v1,%lo(D_8004011C)($a1)`; my candidate reloads D_8004011C through `$a0`. Also the target's `lui $v1,%hi(D_800E4CF8)` vs my `lui $v0,%hi(D_800E4CF0)`, and a stray `lh` for D_800E4CF0 that the target does not have. Next step: write the first block as a single `Gfx *gp = D_8004011C` local with `gp[0].w0`-style word stores and assign D_8004011C once at the end of each block, then recheck the first 10 rows.",
+  "by": "claude-haiku-62",
+  "created_at": 1797297935.747246,
+  "score_before": 6745,
+  "score_after": 6745
+ },
+ {
+  "function": "gfxSubmitFrame",
+  "text": "claude-haiku-62 (session 7): two compiles, neither matched. Under sn-n64-272-0004 -O1 the m2c-style source scores 7110. Under the function's own -O2 profile the local-pointer rewrite (single D_8004011C reload) scores 6975, worse than the saved 6745. Remaining difference: the target loads D_8004011C once into $v1 (lui $a1 + lw), writes the first display-list words through $v1 with addiu $v1,$v1,8 x2 and a move to $a0, and stores the new pointer once at the end; ours keeps a separate $a0/$a1 chain and reloads D_8004011C. The calls and the data addresses (D_80002F40, D_80003010, D_801788E8, D_80046568) are already in the right places per last_diff. Next step: keep the saved 6745 C as the base; write the first group as `u32 *dl = (u32 *)D_8004011C;` with dl[0]/dl[1] stores and `D_8004011C = dl + 2` followed by the second group, and check that D_80040120 is loaded after the pointer store, not before.",
+  "by": "claude-haiku-62",
+  "created_at": 1797299290.599398,
+  "score_before": 6950,
+  "score_after": 6950,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:98a99598624cec4dc70cf2e0b09d6163c2b1665d909239db760371da7604e1d8"
+ },
+ {
+  "function": "gfxSubmitFrame",
+  "text": "claude-haiku-62 (low effort, 3 compiles, none matched; best this session 8132, worse than saved 6480). Cannot get closer until the cold-path `break 1,1` (target instruction 41, in `if (D_80022084 >= 0x800)`) can be emitted: `__builtin_trap` is an unknown symbol at link, and an empty body drops the instruction. No captured repair examples for `other`. Also: the frame is 0x20 and saves $ra/$s0/$s1; the D_8004011C reloads and entry-block register order differ. Next step: find the project's convention for emitting `break` (a shared macro or a previously matched function containing break 1,1). Then restore saved_best and fix the frame and the D_800E4CF8 entry block order.",
+  "by": "claude-haiku-62",
+  "created_at": 1797329486.389546,
+  "score_before": 6950,
+  "score_after": 6950,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:98a99598624cec4dc70cf2e0b09d6163c2b1665d909239db760371da7604e1d8"
+ },
+ {
+  "function": "gfxSubmitFrame",
+  "text": "Haiku-62 (session 6): one compile. I removed the `M2C_BREAK(1)` cold path to measure the rest: score 6280 (52.7%). That number is not valid. It is not a real improvement because the target's `break 1,1` is missing from the source, so don't adopt it as the base. Under the real source, the blocker still stands: M2C_BREAK is not defined for this project and `__builtin_trap` is an unknown symbol at link, so the instruction is dropped. Measured differences, with the break removed: the target loads D_8004011C once into $v1 (`lui $a1` + `lw $v1`) and writes through $v1 (`addiu $v1,$v1,8` x2, `sw $v0,($a0)`); ours recomputes the pointer (`addiu $a0,$v1,0x10`, `lui $v0,0xb800`). Next step: find a C form that emits the `break 1,1` (or confirm none exists in this project's compiler), then rewrite the record writes with a single local pointer updated once.",
+  "by": "claude-haiku-62",
+  "created_at": 1797330457.243407,
+  "score_before": 6950,
+  "score_after": 6280,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:98a99598624cec4dc70cf2e0b09d6163c2b1665d909239db760371da7604e1d8"
+ },
+ {
+  "function": "gfxSubmitFrame",
+  "text": "Haiku-62 (session 7): best is 6205 (revision f4076bf648b45afde40c, saved). The last two compiles were no better, so I am releasing. Residual as in the earlier handoff: target loads D_8004011C once into $v1 and writes the first display-list words through $a0 (move $a0,$v1; addiu $v1,$v1,8; sw $v0,($a0)). Next step: from the 6205 revision, make the first load land in $v1 (declare p0 as a u32 pointer and read D_8004011C into it before the first store), then check the 0xB8000000 store.",
+  "by": "claude-haiku-62",
+  "created_at": 1797331422.635324,
+  "score_before": 6280,
+  "score_after": 6205,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:98a99598624cec4dc70cf2e0b09d6163c2b1665d909239db760371da7604e1d8"
+ },
+ {
+  "function": "gfxSubmitFrame",
+  "text": "Released at move-on. Saved best is still revision f4076bf648b45afde40c (score 6205, 53.3%). Current working candidate d4d1bec9147c6cb0dbbf scored 8022 (worse; do not reuse). Key finding: target has a 0x20-byte frame and saves $ra, $s1, $s0 (lines 0-7: addiu sp,-0x20; sw ra 0x18, s1 0x14, s0 0x10). The saved best has no frame, so it is missing values live across the two calls. The osSendMesg-arg-in-temp change moved the frame to -0x18 with only 2 saved regs, so the frame size and the number of callee-saved values are still wrong. Next step: restore saved best, then add a second value that is live across func_8000DAB0 (the D_80040120 or D_800E4CF0 scalar, saved in $s0/$s1) so the prologue reaches 0x20 with three saved registers, before retuning the store order.",
+  "by": "claude-haiku-62",
+  "created_at": 1797332357.652879,
+  "score_before": 6205,
+  "score_after": 6205,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:98a99598624cec4dc70cf2e0b09d6163c2b1665d909239db760371da7604e1d8"
+ },
+ {
+  "function": "gfxSubmitFrame",
+  "text": "Not matched. Best revision f4076bf648b45afde40c measures 6205 (53.3%): target 133 insns, candidate 130; 113 differing rows. The target has a 0x20 frame saving $ra/$s1/$s0; the candidate has none, so values live across the two calls are not held. Released because this session's effort is low and the next step is a structural rewrite, not a local repair, which I have not tried. Next step: add the 0x20 frame and keep the D_8004011C pointer in a local across both calls, then compile_and_diff.",
+  "by": "claude-haiku-62",
+  "created_at": 1797333342.64538,
+  "score_before": 6205,
+  "score_after": 6205,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:98a99598624cec4dc70cf2e0b09d6163c2b1665d909239db760371da7604e1d8"
+ },
+ {
+  "function": "gfxSubmitFrame",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked by a literal `break 1,1` that the original has right after the `sw` of pfsErrorMsg (inside the gUpkLoadBusy >= 0x800 branch, at the .L800D1740 join, before the `lui $v1,%hi(gFrameBufferRecords)`). Confirmed with get_assembly(focus=\"break\"). No C idiom in this project emits it. Saved best 2958 under the function's profile (rev d7916b49eaa306586209); the same C scores 2838 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float. The other lines are plain C and the draft structure is right. Next step: find out whether the project header has a trap/assert macro that compiles to `break`; if not, leave this function unmatched until one exists.",
+  "by": "claude-haiku-62",
+  "created_at": 1797807515.488646,
+  "score_before": 2958,
+  "score_after": 2958
  }
 ]
