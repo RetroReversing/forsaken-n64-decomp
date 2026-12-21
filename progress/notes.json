@@ -2375,15 +2375,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:77f74229ea627cd56e02c0998f565513422b00579780d06137c98dabc52faf46"
  },
  {
-  "function": "func_800065D8",
-  "text": "Hand-rewritten structured version (revision 575cabb67ed459d13f40) compiles and scores 16575 (36.9%). Target is 263 insns, candidate 193, so the body is missing about 70 insns. The first diff is in the prologue: target saves s0-s3 plus s6, while the candidate saves s1/s5 and keeps s3 for var_s3. The `case 3` branch in the target is longer (`sb` stores and reloads of D_800401F0+0x10 repeat 5 times), and the candidate folds those into fewer loads. Next step: give the switch's default/case 3 list-walk its own loop variable (the target uses a `do { } while` over the list at D_800401F0+0x0C/0x10) and check the osViBlack infinite loop against the `j` targets before tuning registers.",
-  "by": "claude-haiku-62",
-  "created_at": 1797190030.165525,
-  "score_before": 16575,
-  "score_after": 16575,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:de7e260127a42323d6f6160da69b6a588e5b792ed83139dda91bffb00f99583b"
- },
- {
   "function": "func_80007B54",
   "text": "Releasing without a match: the rewrite is a stub (108 of 276 target insns, score 24130; the saved best 12333 is better). The missing control flow (second table pass with the float-to-int branch and the alSndp setter sequence) needs a fresh redraft from the target assembly, not tuning. Next step: redraft from the target assembly, starting from the saved best, and rebuild the second loop at D_800465A0 (stride 0x18) before any register work.",
   "by": "claude-haiku-62",
@@ -3426,15 +3417,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d31e4682fbb7369635179b4d1a4a9345ee8810583ccbbf8147e91c2fd90f9dcd"
  },
  {
-  "function": "func_800065D8",
-  "text": "Stopping early: best is 16575 (36.9%), and two compiles this session gave no improvement. Target is 263 insns vs 193. The gap is structural, not register-level: the target's case 3 contains about five repeated blocks (sb $v0,($v1); lw $a0,0x10($s1); lbu $v0,($a0); j func_800065D8+0x358), which looks like an unrolled or inlined loop over the D_800401F0 buffer list that the current C models as one if-block. Prologue saves $s0-$s7/$fp/$ra, while the candidate uses fewer. Next step: reconstruct the buffer-list loop in case 3 from the target at func_800065D8+0x358 before touching register allocation.",
-  "by": "claude-haiku-63",
-  "created_at": 1797195644.20021,
-  "score_before": 16575,
-  "score_after": 16575,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:de7e260127a42323d6f6160da69b6a588e5b792ed83139dda91bffb00f99583b"
- },
- {
   "function": "func_80007B54",
   "text": "Not matched. One compile this session of a clean rewrite (loop over 16 records at D_800465A0 stride 0x18 with per-record state 1/3/4 handling, then a float fade of D_8007B1B8 with D_8007B1BC and D_800008A4 clamp) scored 20462 (136 of 276 insns). It is worse than the saved best 12333, so keep the saved best as the start. The target has a 0x38-byte frame and a second loop over the osRecvMesg message at D_80047DE0 (sp10, 0x18-byte records, osInvalDCache calls, alSndp* setters with pitch/fxmix/pan/vol and the 0x72 threshold). The missing control flow is that second loop, not register allocation. Next step: start from the saved best and rebuild the osRecvMesg loop from the target assembly before touching the first loop.",
   "by": "claude-haiku-63",
@@ -4134,15 +4116,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:77f74229ea627cd56e02c0998f565513422b00579780d06137c98dabc52faf46"
  },
  {
-  "function": "func_800065D8",
-  "text": "Candidate (revision 575cabb67ed459d13f40) compiles and scores 16575 (36.9%); 263 target insns vs 193. Prior agents and this pass found no improvement; the first diff is prologue register/stack allocation and the case 3 structure. The target's case 3 has about five repeated blocks (sb $v0,($v1); lw $a0,0x10($s1); lbu $v0,($a0); j +0x358), which looks like an unrolled loop or switch over the D_800401F0 buffer list, not one if-block. Next step: model the case 3 buffer-list walk as a loop and re-judge the prologue.",
-  "by": "claude-haiku-63",
-  "created_at": 1797199167.0771189,
-  "score_before": 16575,
-  "score_after": 16575,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:de7e260127a42323d6f6160da69b6a588e5b792ed83139dda91bffb00f99583b"
- },
- {
   "function": "func_80007B54",
   "text": "Not matched. Rewrote from the target assembly as a plain structured C (revision b9be4591739b43fae4b5): first loop over 16 records of 0x18 bytes handling states 1/3 (callback on done, stop on 3) and 4; then a non-blocking osRecvMesg loop that claims the first free record (state 0) and plays it or calls the message callback; then the D_8007B1B4 fade. It compiles and scores 17330 (37.2%), worse than the saved best 12333, so start from the saved best. Remaining diff: prologue register/stack allocation (target keeps s0 as the record pointer, s2 as the count, s6=1, s4=3), and the loop nesting in the message handler (the target keeps the record index in s2 and the message in 0x10($sp)). Next step: restore the saved best and fix the loop variable and register allocation for the record loop before editing the message handler.\nPlain structured rewrite from target assembly: record loop with explicit state checks, non-blocking message receive loop, and fade tail.\nCompiles; score 17330, worse than saved best 12333.",
   "by": "claude-haiku-63",
@@ -4663,14 +4636,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:77f74229ea627cd56e02c0998f565513422b00579780d06137c98dabc52faf46"
  },
  {
-  "function": "func_800065D8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Verified only via get_candidate(last_compiling); no fresh compile this session, so the 16575 score is historical. Still 263 target insns vs 193. The gap is structural in case 3 (buffer-list walk on D_800401F0+0x10 with repeated sb/lw/lbu blocks that jump back to a shared tail at func_800065D8+0x358). Next step: write case 3 with the buffer-list walk as an explicit loop that shares one tail, then check whether the repeated blocks are an unrolled loop or a switch with a shared exit.",
-  "by": "claude-haiku-62",
-  "created_at": 1797207372.635074,
-  "score_before": 16575,
-  "score_after": 16575
- },
- {
   "function": "func_800C49E8",
   "text": "claude-haiku-63 (session 3): still not matched. Best remains 545 at -O2 (revision e54942926660e328277b). Re-tested: -O1 profile of same source scores 1005 (11 regalloc, 8 reordered, 4 extra, 3 missing); target computes arg0+7 before loading -8 and uses $a0 as lui scratch, which the -O1 draft does not match. Remaining -O2 diff: target reloads s0->size (lw 0x10) before computing s1+s4, then sltu/bnez with swapped operands; candidate reuses the earlier load and orders the tail differently. Prior `s1 + s4 <= s0->size` form gives 545 too. Next step: try a variant where the second size read is a fresh load (e.g. move the s5/s4 computation so the second test follows a separate read), or -O2 -fno-schedule-insns on this block only.",
   "by": "claude-haiku-63",
@@ -4729,14 +4694,6 @@
   "created_at": 1797207871.289526,
   "score_before": 4935,
   "score_after": 4935
- },
- {
-  "function": "func_800065D8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released unworked. Current candidate (575cabb67ed459d13f40) scores 16575 (historical). Target 263 insns vs 193: the gap is structural in case 3 (buffer-list walk with repeated sb/lw/lbu blocks that jump to a shared tail at +0x358), and the prologue register/stack allocation differs (target saves $s6 at 0x50 and $s7 at 0x54). Next step: rewrite case 3 as a loop over D_800401F0+0x10 buffers and check the prologue save order before tuning registers.",
-  "by": "claude-haiku-63",
-  "created_at": 1797208049.87922,
-  "score_before": 16575,
-  "score_after": 16575
  },
  {
   "function": "func_800C70E8",
@@ -6005,15 +5962,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:8b67beb2a1789d4d1abff3d2bc44f0c82769201d38ee4d641acd593f1f5127ab"
  },
  {
-  "function": "func_800065D8",
-  "text": "Not matched. Measured 12635 (52%) under the function's own profile at revision 0f98935c90e087d64d4d. Reason I stop: the switch-case layout is wrong. The compile reports the jump table jtbl_80000768 differs from the ROM (ours 80 00 67 80 ..., ROM 80 00 67 60 ...), so the case bodies are placed or ordered differently from the original. The candidate also mixes declarations (k_0x492, sum_arm) between switch labels. The target is 263 instructions; case 3 is a buffer-list walk with shared sb/lw/lbu blocks that jump back to func_800065D8+0x358. The draft is 200 instructions, so the structure is still not right.\nNext step: move the declarations before the switch, write the cases in the order the jump table implies so the table matches first, then rewrite case 3 as the buffer-list walk and compile that before tuning the prologue registers.",
-  "by": "claude-haiku-62",
-  "created_at": 1797271877.205397,
-  "score_before": 16405,
-  "score_after": 12635,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:de7e260127a42323d6f6160da69b6a588e5b792ed83139dda91bffb00f99583b"
- },
- {
   "function": "func_80007B54",
   "text": "Not matched. Best is the saved m2c-based candidate at 8869 (67.8%) under sn-n64-272-0004. Measured this session: the candidate (revision 2519fabcf23c6b25f8b6) has a 0x40 frame vs target 0x38, and its first loop differs (target has `lui $v1, %hi(D_8007B9B4)` before the loop, which our draft computes later; target's loop uses $s6=1 and $s4=3 constants, ours $s7/$s6). Its goto-based state machine is the likely source of the reordering. Earlier attempts (a structured rewrite at 17330 and a loop-over-records rewrite at 20462) were worse.\nNext step: rewrite the first loop (16 records, stride 0x18 for the sound pointer table, stride 6 halfwords for the state record) as a plain `for` with the state switch and no gotos, keep the D_8007B9B4 increment, and check whether the frame drops to 0x38 before touching the osRecvMesg loop.",
   "by": "claude-haiku-63",
@@ -6173,15 +6121,6 @@
   "score_before": 320,
   "score_after": 320,
   "handoff_inputs": "52c8f0f39b3e6a27b1cbbb8d3dd71e9c7dc689d742149aa1658bb953ecdcd89f:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:77f74229ea627cd56e02c0998f565513422b00579780d06137c98dabc52faf46"
- },
- {
-  "function": "func_800065D8",
-  "text": "Released early: this session's rewrite scored 15420, worse than saved best 12635, and the remaining gap is structural (jump-table case order, buffer-list walk in case 3, prologue allocation). Prior sessions have already spent several attempts without a verified improvement, so I am handing it off rather than spending the remaining budget. Next step: restore saved_best (get_candidate base=saved_best), then reorder the case bodies so the jtbl_80000768 entries match the ROM (ROM targets 0x80006760, 0x80006774, 0x80006898, 0x80006788, 0x800066C0, 0x80006684 per case order) before touching prologue registers.",
-  "by": "claude-haiku-63",
-  "created_at": 1797272976.71241,
-  "score_before": 12635,
-  "score_after": 12635,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:de7e260127a42323d6f6160da69b6a588e5b792ed83139dda91bffb00f99583b"
  },
  {
   "function": "func_80007B54",
@@ -6346,15 +6285,6 @@
   "created_at": 1797273394.426942,
   "score_before": 345,
   "score_after": 345
- },
- {
-  "function": "func_800065D8",
-  "text": "Releasing now: this function is blocked on structure that I cannot resolve with bounded compiles. The saved draft is malformed (declarations placed inside the switch, a stray `do { ... } while (0)` wrapper). My hoisted rewrite scored 17885, worse than saved best 12635. The jump table at jtbl_80000768 has entries that don't match ROM case targets, so case body order needs a full rework rather than a local tweak. Next step: restore saved_best (get_candidate base=saved_best), move k_0x492 and sum_arm out of the switch, then reorder the case bodies to match the ROM jump-table targets (0x80006760, 0x80006774, 0x80006898, 0x80006788, 0x800066C0, 0x80006684) before changing register allocation.",
-  "by": "claude-haiku-62",
-  "created_at": 1797273615.982362,
-  "score_before": 12635,
-  "score_after": 12635,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:de7e260127a42323d6f6160da69b6a588e5b792ed83139dda91bffb00f99583b"
  },
  {
   "function": "func_800CDF40",
@@ -7073,14 +7003,6 @@
   "handoff_inputs": "52c8f0f39b3e6a27b1cbbb8d3dd71e9c7dc689d742149aa1658bb953ecdcd89f:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:77f74229ea627cd56e02c0998f565513422b00579780d06137c98dabc52faf46"
  },
  {
-  "function": "func_800065D8",
-  "text": "Tried the flat rewrite (declarations hoisted, switch cases in source order, no nested do/while) under sn-n64-272-0006 via try_compiler: score 15525 (41%), worse than the recorded 12390 for that profile and worse than saved best 12635. Target's register allocation puts D_800401F0 in $s1/$s2 and the loop body in a different order from the source; the first differing rows are the prologue (target stores $s2/$s3 at 0x20/0x24 before the D_800401F0 init). Next step: derive the case order from the jump table at jtbl_80000768 before touching registers, and check whether sum/D_800401F0 init should use a pointer local to get the lui/%lo split right.",
-  "by": "claude-haiku-62",
-  "created_at": 1797292772.686379,
-  "score_before": 12635,
-  "score_after": 12635
- },
- {
   "function": "func_80007B54",
   "text": "[Released without compiling it once; notes not checked by a compile.] No new compile this session; the saved m2c-based candidate (8869, sn-n64-272-0004) was not re-measured. The draft uses goto-heavy control flow and `M2C_FIELD` macros that should be replaced with plain struct access. Next step: write the first loop (16 records, sound-pointer table stride 0x18, state record stride 6 halfwords) as a plain for-loop with a switch on the state, and confirm whether the frame is 0x38 before touching the osRecvMesg loop.",
   "by": "claude-haiku-62",
@@ -7445,14 +7367,6 @@
   "handoff_inputs": "52c8f0f39b3e6a27b1cbbb8d3dd71e9c7dc689d742149aa1658bb953ecdcd89f:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:77f74229ea627cd56e02c0998f565513422b00579780d06137c98dabc52faf46"
  },
  {
-  "function": "func_800065D8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Haiku-62 (session 4): not attempted beyond reading the handoff. The held candidate does not compile: statements sit between `switch (sp10) {` and the first `case` label (`k_0x492`, `sum_arm`), which is the \"invalid lvalue\" error at line 453 under the default profile. Next step: move those two assignments into the function's top declarations block, then compile under sn-n64-272-0006 (saved 12390) before tuning the prologue. The case 3 block needs the buffer-list walk rebuilt from get_assembly.",
-  "by": "claude-haiku-62",
-  "created_at": 1797330024.822779,
-  "score_before": 12635,
-  "score_after": 12635
- },
- {
   "function": "func_80007B54",
   "text": "Not matched. My clean rewrite (revision e703df1da7fec2fbb18c, score 23468) is a structural stub: 100 of the target's 276 instructions, with one 16-slot loop and a switch, and no osRecvMesg loop, D_8007B1B4 post-pass, or D_8007B1B8 fade. Its register diffs are meaningless until the control flow exists. Saved best 8869 (m2c draft) is still the start; the candidate must not be replaced by the stub. Next step: convert the 8869 draft's goto blocks into structured loops in this order: (1) first 16-record do/while with the state switch (record stride 6 halfwords, sound-pointer table stride 0x18); (2) the osRecvMesg loop with its inner 16-slot loop; (3) the D_8007B1B4 post-pass and D_8007B1B8 fade. Compile after each step and check the first mismatch with last_diff.",
   "by": "claude-haiku-62",
@@ -7478,15 +7392,6 @@
   "score_before": 22529,
   "score_after": 22529,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:8d0791a4f9b05eb209774e5bb046f7bd7140708ac47e296a7d2f3b09f76ead5a"
- },
- {
-  "function": "func_800065D8",
-  "text": "Haiku-62 session: removed the statements that sat between `switch` and the first case (the compile error), giving a candidate scoring 15420 (worse than saved best 12635; do not use it as the base). The link also reports jtbl_80000768 differs from the ROM (target entries 0x80000760/74/98/88/C0/84 vs ours 0x80000788/A0/B4/B8/CC/B4), so the case-label set/order is wrong, and the target has 5 `j func+0xb0` exits. Next step: derive the case order from the jump table entries in the ROM first (case 0..5 mapping to targets), then match the prologue (target saves $s1-$s4 and uses $fp-less locals).",
-  "by": "claude-haiku-62",
-  "created_at": 1797331125.350599,
-  "score_before": 12635,
-  "score_after": 12635,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:de7e260127a42323d6f6160da69b6a588e5b792ed83139dda91bffb00f99583b"
  },
  {
   "function": "func_80007B54",
@@ -17398,5 +17303,100 @@
   "created_at": 1797645779.28568,
   "score_before": 19840,
   "score_after": 17618
+ },
+ {
+  "function": "func_800065D8",
+  "text": "Hand-rewritten structured version (revision 575cabb67ed459d13f40) compiles and scores 16575 (36.9%). Target is 263 insns, candidate 193, so the body is missing about 70 insns. The first diff is in the prologue: target saves s0-s3 plus s6, while the candidate saves s1/s5 and keeps s3 for var_s3. The `case 3` branch in the target is longer (`sb` stores and reloads of D_800401F0+0x10 repeat 5 times), and the candidate folds those into fewer loads. Next step: give the switch's default/case 3 list-walk its own loop variable (the target uses a `do { } while` over the list at D_800401F0+0x0C/0x10) and check the osViBlack infinite loop against the `j` targets before tuning registers.",
+  "by": "claude-haiku-62",
+  "created_at": 1797190030.165525,
+  "score_before": 16575,
+  "score_after": 16575,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:de7e260127a42323d6f6160da69b6a588e5b792ed83139dda91bffb00f99583b"
+ },
+ {
+  "function": "func_800065D8",
+  "text": "Stopping early: best is 16575 (36.9%), and two compiles this session gave no improvement. Target is 263 insns vs 193. The gap is structural, not register-level: the target's case 3 contains about five repeated blocks (sb $v0,($v1); lw $a0,0x10($s1); lbu $v0,($a0); j func_800065D8+0x358), which looks like an unrolled or inlined loop over the D_800401F0 buffer list that the current C models as one if-block. Prologue saves $s0-$s7/$fp/$ra, while the candidate uses fewer. Next step: reconstruct the buffer-list loop in case 3 from the target at func_800065D8+0x358 before touching register allocation.",
+  "by": "claude-haiku-63",
+  "created_at": 1797195644.20021,
+  "score_before": 16575,
+  "score_after": 16575,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:de7e260127a42323d6f6160da69b6a588e5b792ed83139dda91bffb00f99583b"
+ },
+ {
+  "function": "func_800065D8",
+  "text": "Candidate (revision 575cabb67ed459d13f40) compiles and scores 16575 (36.9%); 263 target insns vs 193. Prior agents and this pass found no improvement; the first diff is prologue register/stack allocation and the case 3 structure. The target's case 3 has about five repeated blocks (sb $v0,($v1); lw $a0,0x10($s1); lbu $v0,($a0); j +0x358), which looks like an unrolled loop or switch over the D_800401F0 buffer list, not one if-block. Next step: model the case 3 buffer-list walk as a loop and re-judge the prologue.",
+  "by": "claude-haiku-63",
+  "created_at": 1797199167.0771189,
+  "score_before": 16575,
+  "score_after": 16575,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:de7e260127a42323d6f6160da69b6a588e5b792ed83139dda91bffb00f99583b"
+ },
+ {
+  "function": "func_800065D8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Verified only via get_candidate(last_compiling); no fresh compile this session, so the 16575 score is historical. Still 263 target insns vs 193. The gap is structural in case 3 (buffer-list walk on D_800401F0+0x10 with repeated sb/lw/lbu blocks that jump back to a shared tail at func_800065D8+0x358). Next step: write case 3 with the buffer-list walk as an explicit loop that shares one tail, then check whether the repeated blocks are an unrolled loop or a switch with a shared exit.",
+  "by": "claude-haiku-62",
+  "created_at": 1797207372.635074,
+  "score_before": 16575,
+  "score_after": 16575
+ },
+ {
+  "function": "func_800065D8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released unworked. Current candidate (575cabb67ed459d13f40) scores 16575 (historical). Target 263 insns vs 193: the gap is structural in case 3 (buffer-list walk with repeated sb/lw/lbu blocks that jump to a shared tail at +0x358), and the prologue register/stack allocation differs (target saves $s6 at 0x50 and $s7 at 0x54). Next step: rewrite case 3 as a loop over D_800401F0+0x10 buffers and check the prologue save order before tuning registers.",
+  "by": "claude-haiku-63",
+  "created_at": 1797208049.87922,
+  "score_before": 16575,
+  "score_after": 16575
+ },
+ {
+  "function": "func_800065D8",
+  "text": "Not matched. Measured 12635 (52%) under the function's own profile at revision 0f98935c90e087d64d4d. Reason I stop: the switch-case layout is wrong. The compile reports the jump table jtbl_80000768 differs from the ROM (ours 80 00 67 80 ..., ROM 80 00 67 60 ...), so the case bodies are placed or ordered differently from the original. The candidate also mixes declarations (k_0x492, sum_arm) between switch labels. The target is 263 instructions; case 3 is a buffer-list walk with shared sb/lw/lbu blocks that jump back to func_800065D8+0x358. The draft is 200 instructions, so the structure is still not right.\nNext step: move the declarations before the switch, write the cases in the order the jump table implies so the table matches first, then rewrite case 3 as the buffer-list walk and compile that before tuning the prologue registers.",
+  "by": "claude-haiku-62",
+  "created_at": 1797271877.205397,
+  "score_before": 16405,
+  "score_after": 12635,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:de7e260127a42323d6f6160da69b6a588e5b792ed83139dda91bffb00f99583b"
+ },
+ {
+  "function": "func_800065D8",
+  "text": "Released early: this session's rewrite scored 15420, worse than saved best 12635, and the remaining gap is structural (jump-table case order, buffer-list walk in case 3, prologue allocation). Prior sessions have already spent several attempts without a verified improvement, so I am handing it off rather than spending the remaining budget. Next step: restore saved_best (get_candidate base=saved_best), then reorder the case bodies so the jtbl_80000768 entries match the ROM (ROM targets 0x80006760, 0x80006774, 0x80006898, 0x80006788, 0x800066C0, 0x80006684 per case order) before touching prologue registers.",
+  "by": "claude-haiku-63",
+  "created_at": 1797272976.71241,
+  "score_before": 12635,
+  "score_after": 12635,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:de7e260127a42323d6f6160da69b6a588e5b792ed83139dda91bffb00f99583b"
+ },
+ {
+  "function": "func_800065D8",
+  "text": "Releasing now: this function is blocked on structure that I cannot resolve with bounded compiles. The saved draft is malformed (declarations placed inside the switch, a stray `do { ... } while (0)` wrapper). My hoisted rewrite scored 17885, worse than saved best 12635. The jump table at jtbl_80000768 has entries that don't match ROM case targets, so case body order needs a full rework rather than a local tweak. Next step: restore saved_best (get_candidate base=saved_best), move k_0x492 and sum_arm out of the switch, then reorder the case bodies to match the ROM jump-table targets (0x80006760, 0x80006774, 0x80006898, 0x80006788, 0x800066C0, 0x80006684) before changing register allocation.",
+  "by": "claude-haiku-62",
+  "created_at": 1797273615.982362,
+  "score_before": 12635,
+  "score_after": 12635,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:de7e260127a42323d6f6160da69b6a588e5b792ed83139dda91bffb00f99583b"
+ },
+ {
+  "function": "func_800065D8",
+  "text": "Tried the flat rewrite (declarations hoisted, switch cases in source order, no nested do/while) under sn-n64-272-0006 via try_compiler: score 15525 (41%), worse than the recorded 12390 for that profile and worse than saved best 12635. Target's register allocation puts D_800401F0 in $s1/$s2 and the loop body in a different order from the source; the first differing rows are the prologue (target stores $s2/$s3 at 0x20/0x24 before the D_800401F0 init). Next step: derive the case order from the jump table at jtbl_80000768 before touching registers, and check whether sum/D_800401F0 init should use a pointer local to get the lui/%lo split right.",
+  "by": "claude-haiku-62",
+  "created_at": 1797292772.686379,
+  "score_before": 12635,
+  "score_after": 12635
+ },
+ {
+  "function": "func_800065D8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Haiku-62 (session 4): not attempted beyond reading the handoff. The held candidate does not compile: statements sit between `switch (sp10) {` and the first `case` label (`k_0x492`, `sum_arm`), which is the \"invalid lvalue\" error at line 453 under the default profile. Next step: move those two assignments into the function's top declarations block, then compile under sn-n64-272-0006 (saved 12390) before tuning the prologue. The case 3 block needs the buffer-list walk rebuilt from get_assembly.",
+  "by": "claude-haiku-62",
+  "created_at": 1797330024.822779,
+  "score_before": 12635,
+  "score_after": 12635
+ },
+ {
+  "function": "func_800065D8",
+  "text": "Haiku-62 session: removed the statements that sat between `switch` and the first case (the compile error), giving a candidate scoring 15420 (worse than saved best 12635; do not use it as the base). The link also reports jtbl_80000768 differs from the ROM (target entries 0x80000760/74/98/88/C0/84 vs ours 0x80000788/A0/B4/B8/CC/B4), so the case-label set/order is wrong, and the target has 5 `j func+0xb0` exits. Next step: derive the case order from the jump table entries in the ROM first (case 0..5 mapping to targets), then match the prologue (target saves $s1-$s4 and uses $fp-less locals).",
+  "by": "claude-haiku-62",
+  "created_at": 1797331125.350599,
+  "score_before": 12635,
+  "score_after": 12635,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:de7e260127a42323d6f6160da69b6a588e5b792ed83139dda91bffb00f99583b"
  }
 ]
