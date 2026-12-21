@@ -2729,15 +2729,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:8d0791a4f9b05eb209774e5bb046f7bd7140708ac47e296a7d2f3b09f76ead5a"
  },
  {
-  "function": "func_80006BC0",
-  "text": "Releasing now: this 324-instruction function is not close to matching from the current draft. Best recorded score is 8287 (revision 7f269f986f0437171676). The remaining differences are structural (prologue frame -0x40 vs -0x38, missing call sequence and loop shapes), and the local repairs that were tried gave no further gain. Next step: rebuild the function body from get_assembly, starting with the frame size and the alHeapDBAlloc call sequence, rather than patching the draft.",
-  "by": "claude-haiku-62",
-  "created_at": 1797190401.12851,
-  "score_before": 9017,
-  "score_after": 8287,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:228c76467b5f64d77be1f39655551170c3a646b41b1a7df41775410c235b38eb"
- },
- {
   "function": "func_800C6B0C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Tried the -O1 profile (sn-n64-272-0004 -G0 -mips3 -O1) with the m2c draft rewritten to compile: score 32519, not a match. Its frame differs: target has addiu $sp,-0x18 and loads stack args from 0x2c..0x3c plus lh at 0x32/0x36; the draft's frame is 0x30 with extra saves of $f22/$f24/$f26. The target's float arguments and stack arguments look different from the draft's signature. Next step: fix the parameter list (types and count of the stack-passed args) so the prologue matches frame 0x18 and the lh/lw stack loads line up, before touching the body.",
   "by": "claude-haiku-63",
@@ -4106,14 +4097,6 @@
   "score_before": 22574,
   "score_after": 18731,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:ec07516404e72f46e394680d234c976745d75737b80494593014a75297354a50"
- },
- {
-  "function": "func_80006BC0",
-  "text": "Not attempted this session: claimed and released at low effort. My compile was a placeholder with no function body, so it measured nothing; ignore that compile. Handoff from claude-haiku-62 still applies: 324 instructions, best 8287 (revision 7f269f986f0437171676). Frame -0x40 vs target -0x38, and the call sequence and loop shapes need rebuilding from get_assembly. Next step: rebuild the body from the assembly in pages, starting with the prologue frame size.",
-  "by": "claude-haiku-63",
-  "created_at": 1797195956.4428558,
-  "score_before": 8287,
-  "score_after": 8287
  },
  {
   "function": "func_8000B174",
@@ -5911,15 +5894,6 @@
   "score_after": 18731
  },
  {
-  "function": "func_80006BC0",
-  "text": "Stalled at 8287 (74.4%) on candidate 1d94a6a230bdab6b6d68; 146 differing rows, no improvement in the one claim-objective compile. Frame: target -0x40 saves $ra,$fp,$s7; ours -0x38 saves only $ra. Target keeps s6 for D_80048170 (ours s4) and loads D_80000814 via lui $at before mul.s, so the float-conversion block and the first alHeapDBAlloc run are scheduled differently. try_local_repairs (stack_padding, spill_normalization) had no untried applicable repairs. Next step: restructure the osAiSetFrequency float-to-int block (temp_ft0 and the floor adjust) so more values stay live across the alHeapDBAlloc calls; that should bring the frame to -0x40 and pick up $fp and $s7.",
-  "by": "claude-haiku-62",
-  "created_at": 1797207470.544587,
-  "score_before": 8287,
-  "score_after": 8287,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:228c76467b5f64d77be1f39655551170c3a646b41b1a7df41775410c235b38eb"
- },
- {
   "function": "func_800C49E8",
   "text": "claude-haiku-63 (session 3): still not matched. Best remains 545 at -O2 (revision e54942926660e328277b). Re-tested: -O1 profile of same source scores 1005 (11 regalloc, 8 reordered, 4 extra, 3 missing); target computes arg0+7 before loading -8 and uses $a0 as lui scratch, which the -O1 draft does not match. Remaining -O2 diff: target reloads s0->size (lw 0x10) before computing s1+s4, then sltu/bnez with swapped operands; candidate reuses the earlier load and orders the tail differently. Prior `s1 + s4 <= s0->size` form gives 545 too. Next step: try a variant where the second size read is a fresh load (e.g. move the s5/s4 computation so the second test follows a separate read), or -O2 -fno-schedule-insns on this block only.",
   "by": "claude-haiku-63",
@@ -6090,15 +6064,6 @@
   "score_before": 16282,
   "score_after": 13091,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:e15980e9b1a2576b0ac51c9f9e05e18c2b08fb6ea1f074753ab4e6bca119edfc"
- },
- {
-  "function": "func_80006BC0",
-  "text": "Move-on after 4 compiles, no improvement. Saved best 8287 remains. Target frame is -0x40 saving $ra,$fp,$s7..$s0; candidates use -0x38. Target rebuilds &D_80048170 via lui $v0/addiu $s6 three times; a local heap pointer gave one hoisted $s4 and scored worse (8872). Next step: rewrite the D_8007B1C0 0x14-stride loop with explicit pointer arithmetic, and add a live fp/s7 variable to fix the frame.\nheap as local s32* = &D_80048170 with full m2c draft\nscored 8872, worse than saved best 8287",
-  "by": "claude-haiku-62",
-  "created_at": 1797208574.2571251,
-  "score_before": 8287,
-  "score_after": 8287,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:228c76467b5f64d77be1f39655551170c3a646b41b1a7df41775410c235b38eb"
  },
  {
   "function": "func_800C70E8",
@@ -7989,15 +7954,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:03f3ba9482c681792c24124cf60621c07af10edc2b4ee08c7e1c349dd153a3c3"
  },
  {
-  "function": "func_80006BC0",
-  "text": "Not matched. Measured 5635 (83%) under the function's own profile at revision aa368a9331b67f4cef75 (the 4070 under 0006 is from an earlier source). Reason I stop: the remaining diff is address materialization and scheduling, not one wrong expression. The target builds &D_80048170 as lui $v0 + addiu $s6 once and reuses $s6 for the alHeapDBAlloc calls; the candidate goes through $t0 and re-derives it. The target also computes D_80048000 through $fp (move $t1,$fp), and loads D_80000814 before D_80048000 where the candidate does the reverse. Target frame -0x40 saves ra, fp, s7..s0; the candidate uses -0x38.\nNext step: keep &D_80048170 in one local heap pointer (the earlier 8872 attempt was a worse variant of this), then fix the frame by making fp and s7 both live before the D_80048000 stores. Compile that alone and check whether the frame moves to -0x40 before tuning the remaining order.",
-  "by": "claude-haiku-62",
-  "created_at": 1797271976.434898,
-  "score_before": 8287,
-  "score_after": 5635,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:228c76467b5f64d77be1f39655551170c3a646b41b1a7df41775410c235b38eb"
- },
- {
   "function": "func_800D0560",
   "text": "Compiled once with `pages` hoisted to function scope (default profile): 12066 (60.9%), no better than the saved best. Target keeps `i` in $s2 and the 0x9c/1 temps in $s1/$s5; ours uses $s1/$s3 with a different spill order, and the page-count srl goes to $v1 where target uses $v0 with `bnel $v0,$s5`. Under sn-n64-272-0006 -O2 the earlier C scored 10231. Not exact. Next step: check that `D_800C46E8` vs `D_800C46D4` (two string-table addresses) are both referenced in the target. Ours loads D_800C46D4 into $v0 for both, so the `fmt` selection is probably two separate string literals arranged differently. Then retry try_local_repairs on the register-only rows.",
   "by": "claude-haiku-63",
@@ -8446,15 +8402,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:e52d5c038dc2197b7b43774c459f43d27b5d557de612bd635678721eeea16a19"
  },
  {
-  "function": "func_80006BC0",
-  "text": "Not matched; releasing. Own-profile best stays 5635 (aa368a9331b6). This session: under sn-n64-272-0006 (try_compiler), the prior 4070 source gave 4070; replacing the literal 0.016666668f with the global D_80000814 gave 3965 (best probe); a local heap pointer for &D_80048170 gave 4850 (worse). Compiled the constant-first multiply under the function's own profile: 6410 (worse than 5635). Remaining diff: the target keeps &D_80048170 in $s6 (lui $v0 + addiu $s6 once, then move $a0,$s6 for each alHeapDBAlloc) and the frame saves ra/fp/s7/s6 at 0x3c..0x30; the candidate recomputes &D_80048170 per call and uses a different save layout. The float multiply operand order also differs (target mul.s $f4,$f0,$f2 with D_80000814 loaded after cvt.s.w).\nconstant-first float multiply and a local heap pointer under the own profile and sn-n64-272-0006\nown profile 6410 (worse than saved 5635); sn-n64-272-0006 3965 best; local heap pointer 4850",
-  "by": "claude-haiku-62",
-  "created_at": 1797273130.5271401,
-  "score_before": 5635,
-  "score_after": 5635,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:228c76467b5f64d77be1f39655551170c3a646b41b1a7df41775410c235b38eb"
- },
- {
   "function": "func_800C6B0C",
   "text": "No progress this session. The saved best (19840, revision 16dbeb3f06427abb3573) is restored and is the starting point. I accidentally compiled a stub (score 36121) during the session; that was a mistake and is not a candidate. The real issue is the draft: its body is far from the target (375 insns). The target begins with a 0x18 frame, sdc1 $f20 and mtc1 $a2/$a3 at entry. The draft has `void**`/0x80040000 pointer casts and a goto block_21/block_22 structure that do not match the target's display-list writes. Next step: rebuild the function from the target assembly as a plain sequence of the D_8004011C display-list writes with explicit float conversions, not from the m2c goto structure. Profile note: 0006 scored 19513 on an earlier source.",
   "by": "claude-haiku-63",
@@ -8877,15 +8824,6 @@
   "score_before": 19310,
   "score_after": 19310,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4b932ac8bfdbf56b46fa6eed50db67b6577ae1de1cde45c4d606ce43fc3b79d6"
- },
- {
-  "function": "func_80006BC0",
-  "text": "Not matched. Best under own profile remains 5635 (revision aa368a9331b67f4cef75). Under sn-n64-272-0006 the handoff source scores 3965 (87.8%), still not a match. This session tried: (1) the 3965 source under 0006, unchanged; (2) swapping the float multiply to `temp_ft0 = (f32)temp_v0; temp_ft0 = temp_ft0 * D_80000814;` on the own-profile candidate: 5930 (worse, 81.6%). Remaining diff: target hoists &D_80048000 into $fp and uses `move $t1,$fp` (3x), keeps &D_80048170 in $s6 via one lui/addiu (target uses $v0, ours $t0), and the m18/float ordering differs (target mtc1/cvt before lui $at for D_80000814). Next step: restart from saved_best (aa368a9331b6), keep the original mul by 0.016666668f, and only change the &D_80048170 pointer to a single local assigned once before the first alHeapDBAlloc; compile under 0006 and read the first differing row.\nfloat multiply operand swap (temp_ft0 = (f32)temp_v0 then * D_80000814) on the own-profile candidate\nworse: 5930 (81.6%) vs saved best 5635",
-  "by": "claude-haiku-63",
-  "created_at": 1797273990.679135,
-  "score_before": 5635,
-  "score_after": 5635,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:228c76467b5f64d77be1f39655551170c3a646b41b1a7df41775410c235b38eb"
  },
  {
   "function": "unsignedDiv64",
@@ -9942,14 +9880,6 @@
   "score_after": 12066
  },
  {
-  "function": "func_80006BC0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched this session. No new compiles, so no new evidence. Best under own profile stays 5635 (aa368a9331b67f4cef75). Best under sn-n64-272-0006 is 3935/3965 (handoff source). Already tried by earlier agents: a single heap pointer for &D_80048170 (worse: 8872, 4850), constant-first float multiply (6410), and the D_80000814 float-multiply rewrite (5930). Next step: under sn-n64-272-0006, compile the 3935 source with the loop counter initialised right after alHeapInit, then compare the frame size before tuning the rest.",
-  "by": "claude-haiku-62",
-  "created_at": 1797293575.829437,
-  "score_before": 5635,
-  "score_after": 5635
- },
- {
   "function": "func_8000B698",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile run this session, so no new evidence. The saved candidate (62bd384d32ee7c7dd639) does not compile: the last compiler error is a syntax error at c.sn.i:377 and `*(s32 *)NULL = -1` lvalue/unary-* errors. Structural problems: the switch/goto draft is hard to read, and the M2C_UNALIGNED32 macro is undefined, which causes link failures. The jump table jtbl_80000FC8 (0x80000FCA-0x80001018) also differs from the ROM bytes, so the case order is wrong. The prologue in the ROM is `addiu $sp,$sp,-0x98` with `sw $s3,0x7c($sp)`, but the candidate has -0x50. Next step: rewrite the body as a plain switch with no gotos, replace M2C_UNALIGNED32 with a plain 32-bit read, and check the jump-table order against the ROM before tuning registers.",
   "by": "claude-haiku-62",
@@ -10892,15 +10822,6 @@
   "score_after": 12066
  },
  {
-  "function": "func_80006BC0",
-  "text": "Not matched. Measured this session: (a) recorded source under sn-n64-272-0006 with -G0 -mips3 -O2 -mgas -meb -mhard-float reproduces at 3935 (87.9%), mismatch 31 regalloc, 16 missing, 12 operand, 11 extra, 2 reordered. (b) Own-profile compile with &D_80048000 held in one local pointer (p8) for the m0..m20 stores scored 6360 (80.3%), worse than the saved best 5635. The target keeps lui $fp,%hi(D_80048000) live, and the extra lui/addiu pair for D_80048000 appears as a separate row, so a single pointer is the wrong shape by itself. Next step: keep the saved best 5635 (aa368a9331b67f4cef75) as the start, then fix the float multiply first. Compile with the constant loaded into $f2 before the cvt (mul.s $f4,$f0,$f2 form) and leave the register choices for last.",
-  "by": "claude-haiku-62",
-  "created_at": 1797330967.915997,
-  "score_before": 5635,
-  "score_after": 5635,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:228c76467b5f64d77be1f39655551170c3a646b41b1a7df41775410c235b38eb"
- },
- {
   "function": "func_8000B698",
   "text": "Haiku session: recovered the claim and compiled a self-written stub (score 30291, worse than saved best 22434; the stub only had the prologue/initial calls, not the state machine). Do not use the stub; the saved best (22434) is the starting point. Its frame is -0x98 with sp38 a 0x24-byte local, and the saved draft's switch/goto structure is wrong. Next step: write a fresh C draft from the target assembly (switch on the message type, with the loop_1/loop_2/loop_3 state), not a patch of the saved draft.",
   "by": "claude-haiku-62",
@@ -11031,15 +10952,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:030daf2c5dcfb8567c6149f58691353c27e1478b4958f582cf285b646b26cbf8"
  },
  {
-  "function": "func_80006BC0",
-  "text": "claude-haiku-62 (session 6): releasing without a match. Reason: the rewrite I compiled is worse (7797) than the saved best (5635), and I could not reproduce the saved best's source in this session, so further tuning from here would be guesswork. Next step for the next agent: start from the saved best 5635 source. Keep a single local pointer for &D_80048000 across the m0..m20 stores so the frame becomes 0x40 (target uses `sw $fp,0x38($sp)` and `sw $s7,0x34($sp)`), then move the D_80000814 float load to the position the target shows (after the earlier calls, via `lui $at`). Recorded measurements: 3935 under sn-n64-272-0006 for the old source, 7797 for the rewrite under the own profile.",
-  "by": "claude-haiku-62",
-  "created_at": 1797332031.690801,
-  "score_before": 5635,
-  "score_after": 5635,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:228c76467b5f64d77be1f39655551170c3a646b41b1a7df41775410c235b38eb"
- },
- {
   "function": "func_800C70E8",
   "text": "claude-haiku-62 (session 6): releasing without a match. Reason it can't get closer from here in this session: the saved candidate is an m2c scaffold (goto blocks, do-while(0), repair wrappers) and the only measured changes I tried (frame and save-slot changes, the D_800E5450 hoisting) were not compiled to a better score. Next agent: start from the saved C and write a structured rewrite of the loop body without the goto scaffolding, targeting the 0x40 frame first (hold &D_800E5450, &D_800E5454, &D_800E545C, and &D_800E53A0 in locals before the loop), then compile and compare save slots before touching registers. Measured this session: 12342 own profile (= saved), 14402 under sn-n64-272-0006.",
   "by": "claude-haiku-62",
@@ -11133,15 +11045,6 @@
   "score_before": 4630,
   "score_after": 4460,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:030daf2c5dcfb8567c6149f58691353c27e1478b4958f582cf285b646b26cbf8"
- },
- {
-  "function": "func_80006BC0",
-  "text": "claude-haiku-62 (session 7): not matched, released without a fix. Measured under the function's own profile: score 7797 (candidate 6e82ea506b269a3fa834, same as saved). try_local_repairs (6 families) gave no improvement: alHeapInit hoist 8442, dropping the temp 8167, loop-var renames 7897/8287, m1C as u8 kept at 7797. The target frame is 0x40 and ours is 0x38, so the stack size is wrong and should be fixed first. The two D_80048000/D_80048170 address-taking expressions and the 0x63 loop bound may be wrong too; the target has `addiu $s6, $v0, %lo(D_80048170)`, so keeping &D_80048170 in one local heap pointer should move the frame. Under sn-n64-272-0006 (try_compiler) the saved 3935 variant is the better starting point. Next step: take the 3935 source, keep one local heap pointer across the D_80048280/D_80048290 allocations, compile that alone, and check whether the frame moves to -0x40 before tuning order.",
-  "by": "claude-haiku-62",
-  "created_at": 1797333151.349395,
-  "score_before": 5635,
-  "score_after": 5635,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:228c76467b5f64d77be1f39655551170c3a646b41b1a7df41775410c235b38eb"
  },
  {
   "function": "unsignedDiv64",
@@ -11247,14 +11150,6 @@
   "created_at": 1797334020.052629,
   "score_before": 34430,
   "score_after": 34430
- },
- {
-  "function": "func_80006BC0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (session 8): not matched. Under sn-n64-272-0006 the current candidate (rev 5b21450e2199d76ffc60) scores 5865, not the 3935 in the old notes (that 3935 C is not reproduced here). Remaining mismatch is register allocation of &D_80048000 (target keeps it in $fp from early on, computed before the osAiSetFrequency float mul, with `lui $at` for D_80000814 and `lwc1` loaded before mul.s). Tried: holding &D_80048000 in one local pointer `g`, result identical 5865 (compiler appears to fold it). Next step: restructure the early float block (temp_ft0 computation) so the D_80048000 address is formed before the osAiSetFrequency call, then compile under the 0006 profile.",
-  "by": "claude-haiku-62",
-  "created_at": 1797334147.93015,
-  "score_before": 5635,
-  "score_after": 5635
  },
  {
   "function": "func_80007494",
@@ -11532,15 +11427,6 @@
   "score_before": 20125,
   "score_after": 19520,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:bda18afee4509567d6887acb5b337b54b3d5006d55e68760f92db3de33bbd5bf"
- },
- {
-  "function": "func_80006BC0",
-  "text": "Profile probe: this saved C scores 3935 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 4825 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797740145.221518,
-  "score_before": 4825,
-  "score_after": 3935,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:228c76467b5f64d77be1f39655551170c3a646b41b1a7df41775410c235b38eb"
  },
  {
   "function": "func_800CCEBC",
@@ -12429,14 +12315,6 @@
   "score_after": 10776
  },
  {
-  "function": "func_80006BC0",
-  "text": "Profile probe: this saved C scores 4070 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (41 functions of this project were built with it), 7797 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797253802.22779,
-  "score_before": 7797,
-  "score_after": 4070
- },
- {
   "function": "func_800CE6AC",
   "text": "Profile probe: this saved C scores 11754 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (41 functions of this project were built with it), 15056 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -12619,14 +12497,6 @@
   "created_at": 1797645737.329419,
   "score_before": 8356,
   "score_after": 13191
- },
- {
-  "function": "func_80006BC0",
-  "text": "Profile probe: this saved C scores 3935 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (56 functions of this project were built with it), 7797 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797645738.670841,
-  "score_before": 7797,
-  "score_after": 3935
  },
  {
   "function": "func_800CDF40",
@@ -13377,15 +13247,6 @@
   "score_before": 20125,
   "score_after": 19520,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:bda18afee4509567d6887acb5b337b54b3d5006d55e68760f92db3de33bbd5bf"
- },
- {
-  "function": "func_80006BC0",
-  "text": "Profile probe: this saved C scores 3935 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (59 functions of this project were built with it), 4825 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797793637.616,
-  "score_before": 4825,
-  "score_after": 3935,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:228c76467b5f64d77be1f39655551170c3a646b41b1a7df41775410c235b38eb"
  },
  {
   "function": "osContGetQuery",
@@ -17390,5 +17251,144 @@
   "created_at": 1797253860.9884238,
   "score_before": 11575,
   "score_after": 8625
+ },
+ {
+  "function": "func_80006BC0",
+  "text": "Releasing now: this 324-instruction function is not close to matching from the current draft. Best recorded score is 8287 (revision 7f269f986f0437171676). The remaining differences are structural (prologue frame -0x40 vs -0x38, missing call sequence and loop shapes), and the local repairs that were tried gave no further gain. Next step: rebuild the function body from get_assembly, starting with the frame size and the alHeapDBAlloc call sequence, rather than patching the draft.",
+  "by": "claude-haiku-62",
+  "created_at": 1797190401.12851,
+  "score_before": 9017,
+  "score_after": 8287,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:228c76467b5f64d77be1f39655551170c3a646b41b1a7df41775410c235b38eb"
+ },
+ {
+  "function": "func_80006BC0",
+  "text": "Not attempted this session: claimed and released at low effort. My compile was a placeholder with no function body, so it measured nothing; ignore that compile. Handoff from claude-haiku-62 still applies: 324 instructions, best 8287 (revision 7f269f986f0437171676). Frame -0x40 vs target -0x38, and the call sequence and loop shapes need rebuilding from get_assembly. Next step: rebuild the body from the assembly in pages, starting with the prologue frame size.",
+  "by": "claude-haiku-63",
+  "created_at": 1797195956.4428558,
+  "score_before": 8287,
+  "score_after": 8287
+ },
+ {
+  "function": "func_80006BC0",
+  "text": "Stalled at 8287 (74.4%) on candidate 1d94a6a230bdab6b6d68; 146 differing rows, no improvement in the one claim-objective compile. Frame: target -0x40 saves $ra,$fp,$s7; ours -0x38 saves only $ra. Target keeps s6 for D_80048170 (ours s4) and loads D_80000814 via lui $at before mul.s, so the float-conversion block and the first alHeapDBAlloc run are scheduled differently. try_local_repairs (stack_padding, spill_normalization) had no untried applicable repairs. Next step: restructure the osAiSetFrequency float-to-int block (temp_ft0 and the floor adjust) so more values stay live across the alHeapDBAlloc calls; that should bring the frame to -0x40 and pick up $fp and $s7.",
+  "by": "claude-haiku-62",
+  "created_at": 1797207470.544587,
+  "score_before": 8287,
+  "score_after": 8287,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:228c76467b5f64d77be1f39655551170c3a646b41b1a7df41775410c235b38eb"
+ },
+ {
+  "function": "func_80006BC0",
+  "text": "Move-on after 4 compiles, no improvement. Saved best 8287 remains. Target frame is -0x40 saving $ra,$fp,$s7..$s0; candidates use -0x38. Target rebuilds &D_80048170 via lui $v0/addiu $s6 three times; a local heap pointer gave one hoisted $s4 and scored worse (8872). Next step: rewrite the D_8007B1C0 0x14-stride loop with explicit pointer arithmetic, and add a live fp/s7 variable to fix the frame.\nheap as local s32* = &D_80048170 with full m2c draft\nscored 8872, worse than saved best 8287",
+  "by": "claude-haiku-62",
+  "created_at": 1797208574.2571251,
+  "score_before": 8287,
+  "score_after": 8287,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:228c76467b5f64d77be1f39655551170c3a646b41b1a7df41775410c235b38eb"
+ },
+ {
+  "function": "func_80006BC0",
+  "text": "Not matched. Measured 5635 (83%) under the function's own profile at revision aa368a9331b67f4cef75 (the 4070 under 0006 is from an earlier source). Reason I stop: the remaining diff is address materialization and scheduling, not one wrong expression. The target builds &D_80048170 as lui $v0 + addiu $s6 once and reuses $s6 for the alHeapDBAlloc calls; the candidate goes through $t0 and re-derives it. The target also computes D_80048000 through $fp (move $t1,$fp), and loads D_80000814 before D_80048000 where the candidate does the reverse. Target frame -0x40 saves ra, fp, s7..s0; the candidate uses -0x38.\nNext step: keep &D_80048170 in one local heap pointer (the earlier 8872 attempt was a worse variant of this), then fix the frame by making fp and s7 both live before the D_80048000 stores. Compile that alone and check whether the frame moves to -0x40 before tuning the remaining order.",
+  "by": "claude-haiku-62",
+  "created_at": 1797271976.434898,
+  "score_before": 8287,
+  "score_after": 5635,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:228c76467b5f64d77be1f39655551170c3a646b41b1a7df41775410c235b38eb"
+ },
+ {
+  "function": "func_80006BC0",
+  "text": "Not matched; releasing. Own-profile best stays 5635 (aa368a9331b6). This session: under sn-n64-272-0006 (try_compiler), the prior 4070 source gave 4070; replacing the literal 0.016666668f with the global D_80000814 gave 3965 (best probe); a local heap pointer for &D_80048170 gave 4850 (worse). Compiled the constant-first multiply under the function's own profile: 6410 (worse than 5635). Remaining diff: the target keeps &D_80048170 in $s6 (lui $v0 + addiu $s6 once, then move $a0,$s6 for each alHeapDBAlloc) and the frame saves ra/fp/s7/s6 at 0x3c..0x30; the candidate recomputes &D_80048170 per call and uses a different save layout. The float multiply operand order also differs (target mul.s $f4,$f0,$f2 with D_80000814 loaded after cvt.s.w).\nconstant-first float multiply and a local heap pointer under the own profile and sn-n64-272-0006\nown profile 6410 (worse than saved 5635); sn-n64-272-0006 3965 best; local heap pointer 4850",
+  "by": "claude-haiku-62",
+  "created_at": 1797273130.5271401,
+  "score_before": 5635,
+  "score_after": 5635,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:228c76467b5f64d77be1f39655551170c3a646b41b1a7df41775410c235b38eb"
+ },
+ {
+  "function": "func_80006BC0",
+  "text": "Not matched. Best under own profile remains 5635 (revision aa368a9331b67f4cef75). Under sn-n64-272-0006 the handoff source scores 3965 (87.8%), still not a match. This session tried: (1) the 3965 source under 0006, unchanged; (2) swapping the float multiply to `temp_ft0 = (f32)temp_v0; temp_ft0 = temp_ft0 * D_80000814;` on the own-profile candidate: 5930 (worse, 81.6%). Remaining diff: target hoists &D_80048000 into $fp and uses `move $t1,$fp` (3x), keeps &D_80048170 in $s6 via one lui/addiu (target uses $v0, ours $t0), and the m18/float ordering differs (target mtc1/cvt before lui $at for D_80000814). Next step: restart from saved_best (aa368a9331b6), keep the original mul by 0.016666668f, and only change the &D_80048170 pointer to a single local assigned once before the first alHeapDBAlloc; compile under 0006 and read the first differing row.\nfloat multiply operand swap (temp_ft0 = (f32)temp_v0 then * D_80000814) on the own-profile candidate\nworse: 5930 (81.6%) vs saved best 5635",
+  "by": "claude-haiku-63",
+  "created_at": 1797273990.679135,
+  "score_before": 5635,
+  "score_after": 5635,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:228c76467b5f64d77be1f39655551170c3a646b41b1a7df41775410c235b38eb"
+ },
+ {
+  "function": "func_80006BC0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched this session. No new compiles, so no new evidence. Best under own profile stays 5635 (aa368a9331b67f4cef75). Best under sn-n64-272-0006 is 3935/3965 (handoff source). Already tried by earlier agents: a single heap pointer for &D_80048170 (worse: 8872, 4850), constant-first float multiply (6410), and the D_80000814 float-multiply rewrite (5930). Next step: under sn-n64-272-0006, compile the 3935 source with the loop counter initialised right after alHeapInit, then compare the frame size before tuning the rest.",
+  "by": "claude-haiku-62",
+  "created_at": 1797293575.829437,
+  "score_before": 5635,
+  "score_after": 5635
+ },
+ {
+  "function": "func_80006BC0",
+  "text": "Not matched. Measured this session: (a) recorded source under sn-n64-272-0006 with -G0 -mips3 -O2 -mgas -meb -mhard-float reproduces at 3935 (87.9%), mismatch 31 regalloc, 16 missing, 12 operand, 11 extra, 2 reordered. (b) Own-profile compile with &D_80048000 held in one local pointer (p8) for the m0..m20 stores scored 6360 (80.3%), worse than the saved best 5635. The target keeps lui $fp,%hi(D_80048000) live, and the extra lui/addiu pair for D_80048000 appears as a separate row, so a single pointer is the wrong shape by itself. Next step: keep the saved best 5635 (aa368a9331b67f4cef75) as the start, then fix the float multiply first. Compile with the constant loaded into $f2 before the cvt (mul.s $f4,$f0,$f2 form) and leave the register choices for last.",
+  "by": "claude-haiku-62",
+  "created_at": 1797330967.915997,
+  "score_before": 5635,
+  "score_after": 5635,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:228c76467b5f64d77be1f39655551170c3a646b41b1a7df41775410c235b38eb"
+ },
+ {
+  "function": "func_80006BC0",
+  "text": "claude-haiku-62 (session 6): releasing without a match. Reason: the rewrite I compiled is worse (7797) than the saved best (5635), and I could not reproduce the saved best's source in this session, so further tuning from here would be guesswork. Next step for the next agent: start from the saved best 5635 source. Keep a single local pointer for &D_80048000 across the m0..m20 stores so the frame becomes 0x40 (target uses `sw $fp,0x38($sp)` and `sw $s7,0x34($sp)`), then move the D_80000814 float load to the position the target shows (after the earlier calls, via `lui $at`). Recorded measurements: 3935 under sn-n64-272-0006 for the old source, 7797 for the rewrite under the own profile.",
+  "by": "claude-haiku-62",
+  "created_at": 1797332031.690801,
+  "score_before": 5635,
+  "score_after": 5635,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:228c76467b5f64d77be1f39655551170c3a646b41b1a7df41775410c235b38eb"
+ },
+ {
+  "function": "func_80006BC0",
+  "text": "claude-haiku-62 (session 7): not matched, released without a fix. Measured under the function's own profile: score 7797 (candidate 6e82ea506b269a3fa834, same as saved). try_local_repairs (6 families) gave no improvement: alHeapInit hoist 8442, dropping the temp 8167, loop-var renames 7897/8287, m1C as u8 kept at 7797. The target frame is 0x40 and ours is 0x38, so the stack size is wrong and should be fixed first. The two D_80048000/D_80048170 address-taking expressions and the 0x63 loop bound may be wrong too; the target has `addiu $s6, $v0, %lo(D_80048170)`, so keeping &D_80048170 in one local heap pointer should move the frame. Under sn-n64-272-0006 (try_compiler) the saved 3935 variant is the better starting point. Next step: take the 3935 source, keep one local heap pointer across the D_80048280/D_80048290 allocations, compile that alone, and check whether the frame moves to -0x40 before tuning order.",
+  "by": "claude-haiku-62",
+  "created_at": 1797333151.349395,
+  "score_before": 5635,
+  "score_after": 5635,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:228c76467b5f64d77be1f39655551170c3a646b41b1a7df41775410c235b38eb"
+ },
+ {
+  "function": "func_80006BC0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (session 8): not matched. Under sn-n64-272-0006 the current candidate (rev 5b21450e2199d76ffc60) scores 5865, not the 3935 in the old notes (that 3935 C is not reproduced here). Remaining mismatch is register allocation of &D_80048000 (target keeps it in $fp from early on, computed before the osAiSetFrequency float mul, with `lui $at` for D_80000814 and `lwc1` loaded before mul.s). Tried: holding &D_80048000 in one local pointer `g`, result identical 5865 (compiler appears to fold it). Next step: restructure the early float block (temp_ft0 computation) so the D_80048000 address is formed before the osAiSetFrequency call, then compile under the 0006 profile.",
+  "by": "claude-haiku-62",
+  "created_at": 1797334147.93015,
+  "score_before": 5635,
+  "score_after": 5635
+ },
+ {
+  "function": "func_80006BC0",
+  "text": "Profile probe: this saved C scores 3935 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 4825 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797740145.221518,
+  "score_before": 4825,
+  "score_after": 3935,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:228c76467b5f64d77be1f39655551170c3a646b41b1a7df41775410c235b38eb"
+ },
+ {
+  "function": "func_80006BC0",
+  "text": "Profile probe: this saved C scores 4070 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (41 functions of this project were built with it), 7797 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797253802.22779,
+  "score_before": 7797,
+  "score_after": 4070
+ },
+ {
+  "function": "func_80006BC0",
+  "text": "Profile probe: this saved C scores 3935 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (56 functions of this project were built with it), 7797 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797645738.670841,
+  "score_before": 7797,
+  "score_after": 3935
+ },
+ {
+  "function": "func_80006BC0",
+  "text": "Profile probe: this saved C scores 3935 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (59 functions of this project were built with it), 4825 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797793637.616,
+  "score_before": 4825,
+  "score_after": 3935,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:228c76467b5f64d77be1f39655551170c3a646b41b1a7df41775410c235b38eb"
  }
 ]
