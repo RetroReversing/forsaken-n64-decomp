@@ -33569,6 +33569,100 @@
    "vram": 2147522912,
    "unit": "local_source_382252089405",
    "mode": "rom"
+  },
+  "func_80008354": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "7c670b224acfa960df902c866febb679806cb3fb"
+   },
+   "symbols_sha256": "544d79c185553074be58bab5443aa824d8504a450f1fbeadc42728141e9361f5",
+   "recorded_at": 1797878522.5666602,
+   "attempt_id": 382252099810,
+   "source_sha256": "3d135a96ee02d221f9ede2903ddcd4ad2cb133365985b6481b6b1c42f0b82c7d",
+   "header_sha256": "ef50537ec77316eb192f158f3d32bf754164d7075a43c62f8fe0b366d851fff3",
+   "context_version": 217,
+   "compiler": {
+    "toolchain": "sn-n64-272-0004",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mhard-float"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-272-0004",
+    "registry_sha256": "232eac47b1931e01ff9f6fc96b1eb851775028f7d619fe0a43de83c1a41b1814",
+    "install_sha256": "97bb205038eb6a286f4b50756cccd75e5802e31e3cc30fed15977c5c7a8e1535",
+    "executables": {
+     "cc1n64.exe": "17b0d9dc6a80b2aaec90f912bb442321ec8bc5cecaf7071f5bd187e1d6525d49"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-272-0004",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mhard-float"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "7c670b224acfa960df902c866febb679806cb3fb",
+     "game_code": "NFOE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/mcp-gateway/decomp-mcp-gateway",
+     "sn64",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0004/cc1n64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0004/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0004/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mhard-float"
+    ],
+    "language": "c",
+    "context_unit": "local_source_382252089385",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "ef50537ec77316eb192f158f3d32bf754164d7075a43c62f8fe0b366d851fff3"
+   },
+   "target_sha256": "94410c112c23b51f3b164ec89e8f294cafe5296c641f8b0390b052c4ae0b81c3",
+   "relocations_sha256": "d3390b55ea464493bfba5f9f980cebbd184e103b40718983894be385353b6e65",
+   "vram": 2147517268,
+   "unit": "local_source_382252089385",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -34039,7 +34133,8 @@
   "d5f47759372ffa15ba3b88d86f19ec25eed57e0263100c6caa08cfbc8bbc434e": "s16 func_8000B180(s32 font, u8 *text) {\n    s16 width;\n\n    for (width = 0; *text != 0; ) {\n        if (*text == '\\n') break;\n        width += *(u8 *)(font + *text++ - 0x1F) + 1;\n    }\n    return width;\n}\n",
   "7a0573d5e0be054621d2b1662056cb392d098a7d605fdf9eec349a577faa3395": "typedef struct { s32 *values; u16 count; } SlotList;\ntypedef struct { SlotList *list; s32 unk4; } SlotEntry;\ns32 recordStoreSlotWords();\nextern s16 gPhaseIndex;\nextern s32 gLanguageIndex;\nextern char D_800E22FC[];\nextern SlotEntry D_800E23E4[][5];\nextern SlotEntry *D_80176318;\nextern s16 gListSelectedIndex;\n\nvoid func_800CE63C(void) {\n    gListSelectedIndex = 0;\n    D_80176318 = &D_800E23E4[gPhaseIndex][gLanguageIndex];\n    recordStoreSlotWords(D_80176318->list->values, D_800E22FC, D_80176318->list->count);\n}\n",
   "bc5a830337ca91515c48b11942ead008d855d3800a7f310bd1cc34bb3c4aab1d": "extern s16 D_8004010E;\nextern s16 D_80040178;\nextern u16 D_800DD286;\nextern s8 gPlayerSelectAvailableCount;\n\nvoid func_800CBD78(void) {\n    s32 v;\n    s32 n;\n    D_80040178 = D_800DD286 + 1;\n    v = D_80040178;\n    n = gPlayerSelectAvailableCount - 1;\n    v -= n;\n    if (v < 0) {\n        v = 0;\n    }\n    D_8004010E = v;\n    D_80040178 -= v;\n}\n",
-  "5375f859505abcb36c230569d8b0e572e3c41e57ba6aa4cdb3eac75fa5625194": "extern void func_80009AD8(s32, s32, s32, s32);\nextern void osCreateMesgQueue(void *, void *, s32);\nextern void osRecvMesg(void *, void **, s32);\nextern void osSendMesg(void *, s32, s32);\nextern char piMgrMesgQ[];\nextern char D_80081B80[];\nextern char gUpkReplyQueue[];\nextern char D_80089FE8[];\nextern char D_8008A000[];\nextern char D_8008C1F0[];\n\nvoid func_80009960(void) {\n    void *sp10;\n    s32 msg = 0x0C0DFACE;\n\n    osCreateMesgQueue(piMgrMesgQ, D_80081B80, 0xA);\n    osCreateMesgQueue(gUpkReplyQueue, D_8008A000, 0xA);\n    osCreateMesgQueue(D_80089FE8, D_8008C1F0, 0xA);\n    for (;;) {\n        osRecvMesg(piMgrMesgQ, &sp10, 1);\n        func_80009AD8(*(s32 *)sp10, *(s32 *)((u8 *)sp10 + 4), *(s32 *)((u8 *)sp10 + 0xC), *(s32 *)((u8 *)sp10 + 0x10));\n        osSendMesg(*(void **)((u8 *)sp10 + 0x14), msg, 1);\n    }\n}"
+  "5375f859505abcb36c230569d8b0e572e3c41e57ba6aa4cdb3eac75fa5625194": "extern void func_80009AD8(s32, s32, s32, s32);\nextern void osCreateMesgQueue(void *, void *, s32);\nextern void osRecvMesg(void *, void **, s32);\nextern void osSendMesg(void *, s32, s32);\nextern char piMgrMesgQ[];\nextern char D_80081B80[];\nextern char gUpkReplyQueue[];\nextern char D_80089FE8[];\nextern char D_8008A000[];\nextern char D_8008C1F0[];\n\nvoid func_80009960(void) {\n    void *sp10;\n    s32 msg = 0x0C0DFACE;\n\n    osCreateMesgQueue(piMgrMesgQ, D_80081B80, 0xA);\n    osCreateMesgQueue(gUpkReplyQueue, D_8008A000, 0xA);\n    osCreateMesgQueue(D_80089FE8, D_8008C1F0, 0xA);\n    for (;;) {\n        osRecvMesg(piMgrMesgQ, &sp10, 1);\n        func_80009AD8(*(s32 *)sp10, *(s32 *)((u8 *)sp10 + 4), *(s32 *)((u8 *)sp10 + 0xC), *(s32 *)((u8 *)sp10 + 0x10));\n        osSendMesg(*(void **)((u8 *)sp10 + 0x14), msg, 1);\n    }\n}",
+  "3d135a96ee02d221f9ede2903ddcd4ad2cb133365985b6481b6b1c42f0b82c7d": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\nextern volatile s32 D_80023410;\n\nvoid func_80008354(void) {\n    D_80023410 = 1;\n}\n"
  },
  "headers": {
   "cf2bb7e9a177b70e11bb7a64aa872d3a35df3372b69c60d17d346f8a4fa4410f": "/* context.h for Forsaken: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n\n/* Audio envelope mixer object (alEnvmixer). Fields after 0x14 are named only by\n * their offsets so far; the base object at 0x00-0x13 is set up by its constructor. */\ntypedef struct AlEnvmixer {\n    u8 base[0x14];\n    s32 buffer;      /* 0x14: heap block from alHeapDBAlloc */\n    s16 unk18;\n    s16 unk1A;\n    s16 unk1C;\n    s16 unk1E;\n    s16 unk20;\n    s16 unk22;\n    s16 unk24;\n    s16 unk26;\n    s16 unk28;\n    s16 unk2A;\n    s16 unk2C;\n    s16 unk2E;\n    s32 unk30;\n    s32 unk34;\n    s32 unk38;\n    s32 unk3C;\n    s32 unk40;\n    s32 unk44;\n    s32 unk48;\n} AlEnvmixer;\n",
