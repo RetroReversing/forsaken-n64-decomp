@@ -32713,6 +32713,102 @@
    "vram": 2148333136,
    "unit": "program_800B82B0",
    "mode": "rom"
+  },
+  "func_800CB4C8": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "7c670b224acfa960df902c866febb679806cb3fb"
+   },
+   "symbols_sha256": "b174254d241304535edb535119bd2a8706a43f78c3d0805c81382aca2044087d",
+   "recorded_at": 1797876737.201867,
+   "attempt_id": 382252099794,
+   "source_sha256": "dd470000a1b5144fe046770635094953cd862da5714c3510637e6af4b7ef50ec",
+   "header_sha256": "ef50537ec77316eb192f158f3d32bf754164d7075a43c62f8fe0b366d851fff3",
+   "context_version": 208,
+   "compiler": {
+    "toolchain": "sn-n64-272-0006",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mhard-float"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-272-0006",
+    "registry_sha256": "512c2c5d983b75afa69fa0a535bf279b937474828af0baa3c97aab695eeb0539",
+    "install_sha256": "0ab5a4aa859c6f14d7e0f32f49d8a61121298707bd4983b7feaca83576bee247",
+    "executables": {
+     "cc1n64.exe": "b214ac010442ce04d00f6b7dd854a8f057b71a8d1c4348b8a65b0c5b9903b1c6"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-272-0006",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mhard-float"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "7c670b224acfa960df902c866febb679806cb3fb",
+     "game_code": "NFOE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/mcp-gateway/decomp-mcp-gateway",
+     "sn64",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cc1n64.exe",
+     "--cxx",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cc1pln64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mhard-float"
+    ],
+    "language": "c",
+    "context_unit": "local_source_382252089875",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "ef50537ec77316eb192f158f3d32bf754164d7075a43c62f8fe0b366d851fff3"
+   },
+   "target_sha256": "4ee1c9012e9605ff4b5684b3182d2db1aaf1d8d0b453dfc45c68ade8642e372f",
+   "relocations_sha256": "dcbf5314abbf2b9693bd4253e8e5e59726ceeeeb157cf4fbe143eae89856e97e",
+   "vram": 2148316360,
+   "unit": "local_source_382252089875",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -33174,7 +33270,8 @@
   "8a07a2551677bc921471c3753218499d8ae03a493c44609342e86b1c54b57d11": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid osCreateMesgQueue(void *, s32, s32); /* matched callee */\nvoid osStartThread(void *); /* matched callee */\nM2C_UNK osCreateThread(M2C_UNK *, M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK *, s32); /* extern */\nextern M2C_UNK gCrashThread;\nextern M2C_UNK gCrashThreadStack;\nextern M2C_UNK gCrashMsgQueue;\nextern M2C_UNK gCrashMsgBuf;\nextern M2C_UNK crashHandlerThread;\n\n/* Creates the crash handler's message queue and thread (priority 50) and starts it. */ void createCrashHandlerThread(void) {\n    osCreateMesgQueue(&gCrashMsgQueue, (s32) &gCrashMsgBuf, 1);\n    osCreateThread(&gCrashThread, 7, &crashHandlerThread, 0, &gCrashThreadStack, 0x32);\n    osStartThread(&gCrashThread);\n}\n",
   "47d17d3a3341b3863b95791e0028532dbe6daf6b9c40185511768ab7aaee4246": "s32 osRecvMesg();\ns32 func_800070D0();\nextern u16 D_800233B0;\nextern s32 D_80046580;\n\nvoid func_80006250(void) {\n    s32 sp10;\n    s32 run;\n\n    run = 1;\n    D_800233B0 = 0;\n    while (1) {\n        osRecvMesg(&D_80046580, &sp10, 1);\n        if (sp10 == 3) {\n            if (run) {\n                D_800233B0 += 1;\n                func_800070D0();\n                D_800233B0 = 0;\n            }\n        }\n    }\n}\n",
   "b68ade0b4f09bfbe1371f0316d358d358b0230f504a8cb431393ebf52fa9b2cd": "s32 sprintf(void *, void *, ...);\ns32 textCodeToAscii(s32);\n\ns32 func_800C55F8(u8 *arg0, s32 arg1) {\n    u8 buf[0x14];\n    u8 *d;\n    u8 *p;\n    s32 i;\n\n    d = buf;\n    p = arg0 + 0xE;\n    i = 0;\n    for (i = 0; i < 0x10; i++) {\n        if (*p == 0) break;\n        *d++ = textCodeToAscii(*p++);\n    }\n    if (arg0[0xA] != 0) {\n        *d++ = '.';\n        *d++ = textCodeToAscii(arg0[0xA]);\n        *d = 0;\n    } else {\n        *d = 0;\n    }\n    sprintf((void *)arg1, \"%s\", buf);\n    return 0;\n}\n",
-  "83889898c1117be74193dfff43fa4f68bc6cc5715309637328ff333666aca68b": "typedef struct { u8 pad[0xE]; s16 count; void *items; } MenuList;\nextern s16 D_8004010E;\nextern MenuList gModeMenuRecord;\nextern u8 D_800E2FEC[], D_800E30C4[], D_800E319C[];\n\nvoid func_800CF650(void) {\n    switch (D_8004010E) {\n    case 1:\n    default:\n        gModeMenuRecord.items = D_800E2FEC;\n        gModeMenuRecord.count = 6;\n        break;\n    case 2:\n        gModeMenuRecord.items = D_800E30C4;\n        gModeMenuRecord.count = 6;\n        break;\n    case 3:\n        gModeMenuRecord.items = D_800E319C;\n        gModeMenuRecord.count = 5;\n        break;\n    }\n}\n"
+  "83889898c1117be74193dfff43fa4f68bc6cc5715309637328ff333666aca68b": "typedef struct { u8 pad[0xE]; s16 count; void *items; } MenuList;\nextern s16 D_8004010E;\nextern MenuList gModeMenuRecord;\nextern u8 D_800E2FEC[], D_800E30C4[], D_800E319C[];\n\nvoid func_800CF650(void) {\n    switch (D_8004010E) {\n    case 1:\n    default:\n        gModeMenuRecord.items = D_800E2FEC;\n        gModeMenuRecord.count = 6;\n        break;\n    case 2:\n        gModeMenuRecord.items = D_800E30C4;\n        gModeMenuRecord.count = 6;\n        break;\n    case 3:\n        gModeMenuRecord.items = D_800E319C;\n        gModeMenuRecord.count = 5;\n        break;\n    }\n}\n",
+  "dd470000a1b5144fe046770635094953cd862da5714c3510637e6af4b7ef50ec": "extern s16 gSceneStepTable[];\nextern s16 gPlayerSelectIndex;\n\ns16 func_800CB4C8(s32 arg0) {\n    s16 i;\n    s16 a1;\n\n    a1 = arg0 - 1;\n    if (a1 < 0) {\n        a1 = 7;\n    }\n    do {\n        for (i = 0; i < gPlayerSelectIndex; i++) {\n            if (a1 == gSceneStepTable[i]) {\n                a1--;\n                if (a1 < 0) {\n                    a1 = 7;\n                }\n                break;\n            }\n        }\n    } while (i != gPlayerSelectIndex);\n    return a1;\n}\n"
  },
  "headers": {
   "cf2bb7e9a177b70e11bb7a64aa872d3a35df3372b69c60d17d346f8a4fa4410f": "/* context.h for Forsaken: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n\n/* Audio envelope mixer object (alEnvmixer). Fields after 0x14 are named only by\n * their offsets so far; the base object at 0x00-0x13 is set up by its constructor. */\ntypedef struct AlEnvmixer {\n    u8 base[0x14];\n    s32 buffer;      /* 0x14: heap block from alHeapDBAlloc */\n    s16 unk18;\n    s16 unk1A;\n    s16 unk1C;\n    s16 unk1E;\n    s16 unk20;\n    s16 unk22;\n    s16 unk24;\n    s16 unk26;\n    s16 unk28;\n    s16 unk2A;\n    s16 unk2C;\n    s16 unk2E;\n    s32 unk30;\n    s32 unk34;\n    s32 unk38;\n    s32 unk3C;\n    s32 unk40;\n    s32 unk44;\n    s32 unk48;\n} AlEnvmixer;\n",

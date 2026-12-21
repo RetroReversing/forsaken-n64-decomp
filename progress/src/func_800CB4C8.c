@@ -1,0 +1,24 @@
+extern s16 gSceneStepTable[];
+extern s16 gPlayerSelectIndex;
+
+s16 func_800CB4C8(s32 arg0) {
+    s16 i;
+    s16 a1;
+
+    a1 = arg0 - 1;
+    if (a1 < 0) {
+        a1 = 7;
+    }
+    do {
+        for (i = 0; i < gPlayerSelectIndex; i++) {
+            if (a1 == gSceneStepTable[i]) {
+                a1--;
+                if (a1 < 0) {
+                    a1 = 7;
+                }
+                break;
+            }
+        }
+    } while (i != gPlayerSelectIndex);
+    return a1;
+}

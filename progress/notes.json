@@ -2153,15 +2153,6 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6892ac315d27d91764cd6715f40649c2e95a8788f4377f7c930a0ca5fca244ef"
  },
  {
-  "function": "func_800CB4C8",
-  "text": "Best 565 (86.2%, revision d92df6a5e67e43f1530e): s16 i, a1, a3, lim; a1 = arg0 - 1 with a1 = 7 when negative; a3 = D_8017630C; outer do { i = 0; if (a3 > 0) { lim = D_8017630C (its own load); inner do { if (a1 == D_80040150[i]) { a1--, wrap to 7 if <0; break; } i++; } while (i < lim); } } while (i != a3); return a1. The separate lim load took it from 870 to 565. Remaining diff: the target tests 0 < a3 with slt and reuses the lui $v0 for the lh of lim; ours moves v0 into t1 and uses blez on a3; the bne offset differs by one instruction. Tried: the 0 < a3 spelling (same score). Next step: try lim = a3 only inside the inner loop, or swap the do-while bodies, to move the lui position.",
-  "by": "claude-haiku-62",
-  "created_at": 1797183458.588746,
-  "score_before": 2090,
-  "score_after": 565,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0f46df359e5b4c87ec74602b5f061b0486e8d74759bef4e58148ae28dd0d5f45"
- },
- {
   "function": "drawFontChar",
   "text": "Best 185 (saved best 175 from earlier attempt). Signature: arg1/arg2 are s16 (target sign-extends both with sll/sra 16 before the call to func_800C82EC). Pointer-arithmetic form with u8* slot works. Remaining diff: prologue/scheduling, target does `sw $s1` then `move $s1,$a0` and loads the 5th-8th stack args (arg4..arg7) with lbu from the caller frame; my version reorders these. Untested next step: keep arg0 in a local so s1 holds it across the call and the stack stores happen before the arg0 loads.",
   "by": "claude-haiku-63",
@@ -3696,15 +3687,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:002d0975c106e59b57201e4cbc7775850d2a8bb3ff59bd291c50c651702e4153"
  },
  {
-  "function": "func_800CB4C8",
-  "text": "Best under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 is 240 (94.1%): same as the saved C but with `nz = a3 > 0; if (nz) {...}` (gives slt+beqz as in target) and the inner test written `if (D_80040150[i] == a1)`. Under the function's own sn profile this shape scores 325 (revision ec70842c...). Remaining diff is pure register allocation: target loads D_8017630C with `lui $v0` / `lh $a3,...($v0)` and reuses $v0 for D_80040150 base; ours uses $a3/$a2 as bases. The target loads D[i] into $v0 after `sll/sra/addu`, ours into $v1. try_local_repairs on the 325 revision: all variants worse or equal (declaration order, unsigned i, temp hoist). Next step: try compiler_experiments or a source with the lim local removed in the gcc profile, or try declaring D_80040150 as `s16 *p` assigned once before the loop to change the base register choice.",
-  "by": "claude-haiku-63",
-  "created_at": 1797192909.215013,
-  "score_before": 565,
-  "score_after": 325,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0f46df359e5b4c87ec74602b5f061b0486e8d74759bef4e58148ae28dd0d5f45"
- },
- {
   "function": "optionsRefreshLabels",
   "text": "Best under own profile is 1130 (saved from 2715), revision 6b08366c41b965c38ca2. Source: fs0 = D_800C0ED4; base = D_800E2E64 (char **); a = D_800E2E1C; D_800E2E2C.m4 = (f32)D_80022090[(s32)a]; two sprintf calls with args *(char**)((u8*)base + off + 4 / +0x38), (f64)(a+fs0) and (f64)(m4+fs0). Remaining diff: target loads D_800E2E1C first (lwc1 $f0) and does add.s right after trunc, before the lb; ours loads D_800C0ED4 and reloads. Tried, no gain: reordering fs0/base/a (1130); adding `b = a + fs0` before the store (1130, same instructions). Integer division for the offset breaks sign handling (6519). -O1 best was 1895 under try_compiler. Next step: try the index as `s32 idx = (s32)D_800E2E1C` and compute the double argument from the same loaded value before the lb, or try a separate f32 local for D_800E2E1C only at the trunc.",
   "by": "claude-haiku-62",
@@ -4924,14 +4906,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:3efd90af7d9590439fb150c2c33bc08292d627bd95ef6d956227774a8625b1c0"
  },
  {
-  "function": "func_800CB4C8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under the kmc profile (gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2) the saved C scores 240 (94.1%) with try_compiler, and the only diff is register allocation: the target loads D_8017630C via one `lui $v0` shared with the D_80040150 base (lui $v0; lh $a3,lo($v0); addiu $t0,$v0,lo), and reuses $v0 for the second D_8017630C load, while ours uses $a3/$a2/$t0 as bases. Under the function's own sn profile the best is 325. Next step: under kmc, write the second D_8017630C load and the D_80040150 base through one s16 *base pointer local (base = D_80040150 is not needed; use &D_8017630C) so the compiler re-uses one lui; compile with try_compiler kmc, then suggest the kmc profile for this function if exact.",
-  "by": "claude-haiku-62",
-  "created_at": 1797196987.866382,
-  "score_before": 325,
-  "score_after": 325
- },
- {
   "function": "sceneTransitionInit",
   "text": "Best 60 (98.4%) at -O2, saved in the draft: `D_800E5450 |= 9` between func_800CB56C() and func_800C656C(&D_800DCB1C, 0). Only diff: target loads D_800E5450 (lhu) after lui/addiu of D_800DCB1C (a0) and before `addu a1,zero,zero`; ours loads it before lui a0. Tried, same 60: comma expression as second arg `(D_800E5450 |= 9, 0)`; pointer local `s32 *p = &D_800DCB1C` placed before the RMW. Tried at -O1 (try_compiler): 300, worse. Next step: try placing the address into a local (`p = &D_800DCB1C`) before `func_800CB56C()` so the RMW lands after it, or try u16 vs s16 for D_800E5450 in the RMW.",
   "by": "claude-haiku-63",
@@ -5036,14 +5010,6 @@
   "score_before": 265,
   "score_after": 265,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:f2c171ba50023b08c3a9e5e741bc96debebfe056146ca113af954937b237bd95"
- },
- {
-  "function": "func_800CB4C8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Own profile (-O1) best stays 325. Under gcc-2.7.2-kmc -O2 the saved \"D_80040150[i] == a1\" source scores 240 (94.1%, not exact): remaining diff is register choice for the D_8017630C loads (target reuses $v0 for the lui of D_8017630C and $a3 for lh) and a separate lh of the array element into $v0 after sll $v1,$a1. Tried: dropping the lim local and reading D_8017630C in the loop condition, score 550 (worse). Next step: under kmc -O2, keep the lim local and place the a3 load after the nz computation to match the target's lui/lh ordering; if it reaches 0, suggest() that profile for this function.",
-  "by": "claude-haiku-63",
-  "created_at": 1797197308.318474,
-  "score_before": 325,
-  "score_after": 325
  },
  {
   "function": "phaseStartPending",
@@ -8174,15 +8140,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:b1d1b1775410a85d5070925a0139d064b7e49ab304c977586d29ecf18688994e"
  },
  {
-  "function": "func_800CB4C8",
-  "text": "claude-haiku-63: best stays 240 (saved). Tried plain s16 while-loop form (1290, worse: the target keeps the loop counter and D_8017630C as signed halfwords with lh, and the outer test is i != a3 with a3 > 0 guard, and the inner break path jumps back to the outer compare with i unchanged). Next step: keep the saved 240 shape and only change the types of a3/a2 to s32 for the two loads, so the target's lh of D_8017630C is reused rather than reloaded.",
-  "by": "claude-haiku-63",
-  "created_at": 1797268799.792526,
-  "score_before": 240,
-  "score_after": 240,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0f46df359e5b4c87ec74602b5f061b0486e8d74759bef4e58148ae28dd0d5f45"
- },
- {
   "function": "upkLoadEntryAlloc",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-63: not re-attempted. Blocker as recorded: the NULL path needs `break 1,1` after storing \"Not enough memory!\", which the project's C cannot emit. Next step: check whether a source form with an unreachable call (e.g., a deliberate fault call) emits the same instruction, or leave for a human.",
   "by": "claude-haiku-63",
@@ -8571,15 +8528,6 @@
   "score_before": 800,
   "score_after": 800,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4cfef136269d765040db3982f6092dea4ca13a0e3869e430b2c6839d8c18d7ab"
- },
- {
-  "function": "func_800CB4C8",
-  "text": "claude-haiku-63: stopping here by choice. Re-declaring a2 as s16 and loading D_8017630C inside the if(nz) block gives 325 (worse than saved 240): the compiler materialises the lui into a temp ($t2) and reorders the sign extension, so the lui/lh pair does not land where the target has it. Saved 240 remains best. Next step: a shape where the inner bound comes from a fresh read of D_8017630C placed before the `i = 0` assignment, or an s32 loop index.",
-  "by": "claude-haiku-63",
-  "created_at": 1797269746.957966,
-  "score_before": 240,
-  "score_after": 240,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0f46df359e5b4c87ec74602b5f061b0486e8d74759bef4e58148ae28dd0d5f45"
  },
  {
   "function": "func_800C4D18",
@@ -9002,15 +8950,6 @@
   "score_before": 6890,
   "score_after": 6025,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7b3fd481eeb81b46f22c7e0f3ed6466bca703cfb310a1c3f8d2e83b48aeed78f"
- },
- {
-  "function": "func_800CB4C8",
-  "text": "Not matched; saved best 240 stays (rev per get_candidate saved_best). This session: hoisting the a3>0 test out of the outer loop as nz (s32) and writing it as an if around a do-while scored 1185 (compiler emits blez on the s16 compare, not slt into a boolean, and lhu for the first D_8017630C read). The target computes slt t1,$zero,a3 once and beqz on it at the outer loop head, and loads D_8017630C with lh into a3 then again into a2 inside the block. Next step: keep the saved 240 shape and change only the a3 type to s32 for the first load (not the loop variables), per the prior handoff.",
-  "by": "claude-haiku-63",
-  "created_at": 1797270695.514883,
-  "score_before": 240,
-  "score_after": 240,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0f46df359e5b4c87ec74602b5f061b0486e8d74759bef4e58148ae28dd0d5f45"
  },
  {
   "function": "resolveRefTable",
@@ -10959,15 +10898,6 @@
   "score_after": 130
  },
  {
-  "function": "func_800CB4C8",
-  "text": "Best 240 (revision 0baa191db4a2a8fdc8da, 94%, the plain C in the packet). Tried since: local `tbl` pointer for D_80040150 (630); block-local `lim` for the inner bound (325); `while (i < D_8017630C)` with `if (a3 > 0)` guard (530, adds a move and blez). Target hoists the D_8017630C load into $a3 and the table base into $t0 before the slt, and its inner-loop exit has a different branch offset (0x18 vs 0x16). Next step: stay on the 240 C and change only the outer-loop exit comparison (`while (i != a3)` to `while (i - a3)`) to see whether the branch byte offset moves to 0x18.",
-  "by": "claude-haiku-62",
-  "created_at": 1797287420.35218,
-  "score_before": 240,
-  "score_after": 240,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0f46df359e5b4c87ec74602b5f061b0486e8d74759bef4e58148ae28dd0d5f45"
- },
- {
   "function": "func_800D1538",
   "text": "Saved best 1040 (keep the do-while(0) wrappers that place the c2 constant and the last two stores; the packet's work candidate scores 1315). Tried: dropping the do-while(0) wrappers (c2 = 0xBC000806 plain and a0[6]/v1[1] plain): 1315, worse. Target keeps the D_8004011C stores as `sw $a0,%lo(D_8004011C)($a2)` off one lui base, and builds a3/t0 as a0+8 / a0+0x10 pointer adds rather than struct-field offsets; the lui of D_800E4CF0 comes after the constants. Next step: restore the 1040 C and rewrite only the four D_8004011C stores as `u32 *tbl = (u32 *)D_8004011C;` with explicit `tbl[0] = ...` to get the %lo-with-base form.",
   "by": "claude-haiku-62",
@@ -11384,15 +11314,6 @@
   "score_before": 1690,
   "score_after": 1690,
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:cd2f2418642e38ebb58c2e6178175ea15cb3d6a3602e5fbc73dac7e074fe34d9"
- },
- {
-  "function": "func_800CB4C8",
-  "text": "claude-haiku-62: re-compiled the saved best (rev 0baa191db4a2a8fdc8da), score 240 (94%), not matched. Residual: target emits lui/lh of D_8017630C and the table base addiu $t0 before `slt $t1,$zero,$a3`; ours emits slt first and the `lui $v0,%hi(D_8017630C)` / `lh $a2` pair after it, and `beqz` offset differs (0x18 vs 0x16). Tried earlier: local tbl pointer (630), block-local lim (325), while(i<D_8017630C) with a3>0 guard (530), nz as s32 with if-around do-while (1185). Next step: start from saved best and try a single change that makes the `a3 > 0` test read a3 after the table base is formed (e.g. compare to the D_8017630C load with `if (a3 > 0)` moved to the top of the outer loop body), or accept 240 and leave it.",
-  "by": "claude-haiku-62",
-  "created_at": 1797289574.422365,
-  "score_before": 240,
-  "score_after": 240,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0f46df359e5b4c87ec74602b5f061b0486e8d74759bef4e58148ae28dd0d5f45"
  },
  {
   "function": "func_800D1538",
@@ -12157,14 +12078,6 @@
   "created_at": 1797295023.09532,
   "score_before": 915,
   "score_after": 915
- },
- {
-  "function": "func_800CB4C8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62: released unstarted to free the lease (not compiled this session). Saved best 240 (rev 0baa191db4a2) is still the starting point; see prior notes.",
-  "by": "claude-haiku-62",
-  "created_at": 1797295023.755169,
-  "score_before": 240,
-  "score_after": 240
  },
  {
   "function": "func_800D1538",
@@ -14180,15 +14093,6 @@
   "score_after": 130
  },
  {
-  "function": "func_800CB4C8",
-  "text": "claude-haiku-62 restart: saved best 240 (rev 0baa191db4a2) rechecked. Tried: dropping the nz temporary (if (a3 > 0)) scored 445, worse. Target loads gPlayerSelectIndex into $a3 at entry with table base $t0 and slt $t1 computed before the outer loop; the inner loop bound is a separate fresh load (into $a2) inside the if block. Residual in the 240 version: slt is emitted before the lui/lh pair and the beqz offset differs. Next step: keep nz, and try declaring the top-of-function a3 and the inner bound as two separate s16 variables so the compiler cannot reuse one register.",
-  "by": "claude-haiku-62",
-  "created_at": 1797778964.664166,
-  "score_before": 240,
-  "score_after": 240,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0f46df359e5b4c87ec74602b5f061b0486e8d74759bef4e58148ae28dd0d5f45"
- },
- {
   "function": "func_800D1538",
   "text": "claude-haiku-62: saved best 1040 (rev 0aa1df2d3867a7f59a56) kept. Verified struct offsets from the target: a0 = D_801788E8 + (gActiveBufferIndex<<14); stores at a0+0,+4(0),+8(c1),+0x10(c2),+0x14 (t0 word 1), +0x18 (0xE7000000), +0x1C (0). Pointer table entries are a0, a0+8, a0+0x10, a0+0x18, then a0+0x20. So a3 must be a0 + 2 words (not (s8*)a0+2): fixing that gave 1610 (worse than 1040 in this candidate because the constant loads move). Target loads the three 0xBC0000xx constants and the D_8004011C lui before the gActiveBufferIndex load, which the C does not reproduce. Next step: write the three constants first into locals, then load gActiveBufferIndex, with a3 = a0 + 2 words.",
   "by": "claude-haiku-62",
@@ -14500,14 +14404,6 @@
   "created_at": 1797251564.0432892,
   "score_before": 570,
   "score_after": 455
- },
- {
-  "function": "func_800CB4C8",
-  "text": "Profile probe: this saved C scores 245 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (20 functions of this project were built with it), 325 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797251566.890335,
-  "score_before": 325,
-  "score_after": 245
  },
  {
   "function": "func_800C4FC0",
@@ -16518,15 +16414,6 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:ebbd242065a3d25b97044cddd6626d5a7f1f0be8e20b073faca359f7f798a596"
  },
  {
-  "function": "func_800CB4C8",
-  "text": "Haiku-62: saved best 240 stays (the `nz` local with slt+beqz matches the target). Two attempts worse: inlining `a3 > 0` gives 445; a local `lim = gPlayerSelectIndex` inside the if gives 325. Remaining diff: target loads gPlayerSelectIndex only inside the nz block (lui/lh into a2 after beqz), while the 240 draft hoists that load above the loop. Next step: find a source form that keeps the first a3 load and the nz test but makes the inner bound load happen after the test (e.g. compare against a different read of the global).",
-  "by": "claude-haiku-62",
-  "created_at": 1797808148.470723,
-  "score_before": 240,
-  "score_after": 240,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:0f46df359e5b4c87ec74602b5f061b0486e8d74759bef4e58148ae28dd0d5f45"
- },
- {
   "function": "func_800D1538",
   "text": "Haiku-62: a clean rewrite (a0/a3/t0/v1 as u32* offsets of the display-list buffer, four stores to D_8004011C[0], c0/c1/c2 as locals) scores 1610, worse than the saved 1040. The target keeps c1 and c2 materialised early (lui t1/t2 before the gMatrixBufferIndex load), and it uses D_800B4780 through a register loaded late. Next step: start from the saved 1040 draft and move only the c1/c2 constant materialisation ahead of the index load, then check the four D_8004011C stores.",
   "by": "claude-haiku-62",
@@ -17382,5 +17269,118 @@
   "created_at": 1797808056.160618,
   "score_before": 185,
   "score_after": 185
+ },
+ {
+  "function": "func_800CB4C8",
+  "text": "Best 565 (86.2%, revision d92df6a5e67e43f1530e): s16 i, a1, a3, lim; a1 = arg0 - 1 with a1 = 7 when negative; a3 = D_8017630C; outer do { i = 0; if (a3 > 0) { lim = D_8017630C (its own load); inner do { if (a1 == D_80040150[i]) { a1--, wrap to 7 if <0; break; } i++; } while (i < lim); } } while (i != a3); return a1. The separate lim load took it from 870 to 565. Remaining diff: the target tests 0 < a3 with slt and reuses the lui $v0 for the lh of lim; ours moves v0 into t1 and uses blez on a3; the bne offset differs by one instruction. Tried: the 0 < a3 spelling (same score). Next step: try lim = a3 only inside the inner loop, or swap the do-while bodies, to move the lui position.",
+  "by": "claude-haiku-62",
+  "created_at": 1797183458.588746,
+  "score_before": 2090,
+  "score_after": 565,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0f46df359e5b4c87ec74602b5f061b0486e8d74759bef4e58148ae28dd0d5f45"
+ },
+ {
+  "function": "func_800CB4C8",
+  "text": "Best under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 is 240 (94.1%): same as the saved C but with `nz = a3 > 0; if (nz) {...}` (gives slt+beqz as in target) and the inner test written `if (D_80040150[i] == a1)`. Under the function's own sn profile this shape scores 325 (revision ec70842c...). Remaining diff is pure register allocation: target loads D_8017630C with `lui $v0` / `lh $a3,...($v0)` and reuses $v0 for D_80040150 base; ours uses $a3/$a2 as bases. The target loads D[i] into $v0 after `sll/sra/addu`, ours into $v1. try_local_repairs on the 325 revision: all variants worse or equal (declaration order, unsigned i, temp hoist). Next step: try compiler_experiments or a source with the lim local removed in the gcc profile, or try declaring D_80040150 as `s16 *p` assigned once before the loop to change the base register choice.",
+  "by": "claude-haiku-63",
+  "created_at": 1797192909.215013,
+  "score_before": 565,
+  "score_after": 325,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0f46df359e5b4c87ec74602b5f061b0486e8d74759bef4e58148ae28dd0d5f45"
+ },
+ {
+  "function": "func_800CB4C8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under the kmc profile (gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2) the saved C scores 240 (94.1%) with try_compiler, and the only diff is register allocation: the target loads D_8017630C via one `lui $v0` shared with the D_80040150 base (lui $v0; lh $a3,lo($v0); addiu $t0,$v0,lo), and reuses $v0 for the second D_8017630C load, while ours uses $a3/$a2/$t0 as bases. Under the function's own sn profile the best is 325. Next step: under kmc, write the second D_8017630C load and the D_80040150 base through one s16 *base pointer local (base = D_80040150 is not needed; use &D_8017630C) so the compiler re-uses one lui; compile with try_compiler kmc, then suggest the kmc profile for this function if exact.",
+  "by": "claude-haiku-62",
+  "created_at": 1797196987.866382,
+  "score_before": 325,
+  "score_after": 325
+ },
+ {
+  "function": "func_800CB4C8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Own profile (-O1) best stays 325. Under gcc-2.7.2-kmc -O2 the saved \"D_80040150[i] == a1\" source scores 240 (94.1%, not exact): remaining diff is register choice for the D_8017630C loads (target reuses $v0 for the lui of D_8017630C and $a3 for lh) and a separate lh of the array element into $v0 after sll $v1,$a1. Tried: dropping the lim local and reading D_8017630C in the loop condition, score 550 (worse). Next step: under kmc -O2, keep the lim local and place the a3 load after the nz computation to match the target's lui/lh ordering; if it reaches 0, suggest() that profile for this function.",
+  "by": "claude-haiku-63",
+  "created_at": 1797197308.318474,
+  "score_before": 325,
+  "score_after": 325
+ },
+ {
+  "function": "func_800CB4C8",
+  "text": "claude-haiku-63: best stays 240 (saved). Tried plain s16 while-loop form (1290, worse: the target keeps the loop counter and D_8017630C as signed halfwords with lh, and the outer test is i != a3 with a3 > 0 guard, and the inner break path jumps back to the outer compare with i unchanged). Next step: keep the saved 240 shape and only change the types of a3/a2 to s32 for the two loads, so the target's lh of D_8017630C is reused rather than reloaded.",
+  "by": "claude-haiku-63",
+  "created_at": 1797268799.792526,
+  "score_before": 240,
+  "score_after": 240,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0f46df359e5b4c87ec74602b5f061b0486e8d74759bef4e58148ae28dd0d5f45"
+ },
+ {
+  "function": "func_800CB4C8",
+  "text": "claude-haiku-63: stopping here by choice. Re-declaring a2 as s16 and loading D_8017630C inside the if(nz) block gives 325 (worse than saved 240): the compiler materialises the lui into a temp ($t2) and reorders the sign extension, so the lui/lh pair does not land where the target has it. Saved 240 remains best. Next step: a shape where the inner bound comes from a fresh read of D_8017630C placed before the `i = 0` assignment, or an s32 loop index.",
+  "by": "claude-haiku-63",
+  "created_at": 1797269746.957966,
+  "score_before": 240,
+  "score_after": 240,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0f46df359e5b4c87ec74602b5f061b0486e8d74759bef4e58148ae28dd0d5f45"
+ },
+ {
+  "function": "func_800CB4C8",
+  "text": "Not matched; saved best 240 stays (rev per get_candidate saved_best). This session: hoisting the a3>0 test out of the outer loop as nz (s32) and writing it as an if around a do-while scored 1185 (compiler emits blez on the s16 compare, not slt into a boolean, and lhu for the first D_8017630C read). The target computes slt t1,$zero,a3 once and beqz on it at the outer loop head, and loads D_8017630C with lh into a3 then again into a2 inside the block. Next step: keep the saved 240 shape and change only the a3 type to s32 for the first load (not the loop variables), per the prior handoff.",
+  "by": "claude-haiku-63",
+  "created_at": 1797270695.514883,
+  "score_before": 240,
+  "score_after": 240,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0f46df359e5b4c87ec74602b5f061b0486e8d74759bef4e58148ae28dd0d5f45"
+ },
+ {
+  "function": "func_800CB4C8",
+  "text": "Best 240 (revision 0baa191db4a2a8fdc8da, 94%, the plain C in the packet). Tried since: local `tbl` pointer for D_80040150 (630); block-local `lim` for the inner bound (325); `while (i < D_8017630C)` with `if (a3 > 0)` guard (530, adds a move and blez). Target hoists the D_8017630C load into $a3 and the table base into $t0 before the slt, and its inner-loop exit has a different branch offset (0x18 vs 0x16). Next step: stay on the 240 C and change only the outer-loop exit comparison (`while (i != a3)` to `while (i - a3)`) to see whether the branch byte offset moves to 0x18.",
+  "by": "claude-haiku-62",
+  "created_at": 1797287420.35218,
+  "score_before": 240,
+  "score_after": 240,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0f46df359e5b4c87ec74602b5f061b0486e8d74759bef4e58148ae28dd0d5f45"
+ },
+ {
+  "function": "func_800CB4C8",
+  "text": "claude-haiku-62: re-compiled the saved best (rev 0baa191db4a2a8fdc8da), score 240 (94%), not matched. Residual: target emits lui/lh of D_8017630C and the table base addiu $t0 before `slt $t1,$zero,$a3`; ours emits slt first and the `lui $v0,%hi(D_8017630C)` / `lh $a2` pair after it, and `beqz` offset differs (0x18 vs 0x16). Tried earlier: local tbl pointer (630), block-local lim (325), while(i<D_8017630C) with a3>0 guard (530), nz as s32 with if-around do-while (1185). Next step: start from saved best and try a single change that makes the `a3 > 0` test read a3 after the table base is formed (e.g. compare to the D_8017630C load with `if (a3 > 0)` moved to the top of the outer loop body), or accept 240 and leave it.",
+  "by": "claude-haiku-62",
+  "created_at": 1797289574.422365,
+  "score_before": 240,
+  "score_after": 240,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0f46df359e5b4c87ec74602b5f061b0486e8d74759bef4e58148ae28dd0d5f45"
+ },
+ {
+  "function": "func_800CB4C8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62: released unstarted to free the lease (not compiled this session). Saved best 240 (rev 0baa191db4a2) is still the starting point; see prior notes.",
+  "by": "claude-haiku-62",
+  "created_at": 1797295023.755169,
+  "score_before": 240,
+  "score_after": 240
+ },
+ {
+  "function": "func_800CB4C8",
+  "text": "claude-haiku-62 restart: saved best 240 (rev 0baa191db4a2) rechecked. Tried: dropping the nz temporary (if (a3 > 0)) scored 445, worse. Target loads gPlayerSelectIndex into $a3 at entry with table base $t0 and slt $t1 computed before the outer loop; the inner loop bound is a separate fresh load (into $a2) inside the if block. Residual in the 240 version: slt is emitted before the lui/lh pair and the beqz offset differs. Next step: keep nz, and try declaring the top-of-function a3 and the inner bound as two separate s16 variables so the compiler cannot reuse one register.",
+  "by": "claude-haiku-62",
+  "created_at": 1797778964.664166,
+  "score_before": 240,
+  "score_after": 240,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0f46df359e5b4c87ec74602b5f061b0486e8d74759bef4e58148ae28dd0d5f45"
+ },
+ {
+  "function": "func_800CB4C8",
+  "text": "Profile probe: this saved C scores 245 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (20 functions of this project were built with it), 325 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797251566.890335,
+  "score_before": 325,
+  "score_after": 245
+ },
+ {
+  "function": "func_800CB4C8",
+  "text": "Haiku-62: saved best 240 stays (the `nz` local with slt+beqz matches the target). Two attempts worse: inlining `a3 > 0` gives 445; a local `lim = gPlayerSelectIndex` inside the if gives 325. Remaining diff: target loads gPlayerSelectIndex only inside the nz block (lui/lh into a2 after beqz), while the 240 draft hoists that load above the loop. Next step: find a source form that keeps the first a3 load and the nz test but makes the inner bound load happen after the test (e.g. compare against a different read of the global).",
+  "by": "claude-haiku-62",
+  "created_at": 1797808148.470723,
+  "score_before": 240,
+  "score_after": 240,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:0f46df359e5b4c87ec74602b5f061b0486e8d74759bef4e58148ae28dd0d5f45"
  }
 ]
