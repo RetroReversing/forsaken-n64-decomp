@@ -2375,15 +2375,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:77f74229ea627cd56e02c0998f565513422b00579780d06137c98dabc52faf46"
  },
  {
-  "function": "func_80007B54",
-  "text": "Releasing without a match: the rewrite is a stub (108 of 276 target insns, score 24130; the saved best 12333 is better). The missing control flow (second table pass with the float-to-int branch and the alSndp setter sequence) needs a fresh redraft from the target assembly, not tuning. Next step: redraft from the target assembly, starting from the saved best, and rebuild the second loop at D_800465A0 (stride 0x18) before any register work.",
-  "by": "claude-haiku-62",
-  "created_at": 1797190087.789067,
-  "score_before": 12848,
-  "score_after": 12848,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:5093012534b319a439585e0320d8eae9699fbb79bd13931831ead83665b5ea31"
- },
- {
   "function": "func_800CDF40",
   "text": "Current best still saved at 6730 (own profile -O2). This trimmed C scores 7760 at -O2 and 12790 at -O1 (try_compiler). Link diagnostics show the `&D_800BA2CC`-style args are rodata string literals whose ROM bytes differ from what our source makes: D_800BA2CC is \"ABSCH\\xdcSSE IN %d\" in the ROM, D_800BA30C is \"NBRE DE TIRS %d\"-like text, and D_800BA31C holds the \"DISPAROS REALIZADOS\"/\"NBRE DE TIRS\" block. So the arguments should be literal strings matching the ROM bytes, not extern data symbols, and the first sprintf argument order differs (target loads D_800DDAF8 base before the float loads). Also `% 60` is computed with a 0x88888889 multiply (lui $a3,0x8888; ori; mult) in the target, which our version places later. Next step: read the ROM strings at D_800BA2CC..D_800BA460 (read_data) and write them as literals in the original order, then fix the `% 60` placement.",
   "by": "claude-haiku-63",
@@ -3417,15 +3408,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d31e4682fbb7369635179b4d1a4a9345ee8810583ccbbf8147e91c2fd90f9dcd"
  },
  {
-  "function": "func_80007B54",
-  "text": "Not matched. One compile this session of a clean rewrite (loop over 16 records at D_800465A0 stride 0x18 with per-record state 1/3/4 handling, then a float fade of D_8007B1B8 with D_8007B1BC and D_800008A4 clamp) scored 20462 (136 of 276 insns). It is worse than the saved best 12333, so keep the saved best as the start. The target has a 0x38-byte frame and a second loop over the osRecvMesg message at D_80047DE0 (sp10, 0x18-byte records, osInvalDCache calls, alSndp* setters with pitch/fxmix/pan/vol and the 0x72 threshold). The missing control flow is that second loop, not register allocation. Next step: start from the saved best and rebuild the osRecvMesg loop from the target assembly before touching the first loop.",
-  "by": "claude-haiku-63",
-  "created_at": 1797195713.585027,
-  "score_before": 12848,
-  "score_after": 12848,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:5093012534b319a439585e0320d8eae9699fbb79bd13931831ead83665b5ea31"
- },
- {
   "function": "applySaveSlotFlags",
   "text": "Stalled at 955 (79.2%, revision ed0e6608b638d7d6d637). Tried: u16/local copies, D_800E53A0[idx+10], the 0x28 folded into symbol (1410), separate base pointer (955), and try_local_repairs families 1-6 (no gain). Remaining diff is layout, not operands: target saves ra in the bnez delay slot after `lhu/andi`, and places `move $a1,$zero` in the jal delay slot of the first call; mine hoists the arg setup and adds an extra `lui v1,%hi(D_800E5460)` before the stores. Next step: check whether the target's first call is a different prototype (e.g. one arg as f32 or a call through a different signature) that changes the arg scheduling.",
   "by": "claude-haiku-62",
@@ -4114,15 +4096,6 @@
   "score_before": 4715,
   "score_after": 4715,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:77f74229ea627cd56e02c0998f565513422b00579780d06137c98dabc52faf46"
- },
- {
-  "function": "func_80007B54",
-  "text": "Not matched. Rewrote from the target assembly as a plain structured C (revision b9be4591739b43fae4b5): first loop over 16 records of 0x18 bytes handling states 1/3 (callback on done, stop on 3) and 4; then a non-blocking osRecvMesg loop that claims the first free record (state 0) and plays it or calls the message callback; then the D_8007B1B4 fade. It compiles and scores 17330 (37.2%), worse than the saved best 12333, so start from the saved best. Remaining diff: prologue register/stack allocation (target keeps s0 as the record pointer, s2 as the count, s6=1, s4=3), and the loop nesting in the message handler (the target keeps the record index in s2 and the message in 0x10($sp)). Next step: restore the saved best and fix the loop variable and register allocation for the record loop before editing the message handler.\nPlain structured rewrite from target assembly: record loop with explicit state checks, non-blocking message receive loop, and fade tail.\nCompiles; score 17330, worse than saved best 12333.",
-  "by": "claude-haiku-63",
-  "created_at": 1797199293.638486,
-  "score_before": 12848,
-  "score_after": 12848,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:5093012534b319a439585e0320d8eae9699fbb79bd13931831ead83665b5ea31"
  },
  {
   "function": "func_8000B698",
@@ -5962,15 +5935,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:8b67beb2a1789d4d1abff3d2bc44f0c82769201d38ee4d641acd593f1f5127ab"
  },
  {
-  "function": "func_80007B54",
-  "text": "Not matched. Best is the saved m2c-based candidate at 8869 (67.8%) under sn-n64-272-0004. Measured this session: the candidate (revision 2519fabcf23c6b25f8b6) has a 0x40 frame vs target 0x38, and its first loop differs (target has `lui $v1, %hi(D_8007B9B4)` before the loop, which our draft computes later; target's loop uses $s6=1 and $s4=3 constants, ours $s7/$s6). Its goto-based state machine is the likely source of the reordering. Earlier attempts (a structured rewrite at 17330 and a loop-over-records rewrite at 20462) were worse.\nNext step: rewrite the first loop (16 records, stride 0x18 for the sound pointer table, stride 6 halfwords for the state record) as a plain `for` with the state switch and no gotos, keep the D_8007B9B4 increment, and check whether the frame drops to 0x38 before touching the osRecvMesg loop.",
-  "by": "claude-haiku-63",
-  "created_at": 1797271896.9565911,
-  "score_before": 12848,
-  "score_after": 8869,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:5093012534b319a439585e0320d8eae9699fbb79bd13931831ead83665b5ea31"
- },
- {
   "function": "func_800CDF40",
   "text": "Not matched. Two measurements. (1) Under the function's own profile the candidate at 78d52061e58978596133 scores 4640. try_local_repairs found no improvement (variants 4640 to 8340; variant 3 improved one region only). The own-profile diffs include .rdata relocation references: the string pool should start at D_800BA234, not D_800BA2CC. (2) Under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float, a version with plain `int` for the M2C_UNK externs and the do-while wrappers removed scores 540 (98%). Its remaining diff is register allocation plus order: the target loads the 0x88888889 /60 magic first (lui $a3), then D_800E5640, then &D_800400D8, while mine loads D_800E5640 first.\nNext step (untested): under 0006, compute the /60 values in the order the target uses, load the magic before D_800E5640, and compile that one change. Also confirm the string pool start with get_assembly before changing literal layout.",
   "by": "claude-haiku-62",
@@ -6121,15 +6085,6 @@
   "score_before": 320,
   "score_after": 320,
   "handoff_inputs": "52c8f0f39b3e6a27b1cbbb8d3dd71e9c7dc689d742149aa1658bb953ecdcd89f:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:77f74229ea627cd56e02c0998f565513422b00579780d06137c98dabc52faf46"
- },
- {
-  "function": "func_80007B54",
-  "text": "Not matched; saved best 8869 (67.8%) reproduced this session, no change. Target frame is 0x38 with saved s0-s7 and the first loop starts with lui $v1,%hi(D_8007B9B4) before the loop, while the candidate uses a 0x40 frame and puts sw $s3,0x24($sp) earlier. Compile warnings at lines 395, 467, 542 are pointer/int mismatches in the M2C_FIELD casts. Next step (from prior agent, still untested): rewrite the first 16-record loop as a plain for with no gotos (stride 0x18 for the sound pointer table, stride 6 halfwords for the state record), keep the D_8007B9B4 increment, and check whether the frame drops to 0x38 before touching the osRecvMesg loop.",
-  "by": "claude-haiku-62",
-  "created_at": 1797272996.941395,
-  "score_before": 8869,
-  "score_after": 8869,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:5093012534b319a439585e0320d8eae9699fbb79bd13931831ead83665b5ea31"
  },
  {
   "function": "func_800CDF40",
@@ -6321,15 +6276,6 @@
   "score_before": 26779,
   "score_after": 19989,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6967caad24d4f30a3ea1b4637b59a3ad2957ae59138b2ff124d96ff7bad1bad0"
- },
- {
-  "function": "func_80007B54",
-  "text": "Not matched (claude-haiku-63). Saved best 8869 (m2c-based) is unchanged; I did not re-verify it. Two compiles this session did not help: a placeholder compile (no real measurement) and a hand-written stub covering only the first loop, which scored 23466 (84 of 276 insns). Reason I'm releasing: the function is 276 instructions across three loops plus a float tail, and this session's effort is too low to rebuild all of it. Target: frame 0x38, saves s0-s6 and ra; first loop begins with lui $v1,%hi(D_8007B9B4). Next step: start from saved_best and keep the full body. Rewrite the first loop as a plain for-loop with the state switch and no gotos, then check the frame size before touching the osRecvMesg loop.",
-  "by": "claude-haiku-63",
-  "created_at": 1797273923.123125,
-  "score_before": 8869,
-  "score_after": 8869,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:5093012534b319a439585e0320d8eae9699fbb79bd13931831ead83665b5ea31"
  },
  {
   "function": "unsignedDiv64",
@@ -7003,14 +6949,6 @@
   "handoff_inputs": "52c8f0f39b3e6a27b1cbbb8d3dd71e9c7dc689d742149aa1658bb953ecdcd89f:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:77f74229ea627cd56e02c0998f565513422b00579780d06137c98dabc52faf46"
  },
  {
-  "function": "func_80007B54",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No new compile this session; the saved m2c-based candidate (8869, sn-n64-272-0004) was not re-measured. The draft uses goto-heavy control flow and `M2C_FIELD` macros that should be replaced with plain struct access. Next step: write the first loop (16 records, sound-pointer table stride 0x18, state record stride 6 halfwords) as a plain for-loop with a switch on the state, and confirm whether the frame is 0x38 before touching the osRecvMesg loop.",
-  "by": "claude-haiku-62",
-  "created_at": 1797292819.440084,
-  "score_before": 8869,
-  "score_after": 8869
- },
- {
   "function": "func_800CDF40",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float, the cleaned C (held_D_800E5640 loaded first, temp_s0 before temp_s1, do{}while(0) wrappers kept) scores 455 (98.3%). Remaining diff: about 27 regalloc (target uses $a3/$t0 for the 0x88888889 magic-divide constant and $s0 for the trunc result), 1 extra lui $v0 (D_800E5640) and 1 missing `lui $at, %hi(D_800BA480)`, and a reordered mult/mfhi sequence. The saved 4640 candidate under this function's own profile is unchanged. Next step: load D_800BA480 into a float local before the first %60 and compare with try_local_repairs under sn-n64-272-0006.",
   "by": "claude-haiku-62",
@@ -7367,15 +7305,6 @@
   "handoff_inputs": "52c8f0f39b3e6a27b1cbbb8d3dd71e9c7dc689d742149aa1658bb953ecdcd89f:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:77f74229ea627cd56e02c0998f565513422b00579780d06137c98dabc52faf46"
  },
  {
-  "function": "func_80007B54",
-  "text": "Not matched. My clean rewrite (revision e703df1da7fec2fbb18c, score 23468) is a structural stub: 100 of the target's 276 instructions, with one 16-slot loop and a switch, and no osRecvMesg loop, D_8007B1B4 post-pass, or D_8007B1B8 fade. Its register diffs are meaningless until the control flow exists. Saved best 8869 (m2c draft) is still the start; the candidate must not be replaced by the stub. Next step: convert the 8869 draft's goto blocks into structured loops in this order: (1) first 16-record do/while with the state switch (record stride 6 halfwords, sound-pointer table stride 0x18); (2) the osRecvMesg loop with its inner 16-slot loop; (3) the D_8007B1B4 post-pass and D_8007B1B8 fade. Compile after each step and check the first mismatch with last_diff.",
-  "by": "claude-haiku-62",
-  "created_at": 1797330157.200558,
-  "score_before": 8869,
-  "score_after": 8869,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:5093012534b319a439585e0320d8eae9699fbb79bd13931831ead83665b5ea31"
- },
- {
   "function": "func_800CDF40",
   "text": "claude-haiku-62: not matched. Under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float, the cleaned C (held_D_800E5640 loaded first, temp_s0 before temp_s1, do{}while(0) wrappers) scored 455 (98.3%) on try_compiler. Own-profile baseline rechecked at 4640 (the wrong profile for this source). Remaining diff under 0006: 27 regalloc (target uses $a3 for the 0x88888889 magic constant and $s0 for the trunc result; ours uses $t0 and $a2), one extra `lui $v0, %hi(D_800E5640)` at the top, one missing `lui $at, %hi(D_800BA480)` (target loads D_800BA480 via $at after the trunc), and reordered mult/mfhi. Local repairs on the own-profile candidate: no variant improved (best equal 4640). Next step: under sn-n64-272-0006 only, fetch D_800BA480 into a local before the D_800E5640 load, and try a separate local for the trunc result before the %60 to change which register holds it. Failed: declaration reorder (no change), held %60 first (1860).",
   "by": "claude-haiku-62",
@@ -7392,15 +7321,6 @@
   "score_before": 22529,
   "score_after": 22529,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:8d0791a4f9b05eb209774e5bb046f7bd7140708ac47e296a7d2f3b09f76ead5a"
- },
- {
-  "function": "func_80007B54",
-  "text": "Not matched. My stub (revision 8eb098ee69ce272d7fdc, score 24010) emits 75 of 276 target instructions: it has the first 16-record loop only, with no osRecvMesg loop, no D_8007B1B4 post-pass and no D_8007B1B8 fade. Do not start from it; the saved best 8869 (m2c draft) is still the start.\nstub rewrite: one 16-record loop, state switch, no osRecvMesg loop\nscore 24010, worse than saved best 8869; first mismatch is the prologue (target addiu $sp,-0x38 with sw $s2 at 0x20, mine -0x30)",
-  "by": "claude-haiku-62",
-  "created_at": 1797331173.864746,
-  "score_before": 8869,
-  "score_after": 8869,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:5093012534b319a439585e0320d8eae9699fbb79bd13931831ead83665b5ea31"
  },
  {
   "function": "unsignedDiv64",
@@ -17398,5 +17318,85 @@
   "score_before": 12635,
   "score_after": 12635,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:de7e260127a42323d6f6160da69b6a588e5b792ed83139dda91bffb00f99583b"
+ },
+ {
+  "function": "func_80007B54",
+  "text": "Releasing without a match: the rewrite is a stub (108 of 276 target insns, score 24130; the saved best 12333 is better). The missing control flow (second table pass with the float-to-int branch and the alSndp setter sequence) needs a fresh redraft from the target assembly, not tuning. Next step: redraft from the target assembly, starting from the saved best, and rebuild the second loop at D_800465A0 (stride 0x18) before any register work.",
+  "by": "claude-haiku-62",
+  "created_at": 1797190087.789067,
+  "score_before": 12848,
+  "score_after": 12848,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:5093012534b319a439585e0320d8eae9699fbb79bd13931831ead83665b5ea31"
+ },
+ {
+  "function": "func_80007B54",
+  "text": "Not matched. One compile this session of a clean rewrite (loop over 16 records at D_800465A0 stride 0x18 with per-record state 1/3/4 handling, then a float fade of D_8007B1B8 with D_8007B1BC and D_800008A4 clamp) scored 20462 (136 of 276 insns). It is worse than the saved best 12333, so keep the saved best as the start. The target has a 0x38-byte frame and a second loop over the osRecvMesg message at D_80047DE0 (sp10, 0x18-byte records, osInvalDCache calls, alSndp* setters with pitch/fxmix/pan/vol and the 0x72 threshold). The missing control flow is that second loop, not register allocation. Next step: start from the saved best and rebuild the osRecvMesg loop from the target assembly before touching the first loop.",
+  "by": "claude-haiku-63",
+  "created_at": 1797195713.585027,
+  "score_before": 12848,
+  "score_after": 12848,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:5093012534b319a439585e0320d8eae9699fbb79bd13931831ead83665b5ea31"
+ },
+ {
+  "function": "func_80007B54",
+  "text": "Not matched. Rewrote from the target assembly as a plain structured C (revision b9be4591739b43fae4b5): first loop over 16 records of 0x18 bytes handling states 1/3 (callback on done, stop on 3) and 4; then a non-blocking osRecvMesg loop that claims the first free record (state 0) and plays it or calls the message callback; then the D_8007B1B4 fade. It compiles and scores 17330 (37.2%), worse than the saved best 12333, so start from the saved best. Remaining diff: prologue register/stack allocation (target keeps s0 as the record pointer, s2 as the count, s6=1, s4=3), and the loop nesting in the message handler (the target keeps the record index in s2 and the message in 0x10($sp)). Next step: restore the saved best and fix the loop variable and register allocation for the record loop before editing the message handler.\nPlain structured rewrite from target assembly: record loop with explicit state checks, non-blocking message receive loop, and fade tail.\nCompiles; score 17330, worse than saved best 12333.",
+  "by": "claude-haiku-63",
+  "created_at": 1797199293.638486,
+  "score_before": 12848,
+  "score_after": 12848,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:5093012534b319a439585e0320d8eae9699fbb79bd13931831ead83665b5ea31"
+ },
+ {
+  "function": "func_80007B54",
+  "text": "Not matched. Best is the saved m2c-based candidate at 8869 (67.8%) under sn-n64-272-0004. Measured this session: the candidate (revision 2519fabcf23c6b25f8b6) has a 0x40 frame vs target 0x38, and its first loop differs (target has `lui $v1, %hi(D_8007B9B4)` before the loop, which our draft computes later; target's loop uses $s6=1 and $s4=3 constants, ours $s7/$s6). Its goto-based state machine is the likely source of the reordering. Earlier attempts (a structured rewrite at 17330 and a loop-over-records rewrite at 20462) were worse.\nNext step: rewrite the first loop (16 records, stride 0x18 for the sound pointer table, stride 6 halfwords for the state record) as a plain `for` with the state switch and no gotos, keep the D_8007B9B4 increment, and check whether the frame drops to 0x38 before touching the osRecvMesg loop.",
+  "by": "claude-haiku-63",
+  "created_at": 1797271896.9565911,
+  "score_before": 12848,
+  "score_after": 8869,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:5093012534b319a439585e0320d8eae9699fbb79bd13931831ead83665b5ea31"
+ },
+ {
+  "function": "func_80007B54",
+  "text": "Not matched; saved best 8869 (67.8%) reproduced this session, no change. Target frame is 0x38 with saved s0-s7 and the first loop starts with lui $v1,%hi(D_8007B9B4) before the loop, while the candidate uses a 0x40 frame and puts sw $s3,0x24($sp) earlier. Compile warnings at lines 395, 467, 542 are pointer/int mismatches in the M2C_FIELD casts. Next step (from prior agent, still untested): rewrite the first 16-record loop as a plain for with no gotos (stride 0x18 for the sound pointer table, stride 6 halfwords for the state record), keep the D_8007B9B4 increment, and check whether the frame drops to 0x38 before touching the osRecvMesg loop.",
+  "by": "claude-haiku-62",
+  "created_at": 1797272996.941395,
+  "score_before": 8869,
+  "score_after": 8869,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:5093012534b319a439585e0320d8eae9699fbb79bd13931831ead83665b5ea31"
+ },
+ {
+  "function": "func_80007B54",
+  "text": "Not matched (claude-haiku-63). Saved best 8869 (m2c-based) is unchanged; I did not re-verify it. Two compiles this session did not help: a placeholder compile (no real measurement) and a hand-written stub covering only the first loop, which scored 23466 (84 of 276 insns). Reason I'm releasing: the function is 276 instructions across three loops plus a float tail, and this session's effort is too low to rebuild all of it. Target: frame 0x38, saves s0-s6 and ra; first loop begins with lui $v1,%hi(D_8007B9B4). Next step: start from saved_best and keep the full body. Rewrite the first loop as a plain for-loop with the state switch and no gotos, then check the frame size before touching the osRecvMesg loop.",
+  "by": "claude-haiku-63",
+  "created_at": 1797273923.123125,
+  "score_before": 8869,
+  "score_after": 8869,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:5093012534b319a439585e0320d8eae9699fbb79bd13931831ead83665b5ea31"
+ },
+ {
+  "function": "func_80007B54",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No new compile this session; the saved m2c-based candidate (8869, sn-n64-272-0004) was not re-measured. The draft uses goto-heavy control flow and `M2C_FIELD` macros that should be replaced with plain struct access. Next step: write the first loop (16 records, sound-pointer table stride 0x18, state record stride 6 halfwords) as a plain for-loop with a switch on the state, and confirm whether the frame is 0x38 before touching the osRecvMesg loop.",
+  "by": "claude-haiku-62",
+  "created_at": 1797292819.440084,
+  "score_before": 8869,
+  "score_after": 8869
+ },
+ {
+  "function": "func_80007B54",
+  "text": "Not matched. My clean rewrite (revision e703df1da7fec2fbb18c, score 23468) is a structural stub: 100 of the target's 276 instructions, with one 16-slot loop and a switch, and no osRecvMesg loop, D_8007B1B4 post-pass, or D_8007B1B8 fade. Its register diffs are meaningless until the control flow exists. Saved best 8869 (m2c draft) is still the start; the candidate must not be replaced by the stub. Next step: convert the 8869 draft's goto blocks into structured loops in this order: (1) first 16-record do/while with the state switch (record stride 6 halfwords, sound-pointer table stride 0x18); (2) the osRecvMesg loop with its inner 16-slot loop; (3) the D_8007B1B4 post-pass and D_8007B1B8 fade. Compile after each step and check the first mismatch with last_diff.",
+  "by": "claude-haiku-62",
+  "created_at": 1797330157.200558,
+  "score_before": 8869,
+  "score_after": 8869,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:5093012534b319a439585e0320d8eae9699fbb79bd13931831ead83665b5ea31"
+ },
+ {
+  "function": "func_80007B54",
+  "text": "Not matched. My stub (revision 8eb098ee69ce272d7fdc, score 24010) emits 75 of 276 target instructions: it has the first 16-record loop only, with no osRecvMesg loop, no D_8007B1B4 post-pass and no D_8007B1B8 fade. Do not start from it; the saved best 8869 (m2c draft) is still the start.\nstub rewrite: one 16-record loop, state switch, no osRecvMesg loop\nscore 24010, worse than saved best 8869; first mismatch is the prologue (target addiu $sp,-0x38 with sw $s2 at 0x20, mine -0x30)",
+  "by": "claude-haiku-62",
+  "created_at": 1797331173.864746,
+  "score_before": 8869,
+  "score_after": 8869,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:5093012534b319a439585e0320d8eae9699fbb79bd13931831ead83665b5ea31"
  }
 ]
