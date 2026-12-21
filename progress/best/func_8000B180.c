@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8000B174(s32 arg0, u8 *arg1) {
+s32 func_8000B180(s32 arg0, u8 *arg1) {
     s32 var_a2;
     s32 var_v0;
     u8 *var_a1;
