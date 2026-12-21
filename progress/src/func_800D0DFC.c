@@ -1,4 +1,5 @@
-extern s32 pakCheckSaveFiles(s32 *);
+typedef struct { u8 pad[0x1C]; s32 f; } Pg;
+extern s32 pakCheckSaveFiles(void);
 extern u8 gPakFallbackDataSet[];
 extern u8 gDefaultMenuItems[];
 extern u8 gDefaultMenuRecord[];
@@ -17,11 +18,11 @@ void func_800D0DFC(void) {
     s32 f;
 
     gCurrentDataSet = gMenuPageInfo;
-    f = *(s32 *)(gMenuPageInfo + 0x1C);
+    f = ((Pg *)gMenuPageInfo)->f;
     gMenuMode = 3;
     gMenuRowBase = 0;
     gSavedSceneDataPtr = f;
-    r = pakCheckSaveFiles(&gMenuMode);
+    r = pakCheckSaveFiles();
     if ((u32)(r - 3) < 2U) {
         goto taken;
     }
