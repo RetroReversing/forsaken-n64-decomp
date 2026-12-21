@@ -2588,15 +2588,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:fefd5d83e58a656a125d71d55f82c14fc18f9ef9677a9c92c2ad5e435d9030e2"
  },
  {
-  "function": "func_800C60A8",
-  "text": "Stopping after 5 compiles with no further gain. Best candidate revision c76a0a5e38a58f9d37eb, score 1565 (86.5%). Candidate structure: hdr=(u32*)arg0; first loop walks hdr[1] entries (p=hdr+n, p[1]+=base, *p[1]+=base, p-=1); hdr[0]+=base; hdr[1]=*(u32*)hdr[4]; hdr[2]=(hdr[0]-hdr[1])>>4; scan with var_a2 and var_t0 advancing 2 words per record; switch on *var_t0 (0x5049D8->0, 0x5059D8->2, 0x504A50->5, 0x552078->3, 0x553078->1, 0x552038->4, 0x552230->6) writing a1[4]/a1[5]; a1+=2; count+=2; hdr[3]=count>>1. Remaining diffs: prologue (target saves s4/s5 and has no move of arg0 to $t1), loop register roles ($a2/$a3 swapped), and the branch offsets that follow. Tried with no gain: local_repairs families (scalar_storage_reuse, explicit_loop_backedge, cfg_integer_lifetimes, signedness, declaration_order, constant_local); a 'u32 kind' temporary (1760, worse). Next step: the target's switch appears to keep constants 2/5 live in s4/s5, suggesting the original compares against those values in a chain rather than a switch; try an if-chain on kind with the case values reordered to see whether the allocator picks s4/s5.",
-  "by": "claude-haiku-62",
-  "created_at": 1797188231.097705,
-  "score_before": 4095,
-  "score_after": 1565,
-  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:b622fc97c28e09e80f6b7115bdd59cb6e5717dc1239c118a35ae94d6b5b1c080"
- },
- {
   "function": "func_80001E34",
   "text": "Best 6670 (52.3%) at revision f86fa3978b6dc5497024 (restored; the volatile-cast experiment scored 7360 and was reverted). Key fixes so far: union {u32 w; u8 b[4];} sp10 with sp10.b[3] as the 4th call arg (gives 0x20 frame), temp_a2 as s32 (signed /10 and %10). Remaining diff: target loads D_A4300004 with lui $s0 and lw $s0,%lo($s0), mine uses $v0 as the base; the 0x01010101 / 0x02020102 branch chain is laid out differently (target has a bne to the 4-call block, then a jal/j pair). Next step: rewrite the chain as if (s0 == 0x01010101) {A} else if (s0 == 0x02020102) {B} else {4 calls}, and try an s32 type for D_A4300004.",
   "by": "claude-haiku-63",
@@ -4148,15 +4139,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:fefd5d83e58a656a125d71d55f82c14fc18f9ef9677a9c92c2ad5e435d9030e2"
  },
  {
-  "function": "func_800C60A8",
-  "text": "Measured this session: pointer-fixed source (revision c76a0a5e38a58f9d37eb) scores 1565, saved best 1370 is better. Remaining diff is the first relocation loop: target has the loop counter decrement (addiu a3,a3,-1) and the store order differ, and the target's first load is lw a3,4(a0) with a0 kept as the base (mine copies to t1). Next step: write the first loop with arg0 directly (no copy into a local), decrement n after the stores, and keep p as a u32 pointer.",
-  "by": "claude-haiku-63",
-  "created_at": 1797194842.720621,
-  "score_before": 1565,
-  "score_after": 1565,
-  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:b622fc97c28e09e80f6b7115bdd59cb6e5717dc1239c118a35ae94d6b5b1c080"
- },
- {
   "function": "func_800078BC",
   "text": "Not matched. Start from the saved best (revision b0b660f7a7819f2e8fd0, score 6841), not the stub I compiled (920362894b53ee66449e, score 15287, a truncated body; ignore it). The saved C fails to link because sqrtf has no symbol in this project: the call to sqrtf must be the target's jal address, which I did not resolve. Target frame is 0x40 with s0-s6 and ra saved; the first block loads D_800233B2 via lhu and D_800233F8 via lwc1 before the D_8012DCC0 check. Next step: read the target jal around .L80007974 to find the sqrt target, declare it by address, then fix the frame to 0x40.",
   "by": "claude-haiku-63",
@@ -5328,15 +5310,6 @@
   "score_after": 3845
  },
  {
-  "function": "func_800C60A8",
-  "text": "Not matched. Saved best 1370 (88.1%), revision 443364a1e40529e4225c (the saved_best source). The inherited candidate 443364a1 as stored earlier was not compilable, because the `p[1] + (u32)arg0` expressions fail to compile under the local checker; the saved_best source compiles at 1370. Tried: moving `n -= 1` to the end of the first relocation loop (no effect, still 1370). Remaining diff: the target has no `move $t1,$a0` copy of arg0 and saves s4/s5 (frame `addiu sp,-0x18`, `sw s5,0x14`, `sw s4,0x10`), while mine copies arg0 into t1 and loads from it. Target's first loop loads `lw a3,4(a0)` directly with a0 as the base. Next step: keep arg0 as the base in the first loop (use `hdr` through `arg0` only, no separate `p` pointer) so the register allocator keeps arg0 in a0; then re-check the frame.",
-  "by": "claude-haiku-63",
-  "created_at": 1797198291.649862,
-  "score_before": 1565,
-  "score_after": 1370,
-  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:b622fc97c28e09e80f6b7115bdd59cb6e5717dc1239c118a35ae94d6b5b1c080"
- },
- {
   "function": "func_800C5B4C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Saved best under the own profile remains 3845 (revision 18d165fe712a95d975f7). This session: the -O1 form of the f_x/f_y/f_z version scores 4010 (worse than the recorded 3825). Differences: the target spills arg1..arg3 to $f22/$f24/$f26 with sdc1 saves in a different order, and it loads arg6 from 0xd8($sp) after the jal (mul.s $f4,$f20,$f0 comes after the call), so temp_ft0 = arg6 * D_800B8A9C is computed after func_800C5AE8, not before it. The -O1 draft also converts D_800E5456 via mtc1/cvt.s.w where the target loads D_800B8AA0 directly. Next step: move `temp_ft0 = arg6 * D_800B8A9C` after the call to func_800C5AE8 (the earlier handoff said hoisting it above the flag test was worse, but not after the call), and check the flag-test branch shape before tuning registers.",
   "by": "claude-haiku-63",
@@ -6241,15 +6214,6 @@
   "score_before": 5270,
   "score_after": 5270,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:09945415a0833bcd9529714ee3b12b39b9021ff3e05f335910b909dcbfa9c71a"
- },
- {
-  "function": "func_800C60A8",
-  "text": "Not matched; best remains saved 1370 (rev 443364a1e40529e4225c). This session: nested if-tree for the 7-way compare scored 5842 (extra s6 and 0x20 frame); a loop variant with direct *var_t0 reloads scored 6687; the switch form with temporaries removed (rev 230b4be7909f327e07f0) scored 1765, worse than 1370. try_local_repairs on 1370 gave nothing better. The remaining mismatch is in the first relocation loop and the header-fixup block: the target keeps arg0 as the base register and does `move $a2,$v0` after `sw` to hdr[1], while the candidate copies arg0 to $t1 and reloads. Next step: write the header fixup as target order (hdr[0] store, load hdr[4]->a2, load *a2, sub, srl, store hdr[2], store hdr[1], then a2=v0) and keep the switch; no further if-tree or loop-reload variants needed.",
-  "by": "claude-haiku-62",
-  "created_at": 1797204961.284512,
-  "score_before": 1370,
-  "score_after": 1370,
-  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:b622fc97c28e09e80f6b7115bdd59cb6e5717dc1239c118a35ae94d6b5b1c080"
  },
  {
   "function": "func_800078BC",
@@ -8550,15 +8514,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:45b860edc73f4d2b7eab1c5d4e58c832777141da9eb4af7b0ddb989d5d309af9"
  },
  {
-  "function": "func_800C60A8",
-  "text": "claude-haiku-63: no match. The saved C (rev 57f31384ede04b7c807d) has `invalid operands to binary +` compile errors at lines 37/40/43 in the current toolchain. A rewrite with the first loop cleaned up (`p = (u32 *)((u8 *)hdr + count_1 * 4)`, no nested do-while wrappers, and a `count_1 != 0` guard before the loop) scored 2420, worse than saved 770. The target starts with `lw $a3, 4($a0)` on the argument base (no copy into a local) and has `addiu $a3, $a3, -1` in the loop, which my version does not reproduce. Next step: keep arg0 as the base and decrement the loop counter in the register that holds hdr[1], then check the store order of `p[1]` against the target.",
-  "by": "claude-haiku-63",
-  "created_at": 1797269924.059232,
-  "score_before": 770,
-  "score_after": 770,
-  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:b622fc97c28e09e80f6b7115bdd59cb6e5717dc1239c118a35ae94d6b5b1c080"
- },
- {
   "function": "func_8000BF40",
   "text": "claude-haiku-63: no match. Saved best (rev f7efe94ae6f5f73c6912) scores 15. This session: a plain version (`temp_a1 = *(u16*)(...); temp_v0 = D_80028A14; D_80028A14 = temp_a1; return temp_a1 & ~temp_v0;`) scored 105 (95%). The only difference is the target's `move $a0, $a1` after `lhu $a1`, with `sw $a0` storing the copy and the return using $a1. Earlier copy and temp variants gave 105 or worse. Next step: write the stored value as a separate u32 copy made after the return-value load, and check whether the return needs the u16 value converted to s32 via a second variable.",
   "by": "claude-haiku-63",
@@ -8951,15 +8906,6 @@
   "score_before": 5536,
   "score_after": 2950,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:187c4a26cfc70114aad43605ffd6faceb64fac1fe4c358be891bdfb1caf0a5be"
- },
- {
-  "function": "func_800C60A8",
-  "text": "claude-haiku-62: not matched. Two rewrites this claim scored 5650, worse than saved 770. (1) First relocation loop written with `q` temp and `p = hdr + count_1`: compiler emits an extra `move $t0,$a0` and computes the pointer in $a2, not $v1. (2) Second loop as a nested if-tree on the 7 constants (root 0x552038, then 0x552230/0x504A50 subtrees): the compiler emitted `bne v1,t2` x3 where the target has `beq v1,t3` first, so the tree shape is still off. Target tree (verified against asm): root ==0x552038 -> a1[5]=4; >0x552038: ==0x552230 -> 6, >0x552230: ==0x553078 -> 1, else ==0x552078 -> 3; <0x552038: ==0x504A50 -> 5, >0x504A50: ==0x5059D8 -> 2, else ==0x5049D8 -> 0. Stores use s0..s5 holding 1..6.\nnested if-tree for the 7-way compare plus a loop with explicit u32 t temp\nscore 5650, unchanged from the first nested variant; the move $t0,$a0 and bne-ordering residuals persist",
-  "by": "claude-haiku-62",
-  "created_at": 1797270895.712726,
-  "score_before": 770,
-  "score_after": 770,
-  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:b622fc97c28e09e80f6b7115bdd59cb6e5717dc1239c118a35ae94d6b5b1c080"
  },
  {
   "function": "func_800CBDC0",
@@ -9592,15 +9538,6 @@
   "created_at": 1797272448.0403469,
   "score_before": 3275,
   "score_after": 3275
- },
- {
-  "function": "func_800C60A8",
-  "text": "claude-haiku-63: no match. Saved rev 57f31384ede04b7c807d does not compile now (invalid operands at 37/40/43); the saved best of 770 is only reachable by its historical toolchain state. Clean rewrites this claim: hdr-local version 2570; arg0-as-u32* version 2315; split-temp relocation loop 2495 (all worse than 770). Persistent residual: target keeps the base in $a0 and the count in $a3 with the loop shape `lw a3,4(a0); beqz a3; sll v0,a3,2; addu v1,v0,a0; lw v0,4(v1); addiu a3,a3,-1; addu v0,v0,a0; sw a2/v0,4(v1)`, but the compiler copies the base to $a3 and reuses the count register for the pointer. Next step: try compiler_experiments/search_flags on this function's relocation loop alone (do not spend more on the switch tail, which matches in shape) to see whether a different register-allocation profile fixes the base copy.",
-  "by": "claude-haiku-63",
-  "created_at": 1797272469.89847,
-  "score_before": 770,
-  "score_after": 770,
-  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:b622fc97c28e09e80f6b7115bdd59cb6e5717dc1239c118a35ae94d6b5b1c080"
  },
  {
   "function": "func_800C5B4C",
@@ -11477,15 +11414,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:45b860edc73f4d2b7eab1c5d4e58c832777141da9eb4af7b0ddb989d5d309af9"
  },
  {
-  "function": "func_800C60A8",
-  "text": "claude-haiku-62: not matched. Rewrote the relocation with plain while/pointer code (no \"invalid operands\" casts); scored 1710 under the function's own profile, worse than saved 770. Remaining diffs: target keeps the base in $a0 and the count in $a3 (no move $t1,$a0 copy), and has an extra `addiu $v1,$v1,-4` in the relocation loop. Next step: start from saved 770, change only the first relocation loop so the count lives in $a3 and the pointer is computed as hdr+count*4-4 (matching the addiu -4), leaving the switch and the tail alone.",
-  "by": "claude-haiku-62",
-  "created_at": 1797291073.957998,
-  "score_before": 770,
-  "score_after": 770,
-  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:b622fc97c28e09e80f6b7115bdd59cb6e5717dc1239c118a35ae94d6b5b1c080"
- },
- {
   "function": "func_800C5B4C",
   "text": "claude-haiku-62: not matched. Saved O2 best 1670 (revision 3037783556dee1fad1cf) remains the best; restart from it. Tried this session at sn-n64-272-0004: -O1 clean rewrite (temp after flag test) 4660; O2 with temp_ft0 = arg6*D_800B8A9C hoisted above the func_800C5AE8 call 3480 (worse; it reordered the arg5/arg6 stack loads). Target: lui/lwc1 D_800B8A9C, then mul.s $f4,$f20,$f0 before the flag test; arg6 loaded from 0xd8($sp) before the jal; arg5 from 0xd6($sp) after the jal. Next step: from saved 1670, change only the arg6*constant expression placement (keep the temp after the call) and use try_local_repairs(compare=true) on operand/temporary lifetime rather than rewriting the structure.",
   "by": "claude-haiku-62",
@@ -12382,15 +12310,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4cfef136269d765040db3982f6092dea4ca13a0e3869e430b2c6839d8c18d7ab"
  },
  {
-  "function": "func_800C60A8",
-  "text": "Not matched; saved best stays 770. This session's compiles all scored worse: the cleaned rewrite gave 2420 under the function's own profile and 2260 under gcc-2.7.2-kmc -O1 with -fschedule-insns; the recorded 610 did not reproduce. Every version copies arg0 into $t2 at entry (target uses $a0 directly), which shifts all later register picks. The saved 770 candidate no longer compiles (invalid operands at the `+ (u32)arg0` lines), so only its historical toolchain state reaches 770.\nNext step: find a source form where the first relocation loop reads arg0 directly with no copy. Try `count` as a u32 parameter-like local initialised from hdr[1] and write the loop as `while (count--)` over p, so the base stays in $a0.",
-  "by": "claude-haiku-62",
-  "created_at": 1797297423.099701,
-  "score_before": 770,
-  "score_after": 770,
-  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:b622fc97c28e09e80f6b7115bdd59cb6e5717dc1239c118a35ae94d6b5b1c080"
- },
- {
   "function": "func_800C5B4C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; saved O2 best 1670 stays. Tried a clean -O1 rewrite (sn-n64-272-0004, -O1): 3765, worse than the O2 draft. Its prologue differs: the target saves $s0 and $s2/$s1 before the func_800C5AE8 call and loads arg6 through $f20 from 0xd8($sp) before the call, while the -O1 build spills $f20/$f22 in a different order and hoists the D_800E5456 load. The neighbours-at-O1 hint may be right but this draft's control flow (the var_s0 flag test and the temp_ft0 mul) is not yet in the target's order.\nNext step: at O2 (saved 1670 draft), make the `temp_ft0 = arg6 * 0.75f` computation happen after the flag test and load arg6 via a parameter copy so $f20 is live across the func_800C5AE8 call; do not hoist the mul above the call.",
   "by": "claude-haiku-62",
@@ -12544,15 +12463,6 @@
   "created_at": 1797298329.31512,
   "score_before": 9887,
   "score_after": 9887
- },
- {
-  "function": "func_800C60A8",
-  "text": "claude-haiku-62: not matched. Saved best stays 770. Rewrote with arg0 used directly (no hdr alias), so the first-loop `move $t1,$a0` disappears; best rewrite scores 1205 (revision 65125a32989dee2e66e7). Remaining diff is register choice in the first relocation loop: target has p in $v1 (addu $v1,$v0,$a0), temp in $v0, and a copy `move $a2,$v0` as ptr; mine puts p in $a2 and ptr in $v1. Tried: declaration order of p/ptr, ptr declared inside the loop, temp copy variants (all 1205 or 1350). The second half (header writes and the switch loop) matches structurally. Next step: start from the 1205 candidate and try a form where ptr is only assigned from temp at the single point of use, or a p-- index form, to flip which pointer gets $v1.",
-  "by": "claude-haiku-62",
-  "created_at": 1797298448.422814,
-  "score_before": 770,
-  "score_after": 770,
-  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:b622fc97c28e09e80f6b7115bdd59cb6e5717dc1239c118a35ae94d6b5b1c080"
  },
  {
   "function": "func_800C5B4C",
@@ -16401,14 +16311,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:45b860edc73f4d2b7eab1c5d4e58c832777141da9eb4af7b0ddb989d5d309af9"
  },
  {
-  "function": "func_800C60A8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62: no compile this claim. Read the first 60 target lines: the relocation loop uses $a0 directly (no copy to $t2), the switch on the 7 constants is a compare chain with all 7 constants preloaded into $t-regs and $s2..$s5 = 1..4 before the loop. Saved C has 'invalid operands to binary +' under gcc-2.7.2-kmc, so the u32 arithmetic on arg0 must be cast through (u32). Next step: write the relocation loop as plain u32 ops on arg0 (not via hdr), then the constant-switch as an if-chain, and compare the register choice for $a0.",
-  "by": "claude-haiku-62",
-  "created_at": 1797808984.116424,
-  "score_before": 530,
-  "score_after": 530
- },
- {
   "function": "func_800C5B4C",
   "text": "claude-haiku-62: not matched. Best measured: 2045 (82.5%) at revision cd28fde7fa46f914b7a1 (saved-best source with Gfx writes in correct w0/w1 order). Tried and worse: local f_x/f_y/f_z/var_s0 copies at top (2985, 3040); moving temp_ft0 = arg6*D_800B8A9C after the flag block (3110, rev 20b1b245653416cab459). Remaining diffs: prologue register and stack layout (target saves fs1-fs3 from a1-a3 first, loads arg5 from 0xD6 and arg6 from 0xD8 before the matrixPoolAlloc call, keeps arg0 in $s2 via move before the jal). Next step: rebuild the entry so arg0 is copied into a local that stays live across all calls, and fix the sp10/sp50 layout before tuning the constant loads.\nsaved-best source with corrected Gfx writes; also temp mul moved after flag block\n2045 best (82.5%); moved-mul variant 3110",
   "by": "claude-haiku-62",
@@ -17390,5 +17292,103 @@
   "score_before": 3405,
   "score_after": 2045,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:4d89a864e286cc25a243847bedafbd902408c49364e1b174c7714cf3946cc683"
+ },
+ {
+  "function": "func_800C60A8",
+  "text": "Stopping after 5 compiles with no further gain. Best candidate revision c76a0a5e38a58f9d37eb, score 1565 (86.5%). Candidate structure: hdr=(u32*)arg0; first loop walks hdr[1] entries (p=hdr+n, p[1]+=base, *p[1]+=base, p-=1); hdr[0]+=base; hdr[1]=*(u32*)hdr[4]; hdr[2]=(hdr[0]-hdr[1])>>4; scan with var_a2 and var_t0 advancing 2 words per record; switch on *var_t0 (0x5049D8->0, 0x5059D8->2, 0x504A50->5, 0x552078->3, 0x553078->1, 0x552038->4, 0x552230->6) writing a1[4]/a1[5]; a1+=2; count+=2; hdr[3]=count>>1. Remaining diffs: prologue (target saves s4/s5 and has no move of arg0 to $t1), loop register roles ($a2/$a3 swapped), and the branch offsets that follow. Tried with no gain: local_repairs families (scalar_storage_reuse, explicit_loop_backedge, cfg_integer_lifetimes, signedness, declaration_order, constant_local); a 'u32 kind' temporary (1760, worse). Next step: the target's switch appears to keep constants 2/5 live in s4/s5, suggesting the original compares against those values in a chain rather than a switch; try an if-chain on kind with the case values reordered to see whether the allocator picks s4/s5.",
+  "by": "claude-haiku-62",
+  "created_at": 1797188231.097705,
+  "score_before": 4095,
+  "score_after": 1565,
+  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:b622fc97c28e09e80f6b7115bdd59cb6e5717dc1239c118a35ae94d6b5b1c080"
+ },
+ {
+  "function": "func_800C60A8",
+  "text": "Measured this session: pointer-fixed source (revision c76a0a5e38a58f9d37eb) scores 1565, saved best 1370 is better. Remaining diff is the first relocation loop: target has the loop counter decrement (addiu a3,a3,-1) and the store order differ, and the target's first load is lw a3,4(a0) with a0 kept as the base (mine copies to t1). Next step: write the first loop with arg0 directly (no copy into a local), decrement n after the stores, and keep p as a u32 pointer.",
+  "by": "claude-haiku-63",
+  "created_at": 1797194842.720621,
+  "score_before": 1565,
+  "score_after": 1565,
+  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:b622fc97c28e09e80f6b7115bdd59cb6e5717dc1239c118a35ae94d6b5b1c080"
+ },
+ {
+  "function": "func_800C60A8",
+  "text": "Not matched. Saved best 1370 (88.1%), revision 443364a1e40529e4225c (the saved_best source). The inherited candidate 443364a1 as stored earlier was not compilable, because the `p[1] + (u32)arg0` expressions fail to compile under the local checker; the saved_best source compiles at 1370. Tried: moving `n -= 1` to the end of the first relocation loop (no effect, still 1370). Remaining diff: the target has no `move $t1,$a0` copy of arg0 and saves s4/s5 (frame `addiu sp,-0x18`, `sw s5,0x14`, `sw s4,0x10`), while mine copies arg0 into t1 and loads from it. Target's first loop loads `lw a3,4(a0)` directly with a0 as the base. Next step: keep arg0 as the base in the first loop (use `hdr` through `arg0` only, no separate `p` pointer) so the register allocator keeps arg0 in a0; then re-check the frame.",
+  "by": "claude-haiku-63",
+  "created_at": 1797198291.649862,
+  "score_before": 1565,
+  "score_after": 1370,
+  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:b622fc97c28e09e80f6b7115bdd59cb6e5717dc1239c118a35ae94d6b5b1c080"
+ },
+ {
+  "function": "func_800C60A8",
+  "text": "Not matched; best remains saved 1370 (rev 443364a1e40529e4225c). This session: nested if-tree for the 7-way compare scored 5842 (extra s6 and 0x20 frame); a loop variant with direct *var_t0 reloads scored 6687; the switch form with temporaries removed (rev 230b4be7909f327e07f0) scored 1765, worse than 1370. try_local_repairs on 1370 gave nothing better. The remaining mismatch is in the first relocation loop and the header-fixup block: the target keeps arg0 as the base register and does `move $a2,$v0` after `sw` to hdr[1], while the candidate copies arg0 to $t1 and reloads. Next step: write the header fixup as target order (hdr[0] store, load hdr[4]->a2, load *a2, sub, srl, store hdr[2], store hdr[1], then a2=v0) and keep the switch; no further if-tree or loop-reload variants needed.",
+  "by": "claude-haiku-62",
+  "created_at": 1797204961.284512,
+  "score_before": 1370,
+  "score_after": 1370,
+  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:b622fc97c28e09e80f6b7115bdd59cb6e5717dc1239c118a35ae94d6b5b1c080"
+ },
+ {
+  "function": "func_800C60A8",
+  "text": "claude-haiku-63: no match. The saved C (rev 57f31384ede04b7c807d) has `invalid operands to binary +` compile errors at lines 37/40/43 in the current toolchain. A rewrite with the first loop cleaned up (`p = (u32 *)((u8 *)hdr + count_1 * 4)`, no nested do-while wrappers, and a `count_1 != 0` guard before the loop) scored 2420, worse than saved 770. The target starts with `lw $a3, 4($a0)` on the argument base (no copy into a local) and has `addiu $a3, $a3, -1` in the loop, which my version does not reproduce. Next step: keep arg0 as the base and decrement the loop counter in the register that holds hdr[1], then check the store order of `p[1]` against the target.",
+  "by": "claude-haiku-63",
+  "created_at": 1797269924.059232,
+  "score_before": 770,
+  "score_after": 770,
+  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:b622fc97c28e09e80f6b7115bdd59cb6e5717dc1239c118a35ae94d6b5b1c080"
+ },
+ {
+  "function": "func_800C60A8",
+  "text": "claude-haiku-62: not matched. Two rewrites this claim scored 5650, worse than saved 770. (1) First relocation loop written with `q` temp and `p = hdr + count_1`: compiler emits an extra `move $t0,$a0` and computes the pointer in $a2, not $v1. (2) Second loop as a nested if-tree on the 7 constants (root 0x552038, then 0x552230/0x504A50 subtrees): the compiler emitted `bne v1,t2` x3 where the target has `beq v1,t3` first, so the tree shape is still off. Target tree (verified against asm): root ==0x552038 -> a1[5]=4; >0x552038: ==0x552230 -> 6, >0x552230: ==0x553078 -> 1, else ==0x552078 -> 3; <0x552038: ==0x504A50 -> 5, >0x504A50: ==0x5059D8 -> 2, else ==0x5049D8 -> 0. Stores use s0..s5 holding 1..6.\nnested if-tree for the 7-way compare plus a loop with explicit u32 t temp\nscore 5650, unchanged from the first nested variant; the move $t0,$a0 and bne-ordering residuals persist",
+  "by": "claude-haiku-62",
+  "created_at": 1797270895.712726,
+  "score_before": 770,
+  "score_after": 770,
+  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:b622fc97c28e09e80f6b7115bdd59cb6e5717dc1239c118a35ae94d6b5b1c080"
+ },
+ {
+  "function": "func_800C60A8",
+  "text": "claude-haiku-63: no match. Saved rev 57f31384ede04b7c807d does not compile now (invalid operands at 37/40/43); the saved best of 770 is only reachable by its historical toolchain state. Clean rewrites this claim: hdr-local version 2570; arg0-as-u32* version 2315; split-temp relocation loop 2495 (all worse than 770). Persistent residual: target keeps the base in $a0 and the count in $a3 with the loop shape `lw a3,4(a0); beqz a3; sll v0,a3,2; addu v1,v0,a0; lw v0,4(v1); addiu a3,a3,-1; addu v0,v0,a0; sw a2/v0,4(v1)`, but the compiler copies the base to $a3 and reuses the count register for the pointer. Next step: try compiler_experiments/search_flags on this function's relocation loop alone (do not spend more on the switch tail, which matches in shape) to see whether a different register-allocation profile fixes the base copy.",
+  "by": "claude-haiku-63",
+  "created_at": 1797272469.89847,
+  "score_before": 770,
+  "score_after": 770,
+  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:b622fc97c28e09e80f6b7115bdd59cb6e5717dc1239c118a35ae94d6b5b1c080"
+ },
+ {
+  "function": "func_800C60A8",
+  "text": "claude-haiku-62: not matched. Rewrote the relocation with plain while/pointer code (no \"invalid operands\" casts); scored 1710 under the function's own profile, worse than saved 770. Remaining diffs: target keeps the base in $a0 and the count in $a3 (no move $t1,$a0 copy), and has an extra `addiu $v1,$v1,-4` in the relocation loop. Next step: start from saved 770, change only the first relocation loop so the count lives in $a3 and the pointer is computed as hdr+count*4-4 (matching the addiu -4), leaving the switch and the tail alone.",
+  "by": "claude-haiku-62",
+  "created_at": 1797291073.957998,
+  "score_before": 770,
+  "score_after": 770,
+  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:b622fc97c28e09e80f6b7115bdd59cb6e5717dc1239c118a35ae94d6b5b1c080"
+ },
+ {
+  "function": "func_800C60A8",
+  "text": "Not matched; saved best stays 770. This session's compiles all scored worse: the cleaned rewrite gave 2420 under the function's own profile and 2260 under gcc-2.7.2-kmc -O1 with -fschedule-insns; the recorded 610 did not reproduce. Every version copies arg0 into $t2 at entry (target uses $a0 directly), which shifts all later register picks. The saved 770 candidate no longer compiles (invalid operands at the `+ (u32)arg0` lines), so only its historical toolchain state reaches 770.\nNext step: find a source form where the first relocation loop reads arg0 directly with no copy. Try `count` as a u32 parameter-like local initialised from hdr[1] and write the loop as `while (count--)` over p, so the base stays in $a0.",
+  "by": "claude-haiku-62",
+  "created_at": 1797297423.099701,
+  "score_before": 770,
+  "score_after": 770,
+  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:b622fc97c28e09e80f6b7115bdd59cb6e5717dc1239c118a35ae94d6b5b1c080"
+ },
+ {
+  "function": "func_800C60A8",
+  "text": "claude-haiku-62: not matched. Saved best stays 770. Rewrote with arg0 used directly (no hdr alias), so the first-loop `move $t1,$a0` disappears; best rewrite scores 1205 (revision 65125a32989dee2e66e7). Remaining diff is register choice in the first relocation loop: target has p in $v1 (addu $v1,$v0,$a0), temp in $v0, and a copy `move $a2,$v0` as ptr; mine puts p in $a2 and ptr in $v1. Tried: declaration order of p/ptr, ptr declared inside the loop, temp copy variants (all 1205 or 1350). The second half (header writes and the switch loop) matches structurally. Next step: start from the 1205 candidate and try a form where ptr is only assigned from temp at the single point of use, or a p-- index form, to flip which pointer gets $v1.",
+  "by": "claude-haiku-62",
+  "created_at": 1797298448.422814,
+  "score_before": 770,
+  "score_after": 770,
+  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:b622fc97c28e09e80f6b7115bdd59cb6e5717dc1239c118a35ae94d6b5b1c080"
+ },
+ {
+  "function": "func_800C60A8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62: no compile this claim. Read the first 60 target lines: the relocation loop uses $a0 directly (no copy to $t2), the switch on the 7 constants is a compare chain with all 7 constants preloaded into $t-regs and $s2..$s5 = 1..4 before the loop. Saved C has 'invalid operands to binary +' under gcc-2.7.2-kmc, so the u32 arithmetic on arg0 must be cast through (u32). Next step: write the relocation loop as plain u32 ops on arg0 (not via hdr), then the constant-switch as an if-chain, and compare the register choice for $a0.",
+  "by": "claude-haiku-62",
+  "created_at": 1797808984.116424,
+  "score_before": 530,
+  "score_after": 530
  }
 ]
