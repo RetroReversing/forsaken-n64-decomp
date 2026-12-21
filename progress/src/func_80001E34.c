@@ -26,7 +26,6 @@ extern int gRomTypeUnknownErrorFmt;
 extern int gResetTypeColdText;
 extern int gResetTypeNmiText;
 extern int gResetTypeUnknownErrorFmt;
-extern u32 D_A4300004;
 
 void func_80001E34(void) {
     union { u32 w; u8 b[4]; } sp10;
@@ -35,7 +34,7 @@ void func_80001E34(void) {
     u32 temp_s0;
 
     piReadWord(0xC, &sp10.w);
-    temp_s0 = D_A4300004;
+    temp_s0 = *(u32 *)0xA4300004;
     debugPrintf(&gN64InfoBannerText);
     temp_a2 = sp10.w >> 8;
     debugPrintf(&gReleaseVersionFormat, (temp_a2 & 0xFFFF) / 10, (temp_a2 & 0xFFFF) % 10, sp10.b[3]);
@@ -51,21 +50,21 @@ void func_80001E34(void) {
     }
     debugPrintf(&gPifVersionFmtText, D_80000314);
     var_a1 = osMemSize;
-    debugPrintf(&gDramSizeFmtText, (u8) ((u32) (var_a1 / 0x400)));
+    debugPrintf(&gDramSizeFmtText, var_a1 / 0x400);
     if (osTvType == 0) {
         debugPrintf(&gVideoModePalText);
     } else if (osTvType == 1) {
-        debugPrintf(osTvType);
+        debugPrintf(&gVideoModeNtscText);
     } else {
         debugPrintf(&gVideoModeUnknownErrorFmt, osTvType);
     }
     debugPrintf(&gRomBaseAddrFmtText, D_80000308);
     if (D_80000304 == 0) {
-        debugPrintf(D_80000304);
-    } else if (D_80000304 != 1) {
-        debugPrintf(&gRomTypeUnknownErrorFmt);
+        debugPrintf(&gRomTypeCartridgeText);
+    } else if (D_80000304 == 1) {
+        debugPrintf(&gRomTypeBulkMediaText);
     } else {
-        debugPrintf(&gRomTypeBulkMediaText, D_80000304);
+        debugPrintf(&gRomTypeUnknownErrorFmt, D_80000304);
     }
     if (D_8000030C == 0) {
         debugPrintf(&gResetTypeColdText);
