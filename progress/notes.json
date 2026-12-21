@@ -2632,15 +2632,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:986e2f5594c1867a2266ea3783221053598236a8b1e2dcd4b2a00970cd4e1c89"
  },
  {
-  "function": "func_800D0018",
-  "text": "Not matched; releasing early because this session is at low effort and the remaining work is a control-flow restructure. Best at the function's own -O2 profile: 13785 (revision 224d209ff4d535f683c8, m2c draft as plain C). At sn-n64-272-0004 -O1 the same C scores 20785, so keep -O2. Remaining diff: the target keeps D_800E545C in $a0 and reuses it for every field load (`lw $a0,%lo(D_800E545C)($v0)`, then `lh $v0,6($a0)`, `lh $a0,6($a0)`), while the draft reloads the global each time. The target checks D_800E48FC before D_800E48C8, and compares against D_800E4B28 after both; the draft's condition order differs. Target frame is 0x20 with ra, s2, s1, s0 saved. Next step: rewrite the first if/else as `char *obj = D_800E545C;` with every field read through obj, and reorder the compares to match the target's branch sequence before tuning registers.",
-  "by": "claude-haiku-62",
-  "created_at": 1797189775.834089,
-  "score_before": 13785,
-  "score_after": 13785,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:dfcb9c8fd8d944bbfcc942c7680f42fb60bc463815ec4c0d7578d6143c3e5b17"
- },
- {
   "function": "func_800C993C",
   "text": "Tried saved C via try_compiler at sn-n64-272-0004 -G0 -mips3 -O1: score 8067, not exact (the 7587 variant was not in the handoff, so not retested). Structural diffs: target frame is 0x60 and saves s0-s7/fp/ra with `move $s6,$a0`, so the arg pointer lives in s6 and var_fp in $fp. Ours frame is 0x58, arg in s5, var_fp in s6. Next step: force one extra saved register (e.g. a second pointer local holding arg0 or the struct at +0x20) so the frame reaches 0x60 before tuning registers.",
   "by": "claude-haiku-63",
@@ -4016,15 +4007,6 @@
   "score_before": 36174,
   "score_after": 36174,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:29f9d33d2f1bf50594d8f74c856c54744398246a7b67373051f7c0df6d189e47"
- },
- {
-  "function": "func_800D0018",
-  "text": "Not matched. Tried a hand-cleaned -O1 rewrite of the m2c draft (if/else chains folded, shared temp_a1/temp_s0). It scores 14165 at sn-n64-272-0004 -O1 (recheck), which is worse than the saved -O2 best 13785, so the saved best stands. Remaining diff: the target's prologue saves $ra, $s2, $s1, $s0 (frame 0x20) and keeps D_800E545C in $a0 across the field loads (`lw $a0,%lo(D_800E545C)($v0)`, then `lh` through $a0); my version reloads it into $v1 and the branch order differs at the first `beq`. The target's 0x800E56C0 block is loaded through `lw $a0,0x24($v0)` x4, which the draft does not reproduce. Next step: write the first branch as `s32 *cur = D_800E545C;` so the pointer lives in one register across the `D_800E48C8`/`D_800E48FC`/`D_800E4B28` tests, then compile at -O1 before touching register names.\n\nNot matched; saved -O2 best 13785 stands (use get_candidate(base=\"saved_best\") to restore). Tried at sn-n64-272-0004 -O1: (a) cleaned if/else rewrite, 14165; (b) same with `void *cur = D_800E545C;` used for all loads, 14238, worse. In (b) the frame came out 0x28 with s2/s3 saved, while the target is a 0x20 frame saving $ra, $s2, $s1, $s0 with D_800E545C in $a0. Next step: pin the frame first (a 4-saved-register shape needs fewer live temporaries across the func_80002E50/func_80002F08 calls), then match the first-branch register; check D_800E545C in $a0 with try_local_repairs(scratch_role_reuse) rather than hand-rewrites.",
-  "by": "claude-haiku-63",
-  "created_at": 1797195455.052678,
-  "score_before": 13785,
-  "score_after": 13785,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:dfcb9c8fd8d944bbfcc942c7680f42fb60bc463815ec4c0d7578d6143c3e5b17"
  },
  {
   "function": "func_800D0A34",
@@ -6692,23 +6674,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6dc1b6f2b591a800a51d441ebfa88aa027e624be94a739f126280fd18e8225bc"
  },
  {
-  "function": "func_800D0018",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Tried a hand-restructured -O1 rewrite (try_compiler sn-n64-272-0004 -O1, 21365, worse than -O2 best 13785). Target prologue saves $ra,$s2,$s1,$s0 (frame 0x20) and loads D_800E545C into $a0 once, reused for every field access; the C is still an if/else-chain draft, so the register and order diffs dominate. Next step: at -O2 (the function's own profile), restructure so D_800E545C is held in a local 'cur' loaded once, and the D_800E48C8/D_800E48FC/D_800E4B28 compares read it; keep the m2c control flow, then fix registers.",
-  "by": "claude-haiku-63",
-  "created_at": 1797222501.815502,
-  "score_before": 13455,
-  "score_after": 13455
- },
- {
-  "function": "func_800D0018",
-  "text": "Not matched; releasing now because this session's effort budget is spent and the remaining diff needs a structural rewrite (register allocation of D_800E545C across the field loads, and the 0x24 table-lookup ordering), which I could not reach in the compiles I had. Best 11070 (49.6%) at sn-n64-272-0004 -O2, revision 6ff38fa970b9db75dfe5: switch(D_80176324) with one if-chain on D_800E545C and nested checks on r = func_800C5968(). Copying D_800E545C into a local also gives 11070 with no change. -O1 gives 15985. Next step: try_local_repairs(compare=true) on 6ff38fa970b9db75dfe5 for the D_800E545C register (scratch_role_reuse), then restructure case 0's table lookup.",
-  "by": "claude-haiku-62",
-  "created_at": 1797222771.465882,
-  "score_before": 13785,
-  "score_after": 11070,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:dfcb9c8fd8d944bbfcc942c7680f42fb60bc463815ec4c0d7578d6143c3e5b17"
- },
- {
   "function": "func_800CFDC4",
   "text": "Haiku-62 (session 6): stalled, not matched. Re-tried the suggested -O1 profile with the saved candidate C: 7016 (same as prior -O1 result). At -O2, a `u8 *base = sp28` variant scored 5780 (worse than saved best 4820). Target keeps the sp28 buffer address in $s0 (addiu $s0,$sp,0x28) and stores call stack args at 0x10..0x20($sp) with &sp28 in slot 0x18; mine computes &sp28 into a temp per arg. Target loads the D_800E56C0 index (lui $v1) before the D_80176328 lui and reads checksum fields via 0x70($sp)/0x50($sp) spills. Remaining differences are call-argument evaluation order and stack-slot assignment, not arithmetic. Next step: at -O1, pass the base pointer into the call's slot 0x18 position and move the D_800E5650 address arg after the index computation to match the lui/addiu order.",
   "by": "claude-haiku-62",
@@ -6718,15 +6683,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6dc1b6f2b591a800a51d441ebfa88aa027e624be94a739f126280fd18e8225bc"
  },
  {
-  "function": "func_800D0018",
-  "text": "(claude-haiku-63) Not matched; best still 11070 at -O2. Tried (1) the -O1 draft via try_compiler: 15985, worse. (2) -O2 with D_800E545C copied into a local `p` once (compiled, revision 0747610caf111558ea85): still 11070, no improvement, because the compiler still reloads the global and the target keeps it in $a0 across the chain. Remaining diff: first if-chain register use (target keeps D_800E545C in $a0 across compares, saves $s0/$s1/$ra, not $s2), and the 0x24 table-lookup ordering in case 0. Next step: keep -O2, try_local_repairs on the first if-chain (scratch_role_reuse / parameter_carriers) before any switch rewrite.",
-  "by": "claude-haiku-63",
-  "created_at": 1797223454.993916,
-  "score_before": 11070,
-  "score_after": 11070,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:dfcb9c8fd8d944bbfcc942c7680f42fb60bc463815ec4c0d7578d6143c3e5b17"
- },
- {
   "function": "func_800D0560",
   "text": "Claim 63: -O1 try (sn-n64-272-0004, -O1) on the current candidate scores 21800, worse than -O2 best 18721 (revision fb91d6aed2bc4e17bb03 at -O2). Re-compiled -O2 candidate: 18721, 39.4%. Target frame 0x50 saves s0-s6 with loop-offset in s1 and index in s2; ours uses 0x58 with an extra spill (sw $s2,0x40) and `addiu $s2,$zero,0x9c` for off. Next step: remove the extra local so the frame drops to 0x50 (try a single `s16 *st` / `u8 *ent` reuse or fold `off` into `cell` pointer arithmetic), then compare register assignment of the loop counter. Not matched; stopping here at low effort.",
   "by": "claude-haiku-62",
@@ -6734,15 +6690,6 @@
   "score_before": 18731,
   "score_after": 18721,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:ec07516404e72f46e394680d234c976745d75737b80494593014a75297354a50"
- },
- {
-  "function": "func_800D0018",
-  "text": "Claim 63: the saved candidate (revision c136532a9c641d2413a2) re-compiles at 11070 (49.6%) and the diff is identical to the one earlier agents already judged at this best (warned as repeated). The target's shape (one load of D_800E545C into $a0 at entry, frame 0x20, case bodies reusing it) needs a structural rewrite I could not reach in this session's budget; -O1 scored 20505. Next step: write the if-chain against a local `p = D_800E545C` taken before the compares and check whether the first mismatch moves from lw $v1 to lw $a0; if it does not, check the case 0 `r` branch order against the assembly at 0x24 table loads. Not matched; releasing at low effort.",
-  "by": "claude-haiku-62",
-  "created_at": 1797223761.411228,
-  "score_before": 11070,
-  "score_after": 11070,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:dfcb9c8fd8d944bbfcc942c7680f42fb60bc463815ec4c0d7578d6143c3e5b17"
  },
  {
   "function": "func_800D0560",
@@ -8005,15 +7952,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:986e2f5594c1867a2266ea3783221053598236a8b1e2dcd4b2a00970cd4e1c89"
  },
  {
-  "function": "func_800D0018",
-  "text": "Not matched. Best under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float is 2635 (was 2880 saved): removed the __base_D_800E56E0 local and wrote D_800E56E0 and (D_800E56E0 + 0x20) inline in the argument expressions. Keep the original `(u32)(r - 3) >= 2U` branch shape. Flipping it to `< 2U` with an else-if chain gave 3460, worse. Under the function's own profile the same source scores 5350 (saved best 5030), so use the 0006 profile for further work. Remaining diffs: (1) case 0 call path: target has `lui $a0,%hi(D_800C44B0)`, `jal func_800CFB54`, nop in the delay slot, with no addiu, while mine puts `addiu $a0,$a0,%lo(D_800C44B0)` there; (2) the D_800E545C reload: target loads it into $a0 once and reuses it for the compares and for `lh $a0,6($a0)`, mine reloads into $v1; (3) a `bnez $v0,0x158` followed by `lui $a1,%hi(D_800E5460)` that I do not yet match.\nNext step: check whether func_800CFB54 takes its argument differently (for example as a constant address or another type) so the lui-only call matches, then retry the case-0 call before changing register allocation.",
-  "by": "claude-haiku-62",
-  "created_at": 1797271815.234497,
-  "score_before": 11070,
-  "score_after": 5350,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:dfcb9c8fd8d944bbfcc942c7680f42fb60bc463815ec4c0d7578d6143c3e5b17"
- },
- {
   "function": "func_800C993C",
   "text": "Releasing with best 2275 under sn-n64-272-0006 (own-profile best 5315). Four variants this session: e++ loop (6352), e++ with fr_c21 (6672), indexed loop e=&arg0->ents[s2] (2275), indexed loop with fr_c21 (2750). The remaining gap is a stack frame 8 bytes larger in the target (0x60 vs 0x58) and arg0 register assignment (s6 vs s5); the extra local is not visible from the diff alone. Next step: under sn-n64-272-0006, add one extra 4-byte local (s32 or f32 kept live across func_800C8418) to reach the 0x60 frame.",
   "by": "claude-haiku-63",
@@ -8443,15 +8381,6 @@
   "score_before": 9856,
   "score_after": 9856,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:986e2f5594c1867a2266ea3783221053598236a8b1e2dcd4b2a00970cd4e1c89"
- },
- {
-  "function": "func_800D0018",
-  "text": "Not solved; ending this claim now. The plain switch version scored 5350 under the function's own profile, worse than the saved best 5030, and the remaining differences are in how D_800E545C is loaded and kept live across calls, which I did not get to test. The best recorded result is 2635 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (not re-run here). Next step: under that profile, restore the 2635 C and read D_800E545C once into a local at the top (`void *row = D_800E545C;`), then compare and store through it, so the lw lands in $a0 as in the target.",
-  "by": "claude-haiku-62",
-  "created_at": 1797272895.070129,
-  "score_before": 5350,
-  "score_after": 5350,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:dfcb9c8fd8d944bbfcc942c7680f42fb60bc463815ec4c0d7578d6143c3e5b17"
  },
  {
   "function": "func_800C88B0",
@@ -8955,14 +8884,6 @@
   "score_before": 8625,
   "score_after": 8625,
   "handoff_inputs": "52c8f0f39b3e6a27b1cbbb8d3dd71e9c7dc689d742149aa1658bb953ecdcd89f:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6e61dd6aa857333daf70e267dcbc3795d85b3a468ef2c74d93e9b16bf3f341a9"
- },
- {
-  "function": "func_800D0018",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-5-5: Claimed and released unworked this session; no compile was run. Residual from the handoff: the target loads D_800E545C into $a0 (`lw $a0,%lo(D_800E545C)`), while the draft loads it into $v1. Start from the 0006-profile best (2635) under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float, and test whether the first D_800E545C compare should use a loaded local (`void *e = D_800E545C;`) before trying register-level changes.",
-  "by": "claude-haiku-63",
-  "created_at": 1797273834.000078,
-  "score_before": 5030,
-  "score_after": 5030
  },
  {
   "function": "func_800D0A34",
@@ -9998,14 +9919,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:986e2f5594c1867a2266ea3783221053598236a8b1e2dcd4b2a00970cd4e1c89"
  },
  {
-  "function": "func_800D0018",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (session 2): not matched. Checked under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float via try_compiler only. The notes' C scores 2615 (88.1%). Diff is mostly register allocation in the first block. Target loads D_800E545C into $a0 and computes D_8017632C into $v1. It also has one extra `addiu` case in the D_800E4B28 branch. The call at the case-0 `func_800CFB54(D_800C44B0)` is the first structural diff: the target has `lui $a0,%hi(D_800C44B0)` followed by a `nop` in the delay slot, and no addiu. Replacing the argument with (void*)0x800C0000 keeps the score at 2615 and gives `lui $a0,0x800c`, so the call argument is not a plain address. Next step: check whether func_800CFB54 takes a struct or a value loaded from D_800C44B0, not its address, and then retry the case-0 call before changing register allocation.",
-  "by": "claude-haiku-62",
-  "created_at": 1797292315.257257,
-  "score_before": 5030,
-  "score_after": 5030
- },
- {
   "function": "func_800C993C",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (session 2): released unworked to keep the claim registry clean at the end of my session. No compile was run. The handoff's next step still applies: start from the saved best (9250, sn-n64-272-0004 -O2), and add one live s32 used across the func_800C8EA4 calls to try to force the 0x60 frame.",
   "by": "claude-haiku-62",
@@ -10873,15 +10786,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:98a99598624cec4dc70cf2e0b09d6163c2b1665d909239db760371da7604e1d8"
  },
  {
-  "function": "func_800D0018",
-  "text": "claude-haiku-62 (session 3): not matched. Compiled the clean brief C under the function's own profile: 5470 (best saved 5030, so no improvement). Under sn-n64-272-0006 the same C scores 2615, so the profile matters. The diff is about 113 to 150 rows, not just register allocation. The target's first block computes D_8017632C + lh 6(D_800E545C) and then subtracts 3, and the compiler here emits the add in a different order. The case-0 call to func_800CFB54 has lui $a0,%hi(D_800C44B0) followed by a nop in the delay slot, with no addiu; the C puts the addiu in the delay slot. Cases 1 and 2 also load D_8017632C and D_80176328 in a different order. Next step: determine the argument of func_800CFB54 at the case-0 call (maybe it takes no argument, with the lui a dead value), then fix the first-block sum order before touching registers.",
-  "by": "claude-haiku-62",
-  "created_at": 1797329558.13958,
-  "score_before": 5350,
-  "score_after": 5350,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:dfcb9c8fd8d944bbfcc942c7680f42fb60bc463815ec4c0d7578d6143c3e5b17"
- },
- {
   "function": "func_800C993C",
   "text": "claude-haiku-62 (session 3): not matched. Under the function's own profile (sn-n64-272-0004 -O2) the clean C scores 5315, same as the saved best; no improvement. Under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float the clean C scores 2275 (90.2%), slightly worse than the noted 2260. The main difference is the frame: target is addiu $sp,-0x60 with $ra at 0x5c, $fp at 0x58, $s7 at 0x54, $s6 at 0x50 (arg0 is kept in $s6), $s5 at 0x4c, $s4 at 0x48, and $s3 to $s0 below. Yours is -0x58 with arg0 in $s5. The target also shows a second live s32 across the func_800C8EA4 calls, which the notes already point at. Next step: add one more live s32 across the func_800C8EA4 calls (for example the value kept in fp that is used after the call) to get the 0x60 frame and $s6 for arg0, then re-check the stack offsets before touching registers.",
   "by": "claude-haiku-62",
@@ -11012,14 +10916,6 @@
   "score_before": 6950,
   "score_after": 6280,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:98a99598624cec4dc70cf2e0b09d6163c2b1665d909239db760371da7604e1d8"
- },
- {
-  "function": "func_800D0018",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (low effort): claimed and released without compiling. The saved candidate contains repair artifacts (duplicate do-while wrappers, a stray `s32 __repair_branch_r_0;` inside a case block), so start from the clean brief C, not the saved candidate. Notes from the previous agent say the sn-n64-272-0006 profile is closer (2615 to 2635). Next step: rebuild the case 0 call and the register-saved local from the clean C under that profile.",
-  "by": "claude-haiku-62",
-  "created_at": 1797330563.796255,
-  "score_before": 5030,
-  "score_after": 5030
  },
  {
   "function": "func_800C993C",
@@ -12599,14 +12495,6 @@
   "score_after": 9090
  },
  {
-  "function": "func_800D0018",
-  "text": "Profile probe: this saved C scores 4180 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (41 functions of this project were built with it), 6805 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797253698.6570508,
-  "score_before": 6805,
-  "score_after": 4180
- },
- {
   "function": "func_800C993C",
   "text": "Profile probe: this saved C scores 6290 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (41 functions of this project were built with it), 7972 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -12871,14 +12759,6 @@
   "score_after": 3935
  },
  {
-  "function": "func_800D0018",
-  "text": "Profile probe: this saved C scores 2615 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (56 functions of this project were built with it), 5030 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797645740.807194,
-  "score_before": 5030,
-  "score_after": 2615
- },
- {
   "function": "func_800CDF40",
   "text": "Profile probe: 8 of its 12 nearest matched neighbours were built with it, and this saved C scores 455 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float against 4640 under its own settings, so func_800CDF40 now builds with it (this function only; score 455). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
@@ -13103,14 +12983,6 @@
   "score_after": 13191
  },
  {
-  "function": "func_800D0018",
-  "text": "Profile probe: this saved C scores 2485 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 4665 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797647927.853049,
-  "score_before": 4665,
-  "score_after": 2485
- },
- {
   "function": "func_800C5D20",
   "text": "Profile probe: this saved C scores 3915 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 4450 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -13189,14 +13061,6 @@
   "created_at": 1797651752.45882,
   "score_before": 7296,
   "score_after": 13191
- },
- {
-  "function": "func_800D0018",
-  "text": "Profile probe: this saved C scores 2465 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 4525 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797651757.9896052,
-  "score_before": 4525,
-  "score_after": 2465
  },
  {
   "function": "func_800CCEBC",
@@ -13527,15 +13391,6 @@
   "score_before": 2550,
   "score_after": 1885,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9f31065925ca28809f830670f26d85a5c0b8af4d529d28476e0f419a1d4c64eb"
- },
- {
-  "function": "func_800D0018",
-  "text": "Profile probe: this saved C scores 2465 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (59 functions of this project were built with it), 4525 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797793629.956801,
-  "score_before": 4525,
-  "score_after": 2465,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:dfcb9c8fd8d944bbfcc942c7680f42fb60bc463815ec4c0d7578d6143c3e5b17"
  },
  {
   "function": "func_800D0A34",
@@ -17390,5 +17245,150 @@
   "created_at": 1797810154.316274,
   "score_before": 1565,
   "score_after": 1565
+ },
+ {
+  "function": "func_800D0018",
+  "text": "Not matched; releasing early because this session is at low effort and the remaining work is a control-flow restructure. Best at the function's own -O2 profile: 13785 (revision 224d209ff4d535f683c8, m2c draft as plain C). At sn-n64-272-0004 -O1 the same C scores 20785, so keep -O2. Remaining diff: the target keeps D_800E545C in $a0 and reuses it for every field load (`lw $a0,%lo(D_800E545C)($v0)`, then `lh $v0,6($a0)`, `lh $a0,6($a0)`), while the draft reloads the global each time. The target checks D_800E48FC before D_800E48C8, and compares against D_800E4B28 after both; the draft's condition order differs. Target frame is 0x20 with ra, s2, s1, s0 saved. Next step: rewrite the first if/else as `char *obj = D_800E545C;` with every field read through obj, and reorder the compares to match the target's branch sequence before tuning registers.",
+  "by": "claude-haiku-62",
+  "created_at": 1797189775.834089,
+  "score_before": 13785,
+  "score_after": 13785,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:dfcb9c8fd8d944bbfcc942c7680f42fb60bc463815ec4c0d7578d6143c3e5b17"
+ },
+ {
+  "function": "func_800D0018",
+  "text": "Not matched. Tried a hand-cleaned -O1 rewrite of the m2c draft (if/else chains folded, shared temp_a1/temp_s0). It scores 14165 at sn-n64-272-0004 -O1 (recheck), which is worse than the saved -O2 best 13785, so the saved best stands. Remaining diff: the target's prologue saves $ra, $s2, $s1, $s0 (frame 0x20) and keeps D_800E545C in $a0 across the field loads (`lw $a0,%lo(D_800E545C)($v0)`, then `lh` through $a0); my version reloads it into $v1 and the branch order differs at the first `beq`. The target's 0x800E56C0 block is loaded through `lw $a0,0x24($v0)` x4, which the draft does not reproduce. Next step: write the first branch as `s32 *cur = D_800E545C;` so the pointer lives in one register across the `D_800E48C8`/`D_800E48FC`/`D_800E4B28` tests, then compile at -O1 before touching register names.\n\nNot matched; saved -O2 best 13785 stands (use get_candidate(base=\"saved_best\") to restore). Tried at sn-n64-272-0004 -O1: (a) cleaned if/else rewrite, 14165; (b) same with `void *cur = D_800E545C;` used for all loads, 14238, worse. In (b) the frame came out 0x28 with s2/s3 saved, while the target is a 0x20 frame saving $ra, $s2, $s1, $s0 with D_800E545C in $a0. Next step: pin the frame first (a 4-saved-register shape needs fewer live temporaries across the func_80002E50/func_80002F08 calls), then match the first-branch register; check D_800E545C in $a0 with try_local_repairs(scratch_role_reuse) rather than hand-rewrites.",
+  "by": "claude-haiku-63",
+  "created_at": 1797195455.052678,
+  "score_before": 13785,
+  "score_after": 13785,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:dfcb9c8fd8d944bbfcc942c7680f42fb60bc463815ec4c0d7578d6143c3e5b17"
+ },
+ {
+  "function": "func_800D0018",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Tried a hand-restructured -O1 rewrite (try_compiler sn-n64-272-0004 -O1, 21365, worse than -O2 best 13785). Target prologue saves $ra,$s2,$s1,$s0 (frame 0x20) and loads D_800E545C into $a0 once, reused for every field access; the C is still an if/else-chain draft, so the register and order diffs dominate. Next step: at -O2 (the function's own profile), restructure so D_800E545C is held in a local 'cur' loaded once, and the D_800E48C8/D_800E48FC/D_800E4B28 compares read it; keep the m2c control flow, then fix registers.",
+  "by": "claude-haiku-63",
+  "created_at": 1797222501.815502,
+  "score_before": 13455,
+  "score_after": 13455
+ },
+ {
+  "function": "func_800D0018",
+  "text": "Not matched; releasing now because this session's effort budget is spent and the remaining diff needs a structural rewrite (register allocation of D_800E545C across the field loads, and the 0x24 table-lookup ordering), which I could not reach in the compiles I had. Best 11070 (49.6%) at sn-n64-272-0004 -O2, revision 6ff38fa970b9db75dfe5: switch(D_80176324) with one if-chain on D_800E545C and nested checks on r = func_800C5968(). Copying D_800E545C into a local also gives 11070 with no change. -O1 gives 15985. Next step: try_local_repairs(compare=true) on 6ff38fa970b9db75dfe5 for the D_800E545C register (scratch_role_reuse), then restructure case 0's table lookup.",
+  "by": "claude-haiku-62",
+  "created_at": 1797222771.465882,
+  "score_before": 13785,
+  "score_after": 11070,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:dfcb9c8fd8d944bbfcc942c7680f42fb60bc463815ec4c0d7578d6143c3e5b17"
+ },
+ {
+  "function": "func_800D0018",
+  "text": "(claude-haiku-63) Not matched; best still 11070 at -O2. Tried (1) the -O1 draft via try_compiler: 15985, worse. (2) -O2 with D_800E545C copied into a local `p` once (compiled, revision 0747610caf111558ea85): still 11070, no improvement, because the compiler still reloads the global and the target keeps it in $a0 across the chain. Remaining diff: first if-chain register use (target keeps D_800E545C in $a0 across compares, saves $s0/$s1/$ra, not $s2), and the 0x24 table-lookup ordering in case 0. Next step: keep -O2, try_local_repairs on the first if-chain (scratch_role_reuse / parameter_carriers) before any switch rewrite.",
+  "by": "claude-haiku-63",
+  "created_at": 1797223454.993916,
+  "score_before": 11070,
+  "score_after": 11070,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:dfcb9c8fd8d944bbfcc942c7680f42fb60bc463815ec4c0d7578d6143c3e5b17"
+ },
+ {
+  "function": "func_800D0018",
+  "text": "Claim 63: the saved candidate (revision c136532a9c641d2413a2) re-compiles at 11070 (49.6%) and the diff is identical to the one earlier agents already judged at this best (warned as repeated). The target's shape (one load of D_800E545C into $a0 at entry, frame 0x20, case bodies reusing it) needs a structural rewrite I could not reach in this session's budget; -O1 scored 20505. Next step: write the if-chain against a local `p = D_800E545C` taken before the compares and check whether the first mismatch moves from lw $v1 to lw $a0; if it does not, check the case 0 `r` branch order against the assembly at 0x24 table loads. Not matched; releasing at low effort.",
+  "by": "claude-haiku-62",
+  "created_at": 1797223761.411228,
+  "score_before": 11070,
+  "score_after": 11070,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:dfcb9c8fd8d944bbfcc942c7680f42fb60bc463815ec4c0d7578d6143c3e5b17"
+ },
+ {
+  "function": "func_800D0018",
+  "text": "Not matched. Best under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float is 2635 (was 2880 saved): removed the __base_D_800E56E0 local and wrote D_800E56E0 and (D_800E56E0 + 0x20) inline in the argument expressions. Keep the original `(u32)(r - 3) >= 2U` branch shape. Flipping it to `< 2U` with an else-if chain gave 3460, worse. Under the function's own profile the same source scores 5350 (saved best 5030), so use the 0006 profile for further work. Remaining diffs: (1) case 0 call path: target has `lui $a0,%hi(D_800C44B0)`, `jal func_800CFB54`, nop in the delay slot, with no addiu, while mine puts `addiu $a0,$a0,%lo(D_800C44B0)` there; (2) the D_800E545C reload: target loads it into $a0 once and reuses it for the compares and for `lh $a0,6($a0)`, mine reloads into $v1; (3) a `bnez $v0,0x158` followed by `lui $a1,%hi(D_800E5460)` that I do not yet match.\nNext step: check whether func_800CFB54 takes its argument differently (for example as a constant address or another type) so the lui-only call matches, then retry the case-0 call before changing register allocation.",
+  "by": "claude-haiku-62",
+  "created_at": 1797271815.234497,
+  "score_before": 11070,
+  "score_after": 5350,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:dfcb9c8fd8d944bbfcc942c7680f42fb60bc463815ec4c0d7578d6143c3e5b17"
+ },
+ {
+  "function": "func_800D0018",
+  "text": "Not solved; ending this claim now. The plain switch version scored 5350 under the function's own profile, worse than the saved best 5030, and the remaining differences are in how D_800E545C is loaded and kept live across calls, which I did not get to test. The best recorded result is 2635 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (not re-run here). Next step: under that profile, restore the 2635 C and read D_800E545C once into a local at the top (`void *row = D_800E545C;`), then compare and store through it, so the lw lands in $a0 as in the target.",
+  "by": "claude-haiku-62",
+  "created_at": 1797272895.070129,
+  "score_before": 5350,
+  "score_after": 5350,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:dfcb9c8fd8d944bbfcc942c7680f42fb60bc463815ec4c0d7578d6143c3e5b17"
+ },
+ {
+  "function": "func_800D0018",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-5-5: Claimed and released unworked this session; no compile was run. Residual from the handoff: the target loads D_800E545C into $a0 (`lw $a0,%lo(D_800E545C)`), while the draft loads it into $v1. Start from the 0006-profile best (2635) under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float, and test whether the first D_800E545C compare should use a loaded local (`void *e = D_800E545C;`) before trying register-level changes.",
+  "by": "claude-haiku-63",
+  "created_at": 1797273834.000078,
+  "score_before": 5030,
+  "score_after": 5030
+ },
+ {
+  "function": "func_800D0018",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (session 2): not matched. Checked under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float via try_compiler only. The notes' C scores 2615 (88.1%). Diff is mostly register allocation in the first block. Target loads D_800E545C into $a0 and computes D_8017632C into $v1. It also has one extra `addiu` case in the D_800E4B28 branch. The call at the case-0 `func_800CFB54(D_800C44B0)` is the first structural diff: the target has `lui $a0,%hi(D_800C44B0)` followed by a `nop` in the delay slot, and no addiu. Replacing the argument with (void*)0x800C0000 keeps the score at 2615 and gives `lui $a0,0x800c`, so the call argument is not a plain address. Next step: check whether func_800CFB54 takes a struct or a value loaded from D_800C44B0, not its address, and then retry the case-0 call before changing register allocation.",
+  "by": "claude-haiku-62",
+  "created_at": 1797292315.257257,
+  "score_before": 5030,
+  "score_after": 5030
+ },
+ {
+  "function": "func_800D0018",
+  "text": "claude-haiku-62 (session 3): not matched. Compiled the clean brief C under the function's own profile: 5470 (best saved 5030, so no improvement). Under sn-n64-272-0006 the same C scores 2615, so the profile matters. The diff is about 113 to 150 rows, not just register allocation. The target's first block computes D_8017632C + lh 6(D_800E545C) and then subtracts 3, and the compiler here emits the add in a different order. The case-0 call to func_800CFB54 has lui $a0,%hi(D_800C44B0) followed by a nop in the delay slot, with no addiu; the C puts the addiu in the delay slot. Cases 1 and 2 also load D_8017632C and D_80176328 in a different order. Next step: determine the argument of func_800CFB54 at the case-0 call (maybe it takes no argument, with the lui a dead value), then fix the first-block sum order before touching registers.",
+  "by": "claude-haiku-62",
+  "created_at": 1797329558.13958,
+  "score_before": 5350,
+  "score_after": 5350,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:dfcb9c8fd8d944bbfcc942c7680f42fb60bc463815ec4c0d7578d6143c3e5b17"
+ },
+ {
+  "function": "func_800D0018",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (low effort): claimed and released without compiling. The saved candidate contains repair artifacts (duplicate do-while wrappers, a stray `s32 __repair_branch_r_0;` inside a case block), so start from the clean brief C, not the saved candidate. Notes from the previous agent say the sn-n64-272-0006 profile is closer (2615 to 2635). Next step: rebuild the case 0 call and the register-saved local from the clean C under that profile.",
+  "by": "claude-haiku-62",
+  "created_at": 1797330563.796255,
+  "score_before": 5030,
+  "score_after": 5030
+ },
+ {
+  "function": "func_800D0018",
+  "text": "Profile probe: this saved C scores 4180 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (41 functions of this project were built with it), 6805 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797253698.6570508,
+  "score_before": 6805,
+  "score_after": 4180
+ },
+ {
+  "function": "func_800D0018",
+  "text": "Profile probe: this saved C scores 2615 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (56 functions of this project were built with it), 5030 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797645740.807194,
+  "score_before": 5030,
+  "score_after": 2615
+ },
+ {
+  "function": "func_800D0018",
+  "text": "Profile probe: this saved C scores 2485 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 4665 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797647927.853049,
+  "score_before": 4665,
+  "score_after": 2485
+ },
+ {
+  "function": "func_800D0018",
+  "text": "Profile probe: this saved C scores 2465 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 4525 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797651757.9896052,
+  "score_before": 4525,
+  "score_after": 2465
+ },
+ {
+  "function": "func_800D0018",
+  "text": "Profile probe: this saved C scores 2465 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (59 functions of this project were built with it), 4525 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797793629.956801,
+  "score_before": 4525,
+  "score_after": 2465,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:dfcb9c8fd8d944bbfcc942c7680f42fb60bc463815ec4c0d7578d6143c3e5b17"
  }
 ]
