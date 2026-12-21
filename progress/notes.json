@@ -1412,15 +1412,6 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:ce4f6b7199f763c6216270647d3263b743be0c06053e59d6f4738bfd1667fb83"
  },
  {
-  "function": "func_8000858C",
-  "text": "Best 201 (66%): `void func_8000858C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) { s32 sp8[74]; sp8[2] = arg2; sp8[3] = arg3; }`. Target is `sw $a2,8($sp); sw $a3,0xc($sp); addiu $sp,$sp,-0x128; addiu $sp,$sp,0x128; jr $ra; nop`: the stores come before the frame adjust, while C always emits the alloc first. Tried: 2-arg signature (221), 74-element array with 2 args (211), volatile array (201, same). Next step: look for a source shape that makes gcc place the stores before the prologue (for example an incoming-arg spill with a large local whose address is never taken), or consider whether this is a stub/not_c.",
-  "by": "claude-haiku-63",
-  "created_at": 1797179063.190022,
-  "score_before": 221,
-  "score_after": 201,
-  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6c287913777bd88d361fe285424e7a80b5cff032c3c6438e17c15b396776c827"
- },
- {
   "function": "phaseResetToStateFive",
   "text": "Sibling of func_800CB074. Best 60 (93%) with `D_80022094 = 5; D_8002209C &= ~0x800;`. Only difference: target emits `lui a0 %hi(D_8002209C)` between the addiu of 5 and the sh; the draft emits the sh first. Tried: pointer p=&D_8002209C before the store (60, lui a0 moves to the front); p taken after the store with v=5 temp (225, worse). Next step: same as func_800CB074 (look for the ordering the original used, maybe a 2-statement form with the and split).",
   "by": "claude-haiku-62",
@@ -1670,15 +1661,6 @@
   "score_before": 2840,
   "score_after": 1330,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:16b01e1ebcb2ad76a870952ccee60c277c5df733a77069734d1665a59235040e"
- },
- {
-  "function": "func_8000858C",
-  "text": "Target stores a2/a3 to 8($sp)/0xC($sp) before `addiu $sp,-0x128` and undoes the adjust straight after, with nothing in between. A C compiler does not emit stores before its own frame setup, so this looks hand-written (not_c). Best C attempt scored 201 (frame and stores can't be made to match). Verdict: not C; boundary/stub check may be worthwhile.",
-  "by": "claude-haiku-62",
-  "created_at": 1797179987.6824949,
-  "score_before": 201,
-  "score_after": 201,
-  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6c287913777bd88d361fe285424e7a80b5cff032c3c6438e17c15b396776c827"
  },
  {
   "function": "pfsUnusedRoutineTrap",
@@ -3249,15 +3231,6 @@
   "score_before": 20,
   "score_after": 20,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:335baecd59c221aa608be8fd1001278922e7df9650742bb4ed5346bcc850f46e"
- },
- {
-  "function": "func_8000858C",
-  "text": "Best saved 201 (66.5%): local s32 sp8[74] with stores to sp8[2], sp8[3] and the frame adjust. Target is a leaf with NO frame setup at the stores: `sw a2,8(sp); sw a3,0xC(sp)` happen before `addiu sp,-0x128` and `addiu sp,0x128` is the only frame code after (so the stores go to the caller's arg home area). Varargs attempts (`s32 arg0, s32 arg1, ...`) store a1/a2/a3 at 4/8/C in gcc 2.7.2 and scored 300-320, worse. Next step: find a C form where the two stores are to the incoming home slots before the frame adjust (e.g. address-taken named args or a varargs with a2 as the first saved arg); do not repeat the plain array form.",
-  "by": "claude-haiku-63",
-  "created_at": 1797191327.824726,
-  "score_before": 201,
-  "score_after": 201,
-  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6c287913777bd88d361fe285424e7a80b5cff032c3c6438e17c15b396776c827"
  },
  {
   "function": "pfsPostRequest",
@@ -14069,15 +14042,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6967caad24d4f30a3ea1b4637b59a3ad2957ae59138b2ff124d96ff7bad1bad0"
  },
  {
-  "function": "func_8000858C",
-  "text": "Best now score 100 (was 201): `void f(s32 arg0, s32 arg1, ...) { s32 sp8[74]; }` gives correct sw a2/sw a3 at 8/C and the addiu frame pair; the only remaining diff is an extra `sw $a1, 4($sp)`. Tried: 4 named args (score 100, lost a2/a3 stores), `(void)arg0/arg1` casts (no change), `s64 arg0, ...` (still stores a1 at 4). Next step: find a source form where gcc does not save the named a1 (e.g. first named arg taking a0 only with a different varargs shape), or check whether the stores belong to a non-variadic function with a2/a3 live across a call.",
-  "by": "claude-haiku-63",
-  "created_at": 1797778217.4168031,
-  "score_before": 201,
-  "score_after": 100,
-  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6c287913777bd88d361fe285424e7a80b5cff032c3c6438e17c15b396776c827"
- },
- {
   "function": "pfsPostRequest",
   "text": "Best under sn-n64-272-0004 -G0 -mips3 -O1 -mgas -meb -mhard-float -fschedule-insns2 is 70 (97%): temp=D_800287B4; temp+=1; temp_a1=(s32*)(D*0x24 + D_8008E718); *temp_a1=arg0; D=temp&0x1F; osSendMesg(pfsStates,temp_a1,1). Only remaining diff: the target loads D into $v0 first (index, used in address math) and the second load into $v1 (increment); mine swap them, and the addiu/andi sit after the address math in the target. Tried and worse (under same flags): reading index first then temp (385), temp=D+1 before address (385), idx local + temp&=0x1F (365), volatile global (still 70, no change), with 0006 -O2 (950/380). Next step: try a variant where the increment read is a separate expression after the address (e.g. temp_a1 computed from a first read, then temp=D+1 with D read again), or try_local_repairs on the 70 candidate for register swap.",
   "by": "claude-haiku-62",
@@ -14263,14 +14227,6 @@
   "score_before": 1690,
   "score_after": 915,
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:cd2f2418642e38ebb58c2e6178175ea15cb3d6a3602e5fbc73dac7e074fe34d9"
- },
- {
-  "function": "func_8000858C",
-  "text": "not_c: the 8 instructions store a2/a3 into the caller's arg slots (8/0xC($sp)) before the frame adjust and undo the adjust right after, with no use of the stores. A C compiler emits its frame setup first, so this can't come from C. Boundary evidence: it sits right after func_800084C0's jr ra (0x80008584) and is followed by a 0x800085A4..0x800085AF word island (float constants) and then func_800085B0. Extent looks like a hand-written stub or a data-adjacent fragment. Not a C target; boundary review may be worthwhile. Best C attempt scored 100 (extra sw a1).",
-  "by": "claude-haiku-63",
-  "created_at": 1797781062.303309,
-  "score_before": 100,
-  "score_after": 100
  },
  {
   "function": "pfsPostRequest",
@@ -17390,5 +17346,49 @@
   "score_before": 70,
   "score_after": 70,
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:dfac42b91551528e041f688374c67b17466feaa4caa59db128a10bf464e37350"
+ },
+ {
+  "function": "func_8000858C",
+  "text": "Best 201 (66%): `void func_8000858C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) { s32 sp8[74]; sp8[2] = arg2; sp8[3] = arg3; }`. Target is `sw $a2,8($sp); sw $a3,0xc($sp); addiu $sp,$sp,-0x128; addiu $sp,$sp,0x128; jr $ra; nop`: the stores come before the frame adjust, while C always emits the alloc first. Tried: 2-arg signature (221), 74-element array with 2 args (211), volatile array (201, same). Next step: look for a source shape that makes gcc place the stores before the prologue (for example an incoming-arg spill with a large local whose address is never taken), or consider whether this is a stub/not_c.",
+  "by": "claude-haiku-63",
+  "created_at": 1797179063.190022,
+  "score_before": 221,
+  "score_after": 201,
+  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6c287913777bd88d361fe285424e7a80b5cff032c3c6438e17c15b396776c827"
+ },
+ {
+  "function": "func_8000858C",
+  "text": "Target stores a2/a3 to 8($sp)/0xC($sp) before `addiu $sp,-0x128` and undoes the adjust straight after, with nothing in between. A C compiler does not emit stores before its own frame setup, so this looks hand-written (not_c). Best C attempt scored 201 (frame and stores can't be made to match). Verdict: not C; boundary/stub check may be worthwhile.",
+  "by": "claude-haiku-62",
+  "created_at": 1797179987.6824949,
+  "score_before": 201,
+  "score_after": 201,
+  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6c287913777bd88d361fe285424e7a80b5cff032c3c6438e17c15b396776c827"
+ },
+ {
+  "function": "func_8000858C",
+  "text": "Best saved 201 (66.5%): local s32 sp8[74] with stores to sp8[2], sp8[3] and the frame adjust. Target is a leaf with NO frame setup at the stores: `sw a2,8(sp); sw a3,0xC(sp)` happen before `addiu sp,-0x128` and `addiu sp,0x128` is the only frame code after (so the stores go to the caller's arg home area). Varargs attempts (`s32 arg0, s32 arg1, ...`) store a1/a2/a3 at 4/8/C in gcc 2.7.2 and scored 300-320, worse. Next step: find a C form where the two stores are to the incoming home slots before the frame adjust (e.g. address-taken named args or a varargs with a2 as the first saved arg); do not repeat the plain array form.",
+  "by": "claude-haiku-63",
+  "created_at": 1797191327.824726,
+  "score_before": 201,
+  "score_after": 201,
+  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6c287913777bd88d361fe285424e7a80b5cff032c3c6438e17c15b396776c827"
+ },
+ {
+  "function": "func_8000858C",
+  "text": "Best now score 100 (was 201): `void f(s32 arg0, s32 arg1, ...) { s32 sp8[74]; }` gives correct sw a2/sw a3 at 8/C and the addiu frame pair; the only remaining diff is an extra `sw $a1, 4($sp)`. Tried: 4 named args (score 100, lost a2/a3 stores), `(void)arg0/arg1` casts (no change), `s64 arg0, ...` (still stores a1 at 4). Next step: find a source form where gcc does not save the named a1 (e.g. first named arg taking a0 only with a different varargs shape), or check whether the stores belong to a non-variadic function with a2/a3 live across a call.",
+  "by": "claude-haiku-63",
+  "created_at": 1797778217.4168031,
+  "score_before": 201,
+  "score_after": 100,
+  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6c287913777bd88d361fe285424e7a80b5cff032c3c6438e17c15b396776c827"
+ },
+ {
+  "function": "func_8000858C",
+  "text": "not_c: the 8 instructions store a2/a3 into the caller's arg slots (8/0xC($sp)) before the frame adjust and undo the adjust right after, with no use of the stores. A C compiler emits its frame setup first, so this can't come from C. Boundary evidence: it sits right after func_800084C0's jr ra (0x80008584) and is followed by a 0x800085A4..0x800085AF word island (float constants) and then func_800085B0. Extent looks like a hand-written stub or a data-adjacent fragment. Not a C target; boundary review may be worthwhile. Best C attempt scored 100 (extra sw a1).",
+  "by": "claude-haiku-63",
+  "created_at": 1797781062.303309,
+  "score_before": 100,
+  "score_after": 100
  }
 ]

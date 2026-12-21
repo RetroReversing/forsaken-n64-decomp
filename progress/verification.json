@@ -33663,6 +33663,94 @@
    "vram": 2147517268,
    "unit": "local_source_382252089385",
    "mode": "rom"
+  },
+  "func_8000858C": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "7c670b224acfa960df902c866febb679806cb3fb"
+   },
+   "symbols_sha256": "544d79c185553074be58bab5443aa824d8504a450f1fbeadc42728141e9361f5",
+   "recorded_at": 1797878527.089211,
+   "attempt_id": 382252099811,
+   "source_sha256": "c92d839fd8b69e37c36e4bfb5072e04ba31976e141f0f1d503ac1133f6936034",
+   "header_sha256": "ef50537ec77316eb192f158f3d32bf754164d7075a43c62f8fe0b366d851fff3",
+   "context_version": 136,
+   "compiler": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2",
+     "-g"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "registry_sha256": "c0bfddf50b072e6774c62fe402e9ade8feaf0ebedd5830baa13157dd0fcf31ac",
+    "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
+    "executables": {
+     "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
+     "cc1": "8bb09e09f15e44b8fe27c4d232770d999d18c927a07378bfc90f391a5f57ba1f",
+     "as": "4bf2c8fa4d91917186280914f53f3f28c44b49e7507298ed9f22a6e1fbbf0c21"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "gcc-2.7.2-kmc",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-mgp32",
+      "-mfp32",
+      "-O2",
+      "-g"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "7c670b224acfa960df902c866febb679806cb3fb",
+     "game_code": "NFOE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
+     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
+     "-c",
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2",
+     "-g",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "code_80006250",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "ef50537ec77316eb192f158f3d32bf754164d7075a43c62f8fe0b366d851fff3"
+   },
+   "target_sha256": "f142cb4c2cb5a73db02383e95fe1afd4b85ff1b60279657b283c92b41b532287",
+   "relocations_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "vram": 2147517836,
+   "unit": "code_80006250",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -34134,7 +34222,8 @@
   "7a0573d5e0be054621d2b1662056cb392d098a7d605fdf9eec349a577faa3395": "typedef struct { s32 *values; u16 count; } SlotList;\ntypedef struct { SlotList *list; s32 unk4; } SlotEntry;\ns32 recordStoreSlotWords();\nextern s16 gPhaseIndex;\nextern s32 gLanguageIndex;\nextern char D_800E22FC[];\nextern SlotEntry D_800E23E4[][5];\nextern SlotEntry *D_80176318;\nextern s16 gListSelectedIndex;\n\nvoid func_800CE63C(void) {\n    gListSelectedIndex = 0;\n    D_80176318 = &D_800E23E4[gPhaseIndex][gLanguageIndex];\n    recordStoreSlotWords(D_80176318->list->values, D_800E22FC, D_80176318->list->count);\n}\n",
   "bc5a830337ca91515c48b11942ead008d855d3800a7f310bd1cc34bb3c4aab1d": "extern s16 D_8004010E;\nextern s16 D_80040178;\nextern u16 D_800DD286;\nextern s8 gPlayerSelectAvailableCount;\n\nvoid func_800CBD78(void) {\n    s32 v;\n    s32 n;\n    D_80040178 = D_800DD286 + 1;\n    v = D_80040178;\n    n = gPlayerSelectAvailableCount - 1;\n    v -= n;\n    if (v < 0) {\n        v = 0;\n    }\n    D_8004010E = v;\n    D_80040178 -= v;\n}\n",
   "5375f859505abcb36c230569d8b0e572e3c41e57ba6aa4cdb3eac75fa5625194": "extern void func_80009AD8(s32, s32, s32, s32);\nextern void osCreateMesgQueue(void *, void *, s32);\nextern void osRecvMesg(void *, void **, s32);\nextern void osSendMesg(void *, s32, s32);\nextern char piMgrMesgQ[];\nextern char D_80081B80[];\nextern char gUpkReplyQueue[];\nextern char D_80089FE8[];\nextern char D_8008A000[];\nextern char D_8008C1F0[];\n\nvoid func_80009960(void) {\n    void *sp10;\n    s32 msg = 0x0C0DFACE;\n\n    osCreateMesgQueue(piMgrMesgQ, D_80081B80, 0xA);\n    osCreateMesgQueue(gUpkReplyQueue, D_8008A000, 0xA);\n    osCreateMesgQueue(D_80089FE8, D_8008C1F0, 0xA);\n    for (;;) {\n        osRecvMesg(piMgrMesgQ, &sp10, 1);\n        func_80009AD8(*(s32 *)sp10, *(s32 *)((u8 *)sp10 + 4), *(s32 *)((u8 *)sp10 + 0xC), *(s32 *)((u8 *)sp10 + 0x10));\n        osSendMesg(*(void **)((u8 *)sp10 + 0x14), msg, 1);\n    }\n}",
-  "3d135a96ee02d221f9ede2903ddcd4ad2cb133365985b6481b6b1c42f0b82c7d": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\nextern volatile s32 D_80023410;\n\nvoid func_80008354(void) {\n    D_80023410 = 1;\n}\n"
+  "3d135a96ee02d221f9ede2903ddcd4ad2cb133365985b6481b6b1c42f0b82c7d": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\nextern volatile s32 D_80023410;\n\nvoid func_80008354(void) {\n    D_80023410 = 1;\n}\n",
+  "c92d839fd8b69e37c36e4bfb5072e04ba31976e141f0f1d503ac1133f6936034": "void func_8000858C(s32 x, s32 y, char *fmt, ...) {\n    char buffer[0x128];\n}\n"
  },
  "headers": {
   "cf2bb7e9a177b70e11bb7a64aa872d3a35df3372b69c60d17d346f8a4fa4410f": "/* context.h for Forsaken: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n\n/* Audio envelope mixer object (alEnvmixer). Fields after 0x14 are named only by\n * their offsets so far; the base object at 0x00-0x13 is set up by its constructor. */\ntypedef struct AlEnvmixer {\n    u8 base[0x14];\n    s32 buffer;      /* 0x14: heap block from alHeapDBAlloc */\n    s16 unk18;\n    s16 unk1A;\n    s16 unk1C;\n    s16 unk1E;\n    s16 unk20;\n    s16 unk22;\n    s16 unk24;\n    s16 unk26;\n    s16 unk28;\n    s16 unk2A;\n    s16 unk2C;\n    s16 unk2E;\n    s32 unk30;\n    s32 unk34;\n    s32 unk38;\n    s32 unk3C;\n    s32 unk40;\n    s32 unk44;\n    s32 unk48;\n} AlEnvmixer;\n",
