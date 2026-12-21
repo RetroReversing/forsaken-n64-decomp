@@ -1287,15 +1287,6 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:08eb8647d203c334dd4408ff2ba65b905000a7a8774a7d671a44f21957907512"
  },
  {
-  "function": "func_800CDB70",
-  "text": "Profile probe: this saved C scores 14227 under sn-n64-272-0004 -G0 -mips3 -O1 -mgas -meb -mhard-float (another optimisation level of its compiler), 16072 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797178608.5541918,
-  "score_before": 16072,
-  "score_after": 14227,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:07722d443a1d3ca6eeee79d684917d6d94c49ba35a7cabbad5db1522921fb6dd"
- },
- {
   "function": "func_800C993C",
   "text": "Profile probe: this saved C scores 7932 under sn-n64-272-0004 -G0 -mips3 -O1 -mgas -meb -mhard-float (another optimisation level of its compiler), 9250 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -2639,15 +2630,6 @@
   "score_before": 13995,
   "score_after": 13995,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:180c7385481cd6a1a61c01f7a853357c5bdbfe716c3d7a5fff6dbf04433c906c"
- },
- {
-  "function": "func_800CDB70",
-  "text": "Not matched. Best under the function's own profile (-O2) is 15770 (struct-copy sp18 version, revision 84d19238d6a5362d83db). Under sn-n64-272-0004 -O1 the same struct-copy C scores 13761 and the older plain-C draft 14761 (try_compiler; neighbours use -O1, so -O1 is the likely profile). Recorded -O1 best 12832 is still lower. Remaining diff: the target's first 4-byte copy of D_800B9E08 is followed by `lui $a1,%hi(D_800B9E0C)` (a second data address passed to a call, not present in the drafts); the drafts' loops use s2 as the index where the target uses s4 for the D_800DD950 pointer and s5 for the second loop's base; the target's frame is 0x48 with s0-s7 and ra saved, no fp. Linker also reports refs to .rdata+0x0 and +0x18 that the target lacks: the string literals in the drafts are placed differently than the ROM's, so string-literal order or the `D_800B9E38` format-pointer argument is likely wrong. Next step: check whether the first sprintf/call in the -O1 branch takes D_800B9E0C as its argument (guess_struct or read_data on D_800B9E0C) and restructure the loop with explicit pointer locals for s4/s5 before tuning registers.",
-  "by": "claude-haiku-62",
-  "created_at": 1797189743.850303,
-  "score_before": 15770,
-  "score_after": 15770,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:07722d443a1d3ca6eeee79d684917d6d94c49ba35a7cabbad5db1522921fb6dd"
  },
  {
   "function": "func_800C67BC",
@@ -4027,15 +4009,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:3e1ad48db76aed600677f26a951c9faeb7249bf247bea11b15aed971fdebb177"
  },
  {
-  "function": "func_800CDB70",
-  "text": "(claude-haiku-63) Not matched. Fresh -O1 draft scores 21132; the -O2 draft in the candidate scores 18387 (saved best 17122 stays). Two blockers in the draft: (1) the target's first 4-byte copy of D_800B9E08 is an unaligned lwl/lwr pair into a stack slot at 0x18(sp) followed by swl/swr; my draft uses plain lw/sw; (2) MULT_HI is not a known symbol at link time, so the division-by-60 expression needs a real C form or a rename_symbol to its address. The frame is 0x48 in the target, mine is 0x50. Next step: rewrite the initial copy as an unaligned 4-byte copy so the lwl/lwr/swl/swr shape appears, and replace MULT_HI with plain `/ 60` and `% 60` to see the actual scheduling.\n\n(claude-haiku-63) Why releasing now: not matched, and the remaining blockers need data work outside this function. Saved best (17122, -O2 own profile) stands; the -O1 draft scores 21132 and is not closer. My last probe (21843) was a stripped-down throwaway, not a real attempt; ignore it. Blockers: (1) the target's first 4-byte copy of D_800B9E08 is an unaligned lwl/lwr pair into a stack slot, then swl/swr; the drafts use lw/sw. (2) MULT_HI is not a known symbol at link time; use plain C for the divide or rename it. (3) The target frame is 0x48 and saves s0..s7 plus ra; the drafts use 0x40 or 0x50. (4) The link reports D_800DD950 data differing from ROM (ROM holds pointers at 0x800DD950, not the string literals the drafts assume). Next step: resolve the D_800DD950 table and the MULT_HI symbol first, then the unaligned copy, then the frame.",
-  "by": "claude-haiku-63",
-  "created_at": 1797195382.725614,
-  "score_before": 15770,
-  "score_after": 15770,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:07722d443a1d3ca6eeee79d684917d6d94c49ba35a7cabbad5db1522921fb6dd"
- },
- {
   "function": "func_80002064",
   "text": "Releasing now: this cannot get closer in this session. The target is 479 instructions with a 7-entry jump table at jtbl_80000648 whose ROM entries (0x80002298, 0x800020B8, 0x800020EC, 0x80002144, 0x800021A8, 0x800021FC, plus the first entry) do not match the case order I tried; my switch-only stub scores 36197 and the saved draft scores 20290. Writing the case-0 block (guRandom-driven position picks into D_80040150 with %8 wrapping, the 8-bit mask loop over D_800220A8, and the D_800220C8 counter) is needed before any register tuning. Next step: map each jump-table entry in the ROM to its case block with get_assembly, then rebuild the full body from the saved draft starting from the case-0 path.",
   "by": "claude-haiku-62",
@@ -5113,14 +5086,6 @@
   "score_before": 19072,
   "score_after": 12618,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:986e2f5594c1867a2266ea3783221053598236a8b1e2dcd4b2a00970cd4e1c89"
- },
- {
-  "function": "func_800CDB70",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Tried the -O1 profile (sn-n64-272-0004 -G0 -mips3 -O1) with two plain rewrites: (a) u8 sp18[4] with a direct 4-byte s32 copy scored 19845; (b) a Bytes4 struct copy for sp18 scored 18935. Both are worse than the saved best (17122 under -O2), and both still miss the target's first 4-byte copy of D_800B9E08, which is an unaligned lwl/lwr pair into 0x18(sp) followed by swl/swr. The target's sprintf argument order and loop structure also differ from my rewrites. Next step: first get the copy to emit lwl/lwr (try a packed-style 4-byte struct or a char-by-char copy via try_compiler), then fix the sprintf argument order using get_assembly around the first loop.",
-  "by": "claude-haiku-62",
-  "created_at": 1797199081.24095,
-  "score_before": 15770,
-  "score_after": 15770
  },
  {
   "function": "func_800D0A34",
@@ -6446,14 +6411,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:88dcad3ab14ddb9f11d1628e28c3fb93c0cac7e43ea6696b99d9b8e58a320491"
  },
  {
-  "function": "func_800CDB70",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Tried -O1 (sn-n64-272-0004 -G0 -mips3 -O1 -mgas -meb -mhard-float) with a plain rewrite: u8 sp18[4], sp18 copy as *(s32*)sp18 = *(s32*)D_800B9E08, string literals via temp_s0 + offset. Scored 14937, worse than the recorded -O1 best 12802. Remaining diffs: target copies D_800B9E08 with lwl/lwr + swl/swr into 0x18(sp) (unaligned), target frame is 0x48 (mine 0x50, extra sdc1 $f20 in mine), target inlines string addresses (lui/addiu %lo) and loads u8 with lb. MULT_HI is not a symbol at link time, so the /60 expression needs a real C form. Next step: write the division by 60 and the float-to-int conversion in plain C first (no MULT_HI), then fix the frame size by removing the extra f32 temp so it doesn't need $f20.",
-  "by": "claude-haiku-62",
-  "created_at": 1797211878.989352,
-  "score_before": 15770,
-  "score_after": 15770
- },
- {
   "function": "sortIndexByKeyDesc",
   "text": "Haiku-63 (this claim): still 170 (96.8%) at O2. Tried: while-form inner loop (j=i+1; while j<=n; j++) -> 170, same diff; loads reordered (b=arg0[j] before a=arg0[i]) -> 170, same diff. Remaining diff is the inner-loop tail: target computes arg0+j (addu $a3,$a0,$a2) in the beqz delay slot at the back-edge and loads arg0[j] via a3 at loop top; mine computes it elsewhere, and the target loads arg0[i] (lbu $t0,($t1)) after the lui pair for D_8004010E/D_80040178. Next step: try a pointer q = arg0 + j that is advanced in the for-update (q++ ) only with j reset per outer iteration, or a form where the index j is the pointer-difference of q, to get addu a3,a0,a2 in the delay slot.",
   "by": "claude-haiku-62",
@@ -6461,14 +6418,6 @@
   "score_before": 170,
   "score_after": 170,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:88dcad3ab14ddb9f11d1628e28c3fb93c0cac7e43ea6696b99d9b8e58a320491"
- },
- {
-  "function": "func_800CDB70",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. This session tried a plain rewrite under sn-n64-272-0004 -G0 -mips3 -O1 (sprintf calls, sp18 as s32 copy, loop with i/j, f32 time split): score 18473, worse than the recorded 12802. Target differences: sp18 copy of D_800B9E08 is lwl/lwr + swl/swr (unaligned), the function's frame is 0x48 with s0-s7 saved, and the loop bodies inline the string address computations (lui/addiu of each literal per call) rather than sharing a base. Next step: write the -O1 version around the 0x48 frame and the s4/s5/s6 loop bases first; check the target's second loop (the D_800400D8 path) before changing the string-call order.",
-  "by": "claude-haiku-63",
-  "created_at": 1797212012.879081,
-  "score_before": 15770,
-  "score_after": 15770
  },
  {
   "function": "playSlotEventSfxOnce",
@@ -6495,14 +6444,6 @@
   "score_before": 170,
   "score_after": 170,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:88dcad3ab14ddb9f11d1628e28c3fb93c0cac7e43ea6696b99d9b8e58a320491"
- },
- {
-  "function": "func_800CDB70",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (session 2): tried a clean -O1 rewrite via try_compiler (sn-n64-272-0004 -G0 -mips3 -O1): score 19881, worse than the recorded 12802. Diff: target starts with lui/addiu+lwl/lwr/swl/swr unaligned copy of D_800B9E08 into 0x18(sp) (rows show 'o' at the head), target frame saves s0-s7 at 0x20..0x3c and ra at 0x40 (yours: fp/ra shifted by 4); target loads lbu from ($s1) and address-arith via 'addu $v0,$sp,$s4' is absent in target. Target's D_800220A4 is addressed at lui %hi(D_800220A4) with a bare addiu (not D_800220A3 as my draft gave); D_800DD950+0x10 pattern is wrong. Next step: fix the two loop address forms first (use &D_800220A4 and base-pointer plus index for D_800DD950 with stride 0x24), then fix the sp18 copy as a union/unaligned memcpy-like expression to get lwl/lwr, before touching registers.",
-  "by": "claude-haiku-62",
-  "created_at": 1797212847.011595,
-  "score_before": 15770,
-  "score_after": 15770
  },
  {
   "function": "sortIndexByKeyDesc",
@@ -8118,15 +8059,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:986e2f5594c1867a2266ea3783221053598236a8b1e2dcd4b2a00970cd4e1c89"
  },
  {
-  "function": "func_800CDB70",
-  "text": "Not matched; no progress this session. My rewrite scored 18057 (saved best 16062) and did not link: MULT_HI is not a known symbol, so the divide-by-60 expression needs a plain C form. The `sp18 = *(s32 *)D_800B9E08` copy does not reproduce the target's unaligned lwl/lwr copy and frame (0x48, s0-s7 and ra saved). Next step: start from the saved best (get_candidate base=saved_best), replace MULT_HI with a 64-bit multiply expression, then address the unaligned copy.",
-  "by": "claude-haiku-63",
-  "created_at": 1797271751.05745,
-  "score_before": 15770,
-  "score_after": 15770,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:07722d443a1d3ca6eeee79d684917d6d94c49ba35a7cabbad5db1522921fb6dd"
- },
- {
   "function": "func_800D0018",
   "text": "Not matched. Best under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float is 2635 (was 2880 saved): removed the __base_D_800E56E0 local and wrote D_800E56E0 and (D_800E56E0 + 0x20) inline in the argument expressions. Keep the original `(u32)(r - 3) >= 2U` branch shape. Flipping it to `< 2U` with an else-if chain gave 3460, worse. Under the function's own profile the same source scores 5350 (saved best 5030), so use the 0006 profile for further work. Remaining diffs: (1) case 0 call path: target has `lui $a0,%hi(D_800C44B0)`, `jal func_800CFB54`, nop in the delay slot, with no addiu, while mine puts `addiu $a0,$a0,%lo(D_800C44B0)` there; (2) the D_800E545C reload: target loads it into $a0 once and reuses it for the compares and for `lh $a0,6($a0)`, mine reloads into $v1; (3) a `bnez $v0,0x158` followed by `lui $a1,%hi(D_800E5460)` that I do not yet match.\nNext step: check whether func_800CFB54 takes its argument differently (for example as a constant address or another type) so the lui-only call matches, then retry the case-0 call before changing register allocation.",
   "by": "claude-haiku-62",
@@ -8565,15 +8497,6 @@
   "score_before": 11625,
   "score_after": 5010,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4f532467be3f9b47d162b902279a4ede80500093bb064aa57c3325fc88e994ae"
- },
- {
-  "function": "func_800CDB70",
-  "text": "Not solved. The simplified rewrite (16125, worse than saved best 16062, 149 of 216 target instructions) cut the five func_8001FC60 blocks and the divide-by-60 sequence, so the diff is structural, not register-level. It cannot get closer without a full rebuild of the frame. Link diagnostics also show .rdata string offsets and D_800DDA04 data differing from the ROM. Next step: restore the saved best (get_candidate base=saved_best), keep all five func_8001FC60 calls with their real format strings, and replace the MULT_HI placeholder with a plain C divide-by-60 form. Check the .rdata string order against the ROM before changing code.",
-  "by": "claude-haiku-62",
-  "created_at": 1797272843.643122,
-  "score_before": 15770,
-  "score_after": 15770,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:07722d443a1d3ca6eeee79d684917d6d94c49ba35a7cabbad5db1522921fb6dd"
  },
  {
   "function": "func_800C67BC",
@@ -9096,15 +9019,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:986e2f5594c1867a2266ea3783221053598236a8b1e2dcd4b2a00970cd4e1c89"
  },
  {
-  "function": "func_800CDB70",
-  "text": "claude-haiku-5-5: Partial, releasing: cannot get closer with these edits. Best is 14679 (revision 5bb91d7aba0b442ae27f): the saved draft with `MULT_HI(temp_s2_2, 0x88888889)` replaced by `(s32)(((s64)temp_s2_2 * (s64)(s32)0x88888889) >> 32)`. Tried: byte-wise copy of sp18 from D_800B9E08 instead of M2C_UNALIGNED32 -> 15434 (worse; discarded). The target frame is -0x48 with s0..s7 and ra saved; every candidate is -0x40 with s0..s6, so the missing piece is a local that makes the frame 8 bytes bigger (likely a larger sp18 buffer or a second local), not the copy expression. Also unresolved: the .rdata string literal relocations (.rdata+0x0 and +0x18 have no ROM address), which need resolve_addresses before register-level work. Next step: test sp18 as u8 sp18[8] so the frame grows to 0x48, then resolve string addresses.",
-  "by": "claude-haiku-63",
-  "created_at": 1797273825.053116,
-  "score_before": 15770,
-  "score_after": 14679,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:07722d443a1d3ca6eeee79d684917d6d94c49ba35a7cabbad5db1522921fb6dd"
- },
- {
   "function": "func_800CB70C",
   "text": "Not matched; saved best 7150 is still the best (not reverified). This session I did not work the function: my one compile used a stripped-down stub (score 27336), which is not a real candidate and should be ignored. Two earlier agents reported their rewrites at 9475 to 9945. Next step: start from saved_best (get_candidate base=\"saved_best\"), remove the __typeof__/callArg blocks and the uninitialised var_v0_5 path, and fix the D_800DD108 struct field types (m0..m10 as char*) before touching the s2/s3/s4 spill order.",
   "by": "claude-haiku-62",
@@ -9120,15 +9034,6 @@
   "created_at": 1797273834.000078,
   "score_before": 5030,
   "score_after": 5030
- },
- {
-  "function": "func_800CDB70",
-  "text": "Not matched. Best 13543 at revision 26672935a375b666ccb3: the saved draft with `sp18 = M2C_UNALIGNED32(D_800B9E08);` replaced by `memcpy(&sp18, D_800B9E08, 4);`. That fixed the link error. Remaining diffs: target frame is -0x48 with ra and s0..s7 saved; mine is -0x40. Also the string-literal rdata refs do not link to the ROM's addresses (\"your code refers to .rdata+0x0/0x18 where the ROM's code has no address\"), so the string pool is not matching yet. Earlier, the plain `*(s32*)D_800B9E08` copy was worse. Next step: fix the frame size (-0x48) first, e.g. by adding locals so the spill set matches, then handle the string literal pool, then registers last.",
-  "by": "claude-haiku-62",
-  "created_at": 1797273865.987761,
-  "score_before": 14679,
-  "score_after": 13543,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:07722d443a1d3ca6eeee79d684917d6d94c49ba35a7cabbad5db1522921fb6dd"
  },
  {
   "function": "func_800D0A34",
@@ -9280,15 +9185,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:e52d5c038dc2197b7b43774c459f43d27b5d557de612bd635678721eeea16a19"
  },
  {
-  "function": "func_800CDB70",
-  "text": "Not matched. Under the function's own profile the revision 7b7e7bc8575ba123733d scores 11863 (up from 13543). Verified facts from target disassembly and ROM:\n1) func_800CDAA4 and func_800CD9CC take ONE arg (&sp18). The 4-byte copy from D_800B9E08 is memcpy-matched (lwl/lwr).\n2) Format strings are ROM pool addresses, not literals (literal .rdata does not link): D_800B9E0C, D_800B9E24, D_800B9E38, D_800B9E54, D_800B9E70 (branch 1); D_800B9E94, D_800B9EAC, D_800B9EC4, D_800B9EDC, D_800B9EF8 (branch 2). Declared extern char[].\n3) Branch 1 reads the table as *(s8 *)(idx + D_800220A4) (lb).\n4) Use (u8 *)&sp18 + index (plain &sp18 + n scales by 4).\n5) Tail is p=(u16 *)D_800DDA04; p[7] = p[7] - 3 + (D_8004010E + D_80040178); the ROM symbol D_800DDA12 is D_800DDA04+0xE.\n6) Branch 2: temp_fv1 = *(f32 *)(...) (no cvt). The target multiplies by a global f32 at D_800B9F14 (lui $at / lwc1), not the 0.016666668f literal; I have not verified the literal-vs-global choice under this profile.\nRemaining: target frame is 0x48 with ra and s0..s7 saved; mine 0x40 with s0..s6. Target loop counter lives in s4 (move s4,zero), D_800220A4 pointer in s3, D_800DD950 in s5, D_800400D8 in s7; these loop-invariant bases are hoisted into callee-saved regs. try_local_repairs on this revision gave no improvement (variants: u32 sp18 equal; goto-loop worse; temp_s2 reuse 11873; branch flip 16448).\nNext step: add loop-invariant base locals (e.g. `u8 *tbl = D_800220A4; f32 *fbase = (f32*)D_800400D8; u8 *dd = D_800DD950`) so four bases stay live and the frame grows to 0x48; then retry the loop counter order. Compile with compile_and_diff under the function's profile.",
-  "by": "claude-haiku-63",
-  "created_at": 1797275031.040217,
-  "score_before": 13543,
-  "score_after": 11863,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:07722d443a1d3ca6eeee79d684917d6d94c49ba35a7cabbad5db1522921fb6dd"
- },
- {
   "function": "func_800C94A0",
   "text": "claude-haiku-62: not matched. Own-profile best still 9803. Under sn-n64-272-0006 the earlier C scores 6840 (not exact). Tried: Rec struct with b8..bB moved to offsets 8..0xB (pad after flags). Score unchanged at 9803; the diff still shows the candidate using s0-relative loads at -4..-1 where the target uses 8..0xB, so the compiler picks a different loop-pointer base (s1+0x20 folding plus an extra s2=s1+0x14 pointer for dx). Next step: rewrite the loop with one record pointer only (derive the s32 base from var_s0 as (s32)var_s0 - 0x14 where needed), so the compiler has a single induction variable like the target's `addiu $s0,$s1,0x14`.",
   "by": "claude-haiku-62",
@@ -9315,29 +9211,12 @@
   "score_after": 9803
  },
  {
-  "function": "func_800CDB70",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62: not matched. Under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float the saved C scores 3223 (own profile 11863), so the profile is the better fit but still not exact. Tried under 0006: (a) hoisting lim=D_8004010E+D_80040178 and the table bases to locals: 7511 (worse; target re-loads D_8004010E/D_80040178 inline per iteration); (b) sp18 as s32[3]: 3233, which gives the target frame size 0x48 with s0..s7 + ra saved; (c) tbl/dd locals only: 3840. Remaining diff: target frame is -0x48 with s7 used and ra at 0x40; target loads D_800DD950 into s5 and D_800220A4 into s3 before the first loop, and the first branch is on D_80022094 with the D_800DD950 base hoisted before the check. Next step: keep the 3233 (sp18[3]) variant, make the two base pointers (D_800DD950 as s5, D_800220A4 as s3) computed before the `if (D_80022094 == 4)` test, and retry the loop counter order (target uses s4 as the loop index, s2 = s4+1).",
-  "by": "claude-haiku-62",
-  "created_at": 1797275208.6893928,
-  "score_before": 13543,
-  "score_after": 13543
- },
- {
   "function": "func_800C70E8",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62: not attempted in depth; released without a compile. The saved C is an m2c/repair scaffold (goto blocks, do{}while(0), __repair_field wrappers) and scores 15180 under its own profile, 10730 under sn-n64-272-0006. Per the previous notes the first mismatch is the prologue (target hoists D_800E5450/5452/5454/545C loads into s3-based registers). Next step: write a clean rewrite from the assembly (plain struct field accesses for the 0x34-stride records at arg0+6 and the 0x24/0x48 slot array at D_800E53A0), without the repair wrappers, and compare under sn-n64-272-0006 first.",
   "by": "claude-haiku-62",
   "created_at": 1797275245.65171,
   "score_before": 11270,
   "score_after": 11270
- },
- {
-  "function": "func_800CDB70",
-  "text": "Release requested: the base-locals step (the handoff's suggestion) was compiled and is worse (12595 vs saved best 11863). Further compiles of the same family do not get closer. Next step for the next agent: start from saved best and restructure only the loop-limit computation (load D_8004010E and D_80040178 inside the loop condition, as the target does), then retry base locals.",
-  "by": "claude-haiku-63",
-  "created_at": 1797275992.853692,
-  "score_before": 11863,
-  "score_after": 11863,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:07722d443a1d3ca6eeee79d684917d6d94c49ba35a7cabbad5db1522921fb6dd"
  },
  {
   "function": "func_800C70E8",
@@ -10197,14 +10076,6 @@
   "score_before": 9175,
   "score_after": 9175,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:986e2f5594c1867a2266ea3783221053598236a8b1e2dcd4b2a00970cd4e1c89"
- },
- {
-  "function": "func_800CDB70",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (session 2): not matched. Checked under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float only, via try_compiler; the function's own profile was not recompiled. Two tries: (a) the notes' C scores 3223 (-0x40 frame, no $ra/$s7 save); (b) hoisting `u8 *tbl = D_800220A4` scores 3648 (worse). The target frame is addiu $sp,-0x48 with sw $ra at 0x40 and sw $s7 at 0x3c, so it keeps one more callee-saved register live. The target loads D_800DD950 into $s5 and D_800220A4 into $s3 before the loop, and it loads D_80022094 separately. Next step: make the D_800DD950 base a separate pointer local (computed before the if) so it is live across the calls, then check for the -0x48 frame before touching the loop counter.",
-  "by": "claude-haiku-62",
-  "created_at": 1797292277.091456,
-  "score_before": 11863,
-  "score_after": 11863
  },
  {
   "function": "func_800D0018",
@@ -11091,15 +10962,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:98a99598624cec4dc70cf2e0b09d6163c2b1665d909239db760371da7604e1d8"
  },
  {
-  "function": "func_800CDB70",
-  "text": "claude-haiku-62 (low effort): compiled the saved best once (11863, unchanged). Not matched. Target frame is -0x48 with $ra at 0x40 and $s7 at 0x3c; candidate is -0x40 with $ra at 0x3c. Loop order is also different (target starts the second loop with move $s4,$zero; candidate uses $s3). Stopping on low effort. Next step: add a live-across-call loop-invariant local so $s7 is used (e.g. hoist D_800DD950 as a pointer that is read after the calls), then compare the frame before touching registers.",
-  "by": "claude-haiku-62",
-  "created_at": 1797329501.858214,
-  "score_before": 11863,
-  "score_after": 11863,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:07722d443a1d3ca6eeee79d684917d6d94c49ba35a7cabbad5db1522921fb6dd"
- },
- {
   "function": "func_800D0018",
   "text": "claude-haiku-62 (session 3): not matched. Compiled the clean brief C under the function's own profile: 5470 (best saved 5030, so no improvement). Under sn-n64-272-0006 the same C scores 2615, so the profile matters. The diff is about 113 to 150 rows, not just register allocation. The target's first block computes D_8017632C + lh 6(D_800E545C) and then subtracts 3, and the compiler here emits the add in a different order. The case-0 call to func_800CFB54 has lui $a0,%hi(D_800C44B0) followed by a nop in the delay slot, with no addiu; the C puts the addiu in the delay slot. Cases 1 and 2 also load D_8017632C and D_80176328 in a different order. Next step: determine the argument of func_800CFB54 at the case-0 call (maybe it takes no argument, with the lui a dead value), then fix the first-block sum order before touching registers.",
   "by": "claude-haiku-62",
@@ -11247,15 +11109,6 @@
   "score_before": 6950,
   "score_after": 6280,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:98a99598624cec4dc70cf2e0b09d6163c2b1665d909239db760371da7604e1d8"
- },
- {
-  "function": "func_800CDB70",
-  "text": "claude-haiku-62 (low effort): tried the sn-n64-272-0006 profile on the saved source (score 3223, not a match; target frame -0x48 with $ra at 0x40 and $s7 at 0x3c, ours -0x40). Also tried hoisting D_800220A4, D_800400D8 and D_800DD950 into locals (revision 460b513c454bd3eab6c8): score 12845, worse than saved best 11863. Stopping on low effort. Next step: start from the saved best (get_candidate base=saved_best) and add a loop-invariant pointer local that stays live across the func_8001FC60 calls so the frame grows to 0x48 and $s7 is used; then retry the loop counter order.",
-  "by": "claude-haiku-62",
-  "created_at": 1797330555.757972,
-  "score_before": 11863,
-  "score_after": 11863,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:07722d443a1d3ca6eeee79d684917d6d94c49ba35a7cabbad5db1522921fb6dd"
  },
  {
   "function": "func_800D0018",
@@ -13219,14 +13072,6 @@
   "score_after": 17618
  },
  {
-  "function": "func_800CDB70",
-  "text": "Profile probe: 8 of its 12 nearest matched neighbours were built with it, and this saved C scores 3223 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float against 11863 under its own settings, so func_800CDB70 now builds with it (this function only; score 3223). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797645779.395184,
-  "score_before": 11863,
-  "score_after": 3223
- },
- {
   "function": "func_800C94A0",
   "text": "Profile probe: this saved C scores 6830 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 9803 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -14407,14 +14252,6 @@
   "score_before": 8010,
   "score_after": 8010,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:986e2f5594c1867a2266ea3783221053598236a8b1e2dcd4b2a00970cd4e1c89"
- },
- {
-  "function": "func_800CDB70",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released without compiling. Session stopped for capacity after func_800C67BC. Nothing new found; the prior notes (try_compiler under sn-n64-272-0006 gave 3223 for the saved C) are the start. Next step: compile the saved C under sn-n64-272-0006 with the M2C_FIELD macros replaced by plain casts, then fix the frame size first.",
-  "by": "claude-haiku-62",
-  "created_at": 1797810334.860964,
-  "score_before": 655,
-  "score_after": 655
  },
  {
   "function": null,
@@ -17390,5 +17227,168 @@
   "created_at": 1797807396.882996,
   "score_before": 1800,
   "score_after": 1800
+ },
+ {
+  "function": "func_800CDB70",
+  "text": "Profile probe: this saved C scores 14227 under sn-n64-272-0004 -G0 -mips3 -O1 -mgas -meb -mhard-float (another optimisation level of its compiler), 16072 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797178608.5541918,
+  "score_before": 16072,
+  "score_after": 14227,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:07722d443a1d3ca6eeee79d684917d6d94c49ba35a7cabbad5db1522921fb6dd"
+ },
+ {
+  "function": "func_800CDB70",
+  "text": "Not matched. Best under the function's own profile (-O2) is 15770 (struct-copy sp18 version, revision 84d19238d6a5362d83db). Under sn-n64-272-0004 -O1 the same struct-copy C scores 13761 and the older plain-C draft 14761 (try_compiler; neighbours use -O1, so -O1 is the likely profile). Recorded -O1 best 12832 is still lower. Remaining diff: the target's first 4-byte copy of D_800B9E08 is followed by `lui $a1,%hi(D_800B9E0C)` (a second data address passed to a call, not present in the drafts); the drafts' loops use s2 as the index where the target uses s4 for the D_800DD950 pointer and s5 for the second loop's base; the target's frame is 0x48 with s0-s7 and ra saved, no fp. Linker also reports refs to .rdata+0x0 and +0x18 that the target lacks: the string literals in the drafts are placed differently than the ROM's, so string-literal order or the `D_800B9E38` format-pointer argument is likely wrong. Next step: check whether the first sprintf/call in the -O1 branch takes D_800B9E0C as its argument (guess_struct or read_data on D_800B9E0C) and restructure the loop with explicit pointer locals for s4/s5 before tuning registers.",
+  "by": "claude-haiku-62",
+  "created_at": 1797189743.850303,
+  "score_before": 15770,
+  "score_after": 15770,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:07722d443a1d3ca6eeee79d684917d6d94c49ba35a7cabbad5db1522921fb6dd"
+ },
+ {
+  "function": "func_800CDB70",
+  "text": "(claude-haiku-63) Not matched. Fresh -O1 draft scores 21132; the -O2 draft in the candidate scores 18387 (saved best 17122 stays). Two blockers in the draft: (1) the target's first 4-byte copy of D_800B9E08 is an unaligned lwl/lwr pair into a stack slot at 0x18(sp) followed by swl/swr; my draft uses plain lw/sw; (2) MULT_HI is not a known symbol at link time, so the division-by-60 expression needs a real C form or a rename_symbol to its address. The frame is 0x48 in the target, mine is 0x50. Next step: rewrite the initial copy as an unaligned 4-byte copy so the lwl/lwr/swl/swr shape appears, and replace MULT_HI with plain `/ 60` and `% 60` to see the actual scheduling.\n\n(claude-haiku-63) Why releasing now: not matched, and the remaining blockers need data work outside this function. Saved best (17122, -O2 own profile) stands; the -O1 draft scores 21132 and is not closer. My last probe (21843) was a stripped-down throwaway, not a real attempt; ignore it. Blockers: (1) the target's first 4-byte copy of D_800B9E08 is an unaligned lwl/lwr pair into a stack slot, then swl/swr; the drafts use lw/sw. (2) MULT_HI is not a known symbol at link time; use plain C for the divide or rename it. (3) The target frame is 0x48 and saves s0..s7 plus ra; the drafts use 0x40 or 0x50. (4) The link reports D_800DD950 data differing from ROM (ROM holds pointers at 0x800DD950, not the string literals the drafts assume). Next step: resolve the D_800DD950 table and the MULT_HI symbol first, then the unaligned copy, then the frame.",
+  "by": "claude-haiku-63",
+  "created_at": 1797195382.725614,
+  "score_before": 15770,
+  "score_after": 15770,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:07722d443a1d3ca6eeee79d684917d6d94c49ba35a7cabbad5db1522921fb6dd"
+ },
+ {
+  "function": "func_800CDB70",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Tried the -O1 profile (sn-n64-272-0004 -G0 -mips3 -O1) with two plain rewrites: (a) u8 sp18[4] with a direct 4-byte s32 copy scored 19845; (b) a Bytes4 struct copy for sp18 scored 18935. Both are worse than the saved best (17122 under -O2), and both still miss the target's first 4-byte copy of D_800B9E08, which is an unaligned lwl/lwr pair into 0x18(sp) followed by swl/swr. The target's sprintf argument order and loop structure also differ from my rewrites. Next step: first get the copy to emit lwl/lwr (try a packed-style 4-byte struct or a char-by-char copy via try_compiler), then fix the sprintf argument order using get_assembly around the first loop.",
+  "by": "claude-haiku-62",
+  "created_at": 1797199081.24095,
+  "score_before": 15770,
+  "score_after": 15770
+ },
+ {
+  "function": "func_800CDB70",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Tried -O1 (sn-n64-272-0004 -G0 -mips3 -O1 -mgas -meb -mhard-float) with a plain rewrite: u8 sp18[4], sp18 copy as *(s32*)sp18 = *(s32*)D_800B9E08, string literals via temp_s0 + offset. Scored 14937, worse than the recorded -O1 best 12802. Remaining diffs: target copies D_800B9E08 with lwl/lwr + swl/swr into 0x18(sp) (unaligned), target frame is 0x48 (mine 0x50, extra sdc1 $f20 in mine), target inlines string addresses (lui/addiu %lo) and loads u8 with lb. MULT_HI is not a symbol at link time, so the /60 expression needs a real C form. Next step: write the division by 60 and the float-to-int conversion in plain C first (no MULT_HI), then fix the frame size by removing the extra f32 temp so it doesn't need $f20.",
+  "by": "claude-haiku-62",
+  "created_at": 1797211878.989352,
+  "score_before": 15770,
+  "score_after": 15770
+ },
+ {
+  "function": "func_800CDB70",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. This session tried a plain rewrite under sn-n64-272-0004 -G0 -mips3 -O1 (sprintf calls, sp18 as s32 copy, loop with i/j, f32 time split): score 18473, worse than the recorded 12802. Target differences: sp18 copy of D_800B9E08 is lwl/lwr + swl/swr (unaligned), the function's frame is 0x48 with s0-s7 saved, and the loop bodies inline the string address computations (lui/addiu of each literal per call) rather than sharing a base. Next step: write the -O1 version around the 0x48 frame and the s4/s5/s6 loop bases first; check the target's second loop (the D_800400D8 path) before changing the string-call order.",
+  "by": "claude-haiku-63",
+  "created_at": 1797212012.879081,
+  "score_before": 15770,
+  "score_after": 15770
+ },
+ {
+  "function": "func_800CDB70",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (session 2): tried a clean -O1 rewrite via try_compiler (sn-n64-272-0004 -G0 -mips3 -O1): score 19881, worse than the recorded 12802. Diff: target starts with lui/addiu+lwl/lwr/swl/swr unaligned copy of D_800B9E08 into 0x18(sp) (rows show 'o' at the head), target frame saves s0-s7 at 0x20..0x3c and ra at 0x40 (yours: fp/ra shifted by 4); target loads lbu from ($s1) and address-arith via 'addu $v0,$sp,$s4' is absent in target. Target's D_800220A4 is addressed at lui %hi(D_800220A4) with a bare addiu (not D_800220A3 as my draft gave); D_800DD950+0x10 pattern is wrong. Next step: fix the two loop address forms first (use &D_800220A4 and base-pointer plus index for D_800DD950 with stride 0x24), then fix the sp18 copy as a union/unaligned memcpy-like expression to get lwl/lwr, before touching registers.",
+  "by": "claude-haiku-62",
+  "created_at": 1797212847.011595,
+  "score_before": 15770,
+  "score_after": 15770
+ },
+ {
+  "function": "func_800CDB70",
+  "text": "Not matched; no progress this session. My rewrite scored 18057 (saved best 16062) and did not link: MULT_HI is not a known symbol, so the divide-by-60 expression needs a plain C form. The `sp18 = *(s32 *)D_800B9E08` copy does not reproduce the target's unaligned lwl/lwr copy and frame (0x48, s0-s7 and ra saved). Next step: start from the saved best (get_candidate base=saved_best), replace MULT_HI with a 64-bit multiply expression, then address the unaligned copy.",
+  "by": "claude-haiku-63",
+  "created_at": 1797271751.05745,
+  "score_before": 15770,
+  "score_after": 15770,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:07722d443a1d3ca6eeee79d684917d6d94c49ba35a7cabbad5db1522921fb6dd"
+ },
+ {
+  "function": "func_800CDB70",
+  "text": "Not solved. The simplified rewrite (16125, worse than saved best 16062, 149 of 216 target instructions) cut the five func_8001FC60 blocks and the divide-by-60 sequence, so the diff is structural, not register-level. It cannot get closer without a full rebuild of the frame. Link diagnostics also show .rdata string offsets and D_800DDA04 data differing from the ROM. Next step: restore the saved best (get_candidate base=saved_best), keep all five func_8001FC60 calls with their real format strings, and replace the MULT_HI placeholder with a plain C divide-by-60 form. Check the .rdata string order against the ROM before changing code.",
+  "by": "claude-haiku-62",
+  "created_at": 1797272843.643122,
+  "score_before": 15770,
+  "score_after": 15770,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:07722d443a1d3ca6eeee79d684917d6d94c49ba35a7cabbad5db1522921fb6dd"
+ },
+ {
+  "function": "func_800CDB70",
+  "text": "claude-haiku-5-5: Partial, releasing: cannot get closer with these edits. Best is 14679 (revision 5bb91d7aba0b442ae27f): the saved draft with `MULT_HI(temp_s2_2, 0x88888889)` replaced by `(s32)(((s64)temp_s2_2 * (s64)(s32)0x88888889) >> 32)`. Tried: byte-wise copy of sp18 from D_800B9E08 instead of M2C_UNALIGNED32 -> 15434 (worse; discarded). The target frame is -0x48 with s0..s7 and ra saved; every candidate is -0x40 with s0..s6, so the missing piece is a local that makes the frame 8 bytes bigger (likely a larger sp18 buffer or a second local), not the copy expression. Also unresolved: the .rdata string literal relocations (.rdata+0x0 and +0x18 have no ROM address), which need resolve_addresses before register-level work. Next step: test sp18 as u8 sp18[8] so the frame grows to 0x48, then resolve string addresses.",
+  "by": "claude-haiku-63",
+  "created_at": 1797273825.053116,
+  "score_before": 15770,
+  "score_after": 14679,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:07722d443a1d3ca6eeee79d684917d6d94c49ba35a7cabbad5db1522921fb6dd"
+ },
+ {
+  "function": "func_800CDB70",
+  "text": "Not matched. Best 13543 at revision 26672935a375b666ccb3: the saved draft with `sp18 = M2C_UNALIGNED32(D_800B9E08);` replaced by `memcpy(&sp18, D_800B9E08, 4);`. That fixed the link error. Remaining diffs: target frame is -0x48 with ra and s0..s7 saved; mine is -0x40. Also the string-literal rdata refs do not link to the ROM's addresses (\"your code refers to .rdata+0x0/0x18 where the ROM's code has no address\"), so the string pool is not matching yet. Earlier, the plain `*(s32*)D_800B9E08` copy was worse. Next step: fix the frame size (-0x48) first, e.g. by adding locals so the spill set matches, then handle the string literal pool, then registers last.",
+  "by": "claude-haiku-62",
+  "created_at": 1797273865.987761,
+  "score_before": 14679,
+  "score_after": 13543,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:07722d443a1d3ca6eeee79d684917d6d94c49ba35a7cabbad5db1522921fb6dd"
+ },
+ {
+  "function": "func_800CDB70",
+  "text": "Not matched. Under the function's own profile the revision 7b7e7bc8575ba123733d scores 11863 (up from 13543). Verified facts from target disassembly and ROM:\n1) func_800CDAA4 and func_800CD9CC take ONE arg (&sp18). The 4-byte copy from D_800B9E08 is memcpy-matched (lwl/lwr).\n2) Format strings are ROM pool addresses, not literals (literal .rdata does not link): D_800B9E0C, D_800B9E24, D_800B9E38, D_800B9E54, D_800B9E70 (branch 1); D_800B9E94, D_800B9EAC, D_800B9EC4, D_800B9EDC, D_800B9EF8 (branch 2). Declared extern char[].\n3) Branch 1 reads the table as *(s8 *)(idx + D_800220A4) (lb).\n4) Use (u8 *)&sp18 + index (plain &sp18 + n scales by 4).\n5) Tail is p=(u16 *)D_800DDA04; p[7] = p[7] - 3 + (D_8004010E + D_80040178); the ROM symbol D_800DDA12 is D_800DDA04+0xE.\n6) Branch 2: temp_fv1 = *(f32 *)(...) (no cvt). The target multiplies by a global f32 at D_800B9F14 (lui $at / lwc1), not the 0.016666668f literal; I have not verified the literal-vs-global choice under this profile.\nRemaining: target frame is 0x48 with ra and s0..s7 saved; mine 0x40 with s0..s6. Target loop counter lives in s4 (move s4,zero), D_800220A4 pointer in s3, D_800DD950 in s5, D_800400D8 in s7; these loop-invariant bases are hoisted into callee-saved regs. try_local_repairs on this revision gave no improvement (variants: u32 sp18 equal; goto-loop worse; temp_s2 reuse 11873; branch flip 16448).\nNext step: add loop-invariant base locals (e.g. `u8 *tbl = D_800220A4; f32 *fbase = (f32*)D_800400D8; u8 *dd = D_800DD950`) so four bases stay live and the frame grows to 0x48; then retry the loop counter order. Compile with compile_and_diff under the function's profile.",
+  "by": "claude-haiku-63",
+  "created_at": 1797275031.040217,
+  "score_before": 13543,
+  "score_after": 11863,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:07722d443a1d3ca6eeee79d684917d6d94c49ba35a7cabbad5db1522921fb6dd"
+ },
+ {
+  "function": "func_800CDB70",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62: not matched. Under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float the saved C scores 3223 (own profile 11863), so the profile is the better fit but still not exact. Tried under 0006: (a) hoisting lim=D_8004010E+D_80040178 and the table bases to locals: 7511 (worse; target re-loads D_8004010E/D_80040178 inline per iteration); (b) sp18 as s32[3]: 3233, which gives the target frame size 0x48 with s0..s7 + ra saved; (c) tbl/dd locals only: 3840. Remaining diff: target frame is -0x48 with s7 used and ra at 0x40; target loads D_800DD950 into s5 and D_800220A4 into s3 before the first loop, and the first branch is on D_80022094 with the D_800DD950 base hoisted before the check. Next step: keep the 3233 (sp18[3]) variant, make the two base pointers (D_800DD950 as s5, D_800220A4 as s3) computed before the `if (D_80022094 == 4)` test, and retry the loop counter order (target uses s4 as the loop index, s2 = s4+1).",
+  "by": "claude-haiku-62",
+  "created_at": 1797275208.6893928,
+  "score_before": 13543,
+  "score_after": 13543
+ },
+ {
+  "function": "func_800CDB70",
+  "text": "Release requested: the base-locals step (the handoff's suggestion) was compiled and is worse (12595 vs saved best 11863). Further compiles of the same family do not get closer. Next step for the next agent: start from saved best and restructure only the loop-limit computation (load D_8004010E and D_80040178 inside the loop condition, as the target does), then retry base locals.",
+  "by": "claude-haiku-63",
+  "created_at": 1797275992.853692,
+  "score_before": 11863,
+  "score_after": 11863,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:07722d443a1d3ca6eeee79d684917d6d94c49ba35a7cabbad5db1522921fb6dd"
+ },
+ {
+  "function": "func_800CDB70",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (session 2): not matched. Checked under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float only, via try_compiler; the function's own profile was not recompiled. Two tries: (a) the notes' C scores 3223 (-0x40 frame, no $ra/$s7 save); (b) hoisting `u8 *tbl = D_800220A4` scores 3648 (worse). The target frame is addiu $sp,-0x48 with sw $ra at 0x40 and sw $s7 at 0x3c, so it keeps one more callee-saved register live. The target loads D_800DD950 into $s5 and D_800220A4 into $s3 before the loop, and it loads D_80022094 separately. Next step: make the D_800DD950 base a separate pointer local (computed before the if) so it is live across the calls, then check for the -0x48 frame before touching the loop counter.",
+  "by": "claude-haiku-62",
+  "created_at": 1797292277.091456,
+  "score_before": 11863,
+  "score_after": 11863
+ },
+ {
+  "function": "func_800CDB70",
+  "text": "claude-haiku-62 (low effort): compiled the saved best once (11863, unchanged). Not matched. Target frame is -0x48 with $ra at 0x40 and $s7 at 0x3c; candidate is -0x40 with $ra at 0x3c. Loop order is also different (target starts the second loop with move $s4,$zero; candidate uses $s3). Stopping on low effort. Next step: add a live-across-call loop-invariant local so $s7 is used (e.g. hoist D_800DD950 as a pointer that is read after the calls), then compare the frame before touching registers.",
+  "by": "claude-haiku-62",
+  "created_at": 1797329501.858214,
+  "score_before": 11863,
+  "score_after": 11863,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:07722d443a1d3ca6eeee79d684917d6d94c49ba35a7cabbad5db1522921fb6dd"
+ },
+ {
+  "function": "func_800CDB70",
+  "text": "claude-haiku-62 (low effort): tried the sn-n64-272-0006 profile on the saved source (score 3223, not a match; target frame -0x48 with $ra at 0x40 and $s7 at 0x3c, ours -0x40). Also tried hoisting D_800220A4, D_800400D8 and D_800DD950 into locals (revision 460b513c454bd3eab6c8): score 12845, worse than saved best 11863. Stopping on low effort. Next step: start from the saved best (get_candidate base=saved_best) and add a loop-invariant pointer local that stays live across the func_8001FC60 calls so the frame grows to 0x48 and $s7 is used; then retry the loop counter order.",
+  "by": "claude-haiku-62",
+  "created_at": 1797330555.757972,
+  "score_before": 11863,
+  "score_after": 11863,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:07722d443a1d3ca6eeee79d684917d6d94c49ba35a7cabbad5db1522921fb6dd"
+ },
+ {
+  "function": "func_800CDB70",
+  "text": "Profile probe: 8 of its 12 nearest matched neighbours were built with it, and this saved C scores 3223 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float against 11863 under its own settings, so func_800CDB70 now builds with it (this function only; score 3223). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797645779.395184,
+  "score_before": 11863,
+  "score_after": 3223
+ },
+ {
+  "function": "func_800CDB70",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released without compiling. Session stopped for capacity after func_800C67BC. Nothing new found; the prior notes (try_compiler under sn-n64-272-0006 gave 3223 for the saved C) are the start. Next step: compile the saved C under sn-n64-272-0006 with the M2C_FIELD macros replaced by plain casts, then fix the frame size first.",
+  "by": "claude-haiku-62",
+  "created_at": 1797810334.860964,
+  "score_before": 655,
+  "score_after": 655
  }
 ]
