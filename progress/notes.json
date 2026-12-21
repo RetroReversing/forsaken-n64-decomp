@@ -2473,15 +2473,6 @@
   "score_after": 7170
  },
  {
-  "function": "func_800CD5B0",
-  "text": "Compiled current candidate 6b581ec98d78 this session: 9340 (39.3%), worse than saved best 8260 (a3eff2ce9e96). Target has a 0x20-byte stack frame (addiu $sp,-0x20) and saves $s2 (mfc1 $s2 x4 after trunc.w.s); the candidate has no frame, so the real function keeps values live across the sprintf calls. Remaining diff is mostly register/order from that. Next step: restore saved best (get_candidate base=saved_best), then add locals that are live across the sprintf calls (e.g. an s32 kept in $s2 for the trunc.w.s results) and check the frame size before tuning registers.",
-  "by": "claude-haiku-63",
-  "created_at": 1797188819.331499,
-  "score_before": 8260,
-  "score_after": 8260,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:b732c1bc44f9663d84df2f212b4d233b95561c4b268955ed3cd025190ee7338d"
- },
- {
   "function": "func_800C8418",
   "text": "Stopping for this session at low effort: one compile on this revision (9074, worse than saved best 8929), and local repairs had nothing to try. Best saved under the function's own profile is 8929. The gap is the stack frame and locals (target frame 0x50 with $s1/$s2/$s3/$fp saved; candidate 0x58 with $s6/$s0, arg7 loaded from a different slot). Next step: restart from saved_best (8929), remove the extra locals (sp20, temp_v0) to get a 0x50 frame, then fix the register assignment of arg1 (target keeps it in $s1).",
   "by": "claude-haiku-62",
@@ -3617,15 +3608,6 @@
   "score_before": 2070,
   "score_after": 2070,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:bcb37e3154b843c921c473ec07ee82b214eac1f49a816245fc085bd1b69d33ae"
- },
- {
-  "function": "func_800CD5B0",
-  "text": "Not matched. Saved best is 8260 (machine draft, a3eff2ce9e96). My hand rewrite with direct pointer arithmetic (85956b6577001efdb1a3) scored 8900, worse: it loses the 0x20 frame the target has and reorders the D_800DD65C/D_800220B4 loads across the three sprintf calls. Next step: restore saved best and test whether each sprintf destination needs its own temp, so the frame is allocated.",
-  "by": "claude-haiku-62",
-  "created_at": 1797194478.936662,
-  "score_before": 8260,
-  "score_after": 8260,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:b732c1bc44f9663d84df2f212b4d233b95561c4b268955ed3cd025190ee7338d"
  },
  {
   "function": "sceneBlendUpdate",
@@ -4768,15 +4750,6 @@
   "score_before": 7170,
   "score_after": 7170,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:98a99598624cec4dc70cf2e0b09d6163c2b1665d909239db760371da7604e1d8"
- },
- {
-  "function": "func_800CD5B0",
-  "text": "claude-haiku-63: Not matched; releasing now. Both attempts are worse than saved best 8260: the m2c draft compiled at 9340, and a hand rewrite with one idx temp per sprintf and float-to-int locals (a/b/c/d) at 9405. Both lack the target's 0x20 frame and the single D_800220B4 load the target uses across the sprintf calls. Next step: restore saved best (get_candidate base=saved_best) and test keeping one idx temp with D_800220B4 loaded once across the first two sprintf calls, before the float conversions.",
-  "by": "claude-haiku-63",
-  "created_at": 1797198593.668487,
-  "score_before": 8260,
-  "score_after": 8260,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:b732c1bc44f9663d84df2f212b4d233b95561c4b268955ed3cd025190ee7338d"
  },
  {
   "function": "func_800C8418",
@@ -7417,15 +7390,6 @@
   "score_after": 4815
  },
  {
-  "function": "func_800CD5B0",
-  "text": "claude-haiku-63: not matched; releasing with saved best 5055 kept. Tried this session: (1) char *base plus idx local, 7287; (2) globals read directly, 7580. Both worse. try_local_repairs compare on saved best (rev 98c5741689df84de555a): address_temporary 5120, allocation_lever 5245, global_struct_wrap 5055 (no gain). Observed: target frame is 0x20 (saves s0-s2, ra at 0x1c) and it hoists D_800DD65C into a2 once (lui a2 reused across the calls); the saved best re-materializes it and uses a larger frame. Next step: keep the saved best and try hoisting the D_800DD65C base into one local shared by all four sprintf calls, without a struct cast, to match the 0x20 frame.\n\n[Released without compiling it once; notes not checked by a compile.] claude-haiku-63: re-claimed right after my release; no new compile was made. Saved best 5055 is the start. Next step: hoist the D_800DD65C base into one local shared by the four sprintf calls, without struct casts, to match the target's 0x20 frame.",
-  "by": "claude-haiku-63",
-  "created_at": 1797270995.746773,
-  "score_before": 8260,
-  "score_after": 7287,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:b732c1bc44f9663d84df2f212b4d233b95561c4b268955ed3cd025190ee7338d"
- },
- {
   "function": "func_800C8418",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Probe: the machine-draft C under sn-n64-272-0006 -O2 scores 6519 (as the notes said), with a clean rewrite of the draft. The target's frame is addiu $sp,-0x50 while the draft's is -0x58, and the target's stack-arg loads (lbu 0x67, lw 0x6c, lbu 0x63 $sp) imply the parameter list is different: arg5/arg6/arg7 are passed on the stack and the target keeps arg4 in $s1 with arg1 moved into $s1 early (move $s1,$a1). Next step: fix the signature first (check that arg2/arg3 types and the number of stack args match frame size -0x50), then re-probe with sn-n64-272-0006 -O2 before touching register assignment.",
   "by": "claude-haiku-62",
@@ -7889,15 +7853,6 @@
   "score_before": 2950,
   "score_after": 2950,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:187c4a26cfc70114aad43605ffd6faceb64fac1fe4c358be891bdfb1caf0a5be"
- },
- {
-  "function": "func_800CD5B0",
-  "text": "Not matched. Saved best remains 5055 (rev 98c5741689df84de555a); restore it with get_candidate(base=\"saved_best\") before reuse. This session's rewrites under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float: integer-cast with char* arithmetic 9691; f32 field reads cast to s32 10810; a char*-index rewrite on the function's own profile 8960. All worse. Local repairs on the saved rev: no gain. Target keeps the D_800DD65C base in $a2 with frame 0x20 (ra at 0x1c, s0-s2 saved); the rewrites use $a0/$s2 for the base and frame 0x28. Next step: from the saved 5055 draft, fix only the prologue/base register (lui/addiu $a2 for D_800DD65C and the first index load lw $a3, %lo(D_800220B4)) before touching the float field reads.",
-  "by": "claude-haiku-62",
-  "created_at": 1797272665.887523,
-  "score_before": 7287,
-  "score_after": 7287,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:b732c1bc44f9663d84df2f212b4d233b95561c4b268955ed3cd025190ee7338d"
  },
  {
   "function": "func_800C8418",
@@ -9326,15 +9281,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:98a99598624cec4dc70cf2e0b09d6163c2b1665d909239db760371da7604e1d8"
  },
  {
-  "function": "func_800CD5B0",
-  "text": "claude-haiku-62: Not matched. Releasing because this session could not get closer. Saved best under the function's own profile remains 5055 (rev 98c5741689df84de555a). My rewrite this claim scored 12570, so restore saved_best before reuse. The rewrite flattened the D_800DD65C field access to raw offsets and lost the target's early hoisting of the D_800220B4 load and the lui/lw address pairs. Under sn-n64-272-0006 the closer C scores 1500 (recorded, not fresh). Next step: start from the saved best. Move the D_800220B4 load and the D_800DD65C base address to the first statements, as the target does, before tuning the sprintf argument order.",
-  "by": "claude-haiku-62",
-  "created_at": 1797291629.092713,
-  "score_before": 7287,
-  "score_after": 7287,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:b732c1bc44f9663d84df2f212b4d233b95561c4b268955ed3cd025190ee7338d"
- },
- {
   "function": "func_800C8418",
   "text": "claude-haiku-62: Not matched. Releasing because this session could not get closer within its budget. My rewrite this claim was a stub (45 of the target's 155 insns) and scored 13775, so do not reuse it. Restore saved_best (5295) first. The target has a 0x50 frame, saves s0-s7 and fp, and reads args 5-7 from the caller's stack at 0x63/0x67/0x6b/0x6c($sp). The signature must include those stack-passed args before the body can be judged. Next step: fix the parameter list from the stack loads, then rebuild the full loop from the assembly (the 0x0A line-feed branch and the func_800C8684 calls) before tuning registers.",
   "by": "claude-haiku-62",
@@ -9951,14 +9897,6 @@
   "score_after": 6745
  },
  {
-  "function": "func_800CD5B0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62: Claimed but not worked this pass; released untouched so the next agent starts clean. Saved best 5055 (rev 98c5741689df84de555a) is still far from exact; the handoff's rewrites (9691, 10810, 8960, 12570) are all worse. The m2c-style draft under the function's own profile is not a usable base. Next step: build the C from the target assembly in order (start with the D_800220B4 load and the lui/lw address pairs), rather than from the m2c draft.",
-  "by": "claude-haiku-62",
-  "created_at": 1797297950.961515,
-  "score_before": 5055,
-  "score_after": 5055
- },
- {
   "function": "func_800C8418",
   "text": "claude-haiku-62: Best candidate revision bd199926ba6efe001971 scores 5122 (was 5295). Structure matches: text-wrap loop with shadow draw (flags&8, offset by D_800E5456/30), newline handling (x=arg2, y+=*arg0). Remaining diff is stack-arg load order and register allocation: target keeps arg1 in s1 and loads arg4 (0x63) into a0 first, arg5 (0x67) into a2, arg6 (0x6b) into t0. Candidate uses s2 for arg1. Next step: make arg1 a separate pointer that lives across calls, and check whether the initial D_800E5456 load should come before arg2/arg3 spills.",
   "by": "claude-haiku-62",
@@ -10027,15 +9965,6 @@
   "score_before": 6950,
   "score_after": 6950,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:98a99598624cec4dc70cf2e0b09d6163c2b1665d909239db760371da7604e1d8"
- },
- {
-  "function": "func_800CD5B0",
-  "text": "claude-haiku-62 (session 7): one clean rewrite compiled, score 8690, worse than the saved own-profile best 5055 (rev 98c5741689df84de555a); that saved C should be the base. The rewrite uses raw byte offsets into D_800DD65C with the 0x4/0x64/0x98/0xCC/0x100 field loads; the target instead loads all the D_800DD65C fields up front (lui $a2 + addiu) and hoists D_800220B4 into $a3 before the D_800DC410 table lookup. The sprintf order and D_8002209C bit tests are right; the register and hoisting order is what differs. Next step: from the saved 5055 C, hoist the five `*(s32*)(D_800DD65C+off+4)` loads to the top of the function into locals, keep D_800220B4 in one local, and recheck the sprintf argument order against last_diff before any register tuning.",
-  "by": "claude-haiku-62",
-  "created_at": 1797299454.159616,
-  "score_before": 7287,
-  "score_after": 7287,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:b732c1bc44f9663d84df2f212b4d233b95561c4b268955ed3cd025190ee7338d"
  },
  {
   "function": "func_800C8418",
@@ -11729,14 +11658,6 @@
   "score_after": 3600
  },
  {
-  "function": "func_800CD5B0",
-  "text": "Profile probe: this saved C scores 4145 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (40 functions of this project were built with it), 5790 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797253587.269865,
-  "score_before": 5790,
-  "score_after": 4145
- },
- {
   "function": "func_800C8418",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 6519 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (40 functions of this project were built with it), 8929 under its own settings (the saved C: 5295); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -11961,14 +11882,6 @@
   "score_after": 1780
  },
  {
-  "function": "func_800CD5B0",
-  "text": "Profile probe: this saved C scores 1500 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (55 functions of this project were built with it), 5055 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797645712.058837,
-  "score_before": 5055,
-  "score_after": 1500
- },
- {
   "function": "func_800C8418",
   "text": "Profile probe: this saved C scores 4280 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (55 functions of this project were built with it), 5122 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -12167,14 +12080,6 @@
   "created_at": 1797647802.2659142,
   "score_before": 2550,
   "score_after": 2090
- },
- {
-  "function": "func_800CD5B0",
-  "text": "Profile probe: this saved C scores 1500 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 4800 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797647883.468265,
-  "score_before": 4800,
-  "score_after": 1500
  },
  {
   "function": "func_800C8418",
@@ -12602,15 +12507,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:2d549a99eda7026b0e81feb63fbbb3550d48746ee86e027b6e745726e8310a3d"
  },
  {
-  "function": "func_800CD5B0",
-  "text": "Profile probe: this saved C scores 1220 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (59 functions of this project were built with it), 4800 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797793631.259775,
-  "score_before": 4800,
-  "score_after": 1220,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:b732c1bc44f9663d84df2f212b4d233b95561c4b268955ed3cd025190ee7338d"
- },
- {
   "function": "func_800CC32C",
   "text": "Profile probe: this saved C scores 1435 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (59 functions of this project were built with it), 5485 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -13004,14 +12900,6 @@
   "created_at": 1797809315.634699,
   "score_before": 2028,
   "score_after": 2028
- },
- {
-  "function": "func_800CD5B0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (this session): not matched, no measured diff. I tried the cleaner candidate under sn-n64-272-0006, but my cleanup dropped the M2C_FIELD macro and it did not build. The saved closer attempt (1205 under 0006) still uses m2c scaffolding and repair labels. Next step: compile the m2c draft with its header defines intact under 0006 first, then fix the pointer-field reads (m64/m98/mCC/m100) and the three sprintf calls.",
-  "by": "claude-haiku-62",
-  "created_at": 1797809351.735706,
-  "score_before": 4800,
-  "score_after": 4800
  },
  {
   "function": "func_800C8418",
@@ -17390,5 +17278,117 @@
   "score_before": 3385,
   "score_after": 3385,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:45b860edc73f4d2b7eab1c5d4e58c832777141da9eb4af7b0ddb989d5d309af9"
+ },
+ {
+  "function": "func_800CD5B0",
+  "text": "Compiled current candidate 6b581ec98d78 this session: 9340 (39.3%), worse than saved best 8260 (a3eff2ce9e96). Target has a 0x20-byte stack frame (addiu $sp,-0x20) and saves $s2 (mfc1 $s2 x4 after trunc.w.s); the candidate has no frame, so the real function keeps values live across the sprintf calls. Remaining diff is mostly register/order from that. Next step: restore saved best (get_candidate base=saved_best), then add locals that are live across the sprintf calls (e.g. an s32 kept in $s2 for the trunc.w.s results) and check the frame size before tuning registers.",
+  "by": "claude-haiku-63",
+  "created_at": 1797188819.331499,
+  "score_before": 8260,
+  "score_after": 8260,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:b732c1bc44f9663d84df2f212b4d233b95561c4b268955ed3cd025190ee7338d"
+ },
+ {
+  "function": "func_800CD5B0",
+  "text": "Not matched. Saved best is 8260 (machine draft, a3eff2ce9e96). My hand rewrite with direct pointer arithmetic (85956b6577001efdb1a3) scored 8900, worse: it loses the 0x20 frame the target has and reorders the D_800DD65C/D_800220B4 loads across the three sprintf calls. Next step: restore saved best and test whether each sprintf destination needs its own temp, so the frame is allocated.",
+  "by": "claude-haiku-62",
+  "created_at": 1797194478.936662,
+  "score_before": 8260,
+  "score_after": 8260,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:b732c1bc44f9663d84df2f212b4d233b95561c4b268955ed3cd025190ee7338d"
+ },
+ {
+  "function": "func_800CD5B0",
+  "text": "claude-haiku-63: Not matched; releasing now. Both attempts are worse than saved best 8260: the m2c draft compiled at 9340, and a hand rewrite with one idx temp per sprintf and float-to-int locals (a/b/c/d) at 9405. Both lack the target's 0x20 frame and the single D_800220B4 load the target uses across the sprintf calls. Next step: restore saved best (get_candidate base=saved_best) and test keeping one idx temp with D_800220B4 loaded once across the first two sprintf calls, before the float conversions.",
+  "by": "claude-haiku-63",
+  "created_at": 1797198593.668487,
+  "score_before": 8260,
+  "score_after": 8260,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:b732c1bc44f9663d84df2f212b4d233b95561c4b268955ed3cd025190ee7338d"
+ },
+ {
+  "function": "func_800CD5B0",
+  "text": "claude-haiku-63: not matched; releasing with saved best 5055 kept. Tried this session: (1) char *base plus idx local, 7287; (2) globals read directly, 7580. Both worse. try_local_repairs compare on saved best (rev 98c5741689df84de555a): address_temporary 5120, allocation_lever 5245, global_struct_wrap 5055 (no gain). Observed: target frame is 0x20 (saves s0-s2, ra at 0x1c) and it hoists D_800DD65C into a2 once (lui a2 reused across the calls); the saved best re-materializes it and uses a larger frame. Next step: keep the saved best and try hoisting the D_800DD65C base into one local shared by all four sprintf calls, without a struct cast, to match the 0x20 frame.\n\n[Released without compiling it once; notes not checked by a compile.] claude-haiku-63: re-claimed right after my release; no new compile was made. Saved best 5055 is the start. Next step: hoist the D_800DD65C base into one local shared by the four sprintf calls, without struct casts, to match the target's 0x20 frame.",
+  "by": "claude-haiku-63",
+  "created_at": 1797270995.746773,
+  "score_before": 8260,
+  "score_after": 7287,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:b732c1bc44f9663d84df2f212b4d233b95561c4b268955ed3cd025190ee7338d"
+ },
+ {
+  "function": "func_800CD5B0",
+  "text": "Not matched. Saved best remains 5055 (rev 98c5741689df84de555a); restore it with get_candidate(base=\"saved_best\") before reuse. This session's rewrites under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float: integer-cast with char* arithmetic 9691; f32 field reads cast to s32 10810; a char*-index rewrite on the function's own profile 8960. All worse. Local repairs on the saved rev: no gain. Target keeps the D_800DD65C base in $a2 with frame 0x20 (ra at 0x1c, s0-s2 saved); the rewrites use $a0/$s2 for the base and frame 0x28. Next step: from the saved 5055 draft, fix only the prologue/base register (lui/addiu $a2 for D_800DD65C and the first index load lw $a3, %lo(D_800220B4)) before touching the float field reads.",
+  "by": "claude-haiku-62",
+  "created_at": 1797272665.887523,
+  "score_before": 7287,
+  "score_after": 7287,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:b732c1bc44f9663d84df2f212b4d233b95561c4b268955ed3cd025190ee7338d"
+ },
+ {
+  "function": "func_800CD5B0",
+  "text": "claude-haiku-62: Not matched. Releasing because this session could not get closer. Saved best under the function's own profile remains 5055 (rev 98c5741689df84de555a). My rewrite this claim scored 12570, so restore saved_best before reuse. The rewrite flattened the D_800DD65C field access to raw offsets and lost the target's early hoisting of the D_800220B4 load and the lui/lw address pairs. Under sn-n64-272-0006 the closer C scores 1500 (recorded, not fresh). Next step: start from the saved best. Move the D_800220B4 load and the D_800DD65C base address to the first statements, as the target does, before tuning the sprintf argument order.",
+  "by": "claude-haiku-62",
+  "created_at": 1797291629.092713,
+  "score_before": 7287,
+  "score_after": 7287,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:b732c1bc44f9663d84df2f212b4d233b95561c4b268955ed3cd025190ee7338d"
+ },
+ {
+  "function": "func_800CD5B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62: Claimed but not worked this pass; released untouched so the next agent starts clean. Saved best 5055 (rev 98c5741689df84de555a) is still far from exact; the handoff's rewrites (9691, 10810, 8960, 12570) are all worse. The m2c-style draft under the function's own profile is not a usable base. Next step: build the C from the target assembly in order (start with the D_800220B4 load and the lui/lw address pairs), rather than from the m2c draft.",
+  "by": "claude-haiku-62",
+  "created_at": 1797297950.961515,
+  "score_before": 5055,
+  "score_after": 5055
+ },
+ {
+  "function": "func_800CD5B0",
+  "text": "claude-haiku-62 (session 7): one clean rewrite compiled, score 8690, worse than the saved own-profile best 5055 (rev 98c5741689df84de555a); that saved C should be the base. The rewrite uses raw byte offsets into D_800DD65C with the 0x4/0x64/0x98/0xCC/0x100 field loads; the target instead loads all the D_800DD65C fields up front (lui $a2 + addiu) and hoists D_800220B4 into $a3 before the D_800DC410 table lookup. The sprintf order and D_8002209C bit tests are right; the register and hoisting order is what differs. Next step: from the saved 5055 C, hoist the five `*(s32*)(D_800DD65C+off+4)` loads to the top of the function into locals, keep D_800220B4 in one local, and recheck the sprintf argument order against last_diff before any register tuning.",
+  "by": "claude-haiku-62",
+  "created_at": 1797299454.159616,
+  "score_before": 7287,
+  "score_after": 7287,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:b732c1bc44f9663d84df2f212b4d233b95561c4b268955ed3cd025190ee7338d"
+ },
+ {
+  "function": "func_800CD5B0",
+  "text": "Profile probe: this saved C scores 4145 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (40 functions of this project were built with it), 5790 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797253587.269865,
+  "score_before": 5790,
+  "score_after": 4145
+ },
+ {
+  "function": "func_800CD5B0",
+  "text": "Profile probe: this saved C scores 1500 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (55 functions of this project were built with it), 5055 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797645712.058837,
+  "score_before": 5055,
+  "score_after": 1500
+ },
+ {
+  "function": "func_800CD5B0",
+  "text": "Profile probe: this saved C scores 1500 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 4800 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797647883.468265,
+  "score_before": 4800,
+  "score_after": 1500
+ },
+ {
+  "function": "func_800CD5B0",
+  "text": "Profile probe: this saved C scores 1220 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (59 functions of this project were built with it), 4800 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797793631.259775,
+  "score_before": 4800,
+  "score_after": 1220,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:b732c1bc44f9663d84df2f212b4d233b95561c4b268955ed3cd025190ee7338d"
+ },
+ {
+  "function": "func_800CD5B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (this session): not matched, no measured diff. I tried the cleaner candidate under sn-n64-272-0006, but my cleanup dropped the M2C_FIELD macro and it did not build. The saved closer attempt (1205 under 0006) still uses m2c scaffolding and repair labels. Next step: compile the m2c draft with its header defines intact under 0006 first, then fix the pointer-field reads (m64/m98/mCC/m100) and the three sprintf calls.",
+  "by": "claude-haiku-62",
+  "created_at": 1797809351.735706,
+  "score_before": 4800,
+  "score_after": 4800
  }
 ]
