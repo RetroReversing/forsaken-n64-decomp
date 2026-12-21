@@ -2393,15 +2393,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:030daf2c5dcfb8567c6149f58691353c27e1478b4958f582cf285b646b26cbf8"
  },
  {
-  "function": "func_80007494",
-  "text": "Stopping early for session effort budget, not because it is exhausted. Best 6890 (revision e32a61fa3eb5d41dc93c). Structure: switch on D_8007B9A0 (jtbl_80000868, cases 0,5,2,3,4, fallthrough tail) with D_8007B9A0 as a struct {state@0, vol@4 s32, step@8 u16, idx@0xC, req@0x10}. if/else -> switch 11652 -> 8960; struct typing -> 6890. Remaining: case-0 block register/order (target uses $v1 base, mine $s0), tail `lui $s0,%hi(D_80023400)` placement, and jtbl data mismatch that should follow from matching case order. Next step: reorder case 0's req test to load the struct base into $v1 first; then try_local_repairs(pointer_integer_phase_union).",
-  "by": "claude-haiku-62",
-  "created_at": 1797188410.023564,
-  "score_before": 10235,
-  "score_after": 6890,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7b3fd481eeb81b46f22c7e0f3ed6466bca703cfb310a1c3f8d2e83b48aeed78f"
- },
- {
   "function": "func_800C8418",
   "text": "Stopping for this session at low effort: one compile on this revision (9074, worse than saved best 8929), and local repairs had nothing to try. Best saved under the function's own profile is 8929. The gap is the stack frame and locals (target frame 0x50 with $s1/$s2/$s3/$fp saved; candidate 0x58 with $s6/$s0, arg7 loaded from a different slot). Next step: restart from saved_best (8929), remove the extra locals (sp20, temp_v0) to get a 0x50 frame, then fix the register assignment of arg1 (target keeps it in $s1).",
   "by": "claude-haiku-62",
@@ -3538,14 +3529,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:030daf2c5dcfb8567c6149f58691353c27e1478b4958f582cf285b646b26cbf8"
  },
  {
-  "function": "func_80007494",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Saved best is 6890 (revision e32a61fa3eb5d41dc93c). The candidate does not compile: invalid lvalue at the `*(s32 *)NULL = -1` placeholder, which should be removed or replaced by the real abort path. Structure: switch on D_8007B9A0.state with struct {state@0, vol@4, step@8 u16, idx@0xC, req@0x10}, cases 0,5,2,3,4 and a fallthrough tail that sets volume on D_80023400. Next step: reorder the case-0 req test so the struct base loads into $v1 first (the target uses a $v1 base where mine uses $s0), and drop the NULL store.",
-  "by": "claude-haiku-63",
-  "created_at": 1797194883.407995,
-  "score_before": 6890,
-  "score_after": 6890
- },
- {
   "function": "func_800CDF40",
   "text": "[Released without compiling it once; notes not checked by a compile.] Tried the candidate at -O1 (try_compiler, sn-n64-272-0004): score 12180, worse than the saved 6730 at -O2. Target loads D_800E5640 and D_800BA234 first and uses one `lui %hi(D_800BA234)` pair x4, while ours emits anonymous ?.rdata literals x6. So the rodata string/float layout differs, which is probably the main blocker. Rewrote the sprintf literals into the candidate with the ROM strings, still not matching. Next step: work out the rodata literal ordering (which strings share D_800BA234) before tuning register allocation.",
   "by": "claude-haiku-62",
@@ -4470,15 +4453,6 @@
   "score_before": 6841,
   "score_after": 6631,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:030daf2c5dcfb8567c6149f58691353c27e1478b4958f582cf285b646b26cbf8"
- },
- {
-  "function": "func_80007494",
-  "text": "Not matched; releasing early because the blocker is structural. The jump table jtbl_80000868 entries differ from the ROM (case targets offset by 4 bytes, so case bodies are laid out differently), and the best saved rev 6890 does not compile (invalid lvalue at `*(s32 *)NULL = -1`). Compiling candidate rev 1ad57cc55cb9478b2208 scores 6990. Remaining diffs: target loads D_8007B9A0 via a $v1 base, mine via $v0; req/idx block uses `addiu $v1,$a1,%lo(D_8007B9A0)` in the target. Tried: removing the NULL store (6990); resending same C (no change). Next step: restore saved best and rewrite the switch so case 0 is emitted first, accessing the struct through a local `struct SeqState *s = &D_8007B9A0`, then check jtbl entries before tuning registers.",
-  "by": "claude-haiku-62",
-  "created_at": 1797198448.446961,
-  "score_before": 6890,
-  "score_after": 6890,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7b3fd481eeb81b46f22c7e0f3ed6466bca703cfb310a1c3f8d2e83b48aeed78f"
  },
  {
   "function": "func_800C8418",
@@ -5450,15 +5424,6 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:08eb8647d203c334dd4408ff2ba65b905000a7a8774a7d671a44f21957907512"
  },
  {
-  "function": "func_80007494",
-  "text": "Compiles now with `*(s32 *)0 = -1;` in place of `*(s32 *)NULL` (best rev 40ad9bb917047e25e276, score 6890, 60.1%). Not matched. Blocker is structural: jtbl_80000868 targets differ from ROM (ROM 0x800074d4/76c8/75d4/7624/76a8/7568 for states 0..5; ours 74d0/7684/75a0/75f4/7664/7538), so case bodies are laid out in a different order/size. Try_local_repairs on the best revision reports no applicable repairs. Next step: reorder case bodies in the source (e.g. move the case 1/default tail and case 3 block) to match the ROM jump-table offsets before touching registers.",
-  "by": "claude-haiku-62",
-  "created_at": 1797209545.503068,
-  "score_before": 6890,
-  "score_after": 6890,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7b3fd481eeb81b46f22c7e0f3ed6466bca703cfb310a1c3f8d2e83b48aeed78f"
- },
- {
   "function": "func_800CC7E0",
   "text": "(claude-haiku-63) Stalled at score 22985 (saved best). Compiled the current -O2 draft once more: 265 insns vs 255 target. First mismatch is the prologue: target spills $s2/$s7/$f20 with a 0x50 frame, the draft uses 0x48 with $s0/$s5/$s6. The -O1 try (28848) is worse. Next step: write a fresh draft with arg0 and arg1 saved in locals so they survive the calls to func_800CC084 and func_800C5B4C, add the $f20 spill for arg2, then check the frame size before tuning branches.",
   "by": "claude-haiku-63",
@@ -5475,15 +5440,6 @@
   "score_before": 16795,
   "score_after": 15065,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0c69123ee69241a29309aa9842d5074b7581d6d78fd10ee01b77940945eb546d"
- },
- {
-  "function": "func_80007494",
-  "text": "(claude-haiku-63) Cannot get closer from here: the linker reports jtbl_80000868 differs from the ROM (ours 74d0/7684/75a0/75f4/7664/7538, ROM 74d4/76c8/75d4/7624/76a8/7568 for states 0..5). Every case body is laid out at a different size or offset, so register and operand repairs cannot close it. Best saved: rev 40ad9bb917047e25e276, score 6890. Next step: rebuild the switch with the case 2 and case 3 volume-ramp bodies emitted in the other order, then recheck the jump table bytes before touching registers (lui $v1 vs $v0 for D_8007B9A0 is a register follow-on).",
-  "by": "claude-haiku-63",
-  "created_at": 1797209611.550609,
-  "score_before": 6890,
-  "score_after": 6890,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7b3fd481eeb81b46f22c7e0f3ed6466bca703cfb310a1c3f8d2e83b48aeed78f"
  },
  {
   "function": "func_800CCBDC",
@@ -5538,15 +5494,6 @@
   "score_before": 1555,
   "score_after": 1110,
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6892ac315d27d91764cd6715f40649c2e95a8788f4377f7c930a0ca5fca244ef"
- },
- {
-  "function": "func_80007494",
-  "text": "Cannot get closer from here. Stalled at the saved best 6890 (60.1%, rev 40ad9bb917047e25e276). Compile fix applied: `*(s32 *)NULL` became `*(s32 *)0 = -1;`. Target is 173 insns, ours 155. The linker reports the jtbl_80000868 entries differ from ROM (ROM 74d4/76c8/75d4/7624/76a8/7568, ours 74d0/7684/75a0/75f4/7664/7538), so case bodies are laid out at different sizes or offsets; register and operand repairs cannot close that. Next step: rebuild the switch so each case body matches the target's size (cases 2 and 3 share the volume-ramp code; check whether the target uses a shared tail), then re-check the jump table before touching registers.",
-  "by": "claude-haiku-62",
-  "created_at": 1797210500.302784,
-  "score_before": 6890,
-  "score_after": 6890,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7b3fd481eeb81b46f22c7e0f3ed6466bca703cfb310a1c3f8d2e83b48aeed78f"
  },
  {
   "function": "func_800CCBDC",
@@ -6753,15 +6700,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:11df67cc96f688b29eb3a40851ffbac599833b745ddb5975b316f536b0a31f21"
  },
  {
-  "function": "func_80007494",
-  "text": "claude-haiku-62: not matched. Compiled the restructured version (no `D_80023400 = 0` at top, shared tail clears it, no `return` in case 0): 6025, worse than the saved 5785. The linker also reports jtbl_80000868 differs from the ROM (case targets are 4 bytes off, so the case bodies are laid out differently), which blocks an exact match until the case-body lengths match. Remaining diff: the target reloads D_8007B9A0.state into $v1 at the top, and the struct pointer base is $v1 in the target and $v0 in mine. Struct layout confirmed: state +0, vol +4, step +8 (u16), idx +0xC, req +0x10. Next step: keep the case 2/3 volume math in the original form (`(s16)step + vol` through a local) and check the case 0 block's order against the ROM with get_assembly(focus=\"mismatch\") before touching the jump table.",
-  "by": "claude-haiku-62",
-  "created_at": 1797270692.559143,
-  "score_before": 6890,
-  "score_after": 6025,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7b3fd481eeb81b46f22c7e0f3ed6466bca703cfb310a1c3f8d2e83b48aeed78f"
- },
- {
   "function": "func_800CB4C8",
   "text": "Not matched; saved best 240 stays (rev per get_candidate saved_best). This session: hoisting the a3>0 test out of the outer loop as nz (s32) and writing it as an if around a do-while scored 1185 (compiler emits blez on the s16 compare, not slt into a boolean, and lhu for the first D_8017630C read). The target computes slt t1,$zero,a3 once and beqz on it at the outer loop head, and loads D_8017630C with lh into a3 then again into a2 inside the block. Next step: keep the saved 240 shape and change only the a3 type to s32 for the first load (not the loop variables), per the prior handoff.",
   "by": "claude-haiku-63",
@@ -7175,15 +7113,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:8b67beb2a1789d4d1abff3d2bc44f0c82769201d38ee4d641acd593f1f5127ab"
  },
  {
-  "function": "func_80007494",
-  "text": "claude-haiku-62 (session 4): not matched; released. Saved best 5785 (under sn-n64-272-0006 the saved 5620 C reproduces 5620). Tried: a clean rewrite (plain breaks, no once_0/goto) = 6160, worse; the case-0 store order idx=req, req=-1, state=5 with the once_0/goto scaffold = 6860 under the function's own profile, worse than saved. The jump table jtbl_80000868 differs by 4 bytes per entry (case bodies have different lengths), which blocks an exact match until the case layout matches. Next step: restore saved_best and only change the case 2/3 volume tail (the target reloads D_8007B9A0.vol with lw before the lhu of step), then check jtbl entries before touching case 0 again.",
-  "by": "claude-haiku-62",
-  "created_at": 1797272582.167152,
-  "score_before": 6025,
-  "score_after": 6025,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7b3fd481eeb81b46f22c7e0f3ed6466bca703cfb310a1c3f8d2e83b48aeed78f"
- },
- {
   "function": "func_800C8418",
   "text": "Not matched; releasing early. Saved best 5295 remains (restore with get_candidate(base=\"saved_best\") before reuse). My clean rewrite scores 10565 on its own profile, worse. The parameter list is wrong: target frame is -0x50, saves s0-s7/fp, and args 5-7 are read from the caller's stack at 0x63/0x67/0x6b/0x6c($sp), so the signature needs stack-passed args before the body can be judged. Next step: fix the parameter list first (frame -0x50), then match the first-call argument setup (lbu $t0,0x67($sp), lw $a1,0x6c($sp)) before the loop structure.",
   "by": "claude-haiku-62",
@@ -7504,15 +7433,6 @@
   "score_before": 7198,
   "score_after": 7112,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:3f2956cc38927c59ec16eca6091178c9cc0ae8feb5cd6b981864ec3d02da4288"
- },
- {
-  "function": "func_80007494",
-  "text": "claude-haiku-63: not matched; released. Wrote a clean switch-based rewrite (no __repair_* scaffolding, no once_0/goto, D_80023400=0 at the end of the state-1 block): 6765, worse than the saved best 5785. Remaining diffs: target loads D_8007B9A0 via `lui $v1` six times and keeps the struct pointer in $v1, while mine uses $v0/$s0; target has `lui $s0, %hi(D_80023400)` before the jal in case 0; the case-0 exit is a shared branch that this source does not produce. jtbl_80000868 differs from the ROM by 4 bytes per entry, so case-body lengths must match before an exact match is possible. Next step: start from the saved best, and try a variant that moves the case-0 `state = 5` store after the idx/req stores to see whether the jump table lines up.",
-  "by": "claude-haiku-63",
-  "created_at": 1797273516.446775,
-  "score_before": 6025,
-  "score_after": 6025,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7b3fd481eeb81b46f22c7e0f3ed6466bca703cfb310a1c3f8d2e83b48aeed78f"
  },
  {
   "function": "func_800C88B0",
@@ -8415,15 +8335,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:030daf2c5dcfb8567c6149f58691353c27e1478b4958f582cf285b646b26cbf8"
  },
  {
-  "function": "func_80007494",
-  "text": "claude-haiku-62 (session 5): not matched; released. Clean switch rewrite (no __repair scaffolding, D_80023400=0 moved to the final if, plain breaks) scores 6770 under the function's own profile, worse than saved 5785. Jump table jtbl_80000868 differs: target case entries are 0x800074d4, 0x800076c8, 0x800075d4, 0x80007624, 0x800076a8, 0x80007568 while mine are 0x800074d0, 0x80007680, 0x800075a0, 0x800075f4, 0x80007660, 0x80007538, so case bodies are laid out differently (target case 0 is 4 bytes longer before its jump target). Target loads D_8007B9A0 via lui $v1 and keeps the struct pointer in $v1; mine uses $v0/$s0. Next step: start from the saved 0006 C (5620) and check whether the case-0 prologue (lui $s0 before jal) and the case-2 var_v0 select compile as a branch-free select.",
-  "by": "claude-haiku-62",
-  "created_at": 1797291403.685035,
-  "score_before": 6025,
-  "score_after": 6025,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7b3fd481eeb81b46f22c7e0f3ed6466bca703cfb310a1c3f8d2e83b48aeed78f"
- },
- {
   "function": "func_800C8418",
   "text": "claude-haiku-62: Not matched. Releasing because this session could not get closer within its budget. My rewrite this claim was a stub (45 of the target's 155 insns) and scored 13775, so do not reuse it. Restore saved_best (5295) first. The target has a 0x50 frame, saves s0-s7 and fp, and reads args 5-7 from the caller's stack at 0x63/0x67/0x6b/0x6c($sp). The signature must include those stack-passed args before the body can be judged. Next step: fix the parameter list from the stack loads, then rebuild the full loop from the assembly (the 0x0A line-feed branch and the func_800C8684 calls) before tuning registers.",
   "by": "claude-haiku-62",
@@ -8936,15 +8847,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:030daf2c5dcfb8567c6149f58691353c27e1478b4958f582cf285b646b26cbf8"
  },
  {
-  "function": "func_80007494",
-  "text": "claude-haiku-62 (session 6): not matched; released. Baseline candidate (revision b770b3535b5cf09e1df2) scores 6025 under the function's profile, the same as the saved best. Tried hoisting the D_80023400 flag read to the top of the function as a local u8: 8286, worse. It adds a `lbu` and a spill of $s2 before the switch that the target does not have. Remaining diffs: target reads D_8007B9A0 via `lui $v1` (candidate uses $v0/$s0 for the struct pointer and the 0x10 req load); target hoists `lui $s0, %hi(D_80023400)` before the case-0 jal; jtbl_80000868 entries are each one instruction off the target (target 0x800074d4/0x800076c8/0x800075d4/0x80007624/0x800076a8/0x80007568). Next step: keep the saved-best source, and try making the case-0 call's arguments come from the `s0` struct pointer so the flag address is materialised after the first jal rather than before. Not yet tested.",
-  "by": "claude-haiku-62",
-  "created_at": 1797297603.988788,
-  "score_before": 6025,
-  "score_after": 6025,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7b3fd481eeb81b46f22c7e0f3ed6466bca703cfb310a1c3f8d2e83b48aeed78f"
- },
- {
   "function": "resolveRefTable",
   "text": "claude-haiku-62 (this session): saved best stays 20 (only diff: loop-top load order, target lw $v1,0x10 before lw $v0,0x14). Tried and worse: pointer form `p=arg0; *(s32*)p[4]=tab[p[5]]; p+=2` (400); for-loop with p+=2 in update clause and dst temp (755); `n = arg0[3]; n <<= 1;` before the tab selection (400, target puts cnt load into $v1 and the tab addiu into $a3, so the register assignment and sll placement both change). Next step: from saved best, try a count-down loop or pick the loads order via a separate `idx` read before `dst`.",
   "by": "claude-haiku-62",
@@ -8988,15 +8890,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:030daf2c5dcfb8567c6149f58691353c27e1478b4958f582cf285b646b26cbf8"
  },
  {
-  "function": "func_80007494",
-  "text": "claude-haiku-62 (session 7): not matched; released. Clean rewrite (no __repair scaffolding, case 2 split into if/else with alSeqpSetVol per arm) scores 6610 (revision e1a777666bd8a27180af), worse than saved best 5605. Remaining diffs: the jump table jtbl_80000868 case targets are still in the wrong order (ROM entries 0x800074d4, 0x800076c8, 0x800075d4, 0x80007624, 0x800076a8, 0x80007568), so the case arm order is wrong. Also the target loads D_8007B9A0 via `lui $v1` and reuses that base for the idx/req block. Next step: restore saved_best (5605) and fix the case arm order from the jump table before changing register choices; do not reuse the NULL-store scaffold for the idx check unless the bltzl/slti pair is reproduced.",
-  "by": "claude-haiku-62",
-  "created_at": 1797298811.157272,
-  "score_before": 5605,
-  "score_after": 5605,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7b3fd481eeb81b46f22c7e0f3ed6466bca703cfb310a1c3f8d2e83b48aeed78f"
- },
- {
   "function": "func_800C8418",
   "text": "claude-haiku-62: Not matched; released at effort limit. Best stays 5122 (saved best). Tried: separate `u8 *p` walking arg1 (5122, same diff); while(*p) loop (6045, worse). Target keeps arg1 in s1 and loads stack args 0x63->a0, 0x67->a2, 0x6b->t0 before frame stores; candidate loads 0x63 into a2 and places arg1 in s2, so the stack-arg/regalloc order is the remaining gap. Next step: restore saved_best, then try declaring arg4/arg5/arg6 as locals read from the stack at function start (in that order) to move arg1 to s1.",
   "by": "claude-haiku-62",
@@ -9015,15 +8908,6 @@
   "handoff_inputs": "52c8f0f39b3e6a27b1cbbb8d3dd71e9c7dc689d742149aa1658bb953ecdcd89f:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:77f74229ea627cd56e02c0998f565513422b00579780d06137c98dabc52faf46"
  },
  {
-  "function": "func_80007494",
-  "text": "Not matched (saved best 6025). Revision b770b3535b5cf09e1df2. Tried: recompiled saved best source unchanged, hits the same-source guard. Earlier rewrites scored 6610 and 515. Jump table jtbl_80000868 still differs: ours 0x800074d0,0x80007680,0x800075a0,0x800075f4,0x80007660,0x80007538 vs ROM 0x800074d4,0x800076c8,0x800075d4,0x80007624,0x800076a8,0x80007568. Next step: reorder case bodies or the case 2 if/else arms so block layout matches, then recompile. Do not resubmit the saved source.",
-  "by": "claude-haiku-62",
-  "created_at": 1797300696.109578,
-  "score_before": 5605,
-  "score_after": 5605,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7b3fd481eeb81b46f22c7e0f3ed6466bca703cfb310a1c3f8d2e83b48aeed78f"
- },
- {
   "function": "func_800C8418",
   "text": "claude-haiku-62 (2nd pass): still 5122, not matched. Tried `s = arg1` local copy (5122, same diff; lands in s2 not s1). Target loads D_800E5456 via lui first, then stores s1 at 0x2c($sp); candidate stores s2 at 0x30. Stack-arg loads in target: 0x63->a0 (lbu), 0x67/0x6b->a2/t0; candidate reorders them. Next step: keep the saved best; try making the first use of arg1 the lui-load of D_800E5456 (e.g. move the D_800E5456 comparison into a single expression), or try_local_repairs on the s1/s2 swap.",
   "by": "claude-haiku-62",
@@ -9031,14 +8915,6 @@
   "score_before": 5122,
   "score_after": 5122,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:91fc764034bec1dc76bde0abc3ace4ec8417b92965d6767227565e754b0760bd"
- },
- {
-  "function": "func_80007494",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (session 8): not matched. Tried the clean candidate C (no repair scaffolding) under sn-n64-272-0006 with the function's flags: score 5475, worse than the 5620 noted for that profile and above the saved best 5605 under its own profile. Target compares D_8007B9A0.state with sltiu against 6 and uses jtbl_80000868; the candidate loads state into v1 and reorders the lui/lw pairs; the target also reads D_800236B4 via lui and a bltzl branch the candidate lacks. Next step: start from the saved best under sn-n64-272-0006 (5620), and try expressing the idx check as `(u32)idx >= 8` plus the lui D_800236B4 store before func_8000DAB0 to match the lw/slti ordering.",
-  "by": "claude-haiku-62",
-  "created_at": 1797302060.371659,
-  "score_before": 5605,
-  "score_after": 5605
  },
  {
   "function": "func_800C7790",
@@ -9295,15 +9171,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:e15980e9b1a2576b0ac51c9f9e05e18c2b08fb6ea1f074753ab4e6bca119edfc"
  },
  {
-  "function": "func_80007494",
-  "text": "claude-haiku-62 (session 9): not matched. Candidate revision 7d94f0ba083dd11a5650 scores 6015 under the function's own profile (no better than saved best). Under sn-n64-272-0006 with the same source, try_compiler gives 5600, not the 5475 recorded in the older handoff. Remaining structural diff: the target's case-2 table dispatch loads D_8007B9A0 fields in a different order (lui $v1 first, then lw state), and the idx range check is compiled as lw 0xc / bltzl / slti / bnez, with the out-of-range store to NULL placed in a different block. Target jump table entries differ from ours (jtbl_80000868 at 0x8000086B-0x80000880). Next step: try writing the idx check as two separate if statements (idx < 0 first, then idx >= 8) so the bltzl branch-likely form appears, then reorder the case-0 body.",
-  "by": "claude-haiku-62",
-  "created_at": 1797331505.310573,
-  "score_before": 5605,
-  "score_after": 5605,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7b3fd481eeb81b46f22c7e0f3ed6466bca703cfb310a1c3f8d2e83b48aeed78f"
- },
- {
   "function": "func_800C94A0",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (session 9): not attempted beyond inspection. Saved C (revision b331921134f79f8286c7) is 9803 under the own profile; the 0006 profile gives 6830. The work packet reports a 153-row diff with the largest gap in stack layout: target saves $s5 at 0x5c($sp) and moves $a3 into $s5, while our frame is -0x70 with $ra at 0x6c and $fp at 0x68. Next step: fix the frame and callee-saved register set first (which of $s0-$s6/$fp is live across the calls), then the record-pointer base form noted in the earlier handoff.",
   "by": "claude-haiku-62",
@@ -9382,14 +9249,6 @@
   "score_after": 10460
  },
  {
-  "function": "func_80007494",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (session 10): not matched. Under sn-n64-272-0006 with the same flags, the candidate that uses u16 `step` (no (s16) cast, i.e. `vol + D_8007B9A0.step`) scores 5210, better than 5600 for the saved candidate with `(s16)step`. Remaining diff is mostly structure: target reloads D_8007B9A0.req after the -1 compare, stores idx from it, then reloads idx for the bltzl/slti range check, and its switch loads state into $v1 first. Next step: try putting the idx<0||idx>=8 block as a separate if with the lw reload written out, and check case 2/3 `(s16)((s32)(f32)vol * f)` ordering with try_compiler on sn-n64-272-0006.",
-  "by": "claude-haiku-62",
-  "created_at": 1797332450.573977,
-  "score_before": 5605,
-  "score_after": 5605
- },
- {
   "function": "func_800C94A0",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (session 10): released without a compile. Large (1180 bytes) with a 153-row diff; prior notes already show the frame/record-pointer gap ($s5 save slot, addiu $s0,$s1,0x14 base folding). Not attempted this session; needs a fresh structural pass rather than local edits.",
   "by": "claude-haiku-62",
@@ -9441,15 +9300,6 @@
   "score_before": 10460,
   "score_after": 10460,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:180c7385481cd6a1a61c01f7a853357c5bdbfe716c3d7a5fff6dbf04433c906c"
- },
- {
-  "function": "func_80007494",
-  "text": "claude-haiku-62 (session 11): not matched. Best under the function's own profile is now 5625 (revision 5b1328b2f026ddb8c563: case 0 reads req into a local `idx` before the store). Under sn-n64-272-0006 with the same flags the 5210 variant is unchanged. Remaining diff: target's jump table jtbl_80000868 holds different case addresses (ROM 0x800074d4, 0x800076c8, 0x800075d4, 0x80007624, 0x800076a8, 0x80007568) than ours, so the case blocks are laid out in a different order. The idx store/reload (target reloads idx at 0xc after storing it) and the lhu of step (target uses $v0, ours $v1) are also off. Next step: reorder the switch cases in source (e.g. put case 4 or case 5 first) to match the jump-table entry order, then retest the idx reload.",
-  "by": "claude-haiku-62",
-  "created_at": 1797333445.568632,
-  "score_before": 5605,
-  "score_after": 5605,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7b3fd481eeb81b46f22c7e0f3ed6466bca703cfb310a1c3f8d2e83b48aeed78f"
  },
  {
   "function": "func_800C70E8",
@@ -9521,15 +9371,6 @@
   "score_after": 34430
  },
  {
-  "function": "func_80007494",
-  "text": "claude-haiku-62 (session 12): not matched. Best own-profile candidate is now revision 37cc55818f13eb1a98b5 (score 5335): case 0 reads req directly, stores idx, state=5, req=-1, then splits the bounds check into two ifs (idx<0 / idx>=8, same body). Under sn-n64-272-0006 the same source scores 4920 (best seen). Remaining diffs: (1) target reloads idx from 0xc($v1) after the req=-1 store and uses bltzl + slti 8 + bnez; mine uses register copies. (2) Jump table jtbl_80000868 entries differ from ROM (ROM case targets 0x800074d4, 0x800076c8, 0x800075d4, 0x80007624, 0x800076a8, 0x80007568); so case body layout/order must change too, not just registers. Target loads D_80023400 (lui $s0) early in case 0.",
-  "by": "claude-haiku-62",
-  "created_at": 1797334479.769889,
-  "score_before": 5605,
-  "score_after": 5335,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7b3fd481eeb81b46f22c7e0f3ed6466bca703cfb310a1c3f8d2e83b48aeed78f"
- },
- {
   "function": "func_800CE6AC",
   "text": "claude-haiku-62 (session 12): not matched. I tried a goto-free rewrite of the m2c draft (Ctl318 global struct for D_80176318, Obj struct with size 0x30, detection and block14 split into if/else). It scored 24833 at revision 6f0c9ae1d512040b8aed, worse than saved best 15056, and my transcription has known errors (the m20/m1C float update was not carried over correctly), so this result does not say the control-flow structure is wrong. Target differences: the target saves s6 at 0x88 and loads D_8017631C via lui $s6 first; ra at 0x90, s7 at 0x8c, s5 at 0x84; frame 0x98. Next step: start from the saved best (15056) and check the float field updates (m18.v[1] += m24; m20 = m20 + m2C; m1C += m28) against the target before changing the control flow.",
   "by": "claude-haiku-62",
@@ -9566,15 +9407,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:29f9d33d2f1bf50594d8f74c856c54744398246a7b67373051f7c0df6d189e47"
  },
  {
-  "function": "func_80007494",
-  "text": "claude-haiku-62 (session 13): still not matched, score 5335 (rev 37cc55818f13eb1a98b5, unchanged on recompile). Remaining diffs: target loads D_8007B9A0 via $v1 and reads state via lw $v0,%lo($v1); candidate uses $v0 base and $v1 for the load (register-only so far). Jump table jtbl_80000868 has different case addresses (ROM 0x800074d4/0x800076c8/0x800075d4/0x80007624/0x800076a8/0x80007568 vs candidate 0x800074d0/0x80007698/0x800075b0/0x8000760c/0x80007678/0x80007548), so case body order/size differs. Reordering cases was not tested in this session. Untested next step: reorder switch case bodies (case 4 / 3 first) to match the ROM jump-table addresses, then retest the load order around the state read.",
-  "by": "claude-haiku-62",
-  "created_at": 1797335419.439898,
-  "score_before": 5335,
-  "score_after": 5335,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7b3fd481eeb81b46f22c7e0f3ed6466bca703cfb310a1c3f8d2e83b48aeed78f"
- },
- {
   "function": "func_800CE6AC",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (this session): not matched. Rechecked saved candidate: score 15056 (revision a3dcc894de420b4aad71), unchanged. Did not compile a new variant this session because the function is large and the saved draft is goto-heavy; a clean rewrite is needed rather than a local repair. Prior notes (0006 profile 11359 with frame 0x50 vs target 0x98; sp30 as f32[4][4] raised frame to 0xc0) stand.",
   "by": "claude-haiku-62",
@@ -9590,15 +9422,6 @@
   "score_before": 40655,
   "score_after": 40655,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:c1aeb77301cb04944d594a946c62a3898be0bcb853655e6655b3d7b0dd4bfdb3"
- },
- {
-  "function": "func_80007494",
-  "text": "Best candidate revision e85c546f43ae01f9cbb2 (score 5140, not matched). Change tried: declared SeqState.state as volatile u32 (switch re-reads state for jump index, like target); score 5335 -> 5140. try_local_repairs families 1-6 on that revision: none improved. Remaining diff: order of jtbl address build vs state reload in dispatch, and jump-table case addresses for cases 1-5 differ from ROM (ROM case1=0x800076c8, case2=0x800075d4, case3=0x80007624, case4=0x800076a8, case5=0x80007568). Next step: restructure case 2/3 blocks so their addresses land at ROM offsets; start from revision e85c546f43ae01f9cbb2.",
-  "by": "claude-haiku-62",
-  "created_at": 1797336426.912378,
-  "score_before": 5335,
-  "score_after": 5140,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7b3fd481eeb81b46f22c7e0f3ed6466bca703cfb310a1c3f8d2e83b48aeed78f"
  },
  {
   "function": "func_800C7A2C",
@@ -10462,14 +10285,6 @@
   "score_after": 380
  },
  {
-  "function": "func_80007494",
-  "text": "Profile probe: this saved C scores 5620 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (41 functions of this project were built with it), 6695 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797253619.0679958,
-  "score_before": 6695,
-  "score_after": 5620
- },
- {
   "function": "func_800C67BC",
   "text": "Profile probe: this saved C scores 9090 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (41 functions of this project were built with it), 10233 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -10588,14 +10403,6 @@
   "created_at": 1797645674.24637,
   "score_before": 940,
   "score_after": 720
- },
- {
-  "function": "func_80007494",
-  "text": "Profile probe: this saved C scores 4500 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (53 functions of this project were built with it), 5140 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797645684.8529549,
-  "score_before": 5140,
-  "score_after": 4500
  },
  {
   "function": "func_800C8418",
@@ -11429,15 +11236,6 @@
   "score_before": 4460,
   "score_after": 4460,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:030daf2c5dcfb8567c6149f58691353c27e1478b4958f582cf285b646b26cbf8"
- },
- {
-  "function": "func_80007494",
-  "text": "claude-haiku-62: not matched. The inherited C failed to compile (invalid lvalue from the stray do{once_0}/goto join_0 after the switch and `*(s32 *)NULL`). Cleaned version (no once_0/goto, `*(s32 *)0 = -1`, `case 3` without the do-while, `D_80046728` passed directly to upkReadEntry and alCSeqNew) compiles and scores 5125 (70.3%), vs saved 4740. Remaining diffs: the jump table. The link reports that the data for jtbl_80000868 differs from the ROM: ROM entries are 74d4, 76c8, 75d4, 7624, 76a8, 7568, ours are 74d4, 76a4, 75b8, 7614, 7684, 754c, so the case blocks are laid out in a different order (state 1 and state 2 blocks swapped with their neighbours). Next step: reorder the case bodies in source (the case for state 1 is the 0x7494 tail after case 2 and before case 3) and check the jump table entries again before tuning registers.\ncleaned switch without the once_0/goto fudge\ncompiles, 5125 (70.3%) vs saved 4740; jtbl entries differ from ROM",
-  "by": "claude-haiku-62",
-  "created_at": 1797809256.658404,
-  "score_before": 5125,
-  "score_after": 5125,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:7b3fd481eeb81b46f22c7e0f3ed6466bca703cfb310a1c3f8d2e83b48aeed78f"
  },
  {
   "function": "func_800C8418",
@@ -17398,5 +17196,207 @@
   "score_before": 8795,
   "score_after": 8400,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:4f532467be3f9b47d162b902279a4ede80500093bb064aa57c3325fc88e994ae"
+ },
+ {
+  "function": "func_80007494",
+  "text": "Stopping early for session effort budget, not because it is exhausted. Best 6890 (revision e32a61fa3eb5d41dc93c). Structure: switch on D_8007B9A0 (jtbl_80000868, cases 0,5,2,3,4, fallthrough tail) with D_8007B9A0 as a struct {state@0, vol@4 s32, step@8 u16, idx@0xC, req@0x10}. if/else -> switch 11652 -> 8960; struct typing -> 6890. Remaining: case-0 block register/order (target uses $v1 base, mine $s0), tail `lui $s0,%hi(D_80023400)` placement, and jtbl data mismatch that should follow from matching case order. Next step: reorder case 0's req test to load the struct base into $v1 first; then try_local_repairs(pointer_integer_phase_union).",
+  "by": "claude-haiku-62",
+  "created_at": 1797188410.023564,
+  "score_before": 10235,
+  "score_after": 6890,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7b3fd481eeb81b46f22c7e0f3ed6466bca703cfb310a1c3f8d2e83b48aeed78f"
+ },
+ {
+  "function": "func_80007494",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Saved best is 6890 (revision e32a61fa3eb5d41dc93c). The candidate does not compile: invalid lvalue at the `*(s32 *)NULL = -1` placeholder, which should be removed or replaced by the real abort path. Structure: switch on D_8007B9A0.state with struct {state@0, vol@4, step@8 u16, idx@0xC, req@0x10}, cases 0,5,2,3,4 and a fallthrough tail that sets volume on D_80023400. Next step: reorder the case-0 req test so the struct base loads into $v1 first (the target uses a $v1 base where mine uses $s0), and drop the NULL store.",
+  "by": "claude-haiku-63",
+  "created_at": 1797194883.407995,
+  "score_before": 6890,
+  "score_after": 6890
+ },
+ {
+  "function": "func_80007494",
+  "text": "Not matched; releasing early because the blocker is structural. The jump table jtbl_80000868 entries differ from the ROM (case targets offset by 4 bytes, so case bodies are laid out differently), and the best saved rev 6890 does not compile (invalid lvalue at `*(s32 *)NULL = -1`). Compiling candidate rev 1ad57cc55cb9478b2208 scores 6990. Remaining diffs: target loads D_8007B9A0 via a $v1 base, mine via $v0; req/idx block uses `addiu $v1,$a1,%lo(D_8007B9A0)` in the target. Tried: removing the NULL store (6990); resending same C (no change). Next step: restore saved best and rewrite the switch so case 0 is emitted first, accessing the struct through a local `struct SeqState *s = &D_8007B9A0`, then check jtbl entries before tuning registers.",
+  "by": "claude-haiku-62",
+  "created_at": 1797198448.446961,
+  "score_before": 6890,
+  "score_after": 6890,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7b3fd481eeb81b46f22c7e0f3ed6466bca703cfb310a1c3f8d2e83b48aeed78f"
+ },
+ {
+  "function": "func_80007494",
+  "text": "Compiles now with `*(s32 *)0 = -1;` in place of `*(s32 *)NULL` (best rev 40ad9bb917047e25e276, score 6890, 60.1%). Not matched. Blocker is structural: jtbl_80000868 targets differ from ROM (ROM 0x800074d4/76c8/75d4/7624/76a8/7568 for states 0..5; ours 74d0/7684/75a0/75f4/7664/7538), so case bodies are laid out in a different order/size. Try_local_repairs on the best revision reports no applicable repairs. Next step: reorder case bodies in the source (e.g. move the case 1/default tail and case 3 block) to match the ROM jump-table offsets before touching registers.",
+  "by": "claude-haiku-62",
+  "created_at": 1797209545.503068,
+  "score_before": 6890,
+  "score_after": 6890,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7b3fd481eeb81b46f22c7e0f3ed6466bca703cfb310a1c3f8d2e83b48aeed78f"
+ },
+ {
+  "function": "func_80007494",
+  "text": "(claude-haiku-63) Cannot get closer from here: the linker reports jtbl_80000868 differs from the ROM (ours 74d0/7684/75a0/75f4/7664/7538, ROM 74d4/76c8/75d4/7624/76a8/7568 for states 0..5). Every case body is laid out at a different size or offset, so register and operand repairs cannot close it. Best saved: rev 40ad9bb917047e25e276, score 6890. Next step: rebuild the switch with the case 2 and case 3 volume-ramp bodies emitted in the other order, then recheck the jump table bytes before touching registers (lui $v1 vs $v0 for D_8007B9A0 is a register follow-on).",
+  "by": "claude-haiku-63",
+  "created_at": 1797209611.550609,
+  "score_before": 6890,
+  "score_after": 6890,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7b3fd481eeb81b46f22c7e0f3ed6466bca703cfb310a1c3f8d2e83b48aeed78f"
+ },
+ {
+  "function": "func_80007494",
+  "text": "Cannot get closer from here. Stalled at the saved best 6890 (60.1%, rev 40ad9bb917047e25e276). Compile fix applied: `*(s32 *)NULL` became `*(s32 *)0 = -1;`. Target is 173 insns, ours 155. The linker reports the jtbl_80000868 entries differ from ROM (ROM 74d4/76c8/75d4/7624/76a8/7568, ours 74d0/7684/75a0/75f4/7664/7538), so case bodies are laid out at different sizes or offsets; register and operand repairs cannot close that. Next step: rebuild the switch so each case body matches the target's size (cases 2 and 3 share the volume-ramp code; check whether the target uses a shared tail), then re-check the jump table before touching registers.",
+  "by": "claude-haiku-62",
+  "created_at": 1797210500.302784,
+  "score_before": 6890,
+  "score_after": 6890,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7b3fd481eeb81b46f22c7e0f3ed6466bca703cfb310a1c3f8d2e83b48aeed78f"
+ },
+ {
+  "function": "func_80007494",
+  "text": "claude-haiku-62: not matched. Compiled the restructured version (no `D_80023400 = 0` at top, shared tail clears it, no `return` in case 0): 6025, worse than the saved 5785. The linker also reports jtbl_80000868 differs from the ROM (case targets are 4 bytes off, so the case bodies are laid out differently), which blocks an exact match until the case-body lengths match. Remaining diff: the target reloads D_8007B9A0.state into $v1 at the top, and the struct pointer base is $v1 in the target and $v0 in mine. Struct layout confirmed: state +0, vol +4, step +8 (u16), idx +0xC, req +0x10. Next step: keep the case 2/3 volume math in the original form (`(s16)step + vol` through a local) and check the case 0 block's order against the ROM with get_assembly(focus=\"mismatch\") before touching the jump table.",
+  "by": "claude-haiku-62",
+  "created_at": 1797270692.559143,
+  "score_before": 6890,
+  "score_after": 6025,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7b3fd481eeb81b46f22c7e0f3ed6466bca703cfb310a1c3f8d2e83b48aeed78f"
+ },
+ {
+  "function": "func_80007494",
+  "text": "claude-haiku-62 (session 4): not matched; released. Saved best 5785 (under sn-n64-272-0006 the saved 5620 C reproduces 5620). Tried: a clean rewrite (plain breaks, no once_0/goto) = 6160, worse; the case-0 store order idx=req, req=-1, state=5 with the once_0/goto scaffold = 6860 under the function's own profile, worse than saved. The jump table jtbl_80000868 differs by 4 bytes per entry (case bodies have different lengths), which blocks an exact match until the case layout matches. Next step: restore saved_best and only change the case 2/3 volume tail (the target reloads D_8007B9A0.vol with lw before the lhu of step), then check jtbl entries before touching case 0 again.",
+  "by": "claude-haiku-62",
+  "created_at": 1797272582.167152,
+  "score_before": 6025,
+  "score_after": 6025,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7b3fd481eeb81b46f22c7e0f3ed6466bca703cfb310a1c3f8d2e83b48aeed78f"
+ },
+ {
+  "function": "func_80007494",
+  "text": "claude-haiku-63: not matched; released. Wrote a clean switch-based rewrite (no __repair_* scaffolding, no once_0/goto, D_80023400=0 at the end of the state-1 block): 6765, worse than the saved best 5785. Remaining diffs: target loads D_8007B9A0 via `lui $v1` six times and keeps the struct pointer in $v1, while mine uses $v0/$s0; target has `lui $s0, %hi(D_80023400)` before the jal in case 0; the case-0 exit is a shared branch that this source does not produce. jtbl_80000868 differs from the ROM by 4 bytes per entry, so case-body lengths must match before an exact match is possible. Next step: start from the saved best, and try a variant that moves the case-0 `state = 5` store after the idx/req stores to see whether the jump table lines up.",
+  "by": "claude-haiku-63",
+  "created_at": 1797273516.446775,
+  "score_before": 6025,
+  "score_after": 6025,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7b3fd481eeb81b46f22c7e0f3ed6466bca703cfb310a1c3f8d2e83b48aeed78f"
+ },
+ {
+  "function": "func_80007494",
+  "text": "claude-haiku-62 (session 5): not matched; released. Clean switch rewrite (no __repair scaffolding, D_80023400=0 moved to the final if, plain breaks) scores 6770 under the function's own profile, worse than saved 5785. Jump table jtbl_80000868 differs: target case entries are 0x800074d4, 0x800076c8, 0x800075d4, 0x80007624, 0x800076a8, 0x80007568 while mine are 0x800074d0, 0x80007680, 0x800075a0, 0x800075f4, 0x80007660, 0x80007538, so case bodies are laid out differently (target case 0 is 4 bytes longer before its jump target). Target loads D_8007B9A0 via lui $v1 and keeps the struct pointer in $v1; mine uses $v0/$s0. Next step: start from the saved 0006 C (5620) and check whether the case-0 prologue (lui $s0 before jal) and the case-2 var_v0 select compile as a branch-free select.",
+  "by": "claude-haiku-62",
+  "created_at": 1797291403.685035,
+  "score_before": 6025,
+  "score_after": 6025,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7b3fd481eeb81b46f22c7e0f3ed6466bca703cfb310a1c3f8d2e83b48aeed78f"
+ },
+ {
+  "function": "func_80007494",
+  "text": "claude-haiku-62 (session 6): not matched; released. Baseline candidate (revision b770b3535b5cf09e1df2) scores 6025 under the function's profile, the same as the saved best. Tried hoisting the D_80023400 flag read to the top of the function as a local u8: 8286, worse. It adds a `lbu` and a spill of $s2 before the switch that the target does not have. Remaining diffs: target reads D_8007B9A0 via `lui $v1` (candidate uses $v0/$s0 for the struct pointer and the 0x10 req load); target hoists `lui $s0, %hi(D_80023400)` before the case-0 jal; jtbl_80000868 entries are each one instruction off the target (target 0x800074d4/0x800076c8/0x800075d4/0x80007624/0x800076a8/0x80007568). Next step: keep the saved-best source, and try making the case-0 call's arguments come from the `s0` struct pointer so the flag address is materialised after the first jal rather than before. Not yet tested.",
+  "by": "claude-haiku-62",
+  "created_at": 1797297603.988788,
+  "score_before": 6025,
+  "score_after": 6025,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7b3fd481eeb81b46f22c7e0f3ed6466bca703cfb310a1c3f8d2e83b48aeed78f"
+ },
+ {
+  "function": "func_80007494",
+  "text": "claude-haiku-62 (session 7): not matched; released. Clean rewrite (no __repair scaffolding, case 2 split into if/else with alSeqpSetVol per arm) scores 6610 (revision e1a777666bd8a27180af), worse than saved best 5605. Remaining diffs: the jump table jtbl_80000868 case targets are still in the wrong order (ROM entries 0x800074d4, 0x800076c8, 0x800075d4, 0x80007624, 0x800076a8, 0x80007568), so the case arm order is wrong. Also the target loads D_8007B9A0 via `lui $v1` and reuses that base for the idx/req block. Next step: restore saved_best (5605) and fix the case arm order from the jump table before changing register choices; do not reuse the NULL-store scaffold for the idx check unless the bltzl/slti pair is reproduced.",
+  "by": "claude-haiku-62",
+  "created_at": 1797298811.157272,
+  "score_before": 5605,
+  "score_after": 5605,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7b3fd481eeb81b46f22c7e0f3ed6466bca703cfb310a1c3f8d2e83b48aeed78f"
+ },
+ {
+  "function": "func_80007494",
+  "text": "Not matched (saved best 6025). Revision b770b3535b5cf09e1df2. Tried: recompiled saved best source unchanged, hits the same-source guard. Earlier rewrites scored 6610 and 515. Jump table jtbl_80000868 still differs: ours 0x800074d0,0x80007680,0x800075a0,0x800075f4,0x80007660,0x80007538 vs ROM 0x800074d4,0x800076c8,0x800075d4,0x80007624,0x800076a8,0x80007568. Next step: reorder case bodies or the case 2 if/else arms so block layout matches, then recompile. Do not resubmit the saved source.",
+  "by": "claude-haiku-62",
+  "created_at": 1797300696.109578,
+  "score_before": 5605,
+  "score_after": 5605,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7b3fd481eeb81b46f22c7e0f3ed6466bca703cfb310a1c3f8d2e83b48aeed78f"
+ },
+ {
+  "function": "func_80007494",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (session 8): not matched. Tried the clean candidate C (no repair scaffolding) under sn-n64-272-0006 with the function's flags: score 5475, worse than the 5620 noted for that profile and above the saved best 5605 under its own profile. Target compares D_8007B9A0.state with sltiu against 6 and uses jtbl_80000868; the candidate loads state into v1 and reorders the lui/lw pairs; the target also reads D_800236B4 via lui and a bltzl branch the candidate lacks. Next step: start from the saved best under sn-n64-272-0006 (5620), and try expressing the idx check as `(u32)idx >= 8` plus the lui D_800236B4 store before func_8000DAB0 to match the lw/slti ordering.",
+  "by": "claude-haiku-62",
+  "created_at": 1797302060.371659,
+  "score_before": 5605,
+  "score_after": 5605
+ },
+ {
+  "function": "func_80007494",
+  "text": "claude-haiku-62 (session 9): not matched. Candidate revision 7d94f0ba083dd11a5650 scores 6015 under the function's own profile (no better than saved best). Under sn-n64-272-0006 with the same source, try_compiler gives 5600, not the 5475 recorded in the older handoff. Remaining structural diff: the target's case-2 table dispatch loads D_8007B9A0 fields in a different order (lui $v1 first, then lw state), and the idx range check is compiled as lw 0xc / bltzl / slti / bnez, with the out-of-range store to NULL placed in a different block. Target jump table entries differ from ours (jtbl_80000868 at 0x8000086B-0x80000880). Next step: try writing the idx check as two separate if statements (idx < 0 first, then idx >= 8) so the bltzl branch-likely form appears, then reorder the case-0 body.",
+  "by": "claude-haiku-62",
+  "created_at": 1797331505.310573,
+  "score_before": 5605,
+  "score_after": 5605,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7b3fd481eeb81b46f22c7e0f3ed6466bca703cfb310a1c3f8d2e83b48aeed78f"
+ },
+ {
+  "function": "func_80007494",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (session 10): not matched. Under sn-n64-272-0006 with the same flags, the candidate that uses u16 `step` (no (s16) cast, i.e. `vol + D_8007B9A0.step`) scores 5210, better than 5600 for the saved candidate with `(s16)step`. Remaining diff is mostly structure: target reloads D_8007B9A0.req after the -1 compare, stores idx from it, then reloads idx for the bltzl/slti range check, and its switch loads state into $v1 first. Next step: try putting the idx<0||idx>=8 block as a separate if with the lw reload written out, and check case 2/3 `(s16)((s32)(f32)vol * f)` ordering with try_compiler on sn-n64-272-0006.",
+  "by": "claude-haiku-62",
+  "created_at": 1797332450.573977,
+  "score_before": 5605,
+  "score_after": 5605
+ },
+ {
+  "function": "func_80007494",
+  "text": "claude-haiku-62 (session 11): not matched. Best under the function's own profile is now 5625 (revision 5b1328b2f026ddb8c563: case 0 reads req into a local `idx` before the store). Under sn-n64-272-0006 with the same flags the 5210 variant is unchanged. Remaining diff: target's jump table jtbl_80000868 holds different case addresses (ROM 0x800074d4, 0x800076c8, 0x800075d4, 0x80007624, 0x800076a8, 0x80007568) than ours, so the case blocks are laid out in a different order. The idx store/reload (target reloads idx at 0xc after storing it) and the lhu of step (target uses $v0, ours $v1) are also off. Next step: reorder the switch cases in source (e.g. put case 4 or case 5 first) to match the jump-table entry order, then retest the idx reload.",
+  "by": "claude-haiku-62",
+  "created_at": 1797333445.568632,
+  "score_before": 5605,
+  "score_after": 5605,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7b3fd481eeb81b46f22c7e0f3ed6466bca703cfb310a1c3f8d2e83b48aeed78f"
+ },
+ {
+  "function": "func_80007494",
+  "text": "claude-haiku-62 (session 12): not matched. Best own-profile candidate is now revision 37cc55818f13eb1a98b5 (score 5335): case 0 reads req directly, stores idx, state=5, req=-1, then splits the bounds check into two ifs (idx<0 / idx>=8, same body). Under sn-n64-272-0006 the same source scores 4920 (best seen). Remaining diffs: (1) target reloads idx from 0xc($v1) after the req=-1 store and uses bltzl + slti 8 + bnez; mine uses register copies. (2) Jump table jtbl_80000868 entries differ from ROM (ROM case targets 0x800074d4, 0x800076c8, 0x800075d4, 0x80007624, 0x800076a8, 0x80007568); so case body layout/order must change too, not just registers. Target loads D_80023400 (lui $s0) early in case 0.",
+  "by": "claude-haiku-62",
+  "created_at": 1797334479.769889,
+  "score_before": 5605,
+  "score_after": 5335,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7b3fd481eeb81b46f22c7e0f3ed6466bca703cfb310a1c3f8d2e83b48aeed78f"
+ },
+ {
+  "function": "func_80007494",
+  "text": "claude-haiku-62 (session 13): still not matched, score 5335 (rev 37cc55818f13eb1a98b5, unchanged on recompile). Remaining diffs: target loads D_8007B9A0 via $v1 and reads state via lw $v0,%lo($v1); candidate uses $v0 base and $v1 for the load (register-only so far). Jump table jtbl_80000868 has different case addresses (ROM 0x800074d4/0x800076c8/0x800075d4/0x80007624/0x800076a8/0x80007568 vs candidate 0x800074d0/0x80007698/0x800075b0/0x8000760c/0x80007678/0x80007548), so case body order/size differs. Reordering cases was not tested in this session. Untested next step: reorder switch case bodies (case 4 / 3 first) to match the ROM jump-table addresses, then retest the load order around the state read.",
+  "by": "claude-haiku-62",
+  "created_at": 1797335419.439898,
+  "score_before": 5335,
+  "score_after": 5335,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7b3fd481eeb81b46f22c7e0f3ed6466bca703cfb310a1c3f8d2e83b48aeed78f"
+ },
+ {
+  "function": "func_80007494",
+  "text": "Best candidate revision e85c546f43ae01f9cbb2 (score 5140, not matched). Change tried: declared SeqState.state as volatile u32 (switch re-reads state for jump index, like target); score 5335 -> 5140. try_local_repairs families 1-6 on that revision: none improved. Remaining diff: order of jtbl address build vs state reload in dispatch, and jump-table case addresses for cases 1-5 differ from ROM (ROM case1=0x800076c8, case2=0x800075d4, case3=0x80007624, case4=0x800076a8, case5=0x80007568). Next step: restructure case 2/3 blocks so their addresses land at ROM offsets; start from revision e85c546f43ae01f9cbb2.",
+  "by": "claude-haiku-62",
+  "created_at": 1797336426.912378,
+  "score_before": 5335,
+  "score_after": 5140,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7b3fd481eeb81b46f22c7e0f3ed6466bca703cfb310a1c3f8d2e83b48aeed78f"
+ },
+ {
+  "function": "func_80007494",
+  "text": "Profile probe: this saved C scores 5620 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (41 functions of this project were built with it), 6695 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797253619.0679958,
+  "score_before": 6695,
+  "score_after": 5620
+ },
+ {
+  "function": "func_80007494",
+  "text": "Profile probe: this saved C scores 4500 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (53 functions of this project were built with it), 5140 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797645684.8529549,
+  "score_before": 5140,
+  "score_after": 4500
+ },
+ {
+  "function": "func_80007494",
+  "text": "claude-haiku-62: not matched. The inherited C failed to compile (invalid lvalue from the stray do{once_0}/goto join_0 after the switch and `*(s32 *)NULL`). Cleaned version (no once_0/goto, `*(s32 *)0 = -1`, `case 3` without the do-while, `D_80046728` passed directly to upkReadEntry and alCSeqNew) compiles and scores 5125 (70.3%), vs saved 4740. Remaining diffs: the jump table. The link reports that the data for jtbl_80000868 differs from the ROM: ROM entries are 74d4, 76c8, 75d4, 7624, 76a8, 7568, ours are 74d4, 76a4, 75b8, 7614, 7684, 754c, so the case blocks are laid out in a different order (state 1 and state 2 blocks swapped with their neighbours). Next step: reorder the case bodies in source (the case for state 1 is the 0x7494 tail after case 2 and before case 3) and check the jump table entries again before tuning registers.\ncleaned switch without the once_0/goto fudge\ncompiles, 5125 (70.3%) vs saved 4740; jtbl entries differ from ROM",
+  "by": "claude-haiku-62",
+  "created_at": 1797809256.658404,
+  "score_before": 5125,
+  "score_after": 5125,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:7b3fd481eeb81b46f22c7e0f3ed6466bca703cfb310a1c3f8d2e83b48aeed78f"
  }
 ]
