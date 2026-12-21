@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
 #line 1 "func.c"
 s32 __osCheckId(void *arg0);
 s32 __osPfsRWInode(void *arg0, u16 *arg1, s32 arg2, s32 arg3);

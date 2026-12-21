@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
 #line 1 "func.c"
 /* adapted from similar verified C in func_8009D074 in ARMYMEN SARGE 2 (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_800C2A64 in AIDYN_CHRONICLES (matched), with its names changed by decompdecomp */

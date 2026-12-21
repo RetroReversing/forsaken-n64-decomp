@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
 #line 1 "func.c"
 /* identical to osCreateViManager in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osCreateViManager in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */

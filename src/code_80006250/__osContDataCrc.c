@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
 #line 1 "func.c"
 /* CRC-8 (polynomial 0x85) over the 32 data bytes of a controller pak block, plus one zero trailer byte. Used to check pak data. */
 s32 __osContDataCrc(u8 *data)

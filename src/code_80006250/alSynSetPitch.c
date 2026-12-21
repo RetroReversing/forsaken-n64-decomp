@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
 #line 1 "func.c"
 typedef struct VRALParam { struct VRALParam *next; s32 time; s16 type, reset; f32 pitch; s32 value2, value3, value4; } VRALParam;
 void *__allocParam();

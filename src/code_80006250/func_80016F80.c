@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
 #line 1 "func.c"
 /* Audio pool command: when op is 2, appends item to the owner's item array (count at +0x14, array at +0x1C). Other ops do nothing. */
 int func_80016F80(char *owner, int op, int item)
