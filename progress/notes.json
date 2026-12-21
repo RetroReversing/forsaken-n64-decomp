@@ -2411,15 +2411,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d6aaa80f348025d7e39b86f4ec6919bd4c211102674b5a946c27829231c393e5"
  },
  {
-  "function": "func_800C94A0",
-  "text": "Best is 11773 at revision 6551a83013f5907b9ead (typed Rec struct: s32 model, s16 dx, s16 dy, u8 b8..bB, u16 flags, pad to 0x24; var_s0 = (Rec*)(var_s1+0x14)). Remaining diff: target uses lhu/lbu with displacement 4/8/9/A/B from s0, ours uses -7/-3/-2/-1, i.e. our base pointer sits 0xB below the record start. Stack: target saves s0-s7, fp, ra (s5 at 0x5c); ours spills fewer. Next step: find the pointer base that makes dx at +4 (e.g. var_s0 based on var_s1+0x1F or a different struct header size) and then recheck the saved-register set.",
-  "by": "claude-haiku-63",
-  "created_at": 1797190300.067948,
-  "score_before": 11873,
-  "score_after": 11773,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:03f3ba9482c681792c24124cf60621c07af10edc2b4ee08c7e1c349dd153a3c3"
- },
- {
   "function": "func_8000B698",
   "text": "Not matched. The m2c draft doesn't compile (M2C_UNALIGNED32 undefined; *(s32*)NULL = -1 abort-like writes; invalid lvalues). My stripped-down retry (only the message switch and the first init) is a stub: 123 of the target's 340 instructions, score 31254, worse than saved best 22434. Target frame is 0x98 with s0-s7, fp, ra saved. The jump table at 0x80000FC8 (jtbl_80000FC8) in the ROM does not match the case layout I assumed, so the switch order needs checking against the ROM bytes. The full draft control flow (loops over the 0x68-stride controller state, the 4-iteration loops over D_8008E6F0 and D_8008E6E0) should be kept; only the macros and NULL writes need replacing.\nstripped stub of the draft with only the message switch\nscore 22434 -> 31254, stub with 123/340 insns",
   "by": "claude-haiku-63",
@@ -3363,14 +3354,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d6aaa80f348025d7e39b86f4ec6919bd4c211102674b5a946c27829231c393e5"
  },
  {
-  "function": "func_800C94A0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Stalled at 11773 (saved revision 6551a83013f5907b9ead). try_local_repairs (6 variants: temp hoist, symbol-address local, scalar reuse, entry-param copy, integer lifetimes, signedness) gave no gain; variant 2 (hoisting D_800DC7B0 into a local base) gave 11883, worse. Mismatch is structural: target frame is addiu $sp,-0x70 with sw $s5 at 0x5c and record fields at +4/+8/+9/+A/+B from s0, ours is -0x30 frame and displacements -7/-3/-2/-1. Next step: rewrite the loop with the record pointer as the loop base (var_s0 = record start, not var_s1+0x14) and recompute the 0x24 stride before retuning registers.",
-  "by": "claude-haiku-62",
-  "created_at": 1797195084.592058,
-  "score_before": 11773,
-  "score_after": 11773
- },
- {
   "function": "func_8000B698",
   "text": "Not matched. The best saved candidate (22434) is the full-size draft; my stub (116 of 340 target insns, score 28990) is worse and was not saved over it. Problems: (1) the body is far too short, so the control flow (block_29/31/42/48/62-66 gotos, the 4-iteration loops over D_8008ED40 stride 2 and D_8008EBA0 stride 0x68, and the osContGetQuery/osContGetReadData copy loops) must be rebuilt from the target asm before tuning registers; (2) the switch over *sp60 has dense cases 3..20 in the ROM and uses a jump table at 0x80000FC8; the ROM table entries (80 00 b8 f8, b9 5c, b8 60, ...) differ from ours, so the case layout/order is wrong; (3) the message-copy loop (cases 13-20) copies 0x24 bytes into a local, and the 0x98 frame size is not reproduced (ours is 0x40). Next step: start from saved_best, rebuild the switch with cases 3..20 as one dense switch so the jump table is emitted, then fix the frame size (0x98) and the spill order.",
   "by": "claude-haiku-62",
@@ -4194,15 +4177,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:5093012534b319a439585e0320d8eae9699fbb79bd13931831ead83665b5ea31"
  },
  {
-  "function": "func_800C94A0",
-  "text": "Compiled the saved revision 6551a83013f5907b9ead once: score 11773, unchanged from the best. The first mismatch is the prologue, not the record loop. Target: addiu $sp,-0x70, then sw $s5 at 0x5c, move $s5,$a3, sw $ra at 0x6c, sw $fp at 0x68, sw $s7 at 0x64, sw $s6 at 0x60. So the target saves s5-s7 and fp, and keeps a0 live into the float block. Ours starts with move $v1,$a0 and saves only ra, fp, s7, s6, s5 with a different order. The target also has an extra move $s5,$a3 and uses $f0/$f2 the other way round for the 0xc/0x0 loads. Untested next step: write the entry so arg3 is copied into var_s5 before the float block and the float reads go through arg0 directly, then recheck the stack slots. Record-loop displacement work (lhu 4($s0) vs -7) is secondary until the prologue matches.",
-  "by": "claude-haiku-63",
-  "created_at": 1797199445.605882,
-  "score_before": 11773,
-  "score_after": 11773,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:03f3ba9482c681792c24124cf60621c07af10edc2b4ee08c7e1c349dd153a3c3"
- },
- {
   "function": "func_8000B698",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and reviewed, no new compile. Start from the saved best (22434) and the m2c draft; the draft does not compile (M2C_UNALIGNED32, *(s32*)NULL writes, invalid lvalues). Prologue confirmed: frame saves s0-s7, fp, ra; calls func_80002E80 to zero a 0x24 block at sp+0x38 (then sets it to 2 as event flag), zeroes D_8008ED48 (0x18) and D_8008E708 (0x10), creates two mesg queues (D_8008E600/E620 and D_8008E670/E690, count 0x14), osSetEventMesg(5,...), then osContInit. Next step: write the message switch first with the goto web collapsed into one loop, match the four-iteration copy loops at block_31 and block_48, then tune registers.",
   "by": "claude-haiku-63",
@@ -4731,14 +4705,6 @@
   "score_after": 16575
  },
  {
-  "function": "func_800C94A0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] (claude-haiku-63, session 5) Claimed and read the handoff only; no new compile this session. The saved best (rev 6551a83013f5907b9ead, 11773) is the one to start from. The handoff says the frame is structural: the target saves s0-s7, fp and ra (s5 at 0x5c, frame 0x70), while the candidate spills fewer registers, and the record base is 0xB below the record start in the candidate (target uses lhu/lbu displacements 4/8/9/A/B from $s0). Previous agents tried six local-repair families with no gain. Next step: model the stack-resident locals (sp2E, sp36, sp3E, sp46) as separate `u16` locals with their addresses taken, so the compiler keeps more values live across the calls, and check whether the extra spills match the target frame before tuning registers.",
-  "by": "claude-haiku-63",
-  "created_at": 1797207396.112061,
-  "score_before": 10898,
-  "score_after": 10898
- },
- {
   "function": "func_800C49E8",
   "text": "claude-haiku-63 (session 3): still not matched. Best remains 545 at -O2 (revision e54942926660e328277b). Re-tested: -O1 profile of same source scores 1005 (11 regalloc, 8 reordered, 4 extra, 3 missing); target computes arg0+7 before loading -8 and uses $a0 as lui scratch, which the -O1 draft does not match. Remaining -O2 diff: target reloads s0->size (lw 0x10) before computing s1+s4, then sltu/bnez with swapped operands; candidate reuses the earlier load and orders the tail differently. Prior `s1 + s4 <= s0->size` form gives 545 too. Next step: try a variant where the second size read is a fresh load (e.g. move the s5/s4 computation so the second test follows a separate read), or -O2 -fno-schedule-insns on this block only.",
   "by": "claude-haiku-63",
@@ -4815,15 +4781,6 @@
   "score_after": 16575
  },
  {
-  "function": "func_800C94A0",
-  "text": "Recompiled the saved best (rev 36d5918826bbfbf518ed, score 10898, 63%) once; no improvement. Diff: target starts `move $s5,$a3` right after the prologue and saves s5 at 0x5c, s7 is loaded with `move $s7,$a3` later; candidate has an extra `move $v1,$a0` and schedules the s-register saves differently. Frame size 0x70 matches. Earlier agent's 6 local repairs also gave nothing. Next step: write arg3 into a dedicated local (copy of arg3 used for the dx sums) so that a second copy lives in s7, then re-check the prologue rows before touching the record loop.",
-  "by": "claude-haiku-62",
-  "created_at": 1797208096.750578,
-  "score_before": 11773,
-  "score_after": 10898,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:03f3ba9482c681792c24124cf60621c07af10edc2b4ee08c7e1c349dd153a3c3"
- },
- {
   "function": "func_800C70E8",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (session 4): claimed and released without compiling; the inherited m2c-derived draft (best 19825) is large, with 4-iteration loop plus many goto/block labels. Not attempted further this session. Next step: rewrite from get_assembly with per-slot pointer var (s0 at stride 0x18 and s2 at stride 0x18) rather than m2c field macros.",
   "by": "claude-haiku-62",
@@ -4839,15 +4796,6 @@
   "score_before": 2065,
   "score_after": 2065,
   "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6a1db5980a59b126a65f501eccf7c280e354ead16932565c3a340de7e31e4464"
- },
- {
-  "function": "func_800C94A0",
-  "text": "(claude-haiku-63, session 6) Compiled the held best (rev 36d5918826bbfbf518ed): 10898, 63%, no change. try_local_repairs compare: u16 temp for sp3E, u32 model, and hoisting var_s4=arg4 all stayed at 10898. Target saves s5 at 0x5c and starts `move $s5,$a3`; candidate starts `move $v1,$a0` and saves ra at 0x6c. Remaining diff is in the record-field loads: target uses `lhu $a2,4($s0)` / `lbu 8,9,0xa,0xb($s0)`, candidate uses negative offsets (-7, -3, -2, -1), i.e. the loop pointer is biased differently (var_s0 likely points at the record start, not +0x14 scaled). Next step: change the loop pointer so var_s0 is the record base and field offsets are positive, then re-check the saved-register set.",
-  "by": "claude-haiku-63",
-  "created_at": 1797208777.6139772,
-  "score_before": 10898,
-  "score_after": 10898,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:03f3ba9482c681792c24124cf60621c07af10edc2b4ee08c7e1c349dd153a3c3"
  },
  {
   "function": "playerSelectReset",
@@ -6126,15 +6074,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d6aaa80f348025d7e39b86f4ec6919bd4c211102674b5a946c27829231c393e5"
  },
  {
-  "function": "func_800C94A0",
-  "text": "Not matched. Measured 9868 (66%) under the function's own profile at revision 9ee3038f4a40c34f27af. Reason I stop: the record base pointer is wrong. The target reads dx at 4($s0) (lhu $a2, 4($s0)), while the candidate reads the same field at -7($s0). That is an 11-byte (0xB) offset, which points at the wrong base rather than a register choice. The frame also differs: the target saves s5 at 0x5c, ra at 0x6c, fp at 0x68, s7 at 0x64, s6 at 0x60, with frame 0x70.\nNext step: pin the record base from get_assembly (find where the 0x24-byte record pointer is first formed from var_s1 + 0x14 and which offset the loads use), fix the Rec field offsets to match the loads, then recheck the frame. Under sn-n64-272-0006 the closer attempt scores 7150, so compare there after the base fix.",
-  "by": "claude-haiku-62",
-  "created_at": 1797271957.495528,
-  "score_before": 10898,
-  "score_after": 9868,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:03f3ba9482c681792c24124cf60621c07af10edc2b4ee08c7e1c349dd153a3c3"
- },
- {
   "function": "func_8000B698",
   "text": "Not matched. Compiled once this session: patching the saved draft's first M2C_UNALIGNED32 to a plain *(s32 *)var_s0 gave score 22529 (revision 5ec9c69a4fe85650fbef), still worse than the saved 22434. Still broken: M2C_UNALIGNED32 remains in other places, and the link reports a jump-table mismatch at jtbl_80000FC8 (0x80000FCA-0x80001018); the function's case table must be rebuilt from the ROM. Target frame is 0x98 bytes (ours 0x50), so the locals and the 0x24 event block differ in size. Next step: rewrite the body from the assembly, starting with the prologue frame size and the 0x24 block at sp+0x38 (target stores s3 = sp+0x38, a0 = s3 before the func_80002E80 call), and remove every M2C_UNALIGNED32 and *(s32 *)NULL placeholder before compiling.",
   "by": "claude-haiku-62",
@@ -6303,15 +6242,6 @@
   "score_before": 8869,
   "score_after": 8869,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:5093012534b319a439585e0320d8eae9699fbb79bd13931831ead83665b5ea31"
- },
- {
-  "function": "func_800C94A0",
-  "text": "Not matched. Under its own profile the saved C compiled this session at 9918 (66.3%); the prior best 9868 is from an earlier revision. Target frame is 0x70 with sw $s5,0x5c and sw $ra,0x6c; the candidate's saves are shifted (sw $ra at 0x6c, $fp at 0x68). Target has move $s5,$a3 at entry which the draft lacks. Target 295 insns, draft 298. Under sn-n64-272-0006 the earlier closer attempt scored 7150; not re-run. Next step: fix the entry parameter handling first (move $s5,$a3 before the sp46 computation, so arg3 lives in $s5), then match the field loads at offset 4/8/9/A/B on var_s0 (target uses lhu 4($s0), lbu 8..B($s0) with a positive base), then recheck the frame.",
-  "by": "claude-haiku-62",
-  "created_at": 1797273011.9407,
-  "score_before": 9868,
-  "score_after": 9868,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:03f3ba9482c681792c24124cf60621c07af10edc2b4ee08c7e1c349dd153a3c3"
  },
  {
   "function": "func_800CDF40",
@@ -6541,15 +6471,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:5093012534b319a439585e0320d8eae9699fbb79bd13931831ead83665b5ea31"
  },
  {
-  "function": "func_800C94A0",
-  "text": "Not matched (claude-haiku-63). This session: try_local_repairs on revision 9a75\u2026 gave loop_weight_scope variant 1 at 9878 (vs 9918 start; saved best 9868 is still lower). The `var_s6 = 0` wrapping is a no-op-ish scope change, and the arg2 type change scored equal. Still open: the target has `move $s5,$a3` at entry and sw $s5 at 0x5c, sw $ra at 0x6c, with the draft's saves shifted. Not resolved this session because effort is too low for the 295-insn control tree. Next step: try the callee-save order with `var_s5` initialised from arg4 instead of arg3 at entry, one compile under the function's own profile.",
-  "by": "claude-haiku-63",
-  "created_at": 1797273948.1447139,
-  "score_before": 9868,
-  "score_after": 9868,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:03f3ba9482c681792c24124cf60621c07af10edc2b4ee08c7e1c349dd153a3c3"
- },
- {
   "function": "unsignedDiv64",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-63 (low effort): recovered this held claim and released it without compiling anything new. No new evidence. Start from the saved best (rev a61b96160ea0c9b9dc53, 10875). Untested next step: try_compiler on the sn-n64-272-0001 -O1 profile with that C (recorded closer score 10245) before any broad rewrite. The prologue mismatch (move $t1,$a3 / lw $t9,0x18($sp)) is still the lead.",
   "by": "claude-haiku-63",
@@ -6564,15 +6485,6 @@
   "created_at": 1797274038.522079,
   "score_before": 11270,
   "score_after": 11270
- },
- {
-  "function": "func_800C94A0",
-  "text": "claude-haiku-64: Not matched; cannot get closer this session. Own-profile best is 9803 (revision b331921134f79f8286c7); under sn-n64-272-0006 the same C scores 6840. Blocking fact: target keeps one record pointer `addiu $s0,$s1,0x14` and reads flags at 0xc, dx/dy at 4/6, b8..bB at 8..0xB; ours folds the pointer to s1+0x20 with negative offsets and adds an extra `addiu $s2,$s1,0x14` pointer. Next step: rewrite the loop to use a single byte pointer (u8 *rec advanced by 0x24) so the record base stays in $s0, then recheck the $s5/$ra frame saves.",
-  "by": "claude-haiku-62",
-  "created_at": 1797274057.235287,
-  "score_before": 9868,
-  "score_after": 9803,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:03f3ba9482c681792c24124cf60621c07af10edc2b4ee08c7e1c349dd153a3c3"
  },
  {
   "function": "func_80002064",
@@ -6609,15 +6521,6 @@
   "score_after": 34430
  },
  {
-  "function": "func_800C94A0",
-  "text": "claude-haiku-62: not matched. Own-profile best still 9803. Under sn-n64-272-0006 the earlier C scores 6840 (not exact). Tried: Rec struct with b8..bB moved to offsets 8..0xB (pad after flags). Score unchanged at 9803; the diff still shows the candidate using s0-relative loads at -4..-1 where the target uses 8..0xB, so the compiler picks a different loop-pointer base (s1+0x20 folding plus an extra s2=s1+0x14 pointer for dx). Next step: rewrite the loop with one record pointer only (derive the s32 base from var_s0 as (s32)var_s0 - 0x14 where needed), so the compiler has a single induction variable like the target's `addiu $s0,$s1,0x14`.",
-  "by": "claude-haiku-62",
-  "created_at": 1797275079.482221,
-  "score_before": 9803,
-  "score_after": 9803,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:03f3ba9482c681792c24124cf60621c07af10edc2b4ee08c7e1c349dd153a3c3"
- },
- {
   "function": "func_800C70E8",
   "text": "Moving on: the saved draft is a heavy m2c/repair scaffold (do{}while(0), goto block_N, __repair_field_0 and UNAL32 wrappers, 214 differing rows at best 15150). Tuning it locally will not reach a match. Needs a clean rewrite from the assembly. Best revision 1373ae286467ae71854f; first mismatch is the prologue (target hoists D_800E5450/5452/5454/545C loads into s3-based registers).",
   "by": "claude-haiku-63",
@@ -6625,14 +6528,6 @@
   "score_before": 11270,
   "score_after": 11270,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:192ec4ac6348fe2f35dddcb9cfcfbaa6084414534f99ea33efc812b64e9fa622"
- },
- {
-  "function": "func_800C94A0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: released unworked to end the session. No new evidence. Inherit the saved best (rev b331921134f79f8286c7, 9803 under own profile). Blocking fact from prior notes: target keeps one record pointer `addiu $s0,$s1,0x14` and reads flags at 0xc, dx/dy at 4/6, b8..bB at 8..0xB; the candidate folds the pointer to s1+0x20 with negative offsets. Next step: write the record as a plain struct pointer starting at arg1+0x14 with the 0x24 stride, no pointer folding, and check the loop-end comparison.",
-  "by": "claude-haiku-63",
-  "created_at": 1797275198.994315,
-  "score_before": 9803,
-  "score_after": 9803
  },
  {
   "function": "func_800C70E8",
@@ -7280,15 +7175,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d6aaa80f348025d7e39b86f4ec6919bd4c211102674b5a946c27829231c393e5"
  },
  {
-  "function": "func_800C94A0",
-  "text": "claude-haiku-62: not matched. Saved best (9763) left as is. Tried one struct change: Rec with a 4-byte header first (dx@4, dy@6, b8..bB@8..0xB, flags@0xc, model@0x10 relative to s0 = s1+0x14, which matches the target's lhu 4($s0)/lbu 8..0xB loads). Result 10729, worse than saved best, because the candidate then folds the base to s0-0xc. Next step: start from the saved best and keep the target's single loop pointer s0 = s1+0x14 (no separate var_s0 increment alongside var_s1 += 0x24 if that folds the base). Also the target begins with `move $s5,$a3` and saves $s5 at 0x5c, which the candidate lacks; the frame is -0x70 in the target vs -0x68 in the candidate.\nRec struct with 4-byte header first so dx@4, flags@0xc, b8..bB@8..0xB\nscore 10729 (worse than saved 9763); candidate loads at -0xc($s0) instead of 4($s0)",
-  "by": "claude-haiku-62",
-  "created_at": 1797293416.52144,
-  "score_before": 9803,
-  "score_after": 9803,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:03f3ba9482c681792c24124cf60621c07af10edc2b4ee08c7e1c349dd153a3c3"
- },
- {
   "function": "func_8000B698",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile run this session, so no new evidence. The saved candidate (62bd384d32ee7c7dd639) does not compile: the last compiler error is a syntax error at c.sn.i:377 and `*(s32 *)NULL = -1` lvalue/unary-* errors. Structural problems: the switch/goto draft is hard to read, and the M2C_UNALIGNED32 macro is undefined, which causes link failures. The jump table jtbl_80000FC8 (0x80000FCA-0x80001018) also differs from the ROM bytes, so the case order is wrong. The prologue in the ROM is `addiu $sp,$sp,-0x98` with `sw $s3,0x7c($sp)`, but the candidate has -0x50. Next step: rewrite the body as a plain switch with no gotos, replace M2C_UNALIGNED32 with a plain 32-bit read, and check the jump-table order against the ROM before tuning registers.",
   "by": "claude-haiku-62",
@@ -7671,15 +7557,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d6aaa80f348025d7e39b86f4ec6919bd4c211102674b5a946c27829231c393e5"
  },
  {
-  "function": "func_800C94A0",
-  "text": "Haiku-62 (session 6): compiled the saved C (9803, unchanged). Tried the sn-n64-272-0006 profile on it: 6840, and with var_s6 as s16: 7585 (worse). Neither matches. Both show the same structural gap: the target keeps the record pointer as `addiu $s0,$s1,0x14` and loads dx/dy/flags at 4/6/0xc with b8..bB at 8..0xB, while ours folds the base to s1+0x20 and loads at -6..-3. The target also has `move $v0,$s6; sll; sra` for the s16 loop counter, which ours lacks. Next step: model the record as a 4-byte header plus a u8 array so the base stays at s1+0x14, and check that the loop counter is an s16 before editing the call sites.",
-  "by": "claude-haiku-62",
-  "created_at": 1797330431.792293,
-  "score_before": 9803,
-  "score_after": 9803,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:03f3ba9482c681792c24124cf60621c07af10edc2b4ee08c7e1c349dd153a3c3"
- },
- {
   "function": "func_8000B698",
   "text": "Haiku session: recovered the claim and compiled a self-written stub (score 30291, worse than saved best 22434; the stub only had the prologue/initial calls, not the state machine). Do not use the stub; the saved best (22434) is the starting point. Its frame is -0x98 with sp38 a 0x24-byte local, and the saved draft's switch/goto structure is wrong. Next step: write a fresh C draft from the target assembly (switch on the message type, with the loop_1/loop_2/loop_3 state), not a patch of the saved draft.",
   "by": "claude-haiku-62",
@@ -7713,14 +7590,6 @@
   "created_at": 1797331321.952513,
   "score_before": 19840,
   "score_after": 19840
- },
- {
-  "function": "func_800C94A0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (session 9): not attempted beyond inspection. Saved C (revision b331921134f79f8286c7) is 9803 under the own profile; the 0006 profile gives 6830. The work packet reports a 153-row diff with the largest gap in stack layout: target saves $s5 at 0x5c($sp) and moves $a3 into $s5, while our frame is -0x70 with $ra at 0x6c and $fp at 0x68. Next step: fix the frame and callee-saved register set first (which of $s0-$s6/$fp is live across the calls), then the record-pointer base form noted in the earlier handoff.",
-  "by": "claude-haiku-62",
-  "created_at": 1797331514.048608,
-  "score_before": 9763,
-  "score_after": 9763
  },
  {
   "function": "unsignedDiv64",
@@ -7757,14 +7626,6 @@
   "score_before": 20145,
   "score_after": 20125,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:bda18afee4509567d6887acb5b337b54b3d5006d55e68760f92db3de33bbd5bf"
- },
- {
-  "function": "func_800C94A0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (session 10): released without a compile. Large (1180 bytes) with a 153-row diff; prior notes already show the frame/record-pointer gap ($s5 save slot, addiu $s0,$s1,0x14 base folding). Not attempted this session; needs a fresh structural pass rather than local edits.",
-  "by": "claude-haiku-62",
-  "created_at": 1797332474.347494,
-  "score_before": 9763,
-  "score_after": 9763
  },
  {
   "function": "func_80008C4C",
@@ -7950,15 +7811,6 @@
   "score_before": 160,
   "score_after": 3573,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:787171943c7feb5457188774f48f162f53004b60a33fb2d07ec0474c0f45c39f"
- },
- {
-  "function": "func_800C94A0",
-  "text": "Profile probe: this saved C scores 6830 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 9211 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797740143.988405,
-  "score_before": 9211,
-  "score_after": 6830,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:03f3ba9482c681792c24124cf60621c07af10edc2b4ee08c7e1c349dd153a3c3"
  },
  {
   "function": "func_80002064",
@@ -8671,14 +8523,6 @@
   "score_after": 455
  },
  {
-  "function": "func_800C94A0",
-  "text": "Profile probe: this saved C scores 7255 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (41 functions of this project were built with it), 9928 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797253800.33042,
-  "score_before": 9928,
-  "score_after": 7255
- },
- {
   "function": "func_800CCEBC",
   "text": "Profile probe: this saved C scores 18238 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (42 functions of this project were built with it), 20964 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -8781,14 +8625,6 @@
   "created_at": 1797645779.28568,
   "score_before": 19840,
   "score_after": 17618
- },
- {
-  "function": "func_800C94A0",
-  "text": "Profile probe: this saved C scores 6830 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 9803 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797645804.277941,
-  "score_before": 9803,
-  "score_after": 6830
  },
  {
   "function": "func_800C7A2C",
@@ -9054,15 +8890,6 @@
   "created_at": 1797793634.264197,
   "score_before": 0,
   "score_after": 0
- },
- {
-  "function": "func_800C94A0",
-  "text": "Profile probe: this saved C scores 6805 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (59 functions of this project were built with it), 9211 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797793635.086986,
-  "score_before": 9211,
-  "score_after": 6805,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:03f3ba9482c681792c24124cf60621c07af10edc2b4ee08c7e1c349dd153a3c3"
  },
  {
   "function": "func_8000B698",
@@ -17398,5 +17225,178 @@
   "score_before": 10348,
   "score_after": 8491,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:e52d5c038dc2197b7b43774c459f43d27b5d557de612bd635678721eeea16a19"
+ },
+ {
+  "function": "func_800C94A0",
+  "text": "Best is 11773 at revision 6551a83013f5907b9ead (typed Rec struct: s32 model, s16 dx, s16 dy, u8 b8..bB, u16 flags, pad to 0x24; var_s0 = (Rec*)(var_s1+0x14)). Remaining diff: target uses lhu/lbu with displacement 4/8/9/A/B from s0, ours uses -7/-3/-2/-1, i.e. our base pointer sits 0xB below the record start. Stack: target saves s0-s7, fp, ra (s5 at 0x5c); ours spills fewer. Next step: find the pointer base that makes dx at +4 (e.g. var_s0 based on var_s1+0x1F or a different struct header size) and then recheck the saved-register set.",
+  "by": "claude-haiku-63",
+  "created_at": 1797190300.067948,
+  "score_before": 11873,
+  "score_after": 11773,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:03f3ba9482c681792c24124cf60621c07af10edc2b4ee08c7e1c349dd153a3c3"
+ },
+ {
+  "function": "func_800C94A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Stalled at 11773 (saved revision 6551a83013f5907b9ead). try_local_repairs (6 variants: temp hoist, symbol-address local, scalar reuse, entry-param copy, integer lifetimes, signedness) gave no gain; variant 2 (hoisting D_800DC7B0 into a local base) gave 11883, worse. Mismatch is structural: target frame is addiu $sp,-0x70 with sw $s5 at 0x5c and record fields at +4/+8/+9/+A/+B from s0, ours is -0x30 frame and displacements -7/-3/-2/-1. Next step: rewrite the loop with the record pointer as the loop base (var_s0 = record start, not var_s1+0x14) and recompute the 0x24 stride before retuning registers.",
+  "by": "claude-haiku-62",
+  "created_at": 1797195084.592058,
+  "score_before": 11773,
+  "score_after": 11773
+ },
+ {
+  "function": "func_800C94A0",
+  "text": "Compiled the saved revision 6551a83013f5907b9ead once: score 11773, unchanged from the best. The first mismatch is the prologue, not the record loop. Target: addiu $sp,-0x70, then sw $s5 at 0x5c, move $s5,$a3, sw $ra at 0x6c, sw $fp at 0x68, sw $s7 at 0x64, sw $s6 at 0x60. So the target saves s5-s7 and fp, and keeps a0 live into the float block. Ours starts with move $v1,$a0 and saves only ra, fp, s7, s6, s5 with a different order. The target also has an extra move $s5,$a3 and uses $f0/$f2 the other way round for the 0xc/0x0 loads. Untested next step: write the entry so arg3 is copied into var_s5 before the float block and the float reads go through arg0 directly, then recheck the stack slots. Record-loop displacement work (lhu 4($s0) vs -7) is secondary until the prologue matches.",
+  "by": "claude-haiku-63",
+  "created_at": 1797199445.605882,
+  "score_before": 11773,
+  "score_after": 11773,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:03f3ba9482c681792c24124cf60621c07af10edc2b4ee08c7e1c349dd153a3c3"
+ },
+ {
+  "function": "func_800C94A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] (claude-haiku-63, session 5) Claimed and read the handoff only; no new compile this session. The saved best (rev 6551a83013f5907b9ead, 11773) is the one to start from. The handoff says the frame is structural: the target saves s0-s7, fp and ra (s5 at 0x5c, frame 0x70), while the candidate spills fewer registers, and the record base is 0xB below the record start in the candidate (target uses lhu/lbu displacements 4/8/9/A/B from $s0). Previous agents tried six local-repair families with no gain. Next step: model the stack-resident locals (sp2E, sp36, sp3E, sp46) as separate `u16` locals with their addresses taken, so the compiler keeps more values live across the calls, and check whether the extra spills match the target frame before tuning registers.",
+  "by": "claude-haiku-63",
+  "created_at": 1797207396.112061,
+  "score_before": 10898,
+  "score_after": 10898
+ },
+ {
+  "function": "func_800C94A0",
+  "text": "Recompiled the saved best (rev 36d5918826bbfbf518ed, score 10898, 63%) once; no improvement. Diff: target starts `move $s5,$a3` right after the prologue and saves s5 at 0x5c, s7 is loaded with `move $s7,$a3` later; candidate has an extra `move $v1,$a0` and schedules the s-register saves differently. Frame size 0x70 matches. Earlier agent's 6 local repairs also gave nothing. Next step: write arg3 into a dedicated local (copy of arg3 used for the dx sums) so that a second copy lives in s7, then re-check the prologue rows before touching the record loop.",
+  "by": "claude-haiku-62",
+  "created_at": 1797208096.750578,
+  "score_before": 11773,
+  "score_after": 10898,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:03f3ba9482c681792c24124cf60621c07af10edc2b4ee08c7e1c349dd153a3c3"
+ },
+ {
+  "function": "func_800C94A0",
+  "text": "(claude-haiku-63, session 6) Compiled the held best (rev 36d5918826bbfbf518ed): 10898, 63%, no change. try_local_repairs compare: u16 temp for sp3E, u32 model, and hoisting var_s4=arg4 all stayed at 10898. Target saves s5 at 0x5c and starts `move $s5,$a3`; candidate starts `move $v1,$a0` and saves ra at 0x6c. Remaining diff is in the record-field loads: target uses `lhu $a2,4($s0)` / `lbu 8,9,0xa,0xb($s0)`, candidate uses negative offsets (-7, -3, -2, -1), i.e. the loop pointer is biased differently (var_s0 likely points at the record start, not +0x14 scaled). Next step: change the loop pointer so var_s0 is the record base and field offsets are positive, then re-check the saved-register set.",
+  "by": "claude-haiku-63",
+  "created_at": 1797208777.6139772,
+  "score_before": 10898,
+  "score_after": 10898,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:03f3ba9482c681792c24124cf60621c07af10edc2b4ee08c7e1c349dd153a3c3"
+ },
+ {
+  "function": "func_800C94A0",
+  "text": "Not matched. Measured 9868 (66%) under the function's own profile at revision 9ee3038f4a40c34f27af. Reason I stop: the record base pointer is wrong. The target reads dx at 4($s0) (lhu $a2, 4($s0)), while the candidate reads the same field at -7($s0). That is an 11-byte (0xB) offset, which points at the wrong base rather than a register choice. The frame also differs: the target saves s5 at 0x5c, ra at 0x6c, fp at 0x68, s7 at 0x64, s6 at 0x60, with frame 0x70.\nNext step: pin the record base from get_assembly (find where the 0x24-byte record pointer is first formed from var_s1 + 0x14 and which offset the loads use), fix the Rec field offsets to match the loads, then recheck the frame. Under sn-n64-272-0006 the closer attempt scores 7150, so compare there after the base fix.",
+  "by": "claude-haiku-62",
+  "created_at": 1797271957.495528,
+  "score_before": 10898,
+  "score_after": 9868,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:03f3ba9482c681792c24124cf60621c07af10edc2b4ee08c7e1c349dd153a3c3"
+ },
+ {
+  "function": "func_800C94A0",
+  "text": "Not matched. Under its own profile the saved C compiled this session at 9918 (66.3%); the prior best 9868 is from an earlier revision. Target frame is 0x70 with sw $s5,0x5c and sw $ra,0x6c; the candidate's saves are shifted (sw $ra at 0x6c, $fp at 0x68). Target has move $s5,$a3 at entry which the draft lacks. Target 295 insns, draft 298. Under sn-n64-272-0006 the earlier closer attempt scored 7150; not re-run. Next step: fix the entry parameter handling first (move $s5,$a3 before the sp46 computation, so arg3 lives in $s5), then match the field loads at offset 4/8/9/A/B on var_s0 (target uses lhu 4($s0), lbu 8..B($s0) with a positive base), then recheck the frame.",
+  "by": "claude-haiku-62",
+  "created_at": 1797273011.9407,
+  "score_before": 9868,
+  "score_after": 9868,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:03f3ba9482c681792c24124cf60621c07af10edc2b4ee08c7e1c349dd153a3c3"
+ },
+ {
+  "function": "func_800C94A0",
+  "text": "Not matched (claude-haiku-63). This session: try_local_repairs on revision 9a75\u2026 gave loop_weight_scope variant 1 at 9878 (vs 9918 start; saved best 9868 is still lower). The `var_s6 = 0` wrapping is a no-op-ish scope change, and the arg2 type change scored equal. Still open: the target has `move $s5,$a3` at entry and sw $s5 at 0x5c, sw $ra at 0x6c, with the draft's saves shifted. Not resolved this session because effort is too low for the 295-insn control tree. Next step: try the callee-save order with `var_s5` initialised from arg4 instead of arg3 at entry, one compile under the function's own profile.",
+  "by": "claude-haiku-63",
+  "created_at": 1797273948.1447139,
+  "score_before": 9868,
+  "score_after": 9868,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:03f3ba9482c681792c24124cf60621c07af10edc2b4ee08c7e1c349dd153a3c3"
+ },
+ {
+  "function": "func_800C94A0",
+  "text": "claude-haiku-64: Not matched; cannot get closer this session. Own-profile best is 9803 (revision b331921134f79f8286c7); under sn-n64-272-0006 the same C scores 6840. Blocking fact: target keeps one record pointer `addiu $s0,$s1,0x14` and reads flags at 0xc, dx/dy at 4/6, b8..bB at 8..0xB; ours folds the pointer to s1+0x20 with negative offsets and adds an extra `addiu $s2,$s1,0x14` pointer. Next step: rewrite the loop to use a single byte pointer (u8 *rec advanced by 0x24) so the record base stays in $s0, then recheck the $s5/$ra frame saves.",
+  "by": "claude-haiku-62",
+  "created_at": 1797274057.235287,
+  "score_before": 9868,
+  "score_after": 9803,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:03f3ba9482c681792c24124cf60621c07af10edc2b4ee08c7e1c349dd153a3c3"
+ },
+ {
+  "function": "func_800C94A0",
+  "text": "claude-haiku-62: not matched. Own-profile best still 9803. Under sn-n64-272-0006 the earlier C scores 6840 (not exact). Tried: Rec struct with b8..bB moved to offsets 8..0xB (pad after flags). Score unchanged at 9803; the diff still shows the candidate using s0-relative loads at -4..-1 where the target uses 8..0xB, so the compiler picks a different loop-pointer base (s1+0x20 folding plus an extra s2=s1+0x14 pointer for dx). Next step: rewrite the loop with one record pointer only (derive the s32 base from var_s0 as (s32)var_s0 - 0x14 where needed), so the compiler has a single induction variable like the target's `addiu $s0,$s1,0x14`.",
+  "by": "claude-haiku-62",
+  "created_at": 1797275079.482221,
+  "score_before": 9803,
+  "score_after": 9803,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:03f3ba9482c681792c24124cf60621c07af10edc2b4ee08c7e1c349dd153a3c3"
+ },
+ {
+  "function": "func_800C94A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: released unworked to end the session. No new evidence. Inherit the saved best (rev b331921134f79f8286c7, 9803 under own profile). Blocking fact from prior notes: target keeps one record pointer `addiu $s0,$s1,0x14` and reads flags at 0xc, dx/dy at 4/6, b8..bB at 8..0xB; the candidate folds the pointer to s1+0x20 with negative offsets. Next step: write the record as a plain struct pointer starting at arg1+0x14 with the 0x24 stride, no pointer folding, and check the loop-end comparison.",
+  "by": "claude-haiku-63",
+  "created_at": 1797275198.994315,
+  "score_before": 9803,
+  "score_after": 9803
+ },
+ {
+  "function": "func_800C94A0",
+  "text": "claude-haiku-62: not matched. Saved best (9763) left as is. Tried one struct change: Rec with a 4-byte header first (dx@4, dy@6, b8..bB@8..0xB, flags@0xc, model@0x10 relative to s0 = s1+0x14, which matches the target's lhu 4($s0)/lbu 8..0xB loads). Result 10729, worse than saved best, because the candidate then folds the base to s0-0xc. Next step: start from the saved best and keep the target's single loop pointer s0 = s1+0x14 (no separate var_s0 increment alongside var_s1 += 0x24 if that folds the base). Also the target begins with `move $s5,$a3` and saves $s5 at 0x5c, which the candidate lacks; the frame is -0x70 in the target vs -0x68 in the candidate.\nRec struct with 4-byte header first so dx@4, flags@0xc, b8..bB@8..0xB\nscore 10729 (worse than saved 9763); candidate loads at -0xc($s0) instead of 4($s0)",
+  "by": "claude-haiku-62",
+  "created_at": 1797293416.52144,
+  "score_before": 9803,
+  "score_after": 9803,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:03f3ba9482c681792c24124cf60621c07af10edc2b4ee08c7e1c349dd153a3c3"
+ },
+ {
+  "function": "func_800C94A0",
+  "text": "Haiku-62 (session 6): compiled the saved C (9803, unchanged). Tried the sn-n64-272-0006 profile on it: 6840, and with var_s6 as s16: 7585 (worse). Neither matches. Both show the same structural gap: the target keeps the record pointer as `addiu $s0,$s1,0x14` and loads dx/dy/flags at 4/6/0xc with b8..bB at 8..0xB, while ours folds the base to s1+0x20 and loads at -6..-3. The target also has `move $v0,$s6; sll; sra` for the s16 loop counter, which ours lacks. Next step: model the record as a 4-byte header plus a u8 array so the base stays at s1+0x14, and check that the loop counter is an s16 before editing the call sites.",
+  "by": "claude-haiku-62",
+  "created_at": 1797330431.792293,
+  "score_before": 9803,
+  "score_after": 9803,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:03f3ba9482c681792c24124cf60621c07af10edc2b4ee08c7e1c349dd153a3c3"
+ },
+ {
+  "function": "func_800C94A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (session 9): not attempted beyond inspection. Saved C (revision b331921134f79f8286c7) is 9803 under the own profile; the 0006 profile gives 6830. The work packet reports a 153-row diff with the largest gap in stack layout: target saves $s5 at 0x5c($sp) and moves $a3 into $s5, while our frame is -0x70 with $ra at 0x6c and $fp at 0x68. Next step: fix the frame and callee-saved register set first (which of $s0-$s6/$fp is live across the calls), then the record-pointer base form noted in the earlier handoff.",
+  "by": "claude-haiku-62",
+  "created_at": 1797331514.048608,
+  "score_before": 9763,
+  "score_after": 9763
+ },
+ {
+  "function": "func_800C94A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (session 10): released without a compile. Large (1180 bytes) with a 153-row diff; prior notes already show the frame/record-pointer gap ($s5 save slot, addiu $s0,$s1,0x14 base folding). Not attempted this session; needs a fresh structural pass rather than local edits.",
+  "by": "claude-haiku-62",
+  "created_at": 1797332474.347494,
+  "score_before": 9763,
+  "score_after": 9763
+ },
+ {
+  "function": "func_800C94A0",
+  "text": "Profile probe: this saved C scores 6830 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 9211 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797740143.988405,
+  "score_before": 9211,
+  "score_after": 6830,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:03f3ba9482c681792c24124cf60621c07af10edc2b4ee08c7e1c349dd153a3c3"
+ },
+ {
+  "function": "func_800C94A0",
+  "text": "Profile probe: this saved C scores 7255 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (41 functions of this project were built with it), 9928 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797253800.33042,
+  "score_before": 9928,
+  "score_after": 7255
+ },
+ {
+  "function": "func_800C94A0",
+  "text": "Profile probe: this saved C scores 6830 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 9803 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797645804.277941,
+  "score_before": 9803,
+  "score_after": 6830
+ },
+ {
+  "function": "func_800C94A0",
+  "text": "Profile probe: this saved C scores 6805 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (59 functions of this project were built with it), 9211 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797793635.086986,
+  "score_before": 9211,
+  "score_after": 6805,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:03f3ba9482c681792c24124cf60621c07af10edc2b4ee08c7e1c349dd153a3c3"
  }
 ]
