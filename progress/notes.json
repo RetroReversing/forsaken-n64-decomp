@@ -2402,15 +2402,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0c69123ee69241a29309aa9842d5074b7581d6d78fd10ee01b77940945eb546d"
  },
  {
-  "function": "func_800C67BC",
-  "text": "Compiled the m2c draft at -O1 (try_compiler, sn-n64-272-0004) and at the default -O2 (compile_and_diff with the same C, with M2C_BITWISE and M2C_UNALIGNED32 macros replaced by plain casts).\n-O1 scored 23275 (worse). -O2 with plain casts scored 19072, still worse than the saved -O2 best 18052. The -O2 compile also failed to link: M2C_UNALIGNED32 and m2c_bits were treated as symbols, so that compile's score is not fully trustworthy. Frame is 0xe8 vs target 0x88, so the argument and stack layout is wrong.",
-  "by": "claude-haiku-63",
-  "created_at": 1797189765.034347,
-  "score_before": 19072,
-  "score_after": 19072,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:986e2f5594c1867a2266ea3783221053598236a8b1e2dcd4b2a00970cd4e1c89"
- },
- {
   "function": "func_800D0A34",
   "text": "-O1 try (sn-n64-272-0004, -G0 -mips3 -O1): score 18975, worse than -O2 best 18262. Target frame is 0x50 with s0-s6 and ra saved, and it keeps the loop state in s0/s2/s3/s4/s5/s6 across the func_800CFFD0 and func_80002F08 calls. The candidate's frame is 0x40 with fewer saved regs, so the local set is wrong, not just the registers. Next step: rewrite the first loop with more live locals (e.g. separate pointers for the 0x34-stride table base, D_800E4954 + var_s2, and D_8017632C) so the saved set matches s0-s6, then recheck at -O2.",
   "by": "claude-haiku-62",
@@ -3408,14 +3399,6 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:08eb8647d203c334dd4408ff2ba65b905000a7a8774a7d671a44f21957907512"
  },
  {
-  "function": "func_800C67BC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Best so far 12855 (-O2, sn-n64-272-0004): a clean rewrite of the m2c draft with the 8-byte copy from D_800B8AD4 written as a struct assignment (`*(Blob8 *)&sp28 = *(Blob8 *)D_800B8AD4`, Blob8 = struct{char b[8];}). That reproduces the target's lwl/lwr/swl/swr copy. -O1 scored 21378 with the same C, so -O2 is the right level here. Still differs: target frame is 0x88 and saves only $s0-$s7 and $f20-$f26. Ours is 0x98 and also saves $fp and $f28. Target has `mtc1 $a2,$f30` plus sdc1 $f30, which suggests arg2 (and maybe arg3) is a float bit-cast in the else branch, as the m2c draft's M2C_BITS_F32(arg2) hints. Ours passes arg2 as void**. Next step: change the else-branch call to pass arg2 through as f32 (e.g. declare arg2 as f32 and call func_800C6B0C(arg0, arg1, &D_8004011C, arg2, ...)) and recheck the frame size first.",
-  "by": "claude-haiku-62",
-  "created_at": 1797194806.409091,
-  "score_before": 19072,
-  "score_after": 19072
- },
- {
   "function": "func_800CDF40",
   "text": "[Released without compiling it once; notes not checked by a compile.] Tried the candidate at -O1 (try_compiler, sn-n64-272-0004): score 12180, worse than the saved 6730 at -O2. Target loads D_800E5640 and D_800BA234 first and uses one `lui %hi(D_800BA234)` pair x4, while ours emits anonymous ?.rdata literals x6. So the rodata string/float layout differs, which is probably the main blocker. Rewrote the sprintf literals into the candidate with the ROM strings, still not matching. Next step: work out the rodata literal ordering (which strings share D_800BA234) before tuning register allocation.",
   "by": "claude-haiku-62",
@@ -4326,15 +4309,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0c69123ee69241a29309aa9842d5074b7581d6d78fd10ee01b77940945eb546d"
  },
  {
-  "function": "func_800C67BC",
-  "text": "Best so far 12618 (40.4%), from a clean -O1 rewrite (sn-n64-272-0004): the 8-byte copy as `*(Blob8*)&sp28[0] = D_800B8AD4` (Blob8 = struct{char b[8];}), D_8004011C as u32*, and the buffer writes as indexed u32 stores. Better than the saved -O1 best 17565 and the -O2 m2c draft. Still wrong: the target frame is 0x88 (saves $s0-$s7, $ra at 0x50, fs regs at 0x58-0x80), mine is 0xd0 with an extra $fp save and $f24-$f28 spills at 0xa8-0xc8. Remaining diff is mostly register and stack placement, plus missing `mtc1 $a2,$f30` and `mfc1` pairs. Next step: remove the `fv1`/`fs2` lifetimes that spill across the call (try fewer float temporaries live across func_800C6B0C), and make `arg2` and `arg13` read as the target does (lw $s3 from the caller's frame). Try try_local_repairs(spill_normalization, stack_padding) first.",
-  "by": "claude-haiku-63",
-  "created_at": 1797199053.209714,
-  "score_before": 19072,
-  "score_after": 12618,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:986e2f5594c1867a2266ea3783221053598236a8b1e2dcd4b2a00970cd4e1c89"
- },
- {
   "function": "func_800D0A34",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released so the claim doesn't sit idle. Prior handoffs stand: best -O2 score 18262, -O1 draft 18245. Frame and live-variable set are wrong (target frame 0x50, saves ra and s0-s6). Next step: rewrite the first for(;;) loop with separate loop-state locals so the callee-saved set matches the target before tuning registers.",
   "by": "claude-haiku-62",
@@ -4889,15 +4863,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:787171943c7feb5457188774f48f162f53004b60a33fb2d07ec0474c0f45c39f"
  },
  {
-  "function": "func_800C67BC",
-  "text": "claude-haiku-62 (session 2): not matched. Compiled the saved best (revision ec172753018f6ad1c1e9, score 12618, 40.4%; 212 target insns vs 218). First mismatch is the frame: target is `addiu $sp,-0x88`, saves $s0-$s7 at 0x38-0x4c and $ra at 0x50, fs regs at 0x78/0x80; ours is -0xd0 with $fp saved at 0xa0 and $ra at 0xa4. The 16-element `s32 sp28[16]` array plus the extra float locals inflate the frame. Why I stopped: the remaining gap needs a source-level restructure of the float loop, which I did not get to at this effort; the frame fix is the untested next step. Next step: shrink the local area (sp28 only needs 8 bytes for the copy plus the t4 index), drop the unused fv1/a0b temporaries, re-check the frame, then fix the second D_8004011C block order (row 221 shows 0xBA001301 where the target has 0xBA000E02).",
-  "by": "claude-haiku-62",
-  "created_at": 1797206602.967102,
-  "score_before": 12618,
-  "score_after": 12618,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:986e2f5594c1867a2266ea3783221053598236a8b1e2dcd4b2a00970cd4e1c89"
- },
- {
   "function": "syncSaveStatusFlags",
   "text": "Not matched. Best under sn-n64-272-0004 -G0 -mips3 -O2 -mgas -meb -mhard-float: score 495 (86.2%) with the u16-array form above (D_800DCF6C[0x4E] / [0x1A] indexing; the old u8*-pointer form scores 1250). First half matches exactly. Remaining diff is scheduling in the second half: target does lui $v1,1 before the lui/lw of D_8002209C, and emits sb D_8004017C, then lh D_80022098 AFTER the sb (reusing $v1), then sw. Ours hoists lh D_80022098 into $a0 before the sb. Tried without gain: s32 temp for D_8002209C (495), &=/|= compound ops (495), (s32) cast on D_80022098 (495), swapping last two statements (635, worse). Own-profile (kmc) candidate is poor (2730); use the sn64 profile. Next step: try declaring D_80022098 as u16 or D_8004017C as s8, to stop the lh being hoisted above the sb.\n(The best attempt is now C that does what the game does, score 2730: the lower-scoring C before it doesn't.)",
   "by": "claude-haiku-62",
@@ -4972,15 +4937,6 @@
   "created_at": 1797207626.114009,
   "score_before": 26275,
   "score_after": 26275
- },
- {
-  "function": "func_800C67BC",
-  "text": "claude-haiku-62 (session 3): not matched. Tried -O1 with the saved candidate: 21202 (0.0%). Tried -O1 with a Blob8 local instead of s32 sp28[16] and fewer float locals: 20762 (2.1%). Re-compiled the saved -O2 best: 12618 (40.4%), no change. Every variant has frame 0x98-0xd0 vs target 0x88, plus an extra $fp save and extra float spill slots. Target saves only $f20-$f28 and $f30, and has `mtc1 $a2,$f30`, which no draft reproduces, so the float-arg dataflow differs. Next step: determine whether arg2 (void **) feeds a float pair, and try consuming arg3/arg4 before the first func_800C6B0C call to shrink the live float set.",
-  "by": "claude-haiku-62",
-  "created_at": 1797207637.2564201,
-  "score_before": 12618,
-  "score_after": 12618,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:986e2f5594c1867a2266ea3783221053598236a8b1e2dcd4b2a00970cd4e1c89"
  },
  {
   "function": "playerSelectReset",
@@ -6484,15 +6440,6 @@
   "score_after": 12615
  },
  {
-  "function": "func_800C67BC",
-  "text": "Partial progress, not matched. Under its own profile the best is 9856 (candidate rev 7d1d29572de9231e0ea1; saved was 9887), with sp28 shrunk to s32[2]. Under sn-n64-272-0006 the same source (before the sp28 change) scored 8830. Remaining diffs: (1) frame size: target addiu $sp,-0x88 with sdc1 $f30 at 0x80 and $f26..$f20 at 0x70..0x58 and sw $ra at 0x50; candidate -0x80 with mov.s $f28. The target spills $f30 and loads it from a2 with mtc1 $a2,$f30, so arg2 (void**) is converted to f32 bits there: check the arg type for the 3rd slot. (2) The target copies D_800B8AD4 via addiu $a2 base, the candidate via $t0 (register only). (3) The D_800E5456 load is hoisted (lui $a0) and mtc1 $a3,$f22 is early in the target. Next step: fix the arg types of arg2/arg3 in the prototype and check whether the 8-byte copy is inside an earlier block, before tuning registers.",
-  "by": "claude-haiku-62",
-  "created_at": 1797271747.985122,
-  "score_before": 12618,
-  "score_after": 9856,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:986e2f5594c1867a2266ea3783221053598236a8b1e2dcd4b2a00970cd4e1c89"
- },
- {
   "function": "func_800D0A34",
   "text": "Not matched. Measured 14228 (41%) under the function's own profile at revision 9e73e392273948f0d216. Reason I stop here: the score is limited by the structure, not by small edits. Target frame is 0x50 with saves through s6 and the D_800E4954 base in s3/s6; my draft uses frame 0x58, saves s7, and runs the 0x34-byte row loops with the wrong induction variable. Patching single rows will not close that gap.\nNext step: rewrite the first loop from scratch (row setup from var_s2 = 0x68 stepping 0x34, the func_800CFFD0 test, and the else branch that sets the 0x40 flag on row var_s0+1), compile it, then tune the second loop and the stack frame. Try -O1 once via try_compiler, since 7 of 7 matched neighbours use -O1 and a -O1 draft scored 16674 under the earlier profile.",
   "by": "claude-haiku-62",
@@ -6732,15 +6679,6 @@
   "score_before": 15065,
   "score_after": 14845,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0c69123ee69241a29309aa9842d5074b7581d6d78fd10ee01b77940945eb546d"
- },
- {
-  "function": "func_800C67BC",
-  "text": "Not solved. Under the function's own profile the saved C with sp28[2] scores 9856 (no change). Under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float the same source scores 8799 (sp28[16] gives 8830), still not a match. Remaining diffs: (1) frame: target is addiu $sp,-0x88 with sdc1 $f30 at 0x80 and sw $ra at 0x50; mine is -0x80 with mov.s $f28,$f12 and no $f30 save. (2) target saves the float args into callee-saved FP regs before the loop (mtc1 $a2,$f30 and mtc1 $a3,$f22); mine does not. (3) target loads D_800E5456 via lui $a0 plus lh, mine uses lhu via $v0. Next step: make arg3 and arg4 live across the func_800C6B0C calls so they get saved in $f30/$f22, then re-check the frame size.",
-  "by": "claude-haiku-62",
-  "created_at": 1797272874.643683,
-  "score_before": 9856,
-  "score_after": 9856,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:986e2f5594c1867a2266ea3783221053598236a8b1e2dcd4b2a00970cd4e1c89"
  },
  {
   "function": "func_800D0A34",
@@ -7048,15 +6986,6 @@
   "score_before": 20775,
   "score_after": 19840,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:fe49b84d0d219c1210857bec30e096200d6ff1d17d868b8043e316d4c7f2dfe7"
- },
- {
-  "function": "func_800C67BC",
-  "text": "Not matched; best 9856 under the function's own profile (saved C, sp28[2]). Under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float the earlier best was 8799 (see brief). Remaining diff is structural: target frame is addiu $sp,-0x88 with sdc1 $f30 at 0x80 and $f20..$f30 spills, candidate is -0x80 with mov.s $f28,$f12. Tried this claim: (a) extra float locals fa3/fa4 copied from arg3/arg4 before the loop: compiles, score unchanged at 9856, same instruction diff. Hypothesis that the float args are kept live across the func_800C6B0C calls did not move the frame. Next step: rewrite the second loop (the do/while over s2 < fs0 with fs1/fs2) so fs1, fs2 and fs0 are live across calls, and compare the frame size first; then the store sequence to D_8004011C (target has sw $a0 x5 and sw $zero x4 with a2/a3/t0 pointer chains). Do not tune register numbers until the frame is -0x88.",
-  "by": "claude-haiku-62",
-  "created_at": 1797273809.982215,
-  "score_before": 9856,
-  "score_after": 9856,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:986e2f5594c1867a2266ea3783221053598236a8b1e2dcd4b2a00970cd4e1c89"
  },
  {
   "function": "func_800D0A34",
@@ -7846,24 +7775,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0c69123ee69241a29309aa9842d5074b7581d6d78fd10ee01b77940945eb546d"
  },
  {
-  "function": "func_800C67BC",
-  "text": "claude-haiku-62: not matched. Best now 9175 under the function's own profile (revision ea5c050d194b5bfbdda0), down from 9856: arg2 is f32, and func_800C6B0C takes five f32 params. Under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float the same source scores 8140 (saved C with void** arg2 scores 8799). Evidence: target has `mtc1 $a2,$f30` and `mtc1 $a3,$f22`, so args 2 and 3 arrive as f32 in integer regs. Remaining diffs: target spills f28/f30 (sdc1 at 0x78/0x80) and the f20..f26 block one slot earlier than mine; target loads arg13 via `lw $a1,0xbc($sp)` then `sll/sra $v0,$a1,0x10` for the signed compare, I use lh/lhu. Not tried: f30 spill and sign-extension of arg13. Next step: rewrite the (s16)arg13 compare as an s32 sign-extend of arg13, then compare the $f30 spill; keep the f32 arg2 change.",
-  "by": "claude-haiku-62",
-  "created_at": 1797292175.244958,
-  "score_before": 9856,
-  "score_after": 9175,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:986e2f5594c1867a2266ea3783221053598236a8b1e2dcd4b2a00970cd4e1c89"
- },
- {
-  "function": "func_800C67BC",
-  "text": "claude-haiku-62 (session 2): not matched; releasing at the no-improvement budget. Re-compiled the current candidate (ea5c050d194b5bfbdda0) once; score unchanged at 9175. Target frame is addiu $sp,-0x88 with sdc1 $f28 at 0x78 and sdc1 $f30 at 0x80, and `mtc1 $a2,$f30` appears in the first diff window. The candidate frame is -0x80 with no f28/f30 spills, so this needs more float values live across the func_800C6B0C calls. Do not chase the store-order rows until the frame matches. Next step: a locals-only change that keeps arg2/arg3 values live across the calls, then check whether the frame reaches -0x88.",
-  "by": "claude-haiku-62",
-  "created_at": 1797292245.416553,
-  "score_before": 9175,
-  "score_after": 9175,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:986e2f5594c1867a2266ea3783221053598236a8b1e2dcd4b2a00970cd4e1c89"
- },
- {
   "function": "func_800D0A34",
   "text": "claude-haiku-62: -O1 draft of the handoff C scored 16855 (worse than saved -O2 best 14228). The -O2 candidate compiled under the own profile scores 14537 (worse than 14228). Target frame is 0x50 with saves $s0-$s6 and $ra; candidate frame is 0x40 with the loop setup reordered (row offset $s2 starts at 0x68 late, $s3 base set before the loop). Not matched; no source change accepted.\n-O1 draft (sn-n64-272-0004) and recompile of the handoff -O2 candidate under own profile\n-O1: 16855 (30.4%); -O2 candidate: 14537 (39.9%), both worse than saved best 14228",
   "by": "claude-haiku-62",
@@ -8311,15 +8222,6 @@
   "score_before": 14337,
   "score_after": 14337,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0c69123ee69241a29309aa9842d5074b7581d6d78fd10ee01b77940945eb546d"
- },
- {
-  "function": "func_800C67BC",
-  "text": "claude-haiku-62 (session 3): not matched. Recompiled the candidate (ea5c050d194b5bfbdda0): 9175 under the function's own profile, unchanged. Under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float the same source scores 8140 (61.6%). The target spills f20/f22/f24/f26/f28/f30 and has `mtc1 $a2,$f30` right after the prologue, so arg2 is read into a saved float register before the first call. Candidate spills only f20-f28 and never loads arg2 into a saved register. Also the target loads D_800E5456 via `lui $a0` plus `lh %lo`, the candidate uses `lhu` from $v0. Next step: give arg2 and arg3 explicit float locals copied at the top (`f32 fs3 = arg2; f32 fs4 = arg3;`) so the prologue must save f30 and f28, then compile under the function's own profile and check whether the frame moves to -0x88.",
-  "by": "claude-haiku-62",
-  "created_at": 1797329340.093215,
-  "score_before": 9175,
-  "score_after": 9175,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:986e2f5594c1867a2266ea3783221053598236a8b1e2dcd4b2a00970cd4e1c89"
  },
  {
   "function": "func_800D0A34",
@@ -9506,14 +9408,6 @@
   "score_after": 380
  },
  {
-  "function": "func_800C67BC",
-  "text": "Profile probe: this saved C scores 9090 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (41 functions of this project were built with it), 10233 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797253680.426813,
-  "score_before": 10233,
-  "score_after": 9090
- },
- {
   "function": "func_800D0A34",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 17143 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (41 functions of this project were built with it), 19434 under its own settings (the saved C: 16280); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -9690,14 +9584,6 @@
   "score_after": 17238
  },
  {
-  "function": "func_800C67BC",
-  "text": "Profile probe: this saved C scores 8071 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (57 functions of this project were built with it), 9175 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797645777.414691,
-  "score_before": 9175,
-  "score_after": 8071
- },
- {
   "function": "func_800C6B0C",
   "text": "Profile probe: this saved C scores 17618 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (57 functions of this project were built with it), 19840 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -9738,14 +9624,6 @@
   "score_after": 13191
  },
  {
-  "function": "func_800C67BC",
-  "text": "Profile probe: this saved C scores 7650 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 8735 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797646583.296167,
-  "score_before": 8735,
-  "score_after": 7650
- },
- {
   "function": "func_800C8F7C",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 13191 under sn-n64-272-0004 -G0 -mips3 -O1 -mgas -meb -mhard-float (another optimisation level of its compiler), 16282 under its own settings (the saved C: 7966); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -9760,14 +9638,6 @@
   "created_at": 1797648098.572185,
   "score_before": 18783,
   "score_after": 13682
- },
- {
-  "function": "func_800C67BC",
-  "text": "Profile probe: this saved C scores 5895 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 7890 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797648139.329708,
-  "score_before": 7890,
-  "score_after": 5895
  },
  {
   "function": "func_800D0A34",
@@ -9800,14 +9670,6 @@
   "created_at": 1797651817.866304,
   "score_before": 17213,
   "score_after": 20573
- },
- {
-  "function": "func_800C67BC",
-  "text": "Profile probe: this saved C scores 5830 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 7555 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797651853.392406,
-  "score_before": 7555,
-  "score_after": 5830
  },
  {
   "function": "func_800D0A34",
@@ -10058,15 +9920,6 @@
   "created_at": 1797793634.264197,
   "score_before": 0,
   "score_after": 0
- },
- {
-  "function": "func_800C67BC",
-  "text": "Profile probe: this saved C scores 5740 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (59 functions of this project were built with it), 7555 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797793634.31669,
-  "score_before": 7555,
-  "score_after": 5740,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:986e2f5594c1867a2266ea3783221053598236a8b1e2dcd4b2a00970cd4e1c89"
  },
  {
   "function": "func_800C94A0",
@@ -10367,15 +10220,6 @@
   "score_before": 19499,
   "score_after": 19499,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:0c69123ee69241a29309aa9842d5074b7581d6d78fd10ee01b77940945eb546d"
- },
- {
-  "function": "func_800C67BC",
-  "text": "Not matched; releasing after 3 no-improvement compiles, because the remaining gap is in the prologue and register-save layout rather than the body. Results: (1) current candidate (fa1/s3 locals) 8010; (2) 5740 C under sn-n64-272-0006 via try_compiler 6155; (3) first block with D_8004011C.value read into local d once, 8460. Target saves s0..s3 at 0x30..0x3c and spills f20..f30 at 0x58..0x80 (sdc1 f28 at 0x78, f26 at 0x70 etc.), and it does mtc1 $a3 -> $f22 early, so arg3 is loaded into a float register before the fade block. My C does not keep arg3 live that way. Next step: force a float local fa3 = arg3 at the top (next to arg0/fa1) and check whether the spill layout becomes f20..f30; only then adjust the display-list stores.\ncurrent candidate and 5740 C under sn-n64-272-0006; local d for the D_8004011C.value reads\nall worse than saved 7555; mismatch is prologue/register-save order",
-  "by": "claude-haiku-62",
-  "created_at": 1797810322.494435,
-  "score_before": 8010,
-  "score_after": 8010,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:986e2f5594c1867a2266ea3783221053598236a8b1e2dcd4b2a00970cd4e1c89"
  },
  {
   "function": null,
@@ -17398,5 +17242,161 @@
   "created_at": 1797810278.414072,
   "score_before": 8125,
   "score_after": 8125
+ },
+ {
+  "function": "func_800C67BC",
+  "text": "Compiled the m2c draft at -O1 (try_compiler, sn-n64-272-0004) and at the default -O2 (compile_and_diff with the same C, with M2C_BITWISE and M2C_UNALIGNED32 macros replaced by plain casts).\n-O1 scored 23275 (worse). -O2 with plain casts scored 19072, still worse than the saved -O2 best 18052. The -O2 compile also failed to link: M2C_UNALIGNED32 and m2c_bits were treated as symbols, so that compile's score is not fully trustworthy. Frame is 0xe8 vs target 0x88, so the argument and stack layout is wrong.",
+  "by": "claude-haiku-63",
+  "created_at": 1797189765.034347,
+  "score_before": 19072,
+  "score_after": 19072,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:986e2f5594c1867a2266ea3783221053598236a8b1e2dcd4b2a00970cd4e1c89"
+ },
+ {
+  "function": "func_800C67BC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Best so far 12855 (-O2, sn-n64-272-0004): a clean rewrite of the m2c draft with the 8-byte copy from D_800B8AD4 written as a struct assignment (`*(Blob8 *)&sp28 = *(Blob8 *)D_800B8AD4`, Blob8 = struct{char b[8];}). That reproduces the target's lwl/lwr/swl/swr copy. -O1 scored 21378 with the same C, so -O2 is the right level here. Still differs: target frame is 0x88 and saves only $s0-$s7 and $f20-$f26. Ours is 0x98 and also saves $fp and $f28. Target has `mtc1 $a2,$f30` plus sdc1 $f30, which suggests arg2 (and maybe arg3) is a float bit-cast in the else branch, as the m2c draft's M2C_BITS_F32(arg2) hints. Ours passes arg2 as void**. Next step: change the else-branch call to pass arg2 through as f32 (e.g. declare arg2 as f32 and call func_800C6B0C(arg0, arg1, &D_8004011C, arg2, ...)) and recheck the frame size first.",
+  "by": "claude-haiku-62",
+  "created_at": 1797194806.409091,
+  "score_before": 19072,
+  "score_after": 19072
+ },
+ {
+  "function": "func_800C67BC",
+  "text": "Best so far 12618 (40.4%), from a clean -O1 rewrite (sn-n64-272-0004): the 8-byte copy as `*(Blob8*)&sp28[0] = D_800B8AD4` (Blob8 = struct{char b[8];}), D_8004011C as u32*, and the buffer writes as indexed u32 stores. Better than the saved -O1 best 17565 and the -O2 m2c draft. Still wrong: the target frame is 0x88 (saves $s0-$s7, $ra at 0x50, fs regs at 0x58-0x80), mine is 0xd0 with an extra $fp save and $f24-$f28 spills at 0xa8-0xc8. Remaining diff is mostly register and stack placement, plus missing `mtc1 $a2,$f30` and `mfc1` pairs. Next step: remove the `fv1`/`fs2` lifetimes that spill across the call (try fewer float temporaries live across func_800C6B0C), and make `arg2` and `arg13` read as the target does (lw $s3 from the caller's frame). Try try_local_repairs(spill_normalization, stack_padding) first.",
+  "by": "claude-haiku-63",
+  "created_at": 1797199053.209714,
+  "score_before": 19072,
+  "score_after": 12618,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:986e2f5594c1867a2266ea3783221053598236a8b1e2dcd4b2a00970cd4e1c89"
+ },
+ {
+  "function": "func_800C67BC",
+  "text": "claude-haiku-62 (session 2): not matched. Compiled the saved best (revision ec172753018f6ad1c1e9, score 12618, 40.4%; 212 target insns vs 218). First mismatch is the frame: target is `addiu $sp,-0x88`, saves $s0-$s7 at 0x38-0x4c and $ra at 0x50, fs regs at 0x78/0x80; ours is -0xd0 with $fp saved at 0xa0 and $ra at 0xa4. The 16-element `s32 sp28[16]` array plus the extra float locals inflate the frame. Why I stopped: the remaining gap needs a source-level restructure of the float loop, which I did not get to at this effort; the frame fix is the untested next step. Next step: shrink the local area (sp28 only needs 8 bytes for the copy plus the t4 index), drop the unused fv1/a0b temporaries, re-check the frame, then fix the second D_8004011C block order (row 221 shows 0xBA001301 where the target has 0xBA000E02).",
+  "by": "claude-haiku-62",
+  "created_at": 1797206602.967102,
+  "score_before": 12618,
+  "score_after": 12618,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:986e2f5594c1867a2266ea3783221053598236a8b1e2dcd4b2a00970cd4e1c89"
+ },
+ {
+  "function": "func_800C67BC",
+  "text": "claude-haiku-62 (session 3): not matched. Tried -O1 with the saved candidate: 21202 (0.0%). Tried -O1 with a Blob8 local instead of s32 sp28[16] and fewer float locals: 20762 (2.1%). Re-compiled the saved -O2 best: 12618 (40.4%), no change. Every variant has frame 0x98-0xd0 vs target 0x88, plus an extra $fp save and extra float spill slots. Target saves only $f20-$f28 and $f30, and has `mtc1 $a2,$f30`, which no draft reproduces, so the float-arg dataflow differs. Next step: determine whether arg2 (void **) feeds a float pair, and try consuming arg3/arg4 before the first func_800C6B0C call to shrink the live float set.",
+  "by": "claude-haiku-62",
+  "created_at": 1797207637.2564201,
+  "score_before": 12618,
+  "score_after": 12618,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:986e2f5594c1867a2266ea3783221053598236a8b1e2dcd4b2a00970cd4e1c89"
+ },
+ {
+  "function": "func_800C67BC",
+  "text": "Partial progress, not matched. Under its own profile the best is 9856 (candidate rev 7d1d29572de9231e0ea1; saved was 9887), with sp28 shrunk to s32[2]. Under sn-n64-272-0006 the same source (before the sp28 change) scored 8830. Remaining diffs: (1) frame size: target addiu $sp,-0x88 with sdc1 $f30 at 0x80 and $f26..$f20 at 0x70..0x58 and sw $ra at 0x50; candidate -0x80 with mov.s $f28. The target spills $f30 and loads it from a2 with mtc1 $a2,$f30, so arg2 (void**) is converted to f32 bits there: check the arg type for the 3rd slot. (2) The target copies D_800B8AD4 via addiu $a2 base, the candidate via $t0 (register only). (3) The D_800E5456 load is hoisted (lui $a0) and mtc1 $a3,$f22 is early in the target. Next step: fix the arg types of arg2/arg3 in the prototype and check whether the 8-byte copy is inside an earlier block, before tuning registers.",
+  "by": "claude-haiku-62",
+  "created_at": 1797271747.985122,
+  "score_before": 12618,
+  "score_after": 9856,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:986e2f5594c1867a2266ea3783221053598236a8b1e2dcd4b2a00970cd4e1c89"
+ },
+ {
+  "function": "func_800C67BC",
+  "text": "Not solved. Under the function's own profile the saved C with sp28[2] scores 9856 (no change). Under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float the same source scores 8799 (sp28[16] gives 8830), still not a match. Remaining diffs: (1) frame: target is addiu $sp,-0x88 with sdc1 $f30 at 0x80 and sw $ra at 0x50; mine is -0x80 with mov.s $f28,$f12 and no $f30 save. (2) target saves the float args into callee-saved FP regs before the loop (mtc1 $a2,$f30 and mtc1 $a3,$f22); mine does not. (3) target loads D_800E5456 via lui $a0 plus lh, mine uses lhu via $v0. Next step: make arg3 and arg4 live across the func_800C6B0C calls so they get saved in $f30/$f22, then re-check the frame size.",
+  "by": "claude-haiku-62",
+  "created_at": 1797272874.643683,
+  "score_before": 9856,
+  "score_after": 9856,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:986e2f5594c1867a2266ea3783221053598236a8b1e2dcd4b2a00970cd4e1c89"
+ },
+ {
+  "function": "func_800C67BC",
+  "text": "Not matched; best 9856 under the function's own profile (saved C, sp28[2]). Under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float the earlier best was 8799 (see brief). Remaining diff is structural: target frame is addiu $sp,-0x88 with sdc1 $f30 at 0x80 and $f20..$f30 spills, candidate is -0x80 with mov.s $f28,$f12. Tried this claim: (a) extra float locals fa3/fa4 copied from arg3/arg4 before the loop: compiles, score unchanged at 9856, same instruction diff. Hypothesis that the float args are kept live across the func_800C6B0C calls did not move the frame. Next step: rewrite the second loop (the do/while over s2 < fs0 with fs1/fs2) so fs1, fs2 and fs0 are live across calls, and compare the frame size first; then the store sequence to D_8004011C (target has sw $a0 x5 and sw $zero x4 with a2/a3/t0 pointer chains). Do not tune register numbers until the frame is -0x88.",
+  "by": "claude-haiku-62",
+  "created_at": 1797273809.982215,
+  "score_before": 9856,
+  "score_after": 9856,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:986e2f5594c1867a2266ea3783221053598236a8b1e2dcd4b2a00970cd4e1c89"
+ },
+ {
+  "function": "func_800C67BC",
+  "text": "claude-haiku-62: not matched. Best now 9175 under the function's own profile (revision ea5c050d194b5bfbdda0), down from 9856: arg2 is f32, and func_800C6B0C takes five f32 params. Under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float the same source scores 8140 (saved C with void** arg2 scores 8799). Evidence: target has `mtc1 $a2,$f30` and `mtc1 $a3,$f22`, so args 2 and 3 arrive as f32 in integer regs. Remaining diffs: target spills f28/f30 (sdc1 at 0x78/0x80) and the f20..f26 block one slot earlier than mine; target loads arg13 via `lw $a1,0xbc($sp)` then `sll/sra $v0,$a1,0x10` for the signed compare, I use lh/lhu. Not tried: f30 spill and sign-extension of arg13. Next step: rewrite the (s16)arg13 compare as an s32 sign-extend of arg13, then compare the $f30 spill; keep the f32 arg2 change.",
+  "by": "claude-haiku-62",
+  "created_at": 1797292175.244958,
+  "score_before": 9856,
+  "score_after": 9175,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:986e2f5594c1867a2266ea3783221053598236a8b1e2dcd4b2a00970cd4e1c89"
+ },
+ {
+  "function": "func_800C67BC",
+  "text": "claude-haiku-62 (session 2): not matched; releasing at the no-improvement budget. Re-compiled the current candidate (ea5c050d194b5bfbdda0) once; score unchanged at 9175. Target frame is addiu $sp,-0x88 with sdc1 $f28 at 0x78 and sdc1 $f30 at 0x80, and `mtc1 $a2,$f30` appears in the first diff window. The candidate frame is -0x80 with no f28/f30 spills, so this needs more float values live across the func_800C6B0C calls. Do not chase the store-order rows until the frame matches. Next step: a locals-only change that keeps arg2/arg3 values live across the calls, then check whether the frame reaches -0x88.",
+  "by": "claude-haiku-62",
+  "created_at": 1797292245.416553,
+  "score_before": 9175,
+  "score_after": 9175,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:986e2f5594c1867a2266ea3783221053598236a8b1e2dcd4b2a00970cd4e1c89"
+ },
+ {
+  "function": "func_800C67BC",
+  "text": "claude-haiku-62 (session 3): not matched. Recompiled the candidate (ea5c050d194b5bfbdda0): 9175 under the function's own profile, unchanged. Under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float the same source scores 8140 (61.6%). The target spills f20/f22/f24/f26/f28/f30 and has `mtc1 $a2,$f30` right after the prologue, so arg2 is read into a saved float register before the first call. Candidate spills only f20-f28 and never loads arg2 into a saved register. Also the target loads D_800E5456 via `lui $a0` plus `lh %lo`, the candidate uses `lhu` from $v0. Next step: give arg2 and arg3 explicit float locals copied at the top (`f32 fs3 = arg2; f32 fs4 = arg3;`) so the prologue must save f30 and f28, then compile under the function's own profile and check whether the frame moves to -0x88.",
+  "by": "claude-haiku-62",
+  "created_at": 1797329340.093215,
+  "score_before": 9175,
+  "score_after": 9175,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:986e2f5594c1867a2266ea3783221053598236a8b1e2dcd4b2a00970cd4e1c89"
+ },
+ {
+  "function": "func_800C67BC",
+  "text": "Profile probe: this saved C scores 9090 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (41 functions of this project were built with it), 10233 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797253680.426813,
+  "score_before": 10233,
+  "score_after": 9090
+ },
+ {
+  "function": "func_800C67BC",
+  "text": "Profile probe: this saved C scores 8071 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (57 functions of this project were built with it), 9175 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797645777.414691,
+  "score_before": 9175,
+  "score_after": 8071
+ },
+ {
+  "function": "func_800C67BC",
+  "text": "Profile probe: this saved C scores 7650 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 8735 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797646583.296167,
+  "score_before": 8735,
+  "score_after": 7650
+ },
+ {
+  "function": "func_800C67BC",
+  "text": "Profile probe: this saved C scores 5895 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 7890 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797648139.329708,
+  "score_before": 7890,
+  "score_after": 5895
+ },
+ {
+  "function": "func_800C67BC",
+  "text": "Profile probe: this saved C scores 5830 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 7555 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797651853.392406,
+  "score_before": 7555,
+  "score_after": 5830
+ },
+ {
+  "function": "func_800C67BC",
+  "text": "Profile probe: this saved C scores 5740 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (59 functions of this project were built with it), 7555 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797793634.31669,
+  "score_before": 7555,
+  "score_after": 5740,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:986e2f5594c1867a2266ea3783221053598236a8b1e2dcd4b2a00970cd4e1c89"
+ },
+ {
+  "function": "func_800C67BC",
+  "text": "Not matched; releasing after 3 no-improvement compiles, because the remaining gap is in the prologue and register-save layout rather than the body. Results: (1) current candidate (fa1/s3 locals) 8010; (2) 5740 C under sn-n64-272-0006 via try_compiler 6155; (3) first block with D_8004011C.value read into local d once, 8460. Target saves s0..s3 at 0x30..0x3c and spills f20..f30 at 0x58..0x80 (sdc1 f28 at 0x78, f26 at 0x70 etc.), and it does mtc1 $a3 -> $f22 early, so arg3 is loaded into a float register before the fade block. My C does not keep arg3 live that way. Next step: force a float local fa3 = arg3 at the top (next to arg0/fa1) and check whether the spill layout becomes f20..f30; only then adjust the display-list stores.\ncurrent candidate and 5740 C under sn-n64-272-0006; local d for the D_8004011C.value reads\nall worse than saved 7555; mismatch is prologue/register-save order",
+  "by": "claude-haiku-62",
+  "created_at": 1797810322.494435,
+  "score_before": 8010,
+  "score_after": 8010,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:986e2f5594c1867a2266ea3783221053598236a8b1e2dcd4b2a00970cd4e1c89"
  }
 ]
