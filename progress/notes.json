@@ -2401,15 +2401,6 @@
   "score_after": 16222
  },
  {
-  "function": "func_800C7790",
-  "text": "Plain-C redraft (straight-line stores through dl/a3/a1 pointers, pointer-store ordering per the asm: D_8011C294 = dl+0,2,4,6,8,10,12,14; D_800E6114 = a3,+2,+4,+6,+8,+10 words; D_80176300 = a1,+2,+4,+6,+8) scores 12332, worse than saved 11487. Remaining mismatch is mostly the frame: target has a 0x20 frame and saves s0-s6, i.e. about 7 constants (0xBA000C02, 0xBA000E02, 0xFC119623, 0xFF2FFFFF, 0xBB000001, 0x80008000, 0xB900031D, 0x504A50, 0xFCFFFFFF, 0xFFFE793C, 0xBA001301, 0xB6000000, 0xE7000000) are hoisted into registers and live across the whole body. Declaring them as named local u32 variables did not change the score (revision 3d1699ea7ded64ed70f0). Next step: find a source form that keeps those constants live, e.g. one shared block/macro helper or a loop over the two sub-lists; try_local_repairs(compare=true) on the saved best for spill_normalization and stack_padding. Do not repeat plain constant-local hoisting.",
-  "by": "claude-haiku-63",
-  "created_at": 1797189299.604373,
-  "score_before": 14945,
-  "score_after": 12332,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:52e8b89aa07961d4642ccc73d3462b1877f48e80f72e6cd0616c73f19ce5fb24"
- },
- {
   "function": "func_800CAC18",
   "text": "[Released without compiling it once; notes not checked by a compile.] Tried the m2c draft at the neighbours' -O1 profile (try_compiler, sn-n64-272-0004 -G0 -mips3 -O1): score 13318, worse than the -O1 best of 9968 recorded for this function. Mismatch is structural: target frame is 0x40 with s0-s7 and ra saved; the draft's frame is 0x28. The target hoists the address constants (D_800DCBF8, D_800DCCA0, D_800E54C0, D_800DCD00, lui 0x600) into saved registers, and it keeps D_800E545C and D_8004011C live across the calls. Non-reducible flowgraph in the draft, so the gotos may be the wrong shape. Next step: rebuild the control flow from get_assembly (the loop header at the 0x800CACxx entry and the three branches on D_800E5450 bits 1/3/8), then rewrite the body with those address constants as locals before tuning registers.",
   "by": "claude-haiku-63",
@@ -3451,15 +3442,6 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:08eb8647d203c334dd4408ff2ba65b905000a7a8774a7d671a44f21957907512"
  },
  {
-  "function": "func_800C7790",
-  "text": "claude-haiku-63: best 11357 (31.9%), from a rewrite with 7 u32 constant locals (k1..k7) and u32* pointer stores. Target frame is 0x20 and saves s0-s6 plus ra, so the constants are held in saved regs. Mine has frame 0x10 and uses t/a regs. Trials: the original draft scored 11487; the constant-local version scored 11357. Remaining diffs: the target loads about 12 distinct constants up front (0xBA000C02, 0xBA000E02, 0xFC119623, 0xFF2FFFFF, 0xBB000001, 0x80008000, 0xB900031D, 0x504A50, 0xFCFFFFFF, 0xFFFE793C, 0xBB000000, 0xBA001301), and it uses D_800E5FD0 where my draft uses D_800F8D20 in the first list, so the pointer assignment order is wrong. Next step: determine which display-list base (D_800F8D20 vs D_800E5FD0) is written first, and whether the constants are declared as more locals to force 7 saved regs. Try a version with 12 constant locals and the base assignments reordered to match the target.",
-  "by": "claude-haiku-62",
-  "created_at": 1797194561.464451,
-  "score_before": 12332,
-  "score_after": 11357,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:52e8b89aa07961d4642ccc73d3462b1877f48e80f72e6cd0616c73f19ce5fb24"
- },
- {
   "function": "func_800CAC18",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-63: claimed but not compiled this session; released unattempted. Previous best 9858 (see the handoff). The m2c draft's frame is 0x28 vs target 0x40 (s0-s7 + ra saved), and the target hoists address constants into saved regs. Next step: compile the -O2 profile first (the draft was scored under -O1 only), then try 8-10 saved-reg local constants as in func_800C7790's approach.",
   "by": "claude-haiku-62",
@@ -4402,24 +4384,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:77f74229ea627cd56e02c0998f565513422b00579780d06137c98dabc52faf46"
  },
  {
-  "function": "func_800C7790",
-  "text": "claude-haiku-63 (low effort): the remaining gap is the frame and register allocation of the 7 constants (target 0x20 frame with s0-s6 saved; candidate 0x10 frame, t/a regs). Plain store reordering in this candidate does not move the frame, so I am releasing without further compiles. Candidate revision 4292b98b57d6f9da26da scores 11357; saved best 11172 not restored. Next step: restore saved_best, then force the constants into callee-saved regs by keeping them live across a dummy-free reorder of the first block, or by using a single pointer-walking loop for the d/f stores.",
-  "by": "claude-haiku-63",
-  "created_at": 1797198692.833878,
-  "score_before": 11357,
-  "score_after": 11357,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:52e8b89aa07961d4642ccc73d3462b1877f48e80f72e6cd0616c73f19ce5fb24"
- },
- {
-  "function": "func_800C7790",
-  "text": "claude-haiku-63 (low effort): compiled the candidate at revision 84f7541ecbdeb3bd4aa4; score 11172, same as saved best, no improvement. Target is 167 insns with a 0x20 frame (s0-s6 saved); candidate is 147 insns with a 0x10 frame. The difference is structural: target has 13 sw $zero,4(a0) and s1 spills, and candidate has different pointer-base ordering. Next step: try_local_repairs with stack_padding/spill_normalization after forcing the seven k-constants into callee-saved locals; do not tune store order before the frame matches.",
-  "by": "claude-haiku-63",
-  "created_at": 1797198755.2619252,
-  "score_before": 11357,
-  "score_after": 11172,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:52e8b89aa07961d4642ccc73d3462b1877f48e80f72e6cd0616c73f19ce5fb24"
- },
- {
   "function": "func_800CC084",
   "text": "claude-haiku-63 (low effort): cannot get closer from here. Both compiles failed with \"invalid operands to binary +\": the m2c draft adds array bases to each other (D_800DC724 + D_800400F0, D_800DC6E8 + offsets), which is not valid C. The cell table needs a struct view (stride 0xC, u16 at +2) before any arithmetic is written. The literal break 1,1 on the cell-lookup failure path (same blocker as func_800D16B0) is also unresolved. Next step: write the table as a struct array and test whether any plain C path emits break 1,1.",
   "by": "claude-haiku-63",
@@ -5006,15 +4970,6 @@
   "score_before": 275,
   "score_after": 275,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:14a42af4288e176f6f9463e2c0c3652be010aa2d89b287186a7336db9b245727"
- },
- {
-  "function": "func_800C7790",
-  "text": "claude-haiku-63 (low effort): no match. Saved best 11172 (rev ea125fe827b1df89f8da, named k-locals) still stands. Tried: try_local_repairs stack_padding/spill_normalization (no applicable untried repairs); replacing the k-locals with literal stores (rev d21111b01fab8e1102d7) scored 11357, worse, discarded. Target keeps seven constants in s0-s6 with a 0x20 frame; candidates use t/a regs with a 0x10 frame. Next step: try forcing the frame with a local that is live across the whole function (e.g. keep d/e/f in named u32* locals used after all stores), then compare the frame size before touching registers.",
-  "by": "claude-haiku-63",
-  "created_at": 1797206056.652051,
-  "score_before": 11172,
-  "score_after": 11172,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:52e8b89aa07961d4642ccc73d3462b1877f48e80f72e6cd0616c73f19ce5fb24"
  },
  {
   "function": "func_800CAC18",
@@ -6611,15 +6566,6 @@
   "score_after": 30
  },
  {
-  "function": "func_800C7790",
-  "text": "Haiku-63: Rechecked the saved best (rev ecc564f441be, permuter-derived): score 9887 (40.7%), 169 differing rows. Local repair variants (temporary_hoist, byte_table_signedness, pointer_local_reuse, signedness, declaration_order) scored 9887 (no change) or 10082. The mismatch is structural: the target has a 0x20 frame and keeps seven constants in s0-s6, while every candidate uses a 0x10 frame and t/a registers. Target also writes the display-list words through `sw $zero, 4(a0)` and `addiu v1, a0, 0x20` strides, which the saved C does not reproduce. The saved C is a permuter output, not a source-level reconstruction. Next step: write fresh C from the assembly: a display-list builder that writes the constants through one pointer per list, with the seven constants as locals whose live ranges span the whole function. Do not tune this candidate.",
-  "by": "claude-haiku-63",
-  "created_at": 1797271200.794451,
-  "score_before": 11172,
-  "score_after": 9887,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:52e8b89aa07961d4642ccc73d3462b1877f48e80f72e6cd0616c73f19ce5fb24"
- },
- {
   "function": "checkStackSlot",
   "text": "Session claude-haiku-65: under the project profile the candidate scores 150 (unchanged). Under sn-n64-272-0006 the same while form scores 90. Tried two more under 0006: (a) `mark = var_s1` before the var_s0 setup (90); (b) `mark = 1` after the setup (90). Both emit `move $s3,$s1` before the entry stores, but the target emits it after `beqz $s0` (after the lui/ori of s2). (c) Guard `if (var_s0==NULL) return 0;` plus do-while scored 2392: the compiler rebuilds the loop with a different bottom test. Rejected. Remaining diff is only the placement of the mark copy. Next step: find a while-loop source form where the copy of var_s1 is emitted after the entry guard.",
   "by": "claude-haiku-62",
@@ -6938,14 +6884,6 @@
   "score_before": 320,
   "score_after": 320,
   "handoff_inputs": "52c8f0f39b3e6a27b1cbbb8d3dd71e9c7dc689d742149aa1658bb953ecdcd89f:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:77f74229ea627cd56e02c0998f565513422b00579780d06137c98dabc52faf46"
- },
- {
-  "function": "func_800C7790",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Haiku-62 (session 4): not compiled this session. Prior handoffs agree: saved best rev ecc564f441be scores 9887 with a structural mismatch (target has 0x20 frame and seven constants in s0-s6; candidates use a 0x10 frame with t/a registers). Local repairs gave no gain. Next step: rewrite the display-list writes as one sequence of stores with the constants as locals, and check whether the frame size comes from the locals' count before tuning registers.",
-  "by": "claude-haiku-62",
-  "created_at": 1797272728.915131,
-  "score_before": 9887,
-  "score_after": 9887
  },
  {
   "function": "func_800CAC18",
@@ -7276,15 +7214,6 @@
   "created_at": 1797273672.424262,
   "score_before": 12615,
   "score_after": 12615
- },
- {
-  "function": "func_800C7790",
-  "text": "Haiku-62 (session 5): Two compiles this session, neither better than saved best 9887. (1) Straight-line rewrite with literal constants: 10422. (2) Same with k1..k7 as locals kept live through the function: 10422 (no change). Both show the same structure: target has addiu $sp,-0x20 and spills s1/s3/s2 to the stack (sw $s1,4($sp), sw $s3,0xc($sp), sw $s2,8($sp)); candidates have a -0x10 frame and no spills. So the target keeps about seven constants live at once, while the candidates recompute them. Next step: keep the k1..k7 locals but make them live across the two display-list halves (e.g. take the address of d/e/f into the same loop-free block that reuses the k values after the D_800E6114 stores), then check whether the frame grows to 0x20 before tuning registers.",
-  "by": "claude-haiku-62",
-  "created_at": 1797273678.237919,
-  "score_before": 9887,
-  "score_after": 9887,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:52e8b89aa07961d4642ccc73d3462b1877f48e80f72e6cd0616c73f19ce5fb24"
  },
  {
   "function": "func_800C8F7C",
@@ -8119,15 +8048,6 @@
   "handoff_inputs": "52c8f0f39b3e6a27b1cbbb8d3dd71e9c7dc689d742149aa1658bb953ecdcd89f:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:77f74229ea627cd56e02c0998f565513422b00579780d06137c98dabc52faf46"
  },
  {
-  "function": "func_800C7790",
-  "text": "Haiku-62 (session 5): compiled the saved candidate once (score 9887, same as best). The first mismatch is structural: target has addiu $sp,-0x20 and spills s1, s3, s2 at 4/0xc/8($sp); the candidate has addiu $sp,-0x10 and no spills, so the locals are too few to keep seven constants live. Also the target's d/e/f base-pointer math differs (raw addresses at diff rows 43 and 53 suggest D_800F8D20 and D_800E6120 are swapped in the d/bp expression). No cheap repair found. Next step: write the seven k-constants as locals that are live across the d/e/f stores so the compiler spills three of them, and check which base (D_800F8D20 vs D_800E6120) the first d-store uses.",
-  "by": "claude-haiku-62",
-  "created_at": 1797291764.063333,
-  "score_before": 9887,
-  "score_after": 9887,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:52e8b89aa07961d4642ccc73d3462b1877f48e80f72e6cd0616c73f19ce5fb24"
- },
- {
   "function": "func_800CAC18",
   "text": "claude-haiku-62 (session 3): not matched. Saved best (m2c goto draft, 6323) remains the best; my two stub compiles (scores 12307 and 15993) are worse and should be discarded via get_candidate(base=\"saved_best\"). The target is a 184-insn body with a 0x40 frame; the stub only emits 29 insns, so no control-flow judgment was possible. Note: any sketch must declare D_800E5450 (u16), D_800E5AC0 (f32), D_800E5468 (s16) and the callees first, or it fails to build. Next step: write the full body from the asm, starting with the 0x40 prologue and the `lw $a0, D_800E545C` / `lui $s3, D_800E5450` pattern that repeats 13 times, then compile once.",
   "by": "claude-haiku-62",
@@ -8613,14 +8533,6 @@
   "score_after": 20
  },
  {
-  "function": "func_800C7790",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62: Looked at the first 40 target rows only; no compile made this session. Target frame is 0x20 with s0..s6 live and spills of s1/s2/s3 at 4/8/0xc($sp), and the constants are materialised with lui/ori pairs into callee-saved registers. The saved candidate's -0x10 frame with no spills is the structural gap, as the previous handoff says. Next step: try declaring the seven display-list constants as a single const array or as globals-by-address so the compiler must keep them in s-registers, and check whether the d/e/f base pointers (D_800F8D20, D_800E5FD0, D_801262A0) should be computed as s32 offsets from D_800E4CF0 * stride.",
-  "by": "claude-haiku-62",
-  "created_at": 1797298329.31512,
-  "score_before": 9887,
-  "score_after": 9887
- },
- {
   "function": "func_800CA98C",
   "text": "claude-haiku-62: releasing now, no match. Best saved score is 20 (rev 3da0d6c37a9d9c2ebb96). Tried a flat rewrite with a `u8 *rec` local and u8-pointer arithmetic: score 515, worse. Earlier rounds tried the local rec pointer inside the var_a1=1 branch: still 20. The only remaining diff is register allocation of D_800E545C in that branch ($v1 in the target, $a0 in the draft). Next step: restore saved_best with get_candidate(base=\"saved_best\"), then test a pointer that is live across the func_800C656C branch rather than reloaded.",
   "by": "claude-haiku-62",
@@ -8628,15 +8540,6 @@
   "score_before": 20,
   "score_after": 20,
   "handoff_inputs": "52c8f0f39b3e6a27b1cbbb8d3dd71e9c7dc689d742149aa1658bb953ecdcd89f:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:77f74229ea627cd56e02c0998f565513422b00579780d06137c98dabc52faf46"
- },
- {
-  "function": "func_800C7790",
-  "text": "Not matched. Start from saved_best; my rewrites scored worse.\nasm-order rewrite; named k1..k11 locals\n12417, worse than saved 9887; constants folded to immediates, frame 0x10 not 0x20",
-  "by": "claude-haiku-62",
-  "created_at": 1797328373.486157,
-  "score_before": 9887,
-  "score_after": 9887,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:52e8b89aa07961d4642ccc73d3462b1877f48e80f72e6cd0616c73f19ce5fb24"
  },
  {
   "function": "func_800CAC18",
@@ -10822,15 +10725,6 @@
   "score_before": 20,
   "score_after": 20,
   "handoff_inputs": "52c8f0f39b3e6a27b1cbbb8d3dd71e9c7dc689d742149aa1658bb953ecdcd89f:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:77f74229ea627cd56e02c0998f565513422b00579780d06137c98dabc52faf46"
- },
- {
-  "function": "func_800C7790",
-  "text": "Session 5 (haiku-62): full rewrite in asm store order scores 11767, worse than saved best 9747. The target loads 11 constants up front into s0-s6 and t-regs, saves s0-s6 (frame 0x20), and keeps them live across the whole store run. My version of the same stores (constants declared up front, d/e/f pointers, gDisplayListWritePtr updates in asm order) got a 0x10 frame with no saved regs, so the register pressure is wrong from the first instruction. Target store order (verified from asm): d[0..2] then d2=d+2 with d2[1]=0x2000, gDLWP=d, d2, d+4; d[4..5]; gDLWP=d+6; d[6..7]; gDLWP=d+8; d[8..9]; gRdpListState=e; gDrawListWritePtr=f; gDLWP=d+10, d+12; d[10..11]; gDLWP=d+14; d[12]=0xB6000000, d[13]=0x3000; then the e block and f block. Next step: find a source shape where the constants stay live across the stores (e.g. several stores use the same constant in a different block) so the compiler saves s-regs; test with compiler_experiments before more hand rewrites.\nconstants declared up front in load order, asm store order\n11767, worse than saved 9747; frame 0x10 vs target 0x20",
-  "by": "claude-haiku-62",
-  "created_at": 1797809642.668689,
-  "score_before": 11767,
-  "score_after": 11767,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:52e8b89aa07961d4642ccc73d3462b1877f48e80f72e6cd0616c73f19ce5fb24"
  },
  {
   "function": "func_800CAC18",
@@ -17398,5 +17292,111 @@
   "score_before": 3907,
   "score_after": 3907,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:91fc764034bec1dc76bde0abc3ace4ec8417b92965d6767227565e754b0760bd"
+ },
+ {
+  "function": "func_800C7790",
+  "text": "Plain-C redraft (straight-line stores through dl/a3/a1 pointers, pointer-store ordering per the asm: D_8011C294 = dl+0,2,4,6,8,10,12,14; D_800E6114 = a3,+2,+4,+6,+8,+10 words; D_80176300 = a1,+2,+4,+6,+8) scores 12332, worse than saved 11487. Remaining mismatch is mostly the frame: target has a 0x20 frame and saves s0-s6, i.e. about 7 constants (0xBA000C02, 0xBA000E02, 0xFC119623, 0xFF2FFFFF, 0xBB000001, 0x80008000, 0xB900031D, 0x504A50, 0xFCFFFFFF, 0xFFFE793C, 0xBA001301, 0xB6000000, 0xE7000000) are hoisted into registers and live across the whole body. Declaring them as named local u32 variables did not change the score (revision 3d1699ea7ded64ed70f0). Next step: find a source form that keeps those constants live, e.g. one shared block/macro helper or a loop over the two sub-lists; try_local_repairs(compare=true) on the saved best for spill_normalization and stack_padding. Do not repeat plain constant-local hoisting.",
+  "by": "claude-haiku-63",
+  "created_at": 1797189299.604373,
+  "score_before": 14945,
+  "score_after": 12332,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:52e8b89aa07961d4642ccc73d3462b1877f48e80f72e6cd0616c73f19ce5fb24"
+ },
+ {
+  "function": "func_800C7790",
+  "text": "claude-haiku-63: best 11357 (31.9%), from a rewrite with 7 u32 constant locals (k1..k7) and u32* pointer stores. Target frame is 0x20 and saves s0-s6 plus ra, so the constants are held in saved regs. Mine has frame 0x10 and uses t/a regs. Trials: the original draft scored 11487; the constant-local version scored 11357. Remaining diffs: the target loads about 12 distinct constants up front (0xBA000C02, 0xBA000E02, 0xFC119623, 0xFF2FFFFF, 0xBB000001, 0x80008000, 0xB900031D, 0x504A50, 0xFCFFFFFF, 0xFFFE793C, 0xBB000000, 0xBA001301), and it uses D_800E5FD0 where my draft uses D_800F8D20 in the first list, so the pointer assignment order is wrong. Next step: determine which display-list base (D_800F8D20 vs D_800E5FD0) is written first, and whether the constants are declared as more locals to force 7 saved regs. Try a version with 12 constant locals and the base assignments reordered to match the target.",
+  "by": "claude-haiku-62",
+  "created_at": 1797194561.464451,
+  "score_before": 12332,
+  "score_after": 11357,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:52e8b89aa07961d4642ccc73d3462b1877f48e80f72e6cd0616c73f19ce5fb24"
+ },
+ {
+  "function": "func_800C7790",
+  "text": "claude-haiku-63 (low effort): the remaining gap is the frame and register allocation of the 7 constants (target 0x20 frame with s0-s6 saved; candidate 0x10 frame, t/a regs). Plain store reordering in this candidate does not move the frame, so I am releasing without further compiles. Candidate revision 4292b98b57d6f9da26da scores 11357; saved best 11172 not restored. Next step: restore saved_best, then force the constants into callee-saved regs by keeping them live across a dummy-free reorder of the first block, or by using a single pointer-walking loop for the d/f stores.",
+  "by": "claude-haiku-63",
+  "created_at": 1797198692.833878,
+  "score_before": 11357,
+  "score_after": 11357,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:52e8b89aa07961d4642ccc73d3462b1877f48e80f72e6cd0616c73f19ce5fb24"
+ },
+ {
+  "function": "func_800C7790",
+  "text": "claude-haiku-63 (low effort): compiled the candidate at revision 84f7541ecbdeb3bd4aa4; score 11172, same as saved best, no improvement. Target is 167 insns with a 0x20 frame (s0-s6 saved); candidate is 147 insns with a 0x10 frame. The difference is structural: target has 13 sw $zero,4(a0) and s1 spills, and candidate has different pointer-base ordering. Next step: try_local_repairs with stack_padding/spill_normalization after forcing the seven k-constants into callee-saved locals; do not tune store order before the frame matches.",
+  "by": "claude-haiku-63",
+  "created_at": 1797198755.2619252,
+  "score_before": 11357,
+  "score_after": 11172,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:52e8b89aa07961d4642ccc73d3462b1877f48e80f72e6cd0616c73f19ce5fb24"
+ },
+ {
+  "function": "func_800C7790",
+  "text": "claude-haiku-63 (low effort): no match. Saved best 11172 (rev ea125fe827b1df89f8da, named k-locals) still stands. Tried: try_local_repairs stack_padding/spill_normalization (no applicable untried repairs); replacing the k-locals with literal stores (rev d21111b01fab8e1102d7) scored 11357, worse, discarded. Target keeps seven constants in s0-s6 with a 0x20 frame; candidates use t/a regs with a 0x10 frame. Next step: try forcing the frame with a local that is live across the whole function (e.g. keep d/e/f in named u32* locals used after all stores), then compare the frame size before touching registers.",
+  "by": "claude-haiku-63",
+  "created_at": 1797206056.652051,
+  "score_before": 11172,
+  "score_after": 11172,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:52e8b89aa07961d4642ccc73d3462b1877f48e80f72e6cd0616c73f19ce5fb24"
+ },
+ {
+  "function": "func_800C7790",
+  "text": "Haiku-63: Rechecked the saved best (rev ecc564f441be, permuter-derived): score 9887 (40.7%), 169 differing rows. Local repair variants (temporary_hoist, byte_table_signedness, pointer_local_reuse, signedness, declaration_order) scored 9887 (no change) or 10082. The mismatch is structural: the target has a 0x20 frame and keeps seven constants in s0-s6, while every candidate uses a 0x10 frame and t/a registers. Target also writes the display-list words through `sw $zero, 4(a0)` and `addiu v1, a0, 0x20` strides, which the saved C does not reproduce. The saved C is a permuter output, not a source-level reconstruction. Next step: write fresh C from the assembly: a display-list builder that writes the constants through one pointer per list, with the seven constants as locals whose live ranges span the whole function. Do not tune this candidate.",
+  "by": "claude-haiku-63",
+  "created_at": 1797271200.794451,
+  "score_before": 11172,
+  "score_after": 9887,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:52e8b89aa07961d4642ccc73d3462b1877f48e80f72e6cd0616c73f19ce5fb24"
+ },
+ {
+  "function": "func_800C7790",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Haiku-62 (session 4): not compiled this session. Prior handoffs agree: saved best rev ecc564f441be scores 9887 with a structural mismatch (target has 0x20 frame and seven constants in s0-s6; candidates use a 0x10 frame with t/a registers). Local repairs gave no gain. Next step: rewrite the display-list writes as one sequence of stores with the constants as locals, and check whether the frame size comes from the locals' count before tuning registers.",
+  "by": "claude-haiku-62",
+  "created_at": 1797272728.915131,
+  "score_before": 9887,
+  "score_after": 9887
+ },
+ {
+  "function": "func_800C7790",
+  "text": "Haiku-62 (session 5): Two compiles this session, neither better than saved best 9887. (1) Straight-line rewrite with literal constants: 10422. (2) Same with k1..k7 as locals kept live through the function: 10422 (no change). Both show the same structure: target has addiu $sp,-0x20 and spills s1/s3/s2 to the stack (sw $s1,4($sp), sw $s3,0xc($sp), sw $s2,8($sp)); candidates have a -0x10 frame and no spills. So the target keeps about seven constants live at once, while the candidates recompute them. Next step: keep the k1..k7 locals but make them live across the two display-list halves (e.g. take the address of d/e/f into the same loop-free block that reuses the k values after the D_800E6114 stores), then check whether the frame grows to 0x20 before tuning registers.",
+  "by": "claude-haiku-62",
+  "created_at": 1797273678.237919,
+  "score_before": 9887,
+  "score_after": 9887,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:52e8b89aa07961d4642ccc73d3462b1877f48e80f72e6cd0616c73f19ce5fb24"
+ },
+ {
+  "function": "func_800C7790",
+  "text": "Haiku-62 (session 5): compiled the saved candidate once (score 9887, same as best). The first mismatch is structural: target has addiu $sp,-0x20 and spills s1, s3, s2 at 4/0xc/8($sp); the candidate has addiu $sp,-0x10 and no spills, so the locals are too few to keep seven constants live. Also the target's d/e/f base-pointer math differs (raw addresses at diff rows 43 and 53 suggest D_800F8D20 and D_800E6120 are swapped in the d/bp expression). No cheap repair found. Next step: write the seven k-constants as locals that are live across the d/e/f stores so the compiler spills three of them, and check which base (D_800F8D20 vs D_800E6120) the first d-store uses.",
+  "by": "claude-haiku-62",
+  "created_at": 1797291764.063333,
+  "score_before": 9887,
+  "score_after": 9887,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:52e8b89aa07961d4642ccc73d3462b1877f48e80f72e6cd0616c73f19ce5fb24"
+ },
+ {
+  "function": "func_800C7790",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62: Looked at the first 40 target rows only; no compile made this session. Target frame is 0x20 with s0..s6 live and spills of s1/s2/s3 at 4/8/0xc($sp), and the constants are materialised with lui/ori pairs into callee-saved registers. The saved candidate's -0x10 frame with no spills is the structural gap, as the previous handoff says. Next step: try declaring the seven display-list constants as a single const array or as globals-by-address so the compiler must keep them in s-registers, and check whether the d/e/f base pointers (D_800F8D20, D_800E5FD0, D_801262A0) should be computed as s32 offsets from D_800E4CF0 * stride.",
+  "by": "claude-haiku-62",
+  "created_at": 1797298329.31512,
+  "score_before": 9887,
+  "score_after": 9887
+ },
+ {
+  "function": "func_800C7790",
+  "text": "Not matched. Start from saved_best; my rewrites scored worse.\nasm-order rewrite; named k1..k11 locals\n12417, worse than saved 9887; constants folded to immediates, frame 0x10 not 0x20",
+  "by": "claude-haiku-62",
+  "created_at": 1797328373.486157,
+  "score_before": 9887,
+  "score_after": 9887,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:52e8b89aa07961d4642ccc73d3462b1877f48e80f72e6cd0616c73f19ce5fb24"
+ },
+ {
+  "function": "func_800C7790",
+  "text": "Session 5 (haiku-62): full rewrite in asm store order scores 11767, worse than saved best 9747. The target loads 11 constants up front into s0-s6 and t-regs, saves s0-s6 (frame 0x20), and keeps them live across the whole store run. My version of the same stores (constants declared up front, d/e/f pointers, gDisplayListWritePtr updates in asm order) got a 0x10 frame with no saved regs, so the register pressure is wrong from the first instruction. Target store order (verified from asm): d[0..2] then d2=d+2 with d2[1]=0x2000, gDLWP=d, d2, d+4; d[4..5]; gDLWP=d+6; d[6..7]; gDLWP=d+8; d[8..9]; gRdpListState=e; gDrawListWritePtr=f; gDLWP=d+10, d+12; d[10..11]; gDLWP=d+14; d[12]=0xB6000000, d[13]=0x3000; then the e block and f block. Next step: find a source shape where the constants stay live across the stores (e.g. several stores use the same constant in a different block) so the compiler saves s-regs; test with compiler_experiments before more hand rewrites.\nconstants declared up front in load order, asm store order\n11767, worse than saved 9747; frame 0x10 vs target 0x20",
+  "by": "claude-haiku-62",
+  "created_at": 1797809642.668689,
+  "score_before": 11767,
+  "score_after": 11767,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:52e8b89aa07961d4642ccc73d3462b1877f48e80f72e6cd0616c73f19ce5fb24"
  }
 ]
