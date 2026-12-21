@@ -34027,6 +34027,102 @@
    "vram": 2148294824,
    "unit": "local_source_382252089826",
    "mode": "rom"
+  },
+  "func_800D1218": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "7c670b224acfa960df902c866febb679806cb3fb"
+   },
+   "symbols_sha256": "544d79c185553074be58bab5443aa824d8504a450f1fbeadc42728141e9361f5",
+   "recorded_at": 1797878509.813184,
+   "attempt_id": 382252099809,
+   "source_sha256": "b7c9ca3accde5417f24e827505570055053c28ffe6ffcfd9ecd18a670c07e8e1",
+   "header_sha256": "ef50537ec77316eb192f158f3d32bf754164d7075a43c62f8fe0b366d851fff3",
+   "context_version": 216,
+   "compiler": {
+    "toolchain": "sn-n64-272-0006",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mhard-float"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-272-0006",
+    "registry_sha256": "512c2c5d983b75afa69fa0a535bf279b937474828af0baa3c97aab695eeb0539",
+    "install_sha256": "0ab5a4aa859c6f14d7e0f32f49d8a61121298707bd4983b7feaca83576bee247",
+    "executables": {
+     "cc1n64.exe": "b214ac010442ce04d00f6b7dd854a8f057b71a8d1c4348b8a65b0c5b9903b1c6"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-272-0006",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mhard-float"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "7c670b224acfa960df902c866febb679806cb3fb",
+     "game_code": "NFOE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/mcp-gateway/decomp-mcp-gateway",
+     "sn64",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cc1n64.exe",
+     "--cxx",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cc1pln64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mhard-float"
+    ],
+    "language": "c",
+    "context_unit": "local_source_382252089944",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "ef50537ec77316eb192f158f3d32bf754164d7075a43c62f8fe0b366d851fff3"
+   },
+   "target_sha256": "510c19b43fa934448f137bea5709e7d75375a98f38d6a201c5f1175cfe3362d6",
+   "relocations_sha256": "eb7561b7c4c7fdf84fc0118c330f169ab6935a1e78a772a32d7796603cbd34a9",
+   "vram": 2148340248,
+   "unit": "local_source_382252089944",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -34502,7 +34598,8 @@
   "c92d839fd8b69e37c36e4bfb5072e04ba31976e141f0f1d503ac1133f6936034": "void func_8000858C(s32 x, s32 y, char *fmt, ...) {\n    char buffer[0x128];\n}\n",
   "fc6b62ed6f6aa7889363f77d8263f94dd2f292bf3dd6d54ad1bc0f3c8c0b05f9": "typedef struct Node {\n    struct Node *next;\n    struct Node *prev;\n    u32 key;\n    s32 pad0c;\n    s32 size;\n} Node;\n\ntypedef struct {\n    Node *head;\n    Node *second;\n} Head;\n\nvoid memBlockUnlink(void *arg0);\nextern Head gMemBlockList;\n\nvoid func_800C4D18(void) {\n    Node *arr[64];\n    Node *p;\n    Node *q;\n    s16 n;\n    s16 i;\n    s16 j;\n\n    if (gMemBlockList.head == NULL) return;\n    for (p = gMemBlockList.head; p != NULL; p = p->next) {\n        if (p->size == 0) {\n            memBlockUnlink(p);\n        }\n    }\n    n = 0;\n    for (p = gMemBlockList.head; p != NULL; p = p->next) {\n        arr[n++] = p;\n    }\n    for (i = 0; i < n; i++) {\n        for (j = 0; j < n; j++) {\n            if (arr[i]->key < arr[j]->key) {\n                q = arr[i];\n                arr[i] = arr[j];\n                arr[j] = q;\n            }\n        }\n    }\n    i = 0;\n    while (i < n - 1) {\n        p = arr[i];\n        if (p->key + p->size == arr[i + 1]->key) {\n            p->size += arr[i + 1]->size;\n            memBlockUnlink(arr[i + 1]);\n            n--;\n            i = 0;\n        } else {\n            i++;\n        }\n    }\n}\n",
   "153068c0106d2aa9e66c71f8e4f9f6d118c41ce5d9c0a087f29160c73e3c162a": "typedef struct { s16 ob[3]; u16 flag; s16 tc[2]; u8 cn[4]; } V_;\ntypedef struct { u32 w0; u32 w1; } Gfx_;\nextern s32 D_800DCDF4;\nextern u16 D_800DCDF8[];\nextern V_ D_800DC1D8[][12];\nextern u32 D_800DC358[];\nextern Gfx_ *D_8004011C;\nextern s16 gMatrixBufferIndex;\n\nvoid func_800C9E94(void) {\n u32 i;\n D_800DCDF4 = (D_800DCDF4 + 1) & 0x7F;\n for (i = 0; i < 12; i++) {\n  D_800DC1D8[gMatrixBufferIndex][i].tc[0] = D_800DCDF8[i] + (D_800DCDF4 << 6);\n }\n { Gfx_ *g = D_8004011C++; g->w0 = 0x040030BF; g->w1 = (u32)D_800DC1D8[gMatrixBufferIndex]; }\n { Gfx_ *g = D_8004011C++; g->w0 = 0x06000000; g->w1 = (u32)D_800DC358; }\n}\n",
-  "14ab57ad4dd5bb95f0c8e9cb1cf4f1ba4ef906d5f49ecc94c731d798c81c793a": "void func_800C60A8(void *arg0, u32 arg1) {\n    u32 *base = arg0;\n    u32 *p;\n    u32 *end;\n    u32 n;\n\n    for (n = base[1]; n != 0; n--) {\n        base[n + 1] += (u32) base;\n        p = (u32 *) base[n + 1];\n        *p += (u32) base;\n    }\n    base[0] += (u32) base;\n    p = (u32 *) base[4];\n    p = (u32 *) *p;\n    n = base[0] - (u32) p;\n    n >>= 4;\n    base[2] = n;\n    base[1] = (u32) p;\n    p = (u32 *) base[0];\n    end = base + (arg1 >> 2);\n    n = 0;\n    while (p < end) {\n        if (p[0] == 0xB900031D) {\n            base[4 + n] = (u32) &p[1];\n            switch (p[1]) {\n            case 0x5049D8: base[5 + n] = 0; break;\n            case 0x553078: base[5 + n] = 1; break;\n            case 0x5059D8: base[5 + n] = 2; break;\n            case 0x552078: base[5 + n] = 3; break;\n            case 0x552038: base[5 + n] = 4; break;\n            case 0x504A50: base[5 + n] = 5; break;\n            case 0x552230: base[5 + n] = 6; break;\n            }\n            n += 2;\n        }\n        p += 2;\n    }\n    base[3] = n >> 1;\n}\n"
+  "14ab57ad4dd5bb95f0c8e9cb1cf4f1ba4ef906d5f49ecc94c731d798c81c793a": "void func_800C60A8(void *arg0, u32 arg1) {\n    u32 *base = arg0;\n    u32 *p;\n    u32 *end;\n    u32 n;\n\n    for (n = base[1]; n != 0; n--) {\n        base[n + 1] += (u32) base;\n        p = (u32 *) base[n + 1];\n        *p += (u32) base;\n    }\n    base[0] += (u32) base;\n    p = (u32 *) base[4];\n    p = (u32 *) *p;\n    n = base[0] - (u32) p;\n    n >>= 4;\n    base[2] = n;\n    base[1] = (u32) p;\n    p = (u32 *) base[0];\n    end = base + (arg1 >> 2);\n    n = 0;\n    while (p < end) {\n        if (p[0] == 0xB900031D) {\n            base[4 + n] = (u32) &p[1];\n            switch (p[1]) {\n            case 0x5049D8: base[5 + n] = 0; break;\n            case 0x553078: base[5 + n] = 1; break;\n            case 0x5059D8: base[5 + n] = 2; break;\n            case 0x552078: base[5 + n] = 3; break;\n            case 0x552038: base[5 + n] = 4; break;\n            case 0x504A50: base[5 + n] = 5; break;\n            case 0x552230: base[5 + n] = 6; break;\n            }\n            n += 2;\n        }\n        p += 2;\n    }\n    base[3] = n >> 1;\n}\n",
+  "b7c9ca3accde5417f24e827505570055053c28ffe6ffcfd9ecd18a670c07e8e1": "extern s32 sfxStart(s32, s32, f32);\nextern char gSceneDefaultData[];\nextern char gDefaultDataSet[];\ntypedef struct { u8 p[0x28]; s32 f[8]; } Tb; extern Tb gSaveSlotTable;\nextern u16 gSceneStateFlags;\nextern s16 gActiveSlotIndex;\nextern s32 gActiveDataPtr;\nextern s32 *gCurrentSceneDataPtr;\nextern s32 gCurrentDataSet;\nextern s32 *gSavedSceneDataPtr;\n\nvoid func_800D1218(void) {\n    s32 temp_v1;\n    \n\n    if (!(gSceneStateFlags & 8)) {\n        temp_v1 = gSaveSlotTable.f[gActiveSlotIndex];\n        if (temp_v1 & 0x8000) {\n            sfxStart(0x3E, 0, 1.0f);\n            gActiveDataPtr = gCurrentDataSet;\n            gSceneStateFlags |= 0xA;\n            return;\n        }\n        if (temp_v1 & 0x4000) {\n            sfxStart(0x2E, 0, 1.0f);\n            gSceneStateFlags |= 0xE;\n            if (gCurrentDataSet == (s32) gDefaultDataSet) {\n                gSceneStateFlags |= 0x60;\n                gCurrentSceneDataPtr = (s32 *) gSceneDefaultData;\n            } else {\n                gSceneStateFlags |= 0x20;\n                gCurrentSceneDataPtr = gSavedSceneDataPtr;\n            }\n        }\n    }\n}\n"
  },
  "headers": {
   "cf2bb7e9a177b70e11bb7a64aa872d3a35df3372b69c60d17d346f8a4fa4410f": "/* context.h for Forsaken: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n\n/* Audio envelope mixer object (alEnvmixer). Fields after 0x14 are named only by\n * their offsets so far; the base object at 0x00-0x13 is set up by its constructor. */\ntypedef struct AlEnvmixer {\n    u8 base[0x14];\n    s32 buffer;      /* 0x14: heap block from alHeapDBAlloc */\n    s16 unk18;\n    s16 unk1A;\n    s16 unk1C;\n    s16 unk1E;\n    s16 unk20;\n    s16 unk22;\n    s16 unk24;\n    s16 unk26;\n    s16 unk28;\n    s16 unk2A;\n    s16 unk2C;\n    s16 unk2E;\n    s32 unk30;\n    s32 unk34;\n    s32 unk38;\n    s32 unk3C;\n    s32 unk40;\n    s32 unk44;\n    s32 unk48;\n} AlEnvmixer;\n",

@@ -2278,15 +2278,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:b4791aa601534c6e6d5689549291b1a196b30935fca7fd1808d74c54d9c14715"
  },
  {
-  "function": "func_800D1218",
-  "text": "Still open. Best under own -O2 profile: 1020 (the start_from source; array indexing via s32 pointer ent = (s32*)D_800E53A0 + D_800E5454, read ent[10] makes the lw 0x28 offset match). Remaining diff: target loads lui hi(D_800E53A0) first and computes its addiu base before loading D_800E5454 with lh; ours loads the index first (lui hi(D_800E5454), lh). Tried: 'base = (s32*)D_800E53A0; (base + D_800E5454)[10]' (same 1020, no change); try_local_repairs families scalar_storage_reuse, signedness, declaration_order (1030 or 1020, no gain). -O1 profile draft scores 2855 (worse than 1020 and the recorded 2020). Next step: force the base-first ordering with an explicit volatile-free temporary, e.g. compute the address from D_800E53A0 in a separate statement after the if, or try a u16 index variable read from D_800E5454 into a local before the base.\n(The best attempt is now C that does what the game does, score 1020: the lower-scoring C before it doesn't.)",
-  "by": "claude-haiku-62",
-  "created_at": 1797185637.9921238,
-  "score_before": 1590,
-  "score_after": 1020,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6313eb2e3f25457de15b2ff72b9c1292bcaa534a21d34f7aa2898d9655ec823b"
- },
- {
   "function": "optionsRefreshLabels",
   "text": "Session result: no match. Best stays the saved -O2 score 2715. -O1 draft (try_compiler, the profile the neighbours use) scored 3450. A rewritten -O2 draft scored 3835, worse than saved best. The target does a float-to-int conversion (trunc.w.s of D_800E2E1C), indexes a byte table with lb, converts back with cvt.s.w, then the sprintf arguments use the result. None of my drafts have this. Next step: at -O1, write the index as `(s32) D_800E2E1C` into a byte load from D_80022090 and add the result to D_800C0ED4 before the first sprintf, then compile and compare the trunc.w.s and cvt.s.w rows first.",
   "by": "claude-haiku-63",
@@ -3828,15 +3819,6 @@
   "score_before": 775,
   "score_after": 505,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:f9f507b9b6ff979b150713624426900a9d89694bc03343bcc54f9efbf207c1cf"
- },
- {
-  "function": "func_800D1218",
-  "text": "claude-haiku-63: still 1020 at -O2 (saved best). Tried: -O1 draft scores 2760 (worse). Base-pointer local split: no effect (1020). Char*-index form ((char*)D_800E53A0 + D_800E5454*4): no effect (1020). Remaining diff: target emits lui $v1,%hi(D_800E53A0) before the lh index load and addiu base after it; ours does lui/lh/sll then lui/addiu. Next step: the scheduling difference suggests the base address is consumed before the index load; try a u16/s16 local holding D_800E5454 read before the pointer is formed, not more pointer reorderings.\n\nclaude-haiku-63: no progress across this claim; still 1020 at -O2 (saved best). Tried: -O1 draft 2760; base-pointer local split 1020; char* index form 1020; s16 index local (idx = D_800E5454; ent = (s32*)D_800E53A0 + idx) 1020. Remaining diff: target emits lui $v1,%hi(D_800E53A0) before the lh index load and addiu base after it; ours does lui/lh/sll then lui/addiu. Next step: the -O2 scheduling of the base address is not controlled by local temporaries; try a different expression shape for the lw 0x28 offset (e.g. a u32 index or a struct-typed pointer array) rather than more pointer reorderings.",
-  "by": "claude-haiku-63",
-  "created_at": 1797193775.60319,
-  "score_before": 1020,
-  "score_after": 1020,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6313eb2e3f25457de15b2ff72b9c1292bcaa534a21d34f7aa2898d9655ec823b"
  },
  {
   "function": "bezierCubicCoeffs",
@@ -8165,15 +8147,6 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0a4d59ae705e629bc62d78953d501fac4e012eb27d0ff6b88a5350401c67846f"
  },
  {
-  "function": "func_800D1218",
-  "text": "No match this session. Best recorded is 440 (saved_best); the 615 candidate is 175 worse. Flat pointer form (ent = (s32*)D_800E53A0 + D_800E5454) scored 615; under sn-n64-272-0006 it scores 610. Flipping the D_80176334 vs D_800E48C8 compare into a != if/else scored 1430 (worse). Remaining diffs: base lui/addiu placement around the lh index load, and compare operand order (target bne $v1,$v0 with v1=D_80176334). Next step: restore saved_best (440) and change only the comparison operand order, keeping the else-path stores unchanged.",
-  "by": "claude-haiku-63",
-  "created_at": 1797269164.827044,
-  "score_before": 440,
-  "score_after": 440,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6313eb2e3f25457de15b2ff72b9c1292bcaa534a21d34f7aa2898d9655ec823b"
- },
- {
   "function": "func_800CC6F8",
   "text": "Not matched; best stays 685 (rev 1897597bd5ee6e3b4589 with p = (D_800DC6E8 + D_8004015A*6) + D_80040158*2 ordering, which matches the target's address arithmetic order). Remaining diff: loop base registers swapped. Target keeps D_800E54C0 in $s2 and D_800DD484 in $s1, ours the reverse. Tried: local tbl/idx pointers (1310, worse, prologue changed), (s32) cast on index (no effect), explicit loop-goto and loop-weight repair variants (865 to 1988, worse). Next step: try declaring D_800E54C0 usage before D_800DD484 via a single statement, or try a u8 index temp that is loaded before the call-loop, from the 685 candidate.",
   "by": "claude-haiku-62",
@@ -8599,15 +8572,6 @@
   "score_before": 2835,
   "score_after": 2470,
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:10bdbef316e634f4239c34c00550b914e5c6e389be92ac8fee52b5d11caa80ff"
- },
- {
-  "function": "func_800D1218",
-  "text": "Not matched. Saved best stays 440 (rev 36dd2b97b8bc44ba6c3e). Tried this claim: flat `((s32*)D_800E53A0 + D_800E5454)[10]` 1400; `ent = (s32*)D_800E53A0; ent = ent + D_800E5454; ent[10]` with the target's arm structure 825 (86%, best of this claim); `&ent[D_800E5454]` 825; a separate `idx` variable 830. The 825 shape matches everything except the address base/index register roles: target has base lui/addiu in $v1 and index in $v0, `addu $v0,$v0,$v1`, `lw $v1,0x28($v0)`; ours swaps them. Arm structure is right: the 0x4000 arm stores 0xE, then compares D_80176334 with &D_800E48C8 and on equal stores 0x6E + D_800E5464=D_800DD2B4 and returns, else stores 0x2E + D_800E5464=D_80177778. Next step: from the 825 C (rev 740a5d2d7f5842aaf959), try declaring the base as the index-first operand (`ent = (s32 *)(D_800E5454 * 4 + ...)` is not equivalent, so instead try `base = (char*)D_800E53A0; ent = (s32*)(base + D_800E5454 * 4);` or compile_patch on the addu operand order via try_local_repairs families).",
-  "by": "claude-haiku-63",
-  "created_at": 1797270169.576566,
-  "score_before": 440,
-  "score_after": 440,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6313eb2e3f25457de15b2ff72b9c1292bcaa534a21d34f7aa2898d9655ec823b"
  },
  {
   "function": "func_80001E34",
@@ -10949,15 +10913,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:002d0975c106e59b57201e4cbc7775850d2a8bb3ff59bd291c50c651702e4153"
  },
  {
-  "function": "func_800D1218",
-  "text": "Not matched. Saved best stays 440 (rev 36dd2b97b8bc44ba6c3e). Session trials (all worse than 440): 825 `ent = (s32*)D_800E53A0; ent = ent + D_800E5454; flags = ent[10];` with the 6E/2E arms (matches control flow and the 0xE store before the compare; differs only in first-half base-register order, target loads D_800E53A0 base first, then the lh index); 1400 flat `((s32*)D_800E53A0 + D_800E5454)[10]` (folds the +0x28 into the base, so the target's separate `addu`/`lw 0x28($v0)` is lost); 1580 with `!=` if/else (branch sense flipped, beq instead of bne). try_local_repairs on the 825 candidate: block_head_fence, scalar_storage_reuse, symbol_address_local all worse (1045, 1105). Next step: start from the 825 shape and change only the first-half expression so the base lui/addiu precedes the lh of D_800E5454 (for example, a pointer to D_800E53A0 declared first, then indexed by D_800E5454); keep the arm structure that matches.",
-  "by": "claude-haiku-62",
-  "created_at": 1797288537.714938,
-  "score_before": 440,
-  "score_after": 440,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6313eb2e3f25457de15b2ff72b9c1292bcaa534a21d34f7aa2898d9655ec823b"
- },
- {
   "function": "pakSelectStorageDataSet",
   "text": "Not matched. Compiled the current candidate (revision 01e3121d7ffeba8691f6) again: 2330, same as saved best, so no progress this pass. Blocker: case 6 enters the shared store block mid-way. The target hoists `lui $v0,%hi(D_800E4000)` into the beq delay slot of `addiu $v0,$zero,6; beq $a0,$v0,.L800CF91C`, and the block tail starts at that label. Merged-|| forms scored 3125 to 4395; if/else rewrites scored 2470. Next step: write the store block as a labelled tail that the case-6 branch jumps into, with the lui placed in the delay slot.",
   "by": "claude-haiku-62",
@@ -11245,15 +11200,6 @@
   "score_before": 685,
   "score_after": 685,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:002d0975c106e59b57201e4cbc7775850d2a8bb3ff59bd291c50c651702e4153"
- },
- {
-  "function": "func_800D1218",
-  "text": "claude-haiku-62 (low effort): not matched; saved best 440 stays. Best this claim: 615 (89.7%), source with `ent = (s32*)D_800E53A0; ent = ent + D_800E5454; flags = ent[10];`. Remaining diff: the 0x4000 arm's bne target is 8 bytes further in the target (0xc8 vs 0xc0), because the target computes the D_800E5450 `|0xE` store and the D_800E48C8 compare in a different block order; base registers $v0/$v1 are also swapped. Tried and worse: `|0xE` store before compare (825); separate `lim` pointer for D_800E48C8 (615, same asm); flat `((s32*)base + idx)[10]` (1190/1400). Next step: from the 615 source, make the 0x6E arm store its D_800DD2B4 pointer before the return via a temp, to add the two instructions that the target has before the bne.",
-  "by": "claude-haiku-62",
-  "created_at": 1797290090.66962,
-  "score_before": 440,
-  "score_after": 440,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6313eb2e3f25457de15b2ff72b9c1292bcaa534a21d34f7aa2898d9655ec823b"
  },
  {
   "function": "pakSelectStorageDataSet",
@@ -13551,15 +13497,6 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:509fb8d8aa6d5de16135328e13102cb5a3dbc868a8dbd48850cec68c029ec5fe"
  },
  {
-  "function": "func_800D1218",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 990 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 1735 under its own settings (the saved C: 440); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797740129.517287,
-  "score_before": 440,
-  "score_after": 990,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6313eb2e3f25457de15b2ff72b9c1292bcaa534a21d34f7aa2898d9655ec823b"
- },
- {
   "function": "checkStackSlot",
   "text": "Profile probe: this saved C scores 90 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 150 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -14419,14 +14356,6 @@
   "score_after": 210
  },
  {
-  "function": "func_800D1218",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 990 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (32 functions of this project were built with it), 1735 under its own settings (the saved C: 615); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797253426.483829,
-  "score_before": 615,
-  "score_after": 990
- },
- {
   "function": "func_800CC6F8",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 2005 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (32 functions of this project were built with it), 2720 under its own settings (the saved C: 685); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -14769,14 +14698,6 @@
   "created_at": 1797645636.659519,
   "score_before": 260,
   "score_after": 200
- },
- {
-  "function": "func_800D1218",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 990 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (51 functions of this project were built with it), 1735 under its own settings (the saved C: 440); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797645637.440597,
-  "score_before": 440,
-  "score_after": 990
  },
  {
   "function": "func_800CC6F8",
@@ -15594,15 +15515,6 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:4d1fd25b01f818bba03a1bd37177d76040c3772ad9eb4bca3b502191cbc05ba0:ad890ccb82e96f4e91d85ea733ff558aea75a77ee6a353ae98221944988adc34"
  },
  {
-  "function": "func_800D1218",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1290 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (59 functions of this project were built with it), 2035 under its own settings (the saved C: 440); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797793617.936977,
-  "score_before": 440,
-  "score_after": 1290,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:4d1fd25b01f818bba03a1bd37177d76040c3772ad9eb4bca3b502191cbc05ba0:6313eb2e3f25457de15b2ff72b9c1292bcaa534a21d34f7aa2898d9655ec823b"
- },
- {
   "function": "func_8000B398",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 200 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (59 functions of this project were built with it), 500 under its own settings (the saved C: 60); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -16186,15 +16098,6 @@
   "created_at": 1797808398.551087,
   "score_before": 675,
   "score_after": 675
- },
- {
-  "function": "func_800D1218",
-  "text": "Saved best 440 (saved_best C) still best; no match. Tried: cur/flags reorder after sfxStart -> 830; ent = (s32*)gSaveSlotTable + gActiveSlotIndex -> 620; flattened without do-while fences -> 615; index-into-local-first -> 615; local repairs on saved best (independent swap, branch orientation, scalar reuse) -> 440-720. Remaining first mismatch: target emits lui gSaveSlotTable before lui+lh gActiveSlotIndex, then addiu gSaveSlotTable after the index load, then sll 2 / addu; plus the bne target (0xc8 vs 0xc0 in 615 variant). Tail: target loads gCurrentDataSet before gSceneStateFlags after sfxStart. Next step: compile_variants over (table-first vs index-first pointer build) x (tail load order) to find the combination; do not repeat the 615 variant.",
-  "by": "claude-haiku-62",
-  "created_at": 1797808462.124332,
-  "score_before": 440,
-  "score_after": 440,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:6313eb2e3f25457de15b2ff72b9c1292bcaa534a21d34f7aa2898d9655ec823b"
  },
  {
   "function": "func_80007FA4",
@@ -17390,5 +17293,102 @@
   "created_at": 1797808984.116424,
   "score_before": 530,
   "score_after": 530
+ },
+ {
+  "function": "func_800D1218",
+  "text": "Still open. Best under own -O2 profile: 1020 (the start_from source; array indexing via s32 pointer ent = (s32*)D_800E53A0 + D_800E5454, read ent[10] makes the lw 0x28 offset match). Remaining diff: target loads lui hi(D_800E53A0) first and computes its addiu base before loading D_800E5454 with lh; ours loads the index first (lui hi(D_800E5454), lh). Tried: 'base = (s32*)D_800E53A0; (base + D_800E5454)[10]' (same 1020, no change); try_local_repairs families scalar_storage_reuse, signedness, declaration_order (1030 or 1020, no gain). -O1 profile draft scores 2855 (worse than 1020 and the recorded 2020). Next step: force the base-first ordering with an explicit volatile-free temporary, e.g. compute the address from D_800E53A0 in a separate statement after the if, or try a u16 index variable read from D_800E5454 into a local before the base.\n(The best attempt is now C that does what the game does, score 1020: the lower-scoring C before it doesn't.)",
+  "by": "claude-haiku-62",
+  "created_at": 1797185637.9921238,
+  "score_before": 1590,
+  "score_after": 1020,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6313eb2e3f25457de15b2ff72b9c1292bcaa534a21d34f7aa2898d9655ec823b"
+ },
+ {
+  "function": "func_800D1218",
+  "text": "claude-haiku-63: still 1020 at -O2 (saved best). Tried: -O1 draft scores 2760 (worse). Base-pointer local split: no effect (1020). Char*-index form ((char*)D_800E53A0 + D_800E5454*4): no effect (1020). Remaining diff: target emits lui $v1,%hi(D_800E53A0) before the lh index load and addiu base after it; ours does lui/lh/sll then lui/addiu. Next step: the scheduling difference suggests the base address is consumed before the index load; try a u16/s16 local holding D_800E5454 read before the pointer is formed, not more pointer reorderings.\n\nclaude-haiku-63: no progress across this claim; still 1020 at -O2 (saved best). Tried: -O1 draft 2760; base-pointer local split 1020; char* index form 1020; s16 index local (idx = D_800E5454; ent = (s32*)D_800E53A0 + idx) 1020. Remaining diff: target emits lui $v1,%hi(D_800E53A0) before the lh index load and addiu base after it; ours does lui/lh/sll then lui/addiu. Next step: the -O2 scheduling of the base address is not controlled by local temporaries; try a different expression shape for the lw 0x28 offset (e.g. a u32 index or a struct-typed pointer array) rather than more pointer reorderings.",
+  "by": "claude-haiku-63",
+  "created_at": 1797193775.60319,
+  "score_before": 1020,
+  "score_after": 1020,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6313eb2e3f25457de15b2ff72b9c1292bcaa534a21d34f7aa2898d9655ec823b"
+ },
+ {
+  "function": "func_800D1218",
+  "text": "No match this session. Best recorded is 440 (saved_best); the 615 candidate is 175 worse. Flat pointer form (ent = (s32*)D_800E53A0 + D_800E5454) scored 615; under sn-n64-272-0006 it scores 610. Flipping the D_80176334 vs D_800E48C8 compare into a != if/else scored 1430 (worse). Remaining diffs: base lui/addiu placement around the lh index load, and compare operand order (target bne $v1,$v0 with v1=D_80176334). Next step: restore saved_best (440) and change only the comparison operand order, keeping the else-path stores unchanged.",
+  "by": "claude-haiku-63",
+  "created_at": 1797269164.827044,
+  "score_before": 440,
+  "score_after": 440,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6313eb2e3f25457de15b2ff72b9c1292bcaa534a21d34f7aa2898d9655ec823b"
+ },
+ {
+  "function": "func_800D1218",
+  "text": "Not matched. Saved best stays 440 (rev 36dd2b97b8bc44ba6c3e). Tried this claim: flat `((s32*)D_800E53A0 + D_800E5454)[10]` 1400; `ent = (s32*)D_800E53A0; ent = ent + D_800E5454; ent[10]` with the target's arm structure 825 (86%, best of this claim); `&ent[D_800E5454]` 825; a separate `idx` variable 830. The 825 shape matches everything except the address base/index register roles: target has base lui/addiu in $v1 and index in $v0, `addu $v0,$v0,$v1`, `lw $v1,0x28($v0)`; ours swaps them. Arm structure is right: the 0x4000 arm stores 0xE, then compares D_80176334 with &D_800E48C8 and on equal stores 0x6E + D_800E5464=D_800DD2B4 and returns, else stores 0x2E + D_800E5464=D_80177778. Next step: from the 825 C (rev 740a5d2d7f5842aaf959), try declaring the base as the index-first operand (`ent = (s32 *)(D_800E5454 * 4 + ...)` is not equivalent, so instead try `base = (char*)D_800E53A0; ent = (s32*)(base + D_800E5454 * 4);` or compile_patch on the addu operand order via try_local_repairs families).",
+  "by": "claude-haiku-63",
+  "created_at": 1797270169.576566,
+  "score_before": 440,
+  "score_after": 440,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6313eb2e3f25457de15b2ff72b9c1292bcaa534a21d34f7aa2898d9655ec823b"
+ },
+ {
+  "function": "func_800D1218",
+  "text": "Not matched. Saved best stays 440 (rev 36dd2b97b8bc44ba6c3e). Session trials (all worse than 440): 825 `ent = (s32*)D_800E53A0; ent = ent + D_800E5454; flags = ent[10];` with the 6E/2E arms (matches control flow and the 0xE store before the compare; differs only in first-half base-register order, target loads D_800E53A0 base first, then the lh index); 1400 flat `((s32*)D_800E53A0 + D_800E5454)[10]` (folds the +0x28 into the base, so the target's separate `addu`/`lw 0x28($v0)` is lost); 1580 with `!=` if/else (branch sense flipped, beq instead of bne). try_local_repairs on the 825 candidate: block_head_fence, scalar_storage_reuse, symbol_address_local all worse (1045, 1105). Next step: start from the 825 shape and change only the first-half expression so the base lui/addiu precedes the lh of D_800E5454 (for example, a pointer to D_800E53A0 declared first, then indexed by D_800E5454); keep the arm structure that matches.",
+  "by": "claude-haiku-62",
+  "created_at": 1797288537.714938,
+  "score_before": 440,
+  "score_after": 440,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6313eb2e3f25457de15b2ff72b9c1292bcaa534a21d34f7aa2898d9655ec823b"
+ },
+ {
+  "function": "func_800D1218",
+  "text": "claude-haiku-62 (low effort): not matched; saved best 440 stays. Best this claim: 615 (89.7%), source with `ent = (s32*)D_800E53A0; ent = ent + D_800E5454; flags = ent[10];`. Remaining diff: the 0x4000 arm's bne target is 8 bytes further in the target (0xc8 vs 0xc0), because the target computes the D_800E5450 `|0xE` store and the D_800E48C8 compare in a different block order; base registers $v0/$v1 are also swapped. Tried and worse: `|0xE` store before compare (825); separate `lim` pointer for D_800E48C8 (615, same asm); flat `((s32*)base + idx)[10]` (1190/1400). Next step: from the 615 source, make the 0x6E arm store its D_800DD2B4 pointer before the return via a temp, to add the two instructions that the target has before the bne.",
+  "by": "claude-haiku-62",
+  "created_at": 1797290090.66962,
+  "score_before": 440,
+  "score_after": 440,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6313eb2e3f25457de15b2ff72b9c1292bcaa534a21d34f7aa2898d9655ec823b"
+ },
+ {
+  "function": "func_800D1218",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 990 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 1735 under its own settings (the saved C: 440); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797740129.517287,
+  "score_before": 440,
+  "score_after": 990,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6313eb2e3f25457de15b2ff72b9c1292bcaa534a21d34f7aa2898d9655ec823b"
+ },
+ {
+  "function": "func_800D1218",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 990 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (32 functions of this project were built with it), 1735 under its own settings (the saved C: 615); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797253426.483829,
+  "score_before": 615,
+  "score_after": 990
+ },
+ {
+  "function": "func_800D1218",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 990 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (51 functions of this project were built with it), 1735 under its own settings (the saved C: 440); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797645637.440597,
+  "score_before": 440,
+  "score_after": 990
+ },
+ {
+  "function": "func_800D1218",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1290 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (59 functions of this project were built with it), 2035 under its own settings (the saved C: 440); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797793617.936977,
+  "score_before": 440,
+  "score_after": 1290,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:4d1fd25b01f818bba03a1bd37177d76040c3772ad9eb4bca3b502191cbc05ba0:6313eb2e3f25457de15b2ff72b9c1292bcaa534a21d34f7aa2898d9655ec823b"
+ },
+ {
+  "function": "func_800D1218",
+  "text": "Saved best 440 (saved_best C) still best; no match. Tried: cur/flags reorder after sfxStart -> 830; ent = (s32*)gSaveSlotTable + gActiveSlotIndex -> 620; flattened without do-while fences -> 615; index-into-local-first -> 615; local repairs on saved best (independent swap, branch orientation, scalar reuse) -> 440-720. Remaining first mismatch: target emits lui gSaveSlotTable before lui+lh gActiveSlotIndex, then addiu gSaveSlotTable after the index load, then sll 2 / addu; plus the bne target (0xc8 vs 0xc0 in 615 variant). Tail: target loads gCurrentDataSet before gSceneStateFlags after sfxStart. Next step: compile_variants over (table-first vs index-first pointer build) x (tail load order) to find the combination; do not repeat the 615 variant.",
+  "by": "claude-haiku-62",
+  "created_at": 1797808462.124332,
+  "score_before": 440,
+  "score_after": 440,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:6313eb2e3f25457de15b2ff72b9c1292bcaa534a21d34f7aa2898d9655ec823b"
  }
 ]
