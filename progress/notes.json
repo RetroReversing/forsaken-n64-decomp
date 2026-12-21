@@ -2143,15 +2143,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:34f42261da0f89b763d01484b9c3e3e92dd858aac43fdc1ff0dd43ddcc3ed07e"
  },
  {
-  "function": "func_800D1538",
-  "text": "Display-list builder; best 1610 (saved). Target hoists the three constants 0xBC000006/0xBC000406/0xBC000806 into v1/t1/t2 before loading D_800E4CF0 (lh into a1, used for sll 14 and *0x25800). Compiler still rematerializes constants into a2/a3 and emits sw v0,0xc(a0) where the target has sw zero,4(a0). Tried this session: locals for constants (2840 -> 2240 -> 1610). Next step: try the same source at -O1 via try_compiler (neighbours use -O1), and keep the constants as locals.",
-  "by": "claude-haiku-63",
-  "created_at": 1797183914.147768,
-  "score_before": 1910,
-  "score_after": 1610,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:3126e33d4d5e19b4db1ee8e31d5d7628231bc718954d6383f8a924d15cfc9a10"
- },
- {
   "function": "func_800C9F64",
   "text": "Best revision d07813fe774d600a207f scores 25 (99.4%); 37b49fd762be6456e0cf (temp_v1 as s8*) also 25. Only 5 register rows differ: target computes temp = a1 + v0 into $v1 and does lhu/andi on $v1; ours computes into $v0 (operand order addu v0,v0,a1). Tried loop_weight repairs (no change or worse), the pointer-plus-offset reorder (25), and s8* temp (25). Not closed after 4 compiles this turn; stopping for session budget. Next step: test the else arm computing temp via a separate `s8 *p = ...` local, or swap the if/else arms so the temp is computed before the compare.",
   "by": "claude-haiku-62",
@@ -3408,15 +3399,6 @@
   "score_before": 1555,
   "score_after": 1555,
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6892ac315d27d91764cd6715f40649c2e95a8788f4377f7c930a0ca5fca244ef"
- },
- {
-  "function": "func_800D1538",
-  "text": "Best 1610 (63.4%) inherited C. Added this session: constants declared after n (1610); try_local_repairs families (1610, worse 2285); literal constants inline in the stores with n loaded in the first expression `a0 = D_801788E8 + ((n = D_800E4CF0) << 14)` (1610, same). Target holds c0/c1/c2 in v1/t1/t2 from the top and loads D_8004011C base into a2 before the pointer math; ours does the stores in a different order and the diff stays at the register/operand level (sw v0 at 0xc/0x14 vs target zero/a0 stores). Next step: check whether the store order a0[0], a0[1], a0[2], then the D_80040120 store matters (target: sw v1,0(a0); sw a0,D_80040120; sw zero,4(a0); sw t1,8(a0)), and try declaring a3/t0/v1 with the explicit a0+2/+4/+6 expressions inlined into the stores instead of as locals.",
-  "by": "claude-haiku-62",
-  "created_at": 1797192347.416019,
-  "score_before": 1610,
-  "score_after": 1610,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:3126e33d4d5e19b4db1ee8e31d5d7628231bc718954d6383f8a924d15cfc9a10"
  },
  {
   "function": "sceneUseDefaultFloatsOnMenu",
@@ -4796,14 +4778,6 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:2c1b0f5ca4bec05250e78fa7f2e424db4b021a73a8aa2076474960cfb84aa855"
- },
- {
-  "function": "func_800D1538",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Saved best 1610 (sn -O2, revision 7205bb4a43bdad0dc64c) stays best. Tried the -O1 profile (sn-n64-272-0004 -O1) on the saved C: 1920, worse. Structural mismatch: the target writes D_8004011C[0..3] as four consecutive words via a single `lui $a2,%hi(D_8004011C)` base with `sw reg, %lo(D_8004011C)($a2)`, and it stores the display-list words at 0,4,8 with `sw $zero,4($a0)` and `sw $t1,8($a0)`, where ours uses 0xc/0x14 offsets. Next step: write the D_8004011C stores as an indexed array walk (u32 **tab = D_8004011C; tab[0..3] = a0,a3,t0,v1) so one lui serves all four, and move the constant `0` store to the `a0[1]` slot before the c1 store.",
-  "by": "claude-haiku-62",
-  "created_at": 1797197005.032545,
-  "score_before": 1610,
-  "score_after": 1610
  },
  {
   "function": "func_800C4C78",
@@ -7620,15 +7594,6 @@
   "score_after": 2645
  },
  {
-  "function": "func_800D1538",
-  "text": "Not matched. At -O2: array-index fix (D_8004011C[0..4] separate indices, a3 = a0+2 u32) scored 2740; local `u32 **tab` alias scored 2840; both worse than saved best 1315. At -O1 a fresh draft scored 1920. try_local_repairs variants were compile errors (generated local base pointer and statement move). Target shape: a2 = lui D_8004011C hoisted and reused for four sw at %lo; v1/t1/t2 hold 0xBC000006/0x406/0x806 before the lh of D_800E4CF0; sw $zero,4(a0); addiu $v1,$a0,0x18 after lw of D_800B4780.\narray-index fix and local table pointer at -O2\nscores 2740 and 2840, both worse than saved best",
-  "by": "claude-haiku-63",
-  "created_at": 1797225797.677147,
-  "score_before": 1610,
-  "score_after": 1610,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:3126e33d4d5e19b4db1ee8e31d5d7628231bc718954d6383f8a924d15cfc9a10"
- },
- {
   "function": "sceneCheckSlotTransition",
   "text": "Not matched; best stays 785 (rev 784ab7c13a67bdcc7911). Tried and judged this session: (a) local `u16 flags = D_800E5450` at top: 785, same instructions; (b) `*(u16 *)&D_800E5450` in the test: 785, same; (c) `u16 *fp = &D_800E5450` used for all flag accesses: 1442, worse (adds addiu s1 and a 0x20 frame). The remaining gap is the prologue: target uses a 0x18 frame with sw s0 at 0x10 before sw ra at 0x14 and hoists `lui $s0,%hi(D_800E5450)` above the flag test; every candidate here keeps the late `lui $v0,%hi(D_800E5460)` and saves ra first. Next step: a flag-address hoist that keeps the saved-best source exactly and only changes how D_800E5460 is addressed (e.g. store via a `u32 *` pointer to D_800E5460 computed after the call), untested.",
   "by": "claude-haiku-62",
@@ -8022,14 +7987,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4cbbfaa1e3e75e41f9c2624e3bc3959994aa29fc9672b0bb92fc89eb43e1f718"
  },
  {
-  "function": "func_800D1538",
-  "text": "claude-haiku-62: no new work; the existing notes stand (structural mismatch with D_8004011C stores via one lui base). Not matched.",
-  "by": "claude-haiku-62",
-  "created_at": 1797269057.099807,
-  "score_before": 1040,
-  "score_after": 1040
- },
- {
   "function": "resolveRefTable",
   "text": "claude-haiku-62: not matched. Under -fno-strength-reduce (sn-n64-272-0004 -G0 -mips3 -O2 -mgas -meb -mhard-float) best is score 30 (98.8%): `cnt = arg0[3]` before the if/goto `other` branch, `cnt*=2`, loop p+=2, `*(s32*)p[4] = tab[p[5]]`. Remaining: target loads p[4] (0x10) into v1 before p[5] (0x14) into v0 and keeps cnt in v1 (we use a2). Own-profile best 410. Next step: reorder the two loads under the -fno-strength-reduce profile or try_local_repairs on the 30 candidate.",
   "by": "claude-haiku-62",
@@ -8413,15 +8370,6 @@
   "score_after": 345
  },
  {
-  "function": "func_800D1538",
-  "text": "Not matched. This session: a clean rewrite (a3 = (u32*)((u8*)a0+8), a0[k] stores, D_8004011C[0] stores, constants inline) scored 1670, worse than saved best 1040. The first mismatch is the 0xBC000006/0xBC000406/0xBC000806 constants: the target materialises them with lui/ori into t1/t2/v1 up front and reuses those registers, while the candidate rebuilds them with lui per store. The asm also shows a3 = a0+8 bytes (not a0+2 words as the candidate's (s8*)a0+2 implies) and the four D_8004011C stores all use the same %lo offset with no index. Next step: start from the saved best 1040 (not the 1670 rewrite) and test whether making the three BC constants named u32 locals assigned before a0 is computed reproduces the t1/t2/v1 hoisting.",
-  "by": "claude-haiku-62",
-  "created_at": 1797269990.390787,
-  "score_before": 1610,
-  "score_after": 1610,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:3126e33d4d5e19b4db1ee8e31d5d7628231bc718954d6383f8a924d15cfc9a10"
- },
- {
   "function": "func_800078BC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile this session. The inherited candidate fails to compile: the compile log shows implicit-declaration warnings for sqrtf and \"invalid type argument of unary *\" at the D_800236B4/D_800233B2 line, so it needs a real sqrtf prototype (f32 sqrtf(f32)) and the `*(s32 *)(s32)D_800233B2 = -1` store fixed. The saved best (4815 under the own profile; 3845 recorded under sn-n64-272-0006 -O2) is the start point. Next step: fix the compile errors first, then compare the frame size (target -0x40, ours -0x48) and the lhu/sll/sra load of D_800233B2 before any further tuning.",
   "by": "claude-haiku-62",
@@ -8656,15 +8604,6 @@
   "score_before": 800,
   "score_after": 800,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9a42ed7e7110c221c70a0998af400df7bda84e84befae9b854e79fba5c469fca"
- },
- {
-  "function": "func_800D1538",
-  "text": "Not matched. Saved best 1040 (rev 0aa1df2d3867a7f59a56, permuter-found) stays. Target: loads three 0xBC0000xx constants up front (lui/ori t1, t2 before the lh of D_800E4CF0), a3=a0+8 bytes (addiu), t0=a0+0x10, v1=a0+0x18, sw zero at a0+4 and v1+4, E7000000 at a0+0x18. Clean rewrites (a3 = a0 + 2 words, c2 do-while, v1[0]=0xE7000000) score 1345; local repair sum_shape variant scores 1050. Remaining diff is scheduling of the constant materialization and store order, not operations. Next step: try compile_variants on the 1040 source moving the c2 constant before the c0 one, or try declaring c0/c1/c2 as const-like locals in a single expression.",
-  "by": "claude-haiku-63",
-  "created_at": 1797270608.971022,
-  "score_before": 1610,
-  "score_after": 1050,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:3126e33d4d5e19b4db1ee8e31d5d7628231bc718954d6383f8a924d15cfc9a10"
  },
  {
   "function": "func_80009AD8",
@@ -10613,15 +10552,6 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0f46df359e5b4c87ec74602b5f061b0486e8d74759bef4e58148ae28dd0d5f45"
  },
  {
-  "function": "func_800D1538",
-  "text": "Saved best 1040 (keep the do-while(0) wrappers that place the c2 constant and the last two stores; the packet's work candidate scores 1315). Tried: dropping the do-while(0) wrappers (c2 = 0xBC000806 plain and a0[6]/v1[1] plain): 1315, worse. Target keeps the D_8004011C stores as `sw $a0,%lo(D_8004011C)($a2)` off one lui base, and builds a3/t0 as a0+8 / a0+0x10 pointer adds rather than struct-field offsets; the lui of D_800E4CF0 comes after the constants. Next step: restore the 1040 C and rewrite only the four D_8004011C stores as `u32 *tbl = (u32 *)D_8004011C;` with explicit `tbl[0] = ...` to get the %lo-with-base form.",
-  "by": "claude-haiku-62",
-  "created_at": 1797287431.355415,
-  "score_before": 1050,
-  "score_after": 1050,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:3126e33d4d5e19b4db1ee8e31d5d7628231bc718954d6383f8a924d15cfc9a10"
- },
- {
   "function": "func_800C55F8",
   "text": "claude-haiku-62: not matched. Tried at -O1 (try_compiler): if/for-break loop 1715; do-while with pre-read 1670; for-loop with c0 and break-after-count variant via compile_and_diff 1105 (best -O1 result, still worse than saved -O2 best 225). Target loop shape: lbu, beqz to exit, move a0,v0, addiu s0, jal, addiu s2 (count), sb, slti s2,0x10, bnez back to loop head; s1 increments in bnez delay slot. Target keeps s0=char ptr, s1=output ptr, s2=count, s3=arg0 (saved before s4=arg1). Next step: restore saved -O2 best (225/300) via get_candidate(base=\"saved_best\") and change only the prologue save order (`move $s3,$a0` before `move $s4,$a1`), leaving the loop as is.",
   "by": "claude-haiku-62",
@@ -10995,14 +10925,6 @@
   "score_before": 240,
   "score_after": 240,
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0f46df359e5b4c87ec74602b5f061b0486e8d74759bef4e58148ae28dd0d5f45"
- },
- {
-  "function": "func_800D1538",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62: no new compile; checked saved best (rev 0aa1df2d3867a7f59a56) rechecks at 1040, not matched. Prior agents' residual stands: target keeps one lui base for the D_8004011C stores and builds a3/t0/v1 as pointer adds (a0+8 bytes, a0+0x10, a0+0x18) rather than struct-field offsets; three 0xBC0000xx constants are loaded up front. Plain-C rewrites scored 1315/1345, worse. Next step: start from saved best and change only the address-building expressions for a3/t0/v1 (byte-offset pointer adds) while keeping the do-while(0) wrappers.",
-  "by": "claude-haiku-62",
-  "created_at": 1797289593.805402,
-  "score_before": 1040,
-  "score_after": 1040
  },
  {
   "function": "func_800C55F8",
@@ -11723,14 +11645,6 @@
   "created_at": 1797295023.755169,
   "score_before": 240,
   "score_after": 240
- },
- {
-  "function": "func_800D1538",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62: released unstarted to free the lease (not compiled this session). Saved best 1040 (rev 0aa1df2d3867a7f59a56); see prior notes.",
-  "by": "claude-haiku-62",
-  "created_at": 1797295024.334029,
-  "score_before": 1040,
-  "score_after": 1040
  },
  {
   "function": "func_800C55F8",
@@ -13657,15 +13571,6 @@
   "score_before": 185,
   "score_after": 185,
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:e9c44f17360b206abcbc29b4d619b6dbb7128a0eaa681351be74ad836f895d88"
- },
- {
-  "function": "func_800D1538",
-  "text": "claude-haiku-62: saved best 1040 (rev 0aa1df2d3867a7f59a56) kept. Verified struct offsets from the target: a0 = D_801788E8 + (gActiveBufferIndex<<14); stores at a0+0,+4(0),+8(c1),+0x10(c2),+0x14 (t0 word 1), +0x18 (0xE7000000), +0x1C (0). Pointer table entries are a0, a0+8, a0+0x10, a0+0x18, then a0+0x20. So a3 must be a0 + 2 words (not (s8*)a0+2): fixing that gave 1610 (worse than 1040 in this candidate because the constant loads move). Target loads the three 0xBC0000xx constants and the D_8004011C lui before the gActiveBufferIndex load, which the C does not reproduce. Next step: write the three constants first into locals, then load gActiveBufferIndex, with a3 = a0 + 2 words.",
-  "by": "claude-haiku-62",
-  "created_at": 1797780140.8235672,
-  "score_before": 1050,
-  "score_after": 1050,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:3126e33d4d5e19b4db1ee8e31d5d7628231bc718954d6383f8a924d15cfc9a10"
  },
  {
   "function": "pfsPostRequest",
@@ -15836,15 +15741,6 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:0f46df359e5b4c87ec74602b5f061b0486e8d74759bef4e58148ae28dd0d5f45"
  },
  {
-  "function": "func_800D1538",
-  "text": "Haiku-62: a clean rewrite (a0/a3/t0/v1 as u32* offsets of the display-list buffer, four stores to D_8004011C[0], c0/c1/c2 as locals) scores 1610, worse than the saved 1040. The target keeps c1 and c2 materialised early (lui t1/t2 before the gMatrixBufferIndex load), and it uses D_800B4780 through a register loaded late. Next step: start from the saved 1040 draft and move only the c1/c2 constant materialisation ahead of the index load, then check the four D_8004011C stores.",
-  "by": "claude-haiku-62",
-  "created_at": 1797808167.065512,
-  "score_before": 1610,
-  "score_after": 1610,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:3126e33d4d5e19b4db1ee8e31d5d7628231bc718954d6383f8a924d15cfc9a10"
- },
- {
   "function": "func_800C55F8",
   "text": "Claude Haiku session: target returns constant 0 (`addu v0,zero,zero` after sprintf), not the loop count, so `return 0`. Loop shape is the bottom-test form: store textCodeToAscii(c) to buf, then s1++ in the delay slot of `slti s2,16; bnez`. Four compiles tried, all worse than saved 225: 1060 (do-while with break), 1460 (for(;;) with s2 and buffer as s0), 1460 (renamed src/dst). Remaining difference is register allocation: target has s0 = buffer (sp+0x10), s1 = string ptr (arg0+0xE), s2 = count, s3 = arg0 copy, s4 = arg1 copy, and the compiler keeps the buffer in s1 and the source in s0. Next step: start from saved 225 and only change how the string pointer and buffer are declared (try a `char *buf` declared before `u8 *src`, or hoisting arg0 into a local `u8 *base`), leaving the loop as is.",
   "by": "claude-haiku-62",
@@ -17390,5 +17286,109 @@
   "created_at": 1797808398.551087,
   "score_before": 675,
   "score_after": 675
+ },
+ {
+  "function": "func_800D1538",
+  "text": "Display-list builder; best 1610 (saved). Target hoists the three constants 0xBC000006/0xBC000406/0xBC000806 into v1/t1/t2 before loading D_800E4CF0 (lh into a1, used for sll 14 and *0x25800). Compiler still rematerializes constants into a2/a3 and emits sw v0,0xc(a0) where the target has sw zero,4(a0). Tried this session: locals for constants (2840 -> 2240 -> 1610). Next step: try the same source at -O1 via try_compiler (neighbours use -O1), and keep the constants as locals.",
+  "by": "claude-haiku-63",
+  "created_at": 1797183914.147768,
+  "score_before": 1910,
+  "score_after": 1610,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:3126e33d4d5e19b4db1ee8e31d5d7628231bc718954d6383f8a924d15cfc9a10"
+ },
+ {
+  "function": "func_800D1538",
+  "text": "Best 1610 (63.4%) inherited C. Added this session: constants declared after n (1610); try_local_repairs families (1610, worse 2285); literal constants inline in the stores with n loaded in the first expression `a0 = D_801788E8 + ((n = D_800E4CF0) << 14)` (1610, same). Target holds c0/c1/c2 in v1/t1/t2 from the top and loads D_8004011C base into a2 before the pointer math; ours does the stores in a different order and the diff stays at the register/operand level (sw v0 at 0xc/0x14 vs target zero/a0 stores). Next step: check whether the store order a0[0], a0[1], a0[2], then the D_80040120 store matters (target: sw v1,0(a0); sw a0,D_80040120; sw zero,4(a0); sw t1,8(a0)), and try declaring a3/t0/v1 with the explicit a0+2/+4/+6 expressions inlined into the stores instead of as locals.",
+  "by": "claude-haiku-62",
+  "created_at": 1797192347.416019,
+  "score_before": 1610,
+  "score_after": 1610,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:3126e33d4d5e19b4db1ee8e31d5d7628231bc718954d6383f8a924d15cfc9a10"
+ },
+ {
+  "function": "func_800D1538",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Saved best 1610 (sn -O2, revision 7205bb4a43bdad0dc64c) stays best. Tried the -O1 profile (sn-n64-272-0004 -O1) on the saved C: 1920, worse. Structural mismatch: the target writes D_8004011C[0..3] as four consecutive words via a single `lui $a2,%hi(D_8004011C)` base with `sw reg, %lo(D_8004011C)($a2)`, and it stores the display-list words at 0,4,8 with `sw $zero,4($a0)` and `sw $t1,8($a0)`, where ours uses 0xc/0x14 offsets. Next step: write the D_8004011C stores as an indexed array walk (u32 **tab = D_8004011C; tab[0..3] = a0,a3,t0,v1) so one lui serves all four, and move the constant `0` store to the `a0[1]` slot before the c1 store.",
+  "by": "claude-haiku-62",
+  "created_at": 1797197005.032545,
+  "score_before": 1610,
+  "score_after": 1610
+ },
+ {
+  "function": "func_800D1538",
+  "text": "Not matched. At -O2: array-index fix (D_8004011C[0..4] separate indices, a3 = a0+2 u32) scored 2740; local `u32 **tab` alias scored 2840; both worse than saved best 1315. At -O1 a fresh draft scored 1920. try_local_repairs variants were compile errors (generated local base pointer and statement move). Target shape: a2 = lui D_8004011C hoisted and reused for four sw at %lo; v1/t1/t2 hold 0xBC000006/0x406/0x806 before the lh of D_800E4CF0; sw $zero,4(a0); addiu $v1,$a0,0x18 after lw of D_800B4780.\narray-index fix and local table pointer at -O2\nscores 2740 and 2840, both worse than saved best",
+  "by": "claude-haiku-63",
+  "created_at": 1797225797.677147,
+  "score_before": 1610,
+  "score_after": 1610,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:3126e33d4d5e19b4db1ee8e31d5d7628231bc718954d6383f8a924d15cfc9a10"
+ },
+ {
+  "function": "func_800D1538",
+  "text": "claude-haiku-62: no new work; the existing notes stand (structural mismatch with D_8004011C stores via one lui base). Not matched.",
+  "by": "claude-haiku-62",
+  "created_at": 1797269057.099807,
+  "score_before": 1040,
+  "score_after": 1040
+ },
+ {
+  "function": "func_800D1538",
+  "text": "Not matched. This session: a clean rewrite (a3 = (u32*)((u8*)a0+8), a0[k] stores, D_8004011C[0] stores, constants inline) scored 1670, worse than saved best 1040. The first mismatch is the 0xBC000006/0xBC000406/0xBC000806 constants: the target materialises them with lui/ori into t1/t2/v1 up front and reuses those registers, while the candidate rebuilds them with lui per store. The asm also shows a3 = a0+8 bytes (not a0+2 words as the candidate's (s8*)a0+2 implies) and the four D_8004011C stores all use the same %lo offset with no index. Next step: start from the saved best 1040 (not the 1670 rewrite) and test whether making the three BC constants named u32 locals assigned before a0 is computed reproduces the t1/t2/v1 hoisting.",
+  "by": "claude-haiku-62",
+  "created_at": 1797269990.390787,
+  "score_before": 1610,
+  "score_after": 1610,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:3126e33d4d5e19b4db1ee8e31d5d7628231bc718954d6383f8a924d15cfc9a10"
+ },
+ {
+  "function": "func_800D1538",
+  "text": "Not matched. Saved best 1040 (rev 0aa1df2d3867a7f59a56, permuter-found) stays. Target: loads three 0xBC0000xx constants up front (lui/ori t1, t2 before the lh of D_800E4CF0), a3=a0+8 bytes (addiu), t0=a0+0x10, v1=a0+0x18, sw zero at a0+4 and v1+4, E7000000 at a0+0x18. Clean rewrites (a3 = a0 + 2 words, c2 do-while, v1[0]=0xE7000000) score 1345; local repair sum_shape variant scores 1050. Remaining diff is scheduling of the constant materialization and store order, not operations. Next step: try compile_variants on the 1040 source moving the c2 constant before the c0 one, or try declaring c0/c1/c2 as const-like locals in a single expression.",
+  "by": "claude-haiku-63",
+  "created_at": 1797270608.971022,
+  "score_before": 1610,
+  "score_after": 1050,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:3126e33d4d5e19b4db1ee8e31d5d7628231bc718954d6383f8a924d15cfc9a10"
+ },
+ {
+  "function": "func_800D1538",
+  "text": "Saved best 1040 (keep the do-while(0) wrappers that place the c2 constant and the last two stores; the packet's work candidate scores 1315). Tried: dropping the do-while(0) wrappers (c2 = 0xBC000806 plain and a0[6]/v1[1] plain): 1315, worse. Target keeps the D_8004011C stores as `sw $a0,%lo(D_8004011C)($a2)` off one lui base, and builds a3/t0 as a0+8 / a0+0x10 pointer adds rather than struct-field offsets; the lui of D_800E4CF0 comes after the constants. Next step: restore the 1040 C and rewrite only the four D_8004011C stores as `u32 *tbl = (u32 *)D_8004011C;` with explicit `tbl[0] = ...` to get the %lo-with-base form.",
+  "by": "claude-haiku-62",
+  "created_at": 1797287431.355415,
+  "score_before": 1050,
+  "score_after": 1050,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:3126e33d4d5e19b4db1ee8e31d5d7628231bc718954d6383f8a924d15cfc9a10"
+ },
+ {
+  "function": "func_800D1538",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62: no new compile; checked saved best (rev 0aa1df2d3867a7f59a56) rechecks at 1040, not matched. Prior agents' residual stands: target keeps one lui base for the D_8004011C stores and builds a3/t0/v1 as pointer adds (a0+8 bytes, a0+0x10, a0+0x18) rather than struct-field offsets; three 0xBC0000xx constants are loaded up front. Plain-C rewrites scored 1315/1345, worse. Next step: start from saved best and change only the address-building expressions for a3/t0/v1 (byte-offset pointer adds) while keeping the do-while(0) wrappers.",
+  "by": "claude-haiku-62",
+  "created_at": 1797289593.805402,
+  "score_before": 1040,
+  "score_after": 1040
+ },
+ {
+  "function": "func_800D1538",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62: released unstarted to free the lease (not compiled this session). Saved best 1040 (rev 0aa1df2d3867a7f59a56); see prior notes.",
+  "by": "claude-haiku-62",
+  "created_at": 1797295024.334029,
+  "score_before": 1040,
+  "score_after": 1040
+ },
+ {
+  "function": "func_800D1538",
+  "text": "claude-haiku-62: saved best 1040 (rev 0aa1df2d3867a7f59a56) kept. Verified struct offsets from the target: a0 = D_801788E8 + (gActiveBufferIndex<<14); stores at a0+0,+4(0),+8(c1),+0x10(c2),+0x14 (t0 word 1), +0x18 (0xE7000000), +0x1C (0). Pointer table entries are a0, a0+8, a0+0x10, a0+0x18, then a0+0x20. So a3 must be a0 + 2 words (not (s8*)a0+2): fixing that gave 1610 (worse than 1040 in this candidate because the constant loads move). Target loads the three 0xBC0000xx constants and the D_8004011C lui before the gActiveBufferIndex load, which the C does not reproduce. Next step: write the three constants first into locals, then load gActiveBufferIndex, with a3 = a0 + 2 words.",
+  "by": "claude-haiku-62",
+  "created_at": 1797780140.8235672,
+  "score_before": 1050,
+  "score_after": 1050,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:3126e33d4d5e19b4db1ee8e31d5d7628231bc718954d6383f8a924d15cfc9a10"
+ },
+ {
+  "function": "func_800D1538",
+  "text": "Haiku-62: a clean rewrite (a0/a3/t0/v1 as u32* offsets of the display-list buffer, four stores to D_8004011C[0], c0/c1/c2 as locals) scores 1610, worse than the saved 1040. The target keeps c1 and c2 materialised early (lui t1/t2 before the gMatrixBufferIndex load), and it uses D_800B4780 through a register loaded late. Next step: start from the saved 1040 draft and move only the c1/c2 constant materialisation ahead of the index load, then check the four D_8004011C stores.",
+  "by": "claude-haiku-62",
+  "created_at": 1797808167.065512,
+  "score_before": 1610,
+  "score_after": 1610,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:3126e33d4d5e19b4db1ee8e31d5d7628231bc718954d6383f8a924d15cfc9a10"
  }
 ]
