@@ -2134,15 +2134,6 @@
   "score_after": 1895
  },
  {
-  "function": "func_800CB414",
-  "text": "Search-next-id loop over D_80040150 (s16 array) with count D_8017630C (s16). Saved best 1795. Tried: s16 locals (1860, branchless wrap via negu/and); s32 cur with (s16) compares (3135, worse). Target keeps wrap as a branch (beql) and indexes via (i<<16)>>15 with i in a0 across the inner loop. Next step: use an s16 counter i with the byte offset computed as (i << 16) >> 15, and keep cur as s32 with only the initial compare cast to s16. Stopping here: the structure is clear but the register shape is not reached within budget.",
-  "by": "claude-haiku-63",
-  "created_at": 1797183694.501261,
-  "score_before": 1795,
-  "score_after": 1795,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:cd2f2418642e38ebb58c2e6178175ea15cb3d6a3602e5fbc73dac7e074fe34d9"
- },
- {
   "function": "sceneCheckSlotTransitionDefault",
   "text": "Best under the function's own -O2 profile: 470 (89.7%), using the char *base local form with the 0x28 field on (D_800E5454*4)+base. Remaining: the target loads the base address first (lui/addiu D_800E53A0 into v1), then the index lh into v0, while mine loads the index first. Tried earlier at -O1 (865 with the same source; 1597 and 1507 with store/flag variants, worse). Next step: reorder the index read and the base load in the source (base first, then index), and keep the stores as written.",
   "by": "claude-haiku-63",
@@ -3444,15 +3435,6 @@
   "score_before": 505,
   "score_after": 505,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:23895132fa9c1d9f6f5b91657c424c10ad08e4205deada028e0f4ba095293d15"
- },
- {
-  "function": "func_800CB414",
-  "text": "Saved best 1795 (inherited) kept. This session's rewrite with s16 cur/i/last/n locals (structure: outer do/while on last != n, inner scan over D_80040150 (s16 array, index i*2) with cur wrap at 8) scored 2555: target does `move a1,a0` for the cur copy, `slt t1,0,a3` on the count, reloads D_8017630C each outer pass into a3/a2, and keeps the inner index as `(i<<16)>>15` in a0 with the wrap as beql. My rewrite got the outer/inner shapes wrong (negu/and wrap trick appears in my output, not the target). Next step: start from saved best 1795 and only adjust the inner-loop index expression to `(s16)i << 1` form the target uses, plus the cur wrap as `cur = (cur + 1) & 7`-free branch (beql), as the handoff already suggests.",
-  "by": "claude-haiku-62",
-  "created_at": 1797192376.104405,
-  "score_before": 1795,
-  "score_after": 1795,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:cd2f2418642e38ebb58c2e6178175ea15cb3d6a3602e5fbc73dac7e074fe34d9"
  },
  {
   "function": "upkLoadEntryBuffer",
@@ -4849,15 +4831,6 @@
   "score_before": 425,
   "score_after": 425,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:12e0d4b77f848b329a5745dc76b075ad6cff67b19440e6ac072b47a0c3ff8404"
- },
- {
-  "function": "func_800CB414",
-  "text": "Three fresh tries this session, all worse than saved 1795: s16 cur 2680; s32 cur with (s16) compares 2715; s16 with the match-path wrap written as `cur == 8` 2840. The compiler keeps turning every wrap into negu/and (or xori/sltu/negu), while the target uses slti + beql with a1=0. Target shape: addiu a0,arg0,1; move a1,a0; sll/sra; slti 8; beql a0,zero -> move a1,zero. Entry wrap and match wrap both use this form. Next step: find a C form that makes gcc emit slti+beql (e.g. wrap via a separate variable in the entry only), or try -O1 with the same source.",
-  "by": "claude-haiku-62",
-  "created_at": 1797197105.566627,
-  "score_before": 1795,
-  "score_after": 1795,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:cd2f2418642e38ebb58c2e6178175ea15cb3d6a3602e5fbc73dac7e074fe34d9"
  },
  {
   "function": "upkLoadEntryAlloc",
@@ -6499,15 +6472,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:fefd5d83e58a656a125d71d55f82c14fc18f9ef9677a9c92c2ad5e435d9030e2"
  },
  {
-  "function": "func_800CB414",
-  "text": "claude-haiku-63: Tried this session: (a) s16 cur/n/i, outer do/while(i!=n), inner do/while(i<D_8017630C) with match-break and cur wrap at 8: 1715. (b) all-s32 variant: 3520. (c) same as (a) but inner bound `i < n`: 1860. None beat saved 1645. Remaining diffs: target does branch wrap (slti + beql a1=0) with `move a1,a0` copies and loads D_8017630C once before the outer loop (slt t1,0,a3); compiler emits negu/and for the wraps. Next step: start from saved best 1645 and try making the wrap a branch on the match path only, or a separate helper-free form where the outer count is reloaded each pass.",
-  "by": "claude-haiku-63",
-  "created_at": 1797207276.946922,
-  "score_before": 1795,
-  "score_after": 1715,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:cd2f2418642e38ebb58c2e6178175ea15cb3d6a3602e5fbc73dac7e074fe34d9"
- },
- {
   "function": "syncSaveStatusFlags",
   "text": "Not matched. Best under sn-n64-272-0004 -G0 -mips3 -O2 -mgas -meb -mhard-float: score 495 (86.2%) with the u16-array form above (D_800DCF6C[0x4E] / [0x1A] indexing; the old u8*-pointer form scores 1250). First half matches exactly. Remaining diff is scheduling in the second half: target does lui $v1,1 before the lui/lw of D_8002209C, and emits sb D_8004017C, then lh D_80022098 AFTER the sb (reusing $v1), then sw. Ours hoists lh D_80022098 into $a0 before the sb. Tried without gain: s32 temp for D_8002209C (495), &=/|= compound ops (495), (s32) cast on D_80022098 (495), swapping last two statements (635, worse). Own-profile (kmc) candidate is poor (2730); use the sn64 profile. Next step: try declaring D_80022098 as u16 or D_8004017C as s8, to stop the lh being hoisted above the sb.\n(The best attempt is now C that does what the game does, score 2730: the lower-scoring C before it doesn't.)",
   "by": "claude-haiku-62",
@@ -6713,15 +6677,6 @@
   "score_after": 11820
  },
  {
-  "function": "func_800CB414",
-  "text": "claude-haiku-62: releasing now, not closer than saved best 1645. The gap is the compiler's choice of negu/and for the `cur = n<8 ? n : 0` wrap, where the target uses slti + beql with `move a1,zero`. Both wrap rewrites I tried (s16 cur with >=8 test, and s32 cur with an empty if/else) scored worse (1720, 2285). Next step: try a source shape that makes the wrap a real branch, or use compiler_experiments on the wrap, and load D_8017630C once before the outer loop.",
-  "by": "claude-haiku-62",
-  "created_at": 1797207842.28645,
-  "score_before": 1715,
-  "score_after": 1715,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:cd2f2418642e38ebb58c2e6178175ea15cb3d6a3602e5fbc73dac7e074fe34d9"
- },
- {
   "function": "playerSelectReset",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62: took the claim and released without compiling. No new evidence. The best recorded is 4405 under sn-n64-272-0004 -O2 (try_compiler), and 4935 under the function's own profile. Start by reading get_assembly for the sprintf argument setup and the D_800DD108 string-pointer loads, since the draft's argument list is unverified. Next step: compile the -O2 profile candidate with try_compiler and check the first mismatch before editing.",
   "by": "claude-haiku-62",
@@ -6789,15 +6744,6 @@
   "score_before": 16282,
   "score_after": 13091,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:e15980e9b1a2576b0ac51c9f9e05e18c2b08fb6ea1f074753ab4e6bca119edfc"
- },
- {
-  "function": "func_800CB414",
-  "text": "Can't get closer in this session: both rewrites (1900, 1860) are worse than the saved best 1645, and I've not found an edit that turns the wrap into the target's slti + beql branch. Next step: start from the saved 1645 draft and change only the wrap (`cur = (nxt < 8) ? nxt : 0`), keeping its loop as is.",
-  "by": "claude-haiku-63",
-  "created_at": 1797208337.097652,
-  "score_before": 1715,
-  "score_after": 1715,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:cd2f2418642e38ebb58c2e6178175ea15cb3d6a3602e5fbc73dac7e074fe34d9"
  },
  {
   "function": "func_80006BC0",
@@ -8083,15 +8029,6 @@
   "score_before": 185,
   "score_after": 185,
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:e9c44f17360b206abcbc29b4d619b6dbb7128a0eaa681351be74ad836f895d88"
- },
- {
-  "function": "func_800CB414",
-  "text": "claude-haiku-62 (this session): not matched. Two more tries: (1) s32 a1 with `(s16)a1 >= 8` wrap, scored 1900; (2) s32 t copy with a1=t and `(s16)t>=8 -> a1=0` branch before loop, 1860. Target does `move a1,a0` then sext a0 and slti/beql with delay `move a1,zero`; compiler still emits negu/and for the wrap in every shape tried. Saved best 915 (other source) remains best. Next step: try compiler_experiments on the wrap shape, or accept as unmatched.",
-  "by": "claude-haiku-62",
-  "created_at": 1797269008.196825,
-  "score_before": 1690,
-  "score_after": 1690,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:cd2f2418642e38ebb58c2e6178175ea15cb3d6a3602e5fbc73dac7e074fe34d9"
  },
  {
   "function": "func_8000BF40",
@@ -10739,14 +10676,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:3126e33d4d5e19b4db1ee8e31d5d7628231bc718954d6383f8a924d15cfc9a10"
  },
  {
-  "function": "func_800CB414",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released without a compile in this session. Prior handoff (saved 1645) says the gap is the compiler's negu/and wrap for `cur = n<8 ? n : 0` versus the target's slti + beql with move a1,zero. Next step: start from the saved best and try a compiler_experiments run on the wrap shape before rewriting the loop.",
-  "by": "claude-haiku-62",
-  "created_at": 1797287436.410441,
-  "score_before": 915,
-  "score_after": 915
- },
- {
   "function": "func_800C55F8",
   "text": "claude-haiku-62: not matched. Tried at -O1 (try_compiler): if/for-break loop 1715; do-while with pre-read 1670; for-loop with c0 and break-after-count variant via compile_and_diff 1105 (best -O1 result, still worse than saved -O2 best 225). Target loop shape: lbu, beqz to exit, move a0,v0, addiu s0, jal, addiu s2 (count), sb, slti s2,0x10, bnez back to loop head; s1 increments in bnez delay slot. Target keeps s0=char ptr, s1=output ptr, s2=count, s3=arg0 (saved before s4=arg1). Next step: restore saved -O2 best (225/300) via get_candidate(base=\"saved_best\") and change only the prologue save order (`move $s3,$a0` before `move $s4,$a1`), leaving the loop as is.",
   "by": "claude-haiku-62",
@@ -11120,15 +11049,6 @@
   "score_before": 130,
   "score_after": 130,
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:ebbd242065a3d25b97044cddd6626d5a7f1f0be8e20b073faca359f7f798a596"
- },
- {
-  "function": "func_800CB414",
-  "text": "claude-haiku-62: one more try, not matched. Clean loop (cur=arg0+1 wrap at 8, n=D_8017630C, do/while over i with inner for-loop over D_80040150[i]) scored 1860, worse than saved 915. Target does `move a1,a0` then sll/sra/slti and `beql` with `move a1,zero` (wrap done as a branch, not negu/and). Compiler emits negu/and for the wrap in every shape tried so far, so the wrap is the blocker. Next step: restore saved best (get_candidate base=saved_best) and try compiler_experiments on the `if (cur >= 8) cur = 0` shape specifically, or a ternary with (s16) casts, before any loop rewrite.",
-  "by": "claude-haiku-62",
-  "created_at": 1797289552.703952,
-  "score_before": 1690,
-  "score_after": 1690,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:cd2f2418642e38ebb58c2e6178175ea15cb3d6a3602e5fbc73dac7e074fe34d9"
  },
  {
   "function": "func_800CB4C8",
@@ -11867,14 +11787,6 @@
   "created_at": 1797295017.030463,
   "score_before": 130,
   "score_after": 130
- },
- {
-  "function": "func_800CB414",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62: released unstarted to free the lease. Draft (m2c, -O1) uses gotos and a s16 index into D_80040150 with (var<<16)>>15 addressing; needs a clean loop rewrite before compiling. No compile was run.",
-  "by": "claude-haiku-62",
-  "created_at": 1797295023.09532,
-  "score_before": 915,
-  "score_after": 915
  },
  {
   "function": "func_800CB4C8",
@@ -13835,15 +13747,6 @@
   "score_before": 1050,
   "score_after": 1050,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:3126e33d4d5e19b4db1ee8e31d5d7628231bc718954d6383f8a924d15cfc9a10"
- },
- {
-  "function": "func_800CB414",
-  "text": "Best verified score is 915 (m2c draft, revision 999a6c468f855c43bcbf, recompiled this session at 915). Target facts from get_assembly: one argument (arg0 in a0). gPlayerSelectIndex is loaded twice before the loops (into a3 and a2), so it is not a parameter. The outer loop is a do-while that exits when the inner index equals gPlayerSelectIndex. The inner loop is a do-while over D_80040150 (s16 array, index i*2). On a match, cur becomes (cur+1 < 8) ? cur+1 : 0. Two clean rewrites I tried (a3 as a parameter; n guard inside the outer loop) scored 3470 and 3320, both worse than 915. Next step: start from the 915 draft and change only the wrap/loop shape the target uses (a single lh of gPlayerSelectIndex before the outer loop).\nClean do/do-while rewrites with gPlayerSelectIndex loaded into a local, instead of the m2c draft's loop structure\nScores 3470 and 3320, worse than the 915 draft; the 915 draft is still the best",
-  "by": "claude-haiku-63",
-  "created_at": 1797780234.504559,
-  "score_before": 1690,
-  "score_after": 915,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:cd2f2418642e38ebb58c2e6178175ea15cb3d6a3602e5fbc73dac7e074fe34d9"
  },
  {
   "function": "pfsPostRequest",
@@ -16056,15 +15959,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:3126e33d4d5e19b4db1ee8e31d5d7628231bc718954d6383f8a924d15cfc9a10"
  },
  {
-  "function": "func_800CB414",
-  "text": "Claude Haiku session: two clean loop rewrites tried, both worse than saved best 915. (a) s16 cur/i with `cur = arg0+1; if (cur>=8) cur=0;` and break-based loop scored 1860. (b) s32 cur/i with (s16) casts on every compare scored 2795; try_local_repairs signedness/declaration/constant variants all stayed at 2795. Target keeps arg0+1 unnarrowed in a1 and only narrows for the slti/beql test, and loads gPlayerSelectIndex twice (sel!=0 test, then loop bound). Next step: start from saved best (m2c, 915) and test a compiler_experiments run on the wrap shape `cur = (s16)(arg0+1) < 8 ? arg0+1 : 0` before any further loop rewrite.",
-  "by": "claude-haiku-62",
-  "created_at": 1797808233.694593,
-  "score_before": 1860,
-  "score_after": 1860,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:cd2f2418642e38ebb58c2e6178175ea15cb3d6a3602e5fbc73dac7e074fe34d9"
- },
- {
   "function": "func_800C55F8",
   "text": "Claude Haiku session: target returns constant 0 (`addu v0,zero,zero` after sprintf), not the loop count, so `return 0`. Loop shape is the bottom-test form: store textCodeToAscii(c) to buf, then s1++ in the delay slot of `slti s2,16; bnez`. Four compiles tried, all worse than saved 225: 1060 (do-while with break), 1460 (for(;;) with s2 and buffer as s0), 1460 (renamed src/dst). Remaining difference is register allocation: target has s0 = buffer (sp+0x10), s1 = string ptr (arg0+0xE), s2 = count, s3 = arg0 copy, s4 = arg1 copy, and the compiler keeps the buffer in s1 and the source in s0. Next step: start from saved 225 and only change how the string pointer and buffer are declared (try a `char *buf` declared before `u8 *src`, or hoisting arg0 into a local `u8 *base`), leaving the loop as is.",
   "by": "claude-haiku-62",
@@ -17390,5 +17284,111 @@
   "score_before": 440,
   "score_after": 440,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:6313eb2e3f25457de15b2ff72b9c1292bcaa534a21d34f7aa2898d9655ec823b"
+ },
+ {
+  "function": "func_800CB414",
+  "text": "Search-next-id loop over D_80040150 (s16 array) with count D_8017630C (s16). Saved best 1795. Tried: s16 locals (1860, branchless wrap via negu/and); s32 cur with (s16) compares (3135, worse). Target keeps wrap as a branch (beql) and indexes via (i<<16)>>15 with i in a0 across the inner loop. Next step: use an s16 counter i with the byte offset computed as (i << 16) >> 15, and keep cur as s32 with only the initial compare cast to s16. Stopping here: the structure is clear but the register shape is not reached within budget.",
+  "by": "claude-haiku-63",
+  "created_at": 1797183694.501261,
+  "score_before": 1795,
+  "score_after": 1795,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:cd2f2418642e38ebb58c2e6178175ea15cb3d6a3602e5fbc73dac7e074fe34d9"
+ },
+ {
+  "function": "func_800CB414",
+  "text": "Saved best 1795 (inherited) kept. This session's rewrite with s16 cur/i/last/n locals (structure: outer do/while on last != n, inner scan over D_80040150 (s16 array, index i*2) with cur wrap at 8) scored 2555: target does `move a1,a0` for the cur copy, `slt t1,0,a3` on the count, reloads D_8017630C each outer pass into a3/a2, and keeps the inner index as `(i<<16)>>15` in a0 with the wrap as beql. My rewrite got the outer/inner shapes wrong (negu/and wrap trick appears in my output, not the target). Next step: start from saved best 1795 and only adjust the inner-loop index expression to `(s16)i << 1` form the target uses, plus the cur wrap as `cur = (cur + 1) & 7`-free branch (beql), as the handoff already suggests.",
+  "by": "claude-haiku-62",
+  "created_at": 1797192376.104405,
+  "score_before": 1795,
+  "score_after": 1795,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:cd2f2418642e38ebb58c2e6178175ea15cb3d6a3602e5fbc73dac7e074fe34d9"
+ },
+ {
+  "function": "func_800CB414",
+  "text": "Three fresh tries this session, all worse than saved 1795: s16 cur 2680; s32 cur with (s16) compares 2715; s16 with the match-path wrap written as `cur == 8` 2840. The compiler keeps turning every wrap into negu/and (or xori/sltu/negu), while the target uses slti + beql with a1=0. Target shape: addiu a0,arg0,1; move a1,a0; sll/sra; slti 8; beql a0,zero -> move a1,zero. Entry wrap and match wrap both use this form. Next step: find a C form that makes gcc emit slti+beql (e.g. wrap via a separate variable in the entry only), or try -O1 with the same source.",
+  "by": "claude-haiku-62",
+  "created_at": 1797197105.566627,
+  "score_before": 1795,
+  "score_after": 1795,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:cd2f2418642e38ebb58c2e6178175ea15cb3d6a3602e5fbc73dac7e074fe34d9"
+ },
+ {
+  "function": "func_800CB414",
+  "text": "claude-haiku-63: Tried this session: (a) s16 cur/n/i, outer do/while(i!=n), inner do/while(i<D_8017630C) with match-break and cur wrap at 8: 1715. (b) all-s32 variant: 3520. (c) same as (a) but inner bound `i < n`: 1860. None beat saved 1645. Remaining diffs: target does branch wrap (slti + beql a1=0) with `move a1,a0` copies and loads D_8017630C once before the outer loop (slt t1,0,a3); compiler emits negu/and for the wraps. Next step: start from saved best 1645 and try making the wrap a branch on the match path only, or a separate helper-free form where the outer count is reloaded each pass.",
+  "by": "claude-haiku-63",
+  "created_at": 1797207276.946922,
+  "score_before": 1795,
+  "score_after": 1715,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:cd2f2418642e38ebb58c2e6178175ea15cb3d6a3602e5fbc73dac7e074fe34d9"
+ },
+ {
+  "function": "func_800CB414",
+  "text": "claude-haiku-62: releasing now, not closer than saved best 1645. The gap is the compiler's choice of negu/and for the `cur = n<8 ? n : 0` wrap, where the target uses slti + beql with `move a1,zero`. Both wrap rewrites I tried (s16 cur with >=8 test, and s32 cur with an empty if/else) scored worse (1720, 2285). Next step: try a source shape that makes the wrap a real branch, or use compiler_experiments on the wrap, and load D_8017630C once before the outer loop.",
+  "by": "claude-haiku-62",
+  "created_at": 1797207842.28645,
+  "score_before": 1715,
+  "score_after": 1715,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:cd2f2418642e38ebb58c2e6178175ea15cb3d6a3602e5fbc73dac7e074fe34d9"
+ },
+ {
+  "function": "func_800CB414",
+  "text": "Can't get closer in this session: both rewrites (1900, 1860) are worse than the saved best 1645, and I've not found an edit that turns the wrap into the target's slti + beql branch. Next step: start from the saved 1645 draft and change only the wrap (`cur = (nxt < 8) ? nxt : 0`), keeping its loop as is.",
+  "by": "claude-haiku-63",
+  "created_at": 1797208337.097652,
+  "score_before": 1715,
+  "score_after": 1715,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:cd2f2418642e38ebb58c2e6178175ea15cb3d6a3602e5fbc73dac7e074fe34d9"
+ },
+ {
+  "function": "func_800CB414",
+  "text": "claude-haiku-62 (this session): not matched. Two more tries: (1) s32 a1 with `(s16)a1 >= 8` wrap, scored 1900; (2) s32 t copy with a1=t and `(s16)t>=8 -> a1=0` branch before loop, 1860. Target does `move a1,a0` then sext a0 and slti/beql with delay `move a1,zero`; compiler still emits negu/and for the wrap in every shape tried. Saved best 915 (other source) remains best. Next step: try compiler_experiments on the wrap shape, or accept as unmatched.",
+  "by": "claude-haiku-62",
+  "created_at": 1797269008.196825,
+  "score_before": 1690,
+  "score_after": 1690,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:cd2f2418642e38ebb58c2e6178175ea15cb3d6a3602e5fbc73dac7e074fe34d9"
+ },
+ {
+  "function": "func_800CB414",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released without a compile in this session. Prior handoff (saved 1645) says the gap is the compiler's negu/and wrap for `cur = n<8 ? n : 0` versus the target's slti + beql with move a1,zero. Next step: start from the saved best and try a compiler_experiments run on the wrap shape before rewriting the loop.",
+  "by": "claude-haiku-62",
+  "created_at": 1797287436.410441,
+  "score_before": 915,
+  "score_after": 915
+ },
+ {
+  "function": "func_800CB414",
+  "text": "claude-haiku-62: one more try, not matched. Clean loop (cur=arg0+1 wrap at 8, n=D_8017630C, do/while over i with inner for-loop over D_80040150[i]) scored 1860, worse than saved 915. Target does `move a1,a0` then sll/sra/slti and `beql` with `move a1,zero` (wrap done as a branch, not negu/and). Compiler emits negu/and for the wrap in every shape tried so far, so the wrap is the blocker. Next step: restore saved best (get_candidate base=saved_best) and try compiler_experiments on the `if (cur >= 8) cur = 0` shape specifically, or a ternary with (s16) casts, before any loop rewrite.",
+  "by": "claude-haiku-62",
+  "created_at": 1797289552.703952,
+  "score_before": 1690,
+  "score_after": 1690,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:cd2f2418642e38ebb58c2e6178175ea15cb3d6a3602e5fbc73dac7e074fe34d9"
+ },
+ {
+  "function": "func_800CB414",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62: released unstarted to free the lease. Draft (m2c, -O1) uses gotos and a s16 index into D_80040150 with (var<<16)>>15 addressing; needs a clean loop rewrite before compiling. No compile was run.",
+  "by": "claude-haiku-62",
+  "created_at": 1797295023.09532,
+  "score_before": 915,
+  "score_after": 915
+ },
+ {
+  "function": "func_800CB414",
+  "text": "Best verified score is 915 (m2c draft, revision 999a6c468f855c43bcbf, recompiled this session at 915). Target facts from get_assembly: one argument (arg0 in a0). gPlayerSelectIndex is loaded twice before the loops (into a3 and a2), so it is not a parameter. The outer loop is a do-while that exits when the inner index equals gPlayerSelectIndex. The inner loop is a do-while over D_80040150 (s16 array, index i*2). On a match, cur becomes (cur+1 < 8) ? cur+1 : 0. Two clean rewrites I tried (a3 as a parameter; n guard inside the outer loop) scored 3470 and 3320, both worse than 915. Next step: start from the 915 draft and change only the wrap/loop shape the target uses (a single lh of gPlayerSelectIndex before the outer loop).\nClean do/do-while rewrites with gPlayerSelectIndex loaded into a local, instead of the m2c draft's loop structure\nScores 3470 and 3320, worse than the 915 draft; the 915 draft is still the best",
+  "by": "claude-haiku-63",
+  "created_at": 1797780234.504559,
+  "score_before": 1690,
+  "score_after": 915,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:cd2f2418642e38ebb58c2e6178175ea15cb3d6a3602e5fbc73dac7e074fe34d9"
+ },
+ {
+  "function": "func_800CB414",
+  "text": "Claude Haiku session: two clean loop rewrites tried, both worse than saved best 915. (a) s16 cur/i with `cur = arg0+1; if (cur>=8) cur=0;` and break-based loop scored 1860. (b) s32 cur/i with (s16) casts on every compare scored 2795; try_local_repairs signedness/declaration/constant variants all stayed at 2795. Target keeps arg0+1 unnarrowed in a1 and only narrows for the slti/beql test, and loads gPlayerSelectIndex twice (sel!=0 test, then loop bound). Next step: start from saved best (m2c, 915) and test a compiler_experiments run on the wrap shape `cur = (s16)(arg0+1) < 8 ? arg0+1 : 0` before any further loop rewrite.",
+  "by": "claude-haiku-62",
+  "created_at": 1797808233.694593,
+  "score_before": 1860,
+  "score_after": 1860,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:cd2f2418642e38ebb58c2e6178175ea15cb3d6a3602e5fbc73dac7e074fe34d9"
  }
 ]
