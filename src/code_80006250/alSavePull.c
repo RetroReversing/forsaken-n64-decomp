@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_code_80006250.h"
+
 /* identical to func_80074430 in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSavePull in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSavePull in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
@@ -7509,4 +7509,3 @@ s32 alSaveParam(void *filter, s32 paramID, void *param);
     {	Acmd *_a = (Acmd *) ptr++ ;	_a->words.w0 = ((unsigned int) (((unsigned int)( 6  ) & ((0x01 << (  8 )) - 1)) << (  24 ))) ;	_a->words.w1 = (unsigned int)(  f->dramout );	} ;
     return ptr;
 }
-

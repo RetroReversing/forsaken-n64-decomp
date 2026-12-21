@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_local_source_382252089395.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -59,4 +59,3 @@ void func_800089D4(s32 arg0, u32 arg1, s32 arg2) {
     M2C_FIELD(temp_s0, u32 *, 0xC) = temp_v0_3;
     debugPrintf(gDebugTextBlock, temp_v0_3);
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_code_80006250.h"
+
 extern void guMtxIdentF(float mf[4][4]);
 extern float cosf(float angle);
 extern float libmSinf(float angle);

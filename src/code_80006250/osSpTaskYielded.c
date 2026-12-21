@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_code_80006250.h"
+
 /* identical to func_80020E50 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osSpTaskYielded in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osSpTaskYielded in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
@@ -37,4 +37,3 @@ u32 spReadStatus();
   }
   return signalBit;
 }
-

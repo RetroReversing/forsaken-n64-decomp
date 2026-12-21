@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_code_80006250.h"
+
 /* identical to func_80021200 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osStartThread in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osStartThread in TARZAN (local match library) (matched), with its names changed by decompdecomp */
@@ -68,4 +68,3 @@ void __osDispatchThread(void);
 
     __osRestoreInt(savedIntMask);
 }
-

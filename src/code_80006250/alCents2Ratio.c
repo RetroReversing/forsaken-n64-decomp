@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_code_80006250.h"
+
 /* Converts a pitch offset in cents to a frequency ratio, by repeated squaring of the per-cent factor (2^(1/1200)). */
 f32 alCents2Ratio(s32 cents) {
     f32 ratio = 1.0f;

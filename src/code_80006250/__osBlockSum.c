@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_code_80006250.h"
+
 s32 __osContRamRead(s32, s32, u16, s32 *);
 s32 __osSumcalc(s32 *, s32);
 s32 __osPfsSelectBank(void *);

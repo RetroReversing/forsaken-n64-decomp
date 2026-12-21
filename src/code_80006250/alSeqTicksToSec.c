@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_code_80006250.h"
+
 typedef struct { u8 pad[0x18]; s16 division; } PR_Seq;
 
 /* Converts a tick count to seconds: ticks * tempo (us per quarter note) / (division * 1e6). */

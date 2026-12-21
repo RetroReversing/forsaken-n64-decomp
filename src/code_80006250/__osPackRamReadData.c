@@ -1,4 +1,4 @@
-#include "common.h"
+#include "common_code_80006250.h"
 
 /* identical to __osPackRamReadData in CAL SPEED (matched), with its names changed by decompdecomp */
 /* identical to __osPackRamReadData in NFL Quarterback Club (local match library) (matched), with its names changed by decompdecomp */
@@ -421,11 +421,11 @@ extern OSTime osThreadProfileReadTimeTh(OSThread*);
 extern u32 func_80066340(void);
 extern s32 D_80000304;
 extern void *D_80000308;
-extern s32 D_80000300;
+extern s32 osTvType;
 extern s32 D_8000030C;
 extern s32 D_80000310;
 extern s32 D_80000314;
-extern u32 D_80000318;
+extern u32 osMemSize;
 extern s32 D_8000031C[];
 extern u64 osClockRate;
 extern OSIntMask D_80079550;
@@ -648,7 +648,7 @@ extern OSMesg D_8014E850;
 extern OSMesgQueue D_80157038;
 extern OSPifRam __osEepPifRam;
 extern OSPifRam D_800BF2F0;
-extern OSPifRam D_800B5D30;
+extern OSPifRam contRamReadCmds;
 extern u8 D_800E81C8;
 extern s32 __osEepromRead16K;
 extern u8 __osPfsInodeCacheBank;
@@ -660,18 +660,18 @@ static void __osPackRamReadData(int channel, u16 address);
 s32 func_80062E00(OSMesgQueue* mq, int channel, u16 address, u8* D_800B2920) {
     s32 ret = 0;
     int i;
-    u8* ptr = (u8*)&D_800B5D30;
+    u8* ptr = (u8*)&contRamReadCmds;
     __OSContRamReadFormat ramreadformat;
     int retry = 2;
     func_80062CB4();
     D_80114720 = 2;
     __osPackRamReadData(channel, address);
-    ret = func_80062BC0(1, &D_800B5D30);
+    ret = func_80062BC0(1, &contRamReadCmds);
     func_800575C0(mq, 0, 1);
     do {
-        ret = func_80062BC0(0, &D_800B5D30);
+        ret = func_80062BC0(0, &contRamReadCmds);
         func_800575C0(mq, 0, 1);
-        ptr = (u8*)&D_800B5D30;
+        ptr = (u8*)&contRamReadCmds;
         if (channel != 0) {
             for (i = 0; i < channel; i++) {
                 ptr++;
@@ -700,27 +700,28 @@ s32 func_80062E00(OSMesgQueue* mq, int channel, u16 address, u8* D_800B2920) {
     func_80062D20();
     return ret;
 }
-static void __osPackRamReadData(int channel, u16 address) {
+/* Packs a controller pak RAM read command into contRamReadCmds for the given channel: zero bytes for the channels before it, then the read request with its address CRC, then the end marker. */ static void __osPackRamReadData(int channel, u16 address) {
     u8 *ptr;
-    __OSContRamReadFormat ramreadformat;
+    __OSContRamReadFormat readCmd;
     int i;
-    ptr = (u8 *)D_800B5D30.ramarray;
-    D_800B5D30.pifstatus = 1;
-    ramreadformat.dummy = 0xff;
-    ramreadformat.txsize = 3;
-    ramreadformat.rxsize = 33;
-    ramreadformat.cmd = 2;
-    ramreadformat.address = (address << 0x5) | __osContAddressCrc(address);
-    ramreadformat.datacrc = 0xff;
-    for (i = 0; i < ((s32)(sizeof(ramreadformat.data) / sizeof(ramreadformat.data[0]))); i++) {
-        ramreadformat.data[i] = 0xff;
+
+    ptr = (u8 *)contRamReadCmds.ramarray;
+    contRamReadCmds.pifstatus = 1;
+    readCmd.dummy = 0xff;
+    readCmd.txsize = 3;
+    readCmd.rxsize = 33;
+    readCmd.cmd = 2;
+    readCmd.address = (address << 0x5) | __osContAddressCrc(address);
+    readCmd.datacrc = 0xff;
+    for (i = 0; i < ((s32)(sizeof(readCmd.data) / sizeof(readCmd.data[0]))); i++) {
+        readCmd.data[i] = 0xff;
     }
     if (channel != 0) {
         for (i = 0; i < channel; i++) {
             *ptr++ = 0;
         }
     }
-    *(__OSContRamReadFormat *)ptr = ramreadformat;
+    *(__OSContRamReadFormat *)ptr = readCmd;
     ptr += sizeof(__OSContRamReadFormat);
     ptr[0] = 0xfe;
 }

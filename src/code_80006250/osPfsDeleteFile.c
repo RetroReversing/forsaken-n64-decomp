@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_local_source_382252089716.h"
+
 /* identical to func_80059830 in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
 
 
@@ -702,4 +702,3 @@ extern u8 D_800E81C8;
     ret = __osContRamWrite(pfs->queue, pfs->channel, pfs->dir_table + fileNo, (u8*)&dir, 0);
     return ret;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_code_80006250.h"
+
 /* identical to func_8002C330 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 s32 alEvtqPostEvent(s32, void *, s32);
 
@@ -20,4 +20,3 @@ char __repair_stack_padding[8];
     event.b = valueB;
     alEvtqPostEvent(csp + 0x48, &event, 0);
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_main_text_27C0.h"
+
 void *func_80002E80(void *dst, s32 c, u32 n) {
     u8 *p;
     u8 *q;
@@ -45,4 +45,3 @@ void *func_80002E80(void *dst, s32 c, u32 n) {
     }
     return dst;
 }
-

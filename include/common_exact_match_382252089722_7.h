@@ -4185,8 +4185,8 @@ extern OSMesg __osEepromTimerMsg;
 extern OSMesgQueue __osEepromTimerQ;
 extern OSPifRam __osEepPifRam;
 extern OSPifRam __osContPifRam;
-extern OSPifRam D_800B5D30;
-extern u8 D_800B5CDC;
+extern OSPifRam contRamReadCmds;
+extern u8 __osMaxControllers;
 
 //some version of this almost certainly existed since there's plenty of times where it's used right before a return 0
 #define ERRCK(fn) \
@@ -4209,9 +4209,9 @@ extern u8 D_800B5CDC;
         return PFS_ERR_INVALID;
 
 #define PFS_GET_STATUS                      \
-    func_80019BA4();                      \
+    __osSiGetAccess();                      \
     ret = __osPfsGetStatus(queue, channel); \
-    func_80019C10();                      \
+    siReleaseAccess();                      \
     if (ret != 0)                           \
         return ret;
 
@@ -6945,15 +6945,15 @@ The Indy development board use cartridge domain 1:
 extern s32 __osEepromRead16K;
 extern u8 __osPfsInodeCacheBank;
 
-void func_80019BA4(void);
-void func_80019C10(void);
+void __osSiGetAccess(void);
+void siReleaseAccess(void);
 int __osSiDeviceBusy(void);
 void __osSiCreateAccessQueue(void);
 
 #endif
 
 
-OSPifRam D_800B5D30 ALIGNED(16);
+OSPifRam contRamReadCmds ALIGNED(16);
 
 s32 osPfsIsPlug(OSMesgQueue* mq, u8* pattern) ;
                 

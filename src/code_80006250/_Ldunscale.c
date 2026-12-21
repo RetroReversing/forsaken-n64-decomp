@@ -1,4 +1,4 @@
-#include "common.h"
+#include "common_code_80006250.h"
 
 /* identical to func_8001CB60 in LEGORacers (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006C01C in PAPER MARIO (local match library) (matched), with its names changed by decompdecomp */
@@ -216,17 +216,17 @@ void func_80068760(_Pft* px, char code) {
     }
     func_80068C38(px, code, p, nsig, xexp);
 }
-short _Ldunscale(short* pex, ldouble* px) {
-    unsigned short* ps = (unsigned short*)px;
-    short xchar = (ps[0] & (0x7fff & ~((1 << 4) - 1))) >> 4;
-    if (xchar == ((1 << (15 - 4)) - 1)) {
+/* Splits a long double into an unbiased exponent and a mantissa scaled into [1, 2). Returns 0 for zero, -1 for a normal value, 1 for infinity and 2 for NaN. */ short _Ldunscale(short* pex, ldouble* px) {
+    unsigned short* words = (unsigned short*)px;
+    short biasedExp = (words[0] & (0x7fff & ~((1 << 4) - 1))) >> 4;
+    if (biasedExp == ((1 << (15 - 4)) - 1)) {
         *pex = 0;
-        return (ps[0] & ((1 << 4) - 1)) || ps[1] || ps[2] || ps[3] ? 2 : 1;
-    } else if (xchar > 0) {
-        ps[0] = (ps[0] & ~(0x7fff & ~((1 << 4) - 1))) | 0x3FF0;
-        *pex = xchar - 0x3FE;
+        return (words[0] & ((1 << 4) - 1)) || words[1] || words[2] || words[3] ? 2 : 1;
+    } else if (biasedExp > 0) {
+        words[0] = (words[0] & ~(0x7fff & ~((1 << 4) - 1))) | 0x3FF0;
+        *pex = biasedExp - 0x3FE;
         return -1;
-    } else if (xchar < 0) {
+    } else if (biasedExp < 0) {
         return 2;
     } else {
         *pex = 0;

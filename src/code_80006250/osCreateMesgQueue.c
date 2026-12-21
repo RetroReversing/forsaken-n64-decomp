@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_code_80006250.h"
+
 /* identical to func_80020770 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osCreateMesgQueue in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osCreateMesgQueue in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -37,4 +37,3 @@ extern M2C_UNK D_80028A80;
     M2C_FIELD(mq, s32 *, 0x10) = msgCount;
     M2C_FIELD(mq, s32 *, 0x14) = msgBuf;
 }
-

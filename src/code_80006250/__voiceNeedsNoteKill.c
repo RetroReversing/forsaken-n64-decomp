@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_code_80006250.h"
+
 /* identical to func_800A04DC in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __voiceNeedsNoteKill in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __voiceNeedsNoteKill in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
@@ -63,5 +63,3 @@ void alLink(Voice *node, Voice **list);
     return result;
   }
 }
-
-

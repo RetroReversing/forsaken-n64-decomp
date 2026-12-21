@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_code_80006250.h"
+
 /* identical to osPfsInitPak in CAL SPEED (matched), with its names changed by decompdecomp */
 /* identical to func_800781A0 in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osPfsInitPak in NFL Quarterback Club (local match library) (matched), with its names changed by decompdecomp */
@@ -713,4 +713,3 @@ void func_80062C60(void);
     pfs->status |= 0x1;
     return result;
 }
-

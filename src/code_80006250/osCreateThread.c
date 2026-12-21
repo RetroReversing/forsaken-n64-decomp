@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_code_80006250.h"
+
 /* identical to func_80021040 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osCreateThread in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osCreateThread in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -47,4 +47,3 @@ void osCreateThread(OSThread *thread, s32 id, void (*entry)(void*), void *arg, v
   gActiveThreadQueue = thread;
   __osRestoreInt(savedInt);
 }
-

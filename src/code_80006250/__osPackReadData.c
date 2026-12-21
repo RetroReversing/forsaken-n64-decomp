@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_code_80006250.h"
+
 /* identical to __osPackReadData in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 extern char D_800B4A90[];
 extern u8 __osMaxControllers;
@@ -47,4 +47,3 @@ typedef struct {
     }
     *cmd = 0xFE;
 }
-

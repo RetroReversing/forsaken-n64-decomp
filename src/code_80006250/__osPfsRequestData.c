@@ -412,11 +412,11 @@ extern OSTime osThreadProfileReadTimeTh(OSThread*);
 extern u32 func_80066340(void);
 extern s32 D_80000304;
 extern void *D_80000308;
-extern s32 D_80000300;
+extern s32 osTvType;
 extern s32 D_8000030C;
 extern s32 D_80000310;
 extern s32 D_80000314;
-extern u32 D_80000318;
+extern u32 osMemSize;
 extern s32 D_8000031C[];
 extern u64 osClockRate;
 extern OSIntMask D_80079550;
@@ -633,14 +633,14 @@ void func_80064950(u8* pattern, OSContStatus* data);
 u8 func_80062D50(u16 addr);
 u8 func_80062D98(u8 *data);
 s32 func_8005AA70(OSMesgQueue *queue, int channel);
-extern u8 D_800B5D20;
+extern u8 contRamReadPending;
 extern OSTimer __osEepromTimer;
 extern OSMesg D_8014E850;
 extern OSMesgQueue D_80157038;
 extern OSPifRam __osEepPifRam;
 extern OSPifRam D_800BF2F0;
-extern OSPifRam D_800B5D30;
-extern u8 D_800B5CDC;
+extern OSPifRam contRamReadCmds;
+extern u8 __osMaxControllers;
 extern s32 __osEepromRead16K;
 extern u8 __osPfsInodeCacheBank;
 void func_80062CB4(void);
@@ -648,7 +648,7 @@ void func_80062D20(void);
 int func_80062BA0(void);
 void func_80062C60(void);
 
-OSPifRam D_800B5D30;
+OSPifRam contRamReadCmds;
 s32 func_80064730(OSMesgQueue* mq, u8* pattern) ;
                 
                
@@ -684,24 +684,23 @@ s32 func_80064730(OSMesgQueue* mq, u8* pattern) ;
                     
                
  
-void __osPfsRequestData(u8 cmd) {
-    u8* ptr = (u8*)&D_800B5D30;
-    __OSContRequesFormat requestformat;
+/* Fills the controller RAM read command buffer with one read request per controller, then writes the end-of-list marker (0xFE). */ void __osPfsRequestData(u8 cmd) {
+    u8* cursor = (u8*)&contRamReadCmds;
+    __OSContRequesFormat requestFormat;
     int i;
-    D_800B5D20 = cmd;
-    D_800B5D30.pifstatus = 1;
-    requestformat.dummy = 0xff;
-    requestformat.txsize = 1;
-    requestformat.rxsize = 3;
-    requestformat.cmd = cmd;
-    requestformat.typeh = 0xff;
-    requestformat.typel = 0xff;
-    requestformat.status = 0xff;
-    requestformat.dummy1 = 0xff;
-    for (i = 0; i < D_800B5CDC; i++) {
-        *((__OSContRequesFormat*)ptr) = requestformat;
-        ptr += sizeof(__OSContRequesFormat);
+    contRamReadPending = cmd;
+    contRamReadCmds.pifstatus = 1;
+    requestFormat.dummy = 0xff;
+    requestFormat.txsize = 1;
+    requestFormat.rxsize = 3;
+    requestFormat.cmd = cmd;
+    requestFormat.typeh = 0xff;
+    requestFormat.typel = 0xff;
+    requestFormat.status = 0xff;
+    requestFormat.dummy1 = 0xff;
+    for (i = 0; i < __osMaxControllers; i++) {
+        *((__OSContRequesFormat*)cursor) = requestFormat;
+        cursor += sizeof(__OSContRequesFormat);
     }
-    *ptr = 0xfe;
+    *cursor = 0xfe;
 }
-void func_80064950(u8* pattern, OSContStatus* data) ;

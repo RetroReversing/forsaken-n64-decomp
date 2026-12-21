@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_code_80006250.h"
+
 /* identical to func_8001D9CC in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alLink in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alLink in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
@@ -29,4 +29,3 @@
 /* identical to alLink in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 struct N { struct N *next; struct N **prev; };
 /* Pushes node onto the front of a doubly linked list whose head pointer is *head */ void alLink(struct N *node, struct N **head) { node->next = *head; node->prev = head; if (*head) (*head)->prev = (struct N **)node; *head = node; }
-

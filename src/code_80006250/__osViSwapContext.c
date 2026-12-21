@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_code_80006250.h"
+
 /* identical to __osViSwapContext in NFL Quarterback Club (matched), with its names changed by decompdecomp */
 /* identical to func_80087F60 in NIGHTMARE CREATURES (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007DF80 in CARMAGEDDON64 (local match library) (matched), with its names changed by decompdecomp */
@@ -605,4 +605,3 @@ extern OSDevMgr D_80079990;
     __osViNext = ctx;
     *__osViCurr = *__osViNext;
 }
-

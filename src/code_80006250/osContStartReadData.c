@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_code_80006250.h"
+
 /* identical to func_8001E330 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osContStartReadData in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osContStartReadData in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -37,4 +37,3 @@ s32 __osSiRawStartDma(s32, void *);
     siReleaseAccess();
     return ret;
 }
-

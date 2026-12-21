@@ -7613,7 +7613,7 @@ char __alSeqNextDelta (ALSeq *seq, s32 *pDeltaTicks);
 static s32 readVarLen(ALSeq *s);
 static u8  read8(ALSeq *s);
 static s16 read16(ALSeq *s);
-static s32 read32(ALSeq *s);
+static s32 readBigEndian32(ALSeq *s);
 
 
 void alSeqNew(ALSeq *seq, u8 *ptr, s32 len)
@@ -7886,7 +7886,7 @@ static s16 read16(ALSeq *seq)
                
  
 
-static s32 read32(ALSeq *seq)
+static s32 readBigEndian32(ALSeq *seq)
 ;
             
 

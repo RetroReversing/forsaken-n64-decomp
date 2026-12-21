@@ -1,4 +1,4 @@
-#include "common.h"
+#include "common_code_80006250.h"
 
 /* identical to __osCheckPackId in CAL SPEED (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_800638EC in GEX: ENTER THE GECKO (matched), with its names changed by decompdecomp */
@@ -411,11 +411,11 @@ extern OSTime osThreadProfileReadTimeTh(OSThread*);
 extern u32 func_8000EAC0(void);
 extern s32 D_80000304;
 extern void *D_80000308;
-extern s32 D_80000300;
+extern s32 osTvType;
 extern s32 D_8000030C;
 extern s32 D_80000310;
 extern s32 D_80000314;
-extern u32 D_80000318;
+extern u32 osMemSize;
 extern s32 D_8000031C[];
 extern u64 osClockRate;
 extern OSIntMask D_80079550;
@@ -725,152 +725,32 @@ s32 __osRepairPackId(OSPfs* pfs, __OSPackId* badid, __OSPackId* newid) {
     }
     return 0;
 }
-s32 __osCheckPackId(OSPfs* pfs, __OSPackId* temp) {
-    u16 index[4];
+/* Looks for a valid copy among the four redundant pack-ID pages (1, 3, 4, 6) and * rewrites the other copies from it. Returns 10 if no copy has a valid checksum. */ s32 __osCheckPackId(OSPfs* pfs, __OSPackId* temp) {
+    u16 idPages[4];
     s32 ret = 0;
     u16 sum;
     u16 isum;
-    int i;
-    int j;
+    int validCopy;
+    int copyIdx;
     if (pfs->activebank != 0) { pfs->activebank = 0; ret = __osPfsSelectBank(pfs); if (ret != 0) return ret; } (void)0;
-    index[0] = 1;
-    index[1] = 3;
-    index[2] = 4;
-    index[3] = 6;
-    for (i = 1; i < ((s32)(sizeof(index) / sizeof(index[0]))); i++) {
-        ret = __osContRamRead(pfs->queue, pfs->channel, index[i], (u8*)temp); if (ret != 0) return ret;
+    idPages[0] = 1;
+    idPages[1] = 3;
+    idPages[2] = 4;
+    idPages[3] = 6;
+    for (validCopy = 1; validCopy < ((s32)(sizeof(idPages) / sizeof(idPages[0]))); validCopy++) {
+        ret = __osContRamRead(pfs->queue, pfs->channel, idPages[validCopy], (u8*)temp); if (ret != 0) return ret;
         func_800635C8((u16*)temp, &sum, &isum);
         if (temp->checksum == sum && temp->inverted_checksum == isum) {
             break;
         }
     }
-    if (i == ((s32)(sizeof(index) / sizeof(index[0])))) {
+    if (validCopy == ((s32)(sizeof(idPages) / sizeof(idPages[0])))) {
         return 10;
     }
-    for (j = 0; j < ((s32)(sizeof(index) / sizeof(index[0]))); j++) {
-        if (j != i) {
-            ret = __osContRamWrite(pfs->queue, pfs->channel, index[j], (u8*)temp, 1); if (ret != 0) return ret;
+    for (copyIdx = 0; copyIdx < ((s32)(sizeof(idPages) / sizeof(idPages[0]))); copyIdx++) {
+        if (copyIdx != validCopy) {
+            ret = __osContRamWrite(pfs->queue, pfs->channel, idPages[copyIdx], (u8*)temp, 1); if (ret != 0) return ret;
         }
     }
     return 0;
-}
-s32 func_80063A50(OSPfs* pfs) {
-    int k;
-    u16 sum;
-    u16 isum;
-    u8 temp[32];
-    __OSPackId newid;
-    s32 ret;
-    __OSPackId* id;
-    if (pfs->activebank != 0) { pfs->activebank = 0; ret = __osPfsSelectBank(pfs); if (ret != 0) return ret; } (void)0;
-    ret = __osContRamRead(pfs->queue, pfs->channel, 1, (u8*)temp); if (ret != 0) return ret;
-    func_800635C8((u16*)temp, &sum, &isum);
-    id = (__OSPackId*)temp;
-    if (id->checksum != sum || id->inverted_checksum != isum) {
-        ret = __osCheckPackId(pfs, id);
-        if (ret == 10) {
-            ret = __osRepairPackId(pfs, id, &newid); if (ret != 0) return ret;
-            id = &newid;
-        } else if (ret != 0) {
-            return ret;
-        }
-    }
-    if ((id->deviceid & 1) == 0) {
-        ret = __osRepairPackId(pfs, id, &newid); if (ret != 0) return ret;
-        id = &newid;
-        if ((id->deviceid & 1) == 0) {
-            return 11;
-        }
-    }
-    for (k = 0; k < ((s32)(sizeof(pfs->id) / sizeof(pfs->id[0]))); k++) {
-        pfs->id[k] = ((u8 *)id)[k];
-    }
-    pfs->version = id->version;
-    pfs->banks = id->banks;
-    pfs->inode_start_page = 1 + 2 + (2 * pfs->banks);
-    pfs->dir_size = 16;
-    pfs->inode_table = 8;
-    pfs->minode_table = (1 + pfs->banks) * 8;
-    pfs->dir_table = pfs->minode_table + pfs->banks * 8;
-    ret = __osContRamRead(pfs->queue, pfs->channel, 7, pfs->label); if (ret != 0) return ret;
-    return 0;
-}
-s32 __osCheckId(OSPfs* pfs) {
-    int k;
-    u8 temp[32];
-    s32 ret;
-    if (pfs->activebank != 0) { pfs->activebank = 0; ret = __osPfsSelectBank(pfs); if (ret != 0) return ret; } (void)0;
-    ret = __osContRamRead(pfs->queue, pfs->channel, 1, (u8*)temp);
-    if (ret != 0) {
-        if (ret != 2) {
-            return ret;
-        }
-        ret = __osContRamRead(pfs->queue, pfs->channel, 1, (u8*)temp); if (ret != 0) return ret;
-    }
-    for (k = 0; k < ((s32)(sizeof(temp) / sizeof(temp[0]))); k++) {
-        if (pfs->id[k] != temp[k])
-            return 2;
-    }
-    return 0;
-}
-s32 __osPfsRWInode(OSPfs* pfs, __OSInode* inode, u8 flag, u8 bank) {
-    u8 sum;
-    int j;
-    s32 ret;
-    int offset;
-    u8* addr;
-    if (pfs->activebank != 0) { pfs->activebank = 0; ret = __osPfsSelectBank(pfs); if (ret != 0) return ret; } (void)0;
-    offset = (bank > 0) ? 1 : pfs->inode_start_page;
-    if (flag == 1) {
-        inode->inode_page[0].inode_t.page =
-            func_80063590((u8*)&inode->inode_page[offset], (128 - offset) * 2);
-    }
-    for (j = 0; j < 8; j++) {
-        addr = ((u8*)inode->inode_page + j * 32);
-        if (flag == 1) {
-            ret = __osContRamWrite(pfs->queue, pfs->channel, pfs->inode_table + bank * 8 + j, addr, 0);
-            ret = __osContRamWrite(pfs->queue, pfs->channel, pfs->minode_table + bank * 8 + j, addr, 0);
-        } else {
-            ret = __osContRamRead(pfs->queue, pfs->channel, pfs->inode_table + bank * 8 + j, addr);
-        }
-        if (ret != 0) {
-            return ret;
-        }
-    }
-    if (flag == 0) {
-        sum = func_80063590((u8*)&inode->inode_page[offset], (128 - offset) * 2);
-        if (sum != inode->inode_page[0].inode_t.page) {
-            for (j = 0; j < 8; j++) {
-                addr = ((u8*)inode->inode_page + j * 32);
-                ret = __osContRamRead(pfs->queue, pfs->channel, pfs->minode_table + bank * 8 + j, addr);
-            }
-            if (sum != inode->inode_page[0].inode_t.page) {
-                return 3;
-            }
-            for (j = 0; j < 8; j++) {
-                addr = ((u8*)inode->inode_page + j * 32);
-                ret =
-                    __osContRamWrite(pfs->queue, pfs->channel, pfs->inode_table + bank * 8 + j, addr, 0);
-            }
-        }
-        else
-        {
-            for (j = 0; j < 8; j++)
-            {
-                addr = ((u8 *)inode->inode_page + j * 32);
-                ret = __osContRamWrite(pfs->queue, pfs->channel, pfs->minode_table + bank * 8 + j, addr, 0);
-            }
-        }
-    }
-    return 0;
-}
-s32 __osPfsSelectBank(OSPfs* pfs) {
-    u8 temp[32];
-    int i;
-    s32 ret = 0;
-    for (i = 0; i < 32; i++) {
-        temp[i] = pfs->activebank;
-    }
-    ret = __osContRamWrite(pfs->queue, pfs->channel, ((0x8000) / 32), temp, 0);
-    return ret;
 }

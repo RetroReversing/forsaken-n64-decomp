@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_code_80006250.h"
+
 void guMtxIdentF(f32 *);
 void guMtxF2L(f32 *, void *);
 void guTranslate(void *dest, f32 x, f32 y, f32 z)

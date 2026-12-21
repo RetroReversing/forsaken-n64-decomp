@@ -1,0 +1,28 @@
+#include "common_program_800B82B0.h"
+
+extern char gMemBlockPool[];
+
+/* Allocates the first free 24-byte block from gMemBlockPool (64 blocks), clears it, marks it in use, and returns it; returns NULL when the pool is full. */ void *memBlockAlloc(void) {
+    s16 index;
+    u8 *slot;
+    u8 *block;
+
+    index = 0;
+    while (1) {
+        slot = gMemBlockPool + (s16)index * 24;
+        if (*(s32 *)(slot + 0x14) != 0) {
+            index = index + 1;
+            if (index >= 0x40) {
+                return NULL;
+            }
+        } else {
+            block = slot;
+            *(s32 *)(block + 0) = 0;
+            *(s32 *)(block + 4) = 0;
+            *(s32 *)(block + 8) = 0;
+            *(s32 *)(block + 0x10) = 0;
+            *(s32 *)(block + 0x14) = 1;
+            return block;
+        }
+    }
+}

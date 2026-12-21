@@ -1,0 +1,23 @@
+#include "common_local_source_382252089896.h"
+
+extern f32 gSortKeys[];
+extern s16 D_8004010E;
+extern s16 D_80040178;
+
+/* Exchange-sorts the index list order so that gSortKeys[] values come out in descending order. */ void sortIndexByKeyDesc(u8 *order) {
+    s32 i;
+    s32 j;
+    u8 indexA;
+    u8 indexB;
+
+    for (i = 0; i < D_8004010E + D_80040178; i++) {
+        for (j = i + 1; j <= D_8004010E + D_80040178; j++) {
+            indexA = order[i];
+            indexB = order[j];
+            if (gSortKeys[indexA] < gSortKeys[indexB]) {
+                order[i] = indexB;
+                order[j] = indexA;
+            }
+        }
+    }
+}

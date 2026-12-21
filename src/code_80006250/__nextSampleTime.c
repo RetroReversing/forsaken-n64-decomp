@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_code_80006250.h"
+
 /* identical to __nextSampleTime in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __nextSampleTime in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800697D8 in Command&Conquer (local match library) (matched), with its names changed by decompdecomp */
@@ -46,4 +46,3 @@ M2C_UNK alAssert(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
     }
     return M2C_FIELD(*nextEvent, s32 *, 0x10);
 }
-

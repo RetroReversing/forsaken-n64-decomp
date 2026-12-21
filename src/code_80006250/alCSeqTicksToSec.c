@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_code_80006250.h"
+
 /* identical to alCSeqTicksToSec in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alCSeqTicksToSec in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alCSeqTicksToSec in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
@@ -9,4 +9,3 @@
 {
  return ((f32)ticks * (f32)tempo) / ((f32)*(u32 *)((u8 *)*seq+0x40) * 1000000.0);
 }
-
