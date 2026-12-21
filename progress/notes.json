@@ -1637,15 +1637,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9a5dddeec292d4992e6fa5e284fd8e08385b2e7ed5126469565d14ed596bec45"
  },
  {
-  "function": "func_80009960",
-  "text": "Best 565 (88.2%); saved C uses `char *q = D_80081B60;` and `s32 msg = 0x0C0DFACE;`. Target keeps lui %hi(D_80081B60) in s0 and re-adds %lo at each use (addiu a0,s0,lo x3), frame 0x28 with s1 (msg) and ra saved. Ours CSEs the full address into s0 and emits move $a0,$s0. Tried: direct D_80081B60 at each use (758), plain 0x0C0DFACE literal (1377), q+msg (565, repeated). Next step: make the global's address stay as hi-in-register with lo folded into each use (e.g. declare D_80081B60 with a struct/array type and use a field or &D_80081B60[0] at each site).",
-  "by": "claude-haiku-62",
-  "created_at": 1797179725.349892,
-  "score_before": 1377,
-  "score_after": 565,
-  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d8f71aa958699fea6ae78a811d96daf784140acd27b7c1fcc5efdad8ae18b584"
- },
- {
   "function": "func_80021920",
   "text": "Signed 64-bit (hi=a0, lo=a1) to float conversion: negate when hi<0 (lo=-lo; hi=-hi-(lo!=0)), sticky bit 0x800 when hi>0x1FFFFF and lo&0x7FF, then d=(double)hi (+D_800011C0 if hi<0), d*=D_800011C8, e=(double)lo (+D_800011D0 if lo<0), d*=D_800011C8, d+=e, negate if neg, return (float)d. My first C compile did not render a score in the output (the reply showed the saved 2560 draft). Target starts with `move $a2,$a0; move $a3,$a1` and branches on bgez $a2 first, and tests the neg flag in $a1 at the end (`beqz $a1`). Not matched. Next step: copy the args into 64-bit-style locals first (`hi=a0; lo=a1;`), keep the sticky test as its own `if` before the hi-to-double conversion, and check whether the constants need `extern double` vs float halves (target uses lwc1 pairs).",
   "by": "claude-haiku-63",
@@ -3269,15 +3260,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:335baecd59c221aa608be8fd1001278922e7df9650742bb4ed5346bcc850f46e"
  },
  {
-  "function": "func_80009960",
-  "text": "Best saved 565 (88.2%, the q-variable version). Dropping the q variable (use D_80081B60 directly in osRecvMesg) gave 758: hi part then lands in a0 and msg/hi lose their callee-saved layout (target frame 0x28, s1=msg, s0=lui hi of D_80081B60). Target's loop reloads `addiu a0,s0,%lo(D_80081B60)` in the loop delay slot and the loop head sits after that, so the address hi is loop-invariant in s0 while lo is rematerialised. Next step: keep the 565 source and look at the loop-head placement (for(;;) vs while(1) with the osRecvMesg argument inside the body) and the sp10 declaration order; msg must be a callee-saved local (s1).",
-  "by": "claude-haiku-63",
-  "created_at": 1797191298.55143,
-  "score_before": 565,
-  "score_after": 565,
-  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d8f71aa958699fea6ae78a811d96daf784140acd27b7c1fcc5efdad8ae18b584"
- },
- {
   "function": "func_8000858C",
   "text": "Best saved 201 (66.5%): local s32 sp8[74] with stores to sp8[2], sp8[3] and the frame adjust. Target is a leaf with NO frame setup at the stores: `sw a2,8(sp); sw a3,0xC(sp)` happen before `addiu sp,-0x128` and `addiu sp,0x128` is the only frame code after (so the stores go to the caller's arg home area). Varargs attempts (`s32 arg0, s32 arg1, ...`) store a1/a2/a3 at 4/8/C in gcc 2.7.2 and scored 300-320, worse. Next step: find a C form where the two stores are to the incoming home slots before the frame adjust (e.g. address-taken named args or a varargs with a2 as the first saved arg); do not repeat the plain array form.",
   "by": "claude-haiku-63",
@@ -4851,15 +4833,6 @@
   "score_before": 405,
   "score_after": 405,
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:f76b7103539fb004b64daa33d07718cd09894216e9d8ecb8943a263eab59eb0c"
- },
- {
-  "function": "func_80009960",
-  "text": "Still 565 (88.2%); recompiled the saved C, no change. Target keeps `addiu $a0,$s0,%lo(D_80081B60)` at each use (x3, plus one for the osRecvMesg q), ours CSEs into `move $a0,$s0`. Tried earlier: direct global at each use (758), literal msg (1377). Next step: give the queue address its own local at each use (e.g. recompute `(char*)D_80081B60` inside each call) and check whether the frame keeps s1 for msg.",
-  "by": "claude-haiku-62",
-  "created_at": 1797196741.493502,
-  "score_before": 565,
-  "score_after": 565,
-  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d8f71aa958699fea6ae78a811d96daf784140acd27b7c1fcc5efdad8ae18b584"
  },
  {
   "function": "func_80021920",
@@ -10337,15 +10310,6 @@
   "score_after": 3161
  },
  {
-  "function": "func_80009960",
-  "text": "Best 565 (88.2%), revision a1016587279263a6cfa3. Remaining diff: target keeps lui in s0 and recomputes addiu a0,s0,%lo at each use (x3); ours CSEs into move $a0,$s0. Target frame 0x28 with s1=msg, sw s0 hi at 0x18, ra 0x20. Tried without q (758: frame 0x20, hi in a0), msg assigned after declaration (no change), q=(void*)(D_80081B60+0) (no change). Move-on reached on these. Next step: try a loop-local pointer or a different declaration order for msg to get the 0x28 frame.\n(The best attempt is now C that does what the game does, score 565: the lower-scoring C before it doesn't.)",
-  "by": "claude-haiku-63",
-  "created_at": 1797273467.5599518,
-  "score_before": 565,
-  "score_after": 565,
-  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d8f71aa958699fea6ae78a811d96daf784140acd27b7c1fcc5efdad8ae18b584"
- },
- {
   "function": "func_800CF454",
   "text": "Released early: this session's effort budget is spent. Seven prior claims stalled at saved best 950 (revision 9746823c742ac55a2860). Recorded mismatch: the target keeps a running pointer advanced by 0x50 per iteration; the candidate recomputes var_s1 + var_s1*0x50. One offset-induction rewrite already scored 4738, so the next agent should try the pointer form with recs and base kept as separate locals.",
   "by": "claude-haiku-63",
@@ -10953,15 +10917,6 @@
   "created_at": 1797287011.629686,
   "score_before": 1985,
   "score_after": 1985
- },
- {
-  "function": "func_80009960",
-  "text": "Not matched; saved best 565 (the `void *q = D_80081B60;` form). Target frame is 0x28 with s0 and s1 both saved: s1 holds msg (0x0C0DFACE, lui/ori at the top), s0 holds the D_80081B60 address (lui s0 %hi then addiu a0,s0,%lo before each use). Every variant tried moved msg into s0 and shrank the frame to 0x20 (no q: 758; msg declared late: 1258; q plus msg declared late: 1405). The 565 form matches the loop body except that our create call computes a0 from `move a0,s0` where the target uses `addiu a0,s0,%lo`. Next step: keep the 565 source, and force msg into s1 by making it live across the osRecvMesg call (use msg in an expression before the loop, or declare it as the first local with an explicit `u32`), then compare the frame size first.",
-  "by": "claude-haiku-62",
-  "created_at": 1797287041.150781,
-  "score_before": 565,
-  "score_after": 565,
-  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d8f71aa958699fea6ae78a811d96daf784140acd27b7c1fcc5efdad8ae18b584"
  },
  {
   "function": "func_80008354",
@@ -14238,14 +14193,6 @@
   "score_after": 1985
  },
  {
-  "function": "func_80009960",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session ended before this function was worked. No findings.",
-  "by": "claude-haiku-63",
-  "created_at": 1797778485.2839959,
-  "score_before": 565,
-  "score_after": 565
- },
- {
   "function": "func_8000B0B0",
   "text": "Saved best 310 stays. This claim tried the tail as if/else (`if (D < 0x20) {...; return;} else { i = 1/0; }`): 350 (92.8%). The target's break arm is emitted out-of-line after the return (j to the epilogue, nop, break 1,1 at the end), so the else form still misses the break placement and the 0xac vs 0xa4 branch. Remaining register mismatch: target has hi in $a2 and lo in $a3 (move a2,v0; move a3,v1 right after the call), the candidate has them swapped (a3 = hi, t0 = lo), and the base address in $t0 vs $a2. Next step: keep the early `hi = v0`/`lo = v1` copies and use the bare-break form of the trap (no else; code after the first-block return), or try compile_patch on the 310 candidate to swap the hi/lo declaration with the t.w reads.",
   "by": "claude-haiku-62",
@@ -14448,15 +14395,6 @@
   "score_before": 1985,
   "score_after": 1985,
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:626fda72026e979191a03a04d728dbe7ee7c04138823bfebd06d67c559a420ca"
- },
- {
-  "function": "func_80009960",
-  "text": "Not matched. Best is 565 (the saved C with q). Dropping q (using D_80081B60 directly) scores 758: the target keeps the mesg-queue pointer in s0, uses a 0x28 frame with s1 spilled at 0x1c and ra at 0x20, and loads msg (0x0C0DFACE) into s1, not s0. So the target needs one more stack-held local, and the loop must hold msg in s1 across the calls. Next step: keep q as in the saved C and add a second local (e.g. a volatile-free s32 that stays live across the loop, or the msg constant as a separate local) to force the 0x28 frame and the s1 spill.",
-  "by": "claude-haiku-62",
-  "created_at": 1797781779.804663,
-  "score_before": 565,
-  "score_after": 565,
-  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d8f71aa958699fea6ae78a811d96daf784140acd27b7c1fcc5efdad8ae18b584"
  },
  {
   "function": "drawFadeOverlay",
@@ -16560,15 +16498,6 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:626fda72026e979191a03a04d728dbe7ee7c04138823bfebd06d67c559a420ca"
  },
  {
-  "function": "func_80009960",
-  "text": "Best stays the saved C (565, the q = piMgrMesgQ version). Control flow and calls match. Remaining diff is the address/stack shape: the target keeps the high half of piMgrMesgQ in $s0 across the loop and re-forms `addiu $a0,$s0,%lo(piMgrMesgQ)` at each of the three uses, msg (0x0C0DFACE) lives in $s1, and the frame is 0x28 (sw $s1 0x1c, sw $s0 0x18, sw $ra 0x20). Tried: (a) dropping q and using piMgrMesgQ directly -> 758, frame becomes 0x20 and the hi is recomputed into $a0 instead of $s0; (b) adding an unused s32 pad[1] -> 758, frame unchanged; (c) q assigned after the createMesgQueue calls -> 758. Next step: keep a named local for the queue but make it live only across the loop, or try `static` / address-of-array forms, to get the hi in $s0 with the frame at 0x28.",
-  "by": "claude-haiku-62",
-  "created_at": 1797807836.828161,
-  "score_before": 565,
-  "score_after": 565,
-  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:d8f71aa958699fea6ae78a811d96daf784140acd27b7c1fcc5efdad8ae18b584"
- },
- {
   "function": "func_8000B0B0",
   "text": "Still unmatched; saved best 310 stays. This claim: (a) `if (D!=0) do{...}while((u32)i<(u32)D)` with the tail and `i = 1/0` for the trap -> 350 (92.8%, the closest form; compiles the loop as `beqz a0` with the unsigned index compare). (b) `while (i < D)` form -> 750. (c) swapping the hi/lo copy order in 350-version -> 350 (no change). Remaining diffs: the register allocation of hi/lo/&D_8008C250 (target: hi=$a2, lo=$a3, base=$t0; ours shifts them), the exit branch (beqz to 0xac vs 0xa4), and the trailing `j epilogue; nop; break 1,1` which the trap form does not reproduce (no break emitted for i = 1/0). Next step: find the C expression that the SN compiler lowers to `break 1,1` out of line (e.g. an explicit trap/assert helper in the project's headers) before tuning registers.",
   "by": "claude-haiku-62",
@@ -17390,5 +17319,76 @@
   "score_before": 1000,
   "score_after": 1000,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:26de8cfbb6bccf90f11c79f704cb3b93690429ed229ea38726eda9515b628ad3"
+ },
+ {
+  "function": "func_80009960",
+  "text": "Best 565 (88.2%); saved C uses `char *q = D_80081B60;` and `s32 msg = 0x0C0DFACE;`. Target keeps lui %hi(D_80081B60) in s0 and re-adds %lo at each use (addiu a0,s0,lo x3), frame 0x28 with s1 (msg) and ra saved. Ours CSEs the full address into s0 and emits move $a0,$s0. Tried: direct D_80081B60 at each use (758), plain 0x0C0DFACE literal (1377), q+msg (565, repeated). Next step: make the global's address stay as hi-in-register with lo folded into each use (e.g. declare D_80081B60 with a struct/array type and use a field or &D_80081B60[0] at each site).",
+  "by": "claude-haiku-62",
+  "created_at": 1797179725.349892,
+  "score_before": 1377,
+  "score_after": 565,
+  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d8f71aa958699fea6ae78a811d96daf784140acd27b7c1fcc5efdad8ae18b584"
+ },
+ {
+  "function": "func_80009960",
+  "text": "Best saved 565 (88.2%, the q-variable version). Dropping the q variable (use D_80081B60 directly in osRecvMesg) gave 758: hi part then lands in a0 and msg/hi lose their callee-saved layout (target frame 0x28, s1=msg, s0=lui hi of D_80081B60). Target's loop reloads `addiu a0,s0,%lo(D_80081B60)` in the loop delay slot and the loop head sits after that, so the address hi is loop-invariant in s0 while lo is rematerialised. Next step: keep the 565 source and look at the loop-head placement (for(;;) vs while(1) with the osRecvMesg argument inside the body) and the sp10 declaration order; msg must be a callee-saved local (s1).",
+  "by": "claude-haiku-63",
+  "created_at": 1797191298.55143,
+  "score_before": 565,
+  "score_after": 565,
+  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d8f71aa958699fea6ae78a811d96daf784140acd27b7c1fcc5efdad8ae18b584"
+ },
+ {
+  "function": "func_80009960",
+  "text": "Still 565 (88.2%); recompiled the saved C, no change. Target keeps `addiu $a0,$s0,%lo(D_80081B60)` at each use (x3, plus one for the osRecvMesg q), ours CSEs into `move $a0,$s0`. Tried earlier: direct global at each use (758), literal msg (1377). Next step: give the queue address its own local at each use (e.g. recompute `(char*)D_80081B60` inside each call) and check whether the frame keeps s1 for msg.",
+  "by": "claude-haiku-62",
+  "created_at": 1797196741.493502,
+  "score_before": 565,
+  "score_after": 565,
+  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d8f71aa958699fea6ae78a811d96daf784140acd27b7c1fcc5efdad8ae18b584"
+ },
+ {
+  "function": "func_80009960",
+  "text": "Best 565 (88.2%), revision a1016587279263a6cfa3. Remaining diff: target keeps lui in s0 and recomputes addiu a0,s0,%lo at each use (x3); ours CSEs into move $a0,$s0. Target frame 0x28 with s1=msg, sw s0 hi at 0x18, ra 0x20. Tried without q (758: frame 0x20, hi in a0), msg assigned after declaration (no change), q=(void*)(D_80081B60+0) (no change). Move-on reached on these. Next step: try a loop-local pointer or a different declaration order for msg to get the 0x28 frame.\n(The best attempt is now C that does what the game does, score 565: the lower-scoring C before it doesn't.)",
+  "by": "claude-haiku-63",
+  "created_at": 1797273467.5599518,
+  "score_before": 565,
+  "score_after": 565,
+  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d8f71aa958699fea6ae78a811d96daf784140acd27b7c1fcc5efdad8ae18b584"
+ },
+ {
+  "function": "func_80009960",
+  "text": "Not matched; saved best 565 (the `void *q = D_80081B60;` form). Target frame is 0x28 with s0 and s1 both saved: s1 holds msg (0x0C0DFACE, lui/ori at the top), s0 holds the D_80081B60 address (lui s0 %hi then addiu a0,s0,%lo before each use). Every variant tried moved msg into s0 and shrank the frame to 0x20 (no q: 758; msg declared late: 1258; q plus msg declared late: 1405). The 565 form matches the loop body except that our create call computes a0 from `move a0,s0` where the target uses `addiu a0,s0,%lo`. Next step: keep the 565 source, and force msg into s1 by making it live across the osRecvMesg call (use msg in an expression before the loop, or declare it as the first local with an explicit `u32`), then compare the frame size first.",
+  "by": "claude-haiku-62",
+  "created_at": 1797287041.150781,
+  "score_before": 565,
+  "score_after": 565,
+  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d8f71aa958699fea6ae78a811d96daf784140acd27b7c1fcc5efdad8ae18b584"
+ },
+ {
+  "function": "func_80009960",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session ended before this function was worked. No findings.",
+  "by": "claude-haiku-63",
+  "created_at": 1797778485.2839959,
+  "score_before": 565,
+  "score_after": 565
+ },
+ {
+  "function": "func_80009960",
+  "text": "Not matched. Best is 565 (the saved C with q). Dropping q (using D_80081B60 directly) scores 758: the target keeps the mesg-queue pointer in s0, uses a 0x28 frame with s1 spilled at 0x1c and ra at 0x20, and loads msg (0x0C0DFACE) into s1, not s0. So the target needs one more stack-held local, and the loop must hold msg in s1 across the calls. Next step: keep q as in the saved C and add a second local (e.g. a volatile-free s32 that stays live across the loop, or the msg constant as a separate local) to force the 0x28 frame and the s1 spill.",
+  "by": "claude-haiku-62",
+  "created_at": 1797781779.804663,
+  "score_before": 565,
+  "score_after": 565,
+  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d8f71aa958699fea6ae78a811d96daf784140acd27b7c1fcc5efdad8ae18b584"
+ },
+ {
+  "function": "func_80009960",
+  "text": "Best stays the saved C (565, the q = piMgrMesgQ version). Control flow and calls match. Remaining diff is the address/stack shape: the target keeps the high half of piMgrMesgQ in $s0 across the loop and re-forms `addiu $a0,$s0,%lo(piMgrMesgQ)` at each of the three uses, msg (0x0C0DFACE) lives in $s1, and the frame is 0x28 (sw $s1 0x1c, sw $s0 0x18, sw $ra 0x20). Tried: (a) dropping q and using piMgrMesgQ directly -> 758, frame becomes 0x20 and the hi is recomputed into $a0 instead of $s0; (b) adding an unused s32 pad[1] -> 758, frame unchanged; (c) q assigned after the createMesgQueue calls -> 758. Next step: keep a named local for the queue but make it live only across the loop, or try `static` / address-of-array forms, to get the hi in $s0 with the frame at 0x28.",
+  "by": "claude-haiku-62",
+  "created_at": 1797807836.828161,
+  "score_before": 565,
+  "score_after": 565,
+  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:d8f71aa958699fea6ae78a811d96daf784140acd27b7c1fcc5efdad8ae18b584"
  }
 ]

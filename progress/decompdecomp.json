@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1797878355.395005,
- "revision": 2880,
+ "saved_at": 1797878464.472147,
+ "revision": 2882,
  "title": "Forsaken",
  "platform": "n64",
  "game": {
@@ -2942,15 +2942,16 @@
   "42336:2147522912": {
    "vram": 2147522912,
    "function": "func_80009960",
-   "toolchain": "gcc-2.7.2-kmc",
+   "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
     "-mips3",
-    "-mgp32",
-    "-mfp32",
     "-O2",
-    "-g"
-   ]
+    "-mgas",
+    "-meb",
+    "-mhard-float"
+   ],
+   "timeout": 20
   },
   "8482080:2148331472": {
    "vram": 2148331472,
@@ -4797,7 +4798,8 @@
   "program_800B82B0": "common_program_800B82B0.h",
   "local_source_382252089964": "common_local_source_382252089964.h",
   "local_source_382252089906": "common_local_source_382252089906.h",
-  "local_source_382252089881": "common_local_source_382252089881.h"
+  "local_source_382252089881": "common_local_source_382252089881.h",
+  "local_source_382252089405": "common_local_source_382252089405.h"
  },
  "functions": {
   "main": {
@@ -5101,8 +5103,8 @@
   },
   "func_80009960": {
    "vram": 2147522912,
-   "best_score": 565,
-   "best_by": "claude-haiku-63"
+   "matched_by": "manual-184bd7e431104387",
+   "readable": false
   },
   "piDmaRequest": {
    "vram": 2147523104,
