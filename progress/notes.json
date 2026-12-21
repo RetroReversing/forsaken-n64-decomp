@@ -2402,15 +2402,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0c69123ee69241a29309aa9842d5074b7581d6d78fd10ee01b77940945eb546d"
  },
  {
-  "function": "func_800C88B0",
-  "text": "See the handoff from the earlier release: the cast-based draft scores 14690 against the saved best 13995. Next step: restore saved_best with get_candidate(base=\"saved_best\"), then rewrite the first block so D_8011C290 is read once into a local and the temp_v1 + 0x10/0x20/0x30/0x40 pointers derive from it. Stopping here at low effort; no match.",
-  "by": "claude-haiku-63",
-  "created_at": 1797189638.550106,
-  "score_before": 13995,
-  "score_after": 13995,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:180c7385481cd6a1a61c01f7a853357c5bdbfe716c3d7a5fff6dbf04433c906c"
- },
- {
   "function": "func_800C67BC",
   "text": "Compiled the m2c draft at -O1 (try_compiler, sn-n64-272-0004) and at the default -O2 (compile_and_diff with the same C, with M2C_BITWISE and M2C_UNALIGNED32 macros replaced by plain casts).\n-O1 scored 23275 (worse). -O2 with plain casts scored 19072, still worse than the saved -O2 best 18052. The -O2 compile also failed to link: M2C_UNALIGNED32 and m2c_bits were treated as symbols, so that compile's score is not fully trustworthy. Frame is 0xe8 vs target 0x88, so the argument and stack layout is wrong.",
   "by": "claude-haiku-63",
@@ -3417,14 +3408,6 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:08eb8647d203c334dd4408ff2ba65b905000a7a8774a7d671a44f21957907512"
  },
  {
-  "function": "func_800C88B0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No compile in this session yet. Handoff from the earlier agent still applies: saved best 13995 (the cast-based draft in the handoff scores 14690). Next step: restore saved_best with get_candidate(base=\"saved_best\"), then read D_8011C290 once into a local and derive the temp_v1 + 0x10/0x20/0x30/0x40 pointers from it, and compile with compile_and_diff.",
-  "by": "claude-haiku-62",
-  "created_at": 1797194723.736085,
-  "score_before": 13995,
-  "score_after": 13995
- },
- {
   "function": "func_800C67BC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Best so far 12855 (-O2, sn-n64-272-0004): a clean rewrite of the m2c draft with the 8-byte copy from D_800B8AD4 written as a struct assignment (`*(Blob8 *)&sp28 = *(Blob8 *)D_800B8AD4`, Blob8 = struct{char b[8];}). That reproduces the target's lwl/lwr/swl/swr copy. -O1 scored 21378 with the same C, so -O2 is the right level here. Still differs: target frame is 0x88 and saves only $s0-$s7 and $f20-$f26. Ours is 0x98 and also saves $fp and $f28. Target has `mtc1 $a2,$f30` plus sdc1 $f30, which suggests arg2 (and maybe arg3) is a float bit-cast in the else branch, as the m2c draft's M2C_BITS_F32(arg2) hints. Ours passes arg2 as void**. Next step: change the else-branch call to pass arg2 through as f32 (e.g. declare arg2 as f32 and call func_800C6B0C(arg0, arg1, &D_8004011C, arg2, ...)) and recheck the frame size first.",
   "by": "claude-haiku-62",
@@ -4343,15 +4326,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0c69123ee69241a29309aa9842d5074b7581d6d78fd10ee01b77940945eb546d"
  },
  {
-  "function": "func_800C88B0",
-  "text": "claude-haiku-62: no match. Why I stop here: the last compile was a hand-shortened stub by mistake (score 19075, 50 of 204 insns, revision b638efa5f473539a66e4); not a usable candidate. Saved best restored (revision 34891032e4f2221b8825, historical 13995). This 816-byte function needs the full ~204-insn control flow from the saved draft, and I did not have the session budget to rebuild and judge it. Untested next step: from the saved best, read D_8011C290 once into a local and derive the v1+0x10/0x20/0x30/0x40 pointers from it, keeping the full draft's struct-field writes. Do not compile a shortened rewrite.",
-  "by": "claude-haiku-62",
-  "created_at": 1797199001.955838,
-  "score_before": 13995,
-  "score_after": 13995,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:180c7385481cd6a1a61c01f7a853357c5bdbfe716c3d7a5fff6dbf04433c906c"
- },
- {
   "function": "func_800C67BC",
   "text": "Best so far 12618 (40.4%), from a clean -O1 rewrite (sn-n64-272-0004): the 8-byte copy as `*(Blob8*)&sp28[0] = D_800B8AD4` (Blob8 = struct{char b[8];}), D_8004011C as u32*, and the buffer writes as indexed u32 stores. Better than the saved -O1 best 17565 and the -O2 m2c draft. Still wrong: the target frame is 0x88 (saves $s0-$s7, $ra at 0x50, fs regs at 0x58-0x80), mine is 0xd0 with an extra $fp save and $f24-$f28 spills at 0xa8-0xc8. Remaining diff is mostly register and stack placement, plus missing `mtc1 $a2,$f30` and `mfc1` pairs. Next step: remove the `fv1`/`fs2` lifetimes that spill across the call (try fewer float temporaries live across func_800C6B0C), and make `arg2` and `arg13` read as the target does (lw $s3 from the caller's frame). Try try_local_repairs(spill_normalization, stack_padding) first.",
   "by": "claude-haiku-63",
@@ -4915,15 +4889,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:787171943c7feb5457188774f48f162f53004b60a33fb2d07ec0474c0f45c39f"
  },
  {
-  "function": "func_800C88B0",
-  "text": "claude-haiku-62 (session 2): not matched. Compiled the saved candidate once (revision 53de7644953cb1adfa10, score 13455, 34% match; 204 target insns vs 207). First mismatch: the target starts with `move $t5,$a0` and `move $t6,$a1` and loads D_8011C290 before the arg-derived temporaries; the draft instead starts with the `arg0 + temp_t1` address and the sll/addiu chain. The 816-byte body is a display-list builder with a Gfx-style pointer bump after each store, and the draft's cast-based temp pointers are not in target order. Next step: rewrite the leading block as one `Gfx *g = (Gfx*)D_8011C290;` with the pointer bumps as `g += 1` at the same points, then compile against the first 40 target instructions via get_assembly before editing the later blocks.",
-  "by": "claude-haiku-62",
-  "created_at": 1797206580.243604,
-  "score_before": 13995,
-  "score_after": 13455,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:180c7385481cd6a1a61c01f7a853357c5bdbfe716c3d7a5fff6dbf04433c906c"
- },
- {
   "function": "func_800C67BC",
   "text": "claude-haiku-62 (session 2): not matched. Compiled the saved best (revision ec172753018f6ad1c1e9, score 12618, 40.4%; 212 target insns vs 218). First mismatch is the frame: target is `addiu $sp,-0x88`, saves $s0-$s7 at 0x38-0x4c and $ra at 0x50, fs regs at 0x78/0x80; ours is -0xd0 with $fp saved at 0xa0 and $ra at 0xa4. The 16-element `s32 sp28[16]` array plus the extra float locals inflate the frame. Why I stopped: the remaining gap needs a source-level restructure of the float loop, which I did not get to at this effort; the frame fix is the untested next step. Next step: shrink the local area (sp28 only needs 8 bytes for the copy plus the t4 index), drop the unused fv1/a0b temporaries, re-check the frame, then fix the second D_8004011C block order (row 221 shows 0xBA001301 where the target has 0xBA000E02).",
   "by": "claude-haiku-62",
@@ -4990,14 +4955,6 @@
   "score_before": 545,
   "score_after": 545,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:787171943c7feb5457188774f48f162f53004b60a33fb2d07ec0474c0f45c39f"
- },
- {
-  "function": "func_800C88B0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-63 (session 3): not attempted beyond reading the saved candidate. Saved best is 13455 (34%), still the raw m2c-style draft with struct-cast temporaries and many `temp_*` names. Nothing compiled this session, so no new evidence. Next step: replace the draft with a hand-written version of the display-list writes: read D_8011C290 once into a local `Gfx *`-like pointer, derive the +0x10/+0x20/+0x30/+0x40 vertex-slot pointers from it, and write the D_8011C294 command words as plain assignments in the target's order, then compile_and_diff and check the first mismatch against the target prologue (target starts with move $t5,$a0 / move $t6,$a1 before the arg-derived temporaries).",
-  "by": "claude-haiku-63",
-  "created_at": 1797207502.968749,
-  "score_before": 13455,
-  "score_after": 13455
  },
  {
   "function": "func_800CE6AC",
@@ -5075,14 +5032,6 @@
   "created_at": 1797207871.289526,
   "score_before": 4935,
   "score_after": 4935
- },
- {
-  "function": "func_800C88B0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (session 5): Claimed and released without compiling. The saved m2c-style draft (13455, 34%) is still raw struct-cast temporaries; it needs a hand-written display-list version, which I did not have time to build at this effort level. Next step: compile the saved draft once for a fresh baseline, then rewrite the D_8011C290 writes as named u32 pointer stores in the order the target uses (move $t5,$a0; move $t6,$a1; load D_8011C290 first).",
-  "by": "claude-haiku-62",
-  "created_at": 1797208047.028046,
-  "score_before": 13455,
-  "score_after": 13455
  },
  {
   "function": "func_800065D8",
@@ -6535,15 +6484,6 @@
   "score_after": 12615
  },
  {
-  "function": "func_800C88B0",
-  "text": "Not solved. A hand-written first-block rewrite (D_8011C290 read once) scored 19860 against saved best 10460; it is a stub with 24 of 204 target instructions, so the score says nothing about structure. The m2c draft (saved 13995 / 14690 cast version) is the usable base. Target: a 204-insn display-list builder with a D_8011C294 command stream, a D_8011C298-driven tail, and a loop-weight division block. Next step: restore saved_best and fix the control-flow skeleton (the `if (!(D_8011C298 & 0x1F))` branch and the division block) before tuning register use.",
-  "by": "claude-haiku-62",
-  "created_at": 1797271723.953115,
-  "score_before": 13455,
-  "score_after": 13455,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:180c7385481cd6a1a61c01f7a853357c5bdbfe716c3d7a5fff6dbf04433c906c"
- },
- {
   "function": "func_800C67BC",
   "text": "Partial progress, not matched. Under its own profile the best is 9856 (candidate rev 7d1d29572de9231e0ea1; saved was 9887), with sp28 shrunk to s32[2]. Under sn-n64-272-0006 the same source (before the sp28 change) scored 8830. Remaining diffs: (1) frame size: target addiu $sp,-0x88 with sdc1 $f30 at 0x80 and $f26..$f20 at 0x70..0x58 and sw $ra at 0x50; candidate -0x80 with mov.s $f28. The target spills $f30 and loads it from a2 with mtc1 $a2,$f30, so arg2 (void**) is converted to f32 bits there: check the arg type for the 3rd slot. (2) The target copies D_800B8AD4 via addiu $a2 base, the candidate via $t0 (register only). (3) The D_800E5456 load is hoisted (lui $a0) and mtc1 $a3,$f22 is early in the target. Next step: fix the arg types of arg2/arg3 in the prototype and check whether the 8-byte copy is inside an earlier block, before tuning registers.",
   "by": "claude-haiku-62",
@@ -6803,15 +6743,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:986e2f5594c1867a2266ea3783221053598236a8b1e2dcd4b2a00970cd4e1c89"
  },
  {
-  "function": "func_800C88B0",
-  "text": "Not matched. Clean rewrite (revision e98df91dca8a40256dd0) scores 13280, worse than saved best 10460; restore saved_best before continuing. Structure follows asm: 0x10-byte vertex records via D_8011C290 (5 record stores each, rec+0x10/0x20/0x30/0x40), then display-list words at D_8011C294 (dl[0..7] and a second block dl2[0..7]), weight word from u16 at arg0+idx*8+0xE0 with a signed div, then a tail that writes two words from D_8011C298 (s16, mod-32 remainder) and advances D_8011C298 by 4. Target loads D_8011C290 and D_8011C294 once each and interleaves stores; my version reloads and orders them differently (first diffs: target 'move $t5,$a0', 'lw v1, D_8011C290' followed by immediate 'sh a2,(v1)'). Next step: keep one pointer local from the single lw of D_8011C290 and write the record stores in the asm order before any D_8011C294 access.",
-  "by": "claude-haiku-63",
-  "created_at": 1797272901.750253,
-  "score_before": 13455,
-  "score_after": 13280,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:180c7385481cd6a1a61c01f7a853357c5bdbfe716c3d7a5fff6dbf04433c906c"
- },
- {
   "function": "func_800D0A34",
   "text": "Not matched. Probes: sn-n64-272-0004 -O1 scores 17014 (worse than the -O2 saved best 14228). sn-n64-272-0006 -O2 with the candidate C reproduces 12997 (46%). Structure differs more than register allocation: the target's first loop puts the beqz else-branch far down (0x174), has addiu $a1,$v0,0x20 before the func_80002F08 call, and keeps 0x100 and 0x68 in saved regs with sh $s6,($s1). Our frame is 0x58 (target 0x50). Next step: rewrite only the first for(;;) loop (row setup from var_s2=0x68 stepping 0x34, func_800CFFD0 test, else branch setting the 0x40 flag on row var_s0+1) under sn-n64-272-0006 -O2, get the frame to 0x50, then tune the second loop.",
   "by": "claude-haiku-62",
@@ -7046,14 +6977,6 @@
   "created_at": 1797273394.426942,
   "score_before": 345,
   "score_after": 345
- },
- {
-  "function": "func_800C88B0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62: not attempted in this session. Released without a compile because of my low effort budget for this session. Starting point: the saved best (10460) is the m2c-style draft with casts; the clean rewrite in the notes (13280) is worse. The function is a 204-instruction display-list builder: 0x10-byte vertex records via D_8011C290, command words through D_8011C294, and a D_8011C298-driven tail with a loop-weight division. Next step: restore saved_best, then match the first vertex-record block (five stores per record, offsets 0x0/0x2/0x4/0x8/0xA) before touching the display-list tail.",
-  "by": "claude-haiku-62",
-  "created_at": 1797273555.907617,
-  "score_before": 10460,
-  "score_after": 10460
  },
  {
   "function": "func_800065D8",
@@ -7923,15 +7846,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0c69123ee69241a29309aa9842d5074b7581d6d78fd10ee01b77940945eb546d"
  },
  {
-  "function": "func_800C88B0",
-  "text": "claude-haiku-62: releasing now, with no further compile. Reason: this 204-instruction display-list builder is still a messy m2c draft (saved best 10460, the restored revision d4c4ef1dfdecbc96c8df). Rebuilding it needs a full clean rewrite of the vertex-record and display-list blocks, and my session budget is low. My only compile this session was an accidental stub (revision 1651b912b2c688e25326, 20400), which should be discarded. Next step: compile the saved_best draft once, then rebuild the 0x10-byte vertex-record block (5 stores at D_8011C290 offsets +0x0..+0x30) before touching the display-list words.",
-  "by": "claude-haiku-62",
-  "created_at": 1797292126.111356,
-  "score_before": 13280,
-  "score_after": 13280,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:180c7385481cd6a1a61c01f7a853357c5bdbfe716c3d7a5fff6dbf04433c906c"
- },
- {
   "function": "func_800C67BC",
   "text": "claude-haiku-62: not matched. Best now 9175 under the function's own profile (revision ea5c050d194b5bfbdda0), down from 9856: arg2 is f32, and func_800C6B0C takes five f32 params. Under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float the same source scores 8140 (saved C with void** arg2 scores 8799). Evidence: target has `mtc1 $a2,$f30` and `mtc1 $a3,$f22`, so args 2 and 3 arrive as f32 in integer regs. Remaining diffs: target spills f28/f30 (sdc1 at 0x78/0x80) and the f20..f26 block one slot earlier than mine; target loads arg13 via `lw $a1,0xbc($sp)` then `sll/sra $v0,$a1,0x10` for the signed compare, I use lh/lhu. Not tried: f30 spill and sign-extension of arg13. Next step: rewrite the (s16)arg13 compare as an s32 sign-extend of arg13, then compare the $f30 spill; keep the f32 arg2 change.",
   "by": "claude-haiku-62",
@@ -8399,15 +8313,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0c69123ee69241a29309aa9842d5074b7581d6d78fd10ee01b77940945eb546d"
  },
  {
-  "function": "func_800C88B0",
-  "text": "Haiku-64: not matched. Restored saved_best (d4c4ef1dfdecbc96c8df, 10460, rechecked). Two local-repair variants: temporary_hoist_block on the var_t3 line scored 10460 (no change); arm_scoped_scratch adding `s32 var_v0` scored 10580 (worse). The first mismatch is at the start: the target has `move $t5,$a0` where ours has `move $t6,$a1`, and the target does not load D_8011C290 again (ours reloads it with `lw $v1` five times). The draft also has uninitialised paths (var_a0 is set in one branch only). Next step: rewrite the first vertex-record block cleanly so D_8011C290 is loaded once into a single pointer, then compile before touching the display-list tail.",
-  "by": "claude-haiku-62",
-  "created_at": 1797329198.930936,
-  "score_before": 13280,
-  "score_after": 10460,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:180c7385481cd6a1a61c01f7a853357c5bdbfe716c3d7a5fff6dbf04433c906c"
- },
- {
   "function": "func_800C67BC",
   "text": "claude-haiku-62 (session 3): not matched. Recompiled the candidate (ea5c050d194b5bfbdda0): 9175 under the function's own profile, unchanged. Under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float the same source scores 8140 (61.6%). The target spills f20/f22/f24/f26/f28/f30 and has `mtc1 $a2,$f30` right after the prologue, so arg2 is read into a saved float register before the first call. Candidate spills only f20-f28 and never loads arg2 into a saved register. Also the target loads D_800E5456 via `lui $a0` plus `lh %lo`, the candidate uses `lhu` from $v0. Next step: give arg2 and arg3 explicit float locals copied at the top (`f32 fs3 = arg2; f32 fs4 = arg3;`) so the prologue must save f30 and f28, then compile under the function's own profile and check whether the frame moves to -0x88.",
   "by": "claude-haiku-62",
@@ -8458,14 +8363,6 @@
   "score_before": 8869,
   "score_after": 8869,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:5093012534b319a439585e0320d8eae9699fbb79bd13931831ead83665b5ea31"
- },
- {
-  "function": "func_800C88B0",
-  "text": "claude-haiku-62: not matched. Restored saved_best (ced87bc3de9b4afff351), rechecked at 11520. I wrote a stub test that failed to compile (undeclared D_8011C290, since the saved draft declares it as void *), then restored the saved draft; no candidate from me is saved. Local repairs (6 families, best variant 11520 = no change, variant 4 'store_run_move' improves a target region but worsens overall). The first mismatch is at the start: target has `move $t5,$a0` before reloading D_8011C290; ours has `move $t6,$a1`, and ours uses `lui $t4` + `lw $v1` where the target does not reload. Next step: rewrite the first ~20 instructions (the vertex-record block) by hand, keeping arg0 in a separate pointer and loading D_8011C290 once, then compile before touching the display-list block.",
-  "by": "claude-haiku-62",
-  "created_at": 1797330275.581499,
-  "score_before": 10460,
-  "score_after": 10460
  },
  {
   "function": "func_800CDF40",
@@ -8565,15 +8462,6 @@
   "score_after": 13328
  },
  {
-  "function": "func_800C88B0",
-  "text": "claude-haiku-62 (run 2): Not matched. Best measured candidate is revision 02e8ead4a01b701de8ee (score 11465, from local-repair variant 2: store_run_move moves `temp_a2 = D_8011C294;` below the first D_8011C294 writes). Starting from the saved draft (ced87bc3de9b4) gives 11520. Local-repair families tried: allocation_lever, store_run_move. Variant 1 of allocation_lever (commuting `arg0 + temp_t1*8`) is no change. Mismatch is large: 216 rows (77 register, 44 inserted, 33 deleted, 31 reordered). First mismatch: target `move $t5,$a0` vs ours `move $t6,$a1`, and the target does not reload D_8011C290 at the start. Next step: rewrite the opening (arg0/arg1 use and the D_8011C290 load) so the first instructions match, then re-run local repairs on 02e8ead4a01b.",
-  "by": "claude-haiku-62",
-  "created_at": 1797331293.312602,
-  "score_before": 10460,
-  "score_after": 10460,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:180c7385481cd6a1a61c01f7a853357c5bdbfe716c3d7a5fff6dbf04433c906c"
- },
- {
   "function": "func_800C6B0C",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (run 2): Not matched; no change from saved best (19840). One local-repair trial (temporary_hoist_block on the var_fs2 line) also scored 19840. The first mismatch is the prologue: target `addiu $sp,-0x18` with `sdc1 $f20,($sp)` and `mtc1 $a2,$f18` early; candidate uses a 0x30 frame. Stack loads also differ (target lh/lw at 0x32..0x3c($sp), candidate 0x40..0x50). Recorded 0006 profile run of an old C scored 17618, but that C was a hand-abbreviated stub in an earlier attempt, so treat it as unreliable. Next step: fix the frame layout first (the f20 spill and the 0x18 frame), using the callee-saved float spill in the target, then recompile under the function's own profile before any register work.",
   "by": "claude-haiku-62",
@@ -8652,14 +8540,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:bda18afee4509567d6887acb5b337b54b3d5006d55e68760f92db3de33bbd5bf"
  },
  {
-  "function": "func_800C88B0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released without a new compile: I did not run a fresh compile this claim. Saved best is revision 02e8ead4a01b701de8ee (score 11465, from the store_run_move variant; ced87bc3de9b4 saved draft rechecks at 11520). Target is a ~204-insn display-list builder (GPU words written via D_8011C294, state in D_8011C290/D_8011C298). First mismatch is argument register allocation: target keeps arg0 in $t5 and computes arg0+(arg1&0xFF)*8 into $t1 before any store, while the candidate copies arg1 into $t6. Next step: compile a version that declares the parameters as (u8 *arg0, s32 arg1, ...) with arg1 masked once and arg0 + index*8 computed first, then compare the first 20 rows with get_assembly(focus=\"page\"). Do not reuse the stub test (undeclared D_8011C290 when declared as void *).",
-  "by": "claude-haiku-62",
-  "created_at": 1797332318.490446,
-  "score_before": 10460,
-  "score_after": 10460
- },
- {
   "function": "func_800C94A0",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (session 10): released without a compile. Large (1180 bytes) with a 153-row diff; prior notes already show the frame/record-pointer gap ($s5 save slot, addiu $s0,$s1,0x14 base folding). Not attempted this session; needs a fresh structural pass rather than local edits.",
   "by": "claude-haiku-62",
@@ -8693,15 +8573,6 @@
   "score_before": 10875,
   "score_after": 10875,
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d4de3e9dc78fd2f37bc5d398219b9982939623af9be0bfd0c2a6d84a697e437e"
- },
- {
-  "function": "func_800C88B0",
-  "text": "Not matched. Best revision 02e8ead4a01b701de8ee measures 11465 (43.7%): target 204 insns, candidate 214, 216 differing rows (77 register, 31 reordered, 44 inserted, 33 deleted). First mismatch: target starts with `move $t5,$a0`; candidate instead loads D_8011C290 via lui/lw at the top. The candidate re-reads the global D_8011C290 five times where the target keeps the pointer in a register. Released now because this session's effort is low and the structure needs a rewrite, not a local repair. Next step: hold D_8011C290 in one local pointer, bump it once per block, and rerun compile_and_diff.",
-  "by": "claude-haiku-62",
-  "created_at": 1797333314.268096,
-  "score_before": 10460,
-  "score_after": 10460,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:180c7385481cd6a1a61c01f7a853357c5bdbfe716c3d7a5fff6dbf04433c906c"
  },
  {
   "function": "func_800C70E8",
@@ -8895,15 +8766,6 @@
   "score_before": 160,
   "score_after": 3573,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:787171943c7feb5457188774f48f162f53004b60a33fb2d07ec0474c0f45c39f"
- },
- {
-  "function": "func_800C88B0",
-  "text": "Profile probe: this saved C scores 7225 under sn-n64-272-0004 -G0 -mips3 -O2 -mgas -meb -mhard-float -mno-check-zero-division (its target divides with no divide-by-zero check (`break 7`), which asn64 adds unless the driver writes it bare), 8125 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797740139.1169841,
-  "score_before": 8125,
-  "score_after": 7225,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:180c7385481cd6a1a61c01f7a853357c5bdbfe716c3d7a5fff6dbf04433c906c"
  },
  {
   "function": "func_800CE6AC",
@@ -10505,14 +10367,6 @@
   "score_before": 19499,
   "score_after": 19499,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:0c69123ee69241a29309aa9842d5074b7581d6d78fd10ee01b77940945eb546d"
- },
- {
-  "function": "func_800C88B0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released in the same session without a compile. Nothing learned beyond the existing notes. Next step: start from the saved best and compile the first mismatch with try_local_repairs.",
-  "by": "claude-haiku-62",
-  "created_at": 1797810278.414072,
-  "score_before": 8125,
-  "score_after": 8125
  },
  {
   "function": "func_800C67BC",
@@ -17398,5 +17252,151 @@
   "score_before": 10113,
   "score_after": 9740,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:5659d45f11fb31c9f5d7c3b5e6e2b90141a98d29b008d8b5b2541c42fbe98194"
+ },
+ {
+  "function": "func_800C88B0",
+  "text": "See the handoff from the earlier release: the cast-based draft scores 14690 against the saved best 13995. Next step: restore saved_best with get_candidate(base=\"saved_best\"), then rewrite the first block so D_8011C290 is read once into a local and the temp_v1 + 0x10/0x20/0x30/0x40 pointers derive from it. Stopping here at low effort; no match.",
+  "by": "claude-haiku-63",
+  "created_at": 1797189638.550106,
+  "score_before": 13995,
+  "score_after": 13995,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:180c7385481cd6a1a61c01f7a853357c5bdbfe716c3d7a5fff6dbf04433c906c"
+ },
+ {
+  "function": "func_800C88B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No compile in this session yet. Handoff from the earlier agent still applies: saved best 13995 (the cast-based draft in the handoff scores 14690). Next step: restore saved_best with get_candidate(base=\"saved_best\"), then read D_8011C290 once into a local and derive the temp_v1 + 0x10/0x20/0x30/0x40 pointers from it, and compile with compile_and_diff.",
+  "by": "claude-haiku-62",
+  "created_at": 1797194723.736085,
+  "score_before": 13995,
+  "score_after": 13995
+ },
+ {
+  "function": "func_800C88B0",
+  "text": "claude-haiku-62: no match. Why I stop here: the last compile was a hand-shortened stub by mistake (score 19075, 50 of 204 insns, revision b638efa5f473539a66e4); not a usable candidate. Saved best restored (revision 34891032e4f2221b8825, historical 13995). This 816-byte function needs the full ~204-insn control flow from the saved draft, and I did not have the session budget to rebuild and judge it. Untested next step: from the saved best, read D_8011C290 once into a local and derive the v1+0x10/0x20/0x30/0x40 pointers from it, keeping the full draft's struct-field writes. Do not compile a shortened rewrite.",
+  "by": "claude-haiku-62",
+  "created_at": 1797199001.955838,
+  "score_before": 13995,
+  "score_after": 13995,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:180c7385481cd6a1a61c01f7a853357c5bdbfe716c3d7a5fff6dbf04433c906c"
+ },
+ {
+  "function": "func_800C88B0",
+  "text": "claude-haiku-62 (session 2): not matched. Compiled the saved candidate once (revision 53de7644953cb1adfa10, score 13455, 34% match; 204 target insns vs 207). First mismatch: the target starts with `move $t5,$a0` and `move $t6,$a1` and loads D_8011C290 before the arg-derived temporaries; the draft instead starts with the `arg0 + temp_t1` address and the sll/addiu chain. The 816-byte body is a display-list builder with a Gfx-style pointer bump after each store, and the draft's cast-based temp pointers are not in target order. Next step: rewrite the leading block as one `Gfx *g = (Gfx*)D_8011C290;` with the pointer bumps as `g += 1` at the same points, then compile against the first 40 target instructions via get_assembly before editing the later blocks.",
+  "by": "claude-haiku-62",
+  "created_at": 1797206580.243604,
+  "score_before": 13995,
+  "score_after": 13455,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:180c7385481cd6a1a61c01f7a853357c5bdbfe716c3d7a5fff6dbf04433c906c"
+ },
+ {
+  "function": "func_800C88B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-63 (session 3): not attempted beyond reading the saved candidate. Saved best is 13455 (34%), still the raw m2c-style draft with struct-cast temporaries and many `temp_*` names. Nothing compiled this session, so no new evidence. Next step: replace the draft with a hand-written version of the display-list writes: read D_8011C290 once into a local `Gfx *`-like pointer, derive the +0x10/+0x20/+0x30/+0x40 vertex-slot pointers from it, and write the D_8011C294 command words as plain assignments in the target's order, then compile_and_diff and check the first mismatch against the target prologue (target starts with move $t5,$a0 / move $t6,$a1 before the arg-derived temporaries).",
+  "by": "claude-haiku-63",
+  "created_at": 1797207502.968749,
+  "score_before": 13455,
+  "score_after": 13455
+ },
+ {
+  "function": "func_800C88B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (session 5): Claimed and released without compiling. The saved m2c-style draft (13455, 34%) is still raw struct-cast temporaries; it needs a hand-written display-list version, which I did not have time to build at this effort level. Next step: compile the saved draft once for a fresh baseline, then rewrite the D_8011C290 writes as named u32 pointer stores in the order the target uses (move $t5,$a0; move $t6,$a1; load D_8011C290 first).",
+  "by": "claude-haiku-62",
+  "created_at": 1797208047.028046,
+  "score_before": 13455,
+  "score_after": 13455
+ },
+ {
+  "function": "func_800C88B0",
+  "text": "Not solved. A hand-written first-block rewrite (D_8011C290 read once) scored 19860 against saved best 10460; it is a stub with 24 of 204 target instructions, so the score says nothing about structure. The m2c draft (saved 13995 / 14690 cast version) is the usable base. Target: a 204-insn display-list builder with a D_8011C294 command stream, a D_8011C298-driven tail, and a loop-weight division block. Next step: restore saved_best and fix the control-flow skeleton (the `if (!(D_8011C298 & 0x1F))` branch and the division block) before tuning register use.",
+  "by": "claude-haiku-62",
+  "created_at": 1797271723.953115,
+  "score_before": 13455,
+  "score_after": 13455,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:180c7385481cd6a1a61c01f7a853357c5bdbfe716c3d7a5fff6dbf04433c906c"
+ },
+ {
+  "function": "func_800C88B0",
+  "text": "Not matched. Clean rewrite (revision e98df91dca8a40256dd0) scores 13280, worse than saved best 10460; restore saved_best before continuing. Structure follows asm: 0x10-byte vertex records via D_8011C290 (5 record stores each, rec+0x10/0x20/0x30/0x40), then display-list words at D_8011C294 (dl[0..7] and a second block dl2[0..7]), weight word from u16 at arg0+idx*8+0xE0 with a signed div, then a tail that writes two words from D_8011C298 (s16, mod-32 remainder) and advances D_8011C298 by 4. Target loads D_8011C290 and D_8011C294 once each and interleaves stores; my version reloads and orders them differently (first diffs: target 'move $t5,$a0', 'lw v1, D_8011C290' followed by immediate 'sh a2,(v1)'). Next step: keep one pointer local from the single lw of D_8011C290 and write the record stores in the asm order before any D_8011C294 access.",
+  "by": "claude-haiku-63",
+  "created_at": 1797272901.750253,
+  "score_before": 13455,
+  "score_after": 13280,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:180c7385481cd6a1a61c01f7a853357c5bdbfe716c3d7a5fff6dbf04433c906c"
+ },
+ {
+  "function": "func_800C88B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62: not attempted in this session. Released without a compile because of my low effort budget for this session. Starting point: the saved best (10460) is the m2c-style draft with casts; the clean rewrite in the notes (13280) is worse. The function is a 204-instruction display-list builder: 0x10-byte vertex records via D_8011C290, command words through D_8011C294, and a D_8011C298-driven tail with a loop-weight division. Next step: restore saved_best, then match the first vertex-record block (five stores per record, offsets 0x0/0x2/0x4/0x8/0xA) before touching the display-list tail.",
+  "by": "claude-haiku-62",
+  "created_at": 1797273555.907617,
+  "score_before": 10460,
+  "score_after": 10460
+ },
+ {
+  "function": "func_800C88B0",
+  "text": "claude-haiku-62: releasing now, with no further compile. Reason: this 204-instruction display-list builder is still a messy m2c draft (saved best 10460, the restored revision d4c4ef1dfdecbc96c8df). Rebuilding it needs a full clean rewrite of the vertex-record and display-list blocks, and my session budget is low. My only compile this session was an accidental stub (revision 1651b912b2c688e25326, 20400), which should be discarded. Next step: compile the saved_best draft once, then rebuild the 0x10-byte vertex-record block (5 stores at D_8011C290 offsets +0x0..+0x30) before touching the display-list words.",
+  "by": "claude-haiku-62",
+  "created_at": 1797292126.111356,
+  "score_before": 13280,
+  "score_after": 13280,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:180c7385481cd6a1a61c01f7a853357c5bdbfe716c3d7a5fff6dbf04433c906c"
+ },
+ {
+  "function": "func_800C88B0",
+  "text": "Haiku-64: not matched. Restored saved_best (d4c4ef1dfdecbc96c8df, 10460, rechecked). Two local-repair variants: temporary_hoist_block on the var_t3 line scored 10460 (no change); arm_scoped_scratch adding `s32 var_v0` scored 10580 (worse). The first mismatch is at the start: the target has `move $t5,$a0` where ours has `move $t6,$a1`, and the target does not load D_8011C290 again (ours reloads it with `lw $v1` five times). The draft also has uninitialised paths (var_a0 is set in one branch only). Next step: rewrite the first vertex-record block cleanly so D_8011C290 is loaded once into a single pointer, then compile before touching the display-list tail.",
+  "by": "claude-haiku-62",
+  "created_at": 1797329198.930936,
+  "score_before": 13280,
+  "score_after": 10460,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:180c7385481cd6a1a61c01f7a853357c5bdbfe716c3d7a5fff6dbf04433c906c"
+ },
+ {
+  "function": "func_800C88B0",
+  "text": "claude-haiku-62: not matched. Restored saved_best (ced87bc3de9b4afff351), rechecked at 11520. I wrote a stub test that failed to compile (undeclared D_8011C290, since the saved draft declares it as void *), then restored the saved draft; no candidate from me is saved. Local repairs (6 families, best variant 11520 = no change, variant 4 'store_run_move' improves a target region but worsens overall). The first mismatch is at the start: target has `move $t5,$a0` before reloading D_8011C290; ours has `move $t6,$a1`, and ours uses `lui $t4` + `lw $v1` where the target does not reload. Next step: rewrite the first ~20 instructions (the vertex-record block) by hand, keeping arg0 in a separate pointer and loading D_8011C290 once, then compile before touching the display-list block.",
+  "by": "claude-haiku-62",
+  "created_at": 1797330275.581499,
+  "score_before": 10460,
+  "score_after": 10460
+ },
+ {
+  "function": "func_800C88B0",
+  "text": "claude-haiku-62 (run 2): Not matched. Best measured candidate is revision 02e8ead4a01b701de8ee (score 11465, from local-repair variant 2: store_run_move moves `temp_a2 = D_8011C294;` below the first D_8011C294 writes). Starting from the saved draft (ced87bc3de9b4) gives 11520. Local-repair families tried: allocation_lever, store_run_move. Variant 1 of allocation_lever (commuting `arg0 + temp_t1*8`) is no change. Mismatch is large: 216 rows (77 register, 44 inserted, 33 deleted, 31 reordered). First mismatch: target `move $t5,$a0` vs ours `move $t6,$a1`, and the target does not reload D_8011C290 at the start. Next step: rewrite the opening (arg0/arg1 use and the D_8011C290 load) so the first instructions match, then re-run local repairs on 02e8ead4a01b.",
+  "by": "claude-haiku-62",
+  "created_at": 1797331293.312602,
+  "score_before": 10460,
+  "score_after": 10460,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:180c7385481cd6a1a61c01f7a853357c5bdbfe716c3d7a5fff6dbf04433c906c"
+ },
+ {
+  "function": "func_800C88B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released without a new compile: I did not run a fresh compile this claim. Saved best is revision 02e8ead4a01b701de8ee (score 11465, from the store_run_move variant; ced87bc3de9b4 saved draft rechecks at 11520). Target is a ~204-insn display-list builder (GPU words written via D_8011C294, state in D_8011C290/D_8011C298). First mismatch is argument register allocation: target keeps arg0 in $t5 and computes arg0+(arg1&0xFF)*8 into $t1 before any store, while the candidate copies arg1 into $t6. Next step: compile a version that declares the parameters as (u8 *arg0, s32 arg1, ...) with arg1 masked once and arg0 + index*8 computed first, then compare the first 20 rows with get_assembly(focus=\"page\"). Do not reuse the stub test (undeclared D_8011C290 when declared as void *).",
+  "by": "claude-haiku-62",
+  "created_at": 1797332318.490446,
+  "score_before": 10460,
+  "score_after": 10460
+ },
+ {
+  "function": "func_800C88B0",
+  "text": "Not matched. Best revision 02e8ead4a01b701de8ee measures 11465 (43.7%): target 204 insns, candidate 214, 216 differing rows (77 register, 31 reordered, 44 inserted, 33 deleted). First mismatch: target starts with `move $t5,$a0`; candidate instead loads D_8011C290 via lui/lw at the top. The candidate re-reads the global D_8011C290 five times where the target keeps the pointer in a register. Released now because this session's effort is low and the structure needs a rewrite, not a local repair. Next step: hold D_8011C290 in one local pointer, bump it once per block, and rerun compile_and_diff.",
+  "by": "claude-haiku-62",
+  "created_at": 1797333314.268096,
+  "score_before": 10460,
+  "score_after": 10460,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:180c7385481cd6a1a61c01f7a853357c5bdbfe716c3d7a5fff6dbf04433c906c"
+ },
+ {
+  "function": "func_800C88B0",
+  "text": "Profile probe: this saved C scores 7225 under sn-n64-272-0004 -G0 -mips3 -O2 -mgas -meb -mhard-float -mno-check-zero-division (its target divides with no divide-by-zero check (`break 7`), which asn64 adds unless the driver writes it bare), 8125 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797740139.1169841,
+  "score_before": 8125,
+  "score_after": 7225,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:180c7385481cd6a1a61c01f7a853357c5bdbfe716c3d7a5fff6dbf04433c906c"
+ },
+ {
+  "function": "func_800C88B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released in the same session without a compile. Nothing learned beyond the existing notes. Next step: start from the saved best and compile the first mismatch with try_local_repairs.",
+  "by": "claude-haiku-62",
+  "created_at": 1797810278.414072,
+  "score_before": 8125,
+  "score_after": 8125
  }
 ]
