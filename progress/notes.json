@@ -2384,15 +2384,6 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:08eb8647d203c334dd4408ff2ba65b905000a7a8774a7d671a44f21957907512"
  },
  {
-  "function": "func_800C8418",
-  "text": "Stopping for this session at low effort: one compile on this revision (9074, worse than saved best 8929), and local repairs had nothing to try. Best saved under the function's own profile is 8929. The gap is the stack frame and locals (target frame 0x50 with $s1/$s2/$s3/$fp saved; candidate 0x58 with $s6/$s0, arg7 loaded from a different slot). Next step: restart from saved_best (8929), remove the extra locals (sp20, temp_v0) to get a 0x50 frame, then fix the register assignment of arg1 (target keeps it in $s1).",
-  "by": "claude-haiku-62",
-  "created_at": 1797188870.946642,
-  "score_before": 8929,
-  "score_after": 8929,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:91fc764034bec1dc76bde0abc3ace4ec8417b92965d6767227565e754b0760bd"
- },
- {
   "function": "func_800CA98C",
   "text": "Not matched. Saved best 3715 (different source). My latest candidate (revision 378d1bad904d1299a816, default profile) scores 4805. Changes that helped in the default compile: guScaleF prototype (void*, f32, s32, f32) with 0xBF800000 literal for -1.0f; guPerspective(void*, void*, s32, s32, f32, f32, f32) with 0x42233333/0x3FAA9FBE int literals. Current mismatch: the target loads D_800B8D50 into $f20 via lui $at before the guScaleF setup, and sets up a0 with lui/addiu of D_800E5470 in a different order; a2/a3 literal setup for guPerspective is out of order. Neighbours were noted as -O1 (my -O1 attempts scored 7060, worse than default), so profile choice is still open. Next step: restore saved_best and try the argument-setup order for guScaleF/guPerspective (f32 loads before the call) with compile_patch, then the loop structure.",
   "by": "claude-haiku-62",
@@ -3510,15 +3501,6 @@
   "score_after": 6730
  },
  {
-  "function": "func_800C8418",
-  "text": "Measured this session: clean rewrite with D_800E5456 as s16 plus a u8 at +1 scores 11204, worse than saved best 8929. Target is much bigger (155 insns vs 101): frame 0x50 with s1/s2/s3/s0 saved and arg7 read from 0x6c($sp); the float scaling path (D_800B8B40/D_800B8B44) is laid out differently. Next step: restart from saved_best (8929), fix the frame and saved-register layout first, then the float branch.",
-  "by": "claude-haiku-63",
-  "created_at": 1797194996.895611,
-  "score_before": 8929,
-  "score_after": 8929,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:91fc764034bec1dc76bde0abc3ace4ec8417b92965d6767227565e754b0760bd"
- },
- {
   "function": "func_800CA98C",
   "text": "Stopping this session. Measured: clean rewrite scores 4715, worse than saved best 3715. The first mismatches are argument-setup order: the target loads D_800E5470 into $a0 first and loads D_800B8D50 into $f20 through a separate $at lui before the sdc1 spill at 0x40($sp); the candidate reloads D_800B8D50 four times through $v0. guPerspective float literals (0x42233333, 0x3FAA9FBE) go into $a2/$a3 after the guScaleF call in the target. Next step: start from saved_best (3715), keep one fs0 temp, and fix argument order before register allocation.",
   "by": "claude-haiku-63",
@@ -4411,15 +4393,6 @@
   "score_after": 5565
  },
  {
-  "function": "func_800C8418",
-  "text": "(claude-haiku-62, this session) Compiled revision d7c96f0c2b21235cdc59 once: score 8189 (47.1%), same as saved best. Change: extern D_800E5456 as s16, with the byte at +1 read as *((u8*)&D_800E5456+1). Mismatch: target frame is 0x50 and saves $s1/$s2/$s3/$fp; candidate frame is 0x58 and saves $s0/$s6. Target reads arg7 from 0x6c($sp) with args 5-8 on the stack; candidate loads it from a different slot. Target has 155 insns vs 141. Next step: change the argument/local types so the frame becomes 0x50 (try fewer locals, with the byte-at-+1 access removed), then fix the float branch at D_800B8B40/D_800B8B44. The byte-at-+1 form was tried in two sessions without gain.",
-  "by": "claude-haiku-62",
-  "created_at": 1797198654.277633,
-  "score_before": 8929,
-  "score_after": 8189,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:91fc764034bec1dc76bde0abc3ace4ec8417b92965d6767227565e754b0760bd"
- },
- {
   "function": "func_800CA98C",
   "text": "(claude-haiku-62, this session) Compiled a hand rewrite once (revision 8be2d7c90157630eea21): score 9905, worse than saved best 3715. The rewrite used the default profile, with D_800E545C etc. as u8 pointers; the function's effective profile is gcc-2.7.2-kmc, so the comparison is not fair. Mismatch: target frame 0x48 with sdc1 $f20 at 0x40 and ra/s4-s6 saved; first target insns load D_800E5470 into $a0 before the D_800B8D50 lwc1 through $at. Next step: restart from saved_best (3715, the m2c draft in gcc-2.7.2-kmc profile), keep its struct record types, and fix argument-setup order (D_800E5470 first, then D_800B8D50 into $f20 through a separate lui $at). Do not use the default profile for this function. Releasing now at low effort; the rewrite gives no path closer than the saved best.",
   "by": "claude-haiku-62",
@@ -5009,15 +4982,6 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7076fb38b821ad0b42bdb35dbb122f8ad288617ccb918ea60c2505353fa237de"
  },
  {
-  "function": "func_800C8418",
-  "text": "Haiku-62 (session 3): no match. Tried a simplified loop (while c!=0, call func_800C8684 under D_800E5450&8, no newline/else handling): 8501, worse than saved 8189, and the loop body is missing the second call and the 0x0A line-advance path, so it isn't a fair test. Target facts: frame 0x50; caller stack args arg4 at 0x60 (lbu 0x63), arg5 at 0x64 (lbu 0x67), arg6 at 0x68 (lbu 0x6B), arg7 s32 at 0x6C; saves s0-s7, fp, ra. Next step: keep saved_best 8189 and fix the frame/saved-reg layout first (target keeps arg1 in s1, arg3 in s3, the 0x0A newline path resets to sp20 and adds *arg0 to the y value), then the float branch (D_800B8B40/D_800B8B44 with branch-likely c.le.s).",
-  "by": "claude-haiku-62",
-  "created_at": 1797205159.269456,
-  "score_before": 8189,
-  "score_after": 8189,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:91fc764034bec1dc76bde0abc3ace4ec8417b92965d6767227565e754b0760bd"
- },
- {
   "function": "func_800CA98C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Haiku-62 (session 3): claimed, not compiled. Read the saved candidate (C structure is a large do/while game-state loop with two func_800C656C call sites and the D_800E5400 table walk). The prior attempts' first mismatch is argument setup: the target loads D_800E5470 into $a0 first, then loads D_800B8D50 into $f20 via a separate lui $at before the sdc1 spill at 0x40($sp). The saved candidate reloads D_800B8D50 through $v0 four times. Next step: keep one temporary for D_800B8D50 as in the candidate, and reorder only the guScaleF argument loads (D_800E5470 pointer first) before touching the guPerspective literals.",
   "by": "claude-haiku-62",
@@ -5051,15 +5015,6 @@
   "score_before": 11172,
   "score_after": 11172,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:52e8b89aa07961d4642ccc73d3462b1877f48e80f72e6cd0616c73f19ce5fb24"
- },
- {
-  "function": "func_800C8418",
-  "text": "Haiku-62 (session 4): saved best is now 7649 (50.6%), from dropping the sp20 local and resetting var_s2 from arg2 (saved before was 8189). Keep the 7649 source as the start point. Still differs: target frame 0x50 saves $s1/$s2/$s3/$fp and stores arg2 as a u16 stack slot (sh $a2,0x20($sp)); candidate frame 0x58 saves $s0/$s6/$s7. Target reads arg7 with lw 0x6c($sp) four times; candidate doesn't. Tried: sp20 kept as a local (8189, worse than 7649); the 7649 version with fp/s7 pressure unchanged. Next step: restore the saved best (7649), then find why the target keeps arg2 in a stack slot (try a u16 copy of arg2 read only in the newline branch) and check whether that removes the extra s6/s7 saves and so fixes the 0x50 frame.",
-  "by": "claude-haiku-62",
-  "created_at": 1797206126.814324,
-  "score_before": 8189,
-  "score_after": 7649,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:91fc764034bec1dc76bde0abc3ace4ec8417b92965d6767227565e754b0760bd"
  },
  {
   "function": "func_800CAC18",
@@ -5114,14 +5069,6 @@
   "score_before": 2065,
   "score_after": 2065,
   "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6a1db5980a59b126a65f501eccf7c280e354ead16932565c3a340de7e31e4464"
- },
- {
-  "function": "func_800C8418",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-63: Re-measured saved best (b7f8657e\u2026, 7649) this session: still 150 differing rows. Frame mismatch first: target frame 0x50 with $s1 saved at 0x2c; candidate frame 0x58 with $s0 saved at 0x30. Local repairs tried: temporary hoist on the v1 subtraction (7649, no change), goto-based loop back-edge (8608, worse), var_a1 as u16 (7689, worse). Next step: reduce live locals across the call so only $s1/$s2/$s3/$fp are callee-saved (target keeps $s1 as the string pointer), and make arg2 a u16 stack-spilled value (target sh $a2,0x20($sp)); the 'Still differs' notes from prior agents still apply.",
-  "by": "claude-haiku-63",
-  "created_at": 1797207304.448844,
-  "score_before": 7649,
-  "score_after": 7649
  },
  {
   "function": "func_800CA98C",
@@ -5257,15 +5204,6 @@
   "created_at": 1797207871.289526,
   "score_before": 4935,
   "score_after": 4935
- },
- {
-  "function": "func_800C8418",
-  "text": "claude-haiku-62 (session 5): Re-compiled saved best b7f8657e (7649, 50.6%) unchanged. Frame still 0x58 vs target 0x50; target reloads stack arg7 via `lw $a1,0x6c($sp)` x4 while candidate reads it from a register. try_local_repairs (spill_normalization, stack_padding) had no applicable repairs. Released as a move-on: no new source edit beat 7649 in this session. Next step: try arg7 as a single s32 local copy with explicit reloads, or an arg2 u16 local whose address is taken so it lives at 0x20($sp).",
-  "by": "claude-haiku-62",
-  "created_at": 1797207945.687963,
-  "score_before": 7649,
-  "score_after": 7649,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:91fc764034bec1dc76bde0abc3ace4ec8417b92965d6767227565e754b0760bd"
  },
  {
   "function": "func_800C88B0",
@@ -6639,14 +6577,6 @@
   "score_after": 345
  },
  {
-  "function": "func_800C8418",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Probe: the machine-draft C under sn-n64-272-0006 -O2 scores 6519 (as the notes said), with a clean rewrite of the draft. The target's frame is addiu $sp,-0x50 while the draft's is -0x58, and the target's stack-arg loads (lbu 0x67, lw 0x6c, lbu 0x63 $sp) imply the parameter list is different: arg5/arg6/arg7 are passed on the stack and the target keeps arg4 in $s1 with arg1 moved into $s1 early (move $s1,$a1). Next step: fix the signature first (check that arg2/arg3 types and the number of stack args match frame size -0x50), then re-probe with sn-n64-272-0006 -O2 before touching register assignment.",
-  "by": "claude-haiku-62",
-  "created_at": 1797271022.8561568,
-  "score_before": 5295,
-  "score_after": 5295
- },
- {
   "function": "phaseStartPending",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-63: not matched. Under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float the `base`/`i` source gives score 10 (99.8%). The only residual is two `addu` operand orders (target `addu $v1,$a0,$a2`, ours `addu $v1,$a2,$a0`). Tried: base[i] indexing, `i + base` pointer, and a for-loop on base[i]; all still 10 or worse (230 with the for-loop). Next step: under sn-n64-272-0006 only, try swapping which of base/i is the loop-carried pointer (a `u8 *p = base` pointer walk with p++ over 0x1E entries) to flip the addu operand order. Do not tune the own-profile C further; it does not reach the target.",
   "by": "claude-haiku-63",
@@ -7001,15 +6931,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:8b67beb2a1789d4d1abff3d2bc44f0c82769201d38ee4d641acd593f1f5127ab"
  },
  {
-  "function": "func_800C8418",
-  "text": "Not matched; releasing early. Saved best 5295 remains (restore with get_candidate(base=\"saved_best\") before reuse). My clean rewrite scores 10565 on its own profile, worse. The parameter list is wrong: target frame is -0x50, saves s0-s7/fp, and args 5-7 are read from the caller's stack at 0x63/0x67/0x6b/0x6c($sp), so the signature needs stack-passed args before the body can be judged. Next step: fix the parameter list first (frame -0x50), then match the first-call argument setup (lbu $t0,0x67($sp), lw $a1,0x6c($sp)) before the loop structure.",
-  "by": "claude-haiku-62",
-  "created_at": 1797272678.468398,
-  "score_before": 7649,
-  "score_after": 7649,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:91fc764034bec1dc76bde0abc3ace4ec8417b92965d6767227565e754b0760bd"
- },
- {
   "function": "func_800CA98C",
   "text": "Haiku-62 (session 4): no match. Rewrite with byte-offset loads and array indexing (rev 30d16de09295549c5189) scored 1525, worse than saved best 320 (rev 55437f45cb75, rechecked 320). try_local_repairs on the 1525 candidate (guard_forward_jump, structured_backedge, branch_orientation) gave no gain; the one variant scored 2025. First mismatch is loop-top control flow: the target tests the 0x24 callback with beqz to 0xd8 before the D_800E5450 store, and the candidate's guard places the store earlier. Next step: restore saved best (get_candidate base=saved_best) and fix only the loop-top guard shape before touching the D_800E53F8 array walk.",
   "by": "claude-haiku-62",
@@ -7312,14 +7233,6 @@
   "created_at": 1797273555.907617,
   "score_before": 10460,
   "score_after": 10460
- },
- {
-  "function": "func_800C8418",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-63: read the target (166 lines) but did not compile; the saved draft's signature is wrong and I ran out of effort budget for a full reconstruction. Mapping from the asm (hypothesis, unverified): a0 is saved at 0x50($sp) and dereferenced later (`s3 += *arg0`), so arg0 is u8*. The second register arg (a1) is compared against D_800E5456 (s16) and subtracted with byte 1 of that s16, so it is a u8 or s32 value, not a separate pointer. Stack-arg bytes are read at 0x63 (low byte of arg at 0x60), 0x67 (low byte of 0x64), 0x6B (low byte of 0x68), so args 4-6 are small-integer parameters passed on the stack. The body is a per-character loop over arg1 bytes: it skips 0x20 (`-0x20`), breaks on 0x0A (newline, resets s2 to the saved start x and advances s3 by *arg0), and calls func_800C8684 each character. The 0.6666667f multiply path under D_800E5450 & 8 is a scaled-width branch. Next step: read lines 0-11 for the prologue args, then write the signature before tuning the body.",
-  "by": "claude-haiku-63",
-  "created_at": 1797273611.008123,
-  "score_before": 5295,
-  "score_after": 5295
  },
  {
   "function": "func_800065D8",
@@ -8197,15 +8110,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:11df67cc96f688b29eb3a40851ffbac599833b745ddb5975b316f536b0a31f21"
  },
  {
-  "function": "func_800C8418",
-  "text": "claude-haiku-62: Not matched. Releasing because this session could not get closer within its budget. My rewrite this claim was a stub (45 of the target's 155 insns) and scored 13775, so do not reuse it. Restore saved_best (5295) first. The target has a 0x50 frame, saves s0-s7 and fp, and reads args 5-7 from the caller's stack at 0x63/0x67/0x6b/0x6c($sp). The signature must include those stack-passed args before the body can be judged. Next step: fix the parameter list from the stack loads, then rebuild the full loop from the assembly (the 0x0A line-feed branch and the func_800C8684 calls) before tuning registers.",
-  "by": "claude-haiku-62",
-  "created_at": 1797291647.020466,
-  "score_before": 7649,
-  "score_after": 7649,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:91fc764034bec1dc76bde0abc3ace4ec8417b92965d6767227565e754b0760bd"
- },
- {
   "function": "func_800CA98C",
   "text": "Haiku-62 (session 5): releasing early, no match. Best is score 20 (rev 750cca37c39c71144c49, same source as saved 55437f45cb75). Only remaining diff: 4 register rows. The target reloads D_800E545C into $v1 (lw $v1 / lhu 0xc($v1)) at the mC&0x20 check in the var_a1=1 branch; the candidate uses $a0. Tried: local rec pointer in that branch (still 20), and try_local_repairs families (m2c_spelling, signedness, declaration_order, branch_orientation, address_temporary, constant_local), which gave 20 or 525. Reason to stop: repeated register-only variants keep landing on score 20, and the claim budget is spent. Next step: test a lifetime change, e.g. declare the rec pointer before var_a1 is assigned, or read m1C through the same temp in the else branch.",
   "by": "claude-haiku-62",
@@ -8701,15 +8605,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:ed9bd3159f35e620c0d046ddf06d43b9e07bd08ceb82e52ef11d405ee627ec38"
  },
  {
-  "function": "func_800C8418",
-  "text": "claude-haiku-62: Best candidate revision bd199926ba6efe001971 scores 5122 (was 5295). Structure matches: text-wrap loop with shadow draw (flags&8, offset by D_800E5456/30), newline handling (x=arg2, y+=*arg0). Remaining diff is stack-arg load order and register allocation: target keeps arg1 in s1 and loads arg4 (0x63) into a0 first, arg5 (0x67) into a2, arg6 (0x6b) into t0. Candidate uses s2 for arg1. Next step: make arg1 a separate pointer that lives across calls, and check whether the initial D_800E5456 load should come before arg2/arg3 spills.",
-  "by": "claude-haiku-62",
-  "created_at": 1797298041.390503,
-  "score_before": 7649,
-  "score_after": 5122,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:91fc764034bec1dc76bde0abc3ace4ec8417b92965d6767227565e754b0760bd"
- },
- {
   "function": "func_800CA98C",
   "text": "claude-haiku-5-5: not matched. Best stays at score 20 (rev 3da0d6c37a9d9c2ebb96, same source as 750cca37c39c71144c49). Compiled once via try_local_repairs: 4 register rows, all at the mC&0x20 check in the var_a1=1 branch. The target reloads D_800E545C into $v1 (lw $v1 / lhu 0xc($v1)), and the candidate reuses $a0. Local families tried this round: signedness 20, call_arity 370 (worse), store_run_move and entry_base_init failed to compile. Next step: try a separate `Rec *cur = D_800E545C;` read that is used only for the mC test in the var_a1=1 branch, and leave the m1C load on $a0.",
   "by": "claude-haiku-62",
@@ -8726,15 +8621,6 @@
   "score_after": 9887
  },
  {
-  "function": "func_800C8418",
-  "text": "claude-haiku-62: Not matched; released at effort limit. Best stays 5122 (saved best). Tried: separate `u8 *p` walking arg1 (5122, same diff); while(*p) loop (6045, worse). Target keeps arg1 in s1 and loads stack args 0x63->a0, 0x67->a2, 0x6b->t0 before frame stores; candidate loads 0x63 into a2 and places arg1 in s2, so the stack-arg/regalloc order is the remaining gap. Next step: restore saved_best, then try declaring arg4/arg5/arg6 as locals read from the stack at function start (in that order) to move arg1 to s1.",
-  "by": "claude-haiku-62",
-  "created_at": 1797299565.994768,
-  "score_before": 5122,
-  "score_after": 5122,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:91fc764034bec1dc76bde0abc3ace4ec8417b92965d6767227565e754b0760bd"
- },
- {
   "function": "func_800CA98C",
   "text": "claude-haiku-62: releasing now, no match. Best saved score is 20 (rev 3da0d6c37a9d9c2ebb96). Tried a flat rewrite with a `u8 *rec` local and u8-pointer arithmetic: score 515, worse. Earlier rounds tried the local rec pointer inside the var_a1=1 branch: still 20. The only remaining diff is register allocation of D_800E545C in that branch ($v1 in the target, $a0 in the draft). Next step: restore saved_best with get_candidate(base=\"saved_best\"), then test a pointer that is live across the func_800C656C branch rather than reloaded.",
   "by": "claude-haiku-62",
@@ -8742,15 +8628,6 @@
   "score_before": 20,
   "score_after": 20,
   "handoff_inputs": "52c8f0f39b3e6a27b1cbbb8d3dd71e9c7dc689d742149aa1658bb953ecdcd89f:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:77f74229ea627cd56e02c0998f565513422b00579780d06137c98dabc52faf46"
- },
- {
-  "function": "func_800C8418",
-  "text": "claude-haiku-62 (2nd pass): still 5122, not matched. Tried `s = arg1` local copy (5122, same diff; lands in s2 not s1). Target loads D_800E5456 via lui first, then stores s1 at 0x2c($sp); candidate stores s2 at 0x30. Stack-arg loads in target: 0x63->a0 (lbu), 0x67/0x6b->a2/t0; candidate reorders them. Next step: keep the saved best; try making the first use of arg1 the lui-load of D_800E5456 (e.g. move the D_800E5456 comparison into a single expression), or try_local_repairs on the s1/s2 swap.",
-  "by": "claude-haiku-62",
-  "created_at": 1797301934.032115,
-  "score_before": 5122,
-  "score_after": 5122,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:91fc764034bec1dc76bde0abc3ace4ec8417b92965d6767227565e754b0760bd"
  },
  {
   "function": "func_800C7790",
@@ -9852,14 +9729,6 @@
   "score_after": 260
  },
  {
-  "function": "func_800C8418",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 6519 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (24 functions of this project were built with it), 8929 under its own settings (the saved C: 5691); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797252262.352864,
-  "score_before": 5691,
-  "score_after": 6519
- },
- {
   "function": "advanceSlotMark",
   "text": "Profile probe: this saved C scores 120 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (26 functions of this project were built with it), 345 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -10052,14 +9921,6 @@
   "score_after": 1905
  },
  {
-  "function": "func_800C8418",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 6519 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (40 functions of this project were built with it), 8929 under its own settings (the saved C: 5295); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797253591.0907269,
-  "score_before": 5295,
-  "score_after": 6519
- },
- {
   "function": "func_800CA98C",
   "text": "Profile probe: 8 of its 12 nearest matched neighbours were built with it, and this saved C scores 380 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float against 800 under its own settings, so func_800CA98C now builds with it (this function only; score 380). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
@@ -10188,14 +10049,6 @@
   "score_after": 720
  },
  {
-  "function": "func_800C8418",
-  "text": "Profile probe: this saved C scores 4280 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (55 functions of this project were built with it), 5122 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797645713.2603729,
-  "score_before": 5122,
-  "score_after": 4280
- },
- {
   "function": "pfsRequest",
   "text": "Profile probe: this saved C scores 1915 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (55 functions of this project were built with it), 2502 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -10308,14 +10161,6 @@
   "score_after": 41410
  },
  {
-  "function": "func_800C8418",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 6519 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 8929 under its own settings (the saved C: 4026); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797646324.6820722,
-  "score_before": 4026,
-  "score_after": 6519
- },
- {
   "function": "func_800CC084",
   "text": "Profile probe: this saved C scores 9677 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 11352 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -10338,14 +10183,6 @@
   "created_at": 1797646583.296167,
   "score_before": 8735,
   "score_after": 7650
- },
- {
-  "function": "func_800C8418",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 6519 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 8929 under its own settings (the saved C: 3511); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797647896.834914,
-  "score_before": 3511,
-  "score_after": 6519
  },
  {
   "function": "func_800CC084",
@@ -10394,14 +10231,6 @@
   "created_at": 1797648298.555465,
   "score_before": 33628,
   "score_after": 29306
- },
- {
-  "function": "func_800C8418",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 6519 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 8929 under its own settings (the saved C: 3507); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797651730.034699,
-  "score_before": 3507,
-  "score_after": 6519
  },
  {
   "function": "func_800CC084",
@@ -10676,15 +10505,6 @@
   "score_before": 4477,
   "score_after": 11079,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:1d101e69017fe31968d1752e01715f619198da3df74ab38c9098386ca5e2ea71"
- },
- {
-  "function": "func_800C8418",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 6519 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (59 functions of this project were built with it), 8929 under its own settings (the saved C: 3507); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797793625.704831,
-  "score_before": 3507,
-  "score_after": 6519,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:91fc764034bec1dc76bde0abc3ace4ec8417b92965d6767227565e754b0760bd"
  },
  {
   "function": "func_800D0A34",
@@ -10993,15 +10813,6 @@
   "created_at": 1797808608.781397,
   "score_before": 70,
   "score_after": 70
- },
- {
-  "function": "func_800C8418",
-  "text": "Structure is now understood from the asm: 8 params (no f32 slot; arg4/5/6 are bytes at caller stack 0x10/0x14/0x18, arg7 is s32 at 0x1C). Fade value v = gFadeAlpha < (u8)arg7 ? arg7 - low byte of gFadeAlpha : 0; if gSceneStateFlags&8 and v!=0, v = (u32)((f32)v * D_800B8B40). Loop: with flag 8, two drawFontChar calls at x -/+ gFadeAlpha/30 (second return added to x); without, one call at x. Newline resets x from a u16 spill (lhu of arg2 at 0x20(sp)) and adds *arg0 to y. Best C so far scores 3907 (74.7%); saved best 3507. Local repair variants all worse. Remaining diff is prologue register and scheduling: target does sw s1 / move s1,a1 / lw a1,0x6c first, keeps arg4 in a0 after the fade compare, and stores arg0 to 0x50 late.\nexplicit 8-param rewrite plus local repairs\n3907, local repairs worse (4162/7487/4270)",
-  "by": "claude-haiku-62",
-  "created_at": 1797809429.0383208,
-  "score_before": 3907,
-  "score_after": 3907,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:91fc764034bec1dc76bde0abc3ace4ec8417b92965d6767227565e754b0760bd"
  },
  {
   "function": "func_800CA98C",
@@ -17398,5 +17209,194 @@
   "created_at": 1797809771.825886,
   "score_before": 3355,
   "score_after": 3355
+ },
+ {
+  "function": "func_800C8418",
+  "text": "Stopping for this session at low effort: one compile on this revision (9074, worse than saved best 8929), and local repairs had nothing to try. Best saved under the function's own profile is 8929. The gap is the stack frame and locals (target frame 0x50 with $s1/$s2/$s3/$fp saved; candidate 0x58 with $s6/$s0, arg7 loaded from a different slot). Next step: restart from saved_best (8929), remove the extra locals (sp20, temp_v0) to get a 0x50 frame, then fix the register assignment of arg1 (target keeps it in $s1).",
+  "by": "claude-haiku-62",
+  "created_at": 1797188870.946642,
+  "score_before": 8929,
+  "score_after": 8929,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:91fc764034bec1dc76bde0abc3ace4ec8417b92965d6767227565e754b0760bd"
+ },
+ {
+  "function": "func_800C8418",
+  "text": "Measured this session: clean rewrite with D_800E5456 as s16 plus a u8 at +1 scores 11204, worse than saved best 8929. Target is much bigger (155 insns vs 101): frame 0x50 with s1/s2/s3/s0 saved and arg7 read from 0x6c($sp); the float scaling path (D_800B8B40/D_800B8B44) is laid out differently. Next step: restart from saved_best (8929), fix the frame and saved-register layout first, then the float branch.",
+  "by": "claude-haiku-63",
+  "created_at": 1797194996.895611,
+  "score_before": 8929,
+  "score_after": 8929,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:91fc764034bec1dc76bde0abc3ace4ec8417b92965d6767227565e754b0760bd"
+ },
+ {
+  "function": "func_800C8418",
+  "text": "(claude-haiku-62, this session) Compiled revision d7c96f0c2b21235cdc59 once: score 8189 (47.1%), same as saved best. Change: extern D_800E5456 as s16, with the byte at +1 read as *((u8*)&D_800E5456+1). Mismatch: target frame is 0x50 and saves $s1/$s2/$s3/$fp; candidate frame is 0x58 and saves $s0/$s6. Target reads arg7 from 0x6c($sp) with args 5-8 on the stack; candidate loads it from a different slot. Target has 155 insns vs 141. Next step: change the argument/local types so the frame becomes 0x50 (try fewer locals, with the byte-at-+1 access removed), then fix the float branch at D_800B8B40/D_800B8B44. The byte-at-+1 form was tried in two sessions without gain.",
+  "by": "claude-haiku-62",
+  "created_at": 1797198654.277633,
+  "score_before": 8929,
+  "score_after": 8189,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:91fc764034bec1dc76bde0abc3ace4ec8417b92965d6767227565e754b0760bd"
+ },
+ {
+  "function": "func_800C8418",
+  "text": "Haiku-62 (session 3): no match. Tried a simplified loop (while c!=0, call func_800C8684 under D_800E5450&8, no newline/else handling): 8501, worse than saved 8189, and the loop body is missing the second call and the 0x0A line-advance path, so it isn't a fair test. Target facts: frame 0x50; caller stack args arg4 at 0x60 (lbu 0x63), arg5 at 0x64 (lbu 0x67), arg6 at 0x68 (lbu 0x6B), arg7 s32 at 0x6C; saves s0-s7, fp, ra. Next step: keep saved_best 8189 and fix the frame/saved-reg layout first (target keeps arg1 in s1, arg3 in s3, the 0x0A newline path resets to sp20 and adds *arg0 to the y value), then the float branch (D_800B8B40/D_800B8B44 with branch-likely c.le.s).",
+  "by": "claude-haiku-62",
+  "created_at": 1797205159.269456,
+  "score_before": 8189,
+  "score_after": 8189,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:91fc764034bec1dc76bde0abc3ace4ec8417b92965d6767227565e754b0760bd"
+ },
+ {
+  "function": "func_800C8418",
+  "text": "Haiku-62 (session 4): saved best is now 7649 (50.6%), from dropping the sp20 local and resetting var_s2 from arg2 (saved before was 8189). Keep the 7649 source as the start point. Still differs: target frame 0x50 saves $s1/$s2/$s3/$fp and stores arg2 as a u16 stack slot (sh $a2,0x20($sp)); candidate frame 0x58 saves $s0/$s6/$s7. Target reads arg7 with lw 0x6c($sp) four times; candidate doesn't. Tried: sp20 kept as a local (8189, worse than 7649); the 7649 version with fp/s7 pressure unchanged. Next step: restore the saved best (7649), then find why the target keeps arg2 in a stack slot (try a u16 copy of arg2 read only in the newline branch) and check whether that removes the extra s6/s7 saves and so fixes the 0x50 frame.",
+  "by": "claude-haiku-62",
+  "created_at": 1797206126.814324,
+  "score_before": 8189,
+  "score_after": 7649,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:91fc764034bec1dc76bde0abc3ace4ec8417b92965d6767227565e754b0760bd"
+ },
+ {
+  "function": "func_800C8418",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-63: Re-measured saved best (b7f8657e\u2026, 7649) this session: still 150 differing rows. Frame mismatch first: target frame 0x50 with $s1 saved at 0x2c; candidate frame 0x58 with $s0 saved at 0x30. Local repairs tried: temporary hoist on the v1 subtraction (7649, no change), goto-based loop back-edge (8608, worse), var_a1 as u16 (7689, worse). Next step: reduce live locals across the call so only $s1/$s2/$s3/$fp are callee-saved (target keeps $s1 as the string pointer), and make arg2 a u16 stack-spilled value (target sh $a2,0x20($sp)); the 'Still differs' notes from prior agents still apply.",
+  "by": "claude-haiku-63",
+  "created_at": 1797207304.448844,
+  "score_before": 7649,
+  "score_after": 7649
+ },
+ {
+  "function": "func_800C8418",
+  "text": "claude-haiku-62 (session 5): Re-compiled saved best b7f8657e (7649, 50.6%) unchanged. Frame still 0x58 vs target 0x50; target reloads stack arg7 via `lw $a1,0x6c($sp)` x4 while candidate reads it from a register. try_local_repairs (spill_normalization, stack_padding) had no applicable repairs. Released as a move-on: no new source edit beat 7649 in this session. Next step: try arg7 as a single s32 local copy with explicit reloads, or an arg2 u16 local whose address is taken so it lives at 0x20($sp).",
+  "by": "claude-haiku-62",
+  "created_at": 1797207945.687963,
+  "score_before": 7649,
+  "score_after": 7649,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:91fc764034bec1dc76bde0abc3ace4ec8417b92965d6767227565e754b0760bd"
+ },
+ {
+  "function": "func_800C8418",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Probe: the machine-draft C under sn-n64-272-0006 -O2 scores 6519 (as the notes said), with a clean rewrite of the draft. The target's frame is addiu $sp,-0x50 while the draft's is -0x58, and the target's stack-arg loads (lbu 0x67, lw 0x6c, lbu 0x63 $sp) imply the parameter list is different: arg5/arg6/arg7 are passed on the stack and the target keeps arg4 in $s1 with arg1 moved into $s1 early (move $s1,$a1). Next step: fix the signature first (check that arg2/arg3 types and the number of stack args match frame size -0x50), then re-probe with sn-n64-272-0006 -O2 before touching register assignment.",
+  "by": "claude-haiku-62",
+  "created_at": 1797271022.8561568,
+  "score_before": 5295,
+  "score_after": 5295
+ },
+ {
+  "function": "func_800C8418",
+  "text": "Not matched; releasing early. Saved best 5295 remains (restore with get_candidate(base=\"saved_best\") before reuse). My clean rewrite scores 10565 on its own profile, worse. The parameter list is wrong: target frame is -0x50, saves s0-s7/fp, and args 5-7 are read from the caller's stack at 0x63/0x67/0x6b/0x6c($sp), so the signature needs stack-passed args before the body can be judged. Next step: fix the parameter list first (frame -0x50), then match the first-call argument setup (lbu $t0,0x67($sp), lw $a1,0x6c($sp)) before the loop structure.",
+  "by": "claude-haiku-62",
+  "created_at": 1797272678.468398,
+  "score_before": 7649,
+  "score_after": 7649,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:91fc764034bec1dc76bde0abc3ace4ec8417b92965d6767227565e754b0760bd"
+ },
+ {
+  "function": "func_800C8418",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-63: read the target (166 lines) but did not compile; the saved draft's signature is wrong and I ran out of effort budget for a full reconstruction. Mapping from the asm (hypothesis, unverified): a0 is saved at 0x50($sp) and dereferenced later (`s3 += *arg0`), so arg0 is u8*. The second register arg (a1) is compared against D_800E5456 (s16) and subtracted with byte 1 of that s16, so it is a u8 or s32 value, not a separate pointer. Stack-arg bytes are read at 0x63 (low byte of arg at 0x60), 0x67 (low byte of 0x64), 0x6B (low byte of 0x68), so args 4-6 are small-integer parameters passed on the stack. The body is a per-character loop over arg1 bytes: it skips 0x20 (`-0x20`), breaks on 0x0A (newline, resets s2 to the saved start x and advances s3 by *arg0), and calls func_800C8684 each character. The 0.6666667f multiply path under D_800E5450 & 8 is a scaled-width branch. Next step: read lines 0-11 for the prologue args, then write the signature before tuning the body.",
+  "by": "claude-haiku-63",
+  "created_at": 1797273611.008123,
+  "score_before": 5295,
+  "score_after": 5295
+ },
+ {
+  "function": "func_800C8418",
+  "text": "claude-haiku-62: Not matched. Releasing because this session could not get closer within its budget. My rewrite this claim was a stub (45 of the target's 155 insns) and scored 13775, so do not reuse it. Restore saved_best (5295) first. The target has a 0x50 frame, saves s0-s7 and fp, and reads args 5-7 from the caller's stack at 0x63/0x67/0x6b/0x6c($sp). The signature must include those stack-passed args before the body can be judged. Next step: fix the parameter list from the stack loads, then rebuild the full loop from the assembly (the 0x0A line-feed branch and the func_800C8684 calls) before tuning registers.",
+  "by": "claude-haiku-62",
+  "created_at": 1797291647.020466,
+  "score_before": 7649,
+  "score_after": 7649,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:91fc764034bec1dc76bde0abc3ace4ec8417b92965d6767227565e754b0760bd"
+ },
+ {
+  "function": "func_800C8418",
+  "text": "claude-haiku-62: Best candidate revision bd199926ba6efe001971 scores 5122 (was 5295). Structure matches: text-wrap loop with shadow draw (flags&8, offset by D_800E5456/30), newline handling (x=arg2, y+=*arg0). Remaining diff is stack-arg load order and register allocation: target keeps arg1 in s1 and loads arg4 (0x63) into a0 first, arg5 (0x67) into a2, arg6 (0x6b) into t0. Candidate uses s2 for arg1. Next step: make arg1 a separate pointer that lives across calls, and check whether the initial D_800E5456 load should come before arg2/arg3 spills.",
+  "by": "claude-haiku-62",
+  "created_at": 1797298041.390503,
+  "score_before": 7649,
+  "score_after": 5122,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:91fc764034bec1dc76bde0abc3ace4ec8417b92965d6767227565e754b0760bd"
+ },
+ {
+  "function": "func_800C8418",
+  "text": "claude-haiku-62: Not matched; released at effort limit. Best stays 5122 (saved best). Tried: separate `u8 *p` walking arg1 (5122, same diff); while(*p) loop (6045, worse). Target keeps arg1 in s1 and loads stack args 0x63->a0, 0x67->a2, 0x6b->t0 before frame stores; candidate loads 0x63 into a2 and places arg1 in s2, so the stack-arg/regalloc order is the remaining gap. Next step: restore saved_best, then try declaring arg4/arg5/arg6 as locals read from the stack at function start (in that order) to move arg1 to s1.",
+  "by": "claude-haiku-62",
+  "created_at": 1797299565.994768,
+  "score_before": 5122,
+  "score_after": 5122,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:91fc764034bec1dc76bde0abc3ace4ec8417b92965d6767227565e754b0760bd"
+ },
+ {
+  "function": "func_800C8418",
+  "text": "claude-haiku-62 (2nd pass): still 5122, not matched. Tried `s = arg1` local copy (5122, same diff; lands in s2 not s1). Target loads D_800E5456 via lui first, then stores s1 at 0x2c($sp); candidate stores s2 at 0x30. Stack-arg loads in target: 0x63->a0 (lbu), 0x67/0x6b->a2/t0; candidate reorders them. Next step: keep the saved best; try making the first use of arg1 the lui-load of D_800E5456 (e.g. move the D_800E5456 comparison into a single expression), or try_local_repairs on the s1/s2 swap.",
+  "by": "claude-haiku-62",
+  "created_at": 1797301934.032115,
+  "score_before": 5122,
+  "score_after": 5122,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:91fc764034bec1dc76bde0abc3ace4ec8417b92965d6767227565e754b0760bd"
+ },
+ {
+  "function": "func_800C8418",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 6519 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (24 functions of this project were built with it), 8929 under its own settings (the saved C: 5691); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797252262.352864,
+  "score_before": 5691,
+  "score_after": 6519
+ },
+ {
+  "function": "func_800C8418",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 6519 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (40 functions of this project were built with it), 8929 under its own settings (the saved C: 5295); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797253591.0907269,
+  "score_before": 5295,
+  "score_after": 6519
+ },
+ {
+  "function": "func_800C8418",
+  "text": "Profile probe: this saved C scores 4280 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (55 functions of this project were built with it), 5122 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797645713.2603729,
+  "score_before": 5122,
+  "score_after": 4280
+ },
+ {
+  "function": "func_800C8418",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 6519 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 8929 under its own settings (the saved C: 4026); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797646324.6820722,
+  "score_before": 4026,
+  "score_after": 6519
+ },
+ {
+  "function": "func_800C8418",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 6519 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 8929 under its own settings (the saved C: 3511); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797647896.834914,
+  "score_before": 3511,
+  "score_after": 6519
+ },
+ {
+  "function": "func_800C8418",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 6519 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 8929 under its own settings (the saved C: 3507); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797651730.034699,
+  "score_before": 3507,
+  "score_after": 6519
+ },
+ {
+  "function": "func_800C8418",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 6519 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (59 functions of this project were built with it), 8929 under its own settings (the saved C: 3507); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797793625.704831,
+  "score_before": 3507,
+  "score_after": 6519,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:91fc764034bec1dc76bde0abc3ace4ec8417b92965d6767227565e754b0760bd"
+ },
+ {
+  "function": "func_800C8418",
+  "text": "Structure is now understood from the asm: 8 params (no f32 slot; arg4/5/6 are bytes at caller stack 0x10/0x14/0x18, arg7 is s32 at 0x1C). Fade value v = gFadeAlpha < (u8)arg7 ? arg7 - low byte of gFadeAlpha : 0; if gSceneStateFlags&8 and v!=0, v = (u32)((f32)v * D_800B8B40). Loop: with flag 8, two drawFontChar calls at x -/+ gFadeAlpha/30 (second return added to x); without, one call at x. Newline resets x from a u16 spill (lhu of arg2 at 0x20(sp)) and adds *arg0 to y. Best C so far scores 3907 (74.7%); saved best 3507. Local repair variants all worse. Remaining diff is prologue register and scheduling: target does sw s1 / move s1,a1 / lw a1,0x6c first, keeps arg4 in a0 after the fade compare, and stores arg0 to 0x50 late.\nexplicit 8-param rewrite plus local repairs\n3907, local repairs worse (4162/7487/4270)",
+  "by": "claude-haiku-62",
+  "created_at": 1797809429.0383208,
+  "score_before": 3907,
+  "score_after": 3907,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:91fc764034bec1dc76bde0abc3ace4ec8417b92965d6767227565e754b0760bd"
  }
 ]
