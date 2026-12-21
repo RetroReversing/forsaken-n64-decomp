@@ -2393,14 +2393,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:77f74229ea627cd56e02c0998f565513422b00579780d06137c98dabc52faf46"
  },
  {
-  "function": "func_800CC084",
-  "text": "Not matchable as C: the target contains a literal `break 1, 1` instruction (on the path that the draft models as M2C_BREAK(1), reached when the cell-table lookup fails the arg0 range checks, around .L800CC1B0/.L800CC1CC). No C construct in context.h emits break 1,1 (same issue as func_800D16B0). Rest of the control flow is plain C. Verified via get_assembly page 92:132.",
-  "by": "claude-haiku-62",
-  "created_at": 1797189071.55518,
-  "score_before": 16222,
-  "score_after": 16222
- },
- {
   "function": "func_800CAC18",
   "text": "[Released without compiling it once; notes not checked by a compile.] Tried the m2c draft at the neighbours' -O1 profile (try_compiler, sn-n64-272-0004 -G0 -mips3 -O1): score 13318, worse than the -O1 best of 9968 recorded for this function. Mismatch is structural: target frame is 0x40 with s0-s7 and ra saved; the draft's frame is 0x28. The target hoists the address constants (D_800DCBF8, D_800DCCA0, D_800E54C0, D_800DCD00, lui 0x600) into saved registers, and it keeps D_800E545C and D_8004011C live across the calls. Non-reducible flowgraph in the draft, so the gotos may be the wrong shape. Next step: rebuild the control flow from get_assembly (the loop header at the 0x800CACxx entry and the three branches on D_800E5450 bits 1/3/8), then rewrite the body with those address constants as locals before tuning registers.",
   "by": "claude-haiku-63",
@@ -3483,14 +3475,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d6aaa80f348025d7e39b86f4ec6919bd4c211102674b5a946c27829231c393e5"
  },
  {
-  "function": "func_800CC084",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Still blocked by the literal `break 1, 1` on the cell-lookup failure path (block_20). Same blocker as func_800D16B0. The rest of the control flow matches the m2c draft shape, but I did not attempt a full match. Next step: check whether any compiler in the project emits break 1,1 from plain C (for example a division or trap-check idiom) before spending more attempts.",
-  "by": "claude-haiku-63",
-  "created_at": 1797195073.652246,
-  "score_before": 16222,
-  "score_after": 16222
- },
- {
   "function": "func_800C94A0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Stalled at 11773 (saved revision 6551a83013f5907b9ead). try_local_repairs (6 variants: temp hoist, symbol-address local, scalar reuse, entry-param copy, integer lifetimes, signedness) gave no gain; variant 2 (hoisting D_800DC7B0 into a local base) gave 11883, worse. Mismatch is structural: target frame is addiu $sp,-0x70 with sw $s5 at 0x5c and record fields at +4/+8/+9/+A/+B from s0, ours is -0x30 frame and displacements -7/-3/-2/-1. Next step: rewrite the loop with the record pointer as the loop base (var_s0 = record start, not var_s1+0x14) and recompute the 0x24 stride before retuning registers.",
   "by": "claude-haiku-62",
@@ -4364,14 +4348,6 @@
   "score_before": 4715,
   "score_after": 4715,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:77f74229ea627cd56e02c0998f565513422b00579780d06137c98dabc52faf46"
- },
- {
-  "function": "func_800CC084",
-  "text": "claude-haiku-63 (low effort): cannot get closer from here. Both compiles failed with \"invalid operands to binary +\": the m2c draft adds array bases to each other (D_800DC724 + D_800400F0, D_800DC6E8 + offsets), which is not valid C. The cell table needs a struct view (stride 0xC, u16 at +2) before any arithmetic is written. The literal break 1,1 on the cell-lookup failure path (same blocker as func_800D16B0) is also unresolved. Next step: write the table as a struct array and test whether any plain C path emits break 1,1.",
-  "by": "claude-haiku-63",
-  "created_at": 1797198785.846512,
-  "score_before": 16222,
-  "score_after": 16222
  },
  {
   "function": "func_800CAC18",
@@ -8997,15 +8973,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:787171943c7feb5457188774f48f162f53004b60a33fb2d07ec0474c0f45c39f"
  },
  {
-  "function": "func_800CC084",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 11079 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 13343 under its own settings (the saved C: 4477); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797740138.9406312,
-  "score_before": 4477,
-  "score_after": 11079,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:1d101e69017fe31968d1752e01715f619198da3df74ab38c9098386ca5e2ea71"
- },
- {
   "function": "func_800C88B0",
   "text": "Profile probe: this saved C scores 7225 under sn-n64-272-0004 -G0 -mips3 -O2 -mgas -meb -mhard-float -mno-check-zero-division (its target divides with no divide-by-zero check (`break 7`), which asn64 adds unless the driver writes it bare), 8125 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -9881,14 +9848,6 @@
   "score_after": 1915
  },
  {
-  "function": "func_800CC084",
-  "text": "Profile probe: this saved C scores 10094 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (55 functions of this project were built with it), 12024 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797645721.829782,
-  "score_before": 12024,
-  "score_after": 10094
- },
- {
   "function": "func_800CCBDC",
   "text": "Profile probe: this saved C scores 12820 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (55 functions of this project were built with it), 14337 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -9985,14 +9944,6 @@
   "score_after": 41410
  },
  {
-  "function": "func_800CC084",
-  "text": "Profile probe: this saved C scores 9677 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 11352 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797646356.1759832,
-  "score_before": 11352,
-  "score_after": 9677
- },
- {
   "function": "func_800C8F7C",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 13191 under sn-n64-272-0004 -G0 -mips3 -O1 -mgas -meb -mhard-float (another optimisation level of its compiler), 16282 under its own settings (the saved C: 8351); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -10007,14 +9958,6 @@
   "created_at": 1797646583.296167,
   "score_before": 8735,
   "score_after": 7650
- },
- {
-  "function": "func_800CC084",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 11079 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 13343 under its own settings (the saved C: 6127); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797647901.660531,
-  "score_before": 6127,
-  "score_after": 11079
  },
  {
   "function": "func_800C8F7C",
@@ -10055,14 +9998,6 @@
   "created_at": 1797648298.555465,
   "score_before": 33628,
   "score_after": 29306
- },
- {
-  "function": "func_800CC084",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 11079 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 13343 under its own settings (the saved C: 5122); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797651738.693106,
-  "score_before": 5122,
-  "score_after": 11079
  },
  {
   "function": "func_800C8F7C",
@@ -10320,15 +10255,6 @@
   "score_before": 160,
   "score_after": 3863,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:4d1fd25b01f818bba03a1bd37177d76040c3772ad9eb4bca3b502191cbc05ba0:787171943c7feb5457188774f48f162f53004b60a33fb2d07ec0474c0f45c39f"
- },
- {
-  "function": "func_800CC084",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 11079 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (59 functions of this project were built with it), 13343 under its own settings (the saved C: 4477); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797793625.517458,
-  "score_before": 4477,
-  "score_after": 11079,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:1d101e69017fe31968d1752e01715f619198da3df74ab38c9098386ca5e2ea71"
  },
  {
   "function": "func_800D0A34",
@@ -17398,5 +17324,79 @@
   "score_before": 10327,
   "score_after": 10327,
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:000e1cbddd712b26d454fea582501ff2154d13a12f9af98793b1efe4c58a0c82"
+ },
+ {
+  "function": "func_800CC084",
+  "text": "Not matchable as C: the target contains a literal `break 1, 1` instruction (on the path that the draft models as M2C_BREAK(1), reached when the cell-table lookup fails the arg0 range checks, around .L800CC1B0/.L800CC1CC). No C construct in context.h emits break 1,1 (same issue as func_800D16B0). Rest of the control flow is plain C. Verified via get_assembly page 92:132.",
+  "by": "claude-haiku-62",
+  "created_at": 1797189071.55518,
+  "score_before": 16222,
+  "score_after": 16222
+ },
+ {
+  "function": "func_800CC084",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Still blocked by the literal `break 1, 1` on the cell-lookup failure path (block_20). Same blocker as func_800D16B0. The rest of the control flow matches the m2c draft shape, but I did not attempt a full match. Next step: check whether any compiler in the project emits break 1,1 from plain C (for example a division or trap-check idiom) before spending more attempts.",
+  "by": "claude-haiku-63",
+  "created_at": 1797195073.652246,
+  "score_before": 16222,
+  "score_after": 16222
+ },
+ {
+  "function": "func_800CC084",
+  "text": "claude-haiku-63 (low effort): cannot get closer from here. Both compiles failed with \"invalid operands to binary +\": the m2c draft adds array bases to each other (D_800DC724 + D_800400F0, D_800DC6E8 + offsets), which is not valid C. The cell table needs a struct view (stride 0xC, u16 at +2) before any arithmetic is written. The literal break 1,1 on the cell-lookup failure path (same blocker as func_800D16B0) is also unresolved. Next step: write the table as a struct array and test whether any plain C path emits break 1,1.",
+  "by": "claude-haiku-63",
+  "created_at": 1797198785.846512,
+  "score_before": 16222,
+  "score_after": 16222
+ },
+ {
+  "function": "func_800CC084",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 11079 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 13343 under its own settings (the saved C: 4477); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797740138.9406312,
+  "score_before": 4477,
+  "score_after": 11079,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:1d101e69017fe31968d1752e01715f619198da3df74ab38c9098386ca5e2ea71"
+ },
+ {
+  "function": "func_800CC084",
+  "text": "Profile probe: this saved C scores 10094 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (55 functions of this project were built with it), 12024 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797645721.829782,
+  "score_before": 12024,
+  "score_after": 10094
+ },
+ {
+  "function": "func_800CC084",
+  "text": "Profile probe: this saved C scores 9677 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 11352 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797646356.1759832,
+  "score_before": 11352,
+  "score_after": 9677
+ },
+ {
+  "function": "func_800CC084",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 11079 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 13343 under its own settings (the saved C: 6127); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797647901.660531,
+  "score_before": 6127,
+  "score_after": 11079
+ },
+ {
+  "function": "func_800CC084",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 11079 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 13343 under its own settings (the saved C: 5122); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797651738.693106,
+  "score_before": 5122,
+  "score_after": 11079
+ },
+ {
+  "function": "func_800CC084",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 11079 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (59 functions of this project were built with it), 13343 under its own settings (the saved C: 4477); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797793625.517458,
+  "score_before": 4477,
+  "score_after": 11079,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:1d101e69017fe31968d1752e01715f619198da3df74ab38c9098386ca5e2ea71"
  }
 ]
