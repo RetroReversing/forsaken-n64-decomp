@@ -1565,15 +1565,6 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:e18ab126b6ab9ca93ea056158bed72689c278fd625036b8bfa7d0ac431420656"
  },
  {
-  "function": "func_80006250",
-  "text": "Best 295 (91.5%), kept. Thread loop: `s3=1` is the `while (run)` flag, `s1=3` is the message compare, frame 0x30. Working source: `run=1; D_800233B0=0; while(run){ do { do { osRecvMesg(&D_80046580,&sp10,1); } while (sp10 != 3); } while (run==0); D_800233B0 += 1; func_800070D0(&D_80046580,&sp10); D_800233B0=0; }`. Remaining diff is register allocation: target has `lui s2` for D_80046580 with constant 3 in s1 and spills `sw s2,0x20` / `sw s1,0x1c`; ours swaps them. Tried, all worse: `want=3` local (710), `base` pointer local (1040, the base was re-materialised as move), try_local_repairs families (explicit_loop_backedge, declaration_order, signedness, call_arity, allocation_lever: equal or worse). Next step: keep the 295 source and try a `u32`/`s16` type for sp10 only, or put the `lui` of D_80046580 in a separate statement before `run`.",
-  "by": "claude-haiku-62",
-  "created_at": 1797179392.378924,
-  "score_before": 2067,
-  "score_after": 295,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:2e2f869dfcf4fddd79c442fe8a7297c07ad87c39897aaeb7d1538ad5ca90db11"
- },
- {
   "function": "func_80002E80",
   "text": "memset-like (dst, c, n) returning dst. Best 1205 (saved, the ret=dst / val=c&0xFF / head-while(cnt) with break form). Target keeps the return pointer in $t0 and reuses $a0 for the word value; byte stores use raw $a1. Mine returns from $a0 and puts the masked value in $v1, so register assignment is off. The compiler emits branch-likely (bnel/beql) where the target has plain branches. Tried: ret copy, masked value in a new variable (1205), `while (cnt && p&3)` head (1225), words computed before head (1705, worse), break-after-increment (1205). Next step: try writing the head loop as a do/while under `if (cnt)`, or reassigning the parameter c to c&0xFF after the return pointer is copied.",
   "by": "claude-haiku-63",
@@ -3198,15 +3189,6 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:626fda72026e979191a03a04d728dbe7ee7c04138823bfebd06d67c559a420ca"
  },
  {
-  "function": "func_80006250",
-  "text": "Stuck at 295 (91.5%). Two compiles this claim, both no better: the locals declaration-order swap gave an identical diff. Remaining diff is register/stack allocation (s2 vs s1 for &D_80046580 and the constant 3; stack slots 0x1c/0x20). Re-compiling the same shape cannot close it; the next agent needs a different structure (for example, a single pointer temp shared across both calls) and should not repeat the declaration-order swap. Next step: try a pointer temp `s32 *q = &D_80046580;` used in both osRecvMesg and func_800070D0.",
-  "by": "claude-haiku-63",
-  "created_at": 1797191029.873291,
-  "score_before": 295,
-  "score_after": 295,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:2e2f869dfcf4fddd79c442fe8a7297c07ad87c39897aaeb7d1538ad5ca90db11"
- },
- {
   "function": "func_8000B0B0",
   "text": "Best stays 1325 (72.9%, saved). Target keeps i in $a1 and count in $a0; candidates swap these. Trap tail (`break 1,1`) still not reproduced: __builtin_trap fails to link, `1/zero` shape differs. Stopping: budget spent. Start from saved best 1325.\nlocal repairs (temp hoist, goto backedge, u32 id) and three rewrites: separate n=D_80023830 local (1520), i=D_80023830 index in append path (1720), direct D_80023830 use (1325 best)\nNo variant beat 1325; every rewrite changed register assignment or added moves; trap tail and count register not reproduced",
   "by": "claude-haiku-62",
@@ -4751,15 +4733,6 @@
   "created_at": 1797196295.480567,
   "score_before": 120,
   "score_after": 120
- },
- {
-  "function": "func_80006250",
-  "text": "Not matched; saved best 295 stays. This claim: pointer-temp variant `u16 *cnt = &D_800233B0` with `*cnt` accesses scored 1355 (the address is re-materialized as a separate addiu instead of %lo offsets). The target keeps a `lui` of D_800233B0 in s0 across the function and uses `sh/lhu %lo(D_800233B0)(s0)`, so the global should stay a direct symbol access, not a pointer. Remaining 295-diff is register choice only (s2 vs s1 for the D_80046580 hi and the constant 3, and the s0 save slot). Next step: keep the direct-symbol form and try declaring the 3 as a local initialised before the first loop (`s32 want = 3;`) so the constant gets the s1 slot.",
-  "by": "claude-haiku-62",
-  "created_at": 1797196333.695409,
-  "score_before": 295,
-  "score_after": 295,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:2e2f869dfcf4fddd79c442fe8a7297c07ad87c39897aaeb7d1538ad5ca90db11"
  },
  {
   "function": "upkReadEntry",
@@ -8076,24 +8049,6 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:720dc226864c7b151f896452b68d594c942b7f6837b7b3735f580b6cc5730fb5"
  },
  {
-  "function": "func_80006250",
-  "text": "Best stays 245 (the if(run)/break version, revision da57b7a5805fb8946c7d). This claim: (1) dropping the `if (run) ... else break` wrapper (run is never reset, so target has no break path, and target ends in j back to the top with no outer branch) gives 295 with the right control flow, leaving only register/stack allocation: target s0=hi(D_800233B0) base, s1=constant 3, s2=hi(D_80046580), s3=run, sw s2 at 0x20 and s1 at 0x1c. Ours swaps s1/s2. (2) `s32 *mq = &D_80046580` pointer temp -> 650 (worse; re-materializes the address). Next step: from the 295 form, find a declaration or expression order that allocates the 3 compare constant into s1 before the hi(D_80046580) lui (e.g., compare with a local `s32 done = 3;` set before the loop), without adding a pointer temp.",
-  "by": "claude-haiku-62",
-  "created_at": 1797227776.377272,
-  "score_before": 295,
-  "score_after": 245,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:2e2f869dfcf4fddd79c442fe8a7297c07ad87c39897aaeb7d1538ad5ca90db11"
- },
- {
-  "function": "func_80006250",
-  "text": "Not matched; saved best 245 (da57b7a5805fb8946c7d) left as-is. claude-haiku-63 tried four shapes, all worse: (1) no if(run)/break wrapper, `while(1){do{do{osRecvMesg}while(sp10!=3)}while(run==0);...}` = 295 (candidate rematerializes &D_80046580 per call; target keeps it in s2 and reuses it, lui goes to s1); (2) inner condition merged to `do{osRecvMesg}while(sp10!=3||run==0)` = 1523; (3) run as `volatile s32` in the saved-best shape = 941 (wrong prologue/stack size, frame is 0x28 not 0x30). Observation: target keeps run in s3 as a live register loaded with 1 and tests beqz $s3 each outer pass; a plain local constant 1 gets folded. Next step: find a source where the &D_80046580 base is computed once into a register (s2) and the 0x30 frame with 4 saved regs is produced, e.g. a local pointer/array base used by both calls, then fix the register order.",
-  "by": "claude-haiku-63",
-  "created_at": 1797227900.617645,
-  "score_before": 245,
-  "score_after": 245,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:2e2f869dfcf4fddd79c442fe8a7297c07ad87c39897aaeb7d1538ad5ca90db11"
- },
- {
   "function": "applySaveSlotFlags",
   "text": "Not matched; saved best 785 kept (revision b5ac902f047675a2cee5, reproduced this claim). claude-haiku-63: dropping the pointer temp (`D_800E53A0[D_800E5454 + 10]`) scored 1320, since the compiler folds +10 into %lo(D_800E53C8) and loses the lui/addiu base of the array; keep `s32 *p = D_800E53A0; p[idx + 10]`. The `s0` base (target hoists lui %hi(D_800E5450) before the first lhu and reuses it after jal) is still unresolved; this source already reached 6 times, so it's a dead end on flag-write shape. Next step: try a `u16 *flags = &D_800E5450` local for flag reads and writes, keep the array access unchanged.",
   "by": "claude-haiku-63",
@@ -8110,15 +8065,6 @@
   "score_before": 20145,
   "score_after": 20145,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:bda18afee4509567d6887acb5b337b54b3d5006d55e68760f92db3de33bbd5bf"
- },
- {
-  "function": "func_80006250",
-  "text": "Not matched. Best stays saved 245 (da57b7a5805fb8946c7d). claude-haiku-62 tried: (a) no if(run)/break wrapper with `s32 run = 1` (revision 16ccfbc97ecec3efa468) = 295; the optimizer constant-folds run, so there is no beqz and the target's `addiu $s3,$zero,1` + `beqz $s3` back to the osRecvMesg call is missing. (b) `volatile s32 run = 1` (revision f133574e3ee3aab02be0) = 741: adds a stack frame of 0x28 and extra spills, so volatile is wrong. The target has a 0x30 frame with s0-s3 saved and the value 1 kept in s3 without a reload. Next step: find a non-volatile source form where run stays a live register value (e.g., set by an opaque call or a flag from another TU), keep the wrapper-free loop, then fix regalloc last.",
-  "by": "claude-haiku-62",
-  "created_at": 1797228739.684031,
-  "score_before": 245,
-  "score_after": 245,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:2e2f869dfcf4fddd79c442fe8a7297c07ad87c39897aaeb7d1538ad5ca90db11"
  },
  {
   "function": "func_8000CAE0",
@@ -10929,15 +10875,6 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:b607448e7eb592a37b2af9d18b1e4c0c60cf4f4ccb99c4c0c8eac9d2eecbde58"
  },
  {
-  "function": "func_80006250",
-  "text": "Best is 245 (saved C: `while(1){ if(run){...} else break; }`). Remaining diff: candidate tests `run` once before the recv call (extra beqz s3 at loop top) and assigns s1/s2 to the constant 3 and base &D_80046580 in the opposite roles to the target. Tried: `while (run) { do { do {recv} while (sp10!=3); } while (run==0); ... }` (295). Next step: keep the 245 form and hoist &D_80046580 into a local before the loop to flip the register roles.",
-  "by": "claude-haiku-62",
-  "created_at": 1797286581.320382,
-  "score_before": 245,
-  "score_after": 245,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:2e2f869dfcf4fddd79c442fe8a7297c07ad87c39897aaeb7d1538ad5ca90db11"
- },
- {
   "function": "matrixPoolAlloc",
   "text": "Saved best 90 (s16 idx, debug_break in the if, temp in a block). Target shape: the if-body does `lui $v0,%hi(D_800E4CF0)` before a join label and the `lh` sits after the label, so the bank address-high is hoisted into the taken-branch path. Tried this session: plain `temp = D_80176338 + D_800E4CF0*0xA00` after the if (220, s16 bank loaded into v1, a0/a1 regalloc swapped). Earlier notes: separate bank local (220), u16 idx (710), -O1 draft (670). Next step: write the lui of D_800E4CF0 inside the if body (e.g. a temp pointer to D_800E4CF0 taken before the break), so the lh is the join's first load.",
   "by": "claude-haiku-62",
@@ -11190,15 +11127,6 @@
   "score_before": 25,
   "score_after": 25,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9a3a6052621ffe44906bffc04ed3013de94a580de648a82a1078cedb491482e5"
- },
- {
-  "function": "func_80006250",
-  "text": "claude-haiku-62: compiled the saved 245 C (da57b7a5805fb8946c7d), no improvement, measured again at 245 (93.0%). The first real mismatch: target has no beqz $s3 in the loop; the run flag is folded out in ours (ours has an extra beqz $s3 0x74 before the recv call), and the target loads the 3-constant into $s1 and the base into $s2 (we have them swapped). Plain s32 run=1 and volatile run both fail (folded / frame change). Next step: remove the run==0 test from the inner do-while so the outer if(run) is the only flag read, and try the sp10 != 3 compare as `!= 3` with the constant placed in the other register.\n\nclaude-haiku-62: removing the run==0 test from the inner do-while gives 305 (worse than saved 245). Its only remaining diff is an extra beqz $s3 at the loop top before the recv call, and the target has beqz $s3 placed after the recv test. Saved 245 stays the best. Next step: keep the 245 C and hoist &D_80046580 into a local so the compiler assigns the base to $s2 and the constant 3 to $s1 as the target does.",
-  "by": "claude-haiku-62",
-  "created_at": 1797287663.809811,
-  "score_before": 245,
-  "score_after": 245,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:2e2f869dfcf4fddd79c442fe8a7297c07ad87c39897aaeb7d1538ad5ca90db11"
  },
  {
   "function": "func_8000BF40",
@@ -14283,15 +14211,6 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:30d40c6516e5dbede99a7fb084f93ef9c9fea4db38226da8494c0598333bbb23"
  },
  {
-  "function": "func_80006250",
-  "text": "Structure is a `while(1)` outer loop around a do-while on osRecvMesg(&D_80046580,&msg,1) until msg==3, then D_800233B0 += 1; func_800070D0(&D_80046580,&msg); D_800233B0 = 0. Best compiled form scores 405 (`run` variable with `while (run)` outer and `D_800233B0` as u16), still worse than the saved 165. Target has `beqz s3` (run) checked after the inner loop, with the back edge a plain `j` to the outer top; forms using `while (sp10 != 3 && run)` (835) and `continue` (835) were worse. Register order is off too (target s2 = &D_80046580 base, s1 = 3). Next step: write the outer loop as `while (1)` with `run` only tested in the inner do-while condition (e.g. `while (run == 0 || sp10 != 3)`), and keep the store to D_800233B0 as lhu/addiu/sh.",
-  "by": "claude-haiku-63",
-  "created_at": 1797778360.530139,
-  "score_before": 165,
-  "score_after": 165,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:2e2f869dfcf4fddd79c442fe8a7297c07ad87c39897aaeb7d1538ad5ca90db11"
- },
- {
   "function": "func_800063D0",
   "text": "Saved best 200 (own profile) stays. Key findings: (1) osViSwapBuffer takes ONE arg (framebuffer = arg0[4]); the caller's (void*,u8) prototype is wrong. (2) D_800401F0 must go through a pointer variable (`head = D_800401F0; v1 = *(u8**)(head+0x10)`), otherwise the compiler folds +0x10 into a %lo(D_80040200) symbol and the lui/addiu pair is lost. (3) Target returns through a single exit with v0 preset to 0 in the bnez delay slot and set to 1 on the send/normal path: `ret = 0; ... ret = 1; return ret;` gives 310 (92.7%) but its ret lands in $a2 (move $a2,$zero x2) instead of $v0. Also the swap path returns 1 directly (j to the common exit with addiu v0,1). Next step: keep the ret=0 at the top, make the swap path `ret = 1; osViSwapBuffer(...); return ret;` or try_local_repairs on the 310 candidate to move ret into $v0 (scratch_role_reuse / parameter_carriers families).",
   "by": "claude-haiku-62",
@@ -14527,15 +14446,6 @@
   "score_before": 120,
   "score_after": 120,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4cbbfaa1e3e75e41f9c2624e3bc3959994aa29fc9672b0bb92fc89eb43e1f718"
- },
- {
-  "function": "func_80006250",
-  "text": "Control flow now matches (score 295, candidate revision 26e334c2a268a39edab8): `D_800233B0=0; while(1){ do { do { osRecvMesg(&D_80046580,&sp10,1); } while (sp10 != 3); } while (!run); D_800233B0 += 1; func_800070D0(&D_80046580,&sp10); D_800233B0 = 0; }` with run=1 local. Remaining diff is only register/stack assignment: target keeps hi(D_80046580) in $s2 and the constant 3 in $s1 (ours is swapped), and the sw order of $s1/$s2 to 0x1C/0x20 is reversed. Tried: swapping declaration order of run/sp10 (no change), while(run) outer (405), `sp10 != 3 || !run` (1523). Next step: make the 3 and the &D_80046580 hold their registers in the opposite order, e.g. compare against a named const local initialised before the address, or test try_local_repairs(compare=true) on revision 26e334c2a268a39edab8.",
-  "by": "claude-haiku-63",
-  "created_at": 1797781404.294971,
-  "score_before": 165,
-  "score_after": 165,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:2e2f869dfcf4fddd79c442fe8a7297c07ad87c39897aaeb7d1538ad5ca90db11"
  },
  {
   "function": "func_800063D0",
@@ -16691,15 +16601,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:4cbbfaa1e3e75e41f9c2624e3bc3959994aa29fc9672b0bb92fc89eb43e1f718"
  },
  {
-  "function": "func_80006250",
-  "text": "Best current source (rev 45559de42d8b36d401b4, score 295): run=1; D_800233B0=0; while(1){ do { do { osRecvMesg(&D_80046580,&sp10,1); } while (sp10!=3); } while (run==0); D_800233B0+=1; func_800070D0(&D_80046580,&sp10); D_800233B0=0; }. Control flow matches. Only the register/stack assignment differs: target has the D_80046580 hi in $s2 (saved at 0x20) and the constant 3 in $s1 (0x1c); ours swaps them. Tried without gain: swapping run/sp10 declaration order, while(run==0) vs !run, a local s32 *mq = &D_80046580 (845, worse: it hoists the hi-lui into $v0). The saved-best 165 uses goto labels and is not a useful base. Next step: make the address-high reg allocate to $s2 before the constant 3 (e.g. use the address first in a statement before run=1, or put D_800233B0 = 0 after the address-taking call).",
-  "by": "claude-haiku-62",
-  "created_at": 1797807683.512215,
-  "score_before": 165,
-  "score_after": 165,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:2e2f869dfcf4fddd79c442fe8a7297c07ad87c39897aaeb7d1538ad5ca90db11"
- },
- {
   "function": "func_80021920",
   "text": "Not matched. The function takes a 64-bit signed value in a0 (hi) and a1 (lo), negates it when hi<0 (64-bit negate: lo=-lo; hi=-hi-(lo!=0); neg=1), clamps the sticky bit when (u32)hi > 0x1FFFFF (if lo&0x7FF then lo|=0x800), converts hi to double (+2^32 constant D_800011C0 if hi<0), multiplies by D_800011C8 twice, converts lo (+D_800011D0 if lo<0), adds, negates if neg, returns (float). Compile results: local s32 hi/lo params 2295 (target copies a0->a2, a1->a3 first, which a separate-param version doesn't produce); s64 param with hi/lo split 2375 (worse). The target loads the double constants as two lwc1 halves (lwc1 %lo and %lo+4), while ours uses ldc1; the saved best 1985 uses (*(f32*)&D) casts. Next step: find the constant type that makes the compiler emit paired lwc1 loads (e.g. declare the constants as two f32 words), and keep the hi/lo-as-locals copy order (\"hi = a0; lo = a1\" with the function signature (s32 a0, s32 a1)) before judging the negation block.",
   "by": "claude-haiku-62",
@@ -17382,5 +17283,104 @@
   "score_before": 20,
   "score_after": 20,
   "handoff_inputs": "52c8f0f39b3e6a27b1cbbb8d3dd71e9c7dc689d742149aa1658bb953ecdcd89f:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:77f74229ea627cd56e02c0998f565513422b00579780d06137c98dabc52faf46"
+ },
+ {
+  "function": "func_80006250",
+  "text": "Best 295 (91.5%), kept. Thread loop: `s3=1` is the `while (run)` flag, `s1=3` is the message compare, frame 0x30. Working source: `run=1; D_800233B0=0; while(run){ do { do { osRecvMesg(&D_80046580,&sp10,1); } while (sp10 != 3); } while (run==0); D_800233B0 += 1; func_800070D0(&D_80046580,&sp10); D_800233B0=0; }`. Remaining diff is register allocation: target has `lui s2` for D_80046580 with constant 3 in s1 and spills `sw s2,0x20` / `sw s1,0x1c`; ours swaps them. Tried, all worse: `want=3` local (710), `base` pointer local (1040, the base was re-materialised as move), try_local_repairs families (explicit_loop_backedge, declaration_order, signedness, call_arity, allocation_lever: equal or worse). Next step: keep the 295 source and try a `u32`/`s16` type for sp10 only, or put the `lui` of D_80046580 in a separate statement before `run`.",
+  "by": "claude-haiku-62",
+  "created_at": 1797179392.378924,
+  "score_before": 2067,
+  "score_after": 295,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:2e2f869dfcf4fddd79c442fe8a7297c07ad87c39897aaeb7d1538ad5ca90db11"
+ },
+ {
+  "function": "func_80006250",
+  "text": "Stuck at 295 (91.5%). Two compiles this claim, both no better: the locals declaration-order swap gave an identical diff. Remaining diff is register/stack allocation (s2 vs s1 for &D_80046580 and the constant 3; stack slots 0x1c/0x20). Re-compiling the same shape cannot close it; the next agent needs a different structure (for example, a single pointer temp shared across both calls) and should not repeat the declaration-order swap. Next step: try a pointer temp `s32 *q = &D_80046580;` used in both osRecvMesg and func_800070D0.",
+  "by": "claude-haiku-63",
+  "created_at": 1797191029.873291,
+  "score_before": 295,
+  "score_after": 295,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:2e2f869dfcf4fddd79c442fe8a7297c07ad87c39897aaeb7d1538ad5ca90db11"
+ },
+ {
+  "function": "func_80006250",
+  "text": "Not matched; saved best 295 stays. This claim: pointer-temp variant `u16 *cnt = &D_800233B0` with `*cnt` accesses scored 1355 (the address is re-materialized as a separate addiu instead of %lo offsets). The target keeps a `lui` of D_800233B0 in s0 across the function and uses `sh/lhu %lo(D_800233B0)(s0)`, so the global should stay a direct symbol access, not a pointer. Remaining 295-diff is register choice only (s2 vs s1 for the D_80046580 hi and the constant 3, and the s0 save slot). Next step: keep the direct-symbol form and try declaring the 3 as a local initialised before the first loop (`s32 want = 3;`) so the constant gets the s1 slot.",
+  "by": "claude-haiku-62",
+  "created_at": 1797196333.695409,
+  "score_before": 295,
+  "score_after": 295,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:2e2f869dfcf4fddd79c442fe8a7297c07ad87c39897aaeb7d1538ad5ca90db11"
+ },
+ {
+  "function": "func_80006250",
+  "text": "Best stays 245 (the if(run)/break version, revision da57b7a5805fb8946c7d). This claim: (1) dropping the `if (run) ... else break` wrapper (run is never reset, so target has no break path, and target ends in j back to the top with no outer branch) gives 295 with the right control flow, leaving only register/stack allocation: target s0=hi(D_800233B0) base, s1=constant 3, s2=hi(D_80046580), s3=run, sw s2 at 0x20 and s1 at 0x1c. Ours swaps s1/s2. (2) `s32 *mq = &D_80046580` pointer temp -> 650 (worse; re-materializes the address). Next step: from the 295 form, find a declaration or expression order that allocates the 3 compare constant into s1 before the hi(D_80046580) lui (e.g., compare with a local `s32 done = 3;` set before the loop), without adding a pointer temp.",
+  "by": "claude-haiku-62",
+  "created_at": 1797227776.377272,
+  "score_before": 295,
+  "score_after": 245,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:2e2f869dfcf4fddd79c442fe8a7297c07ad87c39897aaeb7d1538ad5ca90db11"
+ },
+ {
+  "function": "func_80006250",
+  "text": "Not matched; saved best 245 (da57b7a5805fb8946c7d) left as-is. claude-haiku-63 tried four shapes, all worse: (1) no if(run)/break wrapper, `while(1){do{do{osRecvMesg}while(sp10!=3)}while(run==0);...}` = 295 (candidate rematerializes &D_80046580 per call; target keeps it in s2 and reuses it, lui goes to s1); (2) inner condition merged to `do{osRecvMesg}while(sp10!=3||run==0)` = 1523; (3) run as `volatile s32` in the saved-best shape = 941 (wrong prologue/stack size, frame is 0x28 not 0x30). Observation: target keeps run in s3 as a live register loaded with 1 and tests beqz $s3 each outer pass; a plain local constant 1 gets folded. Next step: find a source where the &D_80046580 base is computed once into a register (s2) and the 0x30 frame with 4 saved regs is produced, e.g. a local pointer/array base used by both calls, then fix the register order.",
+  "by": "claude-haiku-63",
+  "created_at": 1797227900.617645,
+  "score_before": 245,
+  "score_after": 245,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:2e2f869dfcf4fddd79c442fe8a7297c07ad87c39897aaeb7d1538ad5ca90db11"
+ },
+ {
+  "function": "func_80006250",
+  "text": "Not matched. Best stays saved 245 (da57b7a5805fb8946c7d). claude-haiku-62 tried: (a) no if(run)/break wrapper with `s32 run = 1` (revision 16ccfbc97ecec3efa468) = 295; the optimizer constant-folds run, so there is no beqz and the target's `addiu $s3,$zero,1` + `beqz $s3` back to the osRecvMesg call is missing. (b) `volatile s32 run = 1` (revision f133574e3ee3aab02be0) = 741: adds a stack frame of 0x28 and extra spills, so volatile is wrong. The target has a 0x30 frame with s0-s3 saved and the value 1 kept in s3 without a reload. Next step: find a non-volatile source form where run stays a live register value (e.g., set by an opaque call or a flag from another TU), keep the wrapper-free loop, then fix regalloc last.",
+  "by": "claude-haiku-62",
+  "created_at": 1797228739.684031,
+  "score_before": 245,
+  "score_after": 245,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:2e2f869dfcf4fddd79c442fe8a7297c07ad87c39897aaeb7d1538ad5ca90db11"
+ },
+ {
+  "function": "func_80006250",
+  "text": "Best is 245 (saved C: `while(1){ if(run){...} else break; }`). Remaining diff: candidate tests `run` once before the recv call (extra beqz s3 at loop top) and assigns s1/s2 to the constant 3 and base &D_80046580 in the opposite roles to the target. Tried: `while (run) { do { do {recv} while (sp10!=3); } while (run==0); ... }` (295). Next step: keep the 245 form and hoist &D_80046580 into a local before the loop to flip the register roles.",
+  "by": "claude-haiku-62",
+  "created_at": 1797286581.320382,
+  "score_before": 245,
+  "score_after": 245,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:2e2f869dfcf4fddd79c442fe8a7297c07ad87c39897aaeb7d1538ad5ca90db11"
+ },
+ {
+  "function": "func_80006250",
+  "text": "claude-haiku-62: compiled the saved 245 C (da57b7a5805fb8946c7d), no improvement, measured again at 245 (93.0%). The first real mismatch: target has no beqz $s3 in the loop; the run flag is folded out in ours (ours has an extra beqz $s3 0x74 before the recv call), and the target loads the 3-constant into $s1 and the base into $s2 (we have them swapped). Plain s32 run=1 and volatile run both fail (folded / frame change). Next step: remove the run==0 test from the inner do-while so the outer if(run) is the only flag read, and try the sp10 != 3 compare as `!= 3` with the constant placed in the other register.\n\nclaude-haiku-62: removing the run==0 test from the inner do-while gives 305 (worse than saved 245). Its only remaining diff is an extra beqz $s3 at the loop top before the recv call, and the target has beqz $s3 placed after the recv test. Saved 245 stays the best. Next step: keep the 245 C and hoist &D_80046580 into a local so the compiler assigns the base to $s2 and the constant 3 to $s1 as the target does.",
+  "by": "claude-haiku-62",
+  "created_at": 1797287663.809811,
+  "score_before": 245,
+  "score_after": 245,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:2e2f869dfcf4fddd79c442fe8a7297c07ad87c39897aaeb7d1538ad5ca90db11"
+ },
+ {
+  "function": "func_80006250",
+  "text": "Structure is a `while(1)` outer loop around a do-while on osRecvMesg(&D_80046580,&msg,1) until msg==3, then D_800233B0 += 1; func_800070D0(&D_80046580,&msg); D_800233B0 = 0. Best compiled form scores 405 (`run` variable with `while (run)` outer and `D_800233B0` as u16), still worse than the saved 165. Target has `beqz s3` (run) checked after the inner loop, with the back edge a plain `j` to the outer top; forms using `while (sp10 != 3 && run)` (835) and `continue` (835) were worse. Register order is off too (target s2 = &D_80046580 base, s1 = 3). Next step: write the outer loop as `while (1)` with `run` only tested in the inner do-while condition (e.g. `while (run == 0 || sp10 != 3)`), and keep the store to D_800233B0 as lhu/addiu/sh.",
+  "by": "claude-haiku-63",
+  "created_at": 1797778360.530139,
+  "score_before": 165,
+  "score_after": 165,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:2e2f869dfcf4fddd79c442fe8a7297c07ad87c39897aaeb7d1538ad5ca90db11"
+ },
+ {
+  "function": "func_80006250",
+  "text": "Control flow now matches (score 295, candidate revision 26e334c2a268a39edab8): `D_800233B0=0; while(1){ do { do { osRecvMesg(&D_80046580,&sp10,1); } while (sp10 != 3); } while (!run); D_800233B0 += 1; func_800070D0(&D_80046580,&sp10); D_800233B0 = 0; }` with run=1 local. Remaining diff is only register/stack assignment: target keeps hi(D_80046580) in $s2 and the constant 3 in $s1 (ours is swapped), and the sw order of $s1/$s2 to 0x1C/0x20 is reversed. Tried: swapping declaration order of run/sp10 (no change), while(run) outer (405), `sp10 != 3 || !run` (1523). Next step: make the 3 and the &D_80046580 hold their registers in the opposite order, e.g. compare against a named const local initialised before the address, or test try_local_repairs(compare=true) on revision 26e334c2a268a39edab8.",
+  "by": "claude-haiku-63",
+  "created_at": 1797781404.294971,
+  "score_before": 165,
+  "score_after": 165,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:2e2f869dfcf4fddd79c442fe8a7297c07ad87c39897aaeb7d1538ad5ca90db11"
+ },
+ {
+  "function": "func_80006250",
+  "text": "Best current source (rev 45559de42d8b36d401b4, score 295): run=1; D_800233B0=0; while(1){ do { do { osRecvMesg(&D_80046580,&sp10,1); } while (sp10!=3); } while (run==0); D_800233B0+=1; func_800070D0(&D_80046580,&sp10); D_800233B0=0; }. Control flow matches. Only the register/stack assignment differs: target has the D_80046580 hi in $s2 (saved at 0x20) and the constant 3 in $s1 (0x1c); ours swaps them. Tried without gain: swapping run/sp10 declaration order, while(run==0) vs !run, a local s32 *mq = &D_80046580 (845, worse: it hoists the hi-lui into $v0). The saved-best 165 uses goto labels and is not a useful base. Next step: make the address-high reg allocate to $s2 before the constant 3 (e.g. use the address first in a statement before run=1, or put D_800233B0 = 0 after the address-taking call).",
+  "by": "claude-haiku-62",
+  "created_at": 1797807683.512215,
+  "score_before": 165,
+  "score_after": 165,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:2e2f869dfcf4fddd79c442fe8a7297c07ad87c39897aaeb7d1538ad5ca90db11"
  }
 ]
