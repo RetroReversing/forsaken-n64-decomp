@@ -2135,15 +2135,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:57d66e6fe6ac09f30ef375293801b4cec2494dfc2b294145b52f67ad5bbf582c"
  },
  {
-  "function": "func_800C4C78",
-  "text": "Not matched; best saved is 1240 (the m2c draft, control flow wrong). Target treats D_800E5380 as a sentinel struct: the list head pointer lives at D_800E5380+4 (address taken as &D_800E5380, then lw 4(v0)), and the head-update store goes to D_800E5380+4 too. Walking: node = *(&D_800E5380+4); found \u2192 if node->prev (offset 4) then *prev = node->next (offset 0); if next then next->prev = node->prev; node->prev = NULL; node->next = head; if head then head->prev = node; head = node; then call func_800C4D18(next-or-node, &D_800E5380) and func_800C4FC0(), return 0; else return -1. A NodeList struct with pad0 + first (my attempt, 1755) mismatches on the register/branch order: the target's lui $a1 then addiu $v0 is computed once and reused. Next step: write the sentinel as a pointer-to-struct local (Node **head = (Node **)((u8*)&D_800E5380 + 4)) and check the branch orientation of the nested ifs; the 1240 draft's arg0 guard shape is right.",
-  "by": "claude-haiku-63",
-  "created_at": 1797183369.832884,
-  "score_before": 1240,
-  "score_after": 1240,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:12e0d4b77f848b329a5745dc76b075ad6cff67b19440e6ac072b47a0c3ff8404"
- },
- {
   "function": "menuPollCursorInput",
   "text": "Best -O2 (1380, 68.6%) is the plain version with `char *p = D_800E53A0 + D_800E5454*4; temp = *(s32*)(p+0x28);` (the flat index form folds +0x28 into the lui, so use the pointer). Target layout: the tail is `sh v0,lo(D_80022098)(s0)` in the delay slot of `jal func_80007798`; both branches take `lui s0,%hi(D_80022098)` and `lh a0,lo(s0)`; the 0x200 branch jumps (j) to the tail with 0x3E in its delay slot. Frame saves s0 at 0x10 and ra at 0x14. A `s16 *q = &D_80022098` version scored 1645 (worse: the lui for D_800E53A0 is dropped). Next step: keep the pointer form, make the address of D_80022098 live across both calls (s0), and check the goto/shared-tail shape; the -O1 flat version gives 2205.",
   "by": "claude-haiku-63",
@@ -3480,15 +3471,6 @@
   "created_at": 1797192227.530563,
   "score_before": 60,
   "score_after": 60
- },
- {
-  "function": "func_800C4C78",
-  "text": "Best 425 (saved), source = do-while over ListNode{next@0, prev@4 (ListNode**), f8, id@0xC} with head = (ListNode**)D_800E5380; head[1] scan start; removal `p=n->prev; if(p) *p=n->next; nx=n->next; if(nx) nx->prev=n->prev; n->prev=NULL; n->next=head[0]; if(head[0]) head[0]->prev=(ListNode**)n; head[0]=n; func_800C4D18(nx,head); func_800C4FC0(); return 0;`, with the shared-return tail (`goto decomp_shared_return` for both early -1s, `decomp_shared_return: return -1;`). Remaining diff is register/order only: target does `lui $a1,hi(D_800E5380)` first then `addiu $v0,$a1,lo` and reloads head[0] from the symbol `lw $v0,%lo(D_800E5380)($a1)` in the insert branch and stores `sw $v1,%lo(...)($a1)` at the end; ours uses a1 for the list pointer and `(a2 = head[0])` temp, and the `beqz` before the loop goes to 0x94 instead of 0x90. Tried: using D_800E5380[0] directly in the insert (1445, worse, produces beql and extra loads); prev=head (695); prev=(ListNode**)n (695, identical). Next step: from revision 5583df70fe0edd66ac72 + the shared_return_tail variant (425), change only the head-address expression so the hi-part is computed first into $a1 (e.g. `ListNode **head = D_800E5380` with the scan start read as `D_800E5380[1]` directly, not via a cast local).",
-  "by": "claude-haiku-62",
-  "created_at": 1797192242.321031,
-  "score_before": 1240,
-  "score_after": 425,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:12e0d4b77f848b329a5745dc76b075ad6cff67b19440e6ac072b47a0c3ff8404"
  },
  {
   "function": "func_800CBD78",
@@ -4923,15 +4905,6 @@
   "score_after": 1610
  },
  {
-  "function": "func_800C4C78",
-  "text": "claude-haiku-64: Saved best 425 (-O2) still the best. Tried at -O1 via try_compiler (1575, worse). Tried head[0]/head[1] as direct D_800E5380[0]/[1] globals (1445, worse). Remaining diff: target loads head[0] with `lw v0,%lo(D_800E5380)(a1)` off the lui base, and the stores/branches are reordered (nop in branch delay slot, `beqz v0` before `sw v0,(v1)`). Next step: try the -O2 saved best with `if (head[0] != NULL)` moved after the `n->next = head[0]` store, keeping the global-array access form only for the head[0] load.",
-  "by": "claude-haiku-63",
-  "created_at": 1797197103.778405,
-  "score_before": 425,
-  "score_after": 425,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:12e0d4b77f848b329a5745dc76b075ad6cff67b19440e6ac072b47a0c3ff8404"
- },
- {
   "function": "func_800CB414",
   "text": "Three fresh tries this session, all worse than saved 1795: s16 cur 2680; s32 cur with (s16) compares 2715; s16 with the match-path wrap written as `cur == 8` 2840. The compiler keeps turning every wrap into negu/and (or xori/sltu/negu), while the target uses slti + beql with a1=0. Target shape: addiu a0,arg0,1; move a1,a0; sll/sra; slti 8; beql a0,zero -> move a1,zero. Entry wrap and match wrap both use this form. Next step: find a C form that makes gcc emit slti+beql (e.g. wrap via a separate variable in the entry only), or try -O1 with the same source.",
   "by": "claude-haiku-62",
@@ -5913,15 +5886,6 @@
   "score_before": 275,
   "score_after": 275,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:14a42af4288e176f6f9463e2c0c3652be010aa2d89b287186a7336db9b245727"
- },
- {
-  "function": "func_800C4C78",
-  "text": "claude-haiku-63: Best 315 (revision 0eee7565d924cfb1eb34; `first = head[0]`, store `head[0] = n`). Remaining diff: target loads/stores the list head as `%lo(D_800E5380)($a1)` with $a1 holding the lui base; ours uses `($a1)` plain. Tried and worse: direct D_800E5380[0] for all head accesses (1445); load-only (940); store-only (1085). Untested-at-scale: `head = D_800E5380` without cast (no change, 315). Next step: a different loop shape (test n before id compare) or try_local_repairs on the 315 candidate.",
-  "by": "claude-haiku-63",
-  "created_at": 1797200246.342325,
-  "score_before": 425,
-  "score_after": 315,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:12e0d4b77f848b329a5745dc76b075ad6cff67b19440e6ac072b47a0c3ff8404"
  },
  {
   "function": "sortIndicesByKey",
@@ -10881,15 +10845,6 @@
   "score_after": 260
  },
  {
-  "function": "func_800C4C78",
-  "text": "Best 315 (revision 0eee7565d924cfb1eb34, -O2). Tried: -O1 via try_compiler 925; direct D_800E5380[0] for all head accesses 940 (rev 4e344e1d983daca654f5); D_800E5380[0] load only with head[0] store and reordered p/nx store 1500 (rev af693b91609280d09431); local repairs (do-while wrap, goto loop forms) all 315. Target keeps the lui $a1 base and addiu $v0 for head, then uses %lo(D_800E5380)($a1) for the head[0] store, and reorders the n->prev branch and the nx load. Untested next step: keep head as a local pointer but write the n->prev store as '*p = n->next' after loading nx first (order of the two loads), rather than changing the head access form again.",
-  "by": "claude-haiku-62",
-  "created_at": 1797287346.974065,
-  "score_before": 315,
-  "score_after": 315,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:12e0d4b77f848b329a5745dc76b075ad6cff67b19440e6ac072b47a0c3ff8404"
- },
- {
   "function": "func_800C4FC0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Best 130 (-O1 via try_compiler with the Node-typed rewrite: n/prev/count/bad locals, `prev = NULL` before the do-loop at top, same as the -O2 draft). Tried: moving `prev = NULL` inside the `if (n != NULL)` guard gave 655 (worse; the target keeps `move $a2,$zero` before the first load and the 'beqz v1' then 'sw ra' order). Remaining diff: target puts `sw $ra` after the first `beqz $v1` (scheduled into delay slot), and loads the arg for func_80002E50 as `move $a0,$zero`-style ordering; the second loop's var uses $a2 for prev. Next step: try declaring `s32 bad` as the loop-carried int and `prev` as the 'a0' register by writing `bad = count` before `prev = n` in the first loop, then compare the ordering of the two 'move' rows.",
   "by": "claude-haiku-62",
@@ -11287,15 +11242,6 @@
   "created_at": 1797289371.042836,
   "score_before": 260,
   "score_after": 260
- },
- {
-  "function": "func_800C4C78",
-  "text": "Best stays 315 (rev 31db5e486b56b9cf4c4c). Target loads and stores D_800E5380 via %lo(D_800E5380)($a1) with the base lui in $a1, so the global must stay a direct symbol access. Using D_800E5380[0]/[1] directly (940) lost the paired branch layout. Tried: head-pointer cast (315), direct global indexing (940). Next step: keep the head pointer but hoist the lui so it lives in $a1 across the loop, e.g. declare head as a local that is assigned once before the first branch.",
-  "by": "claude-haiku-62",
-  "created_at": 1797289392.749767,
-  "score_before": 315,
-  "score_after": 315,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:12e0d4b77f848b329a5745dc76b075ad6cff67b19440e6ac072b47a0c3ff8404"
  },
  {
   "function": "func_800C4FC0",
@@ -12053,15 +11999,6 @@
   "score_before": 515,
   "score_after": 515,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:b1d1b1775410a85d5070925a0139d064b7e49ab304c977586d29ecf18688994e"
- },
- {
-  "function": "func_800C4C78",
-  "text": "Stopping: four compiles without improvement, and the last two variants (direct global-array access, and the plain return -1 form) regressed. Best 315 (92.1%) is the head-pointer version with both early exits as goto decomp_shared_return. Remaining diff is register/addressing: target does lui $a1 + addiu $v0 for head, then %lo(D_800E5380)($a1) for the head[0] store; mine uses $v0 for hi and plain ($a1) offsets. Next step: keep the 315 version and test a single-line change: write only the final head[0] store as D_800E5380[0] = n while keeping head for the reads. Do not change the branch shape (no direct global reads in the loop).",
-  "by": "claude-haiku-62",
-  "created_at": 1797294895.262658,
-  "score_before": 315,
-  "score_after": 315,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:12e0d4b77f848b329a5745dc76b075ad6cff67b19440e6ac072b47a0c3ff8404"
  },
  {
   "function": "func_800C4FC0",
@@ -14074,15 +14011,6 @@
   "score_before": 515,
   "score_after": 430,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:b1d1b1775410a85d5070925a0139d064b7e49ab304c977586d29ecf18688994e"
- },
- {
-  "function": "func_800C4C78",
-  "text": "Restart attempt (claude-haiku-62). Saved best stays 315 (rev 31db5e486b56b9cf4c4c). -O1 via try_compiler scores 925, so keep -O2. Tried: store-order swap of p/nx scored 575; head==NULL guard scored worse. Remaining diff: target does lui $a1 + addiu $v0 for head and uses %lo(gMemBlockListHead)($a1) for the head[0] store; mine puts hi in $v0. Next step: hoist the lui so the global base lives in $a1 across the loop (local head pointer initialised before the loop).",
-  "by": "claude-haiku-62",
-  "created_at": 1797778930.575287,
-  "score_before": 315,
-  "score_after": 315,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:12e0d4b77f848b329a5745dc76b075ad6cff67b19440e6ac072b47a0c3ff8404"
  },
  {
   "function": "func_800C4FC0",
@@ -16396,15 +16324,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:b1d1b1775410a85d5070925a0139d064b7e49ab304c977586d29ecf18688994e"
  },
  {
-  "function": "func_800C4C78",
-  "text": "Haiku-62: -O1 draft scores 925, keep -O2. At -O2, swapping `first = head[0]` before `n->prev = NULL` gives 315 (no change). Using gMemBlockList[] directly for head[0] with head kept for head[1] gives 325. Remaining diff: target computes lui $a1 = %hi(gMemBlockList) and addiu $v0 = full address for the head[1] load, then uses %lo($a1) for head[0] load/store; mine swaps the bases. Next step: try a single global-address temp used only for the head[1] load.",
-  "by": "claude-haiku-62",
-  "created_at": 1797808091.482333,
-  "score_before": 315,
-  "score_after": 315,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:12e0d4b77f848b329a5745dc76b075ad6cff67b19440e6ac072b47a0c3ff8404"
- },
- {
   "function": "func_800C4FC0",
   "text": "Haiku-62: under sn-n64-272-0006 -O2 a cleaned typed version (ListNode* walks over gMemBlockList and D_800E5384, two loops with bad/count flags) scores 10 (99.8%). Remaining 2 diffs are regalloc only: target sets prev=NULL as literal $zero (a0), mine copies a zero from count/bad (move $a0,$a1 / $a2) because the zeros get CSE'd. Tried count=bad, reordering prev/n/count inits: all still 10. Under the function's own -O2 0004 profile the score is 130 (prologue scheduling differs). Next step: try_local_repairs on the 0006 candidate to break the zero CSE (e.g. prev initialised from a separate expression, or a volatile-free temp), then suggest with 0006 once exact.",
   "by": "claude-haiku-62",
@@ -17382,5 +17301,86 @@
   "score_before": 240,
   "score_after": 240,
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:0f46df359e5b4c87ec74602b5f061b0486e8d74759bef4e58148ae28dd0d5f45"
+ },
+ {
+  "function": "func_800C4C78",
+  "text": "Not matched; best saved is 1240 (the m2c draft, control flow wrong). Target treats D_800E5380 as a sentinel struct: the list head pointer lives at D_800E5380+4 (address taken as &D_800E5380, then lw 4(v0)), and the head-update store goes to D_800E5380+4 too. Walking: node = *(&D_800E5380+4); found \u2192 if node->prev (offset 4) then *prev = node->next (offset 0); if next then next->prev = node->prev; node->prev = NULL; node->next = head; if head then head->prev = node; head = node; then call func_800C4D18(next-or-node, &D_800E5380) and func_800C4FC0(), return 0; else return -1. A NodeList struct with pad0 + first (my attempt, 1755) mismatches on the register/branch order: the target's lui $a1 then addiu $v0 is computed once and reused. Next step: write the sentinel as a pointer-to-struct local (Node **head = (Node **)((u8*)&D_800E5380 + 4)) and check the branch orientation of the nested ifs; the 1240 draft's arg0 guard shape is right.",
+  "by": "claude-haiku-63",
+  "created_at": 1797183369.832884,
+  "score_before": 1240,
+  "score_after": 1240,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:12e0d4b77f848b329a5745dc76b075ad6cff67b19440e6ac072b47a0c3ff8404"
+ },
+ {
+  "function": "func_800C4C78",
+  "text": "Best 425 (saved), source = do-while over ListNode{next@0, prev@4 (ListNode**), f8, id@0xC} with head = (ListNode**)D_800E5380; head[1] scan start; removal `p=n->prev; if(p) *p=n->next; nx=n->next; if(nx) nx->prev=n->prev; n->prev=NULL; n->next=head[0]; if(head[0]) head[0]->prev=(ListNode**)n; head[0]=n; func_800C4D18(nx,head); func_800C4FC0(); return 0;`, with the shared-return tail (`goto decomp_shared_return` for both early -1s, `decomp_shared_return: return -1;`). Remaining diff is register/order only: target does `lui $a1,hi(D_800E5380)` first then `addiu $v0,$a1,lo` and reloads head[0] from the symbol `lw $v0,%lo(D_800E5380)($a1)` in the insert branch and stores `sw $v1,%lo(...)($a1)` at the end; ours uses a1 for the list pointer and `(a2 = head[0])` temp, and the `beqz` before the loop goes to 0x94 instead of 0x90. Tried: using D_800E5380[0] directly in the insert (1445, worse, produces beql and extra loads); prev=head (695); prev=(ListNode**)n (695, identical). Next step: from revision 5583df70fe0edd66ac72 + the shared_return_tail variant (425), change only the head-address expression so the hi-part is computed first into $a1 (e.g. `ListNode **head = D_800E5380` with the scan start read as `D_800E5380[1]` directly, not via a cast local).",
+  "by": "claude-haiku-62",
+  "created_at": 1797192242.321031,
+  "score_before": 1240,
+  "score_after": 425,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:12e0d4b77f848b329a5745dc76b075ad6cff67b19440e6ac072b47a0c3ff8404"
+ },
+ {
+  "function": "func_800C4C78",
+  "text": "claude-haiku-64: Saved best 425 (-O2) still the best. Tried at -O1 via try_compiler (1575, worse). Tried head[0]/head[1] as direct D_800E5380[0]/[1] globals (1445, worse). Remaining diff: target loads head[0] with `lw v0,%lo(D_800E5380)(a1)` off the lui base, and the stores/branches are reordered (nop in branch delay slot, `beqz v0` before `sw v0,(v1)`). Next step: try the -O2 saved best with `if (head[0] != NULL)` moved after the `n->next = head[0]` store, keeping the global-array access form only for the head[0] load.",
+  "by": "claude-haiku-63",
+  "created_at": 1797197103.778405,
+  "score_before": 425,
+  "score_after": 425,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:12e0d4b77f848b329a5745dc76b075ad6cff67b19440e6ac072b47a0c3ff8404"
+ },
+ {
+  "function": "func_800C4C78",
+  "text": "claude-haiku-63: Best 315 (revision 0eee7565d924cfb1eb34; `first = head[0]`, store `head[0] = n`). Remaining diff: target loads/stores the list head as `%lo(D_800E5380)($a1)` with $a1 holding the lui base; ours uses `($a1)` plain. Tried and worse: direct D_800E5380[0] for all head accesses (1445); load-only (940); store-only (1085). Untested-at-scale: `head = D_800E5380` without cast (no change, 315). Next step: a different loop shape (test n before id compare) or try_local_repairs on the 315 candidate.",
+  "by": "claude-haiku-63",
+  "created_at": 1797200246.342325,
+  "score_before": 425,
+  "score_after": 315,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:12e0d4b77f848b329a5745dc76b075ad6cff67b19440e6ac072b47a0c3ff8404"
+ },
+ {
+  "function": "func_800C4C78",
+  "text": "Best 315 (revision 0eee7565d924cfb1eb34, -O2). Tried: -O1 via try_compiler 925; direct D_800E5380[0] for all head accesses 940 (rev 4e344e1d983daca654f5); D_800E5380[0] load only with head[0] store and reordered p/nx store 1500 (rev af693b91609280d09431); local repairs (do-while wrap, goto loop forms) all 315. Target keeps the lui $a1 base and addiu $v0 for head, then uses %lo(D_800E5380)($a1) for the head[0] store, and reorders the n->prev branch and the nx load. Untested next step: keep head as a local pointer but write the n->prev store as '*p = n->next' after loading nx first (order of the two loads), rather than changing the head access form again.",
+  "by": "claude-haiku-62",
+  "created_at": 1797287346.974065,
+  "score_before": 315,
+  "score_after": 315,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:12e0d4b77f848b329a5745dc76b075ad6cff67b19440e6ac072b47a0c3ff8404"
+ },
+ {
+  "function": "func_800C4C78",
+  "text": "Best stays 315 (rev 31db5e486b56b9cf4c4c). Target loads and stores D_800E5380 via %lo(D_800E5380)($a1) with the base lui in $a1, so the global must stay a direct symbol access. Using D_800E5380[0]/[1] directly (940) lost the paired branch layout. Tried: head-pointer cast (315), direct global indexing (940). Next step: keep the head pointer but hoist the lui so it lives in $a1 across the loop, e.g. declare head as a local that is assigned once before the first branch.",
+  "by": "claude-haiku-62",
+  "created_at": 1797289392.749767,
+  "score_before": 315,
+  "score_after": 315,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:12e0d4b77f848b329a5745dc76b075ad6cff67b19440e6ac072b47a0c3ff8404"
+ },
+ {
+  "function": "func_800C4C78",
+  "text": "Stopping: four compiles without improvement, and the last two variants (direct global-array access, and the plain return -1 form) regressed. Best 315 (92.1%) is the head-pointer version with both early exits as goto decomp_shared_return. Remaining diff is register/addressing: target does lui $a1 + addiu $v0 for head, then %lo(D_800E5380)($a1) for the head[0] store; mine uses $v0 for hi and plain ($a1) offsets. Next step: keep the 315 version and test a single-line change: write only the final head[0] store as D_800E5380[0] = n while keeping head for the reads. Do not change the branch shape (no direct global reads in the loop).",
+  "by": "claude-haiku-62",
+  "created_at": 1797294895.262658,
+  "score_before": 315,
+  "score_after": 315,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:12e0d4b77f848b329a5745dc76b075ad6cff67b19440e6ac072b47a0c3ff8404"
+ },
+ {
+  "function": "func_800C4C78",
+  "text": "Restart attempt (claude-haiku-62). Saved best stays 315 (rev 31db5e486b56b9cf4c4c). -O1 via try_compiler scores 925, so keep -O2. Tried: store-order swap of p/nx scored 575; head==NULL guard scored worse. Remaining diff: target does lui $a1 + addiu $v0 for head and uses %lo(gMemBlockListHead)($a1) for the head[0] store; mine puts hi in $v0. Next step: hoist the lui so the global base lives in $a1 across the loop (local head pointer initialised before the loop).",
+  "by": "claude-haiku-62",
+  "created_at": 1797778930.575287,
+  "score_before": 315,
+  "score_after": 315,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:12e0d4b77f848b329a5745dc76b075ad6cff67b19440e6ac072b47a0c3ff8404"
+ },
+ {
+  "function": "func_800C4C78",
+  "text": "Haiku-62: -O1 draft scores 925, keep -O2. At -O2, swapping `first = head[0]` before `n->prev = NULL` gives 315 (no change). Using gMemBlockList[] directly for head[0] with head kept for head[1] gives 325. Remaining diff: target computes lui $a1 = %hi(gMemBlockList) and addiu $v0 = full address for the head[1] load, then uses %lo($a1) for head[0] load/store; mine swaps the bases. Next step: try a single global-address temp used only for the head[1] load.",
+  "by": "claude-haiku-62",
+  "created_at": 1797808091.482333,
+  "score_before": 315,
+  "score_after": 315,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:12e0d4b77f848b329a5745dc76b075ad6cff67b19440e6ac072b47a0c3ff8404"
  }
 ]
