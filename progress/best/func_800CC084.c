@@ -22,7 +22,7 @@ extern M2C_UNK *pfsErrorMsg;
 extern u8 slotStates[];
 extern s16 gSlotCountdown;
 extern s16 slotFrameCount;
-extern M2C_UNK D_800B9468;
+extern M2C_UNK s_doh_800B9468;
 extern u8 gMenuItemStateTable[];
 extern M2C_UNK slotTable;
 extern u8 D_800DD484[];
@@ -98,7 +98,7 @@ char *__repair_addr;
         break;
         default:
         {
-          pfsErrorMsg = &D_800B9468;
+          pfsErrorMsg = &s_doh_800B9468;
           __builtin_mips_debug_break_1_1();
         }
         break;

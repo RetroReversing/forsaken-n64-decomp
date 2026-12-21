@@ -8,6 +8,7 @@ extern s16 gPhaseArg;
 extern s16 gPhaseIndex;
 extern s32 gPhaseFlags;
 
+/* Advances the phase machine one step and returns the code for it: -1 when none applies. */
 s32 getPhaseCode(void) {
     Blob sp;
     s32 v;

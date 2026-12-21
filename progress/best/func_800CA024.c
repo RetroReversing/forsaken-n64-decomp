@@ -40,8 +40,8 @@ extern s16 slotFrameCount;
 extern u8 D_8008E70B;
 extern u16 D_8008ED48;
 extern M2C_UNK D_800B8B8C;
-extern M2C_UNK D_800B8CF4;
-extern M2C_UNK D_800B8D08;
+extern M2C_UNK s_Complete_read_800B8CF4;
+extern M2C_UNK s_Complete_read_done_800B8D08;
 extern f32 D_800B8D48;
 extern f32 D_800B8D4C;
 extern M2C_UNK *gMenuItemStateTable;
@@ -291,7 +291,7 @@ __repair_addr = (char *)((&D_800E54C0 + 0x24));
     gSceneTransitionTimer = 0;
     gActiveRecordIndex = 0;
     gActiveSlotIndex = 0;
-    debugPrintf(&D_800B8CF4, 0x8000, &gFullscreenBuffer);
+    debugPrintf(&s_Complete_read_800B8CF4, 0x8000, &gFullscreenBuffer);
     pfsPostRequest(1);
     func_8000DAB0();
     if (D_800287B8 == 0) {
@@ -300,7 +300,7 @@ __repair_addr = (char *)((&D_800E54C0 + 0x24));
         } while (D_800287B8 == 0);
     }
     temp_s0_3 = pakCheckSaveFiles();
-    debugPrintf(&D_800B8D08);
+    debugPrintf(&s_Complete_read_done_800B8D08);
     switch (gPhase) {
     case 1:
       {

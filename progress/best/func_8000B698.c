@@ -154,14 +154,15 @@ loop_3:
             var_a2 = sp60;
             var_a3 = &sp10;
             temp_t0 = var_a2 + 0x20;
-            do {
+            __repair_rows: {
                 M2C_FIELD(var_a3, s32 *, 0) = M2C_FIELD(var_a2, s32 *, 0);
                 M2C_FIELD(var_a3, s32 *, 4) = (s32) M2C_FIELD(var_a2, s32 *, 4);
                 M2C_FIELD(var_a3, s32 *, 8) = (s32) M2C_FIELD(var_a2, s32 *, 8);
                 M2C_FIELD(var_a3, s32 *, 0xC) = (s32) M2C_FIELD(var_a2, s32 *, 0xC);
                 var_a2 += 0x10;
                 var_a3 += 0x10;
-            } while (var_a2 != temp_t0);
+            }
+if (var_a2 != temp_t0) goto __repair_rows;
             *(s32 *)var_a3 = *(s32 *)var_a2;
         } else {
             pfsHandleRequest(sp60);

@@ -1,133 +1,121 @@
 s32 debugPrintf();
 s32 pfsRequest();
 s32 encodeFontString();
-extern char D_80022090[];
-extern u8 D_80022099;
-extern s32 gPhaseFlags;
-extern s32 gLanguageIndex;
+extern char s_FORSAKEN_800C4468[];
+extern char gSaveFileTagStr[];
+extern char gPakRequestBuf[];
+extern u8 gSceneStepTable[];
+extern u8 gPhaseIndex[];
+extern u8 D_80022090[];
+extern char slotStates[];
+extern char D_8004013C[];
 extern f32 D_800220BC;
 extern f32 D_800220C0;
 extern f32 gSfxVolumeLevel;
 extern f32 sndMasterLevel;
-extern char slotStates[];
-extern char D_8004013C[];
-extern u8 D_80040151;
 extern u16 gSlotCountdown;
 extern u16 slotFrameCount;
-extern char D_800C4474[];
-extern char D_800C4490[];
+extern s32 gPhaseFlags;
+extern s32 gLanguageIndex;
+extern char s_PAK_readwrite_error_d_800C4474[];
+extern char s_PAK_allocatefile_error_d_800C4490[];
 extern s8 gSaveFileMissingFlag;
 extern char gSaveStatusMenuRecord[];
 extern u16 gSceneStateFlags;
 extern s32 *gActiveDataPtr;
-extern char gPakRequestBuf[];
-extern char gSaveFileTagStr[];
+
+typedef struct {
+    u8 slots[30];
+    u8 tag[4];
+    u8 b0;
+    u8 b1;
+    u8 pak[4];
+    f32 f0;
+    f32 f1;
+    f32 f2;
+    f32 f3;
+    u16 u0;
+    u16 u1;
+    s32 p0;
+    s32 p1;
+    s32 magic;
+    s32 sum;
+} FsRec;
+
+typedef struct { char c[4]; } Tag4;
 
 void func_800CFB54(void) {
-    char sp28[0x1E];
-    u8 sp46;
-    u8 sp4A;
-    u8 sp4B;
-    s32 sp4C;
-    f32 sp50;
-    f32 sp54;
-    f32 sp58;
-    f32 sp5C;
-    u16 sp60;
-    u16 sp62;
-    s32 sp64;
-    s32 sp68;
-    s32 sp6C;
-    s32 sp70;
-    u8 sp74[0xDC];
+    FsRec rec;
+    u8 pad74[0xAC];
     char sp128[0x11];
     char sp140[4];
     s32 sp148;
-    s32 *var_a0;
-    s32 var_t4;
-    s32 var_t4_2;
-    s32 var_t4_3;
-    s32 var_t4_4;
-    s32 var_t4_5;
-    s32 var_t6;
-    s32 var_t7;
-    char *var_v0;
-    char *var_v0_2;
-    char *var_t5;
-    u8 *var_v1;
-    u8 *var_v1_2;
-    u8 temp_v0;
-    u8 temp_v0_2;
-    u8 temp_v0_3;
+    s32 i;
+    s32 sum;
+    s32 r;
+    char *msg;
+    u8 *q;
+    u8 tmp;
+    char *p;
+    char *p2;
 
-    var_t4 = 0x10;
-    var_v0 = &sp128[0x10];
+    i = 0x10;
+    p = &sp128[0x10];
     do {
-        *var_v0 = 0;
-        var_t4 -= 1;
-        var_v0 -= 1;
-    } while (var_t4 >= 0);
-    var_t4_2 = 3;
-    var_v0_2 = &sp140[3];
+        *p = 0;
+        i--;
+        p--;
+    } while (i >= 0);
+    i = 3;
+    p2 = &sp140[3];
     do {
-        *var_v0_2 = 0;
-        var_t4_2 -= 1;
-        var_v0_2 -= 1;
-    } while (var_t4_2 >= 0);
-    encodeFontString("FORSAKEN", sp128);
+        *p2 = 0;
+        i--;
+        p2--;
+    } while (i >= 0);
+    encodeFontString(s_FORSAKEN_800C4468, sp128);
     encodeFontString(gSaveFileTagStr, sp140);
-    var_t7 = pfsRequest(0x10, gPakRequestBuf, 0x3531, 0x4E464F45, sp128, sp140, (u8 *)0x100, &sp148, 0);
-    var_t4_3 = 0;
-    var_v1 = sp28;
-    do {
-        temp_v0 = *(u8 *)(var_t4_3 + slotStates);
-        var_t4_3 += 1;
-        *var_v1 = temp_v0;
-        var_v1 = &(sp28)[var_t4_3];
-    } while (var_t4_3 < 0x1E);
-    var_t4_4 = 0;
-    var_v1_2 = &sp46;
-    do {
-        temp_v0_2 = *(u8 *)(var_t4_4 + D_80022090);
-        var_t4_4 += 1;
-        *var_v1_2 = temp_v0_2;
-        var_v1_2 = &(&sp46)[var_t4_4];
-    } while (var_t4_4 < 4);
-    var_t5 = sp28;
-    var_t6 = 0;
-    var_t4_5 = 0x47;
-    sp4A = D_80040151;
-    sp4B = D_80022099;
-    sp4C = M2C_UNALIGNED32(D_8004013C);
-    sp58 = gSfxVolumeLevel;
-    sp5C = sndMasterLevel;
-    sp64 = gPhaseFlags;
-    sp68 = gLanguageIndex;
-    sp6C = 0xC0D0FACE;
-    sp50 = D_800220C0;
-    sp54 = D_800220BC;
-    sp60 = gSlotCountdown;
-    sp62 = slotFrameCount;
-    do {
-        temp_v0_3 = *(u8 *)var_t5;
-        var_t5 += 1;
-        var_t4_5 -= 1;
-        var_t6 += temp_v0_3;
-    } while (var_t4_5 >= 0);
-    sp70 = var_t6;
-    if (var_t7 == 0) {
-        var_t7 = pfsRequest(0xF, gPakRequestBuf, sp148, 1, NULL, (s32 *)0x100, sp28, NULL, 0);
-        if (var_t7 != 0) {
-            var_a0 = D_800C4474;
-            goto block_15;
-        }
-        gSaveFileMissingFlag = 1;
-        return;
+    r = pfsRequest(0x10, gPakRequestBuf, 0x3531, 0x4E464F45, sp128, sp140, (void *)0x100, &sp148, 0);
+    for (i = 0; i < 0x1E; i++) {
+        rec.slots[i] = slotStates[i];
     }
-    var_a0 = D_800C4490;
-block_15:
-    debugPrintf(var_a0, var_t7);
-    gActiveDataPtr = gSaveStatusMenuRecord;
+    for (i = 0; i < 4; i++) {
+        rec.tag[i] = D_80022090[i];
+    }
+    rec.b0 = gSceneStepTable[1];
+    rec.b1 = gPhaseIndex[1];
+    *(Tag4 *)rec.pak = *(Tag4 *)D_8004013C;
+    rec.f2 = gSfxVolumeLevel;
+    rec.f3 = sndMasterLevel;
+    rec.p0 = gPhaseFlags;
+    rec.p1 = gLanguageIndex;
+    rec.magic = 0xC0D0FACE;
+    rec.f0 = D_800220C0;
+    rec.f1 = D_800220BC;
+    rec.u0 = gSlotCountdown;
+    rec.u1 = slotFrameCount;
+    sum = 0;
+    q = (u8 *)&rec;
+    i = 0x47;
+    do {
+        tmp = *q;
+        q++;
+        i--;
+        sum += tmp;
+    } while (i >= 0);
+    rec.sum = sum;
+    if (r == 0) {
+        r = pfsRequest(0xF, gPakRequestBuf, sp148, 1, NULL, (void *)0x100, &rec, NULL, 0);
+        if (r == 0) {
+            gSaveFileMissingFlag = 1;
+            return;
+        }
+        msg = s_PAK_readwrite_error_d_800C4474;
+    } else {
+        msg = s_PAK_allocatefile_error_d_800C4490;
+    }
+    debugPrintf(msg, r);
+    gActiveDataPtr = (s32 *)gSaveStatusMenuRecord;
     gSaveFileMissingFlag = 0;
     gSceneStateFlags |= 0xA;
 }
