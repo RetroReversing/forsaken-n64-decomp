@@ -2563,15 +2563,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:50f3203162466410dc25357f01a7d41c3307a345f7a812f356dabc8107be2512"
  },
  {
-  "function": "func_800C4D18",
-  "text": "Not matched. Saved best 2435 (function's own profile) is still the best. My rewrite (sort of a pointer array, then merge of adjacent nodes) compiles but scores 5645 and has the wrong frame: target is 0x120 bytes and saves $ra, $s0-$s2, while the rewrite has 0xb0. Target also reloads D_800E5380 twice and uses 'sra 0xe' indexing (i*4 from a 16-bit counter), which my plain int loops don't reproduce. Next step: keep the saved 2435 C as the base; use a sp10 array of 0x40 pointers to match the 0x120 frame, and write the index as ((s16)i << 2) so the sll/sra pair is emitted. Expect a restructure of the sort loop before register work.",
-  "by": "claude-haiku-62",
-  "created_at": 1797188019.545293,
-  "score_before": 2435,
-  "score_after": 2435,
-  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7a95cffd440434d64123147a882b19aef320f5e984bff1465b26b975a6ba97c2"
- },
- {
   "function": "func_800CEFD0",
   "text": "Best 2305 (-O2) at rev 6e0941c09ce6b08feb44; not matched. Tried: Blob struct for D_800DC7B0 (ptr at +0xc), char sp20[0x100] (frame 0x148 matches), shared arg0*4 temp (a (char*) cast variant also 2305); -O1 worse (4510). Remaining diff: target reuses the a0 pointer for the E2DF8 load (lui v1; addu v1,a0,v1), which my C does not reproduce; regalloc and sprintf arg order differ. Next step: try a different expression order for the E2DF8 load.\n-O2, Blob struct, char sp20[0x100], shared arg0*4 temp\nbest 2305; -O1 4510",
   "by": "claude-haiku-63",
@@ -4158,15 +4149,6 @@
   "score_after": 13995
  },
  {
-  "function": "func_800C4D18",
-  "text": "Cannot get closer in this session: best measured candidate 2331 (revision b145bf6fee6163adb94f) and 2420 (revision fd5e7d5a81e7526d70db, Node **p index) are both worse than the saved 2026. Target frame saves ra 0x11c, s2 0x118, s1 0x114, s0 0x110 and uses s2 for the array base; my sort/merge/list structure matches in shape but register allocation and the first global load (lui v0; lw a0) do not. Next step: restart from the saved 2026 C, not these, and work on the initial load order (load D_800E5380 into a0 via v0 before the NULL test) and the sort inner loop, which reloads arr[i] each iteration.",
-  "by": "claude-haiku-63",
-  "created_at": 1797194792.279025,
-  "score_before": 2435,
-  "score_after": 2331,
-  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7a95cffd440434d64123147a882b19aef320f5e984bff1465b26b975a6ba97c2"
- },
- {
   "function": "func_800C67BC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Best so far 12855 (-O2, sn-n64-272-0004): a clean rewrite of the m2c draft with the 8-byte copy from D_800B8AD4 written as a struct assignment (`*(Blob8 *)&sp28 = *(Blob8 *)D_800B8AD4`, Blob8 = struct{char b[8];}). That reproduces the target's lwl/lwr/swl/swr copy. -O1 scored 21378 with the same C, so -O2 is the right level here. Still differs: target frame is 0x88 and saves only $s0-$s7 and $f20-$f26. Ours is 0x98 and also saves $fp and $f28. Target has `mtc1 $a2,$f30` plus sdc1 $f30, which suggests arg2 (and maybe arg3) is a float bit-cast in the else branch, as the m2c draft's M2C_BITS_F32(arg2) hints. Ours passes arg2 as void**. Next step: change the else-branch call to pass arg2 through as f32 (e.g. declare arg2 as f32 and call func_800C6B0C(arg0, arg1, &D_8004011C, arg2, ...)) and recheck the frame size first.",
   "by": "claude-haiku-62",
@@ -5338,14 +5320,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:50f3203162466410dc25357f01a7d41c3307a345f7a812f356dabc8107be2512"
  },
  {
-  "function": "func_800C4D18",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Best under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns2 (via try_compiler): score 1180 (88.9%), not matched. Plain C with a Node struct (next@0, prev@4, key@8 unsigned, size@0x10) and Node *arr[64]; first loop calls func_800C4F34(p) with one arg when size==0; insertion/bubble sort by key using s16 i/j; merge adjacent when p->key + p->size == q->key (p->size += q->size; n -= 1; func_800C4F34(q); restart i=0). Remaining diffs: loop-count/branch layout around the first counting loop (target uses move $v0,$s1 then sll, and sll $v1,$s1,0x10; blez $v1; mine reuses $v0), second-loop temp order (target lw $a1,($t0) / lw $a0,($a2), mine swapped), and frame saves ra at 0x11c. Next step: rewrite the first counting loop to test n<=0 via a separate s32 temp, and try the merge loop as a for-loop with j instead of while-restart to fix branch layout.",
-  "by": "claude-haiku-62",
-  "created_at": 1797198228.295064,
-  "score_before": 2026,
-  "score_after": 2026
- },
- {
   "function": "func_800CEFD0",
   "text": "Not matched. Best 1550 (-O2), candidate revision 693a2af4f8d7d0d07f34. Key finding: the target's first call's third argument is truncated to s16, so `(s16)(0xAA - func_800C8EA4(sp20, D_800DC7B0.ptr))` gave 1760 -> 1550 (a single `s16` cast worked; `s16` return type for func_800C8EA4 made it worse at 1960). Also tried: -O1 profile (4650, worse); direct load of var_s1 (2305, worse). Remaining diff: target has two `sll $a0,$a0,2` (arg0*4 is computed twice, not CSE'd) and a branch offset 0x70 differing by 2 words (target 103 insns, mine 101). Inlining arg0*4 into both loads did not change the score (CSE still merges). local-repair families (temporary_hoist, symbol_address_local, explicit_loop_backedge) all worse. Next step: force a second arg0*4 computation, e.g. through a volatile-free trick such as a different-typed index (`((s32)arg0 << 2)` for one load and `arg0 * 4` for the other), or check the loop body for the second sll.",
   "by": "claude-haiku-63",
@@ -6287,15 +6261,6 @@
   "score_after": 3570
  },
  {
-  "function": "func_800C4D18",
-  "text": "Haiku-63: Compiled the sort/merge source from the prior handoff under the function's own profile: 1155 (89%), an improvement on the saved 2026, revision fde50bfe5650c22f819d. Remaining diff: the target loads D_800E5380 via `lui $v0` then reuses $v0 for the second load; C uses $a0 and $s0 instead. Also the target's insertion-sort inner loop uses `sll $v0,$s1,0x10` then `move $v0,$s1` differently, and the target has `bnel` on the merge check. Not matched. Next step: keep the 1155 candidate and try a single-pass scratch variable for the head pointer (`p = D_800E5380` reused for the second loop) to force the lui $v0 reuse, before any register tuning.",
-  "by": "claude-haiku-63",
-  "created_at": 1797204815.800011,
-  "score_before": 2331,
-  "score_after": 1155,
-  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7a95cffd440434d64123147a882b19aef320f5e984bff1465b26b975a6ba97c2"
- },
- {
   "function": "func_800D0DFC",
   "text": "Haiku-63: Compiled the saved 335 C at its own -O2 profile: still 335 (94.1%), unchanged. The -O1 neighbour-profile draft scores 575 (not better). Remaining diff is only register assignment: target uses $v0 for the D_80176334 base and $v1 for the D_800E4B28 base (ours swaps them), plus `lui $a0,%hi(D_80176324)` placed before `lw`. Not matched. Next step: at -O2, try the D_80176334 store as the last statement before the func_800C5968 call (so the $v0 base is live first); do not retry the -O1 profile.",
   "by": "claude-haiku-63",
@@ -6426,15 +6391,6 @@
   "score_before": 2315,
   "score_after": 2315,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7fc23484fcdc1828c52dc0c595f8d092e5e1a98ca16777399262f4f26c3f4cb1"
- },
- {
-  "function": "func_800C4D18",
-  "text": "Haiku-63 (session 2): Recompiled saved candidate rev 4ec4689473d9198706e6: still 1155 (89.1%), no change from prior attempts. Diff: target does `lui $v0,%hi(D_800E5380)` + `lw $a0,%lo($v0)` and reuses $v0 for the next compare; candidate uses $a0 for the lui. Also the compare block differs: target has `move $v0,$s1` + `bnel $v0,$zero`, candidate has the sll/sra pair (16-bit counter indexing). Next step: rewrite the sort's index math with explicit s16 casts and check whether the outer counter is a separate s32; do not repeat the register-only edits.",
-  "by": "claude-haiku-63",
-  "created_at": 1797205908.38229,
-  "score_before": 1155,
-  "score_after": 1155,
-  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7a95cffd440434d64123147a882b19aef320f5e984bff1465b26b975a6ba97c2"
  },
  {
   "function": "func_80001E34",
@@ -6622,15 +6578,6 @@
   "score_before": 11820,
   "score_after": 11820,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:3f4bb80464281f1d4ad08867ba79b72b97b6ed544ef35c7863c6a1cf2a7146b0"
- },
- {
-  "function": "func_800C4D18",
-  "text": "Stopping here: not matched. Own-profile best 1050 (revision 01871302faac548ad3ad, arr[n++] fill version). Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g the same source scores 385, not a match. Tried and rejected: n -= 1 after the call (no change, 385); compare swapped to arr[i]->key > arr[j]->key (790). try_local_repairs on scratch_role_reuse and dead_copy_source found no applicable repairs. Remaining diff: D_800E5380 loaded via lui $v0 with $v0 reused for the second load; i copied into $v0 before the sll/sra 16 index; arr[j] loaded into $a1 first; stray nop after the first bnez. Next step: write the sort index as a short local copy (s16 t = i) and reorder the two arr loads so arr[j] is read first; then judge under the -O2 -g profile.",
-  "by": "claude-haiku-62",
-  "created_at": 1797206990.162254,
-  "score_before": 1155,
-  "score_after": 1050,
-  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7a95cffd440434d64123147a882b19aef320f5e984bff1465b26b975a6ba97c2"
  },
  {
   "function": "func_800C9CE0",
@@ -6891,15 +6838,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:f72acd4210b5422f7a8b5513c591b052399358f23fd9ce208f5a3674a0e0b783"
  },
  {
-  "function": "func_800C4D18",
-  "text": "Not matched. Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g, best is score 185 (98.3%): the call is func_800C4F34(arr[i + 1]); followed by n -= 1; (order swapped from the 385 version). Remaining diff: target fills the first do-while back-edge delay slot with the lui of the D_800E5380 reload; mine has a nop there, which shifts the later bne by one insn. Also register swaps (a0/a1/a2). Tried without fixing the nop: while-form first loop (185), -O1 -fschedule-insns -fschedule-insns2 (850, worse), n -= 1 before the call (385). Under the function's own profile the saved best stays 1050. Next step: find a source shape that makes gcc place the D_800E5380 reload in the back-edge delay slot, then fix register order.",
-  "by": "claude-haiku-63",
-  "created_at": 1797207968.977616,
-  "score_before": 1050,
-  "score_after": 1050,
-  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7a95cffd440434d64123147a882b19aef320f5e984bff1465b26b975a6ba97c2"
- },
- {
   "function": "func_800C993C",
   "text": "Not matched; saved best stays 8590 (revision e7789327b4d3bd34fd9d). This session: hoisting arg0->count into a local 'count' (plus the earlier variants) scored 9960 (worse). Target frame is 0x60 with sw $s6 at 0x50 and sw $s7 at 0x54 and $s6 holding arg0; ours puts arg0 in $s7 and the saved regs swapped, so the frame/register mismatch is the blocker. Also the target loads D_800B8B80 via lui $at after the view loads, mine via $v0. Next step: a second live s32 across the func_800C8EA4 calls as the previous handoff suggests, with the arg0 spill kept first in the prologue; or accept 8590 as the ceiling.",
   "by": "claude-haiku-63",
@@ -6907,14 +6845,6 @@
   "score_before": 8590,
   "score_after": 8590,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:2d549a99eda7026b0e81feb63fbbb3550d48746ee86e027b6e745726e8310a3d"
- },
- {
-  "function": "func_800C4D18",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (session 5): Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g, the handoff version with `func_800C4F34(arr[i + 1]); n -= 1;` re-measured at 185 (98.3%), 17 regalloc + 1 extra nop. The extra nop is the first do-while back-edge delay slot (target fills it with the lui of the D_800E5380 reload). Tried hoisting `p = D_800E5380` above the first `if` (580, worse: frame and saves change to 0x120 with different slot order). Register swaps remain in the inner sort and the final loop (a0/a1, a2/v0). Next step: try reordering the two D_800E5380 loads so the reload sits in the delay slot, e.g. make the first loop test `p` before the size check, or move the first loop body into a helper-free form; keep the 185 variant as start point under the -g profile.",
-  "by": "claude-haiku-62",
-  "created_at": 1797208041.121764,
-  "score_before": 1050,
-  "score_after": 1050
  },
  {
   "function": "func_800C88B0",
@@ -8602,15 +8532,6 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0f46df359e5b4c87ec74602b5f061b0486e8d74759bef4e58148ae28dd0d5f45"
  },
  {
-  "function": "func_800C4D18",
-  "text": "Not matched. Own-profile best stays the saved 530. Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g the s16 n/i/j version scores 185 (best closer attempt). Tried under kmc: int n/i/j with arr[n]=p scores 5630 (target indexes arr with s16 sll 0x10 / sra 0xe, so n must be s16); s16 with n_copy hoisted scores 300 (keep the inner bound as n). Claimed candidate compiled under own profile: 955. Remaining diffs under 185: about 17 regalloc (target loads D_800E5380 via $v0 and keeps the head in $s0; the arr[j]/arr[i] loads use $a1/$a0), one extra nop after the first `bnez $s0, 0x24` (target fills that delay slot), and the first build loop computes the index as `move $v0,$s1; sll $v0,$v0,0x10`. Next step: under kmc, write the build loop with the index read before the store (arr[n] using a temp s16 index), and try declaring p inside the first do/while so the head loads reuse $s0.",
-  "by": "claude-haiku-62",
-  "created_at": 1797269760.941587,
-  "score_before": 530,
-  "score_after": 530,
-  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7a95cffd440434d64123147a882b19aef320f5e984bff1465b26b975a6ba97c2"
- },
- {
   "function": "func_800C9CE0",
   "text": "Not matched; releasing early at low effort. Saved best stays 2380 (own profile). Clean rewrite scores 3065 (rev 23ebd7db5e8899b56b8a) and 3120 (rev 6d481ad43d09dad523c5, the sp40-48 copies moved after guMtxF2L, which made it worse). Two-if 360 wrap with D_800B8B88 directly is in the 3120 version. Mismatch: target loads D_800B8B88 via `lui $at` fresh for each use and does the 360 compare with $f2 loaded right after the D_800DCDD8 store; the target keeps D_800DCDD8 in $f0 at the zero compare (mtc1 $zero,$f4 pattern), mine swaps it. Target stores sp40/44/48 at 0x40($sp) three times, which suggests the struct copy/temporaries are reused by guRotateRPYF's arguments; untested. Next step: test the 360 wrap as `if (D_800DCDD8 > 360.0f)` with a float local temp reading D_800DCDD8 once, and check whether the target re-reads D_800DCDD8 from memory after the guRotateRPYF call.",
   "by": "claude-haiku-62",
@@ -9057,15 +8978,6 @@
   "created_at": 1797270821.937763,
   "score_before": 2380,
   "score_after": 2380
- },
- {
-  "function": "func_800C4D18",
-  "text": "claude-haiku-63: not matched. Under the function's own profile the swap-via-t version scores 815 (saved best stays 530). Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g the same source scores 150 (98.6%, try_compiler), so the kmc profile is closer. Remaining diffs under kmc: 10 regalloc, plus one extra `nop` after the first `bnez $s0` (target beqz at 0x74, ours 0x78). Flipping the compare to `arr[i]->key > arr[j]->key` scored 590 (worse). Next step: under kmc, drop the redundant `if (p != NULL)` guard (already removed in the 150 version) and test whether the first D_800E5380 load should be a separate local so the target's `lui $v0` / `lw $a0` pair is reproduced; keep registers last.",
-  "by": "claude-haiku-63",
-  "created_at": 1797270823.050452,
-  "score_before": 530,
-  "score_after": 530,
-  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7a95cffd440434d64123147a882b19aef320f5e984bff1465b26b975a6ba97c2"
  },
  {
   "function": "func_800CE484",
@@ -9700,14 +9612,6 @@
   "score_before": 950,
   "score_after": 950,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:50f3203162466410dc25357f01a7d41c3307a345f7a812f356dabc8107be2512"
- },
- {
-  "function": "func_800C4D18",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-63: best is still the kmc profile (gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g) at score 150 with the handoff source. Re-checked it: 10 regalloc differences and one extra nop after the first bnez (target beqz at 0x74, ours at 0x78). Tried an early-return form (p = D_800E5380; if (p == NULL) return;) under kmc: 545, worse, the target's `move $s0,$a0` and the extra saved s-register disappear. Next step: under kmc, try declaring p and q as Node * locals with the first do-while written on a local copy taken from D_800E5380, to reproduce the target's `lw $a0, D_800E5380` followed by `move $s0,$a0`.",
-  "by": "claude-haiku-63",
-  "created_at": 1797272406.856984,
-  "score_before": 530,
-  "score_after": 530
  },
  {
   "function": "func_800CEFD0",
@@ -11618,24 +11522,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4cfef136269d765040db3982f6092dea4ca13a0e3869e430b2c6839d8c18d7ab"
  },
  {
-  "function": "func_800C4D18",
-  "text": "claude-haiku-63 session (haiku-62): under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g the handoff source (swap via t, arr[n++]) scores 150 (10 regalloc, 1 extra nop after first bnez). Tried under kmc: (a) swap via q with arr[n]=p; n++ and no n_copy: 310, worse. (b) first loop as for(p=D_800E5380;p!=NULL;p=p->next){if(p->size==0)func(p);}: still 150, same diff. (c) swap as t=arr[i]; arr[i]=arr[j]; arr[j]=t in the j-loop, compiled under the function's own profile: 805 (worse than saved 530). Remaining under kmc: extra nop after the first bnez in the size-check loop, and swap register assignment (target: addu $a2,$v0,$t3 / lw $a1,($t0) / sw $a0,($t0) / sw $a1,($a2)). Next step: the first loop's if-structure (the target's bnez $v0 + nop + jal), e.g. if (p->size != 0) {} else func(p); under kmc.",
-  "by": "claude-haiku-62",
-  "created_at": 1797290931.571721,
-  "score_before": 530,
-  "score_after": 530,
-  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7a95cffd440434d64123147a882b19aef320f5e984bff1465b26b975a6ba97c2"
- },
- {
-  "function": "func_800C4D18",
-  "text": "claude-haiku-62 (retry): kmc profile re-checked. Source with `if (p->size != 0) {} else func(p)` scores 150 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g, same residual: 10 regalloc plus one extra nop after the do-while back-branch. The nop appears because the next statement's lui writes $s0 (live at loop head) while the target writes $v0 (dead there). Hoisting `p = D_800E5380` above the outer if scores 545 under kmc (worse). Under the function's own profile the saved draft is 530; the candidate I compiled to satisfy the release check scored 815 (worse).\nkmc: `if (p->size != 0) {} else func(p)` in the first do-while; hoisting `p = D_800E5380` above the outer if\n150 (same residual: 10 regalloc, 1 extra nop) and 545 (worse)",
-  "by": "claude-haiku-62",
-  "created_at": 1797291004.041247,
-  "score_before": 530,
-  "score_after": 530,
-  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7a95cffd440434d64123147a882b19aef320f5e984bff1465b26b975a6ba97c2"
- },
- {
   "function": "func_800C9CE0",
   "text": "claude-haiku-62: not matched, releasing early at session effort limit. Flattening the do{}while(0) wrappers scored 3510, worse than saved 2380 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float. Mismatch is in the 360.0f wrap block: target reloads D_800B8B88 into $f2 and computes sub/compare with it; the rewrite keeps it in $f4 and the compare order differs. Next step: start from the saved 2380 candidate and change only the wrap block (if/else order and which float temp holds D_800B8B88), leaving the rest intact.",
   "by": "claude-haiku-62",
@@ -12443,14 +12329,6 @@
   "score_before": 800,
   "score_after": 800,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4cfef136269d765040db3982f6092dea4ca13a0e3869e430b2c6839d8c18d7ab"
- },
- {
-  "function": "func_800C4D18",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (this session): under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g the handoff source (the one scoring 150) is still 150: 10 regalloc + 1 extra nop after the first do-while back-branch. Tried: hoisting `p = D_800E5380` above the outer if (`p = D_800E5380; if (p != NULL) {...}`) scores 545, worse: the target's first load is lui $v0 + lw $a0 and the saved-register moves change. Not tried in this session: keeping the outer `if (D_800E5380 != NULL)` but writing the second D_800E5380 read as a separate `Node *p2 = D_800E5380` temporary. Next step: try a `Node *head` local that is read once and used for both loops, so the second address lui can reuse $v0 as the target does.",
-  "by": "claude-haiku-62",
-  "created_at": 1797296523.900017,
-  "score_before": 530,
-  "score_after": 530
  },
  {
   "function": "func_800C9CE0",
@@ -13898,15 +13776,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:fefd5d83e58a656a125d71d55f82c14fc18f9ef9677a9c92c2ad5e435d9030e2"
  },
  {
-  "function": "func_800C4D18",
-  "text": "Profile probe: this saved C scores 260 under sn-n64-272-0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (85 functions of this project were built with it), 530 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797740134.250185,
-  "score_before": 530,
-  "score_after": 260,
-  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7a95cffd440434d64123147a882b19aef320f5e984bff1465b26b975a6ba97c2"
- },
- {
   "function": "func_80001E34",
   "text": "Profile probe: this saved C scores 1355 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 1715 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -14563,14 +14432,6 @@
   "score_after": 3785
  },
  {
-  "function": "func_800C4D18",
-  "text": "Profile probe: this saved C scores 265 under sn-n64-272-0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (110 functions of this project were built with it), 1050 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797251717.4998841,
-  "score_before": 1050,
-  "score_after": 265
- },
- {
   "function": "func_800C993C",
   "text": "Profile probe: this saved C scores 7587 under sn-n64-272-0004 -G0 -mips3 -O1 -mgas -meb -mhard-float (another optimisation level of its compiler), 8590 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -14851,14 +14712,6 @@
   "score_after": 1220
  },
  {
-  "function": "func_800C4D18",
-  "text": "Profile probe: this saved C scores 260 under sn-n64-272-0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (97 functions of this project were built with it), 530 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797253495.316481,
-  "score_before": 530,
-  "score_after": 260
- },
- {
   "function": "func_800C9CE0",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 3589 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (39 functions of this project were built with it), 4308 under its own settings (the saved C: 2435); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -15137,14 +14990,6 @@
   "created_at": 1797645662.195771,
   "score_before": 160,
   "score_after": 3573
- },
- {
-  "function": "func_800C4D18",
-  "text": "Profile probe: this saved C scores 260 under sn-n64-272-0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (87 functions of this project were built with it), 530 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797645664.155523,
-  "score_before": 530,
-  "score_after": 260
  },
  {
   "function": "checkStackSlot",
@@ -16646,14 +16491,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:4cfef136269d765040db3982f6092dea4ca13a0e3869e430b2c6839d8c18d7ab"
  },
  {
-  "function": "func_800C4D18",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62: not matched. try_compiler with gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g on the clean source (no do/while(0) repair debris) gives score 150 (98.6%): 10 regalloc rows and 1 extra nop after the first back-branch (bnez $s0). Under the function's own profile the saved C is 530. The remaining diffs are register assignments for gMemBlockList, the lw chain through $t0 and the swap of arr[i]/arr[j]. Next step: keep the clean source and try the swap order (`q = arr[i]; arr[i] = arr[j]; arr[j] = q;`) and reversing which of arr[i] / arr[j] is loaded first, under gcc-2.7.2-kmc only.",
-  "by": "claude-haiku-62",
-  "created_at": 1797808868.084121,
-  "score_before": 530,
-  "score_after": 530
- },
- {
   "function": "func_800C9CE0",
   "text": "claude-haiku-62: releasing now. Plain-C rewrite scored 3510, best local repair 3460; both worse than the saved 2380. The next agent should restart from the saved best and change only the 360 wrap block so that the constant is loaded into $f2 before the compare (see earlier handoff). Not tried by me: try_compiler with sn-n64-272-0006 on the saved best.",
   "by": "claude-haiku-62",
@@ -17390,5 +17227,168 @@
   "created_at": 1797781062.303309,
   "score_before": 100,
   "score_after": 100
+ },
+ {
+  "function": "func_800C4D18",
+  "text": "Not matched. Saved best 2435 (function's own profile) is still the best. My rewrite (sort of a pointer array, then merge of adjacent nodes) compiles but scores 5645 and has the wrong frame: target is 0x120 bytes and saves $ra, $s0-$s2, while the rewrite has 0xb0. Target also reloads D_800E5380 twice and uses 'sra 0xe' indexing (i*4 from a 16-bit counter), which my plain int loops don't reproduce. Next step: keep the saved 2435 C as the base; use a sp10 array of 0x40 pointers to match the 0x120 frame, and write the index as ((s16)i << 2) so the sll/sra pair is emitted. Expect a restructure of the sort loop before register work.",
+  "by": "claude-haiku-62",
+  "created_at": 1797188019.545293,
+  "score_before": 2435,
+  "score_after": 2435,
+  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7a95cffd440434d64123147a882b19aef320f5e984bff1465b26b975a6ba97c2"
+ },
+ {
+  "function": "func_800C4D18",
+  "text": "Cannot get closer in this session: best measured candidate 2331 (revision b145bf6fee6163adb94f) and 2420 (revision fd5e7d5a81e7526d70db, Node **p index) are both worse than the saved 2026. Target frame saves ra 0x11c, s2 0x118, s1 0x114, s0 0x110 and uses s2 for the array base; my sort/merge/list structure matches in shape but register allocation and the first global load (lui v0; lw a0) do not. Next step: restart from the saved 2026 C, not these, and work on the initial load order (load D_800E5380 into a0 via v0 before the NULL test) and the sort inner loop, which reloads arr[i] each iteration.",
+  "by": "claude-haiku-63",
+  "created_at": 1797194792.279025,
+  "score_before": 2435,
+  "score_after": 2331,
+  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7a95cffd440434d64123147a882b19aef320f5e984bff1465b26b975a6ba97c2"
+ },
+ {
+  "function": "func_800C4D18",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Best under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns2 (via try_compiler): score 1180 (88.9%), not matched. Plain C with a Node struct (next@0, prev@4, key@8 unsigned, size@0x10) and Node *arr[64]; first loop calls func_800C4F34(p) with one arg when size==0; insertion/bubble sort by key using s16 i/j; merge adjacent when p->key + p->size == q->key (p->size += q->size; n -= 1; func_800C4F34(q); restart i=0). Remaining diffs: loop-count/branch layout around the first counting loop (target uses move $v0,$s1 then sll, and sll $v1,$s1,0x10; blez $v1; mine reuses $v0), second-loop temp order (target lw $a1,($t0) / lw $a0,($a2), mine swapped), and frame saves ra at 0x11c. Next step: rewrite the first counting loop to test n<=0 via a separate s32 temp, and try the merge loop as a for-loop with j instead of while-restart to fix branch layout.",
+  "by": "claude-haiku-62",
+  "created_at": 1797198228.295064,
+  "score_before": 2026,
+  "score_after": 2026
+ },
+ {
+  "function": "func_800C4D18",
+  "text": "Haiku-63: Compiled the sort/merge source from the prior handoff under the function's own profile: 1155 (89%), an improvement on the saved 2026, revision fde50bfe5650c22f819d. Remaining diff: the target loads D_800E5380 via `lui $v0` then reuses $v0 for the second load; C uses $a0 and $s0 instead. Also the target's insertion-sort inner loop uses `sll $v0,$s1,0x10` then `move $v0,$s1` differently, and the target has `bnel` on the merge check. Not matched. Next step: keep the 1155 candidate and try a single-pass scratch variable for the head pointer (`p = D_800E5380` reused for the second loop) to force the lui $v0 reuse, before any register tuning.",
+  "by": "claude-haiku-63",
+  "created_at": 1797204815.800011,
+  "score_before": 2331,
+  "score_after": 1155,
+  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7a95cffd440434d64123147a882b19aef320f5e984bff1465b26b975a6ba97c2"
+ },
+ {
+  "function": "func_800C4D18",
+  "text": "Haiku-63 (session 2): Recompiled saved candidate rev 4ec4689473d9198706e6: still 1155 (89.1%), no change from prior attempts. Diff: target does `lui $v0,%hi(D_800E5380)` + `lw $a0,%lo($v0)` and reuses $v0 for the next compare; candidate uses $a0 for the lui. Also the compare block differs: target has `move $v0,$s1` + `bnel $v0,$zero`, candidate has the sll/sra pair (16-bit counter indexing). Next step: rewrite the sort's index math with explicit s16 casts and check whether the outer counter is a separate s32; do not repeat the register-only edits.",
+  "by": "claude-haiku-63",
+  "created_at": 1797205908.38229,
+  "score_before": 1155,
+  "score_after": 1155,
+  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7a95cffd440434d64123147a882b19aef320f5e984bff1465b26b975a6ba97c2"
+ },
+ {
+  "function": "func_800C4D18",
+  "text": "Stopping here: not matched. Own-profile best 1050 (revision 01871302faac548ad3ad, arr[n++] fill version). Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g the same source scores 385, not a match. Tried and rejected: n -= 1 after the call (no change, 385); compare swapped to arr[i]->key > arr[j]->key (790). try_local_repairs on scratch_role_reuse and dead_copy_source found no applicable repairs. Remaining diff: D_800E5380 loaded via lui $v0 with $v0 reused for the second load; i copied into $v0 before the sll/sra 16 index; arr[j] loaded into $a1 first; stray nop after the first bnez. Next step: write the sort index as a short local copy (s16 t = i) and reorder the two arr loads so arr[j] is read first; then judge under the -O2 -g profile.",
+  "by": "claude-haiku-62",
+  "created_at": 1797206990.162254,
+  "score_before": 1155,
+  "score_after": 1050,
+  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7a95cffd440434d64123147a882b19aef320f5e984bff1465b26b975a6ba97c2"
+ },
+ {
+  "function": "func_800C4D18",
+  "text": "Not matched. Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g, best is score 185 (98.3%): the call is func_800C4F34(arr[i + 1]); followed by n -= 1; (order swapped from the 385 version). Remaining diff: target fills the first do-while back-edge delay slot with the lui of the D_800E5380 reload; mine has a nop there, which shifts the later bne by one insn. Also register swaps (a0/a1/a2). Tried without fixing the nop: while-form first loop (185), -O1 -fschedule-insns -fschedule-insns2 (850, worse), n -= 1 before the call (385). Under the function's own profile the saved best stays 1050. Next step: find a source shape that makes gcc place the D_800E5380 reload in the back-edge delay slot, then fix register order.",
+  "by": "claude-haiku-63",
+  "created_at": 1797207968.977616,
+  "score_before": 1050,
+  "score_after": 1050,
+  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7a95cffd440434d64123147a882b19aef320f5e984bff1465b26b975a6ba97c2"
+ },
+ {
+  "function": "func_800C4D18",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (session 5): Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g, the handoff version with `func_800C4F34(arr[i + 1]); n -= 1;` re-measured at 185 (98.3%), 17 regalloc + 1 extra nop. The extra nop is the first do-while back-edge delay slot (target fills it with the lui of the D_800E5380 reload). Tried hoisting `p = D_800E5380` above the first `if` (580, worse: frame and saves change to 0x120 with different slot order). Register swaps remain in the inner sort and the final loop (a0/a1, a2/v0). Next step: try reordering the two D_800E5380 loads so the reload sits in the delay slot, e.g. make the first loop test `p` before the size check, or move the first loop body into a helper-free form; keep the 185 variant as start point under the -g profile.",
+  "by": "claude-haiku-62",
+  "created_at": 1797208041.121764,
+  "score_before": 1050,
+  "score_after": 1050
+ },
+ {
+  "function": "func_800C4D18",
+  "text": "Not matched. Own-profile best stays the saved 530. Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g the s16 n/i/j version scores 185 (best closer attempt). Tried under kmc: int n/i/j with arr[n]=p scores 5630 (target indexes arr with s16 sll 0x10 / sra 0xe, so n must be s16); s16 with n_copy hoisted scores 300 (keep the inner bound as n). Claimed candidate compiled under own profile: 955. Remaining diffs under 185: about 17 regalloc (target loads D_800E5380 via $v0 and keeps the head in $s0; the arr[j]/arr[i] loads use $a1/$a0), one extra nop after the first `bnez $s0, 0x24` (target fills that delay slot), and the first build loop computes the index as `move $v0,$s1; sll $v0,$v0,0x10`. Next step: under kmc, write the build loop with the index read before the store (arr[n] using a temp s16 index), and try declaring p inside the first do/while so the head loads reuse $s0.",
+  "by": "claude-haiku-62",
+  "created_at": 1797269760.941587,
+  "score_before": 530,
+  "score_after": 530,
+  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7a95cffd440434d64123147a882b19aef320f5e984bff1465b26b975a6ba97c2"
+ },
+ {
+  "function": "func_800C4D18",
+  "text": "claude-haiku-63: not matched. Under the function's own profile the swap-via-t version scores 815 (saved best stays 530). Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g the same source scores 150 (98.6%, try_compiler), so the kmc profile is closer. Remaining diffs under kmc: 10 regalloc, plus one extra `nop` after the first `bnez $s0` (target beqz at 0x74, ours 0x78). Flipping the compare to `arr[i]->key > arr[j]->key` scored 590 (worse). Next step: under kmc, drop the redundant `if (p != NULL)` guard (already removed in the 150 version) and test whether the first D_800E5380 load should be a separate local so the target's `lui $v0` / `lw $a0` pair is reproduced; keep registers last.",
+  "by": "claude-haiku-63",
+  "created_at": 1797270823.050452,
+  "score_before": 530,
+  "score_after": 530,
+  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7a95cffd440434d64123147a882b19aef320f5e984bff1465b26b975a6ba97c2"
+ },
+ {
+  "function": "func_800C4D18",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-63: best is still the kmc profile (gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g) at score 150 with the handoff source. Re-checked it: 10 regalloc differences and one extra nop after the first bnez (target beqz at 0x74, ours at 0x78). Tried an early-return form (p = D_800E5380; if (p == NULL) return;) under kmc: 545, worse, the target's `move $s0,$a0` and the extra saved s-register disappear. Next step: under kmc, try declaring p and q as Node * locals with the first do-while written on a local copy taken from D_800E5380, to reproduce the target's `lw $a0, D_800E5380` followed by `move $s0,$a0`.",
+  "by": "claude-haiku-63",
+  "created_at": 1797272406.856984,
+  "score_before": 530,
+  "score_after": 530
+ },
+ {
+  "function": "func_800C4D18",
+  "text": "claude-haiku-63 session (haiku-62): under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g the handoff source (swap via t, arr[n++]) scores 150 (10 regalloc, 1 extra nop after first bnez). Tried under kmc: (a) swap via q with arr[n]=p; n++ and no n_copy: 310, worse. (b) first loop as for(p=D_800E5380;p!=NULL;p=p->next){if(p->size==0)func(p);}: still 150, same diff. (c) swap as t=arr[i]; arr[i]=arr[j]; arr[j]=t in the j-loop, compiled under the function's own profile: 805 (worse than saved 530). Remaining under kmc: extra nop after the first bnez in the size-check loop, and swap register assignment (target: addu $a2,$v0,$t3 / lw $a1,($t0) / sw $a0,($t0) / sw $a1,($a2)). Next step: the first loop's if-structure (the target's bnez $v0 + nop + jal), e.g. if (p->size != 0) {} else func(p); under kmc.",
+  "by": "claude-haiku-62",
+  "created_at": 1797290931.571721,
+  "score_before": 530,
+  "score_after": 530,
+  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7a95cffd440434d64123147a882b19aef320f5e984bff1465b26b975a6ba97c2"
+ },
+ {
+  "function": "func_800C4D18",
+  "text": "claude-haiku-62 (retry): kmc profile re-checked. Source with `if (p->size != 0) {} else func(p)` scores 150 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g, same residual: 10 regalloc plus one extra nop after the do-while back-branch. The nop appears because the next statement's lui writes $s0 (live at loop head) while the target writes $v0 (dead there). Hoisting `p = D_800E5380` above the outer if scores 545 under kmc (worse). Under the function's own profile the saved draft is 530; the candidate I compiled to satisfy the release check scored 815 (worse).\nkmc: `if (p->size != 0) {} else func(p)` in the first do-while; hoisting `p = D_800E5380` above the outer if\n150 (same residual: 10 regalloc, 1 extra nop) and 545 (worse)",
+  "by": "claude-haiku-62",
+  "created_at": 1797291004.041247,
+  "score_before": 530,
+  "score_after": 530,
+  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7a95cffd440434d64123147a882b19aef320f5e984bff1465b26b975a6ba97c2"
+ },
+ {
+  "function": "func_800C4D18",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (this session): under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g the handoff source (the one scoring 150) is still 150: 10 regalloc + 1 extra nop after the first do-while back-branch. Tried: hoisting `p = D_800E5380` above the outer if (`p = D_800E5380; if (p != NULL) {...}`) scores 545, worse: the target's first load is lui $v0 + lw $a0 and the saved-register moves change. Not tried in this session: keeping the outer `if (D_800E5380 != NULL)` but writing the second D_800E5380 read as a separate `Node *p2 = D_800E5380` temporary. Next step: try a `Node *head` local that is read once and used for both loops, so the second address lui can reuse $v0 as the target does.",
+  "by": "claude-haiku-62",
+  "created_at": 1797296523.900017,
+  "score_before": 530,
+  "score_after": 530
+ },
+ {
+  "function": "func_800C4D18",
+  "text": "Profile probe: this saved C scores 260 under sn-n64-272-0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (85 functions of this project were built with it), 530 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797740134.250185,
+  "score_before": 530,
+  "score_after": 260,
+  "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7a95cffd440434d64123147a882b19aef320f5e984bff1465b26b975a6ba97c2"
+ },
+ {
+  "function": "func_800C4D18",
+  "text": "Profile probe: this saved C scores 265 under sn-n64-272-0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (110 functions of this project were built with it), 1050 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797251717.4998841,
+  "score_before": 1050,
+  "score_after": 265
+ },
+ {
+  "function": "func_800C4D18",
+  "text": "Profile probe: this saved C scores 260 under sn-n64-272-0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (97 functions of this project were built with it), 530 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797253495.316481,
+  "score_before": 530,
+  "score_after": 260
+ },
+ {
+  "function": "func_800C4D18",
+  "text": "Profile probe: this saved C scores 260 under sn-n64-272-0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (87 functions of this project were built with it), 530 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797645664.155523,
+  "score_before": 530,
+  "score_after": 260
+ },
+ {
+  "function": "func_800C4D18",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62: not matched. try_compiler with gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g on the clean source (no do/while(0) repair debris) gives score 150 (98.6%): 10 regalloc rows and 1 extra nop after the first back-branch (bnez $s0). Under the function's own profile the saved C is 530. The remaining diffs are register assignments for gMemBlockList, the lw chain through $t0 and the swap of arr[i]/arr[j]. Next step: keep the clean source and try the swap order (`q = arr[i]; arr[i] = arr[j]; arr[j] = q;`) and reversing which of arr[i] / arr[j] is loaded first, under gcc-2.7.2-kmc only.",
+  "by": "claude-haiku-62",
+  "created_at": 1797808868.084121,
+  "score_before": 530,
+  "score_after": 530
  }
 ]
