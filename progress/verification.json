@@ -34795,6 +34795,96 @@
    "vram": 2148331472,
    "unit": "local_source_382252089911",
    "mode": "rom"
+  },
+  "func_800C5B4C": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "7c670b224acfa960df902c866febb679806cb3fb"
+   },
+   "symbols_sha256": "544d79c185553074be58bab5443aa824d8504a450f1fbeadc42728141e9361f5",
+   "recorded_at": 1797880550.6104581,
+   "attempt_id": 382252099832,
+   "source_sha256": "064b7d323c0c50663735a2782554a59ebba8f2b5e759c9fa015d10c2bbafd155",
+   "header_sha256": "ef50537ec77316eb192f158f3d32bf754164d7075a43c62f8fe0b366d851fff3",
+   "context_version": 227,
+   "compiler": {
+    "toolchain": "sn-n64-272-0006",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-272-0006",
+    "registry_sha256": "512c2c5d983b75afa69fa0a535bf279b937474828af0baa3c97aab695eeb0539",
+    "install_sha256": "0ab5a4aa859c6f14d7e0f32f49d8a61121298707bd4983b7feaca83576bee247",
+    "executables": {
+     "cc1n64.exe": "b214ac010442ce04d00f6b7dd854a8f057b71a8d1c4348b8a65b0c5b9903b1c6"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-272-0006",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "7c670b224acfa960df902c866febb679806cb3fb",
+     "game_code": "NFOE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/mcp-gateway/decomp-mcp-gateway",
+     "sn64",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cc1n64.exe",
+     "--cxx",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cc1pln64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas"
+    ],
+    "language": "c",
+    "context_unit": "local_source_382252089823",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "ef50537ec77316eb192f158f3d32bf754164d7075a43c62f8fe0b366d851fff3"
+   },
+   "target_sha256": "2e2104c975871883b5b23891bca1d10e2516f96fbcfef3f733dd462b0c72a8cd",
+   "relocations_sha256": "9c931ce49556574449115f83127f9114feea046a9c92fc2ae40e6354c7041ddc",
+   "vram": 2148293452,
+   "unit": "local_source_382252089823",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -35278,7 +35368,8 @@
   "ef356126d628757ea990beffb8b47740e9667fbec6cd2c2525574d00020dbb3c": "typedef struct { s32 phase; s32 *values; s32 count; f32 time; } MissionEntry;\ntypedef struct { u8 pad0[0x24]; char *lines[5]; u8 pad38[0x10]; char slots[1]; } MissionText;\ntypedef struct { s16 unk0; s16 a; s16 b; s16 c; } SceneSteps;\ns32 sprintf();\ns32 recordStoreSlotWords();\nextern s16 gPhaseIndex;\nextern s32 gPhaseFlags;\nextern f32 D_800220A0;\nextern s32 gLanguageIndex;\nextern s16 D_8004010E;\nextern MissionEntry gMissionEntryTable[][5];\nextern MissionText D_800E3B44;\nextern char *D_800E3D04[];\nextern char *gMissionNameTable[][5];\nextern s32 D_80176320;\nextern SceneSteps gSceneStepTable;\n\nvoid func_800CF454(void) {\n    s32 i;\n    s32 n;\n\n    for (i = 0; i < 8; i++) {\n        if (gMissionEntryTable[i][gLanguageIndex].phase == gPhaseIndex) {\n            D_80176320 = i;\n            sprintf(D_800E3B44.lines[gLanguageIndex], \"%s%s\", D_800E3D04[gLanguageIndex], gMissionNameTable[gPhaseIndex][gLanguageIndex]);\n            recordStoreSlotWords(gMissionEntryTable[i][gLanguageIndex].values, D_800E3B44.slots, gMissionEntryTable[i][gLanguageIndex].count);\n            gPhaseFlags |= 0x800;\n            D_800220A0 = gMissionEntryTable[i][gLanguageIndex].time;\n            gPhaseIndex = gMissionEntryTable[i][gLanguageIndex].phase;\n            n = D_8004010E * i;\n            gSceneStepTable.a = n & 0xF;\n            gSceneStepTable.b = (n + 1) & 0xF;\n            gSceneStepTable.c = (n + 2) & 0xF;\n            break;\n        }\n    }\n}\n",
   "2335179ce249cd3d2844bd469eef58cfc6a41b8494e280336f9f22e79c235d6b": "typedef struct { u16 type; u8 status; u8 err; } ContStatus;\ntypedef struct { u8 pad[0x68]; } Pfs;\ntypedef struct { u8 present; u8 state; } Pak;\ns32 osMotorInit(void *, Pfs *, s32);\nextern s32 D_800287BC;\nextern u8 pfsRequestQueue[];\nextern ContStatus D_8008E708[];\nextern Pfs D_8008EBA0[];\nextern Pak D_8008ED40[];\n\nvoid func_8000B5D0(void) {\n    s32 i;\n\n    for (i = 0; i < 4; i++) {\n        if (!(D_8008E708[i].err & 8)) {\n            if (osMotorInit(pfsRequestQueue, &D_8008EBA0[i], i) == 0) {\n                D_8008ED40[i].present = 1;\n            }\n        } else {\n            D_8008ED40[i].present = 0;\n        }\nif (D_8008ED40[i].present) { D_8008ED40[i].state = 0x16; } else { D_8008ED40[i].state = 0x17; }\n    }\n    D_800287BC = -1;\n}\n",
   "c671614669986c1e8e02fa98e40e50df2c9387fe44af4f3c40b9f09da1c0e6a7": "void osViSetSpecialFeatures();\nvoid osViBlack();\ns32 func_80002E80();\ns32 memBlockPoolInit();\ns32 func_800CA024();\ns32 func_800CA98C();\ns32 frameBuffersInit();\nextern s16 gPhase;\nextern u16 gPhaseIndex;\nextern s32 gPhaseFlags;\nextern s8 D_800220A4;\nextern u8 D_800220AB;\nextern s8 gSlotCountdownEnabled;\nextern s32 phaseState;\nextern s8 D_8004013C;\ntypedef struct { u16 id; u16 phase; } PhaseRec;\nextern PhaseRec D_800DBAA0[];\nextern char gCrashFramebuffer[];\nextern char D_803B5000[];\nextern char D_803DA800[];\n\nvoid func_800C4780(void) {\n    memBlockPoolInit();\n    osViBlack(1);\n    frameBuffersInit();\n    osViBlack(0);\n    osViSetSpecialFeatures(0x42U);\n    if (!(gPhaseFlags & 0x2000) && gPhase == 1 && D_8004013C >= 0 && D_800220A4 == gPhase) {\n        if (D_800220AB == 4) {\n            if (phaseState == 7) {\n                gPhaseFlags |= 0x10000;\n                gPhaseIndex = 0x1D;\n                phaseState = 0;\n                func_800CA024();\n                if (phaseState == 0) {\n                    func_800CA98C();\n                }\n            } else {\n                gPhaseFlags |= 0x10000;\n                phaseState = 3;\n            }\n        } else {\n            gPhaseIndex = D_800DBAA0[D_800220AB++].phase;\n        }\n    } else {\n        func_800CA024();\n        if (phaseState == 0) {\n            func_800CA98C();\n        }\n    }\n    func_80002E80(gCrashFramebuffer, 0, 0x25800);\n    func_80002E80(D_803B5000, 0, 0x25800);\n    func_80002E80(D_803DA800, 0, 0x25800);\n    gSlotCountdownEnabled = 0;\n}",
-  "71f450578ecbadaeb628f3a4c4eadd1b1aebe618afc66305dc55b49c703d0024": "typedef struct { char pad[0xc]; u8 *ptr; } Blob;\ntypedef struct { s32 title; s32 text; } Line;\ns32 sprintf();\ns32 func_800C8418();\ns32 fontStringWidth();\nextern s32 gLanguageIndex;\nextern Blob gCspBankPtrs;\nextern char *D_800E2A18[][5];\nextern char *D_800E2B30[][5];\nextern Line *D_800E2DF8[];\nextern s32 D_800E2E08[];\n\nvoid func_800CEFD0(s32 arg0) {\n    char sp20[0x100];\n    s16 y;\n    s32 n;\n    s32 i;\n    Line *line;\n\n    y = 0x4B;\n    line = D_800E2DF8[arg0];\n    n = D_800E2E08[arg0];\n    for (i = 0; i < n; i++) {\n        sprintf(sp20, \"%s - \", D_800E2B30[line->title][gLanguageIndex]);\n        func_800C8418(gCspBankPtrs.ptr, sp20, (s16)(0xAA - fontStringWidth(sp20, gCspBankPtrs.ptr)), y, 0xD2, 0xB8, 0xC, 0xFF);\n        func_800C8418(gCspBankPtrs.ptr, D_800E2A18[line->text][gLanguageIndex], 0xAA, y, 0xD2, 0xB8, 0xC, 0xFF);\n        y += *gCspBankPtrs.ptr;\n        line++;\n    }\n}\n"
+  "71f450578ecbadaeb628f3a4c4eadd1b1aebe618afc66305dc55b49c703d0024": "typedef struct { char pad[0xc]; u8 *ptr; } Blob;\ntypedef struct { s32 title; s32 text; } Line;\ns32 sprintf();\ns32 func_800C8418();\ns32 fontStringWidth();\nextern s32 gLanguageIndex;\nextern Blob gCspBankPtrs;\nextern char *D_800E2A18[][5];\nextern char *D_800E2B30[][5];\nextern Line *D_800E2DF8[];\nextern s32 D_800E2E08[];\n\nvoid func_800CEFD0(s32 arg0) {\n    char sp20[0x100];\n    s16 y;\n    s32 n;\n    s32 i;\n    Line *line;\n\n    y = 0x4B;\n    line = D_800E2DF8[arg0];\n    n = D_800E2E08[arg0];\n    for (i = 0; i < n; i++) {\n        sprintf(sp20, \"%s - \", D_800E2B30[line->title][gLanguageIndex]);\n        func_800C8418(gCspBankPtrs.ptr, sp20, (s16)(0xAA - fontStringWidth(sp20, gCspBankPtrs.ptr)), y, 0xD2, 0xB8, 0xC, 0xFF);\n        func_800C8418(gCspBankPtrs.ptr, D_800E2A18[line->text][gLanguageIndex], 0xAA, y, 0xD2, 0xB8, 0xC, 0xFF);\n        y += *gCspBankPtrs.ptr;\n        line++;\n    }\n}\n",
+  "064b7d323c0c50663735a2782554a59ebba8f2b5e759c9fa015d10c2bbafd155": "typedef struct { u32 w0; u32 w1; } Gfx_;\nextern Gfx_ *D_8004011C;\nextern u16 gSceneStateFlags;\nextern s16 gFadeAlpha;\nextern u32 *D_800E54C0[][2];\nvoid guScaleF(void *, f32, f32, f32);\nvoid guTranslateF(void *, f32, f32, f32);\ns32 matrixPoolAlloc(void);\nvoid guMtxCatF(void *, void *, void *);\nvoid guMtxF2L(void *, s32);\n\nvoid func_800C5B4C(void *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4, s16 arg5, f32 arg6) {\n    f32 sp10[4][4];\n    f32 sp50[4][4];\n    f32 scale;\n    s32 mtx;\n    f32 f;\n\n    mtx = matrixPoolAlloc();\n    scale = arg6 * 0.75f;\n    if (gSceneStateFlags & 8) {\n        f = gFadeAlpha;\n        f *= 0.023529414f;\n        arg5 = f;\n    }\n    if (arg5 != 6) {\n        if (arg5 != 0) {\n            if (arg5 >= 7) {\n                arg5 = arg5 - 5;\n            } else {\n                arg5 = 5 - arg5;\n            }\n            f = scale * (arg5 * 0.2f);\n        } else {\n            f = scale;\n        }\n        guTranslateF(sp10, arg1, arg2, arg3);\n        if (arg0 != NULL) {\n            guMtxCatF(arg0, sp10, sp10);\n        }\n        guScaleF(sp50, f, f, f);\n        guMtxCatF(sp50, sp10, sp10);\n        guMtxF2L(sp10, mtx);\n        { Gfx_ *g = D_8004011C++; g->w0 = 0x01040040; g->w1 = mtx; }\n        { Gfx_ *g = D_8004011C++; g->w0 = 0x06000000; g->w1 = *D_800E54C0[arg4][0]; }\n        { Gfx_ *g = D_8004011C++; g->w0 = 0xBD000000; g->w1 = 0; }\n    }\n}\n"
  },
  "headers": {
   "cf2bb7e9a177b70e11bb7a64aa872d3a35df3372b69c60d17d346f8a4fa4410f": "/* context.h for Forsaken: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n\n/* Audio envelope mixer object (alEnvmixer). Fields after 0x14 are named only by\n * their offsets so far; the base object at 0x00-0x13 is set up by its constructor. */\ntypedef struct AlEnvmixer {\n    u8 base[0x14];\n    s32 buffer;      /* 0x14: heap block from alHeapDBAlloc */\n    s16 unk18;\n    s16 unk1A;\n    s16 unk1C;\n    s16 unk1E;\n    s16 unk20;\n    s16 unk22;\n    s16 unk24;\n    s16 unk26;\n    s16 unk28;\n    s16 unk2A;\n    s16 unk2C;\n    s16 unk2E;\n    s32 unk30;\n    s32 unk34;\n    s32 unk38;\n    s32 unk3C;\n    s32 unk40;\n    s32 unk44;\n    s32 unk48;\n} AlEnvmixer;\n",
