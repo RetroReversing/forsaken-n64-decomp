@@ -2401,14 +2401,6 @@
   "score_after": 15070
  },
  {
-  "function": "func_800CCEBC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted. The m2c draft (sn-n64-272-0004 -O2 profile) uses M2C_FIELD macros and raw display-list word writes (0xB7000000, 0xBC000002, 0xE7000000 and so on), so it needs a clean rewrite before any compile. It is 1756 bytes with a 0x10-byte sp10 matrix passed to guRotateRPYF, several sprintf calls, and a loop clearing 10 x 3 bytes. Neighbours in the same unit may use -O1; check that before the first compile. Next step: write the display-list pointer writes as u32 stores through a Gfx-style pointer, then compile at -O1 to see whether the frame and saved-register set match.",
-  "by": "claude-haiku-63",
-  "created_at": 1797190539.8932061,
-  "score_before": 26779,
-  "score_after": 26779
- },
- {
   "function": "func_80002064",
   "text": "Releasing unmatched: the target is ~479 instructions with a jump table whose ROM entries I could not reconcile with the switch case order, and the only tested rewrite (score 35942) was a stub. Saved best is the m2c draft (20290, rev 3d0d30585438eceda5aa). Next step: check jtbl_80000648 in the ROM against case labels 0-6 to fix the switch shape, then rebuild the 0x38-byte frame (ra, s0-s7) and the case-0 modulo sequences (signed %8/%5/%7/%3/%2 via guRandom) before touching registers.",
   "by": "claude-haiku-63",
@@ -3337,15 +3329,6 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d4de3e9dc78fd2f37bc5d398219b9982939623af9be0bfd0c2a6d84a697e437e"
  },
  {
-  "function": "func_800CCEBC",
-  "text": "No match; stopping here because the next compile cannot be judged until the link is clean. The draft (plain C rewrite of the m2c output) scores 27586 under the function's own -O2 profile, worse than the saved best 26779. The linker reports .rdata+0x0 and .rdata+0x10 references that the ROM code does not have: those come from the inline string literals \"MISSION : %s\" and \"STATUS : %s\" (and the D_800B9490 format). Blocker: the original has these as separate rodata symbols, and I have not identified which. Next step: find the rodata symbols for these format strings (search_rom or read_data near the literal's address), replace the inline literals with them, and recompile before tuning the float global load order (the target loads all D_800DD500..D_800DD514 with lui first).",
-  "by": "claude-haiku-62",
-  "created_at": 1797195332.239574,
-  "score_before": 26779,
-  "score_after": 26779,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6967caad24d4f30a3ea1b4637b59a3ad2957ae59138b2ff124d96ff7bad1bad0"
- },
- {
   "function": "func_80002064",
   "text": "Releasing now: this cannot get closer in this session. The target is 479 instructions with a 7-entry jump table at jtbl_80000648 whose ROM entries (0x80002298, 0x800020B8, 0x800020EC, 0x80002144, 0x800021A8, 0x800021FC, plus the first entry) do not match the case order I tried; my switch-only stub scores 36197 and the saved draft scores 20290. Writing the case-0 block (guRandom-driven position picks into D_80040150 with %8 wrapping, the 8-bit mask loop over D_800220A8, and the D_800220C8 counter) is needed before any register tuning. Next step: map each jump-table entry in the ROM to its case block with get_assembly, then rebuild the full body from the saved draft starting from the case-0 path.",
   "by": "claude-haiku-62",
@@ -4112,15 +4095,6 @@
   "created_at": 1797199561.063186,
   "score_before": 15070,
   "score_after": 15070
- },
- {
-  "function": "func_800CCEBC",
-  "text": "Releasing now: the candidate at revision 66f95cab644a8f0e592f is the best measured (26779, 39.0% match). It cannot get closer until the link is clean: the inline sprintf literals (\"MISSION : %s\", \"STATUS : %s\", \"EINSATZ : %s\", and similar) make the linker report .rdata+0x0 and .rdata+0x10 references the ROM does not have. Next step: move every format literal into the original data (D_800B9490 and the D_800DD318 / D_800DD4A4 tables), or rewrite them as the same D_ symbols, then rerun the compile before judging instruction order. The target starts with lui $t2,%hi(D_800DD500) and lui $v0,%hi(D_800DD50C), so check the order of the first three float adds next.",
-  "by": "claude-haiku-62",
-  "created_at": 1797199681.519574,
-  "score_before": 26779,
-  "score_after": 26779,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6967caad24d4f30a3ea1b4637b59a3ad2957ae59138b2ff124d96ff7bad1bad0"
  },
  {
   "function": "func_80002064",
@@ -5962,14 +5936,6 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d4de3e9dc78fd2f37bc5d398219b9982939623af9be0bfd0c2a6d84a697e437e"
  },
  {
-  "function": "func_800CCEBC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted beyond reading the handoff. The draft is the m2c output with M2C_FIELD macros, raw display-list word writes, and a broken do/while loop with goto. It needs a clean rewrite before any compile. Next step: run try_compiler(function=\"func_800CCEBC\", compiler=\"sn-n64-272-0006\", flags=\"-G0 -mips3 -O2 -mgas -meb -mhard-float\", source=<the 16833 C>) to check whether that profile matches the recorded near-miss. If it does not, rewrite the display-list section with typed u32 writes.",
-  "by": "claude-haiku-62",
-  "created_at": 1797272132.639806,
-  "score_before": 19989,
-  "score_after": 19989
- },
- {
   "function": "func_800C70E8",
   "text": "claude-haiku-63: compiled the saved C under the function's own profile: score 11270 (73.5%), not a match. Under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (try_compiler) the same source scores 10730. The first 15 target rows are the prologue setup: the target loads D_800E5450, D_800E5454, D_800E5452 and D_800E545C high parts up front and computes the D_800E53A0 base once into s7; the candidate instead builds D_800E53A0 into v0 and copies it into s0, then reloads. The per-4-byte copies from D_8008E708 / D_8008ED48 use lwl/lwr pairs in the target and plain lw/sw in the candidate. Not attempted: rewriting the loop with explicit struct pointers. Next step: rewrite the prologue so the D_800E53A0 base is one pointer used for both s0 and s2 with the stride-0x18 slots, and check the copy of the 4-byte values with a packed type first.",
   "by": "claude-haiku-63",
@@ -6139,15 +6105,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:ed9bd3159f35e620c0d046ddf06d43b9e07bd08ceb82e52ef11d405ee627ec38"
  },
  {
-  "function": "func_800CCEBC",
-  "text": "(claude-haiku-63, this session) Not matched; nothing saved. Mistake to note: I compiled a 30-line stub as a probe, which replaced the working candidate (score 43556). The saved best 19989 is what the next agent inherits; use get_candidate(base=\"saved_best\"), not the current revision. The m2c draft has a broken do/while with goto loop_2 and a __repair_addr temp that should be replaced with plain loops. The target is 439 insns: a matrix/guRotateRPYF setup, a 10-iteration loop clearing 3-byte strides of D_800DD4A4, display-list writes via D_8004011C (u64/word pairs, 0xB7/0xBC/0xE7/0xB6 opcodes), 10 sprintf calls, and a tail with D_800E5450 flag checks. Next step: rebuild the function in pieces, starting with the display-list header section (lui D_800DD500 ... guRotateRPYF) and checking each block against the assembly before writing the sprintf tail; do not reuse the stub.",
-  "by": "claude-haiku-63",
-  "created_at": 1797273230.260225,
-  "score_before": 26779,
-  "score_after": 26779,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6967caad24d4f30a3ea1b4637b59a3ad2957ae59138b2ff124d96ff7bad1bad0"
- },
- {
   "function": "func_80002064",
   "text": "claude-haiku-62: (1) try_compiler with sn-n64-272-0006 on the 19520 variant: still 19520 (59.2%). (2) Separate-tail rewrite (cases 1/2 each with their own stores and returns, no shared block_4 label): compile_and_diff scored 20570 (57.0%), worse than the saved best 20145. The first differing rows are the function prologue and the sltiu/beqz guard (target uses $v0 for the guard, mine $a0), and the switch dispatch is a different jump-table shape. The linker still rejects MULTU_HI as an unknown symbol, so the switch-table and the guRandom-modulo sequences cannot be judged cleanly until that is named. Next step: rename or resolve the MULTU_HI address (it is the mult-hi from the 0xAAAAAAAB division by 3), then rewrite the dispatch so the jump table is the first thing compared, rather than the case bodies.",
   "by": "claude-haiku-62",
@@ -6267,15 +6224,6 @@
   "score_before": 22529,
   "score_after": 22529,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:8d0791a4f9b05eb209774e5bb046f7bd7140708ac47e296a7d2f3b09f76ead5a"
- },
- {
-  "function": "func_800CCEBC",
-  "text": "Not matched. Best 19989 (54.4%) at revision aaf8252f812435b9d7ab: the saved draft with `(s8 *)var_t2 += 3;` changed to `var_t2 = (s32 *)((char *)var_t2 + 3);`. Target is 439 insns, mine 444. Remaining diffs: target frame is -0x70 and mine is -0x40. Also the target loads D_800DD500/504/508 in a different order, and the display-list block is in a different order. The link also reports unresolved .rdata refs (+0x0, +0x10) and a HI16 on D_800E5454. The draft still has the goto loop_2 and the `__repair_addr` temp. Next step: rewrite the 3-float update and guRotateRPYF block so the lwc1 order matches the target (D_800DD500 first, from t2), then fix the frame size to -0x70 by adding the missing locals, then registers last.",
-  "by": "claude-haiku-62",
-  "created_at": 1797273879.89993,
-  "score_before": 26779,
-  "score_after": 19989,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6967caad24d4f30a3ea1b4637b59a3ad2957ae59138b2ff124d96ff7bad1bad0"
  },
  {
   "function": "unsignedDiv64",
@@ -7000,15 +6948,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:192ec4ac6348fe2f35dddcb9cfcfbaa6084414534f99ea33efc812b64e9fa622"
  },
  {
-  "function": "func_800CCEBC",
-  "text": "Not matched; nothing saved. Current is restored to saved_best eb047213aa24 (19989). This session's rewrites were stubs and not useful: a clean version with a Gfx2 display-list helper and inner clear loop scored 43076 (96 insns), and a version adding the func_800CC7E0 and func_800CCBDC calls scored 41933 (123 of 439 insns). What the target shows: the frame is -0x70 and saves s0 and s3-s6 plus ra, so the body keeps many values live across the sprintf/func_800CC7E0 calls. Its D_800DD500/504/508 loads come before the matrix call, in a different order. The sprintf block needs the full nested index expression. Why release now: the stub-based approach can't get closer without the full control flow, and that needs a fresh get_assembly walk. Next step: write the full body from the 439-insn target in order (the loop, then the display list, then the 10 sprintf calls, then the func_800CC084 branches), and only then tune registers.",
-  "by": "claude-haiku-62",
-  "created_at": 1797294377.057438,
-  "score_before": 19989,
-  "score_after": 19989,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6967caad24d4f30a3ea1b4637b59a3ad2957ae59138b2ff124d96ff7bad1bad0"
- },
- {
   "function": "func_80002064",
   "text": "claude-haiku-62: releasing after the next-step compile. Reason it can't get closer at my effort: about 373 of ~480 target rows mismatch, so this is a structural gap, not a register one. Tried this session: try_local_repairs on 2a6287e22bd3 (6 variants, none better than 20145; hoisting &D_80040150 scored 31355; temp rename, u16 var_s4, branch flip all left 20145). The sn-n64-272-0006 19150 variant was not re-compiled here. Next step for a stronger agent: compile the 19150 variant with try_compiler, then rebuild the switch/guard so the sltiu uses $v0 and the callee arg setup for func_800073F0 matches. The MULTU_HI intrinsic needs a symbol or an explicit divide rewrite.",
   "by": "claude-haiku-62",
@@ -7341,15 +7280,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:192ec4ac6348fe2f35dddcb9cfcfbaa6084414534f99ea33efc812b64e9fa622"
  },
  {
-  "function": "func_800CCEBC",
-  "text": "Not matched; nothing saved. Restored saved_best eb047213aa24 (historical 19989, not reverified this session). This session I compiled a hand-written stub (abcc140e7d18b0563cfc, 159 of 439 insns, score 36419). It dropped the sprintf/func_800CC7E0 blocks and the second loop, so it tells us nothing about the real structure. Target facts: frame -0x70 (mine -0x40), and the D_800DD500/504/508 loads come in a different order from the rotation block. Next step: start from saved_best and fix the frame size first. Add a local array (for example a 0x30-byte Mtx or Gfx temp) before any register-level tuning. Try sn-n64-272-0006 first (16803 in the handoff).",
-  "by": "claude-haiku-62",
-  "created_at": 1797332129.467465,
-  "score_before": 19989,
-  "score_after": 19989,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6967caad24d4f30a3ea1b4637b59a3ad2957ae59138b2ff124d96ff7bad1bad0"
- },
- {
   "function": "func_80002064",
   "text": "Releasing: cannot get closer from this claim. Restored saved best (rev 85a220812678, score 20125, 57.9%). Blockers outside the C: (1) MULTU_HI is an unnamed symbol in the linker output; the divide-by-7/mod-8 sequences need it named or resolved (rename_symbol/resolve_addresses) before permutations. (2) jtbl_80000648 data in the build differs from ROM at 0x8000064B-0x80000664, so the switch on D_800220B0 cannot match until the table data is fixed. Tried: a stub body scored 47705 (worse, do not reuse). Next step: fix jtbl_80000648 data/extent and name MULTU_HI, then retry saved best with the branch_orientation repair family (sltiu/beqz order at rows 11-12).",
   "by": "claude-haiku-62",
@@ -7384,14 +7314,6 @@
   "score_before": 11270,
   "score_after": 11270,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:192ec4ac6348fe2f35dddcb9cfcfbaa6084414534f99ea33efc812b64e9fa622"
- },
- {
-  "function": "func_800CCEBC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (run 4): Not attempted in this session beyond reading the handoff; no compile run. The saved draft is a display-list stub-heavy m2c output (1756 bytes, 439 insns). Handoff evidence says the sprintf and func_800CC7E0 blocks and the second loop were missing in earlier stub rewrites, which scored far worse, so a structural rewrite needs the full block order first. Next step: compile the saved draft once under sn-n64-272-0006 with the closer source, then fix the FP add order (D_800DD500/504/508 pairs) from the residual.",
-  "by": "claude-haiku-62",
-  "created_at": 1797333767.038902,
-  "score_before": 19989,
-  "score_after": 19989
  },
  {
   "function": "func_80002064",
@@ -7551,15 +7473,6 @@
   "score_before": 20125,
   "score_after": 19520,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:bda18afee4509567d6887acb5b337b54b3d5006d55e68760f92db3de33bbd5bf"
- },
- {
-  "function": "func_800CCEBC",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 20573 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 28373 under its own settings (the saved C: 16835); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797740145.515813,
-  "score_before": 16835,
-  "score_after": 20573,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6967caad24d4f30a3ea1b4637b59a3ad2957ae59138b2ff124d96ff7bad1bad0"
  },
  {
   "function": "pfsPostRequest",
@@ -8246,14 +8159,6 @@
   "score_after": 455
  },
  {
-  "function": "func_800CCEBC",
-  "text": "Profile probe: this saved C scores 18238 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (42 functions of this project were built with it), 20964 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797253871.0422568,
-  "score_before": 20964,
-  "score_after": 18238
- },
- {
   "function": "func_800C4FC0",
   "text": "Profile probe: this saved C scores 10 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (51 functions of this project were built with it), 130 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -8334,14 +8239,6 @@
   "score_after": 10520
  },
  {
-  "function": "func_800CCEBC",
-  "text": "Profile probe: this saved C scores 16803 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (57 functions of this project were built with it), 19989 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797645768.8753479,
-  "score_before": 19989,
-  "score_after": 16803
- },
- {
   "function": "func_800C7A2C",
   "text": "Profile probe: this saved C scores 41410 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 56100 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -8350,28 +8247,12 @@
   "score_after": 41410
  },
  {
-  "function": "func_800CCEBC",
-  "text": "Profile probe: this saved C scores 13682 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 18783 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797648098.572185,
-  "score_before": 18783,
-  "score_after": 13682
- },
- {
   "function": "func_80008C4C",
   "text": "Profile probe: this saved C scores 29306 under sn-n64-272-0004 -G0 -mips3 -O1 -mgas -meb -mhard-float (another optimisation level of its compiler), 33628 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797648298.555465,
   "score_before": 33628,
   "score_after": 29306
- },
- {
-  "function": "func_800CCEBC",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 20573 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 28373 under its own settings (the saved C: 17213); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797651817.866304,
-  "score_before": 17213,
-  "score_after": 20573
  },
  {
   "function": "func_80008C4C",
@@ -8614,15 +8495,6 @@
   "score_before": 22434,
   "score_after": 20099,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:8d0791a4f9b05eb209774e5bb046f7bd7140708ac47e296a7d2f3b09f76ead5a"
- },
- {
-  "function": "func_800CCEBC",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 19993 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (59 functions of this project were built with it), 27953 under its own settings (the saved C: 16835); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797793636.746027,
-  "score_before": 16835,
-  "score_after": 19993,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6967caad24d4f30a3ea1b4637b59a3ad2957ae59138b2ff124d96ff7bad1bad0"
  },
  {
   "function": "func_80002064",
@@ -17398,5 +17270,133 @@
   "score_before": 8869,
   "score_after": 8869,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:5093012534b319a439585e0320d8eae9699fbb79bd13931831ead83665b5ea31"
+ },
+ {
+  "function": "func_800CCEBC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted. The m2c draft (sn-n64-272-0004 -O2 profile) uses M2C_FIELD macros and raw display-list word writes (0xB7000000, 0xBC000002, 0xE7000000 and so on), so it needs a clean rewrite before any compile. It is 1756 bytes with a 0x10-byte sp10 matrix passed to guRotateRPYF, several sprintf calls, and a loop clearing 10 x 3 bytes. Neighbours in the same unit may use -O1; check that before the first compile. Next step: write the display-list pointer writes as u32 stores through a Gfx-style pointer, then compile at -O1 to see whether the frame and saved-register set match.",
+  "by": "claude-haiku-63",
+  "created_at": 1797190539.8932061,
+  "score_before": 26779,
+  "score_after": 26779
+ },
+ {
+  "function": "func_800CCEBC",
+  "text": "No match; stopping here because the next compile cannot be judged until the link is clean. The draft (plain C rewrite of the m2c output) scores 27586 under the function's own -O2 profile, worse than the saved best 26779. The linker reports .rdata+0x0 and .rdata+0x10 references that the ROM code does not have: those come from the inline string literals \"MISSION : %s\" and \"STATUS : %s\" (and the D_800B9490 format). Blocker: the original has these as separate rodata symbols, and I have not identified which. Next step: find the rodata symbols for these format strings (search_rom or read_data near the literal's address), replace the inline literals with them, and recompile before tuning the float global load order (the target loads all D_800DD500..D_800DD514 with lui first).",
+  "by": "claude-haiku-62",
+  "created_at": 1797195332.239574,
+  "score_before": 26779,
+  "score_after": 26779,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6967caad24d4f30a3ea1b4637b59a3ad2957ae59138b2ff124d96ff7bad1bad0"
+ },
+ {
+  "function": "func_800CCEBC",
+  "text": "Releasing now: the candidate at revision 66f95cab644a8f0e592f is the best measured (26779, 39.0% match). It cannot get closer until the link is clean: the inline sprintf literals (\"MISSION : %s\", \"STATUS : %s\", \"EINSATZ : %s\", and similar) make the linker report .rdata+0x0 and .rdata+0x10 references the ROM does not have. Next step: move every format literal into the original data (D_800B9490 and the D_800DD318 / D_800DD4A4 tables), or rewrite them as the same D_ symbols, then rerun the compile before judging instruction order. The target starts with lui $t2,%hi(D_800DD500) and lui $v0,%hi(D_800DD50C), so check the order of the first three float adds next.",
+  "by": "claude-haiku-62",
+  "created_at": 1797199681.519574,
+  "score_before": 26779,
+  "score_after": 26779,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6967caad24d4f30a3ea1b4637b59a3ad2957ae59138b2ff124d96ff7bad1bad0"
+ },
+ {
+  "function": "func_800CCEBC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted beyond reading the handoff. The draft is the m2c output with M2C_FIELD macros, raw display-list word writes, and a broken do/while loop with goto. It needs a clean rewrite before any compile. Next step: run try_compiler(function=\"func_800CCEBC\", compiler=\"sn-n64-272-0006\", flags=\"-G0 -mips3 -O2 -mgas -meb -mhard-float\", source=<the 16833 C>) to check whether that profile matches the recorded near-miss. If it does not, rewrite the display-list section with typed u32 writes.",
+  "by": "claude-haiku-62",
+  "created_at": 1797272132.639806,
+  "score_before": 19989,
+  "score_after": 19989
+ },
+ {
+  "function": "func_800CCEBC",
+  "text": "(claude-haiku-63, this session) Not matched; nothing saved. Mistake to note: I compiled a 30-line stub as a probe, which replaced the working candidate (score 43556). The saved best 19989 is what the next agent inherits; use get_candidate(base=\"saved_best\"), not the current revision. The m2c draft has a broken do/while with goto loop_2 and a __repair_addr temp that should be replaced with plain loops. The target is 439 insns: a matrix/guRotateRPYF setup, a 10-iteration loop clearing 3-byte strides of D_800DD4A4, display-list writes via D_8004011C (u64/word pairs, 0xB7/0xBC/0xE7/0xB6 opcodes), 10 sprintf calls, and a tail with D_800E5450 flag checks. Next step: rebuild the function in pieces, starting with the display-list header section (lui D_800DD500 ... guRotateRPYF) and checking each block against the assembly before writing the sprintf tail; do not reuse the stub.",
+  "by": "claude-haiku-63",
+  "created_at": 1797273230.260225,
+  "score_before": 26779,
+  "score_after": 26779,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6967caad24d4f30a3ea1b4637b59a3ad2957ae59138b2ff124d96ff7bad1bad0"
+ },
+ {
+  "function": "func_800CCEBC",
+  "text": "Not matched. Best 19989 (54.4%) at revision aaf8252f812435b9d7ab: the saved draft with `(s8 *)var_t2 += 3;` changed to `var_t2 = (s32 *)((char *)var_t2 + 3);`. Target is 439 insns, mine 444. Remaining diffs: target frame is -0x70 and mine is -0x40. Also the target loads D_800DD500/504/508 in a different order, and the display-list block is in a different order. The link also reports unresolved .rdata refs (+0x0, +0x10) and a HI16 on D_800E5454. The draft still has the goto loop_2 and the `__repair_addr` temp. Next step: rewrite the 3-float update and guRotateRPYF block so the lwc1 order matches the target (D_800DD500 first, from t2), then fix the frame size to -0x70 by adding the missing locals, then registers last.",
+  "by": "claude-haiku-62",
+  "created_at": 1797273879.89993,
+  "score_before": 26779,
+  "score_after": 19989,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6967caad24d4f30a3ea1b4637b59a3ad2957ae59138b2ff124d96ff7bad1bad0"
+ },
+ {
+  "function": "func_800CCEBC",
+  "text": "Not matched; nothing saved. Current is restored to saved_best eb047213aa24 (19989). This session's rewrites were stubs and not useful: a clean version with a Gfx2 display-list helper and inner clear loop scored 43076 (96 insns), and a version adding the func_800CC7E0 and func_800CCBDC calls scored 41933 (123 of 439 insns). What the target shows: the frame is -0x70 and saves s0 and s3-s6 plus ra, so the body keeps many values live across the sprintf/func_800CC7E0 calls. Its D_800DD500/504/508 loads come before the matrix call, in a different order. The sprintf block needs the full nested index expression. Why release now: the stub-based approach can't get closer without the full control flow, and that needs a fresh get_assembly walk. Next step: write the full body from the 439-insn target in order (the loop, then the display list, then the 10 sprintf calls, then the func_800CC084 branches), and only then tune registers.",
+  "by": "claude-haiku-62",
+  "created_at": 1797294377.057438,
+  "score_before": 19989,
+  "score_after": 19989,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6967caad24d4f30a3ea1b4637b59a3ad2957ae59138b2ff124d96ff7bad1bad0"
+ },
+ {
+  "function": "func_800CCEBC",
+  "text": "Not matched; nothing saved. Restored saved_best eb047213aa24 (historical 19989, not reverified this session). This session I compiled a hand-written stub (abcc140e7d18b0563cfc, 159 of 439 insns, score 36419). It dropped the sprintf/func_800CC7E0 blocks and the second loop, so it tells us nothing about the real structure. Target facts: frame -0x70 (mine -0x40), and the D_800DD500/504/508 loads come in a different order from the rotation block. Next step: start from saved_best and fix the frame size first. Add a local array (for example a 0x30-byte Mtx or Gfx temp) before any register-level tuning. Try sn-n64-272-0006 first (16803 in the handoff).",
+  "by": "claude-haiku-62",
+  "created_at": 1797332129.467465,
+  "score_before": 19989,
+  "score_after": 19989,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6967caad24d4f30a3ea1b4637b59a3ad2957ae59138b2ff124d96ff7bad1bad0"
+ },
+ {
+  "function": "func_800CCEBC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (run 4): Not attempted in this session beyond reading the handoff; no compile run. The saved draft is a display-list stub-heavy m2c output (1756 bytes, 439 insns). Handoff evidence says the sprintf and func_800CC7E0 blocks and the second loop were missing in earlier stub rewrites, which scored far worse, so a structural rewrite needs the full block order first. Next step: compile the saved draft once under sn-n64-272-0006 with the closer source, then fix the FP add order (D_800DD500/504/508 pairs) from the residual.",
+  "by": "claude-haiku-62",
+  "created_at": 1797333767.038902,
+  "score_before": 19989,
+  "score_after": 19989
+ },
+ {
+  "function": "func_800CCEBC",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 20573 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 28373 under its own settings (the saved C: 16835); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797740145.515813,
+  "score_before": 16835,
+  "score_after": 20573,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6967caad24d4f30a3ea1b4637b59a3ad2957ae59138b2ff124d96ff7bad1bad0"
+ },
+ {
+  "function": "func_800CCEBC",
+  "text": "Profile probe: this saved C scores 18238 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (42 functions of this project were built with it), 20964 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797253871.0422568,
+  "score_before": 20964,
+  "score_after": 18238
+ },
+ {
+  "function": "func_800CCEBC",
+  "text": "Profile probe: this saved C scores 16803 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (57 functions of this project were built with it), 19989 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797645768.8753479,
+  "score_before": 19989,
+  "score_after": 16803
+ },
+ {
+  "function": "func_800CCEBC",
+  "text": "Profile probe: this saved C scores 13682 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 18783 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797648098.572185,
+  "score_before": 18783,
+  "score_after": 13682
+ },
+ {
+  "function": "func_800CCEBC",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 20573 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 28373 under its own settings (the saved C: 17213); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797651817.866304,
+  "score_before": 17213,
+  "score_after": 20573
+ },
+ {
+  "function": "func_800CCEBC",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 19993 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (59 functions of this project were built with it), 27953 under its own settings (the saved C: 16835); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797793636.746027,
+  "score_before": 16835,
+  "score_after": 19993,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6967caad24d4f30a3ea1b4637b59a3ad2957ae59138b2ff124d96ff7bad1bad0"
  }
 ]
