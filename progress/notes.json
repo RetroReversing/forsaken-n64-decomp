@@ -2482,15 +2482,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:8e935951c9c20cec38f76f3de45f62cdece7c0bdc46a134e2837afb8fc46025f"
  },
  {
-  "function": "func_800C4780",
-  "text": "Still 1546 (83.5%) at revision 894ad64a7c3eb79592ea; no further compile this round. Remaining blocker is the frame/callee-save layout: target saves $s0 (sw $s0 at 0x10, sw $ra at 0x14, frame 0x18) and keeps &D_800220B0 in $s0 across the func_800CA024 call, while our C does not. Next step: hold &D_800220B0 in a pointer (`s32 *pB0 = &D_800220B0;`) used for every access in the function, then compare the frame. Do not retry the -O1 draft (3741, worse).",
-  "by": "claude-haiku-63",
-  "created_at": 1797187925.976127,
-  "score_before": 2271,
-  "score_after": 1546,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9a42ed7e7110c221c70a0998af400df7bda84e84befae9b854e79fba5c469fca"
- },
- {
   "function": "func_800CF16C",
   "text": "Unmatched. Best saved is 3645 (own -O2 profile). My hand rewrite (typed struct-offset access, separate D_800E5454 read) scored 5240, worse: it lost the structure where the D_800E5454*4 index uses the D_800E53A0 base with a 0x28 field offset, and it misplaces the lwc1/lb of D_800E2E1C. Next step: start from the saved best (get_candidate(base=\"saved_best\")), keep the machine draft's m2c-style M2C_FIELD address forms, and fix the float conversion (trunc.w.s/mfc1 path) before touching registers. The sprintf calls show incompatible-pointer warnings, so their declaration needs a fix (the 1st arg is a char* buffer, not an integer).",
   "by": "claude-haiku-63",
@@ -3756,15 +3747,6 @@
   "score_before": 3490,
   "score_after": 3490,
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:10bdbef316e634f4239c34c00550b914e5c6e389be92ac8fee52b5d11caa80ff"
- },
- {
-  "function": "func_800C4780",
-  "text": "Not matched. Best 800 (91.4%) at -O2, from the revision with the duplicated post-call check: in the `D_800220B0 == 7` branch, after `func_800CA024();` add `if (D_800220B0 == 0) func_800CA98C(D_8038F800);` and then `goto tail;`, with the shared check and the three func_80002E80 calls after a `tail:` label. This removed the frame/callee-save mismatch (1546 -> 800). Remaining diffs: (1) the else-branch `j` target is 0xfc where the target has 0x114 (tail is about 6 instructions later), so the shared tail is laid out after something extra; (2) the lbu/andi operand order (`lbu $v1` then `andi $a0,$v1`) is a register-lifetime issue on `cnt`; (3) one `addiu $a0,$a0,%lo(D_8038F800)` where the target has a nop in a delay slot. Next step: for (1), make the else branch also end with its own `if (D_800220B0 == 0) func_800CA98C(...)` before `goto tail`, so the tail label moves later; for (2), drop the `u8 cnt` local and use `temp_a0 = D_800220AB & 0xFF` directly.",
-  "by": "claude-haiku-62",
-  "created_at": 1797193874.126481,
-  "score_before": 1546,
-  "score_after": 800,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9a42ed7e7110c221c70a0998af400df7bda84e84befae9b854e79fba5c469fca"
  },
  {
   "function": "videoResetFramebuffer",
@@ -5106,15 +5088,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:11df67cc96f688b29eb3a40851ffbac599833b745ddb5975b316f536b0a31f21"
  },
  {
-  "function": "func_800C4780",
-  "text": "claude-haiku-62: not matched; saved best 800 (91.4%, own -O2 profile; revision 1a9b84197c7b3551dca3). Released now, with the reason it can't get closer in this session: the one local edit I tried (`D_800220AB = cnt + 1;`, revision 879830a754bf90e4febd) left the score at 800, and the remaining residual is branch layout (the else arm of the cnt==4 test jumps to the shared tail at +0x114 while ours jumps to +0xfc) plus the lbu/andi register order. Fixing the layout needs a restructure I did not verify. Next step: restructure the else arm of the `temp_a0 == 4` test so it falls into the shared `D_800220B0 == 0` check, then check the lbu/andi order with try_local_repairs (families pointer_integer_phase_union, split_integer_lifetime).",
-  "by": "claude-haiku-62",
-  "created_at": 1797198127.023574,
-  "score_before": 800,
-  "score_after": 800,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9a42ed7e7110c221c70a0998af400df7bda84e84befae9b854e79fba5c469fca"
- },
- {
   "function": "playerSelectReset",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed by claude-haiku-63 and released without a compile; no new evidence. Previous handoff stands: best own-profile 5565, try_compiler -O2 4405. The draft's sprintf argument list and string-pointer loads are unverified against the assembly, so start by checking get_assembly before tuning.",
   "by": "claude-haiku-63",
@@ -5973,15 +5946,6 @@
   "score_before": 5565,
   "score_after": 5565,
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:08eb8647d203c334dd4408ff2ba65b905000a7a8774a7d671a44f21957907512"
- },
- {
-  "function": "func_800C4780",
-  "text": "(claude-haiku-63) Stalled at saved best 800 (91.4%). Compiles this claim: (1) store after table-pointer computation: 800, no change; (2) `u8 next = cnt + 1` temp before the table pointer: 800, identical diff. Residual is unchanged in all variants: target loads cnt into $v1 and masks into $a0, ours swaps those registers, and the else-arm `j` targets +0x114 in target vs +0xfc in ours (the shared tail is laid out differently). Ruled out: store ordering, temp for cnt+1. Next step: test the else-arm as a separate block that falls through to the `if (D_800220B0 == 0)` check, or the -O1 profile (neighbours use -O1; draft there scored 2115 earlier, not verified this claim).",
-  "by": "claude-haiku-63",
-  "created_at": 1797204559.588883,
-  "score_before": 800,
-  "score_after": 800,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9a42ed7e7110c221c70a0998af400df7bda84e84befae9b854e79fba5c469fca"
  },
  {
   "function": "func_800CEFD0",
@@ -8102,15 +8066,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:11df67cc96f688b29eb3a40851ffbac599833b745ddb5975b316f536b0a31f21"
  },
  {
-  "function": "func_800C4780",
-  "text": "claude-haiku-63: can't get closer in this session. Saved best 800 is a branch-layout residual (else arm jumps to +0x114 in target vs +0xfc in ours). Tried -O1 (2115, worse) and D_800220AB = cnt + 1 (800, no change). Next step: restructure so the else arm's shared tail sits after it, or read D_800220AB once into a local used by both the andi and the +1.",
-  "by": "claude-haiku-63",
-  "created_at": 1797269662.034031,
-  "score_before": 800,
-  "score_after": 800,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9a42ed7e7110c221c70a0998af400df7bda84e84befae9b854e79fba5c469fca"
- },
- {
   "function": "func_800CF16C",
   "text": "claude-haiku-63: can't get closer in this session. My hand-written body scored 4680 (own profile), worse than the saved best 1880. Problems: the compiler folds the +0x28 field offset into D_800E53A0 (target keeps base in a register and loads lw 0x28(v0)), so the flag read is wrong; the second sprintf offset and the D_800E2F00/D_800E2E64 order also differ. Next step: restore saved_best (1880) and read the flag word through a char* base so the 0x28 stays an immediate; then fix the two sprintf calls.",
   "by": "claude-haiku-63",
@@ -8452,15 +8407,6 @@
   "score_before": 940,
   "score_after": 940,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:11df67cc96f688b29eb3a40851ffbac599833b745ddb5975b316f536b0a31f21"
- },
- {
-  "function": "func_800C4780",
-  "text": "Not matched; saved best stays 800. This claim tried: (1) restructuring the cnt read as `temp_a0 = D_800220AB & 0xFF` directly (no local u8): 1075, worse. The target keeps the byte load separate from the mask (`lbu $v1` then `andi $a0,$v1,0xff`), and it uses the andi result in the bne against 4, so the mask is a separate temp. (2) The -O1 profile probe (per the prior handoff) was not run here. Remaining diff with the saved C: target loads D_800220AB into $v1 and masks into $a0, ours swaps those registers, and the else arm jumps to +0x114 in target vs +0xfc in ours. Next step: keep the `u8 cnt = D_800220AB;` local and write the `D_800220AB += 1` in the else arm as `cnt + 1` stored back, so the shared tail sits after the else block; or compile the -O1 draft with try_compiler to rule the profile out.",
-  "by": "claude-haiku-62",
-  "created_at": 1797270592.376802,
-  "score_before": 800,
-  "score_after": 800,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9a42ed7e7110c221c70a0998af400df7bda84e84befae9b854e79fba5c469fca"
  },
  {
   "function": "func_80009AD8",
@@ -9112,15 +9058,6 @@
   "score_before": 155,
   "score_after": 155,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:ae998c592c8ec557a4d6d8cd494e7674e31791db2c7ff557f78cfc2c32379046"
- },
- {
-  "function": "func_800C4780",
-  "text": "claude-haiku-63: can't get closer in this session. The saved draft (score 800, 91.4%) is the best. The exact source was already judged 8 times, and my one new compile gave no change. The remaining diff is a byte-load register choice (target: lbu $v1 then andi $a0,$v1,0xff; ours: lbu $a0 then andi $v1) plus a branch-layout residual (else arm jumps to +0x114 in the target, +0xfc in ours). Next step: restructure the else arm so its shared tail comes after it, or use a `u8` read once with the mask and +1 both taken from the same local, via compile_patch. Try a fresh draft at -O1 (sn-n64-272-0004 -G0 -mips3 -O1 -mgas -meb -mhard-float), since the neighbours use that profile.",
-  "by": "claude-haiku-63",
-  "created_at": 1797272332.052247,
-  "score_before": 800,
-  "score_after": 800,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9a42ed7e7110c221c70a0998af400df7bda84e84befae9b854e79fba5c469fca"
  },
  {
   "function": "func_800D0FE8",
@@ -10854,15 +10791,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:11df67cc96f688b29eb3a40851ffbac599833b745ddb5975b316f536b0a31f21"
  },
  {
-  "function": "func_800C4780",
-  "text": "claude-haiku-62: no match. Saved best 800 (rev 1a9b84197c7b, re-judged 800). Tried: (a) `u8 cnt` at top, `temp_a0 = cnt`, `(temp_a0 & 0xFF) == 4`, `D_800220AB = cnt + 1` in the else arm: 995, worse. (b) re-judged saved 800 source: unchanged. The target loads the byte into $v1 and masks into $a0 (`andi $a0,$v1,0xff`) for the bne and table index, while ours loads into $a0 and masks into $v1. Next step: a temp for the raw byte only, e.g. `s32 raw = D_800220AB;` read before the if, used in the else arm as `D_800220AB = raw + 1`, with the mask kept as `temp_a0 = raw & 0xFF`. Do not retry the 995 form.",
-  "by": "claude-haiku-62",
-  "created_at": 1797290588.678477,
-  "score_before": 800,
-  "score_after": 800,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9a42ed7e7110c221c70a0998af400df7bda84e84befae9b854e79fba5c469fca"
- },
- {
   "function": "func_800D0FE8",
   "text": "claude-haiku-62: not matched; releasing because the last two compiles were both worse than the saved best (2780 and 2935 vs 1700) and the prior handoffs already cover the failed variants. Why it cannot get closer from here: the target reads the D_80176334 pointer into $a0 before computing the D_800E53A0 address, and reordering `tmp = D_80176334` to match only shifts the diff, not removes it. Next step: restore saved best (get_candidate base=saved_best) and try the D_800E53A0 base as a plain array indexed with the 0x28 offset added at the access, keeping the D_800E5454 shift on its own line.",
   "by": "claude-haiku-62",
@@ -11567,14 +11495,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:11df67cc96f688b29eb3a40851ffbac599833b745ddb5975b316f536b0a31f21"
  },
  {
-  "function": "func_800C4780",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62: no match. Re-checked the saved C under sn-n64-272-0004 -O1 with try_compiler: 2115, same as the earlier -O1 note, so -O1 is not the right profile for the saved C. Under its own profile the best stays 800. Remaining diff is the byte-load register choice (target: lbu $v1 then andi $a0,$v1,0xff; ours: lbu $a0 then andi $v1) and the else-arm branch layout. Next step: under -O2, try a cnt declared as s32 and loaded with `(s32)D_800220AB` before the `== 4` test, so the andi is emitted on the loaded value.",
-  "by": "claude-haiku-62",
-  "created_at": 1797295926.209359,
-  "score_before": 800,
-  "score_after": 800
- },
- {
   "function": "func_800D0FE8",
   "text": "claude-haiku-62: saved best 1700 stays (rev 2c7668a4c86e8da16386, `tmp = D_80176334` at top). Moving the D_80176334 read to just before `D_800E5460 = ...` after the temp_a0 load (rev 58bc73c4c50b03d4fded): worse, 3490. Remaining diff in the 1700 version: target does `lui $a0, %hi(D_80176334)` first and loads `lw $v1,%lo(D_80176334)($a0)` after the D_800E5454 index math; ours loads the pointer from $v0 early. Next step: keep `tmp` but try to get the D_800E53A0 lui scheduled after the D_80176334 lui; frame is 0x38 in target vs 0x40 ours (extra s3 for the D_800E5460 high address).",
   "by": "claude-haiku-62",
@@ -11678,15 +11598,6 @@
   "created_at": 1797297008.818515,
   "score_before": 940,
   "score_after": 940
- },
- {
-  "function": "func_800C4780",
-  "text": "claude-haiku-62: no match. Best remains saved 800 (rev 1a9b84197c7b). Tried under -O1 (try_compiler): candidate C 2115; cnt-read-once variant 2575. Tried under own -O2 profile: single idx variable with shared D_8002209C store (rev db4e640ac0bfb4b7a1fb): 950, worse. Its remaining diff is the table pointer: writing `D_800DBAA0 + idx*4 + 2` folds the +2 into the lui/addiu constant (target keeps `addiu v1,v1,%lo(D_800DBAA0)` then `lhu 2(v0)`). Next step: in the shared-store variant, write the table access as `char *p = D_800DBAA0 + idx * 4; D_80022098 = *(u16 *)(p + 2);` (the saved best's form), then fix the 'j' target (target jumps to +0x114, the ==3 arm's tail) by moving the `D_800220B0 = 3` store before the D_8002209C store.",
-  "by": "claude-haiku-62",
-  "created_at": 1797297088.428566,
-  "score_before": 800,
-  "score_after": 800,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9a42ed7e7110c221c70a0998af400df7bda84e84befae9b854e79fba5c469fca"
  },
  {
   "function": "func_800D0FE8",
@@ -15509,15 +15420,6 @@
   "score_after": 70
  },
  {
-  "function": "func_800C4780",
-  "text": "claude-haiku-62: no match. Best stays 800 under the function's own -O2 profile. -O1 try_compiler again gives 2115, so keep -O2. Tried: (1) `D_800220AB = cnt + 1` instead of `+= 1`: still 800, same diff. (2) `s32 cnt` instead of `u8 cnt`: still 800, same diff. try_local_repairs found no applicable families on rev de1eae0d6167c4f27361. Remaining diff: the target loads D_800220AB into $v1 and masks into $a0 (andi $a0,$v1,0xff), while ours loads into $a0 and masks into $v1; the lui/lbu order and the D_800DBAA0 pointer register swap follow from that. Next step: try an index variable that is masked first (e.g. `temp_a0 = D_800220AB & 0xFF` with the +1 store written as a separate reload of the unmasked byte), or a `u8` temporary declared outside the if block, to change which register the byte lands in.",
-  "by": "claude-haiku-62",
-  "created_at": 1797808681.344691,
-  "score_before": 800,
-  "score_after": 800,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:9a42ed7e7110c221c70a0998af400df7bda84e84befae9b854e79fba5c469fca"
- },
- {
   "function": "func_800D0FE8",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62: no match. Saved C scores 1650 under its own profile and 2060 under sn-n64-272-0006 -O2 (not exact there either, so the profile is not the problem). Target frame is 0x38 (ours 0x40), so the local layout is wrong: the target keeps s0/s1/s2/ra/s3 at 0x28..0x34 with no extra spill. The target loads gCurrentDataSet only after the slot-table lookup (lw $v1,%lo(gCurrentDataSet)) and reads gCurrentRecordIndex into $v1 then sll 3 twice. Our C casts gCurrentDataSet as a load before the lookup and builds `gSaveRecords + idx` through a fence-style block that the target does not have. Next step: rewrite the source without the `__fence_base` and `__base_D_800E46C0` scaffolding, plain `char *ent = gSaveRecords + gCurrentRecordIndex * 0x38`, and read gSaveSlotTable through a single `s32 *slot` pointer, then recompile before touching register choice.",
   "by": "claude-haiku-62",
@@ -17390,5 +17292,103 @@
   "score_before": 2173,
   "score_after": 2173,
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:509fb8d8aa6d5de16135328e13102cb5a3dbc868a8dbd48850cec68c029ec5fe"
+ },
+ {
+  "function": "func_800C4780",
+  "text": "Still 1546 (83.5%) at revision 894ad64a7c3eb79592ea; no further compile this round. Remaining blocker is the frame/callee-save layout: target saves $s0 (sw $s0 at 0x10, sw $ra at 0x14, frame 0x18) and keeps &D_800220B0 in $s0 across the func_800CA024 call, while our C does not. Next step: hold &D_800220B0 in a pointer (`s32 *pB0 = &D_800220B0;`) used for every access in the function, then compare the frame. Do not retry the -O1 draft (3741, worse).",
+  "by": "claude-haiku-63",
+  "created_at": 1797187925.976127,
+  "score_before": 2271,
+  "score_after": 1546,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9a42ed7e7110c221c70a0998af400df7bda84e84befae9b854e79fba5c469fca"
+ },
+ {
+  "function": "func_800C4780",
+  "text": "Not matched. Best 800 (91.4%) at -O2, from the revision with the duplicated post-call check: in the `D_800220B0 == 7` branch, after `func_800CA024();` add `if (D_800220B0 == 0) func_800CA98C(D_8038F800);` and then `goto tail;`, with the shared check and the three func_80002E80 calls after a `tail:` label. This removed the frame/callee-save mismatch (1546 -> 800). Remaining diffs: (1) the else-branch `j` target is 0xfc where the target has 0x114 (tail is about 6 instructions later), so the shared tail is laid out after something extra; (2) the lbu/andi operand order (`lbu $v1` then `andi $a0,$v1`) is a register-lifetime issue on `cnt`; (3) one `addiu $a0,$a0,%lo(D_8038F800)` where the target has a nop in a delay slot. Next step: for (1), make the else branch also end with its own `if (D_800220B0 == 0) func_800CA98C(...)` before `goto tail`, so the tail label moves later; for (2), drop the `u8 cnt` local and use `temp_a0 = D_800220AB & 0xFF` directly.",
+  "by": "claude-haiku-62",
+  "created_at": 1797193874.126481,
+  "score_before": 1546,
+  "score_after": 800,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9a42ed7e7110c221c70a0998af400df7bda84e84befae9b854e79fba5c469fca"
+ },
+ {
+  "function": "func_800C4780",
+  "text": "claude-haiku-62: not matched; saved best 800 (91.4%, own -O2 profile; revision 1a9b84197c7b3551dca3). Released now, with the reason it can't get closer in this session: the one local edit I tried (`D_800220AB = cnt + 1;`, revision 879830a754bf90e4febd) left the score at 800, and the remaining residual is branch layout (the else arm of the cnt==4 test jumps to the shared tail at +0x114 while ours jumps to +0xfc) plus the lbu/andi register order. Fixing the layout needs a restructure I did not verify. Next step: restructure the else arm of the `temp_a0 == 4` test so it falls into the shared `D_800220B0 == 0` check, then check the lbu/andi order with try_local_repairs (families pointer_integer_phase_union, split_integer_lifetime).",
+  "by": "claude-haiku-62",
+  "created_at": 1797198127.023574,
+  "score_before": 800,
+  "score_after": 800,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9a42ed7e7110c221c70a0998af400df7bda84e84befae9b854e79fba5c469fca"
+ },
+ {
+  "function": "func_800C4780",
+  "text": "(claude-haiku-63) Stalled at saved best 800 (91.4%). Compiles this claim: (1) store after table-pointer computation: 800, no change; (2) `u8 next = cnt + 1` temp before the table pointer: 800, identical diff. Residual is unchanged in all variants: target loads cnt into $v1 and masks into $a0, ours swaps those registers, and the else-arm `j` targets +0x114 in target vs +0xfc in ours (the shared tail is laid out differently). Ruled out: store ordering, temp for cnt+1. Next step: test the else-arm as a separate block that falls through to the `if (D_800220B0 == 0)` check, or the -O1 profile (neighbours use -O1; draft there scored 2115 earlier, not verified this claim).",
+  "by": "claude-haiku-63",
+  "created_at": 1797204559.588883,
+  "score_before": 800,
+  "score_after": 800,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9a42ed7e7110c221c70a0998af400df7bda84e84befae9b854e79fba5c469fca"
+ },
+ {
+  "function": "func_800C4780",
+  "text": "claude-haiku-63: can't get closer in this session. Saved best 800 is a branch-layout residual (else arm jumps to +0x114 in target vs +0xfc in ours). Tried -O1 (2115, worse) and D_800220AB = cnt + 1 (800, no change). Next step: restructure so the else arm's shared tail sits after it, or read D_800220AB once into a local used by both the andi and the +1.",
+  "by": "claude-haiku-63",
+  "created_at": 1797269662.034031,
+  "score_before": 800,
+  "score_after": 800,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9a42ed7e7110c221c70a0998af400df7bda84e84befae9b854e79fba5c469fca"
+ },
+ {
+  "function": "func_800C4780",
+  "text": "Not matched; saved best stays 800. This claim tried: (1) restructuring the cnt read as `temp_a0 = D_800220AB & 0xFF` directly (no local u8): 1075, worse. The target keeps the byte load separate from the mask (`lbu $v1` then `andi $a0,$v1,0xff`), and it uses the andi result in the bne against 4, so the mask is a separate temp. (2) The -O1 profile probe (per the prior handoff) was not run here. Remaining diff with the saved C: target loads D_800220AB into $v1 and masks into $a0, ours swaps those registers, and the else arm jumps to +0x114 in target vs +0xfc in ours. Next step: keep the `u8 cnt = D_800220AB;` local and write the `D_800220AB += 1` in the else arm as `cnt + 1` stored back, so the shared tail sits after the else block; or compile the -O1 draft with try_compiler to rule the profile out.",
+  "by": "claude-haiku-62",
+  "created_at": 1797270592.376802,
+  "score_before": 800,
+  "score_after": 800,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9a42ed7e7110c221c70a0998af400df7bda84e84befae9b854e79fba5c469fca"
+ },
+ {
+  "function": "func_800C4780",
+  "text": "claude-haiku-63: can't get closer in this session. The saved draft (score 800, 91.4%) is the best. The exact source was already judged 8 times, and my one new compile gave no change. The remaining diff is a byte-load register choice (target: lbu $v1 then andi $a0,$v1,0xff; ours: lbu $a0 then andi $v1) plus a branch-layout residual (else arm jumps to +0x114 in the target, +0xfc in ours). Next step: restructure the else arm so its shared tail comes after it, or use a `u8` read once with the mask and +1 both taken from the same local, via compile_patch. Try a fresh draft at -O1 (sn-n64-272-0004 -G0 -mips3 -O1 -mgas -meb -mhard-float), since the neighbours use that profile.",
+  "by": "claude-haiku-63",
+  "created_at": 1797272332.052247,
+  "score_before": 800,
+  "score_after": 800,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9a42ed7e7110c221c70a0998af400df7bda84e84befae9b854e79fba5c469fca"
+ },
+ {
+  "function": "func_800C4780",
+  "text": "claude-haiku-62: no match. Saved best 800 (rev 1a9b84197c7b, re-judged 800). Tried: (a) `u8 cnt` at top, `temp_a0 = cnt`, `(temp_a0 & 0xFF) == 4`, `D_800220AB = cnt + 1` in the else arm: 995, worse. (b) re-judged saved 800 source: unchanged. The target loads the byte into $v1 and masks into $a0 (`andi $a0,$v1,0xff`) for the bne and table index, while ours loads into $a0 and masks into $v1. Next step: a temp for the raw byte only, e.g. `s32 raw = D_800220AB;` read before the if, used in the else arm as `D_800220AB = raw + 1`, with the mask kept as `temp_a0 = raw & 0xFF`. Do not retry the 995 form.",
+  "by": "claude-haiku-62",
+  "created_at": 1797290588.678477,
+  "score_before": 800,
+  "score_after": 800,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9a42ed7e7110c221c70a0998af400df7bda84e84befae9b854e79fba5c469fca"
+ },
+ {
+  "function": "func_800C4780",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62: no match. Re-checked the saved C under sn-n64-272-0004 -O1 with try_compiler: 2115, same as the earlier -O1 note, so -O1 is not the right profile for the saved C. Under its own profile the best stays 800. Remaining diff is the byte-load register choice (target: lbu $v1 then andi $a0,$v1,0xff; ours: lbu $a0 then andi $v1) and the else-arm branch layout. Next step: under -O2, try a cnt declared as s32 and loaded with `(s32)D_800220AB` before the `== 4` test, so the andi is emitted on the loaded value.",
+  "by": "claude-haiku-62",
+  "created_at": 1797295926.209359,
+  "score_before": 800,
+  "score_after": 800
+ },
+ {
+  "function": "func_800C4780",
+  "text": "claude-haiku-62: no match. Best remains saved 800 (rev 1a9b84197c7b). Tried under -O1 (try_compiler): candidate C 2115; cnt-read-once variant 2575. Tried under own -O2 profile: single idx variable with shared D_8002209C store (rev db4e640ac0bfb4b7a1fb): 950, worse. Its remaining diff is the table pointer: writing `D_800DBAA0 + idx*4 + 2` folds the +2 into the lui/addiu constant (target keeps `addiu v1,v1,%lo(D_800DBAA0)` then `lhu 2(v0)`). Next step: in the shared-store variant, write the table access as `char *p = D_800DBAA0 + idx * 4; D_80022098 = *(u16 *)(p + 2);` (the saved best's form), then fix the 'j' target (target jumps to +0x114, the ==3 arm's tail) by moving the `D_800220B0 = 3` store before the D_8002209C store.",
+  "by": "claude-haiku-62",
+  "created_at": 1797297088.428566,
+  "score_before": 800,
+  "score_after": 800,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9a42ed7e7110c221c70a0998af400df7bda84e84befae9b854e79fba5c469fca"
+ },
+ {
+  "function": "func_800C4780",
+  "text": "claude-haiku-62: no match. Best stays 800 under the function's own -O2 profile. -O1 try_compiler again gives 2115, so keep -O2. Tried: (1) `D_800220AB = cnt + 1` instead of `+= 1`: still 800, same diff. (2) `s32 cnt` instead of `u8 cnt`: still 800, same diff. try_local_repairs found no applicable families on rev de1eae0d6167c4f27361. Remaining diff: the target loads D_800220AB into $v1 and masks into $a0 (andi $a0,$v1,0xff), while ours loads into $a0 and masks into $v1; the lui/lbu order and the D_800DBAA0 pointer register swap follow from that. Next step: try an index variable that is masked first (e.g. `temp_a0 = D_800220AB & 0xFF` with the +1 store written as a separate reload of the unmasked byte), or a `u8` temporary declared outside the if block, to change which register the byte lands in.",
+  "by": "claude-haiku-62",
+  "created_at": 1797808681.344691,
+  "score_before": 800,
+  "score_after": 800,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:9a42ed7e7110c221c70a0998af400df7bda84e84befae9b854e79fba5c469fca"
  }
 ]
