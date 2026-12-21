@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* identical to func_8001E820 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osVirtualToPhysical in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osVirtualToPhysical in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
@@ -40,3 +40,4 @@ s32 __osProbeTLB(s32);
   }
   return vaddr & 0x1FFFFFFF;
 }
+

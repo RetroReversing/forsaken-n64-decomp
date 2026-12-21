@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* identical to int64ToDouble in MICROMACHINES64TURBO (matched), with its names changed by decompdecomp */
 extern f64 D_800011A0;
 extern f64 D_800011A8;

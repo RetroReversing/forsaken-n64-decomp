@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 extern void sndSetMasterLevel(f32 arg0);
 extern void sndPostRequest(s32 arg0, s32 arg1);
 extern f32 sndSavedLevel;
@@ -10,3 +10,4 @@ extern volatile s32 sndRequest;
     while (sndRequest != 0) {}
     sndSetMasterLevel(sndSavedLevel);
 }
+

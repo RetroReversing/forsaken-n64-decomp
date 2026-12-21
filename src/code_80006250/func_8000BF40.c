@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 extern char D_80001154[];
 extern s32 *pfsErrorMsg;
 extern volatile s32 D_80028A14;
@@ -14,3 +14,4 @@ s32 func_8000BF40(u32 arg0) {
     }
     z = ((Row6 *) D_8008ED48)[arg0].a; p = &D_80028A14; k = z; m = k; old = *p; *p = m; return z & ~old;
 }
+

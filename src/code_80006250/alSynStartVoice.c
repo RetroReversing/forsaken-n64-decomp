@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* identical to alSynStartVoice in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSynStartVoice in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSynStartVoice in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -49,3 +49,4 @@ void *__allocParam();
         }
     }
 }
+

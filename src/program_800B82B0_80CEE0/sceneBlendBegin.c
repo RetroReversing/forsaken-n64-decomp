@@ -1,5 +1,5 @@
-#include "common_local_source_382252089831.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 extern f32 *D_800DC7D8;
 extern u8 D_800DC7DC;
 extern u32 gSceneBlendVecA;
@@ -30,3 +30,4 @@ void sceneBlendBegin(f32 *arg0, u8 arg1) {
         }
     }
 }
+

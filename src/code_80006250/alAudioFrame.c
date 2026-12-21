@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* identical to func_8001DDBC in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alAudioFrame in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80006BFC in Donald Duck Goin' Qu (local match library) (matched), with its names changed by decompdecomp */
@@ -4290,3 +4290,4 @@ static s32 __nextSampleTime(ALSynth *drvr, ALPlayer **client);
 
     return cmdlEnd;
 }
+

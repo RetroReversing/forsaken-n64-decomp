@@ -1,5 +1,5 @@
-#include "common_local_source_382252089944.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 extern s32 sfxStart(s32, s32, f32);
 extern char gSceneDefaultData[];
 extern char gDefaultDataSet[];
@@ -36,3 +36,4 @@ void func_800D1218(void) {
         }
     }
 }
+

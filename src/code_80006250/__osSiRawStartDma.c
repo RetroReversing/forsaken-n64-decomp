@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* identical to func_800A2D80 in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800A7EC0 in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008FF80 in CARMAGEDDON64 (local match library) (matched), with its names changed by decompdecomp */
@@ -78,3 +78,13 @@ s32 func_8029D588(void *, void *, s32);
 s32 func_8029DC78(void *, void *, s32);
 
 void func_8029C5A4(void) ;
+             
+
+                          
+                       
+                                                            
+                                         
+     
+                                         
+ 
+

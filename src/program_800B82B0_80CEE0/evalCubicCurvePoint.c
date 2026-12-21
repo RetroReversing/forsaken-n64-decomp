@@ -1,5 +1,5 @@
-#include "common_local_source_382252089830.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -28,3 +28,4 @@ extern f32 m2c_fbits;
     M2C_FIELD(point, f32 *, 4) = (f32) (M2C_FIELD(curve, f32 *, 0x28) + (M2C_FIELD(curve, f32 *, 4) * t) + (M2C_FIELD(curve, f32 *, 0x10) * tSquared) + (M2C_FIELD(curve, f32 *, 0x1C) * tCubed));
     M2C_FIELD(point, f32 *, 8) = (f32) (M2C_FIELD(curve, f32 *, 0x2C) + (M2C_FIELD(curve, f32 *, 8) * t) + (M2C_FIELD(curve, f32 *, 0x14) * tSquared) + (M2C_FIELD(curve, f32 *, 0x20) * tCubed));
 }
+

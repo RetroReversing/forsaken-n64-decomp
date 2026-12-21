@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 /* Returns the 32-bit sum of the first length bytes of data. */ u32 checksumBytes(s32 data, u32 length) {
     u32 sum;
@@ -18,3 +18,4 @@ if (i < length) goto __repair_rows;
     }
     return sum;
 }
+

@@ -1,5 +1,5 @@
-#include "common_exact_match_382252089587_4.h"
-
+#include "decompdecomp_sync_c8f0298b315a535602e3.h"
+#line 1 "func.c"
 /* Claims the first free sound slot in the player's state table for a sound, sets its defaults and returns the slot id, or -1 if none is free. */ ALSndId alSndpAllocate(ALSndPlayer *sndp, ALSound *sound)
 {
     ALSndId i;
@@ -20,3 +20,4 @@
 
     return -1;
 }
+

@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 extern f32 sndMasterLevel;
 extern s8 sndMasterLevelDirty;
 
@@ -8,3 +8,4 @@ void sndSetMasterLevel(f32 level) {
     sndMasterLevel = level;
     sndMasterLevelDirty = 1;
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_382252089915.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 extern s16 gPhaseIndex;
 extern s16 D_8004010E;
 extern s16 D_80040178;
@@ -16,3 +16,4 @@ extern s32 D_800E3CEC;
     baseCount = D_800E35A6;
     D_8004010E = baseCount + 1;
 }
+

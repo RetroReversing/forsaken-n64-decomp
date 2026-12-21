@@ -1,5 +1,5 @@
-#include "common_program_800B82B0.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 s32 sprintf(void *, void *, ...);
 s32 textCodeToAscii(s32);
 
@@ -26,3 +26,4 @@ s32 func_800C55F8(u8 *arg0, s32 arg1) {
     sprintf((void *)arg1, "%s", buf);
     return 0;
 }
+

@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* identical to func_80021420 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osYieldThread in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osYieldThread in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -36,3 +36,4 @@ static inline char *inline_fn()
   __osEnqueueAndYield(&__osRunQueue, 2);
   __osRestoreInt(savedInt);
 }
+

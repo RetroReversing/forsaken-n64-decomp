@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* identical to osAiSetFrequency in PENNY RACERS (matched), with its names changed by decompdecomp */
 /* identical to osAiSetFrequency in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osAiSetFrequency in V-RALLY (matched), with its names changed by decompdecomp */
@@ -5370,3 +5370,4 @@ extern s32 D_80028A68;
 
     return D_80028A68 / (s32)dacRate;
 }
+

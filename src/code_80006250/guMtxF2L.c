@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* identical to guMtxF2L in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guMtxF2L in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guMtxF2L in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
@@ -3438,3 +3438,4 @@ void guMtxIdent(Mtx *m);
         *(fracWords++) = ((fixedEven << 16) & 0xffff0000) | (fixedOdd & 0xffff);
     }
 }
+

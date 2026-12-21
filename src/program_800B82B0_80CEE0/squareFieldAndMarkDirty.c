@@ -1,5 +1,5 @@
-#include "common_program_800B82B0.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -25,3 +25,4 @@ void squareFieldAndMarkDirty(void *obj) {
     M2C_FIELD(obj, s8 *, 0x13) = 1;
     M2C_FIELD(obj, f32 *, 0xC) = (f32) (value * value);
 }
+

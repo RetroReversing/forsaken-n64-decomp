@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 s32 osSendMesg(s32, s32, s32);
 s32 osViSwapBuffer(void *, u8);
 extern u8 spTaskQueue[];
@@ -38,3 +38,4 @@ s32 func_800063D0(u8 *arg0) {
     }
     return 1;
 }
+

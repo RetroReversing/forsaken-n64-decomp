@@ -1,5 +1,5 @@
-#include "common_program_800B82B0.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* machine draft (m2c) for sn-n64-272-0004 -G0 -mips3 -O2 -mgas -meb -mhard-float, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -120,3 +120,4 @@ void func_800CDF40(void) {
     sprintf(D_800DDAF8.mC0, &s_PORCENTAJE_DE_IMPACTOS_d_800BA444, (s32) ((gSortKeys.mC / gSortKeys.m8) * 100.0f));
     sprintf(D_800DDAF8.mC4, &s_PERCENTUALE_COLPI_A_800BA460, (s32) ((gSortKeys.mC / gSortKeys.m8) * 100.0f));
 }
+

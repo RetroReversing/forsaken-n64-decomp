@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 extern s16 voiceRecords;
 extern s8 voiceSlotMap;
 extern s32 D_8008ED70;
@@ -31,3 +31,4 @@ extern s32 D_8008ED70;
     } while (n >= 0);
     D_8008ED70 = 0;
 }
+

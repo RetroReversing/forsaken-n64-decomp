@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 extern s32 rumbleMade[];
 extern u8 motorOffData[];
 extern u8 contRamReadCmds[];

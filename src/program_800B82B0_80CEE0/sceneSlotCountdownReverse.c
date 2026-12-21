@@ -1,5 +1,5 @@
-#include "common_program_800B82B0.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 extern u8 gSlotCountdownEnabled;
 extern u16 gSlotCountdown;
 extern u16 slotFrameCount;
@@ -16,3 +16,4 @@ extern u16 slotFrameCount;
     }
     slotFrameCount += 1;
 }
+

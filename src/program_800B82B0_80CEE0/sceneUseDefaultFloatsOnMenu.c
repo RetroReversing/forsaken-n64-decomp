@@ -1,5 +1,5 @@
-#include "common_local_source_382252089901.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 extern char gSceneDefaultData[];
 extern char gSceneMenuRecord[];
 extern s16 gActiveRecordIndex;
@@ -13,3 +13,4 @@ extern s32 *gCurrentSceneDataPtr;
         gCurrentSceneDataPtr = (s32 *)gSceneDefaultData;
     }
 }
+

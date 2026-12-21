@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* identical to guMtxCatF in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guMtxCatF in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8005DAB0 in Command&Conquer (local match library) (matched), with its names changed by decompdecomp */
@@ -3457,3 +3457,4 @@ void guMtxXFMF(float mf[4][4], float x, float y, float z, float *ox, float *oy, 
         }
     }
 }
+

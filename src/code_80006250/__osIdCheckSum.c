@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* identical to func_80023FF4 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osIdCheckSum in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osIdCheckSum in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
@@ -52,3 +52,4 @@ typedef s32 M2C_UNK32;
     } while ((u32) cursor < endPtr);
     return 0;
 }
+

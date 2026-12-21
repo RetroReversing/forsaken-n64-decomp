@@ -1,5 +1,5 @@
-#include "common_local_source_382252089431.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 s32 fontDrawGlyph(s32, s16, s16, s32);
 s16 func_8000B4D8();
 

@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* identical to func_8001CA20 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800111D0 in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80093690 in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
@@ -27,3 +27,4 @@
 /* identical to func_80036C70 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80094580 in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 /* Appends value to the synth's word buffer when type is 2; returns 0. */ int synAppendWord(char *synth, int type, int value) { char *buf = *(char **)(synth + 0x1C); if (type == 2) { int count = *(int *)(synth + 0x14); *(int *)(synth + 0x14) = count + 1; ((int *)buf)[count] = value; } return 0; }
+

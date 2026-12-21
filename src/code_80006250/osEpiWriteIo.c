@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* identical to func_80077E30 in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003E600 in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80041A70 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
@@ -45,3 +45,4 @@ extern volatile u8 D_A0000000[];
     *(volatile u32 *)((dev->base_addr | offset | 0xA0000000) ) = value;
     return 0;
 }
+

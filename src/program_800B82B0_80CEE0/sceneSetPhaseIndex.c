@@ -1,5 +1,5 @@
-#include "common_program_800B82B0.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 s16 menuNextEnabledEntry(s16);
 extern s16 gPhaseIndex;
 
@@ -13,3 +13,4 @@ extern s16 gPhaseIndex;
         } while (remaining-- != 0);
     }
 }
+

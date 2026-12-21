@@ -1,5 +1,5 @@
-#include "common_local_source_382252089403.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 s16 crashDrawGlyph(void *, s16, s16, u8);
 extern s32 gFramebuffer;
 extern char gCrashFontTable;
@@ -22,3 +22,4 @@ void osInvalDCache(s32, s32);
     osInvalDCache(gFramebuffer, 0x25800);
     return x;
 }
+

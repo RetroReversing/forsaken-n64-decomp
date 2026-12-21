@@ -1,5 +1,5 @@
-#include "common_local_source_382252089904.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 extern s16 gPhaseArg;
 extern s16 gMenuTransitionStep;
 extern s16 gMenuTransitionTargetStep;
@@ -13,3 +13,4 @@ extern s16 gMenuTransitionTargetStep;
         gMenuTransitionTargetStep = 4;
     }
 }
+

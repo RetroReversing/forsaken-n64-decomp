@@ -1,5 +1,5 @@
-#include "common_local_source_382252089909.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 void sndSetMasterLevel(f32);
 void sfxSetVolumeLevel(f32);
 s32 sprintf(s32, s32 *, s32, f64);

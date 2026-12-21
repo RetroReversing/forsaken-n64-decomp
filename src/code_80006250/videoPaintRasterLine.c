@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 u32 viGetCurrentLine(void);
 extern char D_8038F828[];
 extern char D_803B5028[];
@@ -33,3 +33,4 @@ extern char D_803B5028[];
         bufB += 2;
     }
 }
+

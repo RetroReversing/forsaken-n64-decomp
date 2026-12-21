@@ -1,5 +1,5 @@
-#include "common_local_source_382252089941.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 s32 sfxStart(s32, s32, f32);
 s32 pfsRequest();
 extern char gSaveSlotTable[];

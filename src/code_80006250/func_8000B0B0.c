@@ -1,9 +1,5 @@
-#ifndef DECOMP_MIPS_DEBUG_BREAK_CODES
-#define DECOMP_MIPS_DEBUG_BREAK_CODES
-#define __builtin_mips_debug_break_1_1() __asm__ volatile("break 1025" : : : "memory")
-#endif
-#include "common_local_source_382252089426.h"
-
+#include "decompdecomp_sync_76d675dfdf6e6fcff5e0.h"
+#line 1 "func.c"
 typedef struct {
     s32 id;
     s64 time;
@@ -32,3 +28,4 @@ void func_8000B0B0(s32 arg0) {
         __builtin_mips_debug_break_1_1();
     }
 }
+

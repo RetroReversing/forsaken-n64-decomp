@@ -1,5 +1,5 @@
-#include "common_program_800B82B0.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 typedef struct { u8 pad[0xE]; s16 count; void *items; } MenuList;
 extern s16 D_8004010E;
 extern MenuList gModeMenuRecord;
@@ -22,3 +22,4 @@ void func_800CF650(void) {
         break;
     }
 }
+

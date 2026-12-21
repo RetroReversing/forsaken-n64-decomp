@@ -1,5 +1,5 @@
-#include "common_local_source_382252089916.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 extern u16 D_8002209A;
 extern s32 gPhaseFlags;
 extern u16 D_8004013E;

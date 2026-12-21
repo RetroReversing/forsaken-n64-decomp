@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 s32 osRecvMesg();
 s32 osSendMesg();
 extern s32 gPiMutexInited;

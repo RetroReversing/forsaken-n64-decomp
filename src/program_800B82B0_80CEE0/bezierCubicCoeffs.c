@@ -1,5 +1,5 @@
-#include "common_local_source_382252089829.h"
-
+#include "decompdecomp_sync_a577d8be88122334644f.h"
+#line 1 "func.c"
 /* Converts four cubic Bezier control points (p0..p3) into power-basis coefficients,
    one set per axis: origin + linear*t + quadratic*t^2 + cubic*t^3. */
 void bezierCubicCoeffs(BezierCoeffs *coeffs, Vec3f *p0, Vec3f *p1, Vec3f *p2, Vec3f *p3) {

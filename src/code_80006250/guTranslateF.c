@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* identical to guTranslateF in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -23,3 +23,4 @@ s32 guMtxIdentF();
     M2C_FIELD(mtx, f32 *, 0x34) = y;
     M2C_FIELD(mtx, f32 *, 0x38) = z;
 }
+

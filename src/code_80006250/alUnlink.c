@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* identical to func_8001D9EC in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alUnlink in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alUnlink in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
@@ -49,3 +49,4 @@ typedef s32 M2C_UNK32;
         *prev = M2C_FIELD(node, void **, 0);
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_program_800B82B0.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 extern s16 *gCurrentMenuPtr;
 extern char gSaveRecords[];
 extern s32 gMenuMode;

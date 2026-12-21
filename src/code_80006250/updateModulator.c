@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* identical to func_8001D80C in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to updateModulator in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
 /* identical to updateModulator in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -40,3 +40,4 @@ extern f64 D_800018F8;
   phase = ((f64) magnitude) - D_800018F8;
   return (*((f32 *) (((char *) mod) + 0x1C))) * ((f32) phase);
 }
+

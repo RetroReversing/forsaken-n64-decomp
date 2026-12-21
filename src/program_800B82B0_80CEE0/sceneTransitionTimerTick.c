@@ -1,5 +1,5 @@
-#include "common_local_source_382252089853.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 extern u16 gSceneStateFlags;
 extern s16 gSceneTransitionTimer;
 
@@ -14,3 +14,4 @@ extern s16 gSceneTransitionTimer;
         }
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 extern void __setUsptFromTempo(void *seqp, f32 usPerTick);
 
 /* Handles a MIDI meta event: FF 51 (set tempo) gives the 24-bit microseconds-per-quarter-note value. */

@@ -1,5 +1,5 @@
-#include "common_program_800B82B0.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* identical to func_8003A51C in SNOWBOARD KIDS2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006CA28 in MACE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8037EA68 in SUPER MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -35,3 +35,4 @@
 /* Does nothing. Used as a placeholder callback where no action is needed. */ void noOpHandler(void)
 {
 }
+

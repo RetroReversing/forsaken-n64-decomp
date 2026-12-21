@@ -1,5 +1,5 @@
-#include "common_local_source_382252089699.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* identical to func_80059240 in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
 
 
@@ -731,3 +731,4 @@ static s32 func_8005979C(OSPfs *pfs, int page_num, u8 *data, u8 bank);
         return 5;
     }
 }
+

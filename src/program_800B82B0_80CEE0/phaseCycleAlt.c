@@ -1,5 +1,5 @@
-#include "common_program_800B82B0.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* adapted from similar verified C in phaseCycle (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for sn-n64-272-0004 -G0 -mips3 -O2 -mgas -meb -mhard-float, tried by autopilot */
 extern s32 gPhaseFlags;
@@ -14,3 +14,4 @@ extern s32 phaseState;
     phaseState = 2;
     gPhaseFlags |= 0x8000;
 }
+

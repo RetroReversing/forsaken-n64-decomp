@@ -1,5 +1,5 @@
-#include "common_program_800B82B0.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 extern char s_20_20_00_00_4d_45_4e_55_800C4390[];
 extern char s_CONTROLLER_PAK_MANAGER_800C3918[];
 extern char s_CONTROLLER_PAK_MANAGER_800C38E8[];
@@ -92,3 +92,4 @@ extern Rec_D_800E430C gDefaultMenuRecord;
         gDefaultMenuRecord.m2C = func_800D1218;
     }
 }
+

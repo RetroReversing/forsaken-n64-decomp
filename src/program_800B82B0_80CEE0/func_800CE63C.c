@@ -1,5 +1,5 @@
-#include "common_local_source_382252089906.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 typedef struct { s32 *values; u16 count; } SlotList;
 typedef struct { SlotList *list; s32 unk4; } SlotEntry;
 s32 recordStoreSlotWords();
@@ -15,3 +15,4 @@ void func_800CE63C(void) {
     D_80176318 = &D_800E23E4[gPhaseIndex][gLanguageIndex];
     recordStoreSlotWords(D_80176318->list->values, D_800E22FC, D_80176318->list->count);
 }
+

@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* identical to func_800A068C in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __resetPerfChanState in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __resetPerfChanState in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
@@ -32,3 +32,4 @@ typedef s32 M2C_UNK32;
     M2C_FIELD((chanOffset + M2C_FIELD(synth, s32 *, 0x60)), s16 *, 4) = 0xC8;
     M2C_FIELD((chanOffset + M2C_FIELD(synth, s32 *, 0x60)), f32 *, 0xC) = 1.0f;
 }
+

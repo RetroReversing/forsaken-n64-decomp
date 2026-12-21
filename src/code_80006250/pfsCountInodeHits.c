@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* identical to func_80028F68 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to pfsCountInodeHits in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to pfsCountInodeHits in TARZAN (local match library) (matched), with its names changed by decompdecomp */
@@ -98,3 +98,4 @@ s32 __osPfsRWInode(OSPfs *pfs, __OSInode *inode, u8 flag, u8 bank);
     }
     return hits;
 }
+

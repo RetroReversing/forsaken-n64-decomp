@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* identical to __osPackRequestData in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 extern char D_800B4A90[];
 extern u8 __osMaxControllers;
@@ -40,3 +40,4 @@ typedef struct {
     }
     *(u8 *) pifPtr = 0xFE;
 }
+

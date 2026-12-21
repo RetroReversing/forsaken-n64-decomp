@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,3 +19,4 @@ M2C_UNK __osSpSetStatus(M2C_UNK);                     /* extern */
 /* Writes the SP status word with 0x400 set, via __osSpSetStatus; the caller sets bit 0x10 in its flag byte first. */ void spSetSignalStatus(void) {
     __osSpSetStatus(0x400);
 }
+

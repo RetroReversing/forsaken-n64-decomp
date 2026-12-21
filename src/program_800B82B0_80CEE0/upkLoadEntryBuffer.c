@@ -1,5 +1,5 @@
-#include "common_local_source_382252089828.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 s32 upkLoadEntryAlloc();
 s32 romReadWord(s32);
 void func_800C60A8(s32, s32);

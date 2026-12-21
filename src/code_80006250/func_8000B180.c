@@ -1,5 +1,5 @@
-#include "common_local_source_382252089964.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 s16 func_8000B180(s32 font, u8 *text) {
     s16 width;
 
@@ -9,3 +9,4 @@ s16 func_8000B180(s32 font, u8 *text) {
     }
     return width;
 }
+

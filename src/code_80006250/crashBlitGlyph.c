@@ -1,5 +1,5 @@
-#include "common_local_source_382252089401.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 extern s32 gFramebuffer;
 
 /* Blits a glyph bitmap into the 320-pixel-wide 16-bit framebuffer with its top-left corner at

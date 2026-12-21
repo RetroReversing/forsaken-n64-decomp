@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 typedef u64 OSTime;
 typedef struct OSTimer_s OSTimer;
 extern u32 __osDisableInt(void);

@@ -1,5 +1,5 @@
-#include "common_local_source_382252089399.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 typedef struct Rec {
     u32 mask;
     u32 value;

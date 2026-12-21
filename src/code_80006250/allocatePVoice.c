@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* identical to allocatePVoice in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to allocatePVoice in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to allocatePVoice in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
@@ -46,3 +46,4 @@ s32 alUnlink();
     }
     return fromActiveList;
 }
+

@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* identical to func_80020F50 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80097A60 in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800078C0 in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -37,3 +37,4 @@ extern M2C_UNK gPiMutexQueue;
     osCreateMesgQueue(&gPiMutexQueue, &gPiMutexMsgBuf, 1);
     osSendMesg(&gPiMutexQueue, 0, 0);
 }
+

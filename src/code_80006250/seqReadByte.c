@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -21,3 +21,4 @@ u8 seqReadByte(void *seq) {
     M2C_FIELD(seq, u8 **, 8) = (u8 *) (cursor + 1);
     return *cursor;
 }
+

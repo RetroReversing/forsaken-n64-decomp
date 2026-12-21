@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* identical to func_8001ADB4 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alLoadNew in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alLoadNew in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -31,3 +31,4 @@ extern void *alLoadParam;
     *(s32 *)((s8 *)load + 0x40) = 1;
     *(s32 *)((s8 *)load + 0x44) = 0;
 }
+

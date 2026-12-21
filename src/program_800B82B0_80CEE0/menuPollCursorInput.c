@@ -1,5 +1,5 @@
-#include "common_local_source_382252089895.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 s32 sfxStart(s32 a, s32 b, f32 c);
 s16 menuPrevEnabledEntry(s16 a);
 s16 menuNextEnabledEntry(s16 a);
@@ -32,3 +32,4 @@ extern s16 gActiveSlotIndex;
         func_800CD5B0();
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* Points channel record chan of the player's channel table at the instrument data and copies its key/range bytes and 16-bit field into it. */
 void setInstChanState(void *player, u8 *inst, s32 chan) {
     u8 *base = (u8 *)player;

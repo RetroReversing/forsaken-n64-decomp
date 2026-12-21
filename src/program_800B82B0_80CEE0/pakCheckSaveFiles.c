@@ -1,5 +1,5 @@
-#include "common_program_800B82B0.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 typedef s32 M2C_UNK;
 s32 pfsRequest(M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32);
 s32 func_800C56B8();
@@ -27,3 +27,4 @@ extern s32 gMatchingSaveFileCount;
     }
     return status;
 }
+

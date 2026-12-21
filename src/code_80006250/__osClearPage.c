@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 s32 __osContRamWrite(s32, s32, s32, void *, s32);
 s32 __osPfsSelectBank(u8 *);
 
@@ -19,3 +19,4 @@ void __osClearPage(u8 *pfs, s32 pageNum, s32 bufAddr, u8 fillByte) {
         __osPfsSelectBank(pfs);
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_exact_match_382252089644_5.h"
-
+#include "decompdecomp_sync_68fcdebb2a01006427e8.h"
+#line 1 "func.c"
 /* Releases a voice's physical voice: a stolen voice gets a free-voice message to its channel filter, otherwise the pvoice is freed directly. */ void alSynFreeVoice(ALSynth *drvr, ALVoice *voice)
 {
     ALFilter *filter;
@@ -28,3 +28,4 @@
 
     }
 }
+

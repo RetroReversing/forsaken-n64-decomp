@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* identical to func_8001E004 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to freePVoice in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to freePVoice in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
@@ -43,3 +43,4 @@ M2C_UNK alUnlink(M2C_UNK);                     /* extern */
     alUnlink(pvoice);
     alLink(pvoice, synth + 0x14);
 }
+

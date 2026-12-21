@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* identical to patchInstrument in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
 /* identical to patchInstrument in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to patchInstrument in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
@@ -46,3 +46,4 @@ if (index < M2C_FIELD(inst, s16 *, 0xE)) goto __repair_rows;
         }
     }
 }
+

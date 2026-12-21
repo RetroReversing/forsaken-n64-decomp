@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 void osViBlack(s32);
 void osViSetMode(void *);
 void osViSetSpecialFeatures(u32);

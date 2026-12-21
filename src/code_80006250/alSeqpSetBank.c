@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 s32 alEvtqPostEvent(void *arg0, void *arg1, s32 arg2);
 
 typedef union {
@@ -22,3 +22,4 @@ void alSeqpSetBank(s32 seqp, s32 bank) {
     event.msg.bank = (void *)bank;
     alEvtqPostEvent((void *)(seqp + 0x48), &event, 0);
 }
+

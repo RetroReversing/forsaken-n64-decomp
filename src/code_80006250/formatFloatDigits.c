@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 typedef unsigned size_t;
 void *memcpy(void *,const void *,size_t);
 typedef volatile unsigned long long vu64;

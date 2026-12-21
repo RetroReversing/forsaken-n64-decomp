@@ -1,5 +1,5 @@
-#include "common_local_source_382252089864.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 extern void resetPhaseState(void);
 extern s16 gPhase;
 extern u16 gPhaseIndex;
@@ -43,3 +43,4 @@ extern s32 *gActiveDataPtr;
         gPhaseFlags |= 0x1C000;
     }
 }
+

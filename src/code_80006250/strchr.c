@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* identical to strchr in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to strchr in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to strchr in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
@@ -27,3 +27,4 @@
     }
     return cursor;
 }
+

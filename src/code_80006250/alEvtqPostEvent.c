@@ -1,5 +1,5 @@
-#include "common_exact_match_382252089530_2.h"
-
+#include "decompdecomp_sync_650f2932b3871796633b.h"
+#line 1 "func.c"
 /* Posts an event into the queue's time-ordered list, delta microseconds after the previous event (or at the end when delta is AL_EVTQ_END). Interrupts are masked while the list changes. */
 void alEvtqPostEvent(ALEventQueue *evtq, ALEvent *evt, ALMicroTime delta)
 {

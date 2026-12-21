@@ -1,5 +1,5 @@
-#include "common_local_source_382252089720.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* identical to func_8005A100 in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
 
 
@@ -696,3 +696,4 @@ extern u8 D_800E81C8;
     }
     return 0;
 }
+

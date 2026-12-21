@@ -1,5 +1,5 @@
-#include "common_local_source_382252089356.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -31,3 +31,4 @@ extern M2C_UNK gUpkReplyQueue;
     osInvalDCache(0x80000000, osMemSize);
     osInvalICache(0x80000000, osMemSize);
 }
+

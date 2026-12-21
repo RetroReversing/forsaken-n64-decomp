@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 typedef struct VRALParam { struct VRALParam *next; s32 time; s16 type, reset; f32 pitch; s32 value2, value3, value4; } VRALParam;
 void *__allocParam();
 
@@ -23,3 +23,4 @@ void alSynSetPitch(void *synth, void *voice, f32 pitch)
         }
     }
 }
+

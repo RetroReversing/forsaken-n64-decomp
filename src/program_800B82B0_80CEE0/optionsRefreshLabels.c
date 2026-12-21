@@ -1,5 +1,5 @@
-#include "common_local_source_382252089910.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 extern s8 D_80022090[];
 extern s32 gLanguageIndex;
 extern f32 D_800C0ED4;
@@ -28,3 +28,4 @@ extern Rec_D_800E2E2C gOptionsRowValue;
     langOffset = gLanguageIndex * 4;
     sprintf(*(char **)((u8 *)subRowTable + langOffset + 0x38), "%s %2.0f", *(char **)((u8 *)gOptionsStyleLabels + langOffset), (f64) (gOptionsRowValue.m4 + one));
 }
+

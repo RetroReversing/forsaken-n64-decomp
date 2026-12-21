@@ -1,5 +1,5 @@
-#include "common_local_source_382252089875.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 extern s16 gSceneStepTable[];
 extern s16 gPlayerSelectIndex;
 
@@ -24,3 +24,4 @@ s16 func_800CB4C8(s32 arg0) {
     } while (i != gPlayerSelectIndex);
     return a1;
 }
+

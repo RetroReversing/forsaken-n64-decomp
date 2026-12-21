@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* identical to __CSPRepostEvent in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __CSPRepostEvent in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __CSPRepostEvent in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
@@ -42,3 +42,4 @@ extern void alLink(void *arg0, void *arg1);
     }
     osSetIntMask(savedIntMask);
 }
+

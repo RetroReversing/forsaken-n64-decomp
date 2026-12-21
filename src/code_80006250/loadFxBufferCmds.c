@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* identical to loadFxBufferCmds in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 /* identical to loadFxBufferCmds in V-RALLY (matched), with its names changed by decompdecomp */
  
@@ -8235,3 +8235,4 @@ f32 updateModulator(ALDelay *d, s32 count);
 
     return cmdp;
 }
+

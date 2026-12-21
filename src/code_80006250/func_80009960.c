@@ -1,5 +1,5 @@
-#include "common_local_source_382252089405.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 extern void func_80009AD8(s32, s32, s32, s32);
 extern void osCreateMesgQueue(void *, void *, s32);
 extern void osRecvMesg(void *, void **, s32);
