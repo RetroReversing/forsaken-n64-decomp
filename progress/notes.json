@@ -10985,14 +10985,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:16b01e1ebcb2ad76a870952ccee60c277c5df733a77069734d1665a59235040e"
  },
  {
-  "function": "func_800C5070",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. The draft uses absolute addresses (0x80040158 u16 counter, 0x8004015A u16 index, 0x800400F0 byte base, 0x800DC724 table of 12-byte entries with two s32 words at +0/+4, float thresholds at 0x800E5640 / 0x800B8930 / 0x800B8934). Asm: float compare \u2192 branch 1 (incr both counters, two sb of 2 through the table, the second index re-read from 0x8004015A) \u2192 branch 2 (incr 0x8004015A only, one sb) \u2192 else (decr 0x80040158, incr 0x8004015A). Neighbours build at -O1, so I tried try_compiler at -O1: scores 7395 and 7920, far off, because the loads are reordered and the table/base addresses are recomputed as lui/addiu per use. Next step: write the table base as one u8 *base = (u8*)0x80040000 and the counters as u16 locals loaded once, then compare at -O1; the draft's temp_v1 naming does not fit this flow.",
-  "by": "claude-haiku-62",
-  "created_at": 1797807883.979419,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "func_8000B398",
   "text": "[Released without compiling it once; notes not checked by a compile.] Still unmatched; the saved C (score 60 under its own -O2 sn-n64-272-0004 profile) stays the best. Probe under sn-n64-272-0006 -G0 -mips3 -O2 (try_compiler, not exact): the saved C gives 115 (97.7%); swapping declaration order gives 115 again; a `u8 *p = arg1` pointer rewrite with p[var_s1] and a do/while gives 195 (wrong frame order, s0 holds arg1). Remaining diff under 0006 is only register assignment: target has arg1 in $s2 and arg2 in $s3 (ours reversed), and the arg2 `sra` is hoisted per iteration. Next step: try the saved C with `s16 arg2` converted once to a local `s16 a2 = arg2` before the loop, under 0006 only, and check whether the register swap goes away.",
   "by": "claude-haiku-62",
@@ -11189,15 +11181,6 @@
   "created_at": 1797810622.746229,
   "score_before": null,
   "score_after": null
- },
- {
-  "function": "func_800C5070",
-  "text": "Not matched. Best 3735 (revision a13014a5a360f331b6d2): C uses extern D_ symbols for the float thresholds/table/0x800400F0 base and SndGlobals struct at 0x80040000 for the u16 counters (pad[0x158], cnt, idx). Tried: absolute-address literals 4890; extern-only 4985; O1 profile 5715; separate struct pointers per statement 3800; local repairs (single_use_inline, statement swap, scope) none better. Remaining diff: target loads threshold 0x800B8930 via lui $at and uses two separate lui 0x8004 (one for cnt loads, one for idx); mine loads via $v0 and one shared g pointer. Next step: try getting the second lui 0x8004 without a second pointer expression, e.g. take the table address via a separate u8 base pointer for the 0xF0 stores, or try -O1 with the struct version.",
-  "by": "claude-haiku-119",
-  "created_at": 1797811187.539537,
-  "score_before": 4890,
-  "score_after": 3735,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:bd0434ed1c5a3d20187182b4dec86ce976a633a8494b07568f9a2dc043410c66"
  },
  {
   "function": "fontDrawText",
@@ -17398,5 +17381,22 @@
   "score_before": 4460,
   "score_after": 4460,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:030daf2c5dcfb8567c6149f58691353c27e1478b4958f582cf285b646b26cbf8"
+ },
+ {
+  "function": "func_800C5070",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. The draft uses absolute addresses (0x80040158 u16 counter, 0x8004015A u16 index, 0x800400F0 byte base, 0x800DC724 table of 12-byte entries with two s32 words at +0/+4, float thresholds at 0x800E5640 / 0x800B8930 / 0x800B8934). Asm: float compare \u2192 branch 1 (incr both counters, two sb of 2 through the table, the second index re-read from 0x8004015A) \u2192 branch 2 (incr 0x8004015A only, one sb) \u2192 else (decr 0x80040158, incr 0x8004015A). Neighbours build at -O1, so I tried try_compiler at -O1: scores 7395 and 7920, far off, because the loads are reordered and the table/base addresses are recomputed as lui/addiu per use. Next step: write the table base as one u8 *base = (u8*)0x80040000 and the counters as u16 locals loaded once, then compare at -O1; the draft's temp_v1 naming does not fit this flow.",
+  "by": "claude-haiku-62",
+  "created_at": 1797807883.979419,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_800C5070",
+  "text": "Not matched. Best 3735 (revision a13014a5a360f331b6d2): C uses extern D_ symbols for the float thresholds/table/0x800400F0 base and SndGlobals struct at 0x80040000 for the u16 counters (pad[0x158], cnt, idx). Tried: absolute-address literals 4890; extern-only 4985; O1 profile 5715; separate struct pointers per statement 3800; local repairs (single_use_inline, statement swap, scope) none better. Remaining diff: target loads threshold 0x800B8930 via lui $at and uses two separate lui 0x8004 (one for cnt loads, one for idx); mine loads via $v0 and one shared g pointer. Next step: try getting the second lui 0x8004 without a second pointer expression, e.g. take the table address via a separate u8 base pointer for the 0xF0 stores, or try -O1 with the struct version.",
+  "by": "claude-haiku-119",
+  "created_at": 1797811187.539537,
+  "score_before": 4890,
+  "score_after": 3735,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:bd0434ed1c5a3d20187182b4dec86ce976a633a8494b07568f9a2dc043410c66"
  }
 ]
