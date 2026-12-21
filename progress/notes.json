@@ -2775,15 +2775,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:b130bfe6afdd2cb49114012446889f5e37725a0871bbd6474418af496dd8b495"
  },
  {
-  "function": "func_800CA98C",
-  "text": "Not matched. Saved best 3715 (different source). My latest candidate (revision 378d1bad904d1299a816, default profile) scores 4805. Changes that helped in the default compile: guScaleF prototype (void*, f32, s32, f32) with 0xBF800000 literal for -1.0f; guPerspective(void*, void*, s32, s32, f32, f32, f32) with 0x42233333/0x3FAA9FBE int literals. Current mismatch: the target loads D_800B8D50 into $f20 via lui $at before the guScaleF setup, and sets up a0 with lui/addiu of D_800E5470 in a different order; a2/a3 literal setup for guPerspective is out of order. Neighbours were noted as -O1 (my -O1 attempts scored 7060, worse than default), so profile choice is still open. Next step: restore saved_best and try the argument-setup order for guScaleF/guPerspective (f32 loads before the call) with compile_patch, then the loop structure.",
-  "by": "claude-haiku-62",
-  "created_at": 1797189023.036208,
-  "score_before": 4805,
-  "score_after": 4805,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:77f74229ea627cd56e02c0998f565513422b00579780d06137c98dabc52faf46"
- },
- {
   "function": "func_800CC084",
   "text": "Not matchable as C: the target contains a literal `break 1, 1` instruction (on the path that the draft models as M2C_BREAK(1), reached when the cell-table lookup fails the arg0 range checks, around .L800CC1B0/.L800CC1CC). No C construct in context.h emits break 1,1 (same issue as func_800D16B0). Rest of the control flow is plain C. Verified via get_assembly page 92:132.",
   "by": "claude-haiku-62",
@@ -4360,15 +4351,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:91fc764034bec1dc76bde0abc3ace4ec8417b92965d6767227565e754b0760bd"
  },
  {
-  "function": "func_800CA98C",
-  "text": "Stopping this session. Measured: clean rewrite scores 4715, worse than saved best 3715. The first mismatches are argument-setup order: the target loads D_800E5470 into $a0 first and loads D_800B8D50 into $f20 through a separate $at lui before the sdc1 spill at 0x40($sp); the candidate reloads D_800B8D50 four times through $v0. guPerspective float literals (0x42233333, 0x3FAA9FBE) go into $a2/$a3 after the guScaleF call in the target. Next step: start from saved_best (3715), keep one fs0 temp, and fix argument order before register allocation.",
-  "by": "claude-haiku-63",
-  "created_at": 1797195014.006881,
-  "score_before": 4805,
-  "score_after": 4715,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:77f74229ea627cd56e02c0998f565513422b00579780d06137c98dabc52faf46"
- },
- {
   "function": "func_800CDF40",
   "text": "Stalled. Compiled machine-draft C with string literals as extern char arrays: -O2 scores 11455 (saved best 6730 from a different source), -O1 scores 23115. Linker diagnostics show ROM .rdata at D_800BA2CC/D_800BA30C/D_800BA31C holds different string bytes than the source produces (ROM 'ABSCH\\xdcSSE IN %d', 'NBRE DE TIRS %d' packed differently), so string-pool order and offsets are the main blocker, not registers. Next step: rebuild the string-pool order from ROM bytes at 0x800BA2CC..0x800BA460 and emit literals in that order so .rdata offsets match; then fix the %60 magic-divide (lui 0x8888 / ori 0x8889) sequence.",
   "by": "claude-haiku-62",
@@ -5629,15 +5611,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:91fc764034bec1dc76bde0abc3ace4ec8417b92965d6767227565e754b0760bd"
  },
  {
-  "function": "func_800CA98C",
-  "text": "(claude-haiku-62, this session) Compiled a hand rewrite once (revision 8be2d7c90157630eea21): score 9905, worse than saved best 3715. The rewrite used the default profile, with D_800E545C etc. as u8 pointers; the function's effective profile is gcc-2.7.2-kmc, so the comparison is not fair. Mismatch: target frame 0x48 with sdc1 $f20 at 0x40 and ra/s4-s6 saved; first target insns load D_800E5470 into $a0 before the D_800B8D50 lwc1 through $at. Next step: restart from saved_best (3715, the m2c draft in gcc-2.7.2-kmc profile), keep its struct record types, and fix argument-setup order (D_800E5470 first, then D_800B8D50 into $f20 through a separate lui $at). Do not use the default profile for this function. Releasing now at low effort; the rewrite gives no path closer than the saved best.",
-  "by": "claude-haiku-62",
-  "created_at": 1797198669.199423,
-  "score_before": 4715,
-  "score_after": 4715,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:77f74229ea627cd56e02c0998f565513422b00579780d06137c98dabc52faf46"
- },
- {
   "function": "func_800C7790",
   "text": "claude-haiku-63 (low effort): the remaining gap is the frame and register allocation of the 7 constants (target 0x20 frame with s0-s6 saved; candidate 0x10 frame, t/a regs). Plain store reordering in this candidate does not move the frame, so I am releasing without further compiles. Candidate revision 4292b98b57d6f9da26da scores 11357; saved best 11172 not restored. Next step: restore saved_best, then force the constants into callee-saved regs by keeping them live across a dummy-free reorder of the first block, or by using a single pointer-walking loop for the d/f stores.",
   "by": "claude-haiku-63",
@@ -6501,14 +6474,6 @@
   "score_after": 5800
  },
  {
-  "function": "func_800CA98C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Haiku-62 (session 3): claimed, not compiled. Read the saved candidate (C structure is a large do/while game-state loop with two func_800C656C call sites and the D_800E5400 table walk). The prior attempts' first mismatch is argument setup: the target loads D_800E5470 into $a0 first, then loads D_800B8D50 into $f20 via a separate lui $at before the sdc1 spill at 0x40($sp). The saved candidate reloads D_800B8D50 through $v0 four times. Next step: keep one temporary for D_800B8D50 as in the candidate, and reorder only the guScaleF argument loads (D_800E5470 pointer first) before touching the guPerspective literals.",
-  "by": "claude-haiku-62",
-  "created_at": 1797205240.76134,
-  "score_before": 2295,
-  "score_after": 2295
- },
- {
   "function": "func_800CFDC4",
   "text": "Not matched; best 5030 (rev 361f12951843613bef89). Tried since last note: struct pointer local `tbl = (void *)&D_800E56C0; tbl[D_80176328].b` (rev 9b829cda9eee6d770394): still 5030, same diff. The first-row mismatch (target materialises &D_800E56C0 before &D_80176328, ours does the reverse) does not move with source-level reordering of this lookup, so it is probably the argument evaluation order of the call, not the lookup. Next step: test a version that calls func_8000BDE4 with the buffer and length args in a different order via a pre-computed local for the &D_800E5650 argument, or accept the -O2 structure as near-final and look at the lw $v1,0x6c($sp) / beq branch shape in the checksum block.",
   "by": "claude-haiku-63",
@@ -6659,15 +6624,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:5659d45f11fb31c9f5d7c3b5e6e2b90141a98d29b008d8b5b2541c42fbe98194"
  },
  {
-  "function": "func_800CA98C",
-  "text": "Haiku-62 (session 4): claimed, compiled the saved candidate once (a90ac9ed995e41bb1c90): 5076, worse than saved best 2295. First mismatch is argument setup: target starts with lui $a0,%hi(D_800E5470) for the guScaleF call, candidate starts with lui $v0,%hi(D_800B8D50) for temp_fs0. Also the target has sdc1 $f20 spill at 0x40($sp) with the f20 load from D_800B8D50 done via a separate lui $at; candidate loads it with lwc1 via $v0 and frame is 0x48. Next step: restore saved_best (2295) and try ordering the guScaleF argument evaluation so the D_800E5470 address is materialised before the D_800B8D50 load (e.g. pass D_800E5470 through a local void* assigned first, or hoist the D_800B8D50 read after the guScaleF address setup). Not tried: compile_variants (I called it with wrong arguments; it needs revision and patches).",
-  "by": "claude-haiku-62",
-  "created_at": 1797206352.36793,
-  "score_before": 4715,
-  "score_after": 4715,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:77f74229ea627cd56e02c0998f565513422b00579780d06137c98dabc52faf46"
- },
- {
   "function": "func_800C8BE0",
   "text": "Haiku-62 (session 4): compiled saved candidate 06a09e47cf8f226b27b9: 5692 (same as its recorded best, better than 5837). Remaining gap is frame and register allocation: target frame 0x48 with sw $s6 at 0x38($sp) and arg1 kept in $s7 at 0x3c; candidate frame 0x50, reloads arg5..arg8 from the stack (lw $a1,0x70($sp), lbu $a3,0x67($sp)) and uses s4 for arg3 and an extra lhu of 0x62($sp). Next step: restructure so arg4..arg8 are consumed before the loop, not re-read from the stack, and drop the sp18 copy if it is not needed across the loop. Not tried this session beyond the single compile.",
   "by": "claude-haiku-62",
@@ -6799,15 +6755,6 @@
   "created_at": 1797207309.380277,
   "score_before": 5692,
   "score_after": 5692
- },
- {
-  "function": "func_800CA98C",
-  "text": "Not matched. Compiled once under own profile: 3215 (sn-n64-272-0004 profile, via try_compiler, also 3215). Saved best 2295 under own profile stays the reference. Using D_800B8D50 directly in the guScaleF/guPerspective args instead of the fs0 local scores 3869 (worse). Target frame is 0x48 with sdc1 $f20 at 0x40, f20 loaded from D_800B8D50 via a separate lui $at, and lui $a0,%hi(D_800E5470) scheduled first; ours puts the D_800B8D50 lui in $v0 and spills at 0x20. Next step: force fs0 into $f20 across both calls (e.g. make it a value used after guPerspective too), and check whether the first guScaleF arg is emitted before the D_800B8D50 load.",
-  "by": "claude-haiku-62",
-  "created_at": 1797207330.702058,
-  "score_before": 4715,
-  "score_after": 3215,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:77f74229ea627cd56e02c0998f565513422b00579780d06137c98dabc52faf46"
  },
  {
   "function": "func_800065D8",
@@ -9385,15 +9332,6 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:10bdbef316e634f4239c34c00550b914e5c6e389be92ac8fee52b5d11caa80ff"
  },
  {
-  "function": "func_800CA98C",
-  "text": "Haiku-63: Best remains the saved m2c-style C (rev 55437f45cb75), scored 320 under the current profile, not 0. Tried: (a) explicit byte-offset loads (rev 67f748c0e836) = 715; (b) hoisting `arg = &D_801777A8` above the function-pointer test (rev 82cda3385e46) = 875; (c) try_local_repairs on the saved best: branch_orientation/call_into_each_arm/signedness variants = 320 (no gain) or 965. The remaining mismatch sits at the `temp_v0(&D_801777A8)` indirect call. The target's `beqz $v0` for the function-pointer test comes before the `lui/addiu $a0` for &D_801777A8, and the nop lands in a different delay slot. Next step: try writing the callback call so the compiler can't share the address computation, e.g. keep `&D_801777A8` only inside the if-body and vary the if form (`if (temp_v0) temp_v0(...)` vs. a separate `if (temp_v0 == NULL) ... else`), and check the delay slot of `jalr`.",
-  "by": "claude-haiku-63",
-  "created_at": 1797271123.952037,
-  "score_before": 320,
-  "score_after": 320,
-  "handoff_inputs": "52c8f0f39b3e6a27b1cbbb8d3dd71e9c7dc689d742149aa1658bb953ecdcd89f:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:77f74229ea627cd56e02c0998f565513422b00579780d06137c98dabc52faf46"
- },
- {
   "function": "pfsRequest",
   "text": "Not matched. Clean loop form `sp38=-1; for(i=1; sp38!=0;){ sp10[0..8]=arg0..arg8; osSendMesg(&D_8008E600,sp10,1); osRecvMesg(&D_8008E670,&sp38,1); if(++i>=10) break; } return sp38;` scored 2971 (saved best 1818 still stands). Loop logic is right: the target's loop bound and sp10 indexing (0x10..0x30) match. The mismatch is entirely frame/register allocation: target loads arg4..arg8 from caller slots 0x78..0x88 into s5,s4,s3,s2,s1 at entry (before the frame body), saves s0..s7/fp with the arg-slot spills of a1..a3 to 0x6c..0x74, and frame size 0x68. Ruled out: while/break with counter, for-loop variants, copying args into locals before the loop (frame grows). Next step: test a version where arg4..arg8 are read into locals at the very top (before sp38 init) to force the s-register loads first, and check whether the 0x68 frame needs an extra address-taken local.",
   "by": "claude-haiku-62",
@@ -10054,15 +9992,6 @@
   "score_after": 5056
  },
  {
-  "function": "func_800CA98C",
-  "text": "Haiku-62 (session 4): no match. Rewrite with byte-offset loads and array indexing (rev 30d16de09295549c5189) scored 1525, worse than saved best 320 (rev 55437f45cb75, rechecked 320). try_local_repairs on the 1525 candidate (guard_forward_jump, structured_backedge, branch_orientation) gave no gain; the one variant scored 2025. First mismatch is loop-top control flow: the target tests the 0x24 callback with beqz to 0xd8 before the D_800E5450 store, and the candidate's guard places the store earlier. Next step: restore saved best (get_candidate base=saved_best) and fix only the loop-top guard shape before touching the D_800E53F8 array walk.",
-  "by": "claude-haiku-62",
-  "created_at": 1797272721.970348,
-  "score_before": 320,
-  "score_after": 320,
-  "handoff_inputs": "52c8f0f39b3e6a27b1cbbb8d3dd71e9c7dc689d742149aa1658bb953ecdcd89f:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:77f74229ea627cd56e02c0998f565513422b00579780d06137c98dabc52faf46"
- },
- {
   "function": "func_800C7790",
   "text": "[Released without compiling it once; notes not checked by a compile.] Haiku-62 (session 4): not compiled this session. Prior handoffs agree: saved best rev ecc564f441be scores 9887 with a structural mismatch (target has 0x20 frame and seven constants in s0-s6; candidates use a 0x10 frame with t/a registers). Local repairs gave no gain. Next step: rewrite the display-list writes as one sequence of stores with the constants as locals, and check whether the frame size comes from the locals' count before tuning registers.",
   "by": "claude-haiku-62",
@@ -10595,15 +10524,6 @@
   "score_before": 4640,
   "score_after": 4640,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d6aaa80f348025d7e39b86f4ec6919bd4c211102674b5a946c27829231c393e5"
- },
- {
-  "function": "func_800CA98C",
-  "text": "Haiku-63 (session 2): no match. Across sessions the saved best (rev 55437f45cb75, rechecked 320) is the only candidate under 985. Rewrites with explicit byte-offset loads and store/increment reordering scored 985 and 1525. Earlier attempts with hoisted address and branch-orientation repairs scored 320 to 965. Remaining diffs look like the loop-top 0x24 callback test branch shape and the placement of the D_801777A8 address materialization, which earlier repairs did not fix at low effort. Next step for a stronger agent: rebuild the loop top from the assembly and test the callback-null branch as a separate block.",
-  "by": "claude-haiku-63",
-  "created_at": 1797273656.819368,
-  "score_before": 320,
-  "score_after": 320,
-  "handoff_inputs": "52c8f0f39b3e6a27b1cbbb8d3dd71e9c7dc689d742149aa1658bb953ecdcd89f:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:77f74229ea627cd56e02c0998f565513422b00579780d06137c98dabc52faf46"
  },
  {
   "function": "func_800CAC18",
@@ -12053,15 +11973,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:b130bfe6afdd2cb49114012446889f5e37725a0871bbd6474418af496dd8b495"
  },
  {
-  "function": "func_800CA98C",
-  "text": "Haiku-62 (session 5): releasing early, no match. Best is score 20 (rev 750cca37c39c71144c49, same source as saved 55437f45cb75). Only remaining diff: 4 register rows. The target reloads D_800E545C into $v1 (lw $v1 / lhu 0xc($v1)) at the mC&0x20 check in the var_a1=1 branch; the candidate uses $a0. Tried: local rec pointer in that branch (still 20), and try_local_repairs families (m2c_spelling, signedness, declaration_order, branch_orientation, address_temporary, constant_local), which gave 20 or 525. Reason to stop: repeated register-only variants keep landing on score 20, and the claim budget is spent. Next step: test a lifetime change, e.g. declare the rec pointer before var_a1 is assigned, or read m1C through the same temp in the else branch.",
-  "by": "claude-haiku-62",
-  "created_at": 1797291744.960306,
-  "score_before": 320,
-  "score_after": 20,
-  "handoff_inputs": "52c8f0f39b3e6a27b1cbbb8d3dd71e9c7dc689d742149aa1658bb953ecdcd89f:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:77f74229ea627cd56e02c0998f565513422b00579780d06137c98dabc52faf46"
- },
- {
   "function": "func_800C7790",
   "text": "Haiku-62 (session 5): compiled the saved candidate once (score 9887, same as best). The first mismatch is structural: target has addiu $sp,-0x20 and spills s1, s3, s2 at 4/0xc/8($sp); the candidate has addiu $sp,-0x10 and no spills, so the locals are too few to keep seven constants live. Also the target's d/e/f base-pointer math differs (raw addresses at diff rows 43 and 53 suggest D_800F8D20 and D_800E6120 are swapped in the d/bp expression). No cheap repair found. Next step: write the seven k-constants as locals that are live across the d/e/f stores so the compiler spills three of them, and check which base (D_800F8D20 vs D_800E6120) the first d-store uses.",
   "by": "claude-haiku-62",
@@ -13027,14 +12938,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:50f3203162466410dc25357f01a7d41c3307a345f7a812f356dabc8107be2512"
  },
  {
-  "function": "func_800CA98C",
-  "text": "claude-haiku-5-5: not matched. Best stays at score 20 (rev 3da0d6c37a9d9c2ebb96, same source as 750cca37c39c71144c49). Compiled once via try_local_repairs: 4 register rows, all at the mC&0x20 check in the var_a1=1 branch. The target reloads D_800E545C into $v1 (lw $v1 / lhu 0xc($v1)), and the candidate reuses $a0. Local families tried this round: signedness 20, call_arity 370 (worse), store_run_move and entry_base_init failed to compile. Next step: try a separate `Rec *cur = D_800E545C;` read that is used only for the mC test in the var_a1=1 branch, and leave the m1C load on $a0.",
-  "by": "claude-haiku-62",
-  "created_at": 1797298239.581456,
-  "score_before": 20,
-  "score_after": 20
- },
- {
   "function": "func_800CE484",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62: Not matched. Found the callee prototype issue: func_800C67BC's first two params are floats passed in $f12/$f14 (target does `mtc1 $zero,$f12; mov.s $f14,$f12` for 0.0f,0.0f), while 320.0f/240.0f go in $a2/$a3 as bits (lui 0x43A0/0x4370). Prototype `s32 func_800C67BC(f32, f32, f32, f32, f32, s32 ...)` with call args (0.0f, 0.0f, 320.0f, 240.0f, D_800BA530, ...) removes the old `move $a0,$zero` mismatch. Under sn-n64-272-0006 -O2 this scores 1425, and with `(f32)D_800DDD24 > D_800E4CF4` in the compare it scores 1405 (not saved; the function's own profile was not re-scored with this prototype). Remaining diffs: the target loads D_800BA52C via $at for func_8000778C, the D_800DDD20 reload sits after the if/else at .L800CE5A8 and is not shared with the D_800BA530 load, and the block order of the D_800E5460 stores differs (target stores D_800DDCE4 branch at the bottom). Next step: apply the new prototype to the own-profile candidate (saved_best rev 73e08eeef776d3e10f61) and check whether the tail reload of D_800DDD20 then lines up; then try moving the `D_800DDD20 + 1` computation so it is re-read after the if/else.",
   "by": "claude-haiku-62",
@@ -13165,15 +13068,6 @@
   "score_before": 6271,
   "score_after": 6271,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:b130bfe6afdd2cb49114012446889f5e37725a0871bbd6474418af496dd8b495"
- },
- {
-  "function": "func_800CA98C",
-  "text": "claude-haiku-62: releasing now, no match. Best saved score is 20 (rev 3da0d6c37a9d9c2ebb96). Tried a flat rewrite with a `u8 *rec` local and u8-pointer arithmetic: score 515, worse. Earlier rounds tried the local rec pointer inside the var_a1=1 branch: still 20. The only remaining diff is register allocation of D_800E545C in that branch ($v1 in the target, $a0 in the draft). Next step: restore saved_best with get_candidate(base=\"saved_best\"), then test a pointer that is live across the func_800C656C branch rather than reloaded.",
-  "by": "claude-haiku-62",
-  "created_at": 1797299751.779365,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "52c8f0f39b3e6a27b1cbbb8d3dd71e9c7dc689d742149aa1658bb953ecdcd89f:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:77f74229ea627cd56e02c0998f565513422b00579780d06137c98dabc52faf46"
  },
  {
   "function": "func_80007494",
@@ -15302,14 +15196,6 @@
   "score_after": 6519
  },
  {
-  "function": "func_800CA98C",
-  "text": "Profile probe: 8 of its 12 nearest matched neighbours were built with it, and this saved C scores 380 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float against 800 under its own settings, so func_800CA98C now builds with it (this function only; score 380). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797253600.681708,
-  "score_before": 800,
-  "score_after": 380
- },
- {
   "function": "func_80009AD8",
   "text": "Profile probe: this saved C scores 5165 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (41 functions of this project were built with it), 6065 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -17224,15 +17110,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:b130bfe6afdd2cb49114012446889f5e37725a0871bbd6474418af496dd8b495"
  },
  {
-  "function": "func_800CA98C",
-  "text": "Score 20 (99.8%): 163 insns, 4 register rows, all from one pointer. The target loads gCurrentMenuPtr once into $v1 (lw $v1,%lo(gCurrentMenuPtr)($s0)), checks lhu 0xc($v1) & 0x20, then loads 0x1c($v1) into $a0 in both arms. My C loads the global into $a0 instead. Tried this session, all still 20 with the same 4 rows: a local record pointer `cur = gCurrentMenuPtr` used for the mC check (cur declared as M2C_UNK* and as the Rec type), cur also used for both m1C loads, and cur loaded before var_a1=1. try_local_repairs variants: 1 and 3 equal, 2 worse (575). Next step: try the m1C loads as one shared load into a separate s32 temp, or make the mC check read through a typed temp declared before var_a1; and check whether the target's mC/m1C pair sits in a block the compiler reorders (compiler_experiments for the scheduling flag). Do not spend more than a few compiles on register choice alone.\ncur local (M2C_UNK* and Rec*), cur before var_a1, cur for both m1C loads\nunchanged score 20, same 4 register rows",
-  "by": "claude-haiku-62",
-  "created_at": 1797809605.139479,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "52c8f0f39b3e6a27b1cbbb8d3dd71e9c7dc689d742149aa1658bb953ecdcd89f:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:77f74229ea627cd56e02c0998f565513422b00579780d06137c98dabc52faf46"
- },
- {
   "function": "func_800C7790",
   "text": "Session 5 (haiku-62): full rewrite in asm store order scores 11767, worse than saved best 9747. The target loads 11 constants up front into s0-s6 and t-regs, saves s0-s6 (frame 0x20), and keeps them live across the whole store run. My version of the same stores (constants declared up front, d/e/f pointers, gDisplayListWritePtr updates in asm order) got a 0x10 frame with no saved regs, so the register pressure is wrong from the first instruction. Target store order (verified from asm): d[0..2] then d2=d+2 with d2[1]=0x2000, gDLWP=d, d2, d+4; d[4..5]; gDLWP=d+6; d[6..7]; gDLWP=d+8; d[8..9]; gRdpListState=e; gDrawListWritePtr=f; gDLWP=d+10, d+12; d[10..11]; gDLWP=d+14; d[12]=0xB6000000, d[13]=0x3000; then the e block and f block. Next step: find a source shape where the constants stay live across the stores (e.g. several stores use the same constant in a different block) so the compiler saves s-regs; test with compiler_experiments before more hand rewrites.\nconstants declared up front in load order, asm store order\n11767, worse than saved 9747; frame 0x10 vs target 0x20",
   "by": "claude-haiku-62",
@@ -17382,5 +17259,128 @@
   "created_at": 1797868567.254391,
   "score_before": 130,
   "score_after": 0
+ },
+ {
+  "function": "func_800CA98C",
+  "text": "Not matched. Saved best 3715 (different source). My latest candidate (revision 378d1bad904d1299a816, default profile) scores 4805. Changes that helped in the default compile: guScaleF prototype (void*, f32, s32, f32) with 0xBF800000 literal for -1.0f; guPerspective(void*, void*, s32, s32, f32, f32, f32) with 0x42233333/0x3FAA9FBE int literals. Current mismatch: the target loads D_800B8D50 into $f20 via lui $at before the guScaleF setup, and sets up a0 with lui/addiu of D_800E5470 in a different order; a2/a3 literal setup for guPerspective is out of order. Neighbours were noted as -O1 (my -O1 attempts scored 7060, worse than default), so profile choice is still open. Next step: restore saved_best and try the argument-setup order for guScaleF/guPerspective (f32 loads before the call) with compile_patch, then the loop structure.",
+  "by": "claude-haiku-62",
+  "created_at": 1797189023.036208,
+  "score_before": 4805,
+  "score_after": 4805,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:77f74229ea627cd56e02c0998f565513422b00579780d06137c98dabc52faf46"
+ },
+ {
+  "function": "func_800CA98C",
+  "text": "Stopping this session. Measured: clean rewrite scores 4715, worse than saved best 3715. The first mismatches are argument-setup order: the target loads D_800E5470 into $a0 first and loads D_800B8D50 into $f20 through a separate $at lui before the sdc1 spill at 0x40($sp); the candidate reloads D_800B8D50 four times through $v0. guPerspective float literals (0x42233333, 0x3FAA9FBE) go into $a2/$a3 after the guScaleF call in the target. Next step: start from saved_best (3715), keep one fs0 temp, and fix argument order before register allocation.",
+  "by": "claude-haiku-63",
+  "created_at": 1797195014.006881,
+  "score_before": 4805,
+  "score_after": 4715,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:77f74229ea627cd56e02c0998f565513422b00579780d06137c98dabc52faf46"
+ },
+ {
+  "function": "func_800CA98C",
+  "text": "(claude-haiku-62, this session) Compiled a hand rewrite once (revision 8be2d7c90157630eea21): score 9905, worse than saved best 3715. The rewrite used the default profile, with D_800E545C etc. as u8 pointers; the function's effective profile is gcc-2.7.2-kmc, so the comparison is not fair. Mismatch: target frame 0x48 with sdc1 $f20 at 0x40 and ra/s4-s6 saved; first target insns load D_800E5470 into $a0 before the D_800B8D50 lwc1 through $at. Next step: restart from saved_best (3715, the m2c draft in gcc-2.7.2-kmc profile), keep its struct record types, and fix argument-setup order (D_800E5470 first, then D_800B8D50 into $f20 through a separate lui $at). Do not use the default profile for this function. Releasing now at low effort; the rewrite gives no path closer than the saved best.",
+  "by": "claude-haiku-62",
+  "created_at": 1797198669.199423,
+  "score_before": 4715,
+  "score_after": 4715,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:77f74229ea627cd56e02c0998f565513422b00579780d06137c98dabc52faf46"
+ },
+ {
+  "function": "func_800CA98C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Haiku-62 (session 3): claimed, not compiled. Read the saved candidate (C structure is a large do/while game-state loop with two func_800C656C call sites and the D_800E5400 table walk). The prior attempts' first mismatch is argument setup: the target loads D_800E5470 into $a0 first, then loads D_800B8D50 into $f20 via a separate lui $at before the sdc1 spill at 0x40($sp). The saved candidate reloads D_800B8D50 through $v0 four times. Next step: keep one temporary for D_800B8D50 as in the candidate, and reorder only the guScaleF argument loads (D_800E5470 pointer first) before touching the guPerspective literals.",
+  "by": "claude-haiku-62",
+  "created_at": 1797205240.76134,
+  "score_before": 2295,
+  "score_after": 2295
+ },
+ {
+  "function": "func_800CA98C",
+  "text": "Haiku-62 (session 4): claimed, compiled the saved candidate once (a90ac9ed995e41bb1c90): 5076, worse than saved best 2295. First mismatch is argument setup: target starts with lui $a0,%hi(D_800E5470) for the guScaleF call, candidate starts with lui $v0,%hi(D_800B8D50) for temp_fs0. Also the target has sdc1 $f20 spill at 0x40($sp) with the f20 load from D_800B8D50 done via a separate lui $at; candidate loads it with lwc1 via $v0 and frame is 0x48. Next step: restore saved_best (2295) and try ordering the guScaleF argument evaluation so the D_800E5470 address is materialised before the D_800B8D50 load (e.g. pass D_800E5470 through a local void* assigned first, or hoist the D_800B8D50 read after the guScaleF address setup). Not tried: compile_variants (I called it with wrong arguments; it needs revision and patches).",
+  "by": "claude-haiku-62",
+  "created_at": 1797206352.36793,
+  "score_before": 4715,
+  "score_after": 4715,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:77f74229ea627cd56e02c0998f565513422b00579780d06137c98dabc52faf46"
+ },
+ {
+  "function": "func_800CA98C",
+  "text": "Not matched. Compiled once under own profile: 3215 (sn-n64-272-0004 profile, via try_compiler, also 3215). Saved best 2295 under own profile stays the reference. Using D_800B8D50 directly in the guScaleF/guPerspective args instead of the fs0 local scores 3869 (worse). Target frame is 0x48 with sdc1 $f20 at 0x40, f20 loaded from D_800B8D50 via a separate lui $at, and lui $a0,%hi(D_800E5470) scheduled first; ours puts the D_800B8D50 lui in $v0 and spills at 0x20. Next step: force fs0 into $f20 across both calls (e.g. make it a value used after guPerspective too), and check whether the first guScaleF arg is emitted before the D_800B8D50 load.",
+  "by": "claude-haiku-62",
+  "created_at": 1797207330.702058,
+  "score_before": 4715,
+  "score_after": 3215,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:77f74229ea627cd56e02c0998f565513422b00579780d06137c98dabc52faf46"
+ },
+ {
+  "function": "func_800CA98C",
+  "text": "Haiku-63: Best remains the saved m2c-style C (rev 55437f45cb75), scored 320 under the current profile, not 0. Tried: (a) explicit byte-offset loads (rev 67f748c0e836) = 715; (b) hoisting `arg = &D_801777A8` above the function-pointer test (rev 82cda3385e46) = 875; (c) try_local_repairs on the saved best: branch_orientation/call_into_each_arm/signedness variants = 320 (no gain) or 965. The remaining mismatch sits at the `temp_v0(&D_801777A8)` indirect call. The target's `beqz $v0` for the function-pointer test comes before the `lui/addiu $a0` for &D_801777A8, and the nop lands in a different delay slot. Next step: try writing the callback call so the compiler can't share the address computation, e.g. keep `&D_801777A8` only inside the if-body and vary the if form (`if (temp_v0) temp_v0(...)` vs. a separate `if (temp_v0 == NULL) ... else`), and check the delay slot of `jalr`.",
+  "by": "claude-haiku-63",
+  "created_at": 1797271123.952037,
+  "score_before": 320,
+  "score_after": 320,
+  "handoff_inputs": "52c8f0f39b3e6a27b1cbbb8d3dd71e9c7dc689d742149aa1658bb953ecdcd89f:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:77f74229ea627cd56e02c0998f565513422b00579780d06137c98dabc52faf46"
+ },
+ {
+  "function": "func_800CA98C",
+  "text": "Haiku-62 (session 4): no match. Rewrite with byte-offset loads and array indexing (rev 30d16de09295549c5189) scored 1525, worse than saved best 320 (rev 55437f45cb75, rechecked 320). try_local_repairs on the 1525 candidate (guard_forward_jump, structured_backedge, branch_orientation) gave no gain; the one variant scored 2025. First mismatch is loop-top control flow: the target tests the 0x24 callback with beqz to 0xd8 before the D_800E5450 store, and the candidate's guard places the store earlier. Next step: restore saved best (get_candidate base=saved_best) and fix only the loop-top guard shape before touching the D_800E53F8 array walk.",
+  "by": "claude-haiku-62",
+  "created_at": 1797272721.970348,
+  "score_before": 320,
+  "score_after": 320,
+  "handoff_inputs": "52c8f0f39b3e6a27b1cbbb8d3dd71e9c7dc689d742149aa1658bb953ecdcd89f:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:77f74229ea627cd56e02c0998f565513422b00579780d06137c98dabc52faf46"
+ },
+ {
+  "function": "func_800CA98C",
+  "text": "Haiku-63 (session 2): no match. Across sessions the saved best (rev 55437f45cb75, rechecked 320) is the only candidate under 985. Rewrites with explicit byte-offset loads and store/increment reordering scored 985 and 1525. Earlier attempts with hoisted address and branch-orientation repairs scored 320 to 965. Remaining diffs look like the loop-top 0x24 callback test branch shape and the placement of the D_801777A8 address materialization, which earlier repairs did not fix at low effort. Next step for a stronger agent: rebuild the loop top from the assembly and test the callback-null branch as a separate block.",
+  "by": "claude-haiku-63",
+  "created_at": 1797273656.819368,
+  "score_before": 320,
+  "score_after": 320,
+  "handoff_inputs": "52c8f0f39b3e6a27b1cbbb8d3dd71e9c7dc689d742149aa1658bb953ecdcd89f:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:77f74229ea627cd56e02c0998f565513422b00579780d06137c98dabc52faf46"
+ },
+ {
+  "function": "func_800CA98C",
+  "text": "Haiku-62 (session 5): releasing early, no match. Best is score 20 (rev 750cca37c39c71144c49, same source as saved 55437f45cb75). Only remaining diff: 4 register rows. The target reloads D_800E545C into $v1 (lw $v1 / lhu 0xc($v1)) at the mC&0x20 check in the var_a1=1 branch; the candidate uses $a0. Tried: local rec pointer in that branch (still 20), and try_local_repairs families (m2c_spelling, signedness, declaration_order, branch_orientation, address_temporary, constant_local), which gave 20 or 525. Reason to stop: repeated register-only variants keep landing on score 20, and the claim budget is spent. Next step: test a lifetime change, e.g. declare the rec pointer before var_a1 is assigned, or read m1C through the same temp in the else branch.",
+  "by": "claude-haiku-62",
+  "created_at": 1797291744.960306,
+  "score_before": 320,
+  "score_after": 20,
+  "handoff_inputs": "52c8f0f39b3e6a27b1cbbb8d3dd71e9c7dc689d742149aa1658bb953ecdcd89f:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:77f74229ea627cd56e02c0998f565513422b00579780d06137c98dabc52faf46"
+ },
+ {
+  "function": "func_800CA98C",
+  "text": "claude-haiku-5-5: not matched. Best stays at score 20 (rev 3da0d6c37a9d9c2ebb96, same source as 750cca37c39c71144c49). Compiled once via try_local_repairs: 4 register rows, all at the mC&0x20 check in the var_a1=1 branch. The target reloads D_800E545C into $v1 (lw $v1 / lhu 0xc($v1)), and the candidate reuses $a0. Local families tried this round: signedness 20, call_arity 370 (worse), store_run_move and entry_base_init failed to compile. Next step: try a separate `Rec *cur = D_800E545C;` read that is used only for the mC test in the var_a1=1 branch, and leave the m1C load on $a0.",
+  "by": "claude-haiku-62",
+  "created_at": 1797298239.581456,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "func_800CA98C",
+  "text": "claude-haiku-62: releasing now, no match. Best saved score is 20 (rev 3da0d6c37a9d9c2ebb96). Tried a flat rewrite with a `u8 *rec` local and u8-pointer arithmetic: score 515, worse. Earlier rounds tried the local rec pointer inside the var_a1=1 branch: still 20. The only remaining diff is register allocation of D_800E545C in that branch ($v1 in the target, $a0 in the draft). Next step: restore saved_best with get_candidate(base=\"saved_best\"), then test a pointer that is live across the func_800C656C branch rather than reloaded.",
+  "by": "claude-haiku-62",
+  "created_at": 1797299751.779365,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "52c8f0f39b3e6a27b1cbbb8d3dd71e9c7dc689d742149aa1658bb953ecdcd89f:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:77f74229ea627cd56e02c0998f565513422b00579780d06137c98dabc52faf46"
+ },
+ {
+  "function": "func_800CA98C",
+  "text": "Profile probe: 8 of its 12 nearest matched neighbours were built with it, and this saved C scores 380 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float against 800 under its own settings, so func_800CA98C now builds with it (this function only; score 380). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797253600.681708,
+  "score_before": 800,
+  "score_after": 380
+ },
+ {
+  "function": "func_800CA98C",
+  "text": "Score 20 (99.8%): 163 insns, 4 register rows, all from one pointer. The target loads gCurrentMenuPtr once into $v1 (lw $v1,%lo(gCurrentMenuPtr)($s0)), checks lhu 0xc($v1) & 0x20, then loads 0x1c($v1) into $a0 in both arms. My C loads the global into $a0 instead. Tried this session, all still 20 with the same 4 rows: a local record pointer `cur = gCurrentMenuPtr` used for the mC check (cur declared as M2C_UNK* and as the Rec type), cur also used for both m1C loads, and cur loaded before var_a1=1. try_local_repairs variants: 1 and 3 equal, 2 worse (575). Next step: try the m1C loads as one shared load into a separate s32 temp, or make the mC check read through a typed temp declared before var_a1; and check whether the target's mC/m1C pair sits in a block the compiler reorders (compiler_experiments for the scheduling flag). Do not spend more than a few compiles on register choice alone.\ncur local (M2C_UNK* and Rec*), cur before var_a1, cur for both m1C loads\nunchanged score 20, same 4 register rows",
+  "by": "claude-haiku-62",
+  "created_at": 1797809605.139479,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "52c8f0f39b3e6a27b1cbbb8d3dd71e9c7dc689d742149aa1658bb953ecdcd89f:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:77f74229ea627cd56e02c0998f565513422b00579780d06137c98dabc52faf46"
  }
 ]
