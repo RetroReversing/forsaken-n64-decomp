@@ -2251,15 +2251,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0b3ef69b38dc67a1085d9b9e45199cc7a255214b9af1633f64e7b2f82da78f3c"
  },
  {
-  "function": "pakSelectStorageDataSet",
-  "text": "Still open, far from match. Best own-profile score: 3490 (start_from source; t = func_800C5968(); a combined || of (u32)(t-3)<2, t==6, t==0xA selects the block that writes D_80176334/D_80177778 and p=D_800E3EF8; t!=0 gives p=D_800E4000; else a D_800E5A40/D_800E5A48 test gives D_800E413C or the D_800220AD=1 + func_800CF87C early return). Target: first branch is bnez on (t-3)<2 to the block; then t==6 and t==10 share that block. Tried: separate goto-based branches (3710, worse), combined || with xori (3490 best). Remaining diff is the whole branch shape: target compares t==0xA with bne and tests t==0 before the D_800E5A40 path. Next step: try a switch on t with cases 3,4,6,10 sharing the block and default fall-through, or confirm from a twin function; compare_and_diff with the -O1 profile first.\n(The best attempt is now C that does what the game does, score 3490: the lower-scoring C before it doesn't.)",
-  "by": "claude-haiku-62",
-  "created_at": 1797185769.634327,
-  "score_before": 3575,
-  "score_after": 3490,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:10bdbef316e634f4239c34c00550b914e5c6e389be92ac8fee52b5d11caa80ff"
- },
- {
   "function": "videoResetFramebuffer",
   "text": "Still open, 76% (1540, start_from source). Target dispatch on D_80000300: ==1 -> &D_80028E10; <2 and ==0 -> &D_80029270; ==2 -> &D_800296D0; other values skip; all paths join at osViSetMode(a0). Tried: goto-based dispatch (2285, worse). Remaining diff: branch orientation and the lui hi of D_80000EA4 placement after the call (target loads a0 before the slti test). Next step: keep the 1540 shape, try structured_backedge / branch_orientation repairs via try_local_repairs on the do-while loop, then the register of the D_80000EA4 load.\n(The best attempt is now C that does what the game does, score 1540: the lower-scoring C before it doesn't.)",
   "by": "claude-haiku-62",
@@ -3645,15 +3636,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:61a931af31fe6253e265d34acaf4d62970e3e301ccf5fba733fbbe8eec3cdb24"
  },
  {
-  "function": "pakSelectStorageDataSet",
-  "text": "Session (claude-haiku-63): restored nothing new; best stays 3490 (saved). Tried goto-based split (3 separate ifs jumping to a shared block + tail): 3710, worse. Target layout: sltiu(t-3)<2 -> shared block (lui D_800E4000 falls into D_80176334 store, D_80177778=0, p=D_800E3EF8); then t==6 beq to the mid-block; t==10 bne to the t!=0 path; fallthrough from t==10 enters the shared block. The compiler emits the || as a branch chain, not xori/sltiu/or, so the candidate's xori form (from the ||-in-if version) is the mismatch. Next step: try a switch-like or nested form where t==6 and t==10 share one label, keeping the (t-3)<2 test first, and check whether D_800E5450 |= 0xA loads hoist before the lhu.",
-  "by": "claude-haiku-63",
-  "created_at": 1797193853.867259,
-  "score_before": 3490,
-  "score_after": 3490,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:10bdbef316e634f4239c34c00550b914e5c6e389be92ac8fee52b5d11caa80ff"
- },
- {
   "function": "videoResetFramebuffer",
   "text": "Session (claude-haiku-63): saved best 1185 (81.7%) kept. Tried: (a) if (v==1) / else-if chain with goto skip past the osViSetMode call: 2075, worse. (b) try_local_repairs branch_orientation variants: 1 and 2 equal at 1185 (no change), 3 worse at 2025. Target: v==1 -> a0=D_80028E10; v<2: v==0 -> a0=D_80029270 (beqz to a shared block), nonzero -> j past the call; v==2 -> a0=D_800296D0 via beq to shared block; v>2 -> j past call. The remaining diff is that the target's non-matching cases jump to the post-call label, while the best candidate falls through. Next step: keep the saved best's block_11 shape but make the v<2 nonzero arm an explicit empty else with the post-call statements after the join, and check whether D_80029270 lui is emitted before the v==0 test.",
   "by": "claude-haiku-63",
@@ -4701,15 +4683,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4381178660bbad658861726cdb1ac52a13121b24b7b066c3a3b58ce9adb80a1a"
  },
  {
-  "function": "pakSelectStorageDataSet",
-  "text": "Haiku-63 (session 2): Still 3490 (saved best, revision fb5ae22ab59d58476320). Tried: switch(t) with cases 3,4,6,10 and case 0 for the inner test: 4685, the switch becomes a jump table with a ?.rdata relocation that fails to link, so avoid switch here. Tried: `((u32)(t - 6) == 0)` in place of `(t == 6)`: still 3490 with the same first diff (target computes t-3 into $v0; ours uses $v1 and an extra addiu/sltiu/or chain for the t==6 test). The target's t==6 is a `beq` to the mid-block, not an or-combined test, so the || form does not produce the right branch shape. Next step: write the t==6 case as a separate early `if (t == 6) goto` into the shared block (goto-based, with the shared block last), and compare the first 10 rows with last_diff.",
-  "by": "claude-haiku-63",
-  "created_at": 1797197496.598547,
-  "score_before": 3490,
-  "score_after": 3490,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:10bdbef316e634f4239c34c00550b914e5c6e389be92ac8fee52b5d11caa80ff"
- },
- {
   "function": "optionsRefreshLabels",
   "text": "Best stays 1130 (revision 6b08366c41b965c38ca2). Tried this session: (a) fs0 = D_800C0ED4 moved after a = D_800E2E1C with t = a + fs0 early: 1130, no change. (b) a = D_800E2E1C before fs0 = D_800C0ED4 (load order matches target): 1130, no change. (c) fs0 read after the m4 store: 1580, worse. Target load order is a (lwc1 + trunc.w.s + add.s), then D_800C0ED4 through `lui $at` + `lwc1 $fs0`; ours uses $v0/$v1 for that lui, which is the one row no source reorder has moved. Next step: find out why GCC 2.7.2 emits `lui $at` for the D_800C0ED4 load (compare with a matched neighbour that reads a float global next to a sprintf call), then decide whether a float-global read can be expressed to get $at.",
   "by": "claude-haiku-62",
@@ -5570,14 +5543,6 @@
   "score_after": 1130
  },
  {
-  "function": "pakSelectStorageDataSet",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (session 2): claimed and released without a compile. Saved best 3490 is far from matching; I did not spend compiles on it this session. Notes from the previous agents still apply: avoid switch (jump table relocation fails to link), and the goto split scored 3710. Next step: write a fresh draft from the assembly, starting from the t-3 range check and the D_800E4000 / D_800E3EF8 stores, rather than tuning the saved C.",
-  "by": "claude-haiku-62",
-  "created_at": 1797203941.781726,
-  "score_before": 3490,
-  "score_after": 3490
- },
- {
   "function": "playSlotEventSfxOnce",
   "text": "claude-haiku-63 (session 3): stalled at saved best 600; three forms this session all scored 600 (`u16 *flags = &D_800E5450` nested if; `s32 *p = D_800E53A0 + D_800E5454` index shape, which matches the target's sll/addu but leaves the score unchanged; early-return `if (*flags & 8) return;`). Remaining diff is the prologue: the target does `sw $s0,0x10`, `lui $s0,%hi(D_800E5450)` and keeps that address in $s0 for the store after the call, and its `sw $ra` sits in the bnez delay slot; ours rematerialises the address and stores ra first. Next step: keep the address live across the call (a single `u16 *flags` used for the read and the `|=`, with the call between) and check the `sw $ra` placement with try_local_repairs. Not tried: volatile or struct-field forms of D_800E5450.",
   "by": "claude-haiku-63",
@@ -5585,15 +5550,6 @@
   "score_before": 600,
   "score_after": 600,
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:46a99bd6011623988790daaa9339c6ac7af0b857fbad39b6f29603b5587527a5"
- },
- {
-  "function": "pakSelectStorageDataSet",
-  "text": "claude-haiku-63 (session 3): re-compiled the saved 3490 source, unchanged (same source already reached 4 times). The target evaluates `t == 6` and `t == 0xA` as separate branches (`addiu $v0,$a0,-3; sltiu; bnez` first, then `addiu $v0,$zero,6; beq $a0,$v0`), while ours folds them into xori/sltiu/or. Structure needs rewriting, not a tweak. Next step: write the chain as sequential ifs with the t==6 test using a goto into the shared block (the previous goto-based split scored 3710, so keep the t==6 test as a separate beq and the t==10 bne as the second). Not tried this session: any change to the t==0 branch's second inner test.",
-  "by": "claude-haiku-63",
-  "created_at": 1797204002.3900218,
-  "score_before": 3490,
-  "score_after": 3490,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:10bdbef316e634f4239c34c00550b914e5c6e389be92ac8fee52b5d11caa80ff"
  },
  {
   "function": "sceneBlendBegin",
@@ -6796,33 +6752,6 @@
   "score_after": 275
  },
  {
-  "function": "pakSelectStorageDataSet",
-  "text": "claude-haiku-62 (session 3): merged the t==6 and t==0xA cases into one `||` with the (t-3)<2 test. Scored 3590, worse than saved best 2835: the compiler emits a separate xori/sltiu/or chain. Target layout: `addiu/sltiu/bnez` jumps to a shared store block; `t==6` is a separate `beq` into the store block; `t==10` falls through into it; the `t!=10` path goes to a block that tests `t==0`. Next step: keep the three cases as separate `if` arms (not one `||`) and share the store block via a goto label instead of duplicating the stores.",
-  "by": "claude-haiku-62",
-  "created_at": 1797220004.058155,
-  "score_before": 3490,
-  "score_after": 3490,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:10bdbef316e634f4239c34c00550b914e5c6e389be92ac8fee52b5d11caa80ff"
- },
- {
-  "function": "pakSelectStorageDataSet",
-  "text": "claude-haiku-63 (session 4): saved best stays 2835 (else-if chain: (u32)(t-3)<2 / t==6 / t==0xA, each with the same store block). Tried and worse: switch(t) cases 3,4,6,10 -> jump table, 4685; goto into shared store_a/store_b block, 3710; merged `||` with hoisted q=D_800E4000, 4395 (xori/sltiu/or chain, as the earlier handoff warned). Target: first test addiu/sltiu/bnez to a store block; t==6 is `lui $v0,%hi(D_800E4000)` in the beq delay slot, jumping into the store block after its lui; t==10 falls through into the store block; t!=10 goes to a block testing t==0. Next step: needs a source form that keeps t==6 and t==10 as separate compares while the store block is shared; untested idea: write t==6 as a nested if inside the else of the range test.",
-  "by": "claude-haiku-63",
-  "created_at": 1797220096.588994,
-  "score_before": 3490,
-  "score_after": 2835,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:10bdbef316e634f4239c34c00550b914e5c6e389be92ac8fee52b5d11caa80ff"
- },
- {
-  "function": "pakSelectStorageDataSet",
-  "text": "claude-haiku-62 (session 5): reordered the if-chain two ways (t==0xA first; t==6 first), both worse (3365, 3355 vs saved 2835). Target layout: `addiu $v0,$zero,6; beq $a0,$v0,.L800CF91C` with delay slot `lui $v0,%hi(D_800E4000)`, so case 6 enters the MIDDLE of the shared store block. Cases (t-3)<2 and t==10 fall into the block top (.L800CF918). The lui is hoisted into the delay slot of a test that does not use it, which suggests a source-level common prefix that is not semantically a hoist (the t==0 and t==else paths do not store D_80176334), so no equivalent C reproduces it that I found. Previous attempts (|| merge, goto, switch jump table) also recorded. Next step: try a source where D_800E4000 is referenced before the t==6 test (e.g. a local pointer to D_800E4000 used on both paths) and check if IDO hoists the lui into the beq delay slot.",
-  "by": "claude-haiku-62",
-  "created_at": 1797221018.018533,
-  "score_before": 2835,
-  "score_after": 2835,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:10bdbef316e634f4239c34c00550b914e5c6e389be92ac8fee52b5d11caa80ff"
- },
- {
   "function": "func_800CFB54",
   "text": "claude-haiku-62: compiled a cleaned-up draft (real arrays sp128[16], sp138[17], sp140[16], sp143[4], sp46[4], sp28[30], for-loops) at the function's -O2 profile: score 8167, and at -O1 via try_compiler: 9750. Both are worse than saved best 6285. Target frame is 0x160 (saves $ra at 0x158, $s1 at 0x154, $s0 at 0x150) while every draft gets about 0xa8, so the local layout is the main gap: the target places sp138 zero-loop at 0x138 and the FORSAKEN/D_800E5A44 buffers at 0x128/0x140, implying more locals or padding between 0x70 and 0x128. Also the target loads D_800E5A44 before the FORSAKEN call setup. Next step: map every sp offset in get_assembly (0x50 to 0x158) to a local before tuning expressions, then start from the saved best rather than this draft.",
   "by": "claude-haiku-62",
@@ -7465,15 +7394,6 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0a4d59ae705e629bc62d78953d501fac4e012eb27d0ff6b88a5350401c67846f"
  },
  {
-  "function": "pakSelectStorageDataSet",
-  "text": "No match this session. Best stays 2835 (historical saved best; rechecked 2360 under the current baseline). Tried a merged condition `t == 0xA || (u32)(t-3) < 2U || t == 6` with one shared store block and an else-if for t != 0: scored 3265 (worse). The earlier merged-|| variant was 4395, so merged conditions remain worse. Target keeps the three cases distinct: case 6 jumps into the middle of the shared store block (.L800CF91C), and the t==0xA and (t-3)<2 paths go through its top (.L800CF918). Next step: restore saved_best and try a goto-free reconstruction where the t==6 arm carries its own `lui $v0,%hi(D_800E4000)` in its delay-slot position, rather than sharing the store block.",
-  "by": "claude-haiku-63",
-  "created_at": 1797269183.105556,
-  "score_before": 2835,
-  "score_after": 2835,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:10bdbef316e634f4239c34c00550b914e5c6e389be92ac8fee52b5d11caa80ff"
- },
- {
   "function": "sceneBlendBegin",
   "text": "No match. Best stays 30 (saved, revision a04c0bcb113766e4a839). Tried the reordered first condition from the earlier handoff: `((arg1 & 0xFF) != D_800DC7DC || D_800DC7D8 != arg0)` with the D_800DC7D8 store and the 0xFF test kept in the same block: 1055 (worse). The target's first load is D_800DC7D8 into $a2, and the arg1 move ($a0 = $a1) occurs before the first branch, so the 0xFF test must come after that move, not replace it. Next step: restore saved_best and try moving only `D_800E5AC0 = 0` into the else-path, leaving the first condition exactly as in the 30 source.",
   "by": "claude-haiku-63",
@@ -7761,15 +7681,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d2c19ea1033533c8cd169e4829ad3598e834c81853f16481f75e736d3ed385c6"
  },
  {
-  "function": "pakSelectStorageDataSet",
-  "text": "Not matched. Saved best 2360 remains (rechecked; my if/else-if rewrite compiled to 2470, not better). Structural blocker: target has three cases t-3<2, t==6, t==0xA sharing one store block, and case 6 enters the middle of it: `addiu $v0,$zero,6; beq $a0,$v0,.L800CF91C` with `lui $v0,%hi(D_800E4000)` in the delay slot, so the lui is hoisted above the tests and the block tail starts at .L800CF91C. Plain if/else-if chains put each case's own lui/stores after its test and give 2470-3365. Next step: a goto-based shape with a label inside the shared block, or ordering the t==6 test first with shared stores after the else chain. Do not use the merged || condition (4395 and 3265 in earlier tries). Released now because the remaining shapes all need a goto-into-block structure that plain C has not reproduced in four compiles.",
-  "by": "claude-haiku-62",
-  "created_at": 1797270133.521951,
-  "score_before": 2835,
-  "score_after": 2470,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:10bdbef316e634f4239c34c00550b914e5c6e389be92ac8fee52b5d11caa80ff"
- },
- {
   "function": "func_80001E34",
   "text": "Not matched. Saved best under own profile stays 1715 (not beaten by my 1835). Under sn-n64-272-0006 the best I reached was 1355 (try_compiler, not exact): drop the (u8) cast on D_80000518's argument (target is sra then jal, no andi), and the != 1 arm of D_80000304 calls &D_800005A4, not D_800005D8. Remaining diffs: (1) D_80000304 block: target loads D_80000304 into $a1 and uses bnel to a shared tail, with a separate lui/addiu $a0 for D_8000053C on the call path that my version lacks; (2) D_A4300004 load: target hoists `lui $s0` and reloads from $s0, ours uses $v0; (3) mfhi/sra register choice for the divide by 3. Next step: add the D_8000053C call on the D_80000304 branch path with a separate else arm, then recheck the register for D_A4300004 before the divide. Released after four compiles without a better own-profile score; the remaining diffs need a restructured D_80000304 arm.",
   "by": "claude-haiku-62",
@@ -8022,15 +7933,6 @@
   "created_at": 1797271044.413299,
   "score_before": 780,
   "score_after": 780
- },
- {
-  "function": "pakSelectStorageDataSet",
-  "text": "Not matched this session. Tried merged condition `(u32)(t-3)<2U || t==6 || t==0xA` with one shared store block and `else if (t != 0)`: scored 3125 (worse than saved best 2360). Consistent with earlier merged-|| attempts (3265, 4395). Target enters the store block mid-way via case 6's beq delay slot (`lui $v0,%hi(D_800E4000)` hoisted above the tests), which this C form does not reproduce. Next step: restore saved best (2360) and try a form that mirrors that delay-slot entry, or stop here.",
-  "by": "claude-haiku-62",
-  "created_at": 1797271094.980627,
-  "score_before": 2470,
-  "score_after": 2470,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:10bdbef316e634f4239c34c00550b914e5c6e389be92ac8fee52b5d11caa80ff"
  },
  {
   "function": "func_800CA98C",
@@ -9795,15 +9697,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0736616f0e6e50e5878ffc01b4b5f3eff3891d2e2e2e2ce8362a1bbee8484579"
  },
  {
-  "function": "pakSelectStorageDataSet",
-  "text": "Not matched. Compiled the current candidate (revision 01e3121d7ffeba8691f6) again: 2330, same as saved best, so no progress this pass. Blocker: case 6 enters the shared store block mid-way. The target hoists `lui $v0,%hi(D_800E4000)` into the beq delay slot of `addiu $v0,$zero,6; beq $a0,$v0,.L800CF91C`, and the block tail starts at that label. Merged-|| forms scored 3125 to 4395; if/else rewrites scored 2470. Next step: write the store block as a labelled tail that the case-6 branch jumps into, with the lui placed in the delay slot.",
-  "by": "claude-haiku-62",
-  "created_at": 1797288664.952316,
-  "score_before": 2330,
-  "score_after": 2330,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:10bdbef316e634f4239c34c00550b914e5c6e389be92ac8fee52b5d11caa80ff"
- },
- {
   "function": "sceneBlendBegin",
   "text": "Not matched; saved best 30 kept. Tried a temporary `old = D_800DC7D8` read before the if and then assigned: scored 120 (worse). The load gets the right register roles but moves before the s0 move, so the order rows are wrong. Remaining diff is register/order only. Next step: accept 30, or try a `f32 *old` read placed after `move $s0,$a0` equivalent (declare arg0 copy as a local first).",
   "by": "claude-haiku-62",
@@ -10022,15 +9915,6 @@
   "score_before": 335,
   "score_after": 335,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0736616f0e6e50e5878ffc01b4b5f3eff3891d2e2e2e2ce8362a1bbee8484579"
- },
- {
-  "function": "pakSelectStorageDataSet",
-  "text": "claude-haiku-62 (low effort): not matched. Saved best 2330 remains. Tried the fully duplicated per-arm store blocks: 5315, much worse (the target shares one store block and enters it via case 6's beq delay slot). Next step: start from the saved 2330 source, not this one, and look at the first mismatch in its case-6 path (lui $v0,%hi(D_800E4000) hoisted into the beq delay slot) before changing the shared store.",
-  "by": "claude-haiku-62",
-  "created_at": 1797290106.79061,
-  "score_before": 2330,
-  "score_after": 2330,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:10bdbef316e634f4239c34c00550b914e5c6e389be92ac8fee52b5d11caa80ff"
  },
  {
   "function": "sceneBlendBegin",
@@ -10636,15 +10520,6 @@
   "score_before": 255,
   "score_after": 255,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:f2c171ba50023b08c3a9e5e741bc96debebfe056146ca113af954937b237bd95"
- },
- {
-  "function": "pakSelectStorageDataSet",
-  "text": "Haiku-62 session 4: no match, saved best 2330 (rev 01e3121d7ffeba8691f6) unchanged. Tried: goto-based restructure of the same source (still 2330, a no-op edit). The target has a separate lui D_800E4000 / lhu D_800E5450 tail after the store block (rows 11, 19-23, 28-30 are target-only), and the beq at case 6 targets +0x40 vs our +0x38. Next step: model the case-6 path as its own block that re-loads D_800E4000 and D_800E5450 before the shared store, so the beq delay slot matches; keep the shared store otherwise.",
-  "by": "claude-haiku-62",
-  "created_at": 1797295301.132478,
-  "score_before": 2330,
-  "score_after": 2330,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:10bdbef316e634f4239c34c00550b914e5c6e389be92ac8fee52b5d11caa80ff"
  },
  {
   "function": "sceneBlendBegin",
@@ -14154,14 +14029,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:d4c9e3de0be5dd97f95bf3686fcd255fbc03cae03ef2775a06fb5a464f8a8444"
  },
  {
-  "function": "pakSelectStorageDataSet",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62: claimed and released without a compile this session. Saved best 2330 (rev 01e3121d7ffeba8691f6) is the starting point. Not worked on: the previous notes (avoid switch, the lui D_800E4000 / lhu D_800E5450 tail after the store block, beq at case 6 at +0x40 vs ours +0x38) still apply. Next step: write a fresh draft from the assembly, starting with the store block and the tail loads, and only then retune the branch targets.",
-  "by": "claude-haiku-62",
-  "created_at": 1797807396.882996,
-  "score_before": 1800,
-  "score_after": 1800
- },
- {
   "function": "sceneBlendBegin",
   "text": "Best 30 (saved_best rev 0b2b5a042e1e83fc52b7; keeps the do{...}while(0) around D_800DC7D8 = arg0). Only register allocation differs. Target loads the D_800DC7D8 base into $a2 first, then copies arg1 into $a0 before the andi. Candidate uses $a0 for the base and $a2 for arg1. Tried: removing the do-while (120); reversing the compare (35); a local u8 copy of arg1 (30, same diff); a f32 *cur hoist of D_800DC7D8 (30, same diff); try_local_repairs families pointer_integer_phase_union, paired_integer_lifetimes, split_integer_lifetime (no untried repairs left). Next step: try a u32/s32 temporary for arg1 used only in the first compare, to change which value gets $a0.",
   "by": "claude-haiku-62",
@@ -17390,5 +17257,138 @@
   "created_at": 1797809238.753533,
   "score_before": 810,
   "score_after": 810
+ },
+ {
+  "function": "pakSelectStorageDataSet",
+  "text": "Still open, far from match. Best own-profile score: 3490 (start_from source; t = func_800C5968(); a combined || of (u32)(t-3)<2, t==6, t==0xA selects the block that writes D_80176334/D_80177778 and p=D_800E3EF8; t!=0 gives p=D_800E4000; else a D_800E5A40/D_800E5A48 test gives D_800E413C or the D_800220AD=1 + func_800CF87C early return). Target: first branch is bnez on (t-3)<2 to the block; then t==6 and t==10 share that block. Tried: separate goto-based branches (3710, worse), combined || with xori (3490 best). Remaining diff is the whole branch shape: target compares t==0xA with bne and tests t==0 before the D_800E5A40 path. Next step: try a switch on t with cases 3,4,6,10 sharing the block and default fall-through, or confirm from a twin function; compare_and_diff with the -O1 profile first.\n(The best attempt is now C that does what the game does, score 3490: the lower-scoring C before it doesn't.)",
+  "by": "claude-haiku-62",
+  "created_at": 1797185769.634327,
+  "score_before": 3575,
+  "score_after": 3490,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:10bdbef316e634f4239c34c00550b914e5c6e389be92ac8fee52b5d11caa80ff"
+ },
+ {
+  "function": "pakSelectStorageDataSet",
+  "text": "Session (claude-haiku-63): restored nothing new; best stays 3490 (saved). Tried goto-based split (3 separate ifs jumping to a shared block + tail): 3710, worse. Target layout: sltiu(t-3)<2 -> shared block (lui D_800E4000 falls into D_80176334 store, D_80177778=0, p=D_800E3EF8); then t==6 beq to the mid-block; t==10 bne to the t!=0 path; fallthrough from t==10 enters the shared block. The compiler emits the || as a branch chain, not xori/sltiu/or, so the candidate's xori form (from the ||-in-if version) is the mismatch. Next step: try a switch-like or nested form where t==6 and t==10 share one label, keeping the (t-3)<2 test first, and check whether D_800E5450 |= 0xA loads hoist before the lhu.",
+  "by": "claude-haiku-63",
+  "created_at": 1797193853.867259,
+  "score_before": 3490,
+  "score_after": 3490,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:10bdbef316e634f4239c34c00550b914e5c6e389be92ac8fee52b5d11caa80ff"
+ },
+ {
+  "function": "pakSelectStorageDataSet",
+  "text": "Haiku-63 (session 2): Still 3490 (saved best, revision fb5ae22ab59d58476320). Tried: switch(t) with cases 3,4,6,10 and case 0 for the inner test: 4685, the switch becomes a jump table with a ?.rdata relocation that fails to link, so avoid switch here. Tried: `((u32)(t - 6) == 0)` in place of `(t == 6)`: still 3490 with the same first diff (target computes t-3 into $v0; ours uses $v1 and an extra addiu/sltiu/or chain for the t==6 test). The target's t==6 is a `beq` to the mid-block, not an or-combined test, so the || form does not produce the right branch shape. Next step: write the t==6 case as a separate early `if (t == 6) goto` into the shared block (goto-based, with the shared block last), and compare the first 10 rows with last_diff.",
+  "by": "claude-haiku-63",
+  "created_at": 1797197496.598547,
+  "score_before": 3490,
+  "score_after": 3490,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:10bdbef316e634f4239c34c00550b914e5c6e389be92ac8fee52b5d11caa80ff"
+ },
+ {
+  "function": "pakSelectStorageDataSet",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (session 2): claimed and released without a compile. Saved best 3490 is far from matching; I did not spend compiles on it this session. Notes from the previous agents still apply: avoid switch (jump table relocation fails to link), and the goto split scored 3710. Next step: write a fresh draft from the assembly, starting from the t-3 range check and the D_800E4000 / D_800E3EF8 stores, rather than tuning the saved C.",
+  "by": "claude-haiku-62",
+  "created_at": 1797203941.781726,
+  "score_before": 3490,
+  "score_after": 3490
+ },
+ {
+  "function": "pakSelectStorageDataSet",
+  "text": "claude-haiku-63 (session 3): re-compiled the saved 3490 source, unchanged (same source already reached 4 times). The target evaluates `t == 6` and `t == 0xA` as separate branches (`addiu $v0,$a0,-3; sltiu; bnez` first, then `addiu $v0,$zero,6; beq $a0,$v0`), while ours folds them into xori/sltiu/or. Structure needs rewriting, not a tweak. Next step: write the chain as sequential ifs with the t==6 test using a goto into the shared block (the previous goto-based split scored 3710, so keep the t==6 test as a separate beq and the t==10 bne as the second). Not tried this session: any change to the t==0 branch's second inner test.",
+  "by": "claude-haiku-63",
+  "created_at": 1797204002.3900218,
+  "score_before": 3490,
+  "score_after": 3490,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:10bdbef316e634f4239c34c00550b914e5c6e389be92ac8fee52b5d11caa80ff"
+ },
+ {
+  "function": "pakSelectStorageDataSet",
+  "text": "claude-haiku-62 (session 3): merged the t==6 and t==0xA cases into one `||` with the (t-3)<2 test. Scored 3590, worse than saved best 2835: the compiler emits a separate xori/sltiu/or chain. Target layout: `addiu/sltiu/bnez` jumps to a shared store block; `t==6` is a separate `beq` into the store block; `t==10` falls through into it; the `t!=10` path goes to a block that tests `t==0`. Next step: keep the three cases as separate `if` arms (not one `||`) and share the store block via a goto label instead of duplicating the stores.",
+  "by": "claude-haiku-62",
+  "created_at": 1797220004.058155,
+  "score_before": 3490,
+  "score_after": 3490,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:10bdbef316e634f4239c34c00550b914e5c6e389be92ac8fee52b5d11caa80ff"
+ },
+ {
+  "function": "pakSelectStorageDataSet",
+  "text": "claude-haiku-63 (session 4): saved best stays 2835 (else-if chain: (u32)(t-3)<2 / t==6 / t==0xA, each with the same store block). Tried and worse: switch(t) cases 3,4,6,10 -> jump table, 4685; goto into shared store_a/store_b block, 3710; merged `||` with hoisted q=D_800E4000, 4395 (xori/sltiu/or chain, as the earlier handoff warned). Target: first test addiu/sltiu/bnez to a store block; t==6 is `lui $v0,%hi(D_800E4000)` in the beq delay slot, jumping into the store block after its lui; t==10 falls through into the store block; t!=10 goes to a block testing t==0. Next step: needs a source form that keeps t==6 and t==10 as separate compares while the store block is shared; untested idea: write t==6 as a nested if inside the else of the range test.",
+  "by": "claude-haiku-63",
+  "created_at": 1797220096.588994,
+  "score_before": 3490,
+  "score_after": 2835,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:10bdbef316e634f4239c34c00550b914e5c6e389be92ac8fee52b5d11caa80ff"
+ },
+ {
+  "function": "pakSelectStorageDataSet",
+  "text": "claude-haiku-62 (session 5): reordered the if-chain two ways (t==0xA first; t==6 first), both worse (3365, 3355 vs saved 2835). Target layout: `addiu $v0,$zero,6; beq $a0,$v0,.L800CF91C` with delay slot `lui $v0,%hi(D_800E4000)`, so case 6 enters the MIDDLE of the shared store block. Cases (t-3)<2 and t==10 fall into the block top (.L800CF918). The lui is hoisted into the delay slot of a test that does not use it, which suggests a source-level common prefix that is not semantically a hoist (the t==0 and t==else paths do not store D_80176334), so no equivalent C reproduces it that I found. Previous attempts (|| merge, goto, switch jump table) also recorded. Next step: try a source where D_800E4000 is referenced before the t==6 test (e.g. a local pointer to D_800E4000 used on both paths) and check if IDO hoists the lui into the beq delay slot.",
+  "by": "claude-haiku-62",
+  "created_at": 1797221018.018533,
+  "score_before": 2835,
+  "score_after": 2835,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:10bdbef316e634f4239c34c00550b914e5c6e389be92ac8fee52b5d11caa80ff"
+ },
+ {
+  "function": "pakSelectStorageDataSet",
+  "text": "No match this session. Best stays 2835 (historical saved best; rechecked 2360 under the current baseline). Tried a merged condition `t == 0xA || (u32)(t-3) < 2U || t == 6` with one shared store block and an else-if for t != 0: scored 3265 (worse). The earlier merged-|| variant was 4395, so merged conditions remain worse. Target keeps the three cases distinct: case 6 jumps into the middle of the shared store block (.L800CF91C), and the t==0xA and (t-3)<2 paths go through its top (.L800CF918). Next step: restore saved_best and try a goto-free reconstruction where the t==6 arm carries its own `lui $v0,%hi(D_800E4000)` in its delay-slot position, rather than sharing the store block.",
+  "by": "claude-haiku-63",
+  "created_at": 1797269183.105556,
+  "score_before": 2835,
+  "score_after": 2835,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:10bdbef316e634f4239c34c00550b914e5c6e389be92ac8fee52b5d11caa80ff"
+ },
+ {
+  "function": "pakSelectStorageDataSet",
+  "text": "Not matched. Saved best 2360 remains (rechecked; my if/else-if rewrite compiled to 2470, not better). Structural blocker: target has three cases t-3<2, t==6, t==0xA sharing one store block, and case 6 enters the middle of it: `addiu $v0,$zero,6; beq $a0,$v0,.L800CF91C` with `lui $v0,%hi(D_800E4000)` in the delay slot, so the lui is hoisted above the tests and the block tail starts at .L800CF91C. Plain if/else-if chains put each case's own lui/stores after its test and give 2470-3365. Next step: a goto-based shape with a label inside the shared block, or ordering the t==6 test first with shared stores after the else chain. Do not use the merged || condition (4395 and 3265 in earlier tries). Released now because the remaining shapes all need a goto-into-block structure that plain C has not reproduced in four compiles.",
+  "by": "claude-haiku-62",
+  "created_at": 1797270133.521951,
+  "score_before": 2835,
+  "score_after": 2470,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:10bdbef316e634f4239c34c00550b914e5c6e389be92ac8fee52b5d11caa80ff"
+ },
+ {
+  "function": "pakSelectStorageDataSet",
+  "text": "Not matched this session. Tried merged condition `(u32)(t-3)<2U || t==6 || t==0xA` with one shared store block and `else if (t != 0)`: scored 3125 (worse than saved best 2360). Consistent with earlier merged-|| attempts (3265, 4395). Target enters the store block mid-way via case 6's beq delay slot (`lui $v0,%hi(D_800E4000)` hoisted above the tests), which this C form does not reproduce. Next step: restore saved best (2360) and try a form that mirrors that delay-slot entry, or stop here.",
+  "by": "claude-haiku-62",
+  "created_at": 1797271094.980627,
+  "score_before": 2470,
+  "score_after": 2470,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:10bdbef316e634f4239c34c00550b914e5c6e389be92ac8fee52b5d11caa80ff"
+ },
+ {
+  "function": "pakSelectStorageDataSet",
+  "text": "Not matched. Compiled the current candidate (revision 01e3121d7ffeba8691f6) again: 2330, same as saved best, so no progress this pass. Blocker: case 6 enters the shared store block mid-way. The target hoists `lui $v0,%hi(D_800E4000)` into the beq delay slot of `addiu $v0,$zero,6; beq $a0,$v0,.L800CF91C`, and the block tail starts at that label. Merged-|| forms scored 3125 to 4395; if/else rewrites scored 2470. Next step: write the store block as a labelled tail that the case-6 branch jumps into, with the lui placed in the delay slot.",
+  "by": "claude-haiku-62",
+  "created_at": 1797288664.952316,
+  "score_before": 2330,
+  "score_after": 2330,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:10bdbef316e634f4239c34c00550b914e5c6e389be92ac8fee52b5d11caa80ff"
+ },
+ {
+  "function": "pakSelectStorageDataSet",
+  "text": "claude-haiku-62 (low effort): not matched. Saved best 2330 remains. Tried the fully duplicated per-arm store blocks: 5315, much worse (the target shares one store block and enters it via case 6's beq delay slot). Next step: start from the saved 2330 source, not this one, and look at the first mismatch in its case-6 path (lui $v0,%hi(D_800E4000) hoisted into the beq delay slot) before changing the shared store.",
+  "by": "claude-haiku-62",
+  "created_at": 1797290106.79061,
+  "score_before": 2330,
+  "score_after": 2330,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:10bdbef316e634f4239c34c00550b914e5c6e389be92ac8fee52b5d11caa80ff"
+ },
+ {
+  "function": "pakSelectStorageDataSet",
+  "text": "Haiku-62 session 4: no match, saved best 2330 (rev 01e3121d7ffeba8691f6) unchanged. Tried: goto-based restructure of the same source (still 2330, a no-op edit). The target has a separate lui D_800E4000 / lhu D_800E5450 tail after the store block (rows 11, 19-23, 28-30 are target-only), and the beq at case 6 targets +0x40 vs our +0x38. Next step: model the case-6 path as its own block that re-loads D_800E4000 and D_800E5450 before the shared store, so the beq delay slot matches; keep the shared store otherwise.",
+  "by": "claude-haiku-62",
+  "created_at": 1797295301.132478,
+  "score_before": 2330,
+  "score_after": 2330,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:10bdbef316e634f4239c34c00550b914e5c6e389be92ac8fee52b5d11caa80ff"
+ },
+ {
+  "function": "pakSelectStorageDataSet",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62: claimed and released without a compile this session. Saved best 2330 (rev 01e3121d7ffeba8691f6) is the starting point. Not worked on: the previous notes (avoid switch, the lui D_800E4000 / lhu D_800E5450 tail after the store block, beq at case 6 at +0x40 vs ours +0x38) still apply. Next step: write a fresh draft from the assembly, starting with the store block and the tail loads, and only then retune the branch targets.",
+  "by": "claude-haiku-62",
+  "created_at": 1797807396.882996,
+  "score_before": 1800,
+  "score_after": 1800
  }
 ]

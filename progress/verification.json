@@ -35557,6 +35557,102 @@
    "vram": 2147523288,
    "unit": "local_source_382252089408",
    "mode": "rom"
+  },
+  "pakSelectStorageDataSet": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "7c670b224acfa960df902c866febb679806cb3fb"
+   },
+   "symbols_sha256": "544d79c185553074be58bab5443aa824d8504a450f1fbeadc42728141e9361f5",
+   "recorded_at": 1797882426.356767,
+   "attempt_id": 382252099847,
+   "source_sha256": "b978d18e3f57adf7ff327d81372430f96c4762ac0b340f8b9f312309a998e357",
+   "header_sha256": "ef50537ec77316eb192f158f3d32bf754164d7075a43c62f8fe0b366d851fff3",
+   "context_version": 235,
+   "compiler": {
+    "toolchain": "sn-n64-272-0006",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mhard-float"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-272-0006",
+    "registry_sha256": "512c2c5d983b75afa69fa0a535bf279b937474828af0baa3c97aab695eeb0539",
+    "install_sha256": "0ab5a4aa859c6f14d7e0f32f49d8a61121298707bd4983b7feaca83576bee247",
+    "executables": {
+     "cc1n64.exe": "b214ac010442ce04d00f6b7dd854a8f057b71a8d1c4348b8a65b0c5b9903b1c6"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-272-0006",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mhard-float"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "7c670b224acfa960df902c866febb679806cb3fb",
+     "game_code": "NFOE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/mcp-gateway/decomp-mcp-gateway",
+     "sn64",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cc1n64.exe",
+     "--cxx",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cc1pln64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0006/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mhard-float"
+    ],
+    "language": "c",
+    "context_unit": "local_source_382252089926",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "ef50537ec77316eb192f158f3d32bf754164d7075a43c62f8fe0b366d851fff3"
+   },
+   "target_sha256": "aa3a9199b0cc98ae3edd7848b52def3a9c30e7b603f50232ff5dd06b124880c3",
+   "relocations_sha256": "04bef73f6c7b3e0b458e8400fb025605f7b8d4920c9ae4227ed794e268ef59ee",
+   "vram": 2148333788,
+   "unit": "local_source_382252089926",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -36048,7 +36144,8 @@
   "009a388ba8f3a637572a491aeabe6d67757fee636392daf67f3f6a6f7400670b": "void guScaleF(void *, f32, f32, f32);\ns32 matrixPoolAlloc();\nvoid guMtxCatF(void *, void *, void *);\nvoid guMtxF2L(void *, s32);\nvoid guRotateRPYF(void *, f32, f32, f32);\ntypedef struct { u32 w0; u32 w1; } Gfx_;\ntypedef struct { f32 x; f32 y; f32 z; u8 pad_C[12]; f32 roll; f32 pitch; f32 heading; f32 sx; f32 sy; f32 sz; } Obj_;\nextern Gfx_ *gRdpListState;\nextern Gfx_ *gDisplayListWritePtr;\nextern u8 D_8011C29A;\n\nvoid func_800C8734(Obj_ *arg0) {\n    f32 m[4][4];\n    f32 scale[4][4];\n    s32 mtx;\n\n    mtx = matrixPoolAlloc();\n    if (D_8011C29A != 0) {\n        { Gfx_ *g = gDisplayListWritePtr++; g->w0 = 0xBD000000; g->w1 = 0; }\n        { Gfx_ *g = gRdpListState++; g->w0 = 0xBD000000; g->w1 = 0; }\n    }\n    D_8011C29A = 1;\n    guRotateRPYF(m, arg0->roll, arg0->pitch, arg0->heading);\n    m[3][0] = arg0->x;\n    m[3][1] = -arg0->y;\n    m[3][2] = arg0->z;\n    guScaleF(scale, arg0->sx, arg0->sy, arg0->sz);\n    guMtxCatF(scale, m, m);\n    guMtxF2L(m, mtx);\n    { Gfx_ *g = gDisplayListWritePtr++; g->w0 = 0x01040040; g->w1 = mtx; }\n    { Gfx_ *g = gRdpListState++; g->w0 = 0x01040040; g->w1 = mtx; }\n}\n",
   "130cdce9f0a8c8553f7a324a17da9b302aa54969acb55ee7e5194101f22c9e7d": "typedef struct { s32 unk0; f32 value; } OptValue;\ntypedef struct { s32 id; char *text[5]; s32 pad[6]; OptValue *value; } OptRow;\ns32 sprintf();\nextern s32 gLanguageIndex;\nextern f32 gSfxVolumeLevel;\nextern f32 sndMasterLevel;\nextern s16 D_8004013E;\nextern OptRow gOptionRowTable[];\nextern char *gSfxVolumeLabels[];\nextern char *gMusicVolumeLabels[];\nextern char *gLivesLabelByLanguage[];\n\nvoid func_800CEC64(void) {\n    gOptionRowTable[0].value->value = gSfxVolumeLevel * 111.111115f;\n    gOptionRowTable[1].value->value = sndMasterLevel * 111.111115f;\n    gOptionRowTable[2].value->value = D_8004013E;\n    sprintf(gOptionRowTable[0].text[gLanguageIndex], \"%s - %2.0f\", gSfxVolumeLabels[gLanguageIndex], gOptionRowTable[0].value->value);\n    sprintf(gOptionRowTable[1].text[gLanguageIndex], \"%s - %2.0f\", gMusicVolumeLabels[gLanguageIndex], gOptionRowTable[1].value->value);\n    sprintf(gOptionRowTable[2].text[gLanguageIndex], \"%s - %1.0f\", gLivesLabelByLanguage[gLanguageIndex], gOptionRowTable[2].value->value);\n}\n",
   "54d8923552689cfc420a8ef591dc40baf87de5466a653e24ed4b0158cf2a03f3": "typedef struct { u8 p[0x28]; s32 f[8]; } Tb;\ntypedef struct { u8 p0[4]; s32 f4; u16 f8; u8 fA[4]; u8 fE[0x29]; u8 f37; } Rec;\nextern char gSaveStatusMenuRecord[];\nextern Tb gSaveSlotTable;\nextern u16 gSceneStateFlags;\nextern s16 gActiveSlotIndex;\nextern s32 gActiveDataPtr;\nextern s32 gCurrentSceneDataPtr;\nextern char gPakRequestBuf[];\nextern Rec gSaveRecords[];\nextern s8 gSaveFileTagStr;\nextern s32 gCurrentRecordIndex;\nextern s32 gCurrentDataSet;\nextern s32 gSavedSceneDataPtr;\ns32 sfxStart(s32, s32, f32);\ns32 pfsRequest();\ns32 textCodeToAscii();\ns32 func_800CFB54();\n\nvoid func_800D0FE8(void) {\n    s32 flags;\n    s32 r;\n\n    if (!(gSceneStateFlags & 8)) {\n        gActiveDataPtr = gCurrentDataSet;\n        flags = gSaveSlotTable.f[gActiveSlotIndex];\n        if (flags & 0x8000) {\n            sfxStart(0x3E, 0, 1.0f);\n            gSceneStateFlags |= 0xA;\n            r = pfsRequest(0x11, gPakRequestBuf, gSaveRecords[gCurrentRecordIndex].f8, gSaveRecords[gCurrentRecordIndex].f4, gSaveRecords[gCurrentRecordIndex].fE, gSaveRecords[gCurrentRecordIndex].fA, 0, 0, 0);\n            if (gSaveRecords[gCurrentRecordIndex].f37 != 0) {\n                gSaveFileTagStr = textCodeToAscii(gSaveRecords[gCurrentRecordIndex].fA[0]);\n            }\n            if (r != 0) {\n                gActiveDataPtr = (s32) gSaveStatusMenuRecord;\n                return;\n            }\n            func_800CFB54();\n            return;\n        }\n        if (flags & 0x4000) {\n            sfxStart(0x2E, 0, 1.0f);\n            gSceneStateFlags |= 0x6A;\n            gCurrentSceneDataPtr = gSavedSceneDataPtr;\n        }\n    }\n}\n",
-  "bcffd9b359b1e6c8c324f397d18cec9ad345afb1d54809a2b0b8ef8f06af2ad5": "s32 rncCopyChunk(s32, s32 *);\ns32 romReadWord(s32);\nvoid func_8000A1A0(s32 *, u8 *);\nvoid func_8000A6F0(s32 *, u8 *);\ns32 piReadWord(s32, u8 *);\nvoid upkFillMem(s32, u8 *);\nu32 checksumBytes(u8 *, u32);\nextern s32 *D_80089FC8;\nextern u8 *D_80089FCC;\nextern char *pfsErrorMsg;\nextern char D_80000EB0[];\nextern char D_80000EE0[];\n\nvoid func_80009AD8(s32 src, u8 *dst, u32 sum, u32 size) {\n    u8 tmp[8];\n    char buf[256];\n    u8 *start = dst;\n    s32 from = src;\n    u32 id = -1;\n    u32 last;\n    u32 len;\n    u32 i;\n\n    do {\n        last = id;\n        id = romReadWord(src);\n        switch (id) {\n        case 0x524E4301:\n        case 0x524E5801:\n            src += rncCopyChunk(src, D_80089FC8);\n            func_8000A1A0(D_80089FC8, D_80089FCC);\n            len = romReadWord((s32) (D_80089FC8 + 1));\n            memcpy(dst, D_80089FCC, len);\n            dst += 0x4000;\n            break;\n        case 0x524E4302:\n        case 0x524E5802:\n            src += rncCopyChunk(src, D_80089FC8);\n            func_8000A6F0(D_80089FC8, dst);\n            dst += 0x4000;\n            break;\n        case 0x46494C4C:\n            upkFillMem(src, dst);\n            src += 8;\n            dst += 0x4000;\n            break;\n        case 0x52415721:\n            len = romReadWord(src + 4);\n            src += 8;\n            for (i = 0; i < len >> 2; i++) {\n                piReadWord(src, dst);\n                src += 4;\n                dst += 4;\n            }\n            len -= (len >> 2) * 4;\n            if (len != 0) {\n                piReadWord(src, tmp);\n                src += 4;\n                for (i = 0; i < len; i++) {\n                    dst = (u8 *) tmp[i];\n                    dst++;\n                }\n            }\n            break;\n        case 0x454E4421:\n            break;\n        default:\n            sprintf(buf, D_80000EB0, id, from, last);\n            pfsErrorMsg = buf;\n            *(s32 *) 0 = -1;\n            break;\n        }\n    } while (id != 0x454E4421);\n    if (sum != checksumBytes(start, size)) {\n        pfsErrorMsg = D_80000EE0;\n        *(s32 *) 0 = -1;\n    }\n}\n"
+  "bcffd9b359b1e6c8c324f397d18cec9ad345afb1d54809a2b0b8ef8f06af2ad5": "s32 rncCopyChunk(s32, s32 *);\ns32 romReadWord(s32);\nvoid func_8000A1A0(s32 *, u8 *);\nvoid func_8000A6F0(s32 *, u8 *);\ns32 piReadWord(s32, u8 *);\nvoid upkFillMem(s32, u8 *);\nu32 checksumBytes(u8 *, u32);\nextern s32 *D_80089FC8;\nextern u8 *D_80089FCC;\nextern char *pfsErrorMsg;\nextern char D_80000EB0[];\nextern char D_80000EE0[];\n\nvoid func_80009AD8(s32 src, u8 *dst, u32 sum, u32 size) {\n    u8 tmp[8];\n    char buf[256];\n    u8 *start = dst;\n    s32 from = src;\n    u32 id = -1;\n    u32 last;\n    u32 len;\n    u32 i;\n\n    do {\n        last = id;\n        id = romReadWord(src);\n        switch (id) {\n        case 0x524E4301:\n        case 0x524E5801:\n            src += rncCopyChunk(src, D_80089FC8);\n            func_8000A1A0(D_80089FC8, D_80089FCC);\n            len = romReadWord((s32) (D_80089FC8 + 1));\n            memcpy(dst, D_80089FCC, len);\n            dst += 0x4000;\n            break;\n        case 0x524E4302:\n        case 0x524E5802:\n            src += rncCopyChunk(src, D_80089FC8);\n            func_8000A6F0(D_80089FC8, dst);\n            dst += 0x4000;\n            break;\n        case 0x46494C4C:\n            upkFillMem(src, dst);\n            src += 8;\n            dst += 0x4000;\n            break;\n        case 0x52415721:\n            len = romReadWord(src + 4);\n            src += 8;\n            for (i = 0; i < len >> 2; i++) {\n                piReadWord(src, dst);\n                src += 4;\n                dst += 4;\n            }\n            len -= (len >> 2) * 4;\n            if (len != 0) {\n                piReadWord(src, tmp);\n                src += 4;\n                for (i = 0; i < len; i++) {\n                    dst = (u8 *) tmp[i];\n                    dst++;\n                }\n            }\n            break;\n        case 0x454E4421:\n            break;\n        default:\n            sprintf(buf, D_80000EB0, id, from, last);\n            pfsErrorMsg = buf;\n            *(s32 *) 0 = -1;\n            break;\n        }\n    } while (id != 0x454E4421);\n    if (sum != checksumBytes(start, size)) {\n        pfsErrorMsg = D_80000EE0;\n        *(s32 *) 0 = -1;\n    }\n}\n",
+  "b978d18e3f57adf7ff327d81372430f96c4762ac0b340f8b9f312309a998e357": "extern s32 pakCheckSaveFiles(void);\nextern void sceneLoadActiveRecord(void);\nextern s8 D_800220AD;\nextern u8 gPakFallbackDataSet[];\nextern u8 gStorageDataSet[];\nextern u8 gNoStorageDataSet[];\nextern u16 gSceneStateFlags;\nextern u8 *gActiveDataPtr;\nextern s32 D_800E5A40;\nextern s32 gStorageFreeSpace;\nextern u8 *gCurrentDataSet;\nextern s32 gSavedSceneDataPtr;\n\nvoid pakSelectStorageDataSet(void) {\n    s32 r;\n\n    r = pakCheckSaveFiles();\n    if (r == 3 || r == 4 || r == 6 || r == 0xA) {\n        gCurrentDataSet = gStorageDataSet;\n        gSavedSceneDataPtr = 0;\n        gActiveDataPtr = gPakFallbackDataSet;\n        gSceneStateFlags |= 0xA;\n    } else if (r != 0) {\n        gActiveDataPtr = gStorageDataSet;\n        gSceneStateFlags |= 0xA;\n    } else if ((D_800E5A40 == 0x10 || gStorageFreeSpace / 256 == 0) && r == 0) {\n        gActiveDataPtr = gNoStorageDataSet;\n        gSceneStateFlags |= 0xA;\n    } else {\n        D_800220AD = 1;\n        sceneLoadActiveRecord();\n    }\n}\n"
  },
  "headers": {
   "cf2bb7e9a177b70e11bb7a64aa872d3a35df3372b69c60d17d346f8a4fa4410f": "/* context.h for Forsaken: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n\n/* Audio envelope mixer object (alEnvmixer). Fields after 0x14 are named only by\n * their offsets so far; the base object at 0x00-0x13 is set up by its constructor. */\ntypedef struct AlEnvmixer {\n    u8 base[0x14];\n    s32 buffer;      /* 0x14: heap block from alHeapDBAlloc */\n    s16 unk18;\n    s16 unk1A;\n    s16 unk1C;\n    s16 unk1E;\n    s16 unk20;\n    s16 unk22;\n    s16 unk24;\n    s16 unk26;\n    s16 unk28;\n    s16 unk2A;\n    s16 unk2C;\n    s16 unk2E;\n    s32 unk30;\n    s32 unk34;\n    s32 unk38;\n    s32 unk3C;\n    s32 unk40;\n    s32 unk44;\n    s32 unk48;\n} AlEnvmixer;\n",
