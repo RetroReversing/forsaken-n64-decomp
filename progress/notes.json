@@ -2525,15 +2525,6 @@
   "score_after": 9968
  },
  {
-  "function": "func_800070D0",
-  "text": "Stalled at 5250 (72.9%), revision 329e8c5cf766590354d4 (best). Compile errors from the m2c draft are fixed (M2C_FIELD replaced by s8*/s32* casts, temp_s0_3 as s32). Tried: reading 0xA4500004 through a local pointer (revision 8a0b0ace3998ee43b6fa): no effect on score. Not closable by small edits: the target keeps D_800233EC loaded once and reuses it, hoists the 0xA4500004 address into $a0 before the first call, and interleaves the 0x14/0x40 address math with the D_80047DB0/D_80047D30 base swap (the diff shows those two bases swapped in rows 46/49). Next step: rebuild the first if-block from the assembly (load D_800233EC once, then the 0xA4500004 read, then the 0x14 address math), then compare; do not tune registers until the call order matches.",
-  "by": "claude-haiku-63",
-  "created_at": 1797189491.5254679,
-  "score_before": 5250,
-  "score_after": 5250,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9f31065925ca28809f830670f26d85a5c0b8af4d529d28476e0f419a1d4c64eb"
- },
- {
   "function": "func_8000AD90",
   "text": "Stalled, no match. Under the function's own profile the recorded m2c-based draft scores 9295 (53.5%, revision 5cf0ea612fe749575483). Under the recorded -O2 profile (sn-n64-272-0004 -G0 -mips3 -O2 -mgas -meb -mhard-float) the same source scores 9115 (54.4%) via try_compiler. Mismatch is structural: the target keeps a loop index in $s3 and a second index in $s4/$s5, computes D_8008C250 once with $s7 as base, and its frame is 0x40 with s6/fp saved; the draft recomputes the base in the loop, uses andi $v0,$s0,1 where the target uses and $a0,$s0,$s4, and the 64-bit osGetTime/func_800219E0 expansions are split differently. Also the draft still has goto-heavy control flow from m2c. Next step: rewrite the loop without gotos (single loop over the 0x10000-stepped index, base hoisted into a local), express the 64-bit shifts with explicit u64 ops, then compare before tuning registers.",
   "by": "claude-haiku-63",
@@ -3625,15 +3616,6 @@
   "created_at": 1797194569.440852,
   "score_before": 9858,
   "score_after": 9858
- },
- {
-  "function": "func_800070D0",
-  "text": "Stalled at 5250 (72.9%). Two more attempts this session made no change: (1) the `(void)` prototype fix compiles but leaves the diff at 5250; (2) reading 0xA4500004 via a local pointer `u32 *hw` (revision 30a91a8a3b9eed3286f3) gives the identical diff. The first differing row is the target's hoisted `lui $a0,0xa450; ori $a0,$a0,4` before the `lw` of D_800233EC; the draft instead materialises D_800233EC first (lui $s2 / lw $a1). Also D_80047DB0 and D_80047D30 are swapped in the target's address order. Next step: split the first `if` body so D_800233EC is loaded into a local before the 0xA4500004 read (e.g. `s32 cur = D_800233EC;` before the if), and compare; if the diff is unchanged, the ordering must come from the call to func_8000DAB0 being hoisted, which needs an explicit temporary.",
-  "by": "claude-haiku-62",
-  "created_at": 1797194639.623798,
-  "score_before": 5250,
-  "score_after": 5250,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9f31065925ca28809f830670f26d85a5c0b8af4d529d28476e0f419a1d4c64eb"
  },
  {
   "function": "func_8000AD90",
@@ -4793,15 +4775,6 @@
   "created_at": 1797198789.86427,
   "score_before": 9858,
   "score_after": 9858
- },
- {
-  "function": "func_800070D0",
-  "text": "Cannot get closer in this session: four agents have tried the same small edits (prototypes, local pointer for 0xA4500004, volatile read untested) with no score change; the remaining diff is a scheduling/hoisting difference across the whole first block that needs a different source structure. Stalled at 5250 on revision 4a9a6905b09869b3fb7f. Next step: try the volatile read `*(vu32 *)0xA4500004` via compile_patch on that revision; if no change, restructure the first if-block so the D_8002340C store comes after the D_800233EC read.",
-  "by": "claude-haiku-62",
-  "created_at": 1797198897.635596,
-  "score_before": 5250,
-  "score_after": 5250,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9f31065925ca28809f830670f26d85a5c0b8af4d529d28476e0f419a1d4c64eb"
  },
  {
   "function": "func_800CCBDC",
@@ -7466,14 +7439,6 @@
   "score_after": 12615
  },
  {
-  "function": "func_800070D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-63: claimed and released without compiling. Not attempted this session. Next step: run the sn-n64-272-0006 profile probe on the saved C (try_compiler, as the claim's own handoff suggests), then address the hoisting/scheduling difference in the first block.",
-  "by": "claude-haiku-62",
-  "created_at": 1797271662.095871,
-  "score_before": 2765,
-  "score_after": 2765
- },
- {
   "function": "func_8000AD90",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed but not compiled: the saved draft is m2c output with heavy goto/block structure and 64-bit helper returns (func_80021690, func_800219E0), far from the target (saved best 6300 per the handoff). Target is 800 bytes with a 0x40 frame saving fp, s6, s1 and many osGetTime calls. Next step: rebuild the loop over D_80023830 with the index in $s3 from the target's control flow, the arg1 switch (0..3+) as a plain switch, and get the 64-bit call returns from the target's actual register use before tuning.",
   "by": "claude-haiku-63",
@@ -7825,14 +7790,6 @@
   "created_at": 1797272755.718701,
   "score_before": 6323,
   "score_after": 6323
- },
- {
-  "function": "func_800070D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62: claimed and released without a compile, at low effort. Next step: run the probe the earlier handoff describes: try_compiler(function=\"func_800070D0\", compiler=\"sn-n64-272-0006\", flags=\"-G0 -mips3 -O2 -mgas -meb -mhard-float\") on the saved 2460 C, then fix the first mismatch in the first block (hoisting/scheduling). The saved C also has a bad line, `*(s32 *)sp10 = -1;` (sp10 is a local, not a pointer), which should be checked against the asm before tuning.",
-  "by": "claude-haiku-62",
-  "created_at": 1797272762.939607,
-  "score_before": 2765,
-  "score_after": 2765
  },
  {
   "function": "func_800C8BE0",
@@ -8275,15 +8232,6 @@
   "score_before": 22529,
   "score_after": 22529,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:8d0791a4f9b05eb209774e5bb046f7bd7140708ac47e296a7d2f3b09f76ead5a"
- },
- {
-  "function": "func_800070D0",
-  "text": "claude-haiku-63: compiled a cleaned rewrite (struct-offset stores, no goto artifacts) under the function's own profile: 4515, worse than the saved 2765 draft. Under sn-n64-272-0006 the same rewrite scored 3535. Mismatch: the target computes (D_800233EC+2)%3 via lui 0x5555 / ori 0x5556 magic multiply right after loading D_800233EC, and its D_8002340C store uses one lui/addiu base; the rewrite loads D_8002340C address twice and schedules the lhu of D_8004827A/D_8002340E before the modulo. The D_80047D30/D_80047DB0 base hoisting is swapped relative to target. Next step: start from the saved 2765 draft, not this rewrite; fix the first if-block (modulo-3 expression and D_8002340C store order) before touching D_80047D30/D_80047DB0 bases.",
-  "by": "claude-haiku-63",
-  "created_at": 1797273708.975972,
-  "score_before": 5250,
-  "score_after": 4515,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9f31065925ca28809f830670f26d85a5c0b8af4d529d28476e0f419a1d4c64eb"
  },
  {
   "function": "func_8000AD90",
@@ -9256,15 +9204,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0c69123ee69241a29309aa9842d5074b7581d6d78fd10ee01b77940945eb546d"
  },
  {
-  "function": "func_800070D0",
-  "text": "Haiku-62 (session 3), not matched. Probed the machine draft under sn-n64-272-0006 (-G0 -mips3 -O2 -mgas -meb -mhard-float): 2460, not a match. Then wrote a hand-cleaned version with no goto/do-while: 8255, worse than saved best 2765. Its first mismatches are the address of D_8002340C (target loads it with one lui $a0,%hi and reuses it for both the store and the mod-3 multiply's magic constant 0x5555/0x5556), and the target's D_80047DB0/D_80047D30 order is swapped against the draft. Also, the draft's sp10 deref and the `*(s32*)sp10 = -1` branch need checking against the target: the clean version drops it, which probably shortens the else path. Declaration fix needed: func_8000DAB0 takes one arg (void *). Next step: restore saved_best (2765) rather than the cleaned version, then keep the draft's control flow and change only the D_8002340C address hoisting and the (x+2)%3 magic multiply.",
-  "by": "claude-haiku-62",
-  "created_at": 1797292008.546236,
-  "score_before": 4515,
-  "score_after": 4515,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9f31065925ca28809f830670f26d85a5c0b8af4d529d28476e0f419a1d4c64eb"
- },
- {
   "function": "func_8000AD90",
   "text": "Haiku-62 (session 3), not matched, releasing now: this session's effort is too low to rebuild a 200-instruction body with 64-bit helper returns and an arg1 switch from assembly. The only compile this claim is a 63-instruction stub (19158), which says nothing about the real body. Saved best 6300 stays the start. Next step: rebuild the loop and the arg1 switch from get_assembly on top of the saved draft, keeping its goto-free control flow; map func_80021690 / func_800219E0 register pairs first.",
   "by": "claude-haiku-62",
@@ -9975,15 +9914,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0c69123ee69241a29309aa9842d5074b7581d6d78fd10ee01b77940945eb546d"
  },
  {
-  "function": "func_800070D0",
-  "text": "Haiku-62 (session 4): rewrote from the m2c draft with no goto/do-while and struct-offset stores. Score 5595 (71%), then 5235 (73%, with `extern volatile s32 D_800233EC`). Both are worse than the saved best 2765, so the saved best remains the start. Reading the target: frame 0x30; D_8002340C = *(volatile u32*)0xA4500004 >> 2; (x+2)%3 and x%3 use the 0x55555556 magic multiply; the if-block record at D_80047DB0 + ch*20 (byte 0, word 8, ptr C = D_80047D30 + ch*64); the 0x1000/0x800 record fields are at 0x14/0x1C; the `sh` on the length uses D_8004827E (the u16 at D_8004827C+2) when (s16)len < D_8004827C. Remaining diffs: (a) the target computes the 0xA4500004 address first and the D_800233EC load after it; (b) the target loads D_800233F0 again for the record, not reusing a register; (c) register numbers differ throughout. Next step: restore saved_best and check the len/mask block (`andi 0x1FFF` on slot+len*4, then `+0x10`) and the osSendMesg argument order before changing the record writes.",
-  "by": "claude-haiku-62",
-  "created_at": 1797328837.920228,
-  "score_before": 4515,
-  "score_after": 4515,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9f31065925ca28809f830670f26d85a5c0b8af4d529d28476e0f419a1d4c64eb"
- },
- {
   "function": "func_8000AD90",
   "text": "claude-haiku-5-5 (this session): not matched. One clean rewrite (no gotos, loop over D_80023830 with 0x10 records) compiled at 16583, worse than the saved 6300, and it emits only 68 of the 200 target instructions, so it is a stub. The target has a 0x40 frame with fp/s0-s7 saves, a func_80021690/func_800219E0 64-bit path for the arg1 cases, and an arg1 switch (0,1,2,3, default). Saved draft (6300) is still the best start. Next step: keep the saved draft, and rebuild the full arg1 switch from get_assembly, starting with the case 1 branch (it is the simplest), then add the 64-bit cases.\nclean loop skeleton without gotos (score 16583, stub, 68/200 insns)\nworse than saved 6300; body incomplete",
   "by": "claude-haiku-62",
@@ -10080,15 +10010,6 @@
   "score_before": 14337,
   "score_after": 14337,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0c69123ee69241a29309aa9842d5074b7581d6d78fd10ee01b77940945eb546d"
- },
- {
-  "function": "func_800070D0",
-  "text": "Haiku-62 (session 5): compiled the clean m2c draft from the brief (rev 279d54ce8333f6b59a1e) under the function's own profile: score 6015, worse than saved best 2765. Main miss: the D_8002340C/0xA4500004 address load and the D_800233EC load are scheduled wrong (target loads 0xA4500004 with lui $a0 before the D_800233EC read), and the D_80047DB0/D_80047D30 operands are swapped in the record writes. Next step: restore the saved best (get_candidate base=saved_best) and fix only the record-base operand swap (D_80047DB0 vs D_80047D30) before touching the address load. Under sn-n64-272-0006 the 2090 attempt is the closest; not re-verified this session.",
-  "by": "claude-haiku-62",
-  "created_at": 1797329905.326485,
-  "score_before": 4515,
-  "score_after": 4515,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9f31065925ca28809f830670f26d85a5c0b8af4d529d28476e0f419a1d4c64eb"
  },
  {
   "function": "func_8000AD90",
@@ -11561,14 +11482,6 @@
   "score_after": 1975
  },
  {
-  "function": "func_800070D0",
-  "text": "Profile probe: this saved C scores 2860 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (41 functions of this project were built with it), 3635 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797253642.792479,
-  "score_before": 3635,
-  "score_after": 2860
- },
- {
   "function": "func_800C67BC",
   "text": "Profile probe: this saved C scores 9090 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (41 functions of this project were built with it), 10233 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -11695,14 +11608,6 @@
   "created_at": 1797645670.4147468,
   "score_before": 2751,
   "score_after": 2175
- },
- {
-  "function": "func_800070D0",
-  "text": "Profile probe: this saved C scores 2090 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (53 functions of this project were built with it), 2765 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797645672.963347,
-  "score_before": 2765,
-  "score_after": 2090
  },
  {
   "function": "sceneBlendUpdate",
@@ -11919,14 +11824,6 @@
   "created_at": 1797647797.6365771,
   "score_before": 2446,
   "score_after": 2175
- },
- {
-  "function": "func_800070D0",
-  "text": "Profile probe: this saved C scores 2090 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 2550 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797647802.2659142,
-  "score_before": 2550,
-  "score_after": 2090
  },
  {
   "function": "func_800C8418",
@@ -12308,15 +12205,6 @@
   "score_before": 3507,
   "score_after": 6519,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:91fc764034bec1dc76bde0abc3ace4ec8417b92965d6767227565e754b0760bd"
- },
- {
-  "function": "func_800070D0",
-  "text": "Profile probe: this saved C scores 1885 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (59 functions of this project were built with it), 2550 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797793629.036034,
-  "score_before": 2550,
-  "score_after": 1885,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9f31065925ca28809f830670f26d85a5c0b8af4d529d28476e0f419a1d4c64eb"
  },
  {
   "function": "func_800D0A34",
@@ -12791,14 +12679,6 @@
   "score_before": 19499,
   "score_after": 19499,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:0c69123ee69241a29309aa9842d5074b7581d6d78fd10ee01b77940945eb546d"
- },
- {
-  "function": "func_800070D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Haiku-62 (session 6): one try_compiler under sn-n64-272-0006 with a hand-rewritten version of the 1885 source (typed casts instead of the m2c record macros, D_8004827E for the __repair_view2 read, func_80018920 kept) scored 2790 (85.6%), worse than the recorded 1885. Remaining diffs in that compile: the target computes D_80047DB0/D_80047D30 bases and the (D_800233F0<<6) record address in a different order, the D_8002340C address is loaded via lui $a0 before the 0xA4500004 read in the target but after in mine, and the mfhi/subu for the %3 uses $t1 in the target. Next step: try_local_repairs on the 1885 C itself (not my rewrite) under sn-n64-272-0006 to fix operand order of the D_80047DB0/D_80047D30 base loads before any broad rewrite.",
-  "by": "claude-haiku-62",
-  "created_at": 1797810050.685718,
-  "score_before": 2550,
-  "score_after": 2550
  },
  {
   "function": "func_8000AD90",
@@ -17390,5 +17270,125 @@
   "score_before": 5485,
   "score_after": 1435,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:3f4bb80464281f1d4ad08867ba79b72b97b6ed544ef35c7863c6a1cf2a7146b0"
+ },
+ {
+  "function": "func_800070D0",
+  "text": "Stalled at 5250 (72.9%), revision 329e8c5cf766590354d4 (best). Compile errors from the m2c draft are fixed (M2C_FIELD replaced by s8*/s32* casts, temp_s0_3 as s32). Tried: reading 0xA4500004 through a local pointer (revision 8a0b0ace3998ee43b6fa): no effect on score. Not closable by small edits: the target keeps D_800233EC loaded once and reuses it, hoists the 0xA4500004 address into $a0 before the first call, and interleaves the 0x14/0x40 address math with the D_80047DB0/D_80047D30 base swap (the diff shows those two bases swapped in rows 46/49). Next step: rebuild the first if-block from the assembly (load D_800233EC once, then the 0xA4500004 read, then the 0x14 address math), then compare; do not tune registers until the call order matches.",
+  "by": "claude-haiku-63",
+  "created_at": 1797189491.5254679,
+  "score_before": 5250,
+  "score_after": 5250,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9f31065925ca28809f830670f26d85a5c0b8af4d529d28476e0f419a1d4c64eb"
+ },
+ {
+  "function": "func_800070D0",
+  "text": "Stalled at 5250 (72.9%). Two more attempts this session made no change: (1) the `(void)` prototype fix compiles but leaves the diff at 5250; (2) reading 0xA4500004 via a local pointer `u32 *hw` (revision 30a91a8a3b9eed3286f3) gives the identical diff. The first differing row is the target's hoisted `lui $a0,0xa450; ori $a0,$a0,4` before the `lw` of D_800233EC; the draft instead materialises D_800233EC first (lui $s2 / lw $a1). Also D_80047DB0 and D_80047D30 are swapped in the target's address order. Next step: split the first `if` body so D_800233EC is loaded into a local before the 0xA4500004 read (e.g. `s32 cur = D_800233EC;` before the if), and compare; if the diff is unchanged, the ordering must come from the call to func_8000DAB0 being hoisted, which needs an explicit temporary.",
+  "by": "claude-haiku-62",
+  "created_at": 1797194639.623798,
+  "score_before": 5250,
+  "score_after": 5250,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9f31065925ca28809f830670f26d85a5c0b8af4d529d28476e0f419a1d4c64eb"
+ },
+ {
+  "function": "func_800070D0",
+  "text": "Cannot get closer in this session: four agents have tried the same small edits (prototypes, local pointer for 0xA4500004, volatile read untested) with no score change; the remaining diff is a scheduling/hoisting difference across the whole first block that needs a different source structure. Stalled at 5250 on revision 4a9a6905b09869b3fb7f. Next step: try the volatile read `*(vu32 *)0xA4500004` via compile_patch on that revision; if no change, restructure the first if-block so the D_8002340C store comes after the D_800233EC read.",
+  "by": "claude-haiku-62",
+  "created_at": 1797198897.635596,
+  "score_before": 5250,
+  "score_after": 5250,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9f31065925ca28809f830670f26d85a5c0b8af4d529d28476e0f419a1d4c64eb"
+ },
+ {
+  "function": "func_800070D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-63: claimed and released without compiling. Not attempted this session. Next step: run the sn-n64-272-0006 profile probe on the saved C (try_compiler, as the claim's own handoff suggests), then address the hoisting/scheduling difference in the first block.",
+  "by": "claude-haiku-62",
+  "created_at": 1797271662.095871,
+  "score_before": 2765,
+  "score_after": 2765
+ },
+ {
+  "function": "func_800070D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62: claimed and released without a compile, at low effort. Next step: run the probe the earlier handoff describes: try_compiler(function=\"func_800070D0\", compiler=\"sn-n64-272-0006\", flags=\"-G0 -mips3 -O2 -mgas -meb -mhard-float\") on the saved 2460 C, then fix the first mismatch in the first block (hoisting/scheduling). The saved C also has a bad line, `*(s32 *)sp10 = -1;` (sp10 is a local, not a pointer), which should be checked against the asm before tuning.",
+  "by": "claude-haiku-62",
+  "created_at": 1797272762.939607,
+  "score_before": 2765,
+  "score_after": 2765
+ },
+ {
+  "function": "func_800070D0",
+  "text": "claude-haiku-63: compiled a cleaned rewrite (struct-offset stores, no goto artifacts) under the function's own profile: 4515, worse than the saved 2765 draft. Under sn-n64-272-0006 the same rewrite scored 3535. Mismatch: the target computes (D_800233EC+2)%3 via lui 0x5555 / ori 0x5556 magic multiply right after loading D_800233EC, and its D_8002340C store uses one lui/addiu base; the rewrite loads D_8002340C address twice and schedules the lhu of D_8004827A/D_8002340E before the modulo. The D_80047D30/D_80047DB0 base hoisting is swapped relative to target. Next step: start from the saved 2765 draft, not this rewrite; fix the first if-block (modulo-3 expression and D_8002340C store order) before touching D_80047D30/D_80047DB0 bases.",
+  "by": "claude-haiku-63",
+  "created_at": 1797273708.975972,
+  "score_before": 5250,
+  "score_after": 4515,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9f31065925ca28809f830670f26d85a5c0b8af4d529d28476e0f419a1d4c64eb"
+ },
+ {
+  "function": "func_800070D0",
+  "text": "Haiku-62 (session 3), not matched. Probed the machine draft under sn-n64-272-0006 (-G0 -mips3 -O2 -mgas -meb -mhard-float): 2460, not a match. Then wrote a hand-cleaned version with no goto/do-while: 8255, worse than saved best 2765. Its first mismatches are the address of D_8002340C (target loads it with one lui $a0,%hi and reuses it for both the store and the mod-3 multiply's magic constant 0x5555/0x5556), and the target's D_80047DB0/D_80047D30 order is swapped against the draft. Also, the draft's sp10 deref and the `*(s32*)sp10 = -1` branch need checking against the target: the clean version drops it, which probably shortens the else path. Declaration fix needed: func_8000DAB0 takes one arg (void *). Next step: restore saved_best (2765) rather than the cleaned version, then keep the draft's control flow and change only the D_8002340C address hoisting and the (x+2)%3 magic multiply.",
+  "by": "claude-haiku-62",
+  "created_at": 1797292008.546236,
+  "score_before": 4515,
+  "score_after": 4515,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9f31065925ca28809f830670f26d85a5c0b8af4d529d28476e0f419a1d4c64eb"
+ },
+ {
+  "function": "func_800070D0",
+  "text": "Haiku-62 (session 4): rewrote from the m2c draft with no goto/do-while and struct-offset stores. Score 5595 (71%), then 5235 (73%, with `extern volatile s32 D_800233EC`). Both are worse than the saved best 2765, so the saved best remains the start. Reading the target: frame 0x30; D_8002340C = *(volatile u32*)0xA4500004 >> 2; (x+2)%3 and x%3 use the 0x55555556 magic multiply; the if-block record at D_80047DB0 + ch*20 (byte 0, word 8, ptr C = D_80047D30 + ch*64); the 0x1000/0x800 record fields are at 0x14/0x1C; the `sh` on the length uses D_8004827E (the u16 at D_8004827C+2) when (s16)len < D_8004827C. Remaining diffs: (a) the target computes the 0xA4500004 address first and the D_800233EC load after it; (b) the target loads D_800233F0 again for the record, not reusing a register; (c) register numbers differ throughout. Next step: restore saved_best and check the len/mask block (`andi 0x1FFF` on slot+len*4, then `+0x10`) and the osSendMesg argument order before changing the record writes.",
+  "by": "claude-haiku-62",
+  "created_at": 1797328837.920228,
+  "score_before": 4515,
+  "score_after": 4515,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9f31065925ca28809f830670f26d85a5c0b8af4d529d28476e0f419a1d4c64eb"
+ },
+ {
+  "function": "func_800070D0",
+  "text": "Haiku-62 (session 5): compiled the clean m2c draft from the brief (rev 279d54ce8333f6b59a1e) under the function's own profile: score 6015, worse than saved best 2765. Main miss: the D_8002340C/0xA4500004 address load and the D_800233EC load are scheduled wrong (target loads 0xA4500004 with lui $a0 before the D_800233EC read), and the D_80047DB0/D_80047D30 operands are swapped in the record writes. Next step: restore the saved best (get_candidate base=saved_best) and fix only the record-base operand swap (D_80047DB0 vs D_80047D30) before touching the address load. Under sn-n64-272-0006 the 2090 attempt is the closest; not re-verified this session.",
+  "by": "claude-haiku-62",
+  "created_at": 1797329905.326485,
+  "score_before": 4515,
+  "score_after": 4515,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9f31065925ca28809f830670f26d85a5c0b8af4d529d28476e0f419a1d4c64eb"
+ },
+ {
+  "function": "func_800070D0",
+  "text": "Profile probe: this saved C scores 2860 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (41 functions of this project were built with it), 3635 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797253642.792479,
+  "score_before": 3635,
+  "score_after": 2860
+ },
+ {
+  "function": "func_800070D0",
+  "text": "Profile probe: this saved C scores 2090 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (53 functions of this project were built with it), 2765 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797645672.963347,
+  "score_before": 2765,
+  "score_after": 2090
+ },
+ {
+  "function": "func_800070D0",
+  "text": "Profile probe: this saved C scores 2090 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 2550 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797647802.2659142,
+  "score_before": 2550,
+  "score_after": 2090
+ },
+ {
+  "function": "func_800070D0",
+  "text": "Profile probe: this saved C scores 1885 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (59 functions of this project were built with it), 2550 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797793629.036034,
+  "score_before": 2550,
+  "score_after": 1885,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9f31065925ca28809f830670f26d85a5c0b8af4d529d28476e0f419a1d4c64eb"
+ },
+ {
+  "function": "func_800070D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Haiku-62 (session 6): one try_compiler under sn-n64-272-0006 with a hand-rewritten version of the 1885 source (typed casts instead of the m2c record macros, D_8004827E for the __repair_view2 read, func_80018920 kept) scored 2790 (85.6%), worse than the recorded 1885. Remaining diffs in that compile: the target computes D_80047DB0/D_80047D30 bases and the (D_800233F0<<6) record address in a different order, the D_8002340C address is loaded via lui $a0 before the 0xA4500004 read in the target but after in mine, and the mfhi/subu for the %3 uses $t1 in the target. Next step: try_local_repairs on the 1885 C itself (not my rewrite) under sn-n64-272-0006 to fix operand order of the D_80047DB0/D_80047D30 base loads before any broad rewrite.",
+  "by": "claude-haiku-62",
+  "created_at": 1797810050.685718,
+  "score_before": 2550,
+  "score_after": 2550
  }
 ]
