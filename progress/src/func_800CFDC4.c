@@ -20,7 +20,8 @@ extern s32 D_800E4494;
 extern u16 gSceneStateFlags;
 extern s32 *gActiveDataPtr;
 extern s32 gPakRequestBuf;
-extern u8 gSaveRecords;
+typedef struct { u8 pad0[0x20]; u8 name[0x15]; u8 m35; u8 m36; u8 m37; } SaveRec;
+extern SaveRec gSaveRecords[];
 extern s32 gCurrentRecordIndex;
 
 struct un4 { u8 b[4]; };
@@ -32,7 +33,7 @@ void func_800CFDC4(void) {
     s32 i;
     u8 *p;
 
-    { var_a3 = pfsRequest(0xF, &gPakRequestBuf, ((struct { u8 p[0x35]; u8 b; u8 r[2]; } *)&gSaveRecords)[gCurrentRecordIndex].b, 0, 0, 0x100, sp28, 0, 0);
+    var_a3 = pfsRequest(0xF, &gPakRequestBuf, gSaveRecords[gCurrentRecordIndex].m35, 0, 0, 0x100, sp28, 0, 0);
     if (var_a3 == 0) {
         p = sp28;
         var_a1 = 0;
@@ -43,30 +44,27 @@ void func_800CFDC4(void) {
             if (*(s32 *)(sp28 + 0x44) != (s32)0xC0D0FACE) {
                 var_a3 = 1;
             } else {
-                do { do { for (i = 0; i < 0x1E; i++) {
+                for (i = 0; i < 0x1E; i++) {
                     (&slotStates)[i] = sp28[i];
                 }
                 for (i = 0; i < 4; i++) {
                     (&D_80022090)[i] = sp28[0x1E + i];
                 }
                 *(struct un4 *)&D_8004013C = *(struct un4 *)(sp28 + 0x24);
-                do { gPhase = 1; D_80040178 = 0; D_8004010E = 0; } while (0);
-                {
-                  __typeof__((sp28[0x23]) + 0) callArg = sp28[0x23];
-                  gSceneStepTable = sp28[0x22];
-                  gPhaseIndex = callArg;
-                }
+                gPhase = 1;
+                D_80040178 = 0;
+                D_8004010E = 0;
+                gSceneStepTable = sp28[0x22];
+                gPhaseIndex = sp28[0x23];
                 D_800220C0 = *(f32 *)(sp28 + 0x28);
-                D_800220BC = *(f32 *)(sp28 + 0x2C); } while (0);
+                D_800220BC = *(f32 *)(sp28 + 0x2C);
                 gSfxVolumeLevel = *(f32 *)(sp28 + 0x30);
                 sndMasterLevel = *(f32 *)(sp28 + 0x34);
-                gSlotCountdown = *(u16 *)(sp28 + 0x38); } while (0);
+                gSlotCountdown = *(u16 *)(sp28 + 0x38);
                 slotFrameCount = *(u16 *)(sp28 + 0x3A);
-                {
-                  __typeof__(((*(s32 *)(sp28 + 0x3C) & ~0x13BF) | 0x40) + 0) callArg1 = (*(s32 *)(sp28 + 0x3C) & ~0x13BF) | 0x40;
-                  gLanguageIndex = *(s32 *)(sp28 + 0x40);
-                  gPhaseFlags = callArg1;
-                }
+                gPhaseFlags = *(s32 *)(sp28 + 0x3C);
+                gLanguageIndex = *(s32 *)(sp28 + 0x40);
+                gPhaseFlags = (gPhaseFlags & ~0x13BF) | 0x40;
             }
         } else {
             var_a3 = 1;
@@ -76,6 +74,6 @@ void func_800CFDC4(void) {
         gActiveDataPtr = &D_800E4494;
     } else {
         gActiveDataPtr = &gSceneMenuRecord;
-    } }
+    }
     gSceneStateFlags |= 0xA;
 }
