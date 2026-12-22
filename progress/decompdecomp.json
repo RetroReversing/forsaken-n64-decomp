@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1797955982.924848,
- "revision": 3229,
+ "saved_at": 1797956041.886979,
+ "revision": 3232,
  "title": "Forsaken",
  "platform": "n64",
  "game": {
@@ -3494,7 +3494,7 @@
   },
   "11364:2147491940": {
    "vram": 2147491940,
-   "function": "func_80002064",
+   "function": "phaseMenuSequenceStep",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -4043,7 +4043,7 @@
   },
   "38988:2147519564": {
    "vram": 2147519564,
-   "function": "func_80008C4C",
+   "function": "crashDrawThreadInfo",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -5279,10 +5279,10 @@
    "matched_by": "manual-a5f0e171db1c49eb",
    "readable": true
   },
-  "func_80002064": {
+  "phaseMenuSequenceStep": {
    "vram": 2147491940,
    "matched_by": "manual-28e5e27784724e32",
-   "readable": false
+   "readable": true
   },
   "getPhaseCode": {
    "vram": 2147493856,
@@ -5551,14 +5551,12 @@
   "crashHandlerThread": {
    "vram": 2147519320,
    "matched_by": "claude-haiku-63",
-   "readable": true,
-   "build": "src/crash/crashHandlerThread.c"
+   "readable": true
   },
-  "func_80008C4C": {
+  "crashDrawThreadInfo": {
    "vram": 2147519564,
    "matched_by": "manual-114a58fda77249cb",
-   "readable": false,
-   "build": "src/code_80006250/func_80008C4C.c"
+   "readable": false
   },
   "upkFormatLabel": {
    "vram": 2147521792,
@@ -8598,7 +8596,7 @@
  "function_headers": {
   "main": "local_source_382252089347",
   "debugPrintHardwareInfo": "local_source_382252089349",
-  "func_80002064": "local_source_382252089350",
+  "phaseMenuSequenceStep": "local_source_382252089350",
   "gameMainLoop": "local_source_382252089354",
   "loadUpkEntryAndFlush": "local_source_382252089356",
   "gfxTaskThreadLoop": "local_source_382252089365",
@@ -8615,7 +8613,7 @@
   "checkStackSlot": "local_source_382252089389",
   "checkThreadStacks": "local_source_382252089390",
   "stackRegionAdd": "local_source_382252089395",
-  "func_80008C4C": "local_source_382252089398",
+  "crashDrawThreadInfo": "local_source_382252089398",
   "upkFormatLabel": "local_source_382252089399",
   "crashBlitGlyph": "local_source_382252089401",
   "crashDrawGlyph": "local_source_382252089402",
@@ -8781,7 +8779,7 @@
    "status": "open"
   },
   {
-   "name": "func_80002064",
+   "name": "phaseMenuSequenceStep",
    "vram": 2147491940,
    "size": 1916,
    "status": "open"
@@ -9083,7 +9081,7 @@
    "status": "open"
   },
   {
-   "name": "func_80008C4C",
+   "name": "crashDrawThreadInfo",
    "vram": 2147519564,
    "size": 2228,
    "status": "open"
@@ -13136,6 +13134,12 @@
    "kind": "func"
   },
   {
+   "name": "phaseMenuSequenceStep",
+   "address": 2147491940,
+   "size": 1916,
+   "kind": "func"
+  },
+  {
    "name": "getPhaseCode",
    "address": 2147493856,
    "size": 268,
@@ -13403,6 +13407,12 @@
    "name": "crashHandlerThread",
    "address": 2147519320,
    "size": 244,
+   "kind": "func"
+  },
+  {
+   "name": "crashDrawThreadInfo",
+   "address": 2147519564,
+   "size": 2228,
    "kind": "func"
   },
   {
@@ -15644,6 +15654,12 @@
    "kind": "data"
   },
   {
+   "name": "gSceneUsedMask",
+   "address": 2147623080,
+   "size": 1,
+   "kind": "data"
+  },
+  {
    "name": "gMenuSelectedState",
    "address": 2147623081,
    "size": 1,
@@ -15670,6 +15686,30 @@
   {
    "name": "gLanguageIndex",
    "address": 2147623092,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gSceneSeqStep",
+   "address": 2147623112,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gSceneRotateBase",
+   "address": 2147623128,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gSceneSeqCounter",
+   "address": 2147623132,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gSceneFirstPick",
+   "address": 2147623136,
    "size": 4,
    "kind": "data"
   },
@@ -19908,6 +19948,11 @@
    "source": "match"
   },
   {
+   "address": 2147623080,
+   "type": "u8",
+   "source": "match"
+  },
+  {
    "address": 2147623081,
    "type": "u8",
    "source": "match"
@@ -19929,6 +19974,26 @@
   },
   {
    "address": 2147623092,
+   "type": "s32",
+   "source": "match"
+  },
+  {
+   "address": 2147623112,
+   "type": "s32",
+   "source": "match"
+  },
+  {
+   "address": 2147623128,
+   "type": "s32",
+   "source": "match"
+  },
+  {
+   "address": 2147623132,
+   "type": "s32",
+   "source": "match"
+  },
+  {
+   "address": 2147623136,
    "type": "s32",
    "source": "match"
   },
@@ -20154,7 +20219,7 @@
   },
   {
    "address": 2147746128,
-   "type": "s16[]",
+   "type": "s16[4]",
    "source": "match"
   },
   {

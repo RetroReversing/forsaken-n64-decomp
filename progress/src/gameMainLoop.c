@@ -3,7 +3,7 @@ void copyFourShorts(void);
 void copyFourShortsToWork(void);
 void sndSilenceAndRestoreLevel(void);
 void pfsThreadStart(void);
-s32 func_80002064(void);
+s32 phaseMenuSequenceStep(void);
 void loadUpkEntryAndFlush(s32);
 void createSystemThreads(void);
 void sndPostRequest(s32, s16);
@@ -87,7 +87,7 @@ void gameMainLoop(void) {
         copyFourShorts();
         while (D_80040148 == 0) {
             savedSlotIndex = gMenuSlotIndex;
-            menuResult = func_80002064();
+            menuResult = phaseMenuSequenceStep();
             D_8004013C[1] = D_8004013C[0];
             gPlayerFrags[3] = 0;
             gPlayerFrags[2] = 0;

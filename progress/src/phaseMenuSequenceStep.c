@@ -5,26 +5,26 @@ extern s16 gPhase;
 extern u16 gPhaseArg;
 extern s16 gMenuSlotIndex;
 extern s16 D_8002209A;
-extern u8 D_800220A8;
+extern u8 gSceneUsedMask;
 extern s32 phaseState;
-extern s32 D_800220C8;
+extern s32 gSceneSeqStep;
 extern u8 D_800220CC[];
 extern u8 D_800220D4[];
-extern s32 D_800220D8;
-extern s32 D_800220DC;
-extern s32 D_800220E0;
+extern s32 gSceneRotateBase;
+extern s32 gSceneSeqCounter;
+extern s32 gSceneFirstPick;
 extern s16 gSceneStepStride;
 extern s16 gSceneStepTable[4];
 extern s16 gSceneStepRemaining;
 
-s32 func_80002064(void) {
+/* One step of the menu sequence state machine: sets the phase for each intro state, and in the idle state picks the next random scene step table and music cue. Returns 1 while the sequence is still running, 0 when it ends. */ s32 phaseMenuSequenceStep(void) {
     s32 result;
     s32 i;
     s32 count;
     s32 done;
-    s32 r;
-    s32 a;
-    s32 b;
+    s32 pick;
+    s32 pickA;
+    s32 pickB;
     s32 bit;
     s32 mask;
 
@@ -89,17 +89,17 @@ s32 func_80002064(void) {
     case 0:
         if (gPhase == 2 || gPhase == 7 || gPhase == 9) {
             result = 1;
-            switch (D_800220C8) {
+            switch (gSceneSeqStep) {
             case 0:
             default:
-                if (D_800220A8 == 0xFF) {
-                    D_800220A8 = 0;
-                    D_800220E0 = 0;
+                if (gSceneUsedMask == 0xFF) {
+                    gSceneUsedMask = 0;
+                    gSceneFirstPick = 0;
                 }
-                if (D_800220E0 == 0) {
-                    D_800220E0 = 1;
-                    r = (s32)guRandom() % 8;
-                    gSceneStepTable[0] = r;
+                if (gSceneFirstPick == 0) {
+                    gSceneFirstPick = 1;
+                    pick = (s32)guRandom() % 8;
+                    gSceneStepTable[0] = pick;
                     gPhase = 9;
                     gPhaseArg = 7;
                     gSceneStepRemaining = -1;
@@ -110,23 +110,23 @@ s32 func_80002064(void) {
                 } else {
                     count = 0;
                     for (i = 0; i < 8; i++) {
-                        if (!((D_800220A8 >> i) & 1)) {
+                        if (!((gSceneUsedMask >> i) & 1)) {
                             count++;
                         }
                     }
                     if (count >= 5) {
                         count = 4;
                     }
-                    mask = D_800220A8;
+                    mask = gSceneUsedMask;
                     for (i = 0; i < count; i++) {
                         done = 0;
                         do {
-                            r = (s32)guRandom() % 8;
-                            bit = 1 << r;
+                            pick = (s32)guRandom() % 8;
+                            bit = 1 << pick;
                             if (!(mask & bit & 0xFF)) {
                                 done = 1;
                                 mask |= bit;
-                                gSceneStepTable[i] = r;
+                                gSceneStepTable[i] = pick;
                             }
                         } while (done == 0);
                     }
@@ -139,12 +139,12 @@ s32 func_80002064(void) {
                 }
                 break;
             case 1:
-                r = D_800220D8 + (s32)guRandom() % 7;
-                D_800220D8 = r % 8;
-                gSceneStepTable[0] = r % 8;
-                gSceneStepTable[1] = (r + 1) % 8;
-                gSceneStepTable[2] = (r + 2) % 8;
-                gSceneStepTable[3] = (r + 3) % 8;
+                pick = gSceneRotateBase + (s32)guRandom() % 7;
+                gSceneRotateBase = pick % 8;
+                gSceneStepTable[0] = pick % 8;
+                gSceneStepTable[1] = (pick + 1) % 8;
+                gSceneStepTable[2] = (pick + 2) % 8;
+                gSceneStepTable[3] = (pick + 3) % 8;
                 gPhase = 2;
                 gSceneStepRemaining = -1;
                 gSceneStepStride = 3;
@@ -152,12 +152,12 @@ s32 func_80002064(void) {
                 D_8002209A = 10;
                 break;
             case 2:
-                a = (s32)guRandom() % 8;
-                b = (s32)guRandom() % 8;
-                gSceneStepTable[0] = a % 8;
-                gSceneStepTable[1] = (a + 1) % 8;
-                gSceneStepTable[2] = b % 8 + 8;
-                gSceneStepTable[3] = (b + 1) % 8 + 8;
+                pickA = (s32)guRandom() % 8;
+                pickB = (s32)guRandom() % 8;
+                gSceneStepTable[0] = pickA % 8;
+                gSceneStepTable[1] = (pickA + 1) % 8;
+                gSceneStepTable[2] = pickB % 8 + 8;
+                gSceneStepTable[3] = (pickB + 1) % 8 + 8;
                 gPhase = 2;
                 gSceneStepRemaining = -1;
                 gSceneStepStride = (s32)guRandom() % 3 + 2;
@@ -173,12 +173,12 @@ s32 func_80002064(void) {
                 gMenuSlotIndex = 0x16;
                 break;
             }
-            D_800220DC += (s32)guRandom() % 2;
-            if (D_800220DC >= 11) {
-                D_800220DC = 0;
+            gSceneSeqCounter += (s32)guRandom() % 2;
+            if (gSceneSeqCounter >= 11) {
+                gSceneSeqCounter = 0;
                 result = 0;
             } else {
-                D_800220C8 = (D_800220C8 + 1) % 4;
+                gSceneSeqStep = (gSceneSeqStep + 1) % 4;
             }
             return result;
         }
