@@ -25,7 +25,7 @@ void applyPointLightsToVerts(s32, s32);
 void func_800C9E94();
 void drawTextList(s32, s32, s16, u16, u16);
 void drawMenuItemList(Menu_ *);
-void func_800C9CE0(Menu_ *);
+void menuDrawSpinningModel(Menu_ *);
 void func_800C7A2C(void);
 void gfxEndFrame(void);
 void sceneTransitionTimerTick(void);
@@ -83,7 +83,7 @@ void sceneRunMenuFrames(void) {
         }
         drawTextList(gCurrentMenu->m20, gCurrentMenu->m10, gCurrentMenu->mE, gCurrentMenu->m0, gCurrentMenu->m2);
         drawMenuItemList(gCurrentMenu);
-        func_800C9CE0(gCurrentMenu);
+        menuDrawSpinningModel(gCurrentMenu);
         func_800C7A2C();
         gfxEndFrame();
         sceneTransitionTimerTick();

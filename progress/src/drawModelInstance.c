@@ -9,40 +9,44 @@ s32 matrixPoolAlloc(void);
 void guMtxCatF(void *, void *, void *);
 void guMtxF2L(void *, s32);
 
-void drawModelInstance(void *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4, s16 arg5, f32 arg6) {
-    f32 sp10[4][4];
-    f32 sp50[4][4];
+/* Draws one model instance at (x, y, z) with the given parent matrix, model
+ * index and base scale. sizeStep 6 hides it; other steps shrink the model. While
+ * the fade flag is set, the step comes from the fade alpha instead. Appends the
+ * matrix load, texture and display list commands to gDisplayListPtr. */
+void drawModelInstance(void *parentMtx, f32 x, f32 y, f32 z, s32 modelIndex, s16 sizeStep, f32 baseScale) {
+    f32 translateMtx[4][4];
+    f32 scaleMtx[4][4];
     f32 scale;
     s32 mtx;
     f32 f;
 
     mtx = matrixPoolAlloc();
-    scale = arg6 * 0.75f;
+    scale = baseScale * 0.75f;
     if (gSceneFlags & 8) {
         f = gFadeAlpha;
         f *= 0.023529414f;
-        arg5 = f;
+        sizeStep = f;
     }
-    if (arg5 != 6) {
-        if (arg5 != 0) {
-            if (arg5 >= 7) {
-                arg5 = arg5 - 5;
+    if (sizeStep != 6) {
+        if (sizeStep != 0) {
+            if (sizeStep >= 7) {
+                sizeStep = sizeStep - 5;
             } else {
-                arg5 = 5 - arg5;
+                sizeStep = 5 - sizeStep;
             }
-            f = scale * (arg5 * 0.2f);
+            f = scale * (sizeStep * 0.2f);
         } else {
             f = scale;
         }
-        guTranslateF(sp10, arg1, arg2, arg3);
-        if (arg0 != NULL) {
-            guMtxCatF(arg0, sp10, sp10);
+        guTranslateF(translateMtx, x, y, z);
+        if (parentMtx != NULL) {
+            guMtxCatF(parentMtx, translateMtx, translateMtx);
         }
-        guScaleF(sp50, f, f, f);
-        guMtxCatF(sp50, sp10, sp10);
-        guMtxF2L(sp10, mtx);
+        guScaleF(scaleMtx, f, f, f);
+        guMtxCatF(scaleMtx, translateMtx, translateMtx);
+        guMtxF2L(translateMtx, mtx);
         { Gfx_ *g = gDisplayListPtr++; g->w0 = 0x01040040; g->w1 = mtx; }
-        { Gfx_ *g = gDisplayListPtr++; g->w0 = 0x06000000; g->w1 = *D_800E54C0[arg4][0]; }
+        { Gfx_ *g = gDisplayListPtr++; g->w0 = 0x06000000; g->w1 = *D_800E54C0[modelIndex][0]; }
         { Gfx_ *g = gDisplayListPtr++; g->w0 = 0xBD000000; g->w1 = 0; }
     }
 }

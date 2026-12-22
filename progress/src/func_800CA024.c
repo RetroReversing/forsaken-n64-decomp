@@ -43,7 +43,7 @@ extern char s_Complete_read_done_800B8D08[];
 extern u16 gMenuItemStateTable[][3];
 extern s32 gMenuSlotTable[][3];
 extern void (*D_800DCB80[])(void);
-extern Menu D_800DCECC;
+extern Menu gTransitionEndMenu;
 extern Menu gRootMenu;
 extern f32 gSceneParamTable[];
 extern Menu gPlayerSelectMenuRecord;
@@ -203,7 +203,7 @@ void func_800CA024(void) {
         break;
     case 2:
     case 7:
-        gCurrentMenu = &D_800DCECC;
+        gCurrentMenu = &gTransitionEndMenu;
         data = gCurrentMenu->data;
         break;
     case 0:

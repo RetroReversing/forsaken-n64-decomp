@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1797952354.927282,
- "revision": 3148,
+ "saved_at": 1797952980.484593,
+ "revision": 3153,
  "title": "Forsaken",
  "platform": "n64",
  "game": {
@@ -3238,7 +3238,7 @@
   },
   "8445432:2148294824": {
    "vram": 2148294824,
-   "function": "func_800C60A8",
+   "function": "upkFixupBuffer",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -3389,7 +3389,7 @@
   },
   "8460848:2148310240": {
    "vram": 2148310240,
-   "function": "func_800C9CE0",
+   "function": "menuDrawSpinningModel",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -3547,7 +3547,7 @@
   },
   "8479188:2148328580": {
    "vram": 2148328580,
-   "function": "func_800CE484",
+   "function": "menuTransitionUpdate",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -4065,8 +4065,7 @@
     "-mgas",
     "-meb",
     "-mhard-float"
-   ],
-   "timeout": 20
+   ]
   },
   "8491656:2148341048": {
    "vram": 2148341048,
@@ -7824,7 +7823,7 @@
   "drawModelInstance": {
    "vram": 2148293452,
    "matched_by": "manual-a1f4a1fd81384208",
-   "readable": false
+   "readable": true
   },
   "drawMenuItemModel": {
    "vram": 2148293920,
@@ -7837,11 +7836,10 @@
    "readable": true,
    "build": "src/program_800B82B0_80CEE0/resolveRefTable.c"
   },
-  "func_800C60A8": {
+  "upkFixupBuffer": {
    "vram": 2148294824,
    "matched_by": "manual-80f110d9d8ea45a1",
-   "readable": false,
-   "build": "src/program_800B82B0_80CEE0/func_800C60A8.c"
+   "readable": true
   },
   "upkLoadEntryAlloc": {
    "vram": 2148295288,
@@ -7852,8 +7850,7 @@
   "upkLoadEntryBuffer": {
    "vram": 2148295444,
    "matched_by": "",
-   "readable": true,
-   "build": "src/program_800B82B0_80CEE0/upkLoadEntryBuffer.c"
+   "readable": true
   },
   "bezierCubicCoeffs": {
    "vram": 2148295544,
@@ -8007,10 +8004,10 @@
    "matched_by": "manual-3d03011769774d35",
    "readable": true
   },
-  "func_800C9CE0": {
+  "menuDrawSpinningModel": {
    "vram": 2148310240,
    "matched_by": "manual-a6f7c45695884193",
-   "readable": false
+   "readable": true
   },
   "func_800C9E94": {
    "vram": 2148310676,
@@ -8264,10 +8261,10 @@
    "readable": true,
    "build": "src/program_800B82B0_80CEE0/menuTransitionInit.c"
   },
-  "func_800CE484": {
+  "menuTransitionUpdate": {
    "vram": 2148328580,
    "matched_by": "manual-9433b01975754bf2",
-   "readable": false
+   "readable": true
   },
   "func_800CE63C": {
    "vram": 2148329020,
@@ -8623,7 +8620,7 @@
   "drawModelInstance": "local_source_382252089823",
   "drawMenuItemModel": "local_source_382252089824",
   "resolveRefTable": "local_source_382252089825",
-  "func_800C60A8": "local_source_382252089826",
+  "upkFixupBuffer": "local_source_382252089826",
   "upkLoadEntryAlloc": "local_source_382252089827",
   "upkLoadEntryBuffer": "local_source_382252089828",
   "bezierCubicCoeffs": "local_source_382252089829",
@@ -8647,7 +8644,7 @@
   "sceneTransitionTimerTick": "local_source_382252089853",
   "drawTextList": "local_source_382252089855",
   "drawMenuItemList": "local_source_382252089856",
-  "func_800C9CE0": "local_source_382252089857",
+  "menuDrawSpinningModel": "local_source_382252089857",
   "func_800C9E94": "local_source_382252089858",
   "func_800CA024": "local_source_382252089860",
   "sceneRunMenuFrames": "local_source_382252089862",
@@ -8678,7 +8675,7 @@
   "sceneSlotUnlockSfx": "local_source_382252089902",
   "menuAdvanceTransition": "local_source_382252089903",
   "menuTransitionInit": "local_source_382252089904",
-  "func_800CE484": "local_source_382252089905",
+  "menuTransitionUpdate": "local_source_382252089905",
   "func_800CE63C": "local_source_382252089906",
   "updateMenuList": "local_source_382252089907",
   "func_800CEC64": "local_source_382252089908",
@@ -11616,7 +11613,7 @@
    "status": "open"
   },
   {
-   "name": "func_800C60A8",
+   "name": "upkFixupBuffer",
    "vram": 2148294824,
    "size": 464,
    "status": "open"
@@ -11802,7 +11799,7 @@
    "status": "open"
   },
   {
-   "name": "func_800C9CE0",
+   "name": "menuDrawSpinningModel",
    "vram": 2148310240,
    "size": 436,
    "status": "open"
@@ -12090,7 +12087,7 @@
    "status": "open"
   },
   {
-   "name": "func_800CE484",
+   "name": "menuTransitionUpdate",
    "vram": 2148328580,
    "size": 440,
    "status": "open"
@@ -16940,6 +16937,12 @@
    "kind": "func"
   },
   {
+   "name": "upkFixupBuffer",
+   "address": 2148294824,
+   "size": 464,
+   "kind": "func"
+  },
+  {
    "name": "upkLoadEntryAlloc",
    "address": 2148295288,
    "size": 156,
@@ -17099,6 +17102,12 @@
    "name": "drawMenuItemList",
    "address": 2148309308,
    "size": 932,
+   "kind": "func"
+  },
+  {
+   "name": "menuDrawSpinningModel",
+   "address": 2148310240,
+   "size": 436,
    "kind": "func"
   },
   {
@@ -17327,6 +17336,12 @@
    "name": "menuTransitionInit",
    "address": 2148328520,
    "size": 60,
+   "kind": "func"
+  },
+  {
+   "name": "menuTransitionUpdate",
+   "address": 2148328580,
+   "size": 440,
    "kind": "func"
   },
   {
@@ -17582,6 +17597,12 @@
    "kind": "func"
   },
   {
+   "name": "gSpinModelDl",
+   "address": 2148383936,
+   "size": 248,
+   "kind": "data"
+  },
+  {
    "name": "gMissionNameTable",
    "address": 2148385808,
    "size": 600,
@@ -17663,6 +17684,54 @@
    "name": "gMenuSelBlinkTimer",
    "address": 2148388308,
    "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gSpinAngle",
+   "address": 2148388312,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gSpinSpeed",
+   "address": 2148388316,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gSpinScale",
+   "address": 2148388320,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gSpinScaleRate",
+   "address": 2148388324,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gSpinPosX",
+   "address": 2148388328,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gSpinPosY",
+   "address": 2148388332,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gSpinPosZ",
+   "address": 2148388336,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gTransitionEndMenu",
+   "address": 2148388556,
+   "size": 52,
    "kind": "data"
   },
   {
@@ -17819,6 +17888,12 @@
    "name": "gFallbackMenuRecord",
    "address": 2148392164,
    "size": 52,
+   "kind": "data"
+  },
+  {
+   "name": "gMenuTransitionOverlayIndex",
+   "address": 2148392216,
+   "size": 8,
    "kind": "data"
   },
   {
@@ -18446,7 +18521,7 @@
   },
   {
    "address": 2147484428,
-   "type": "u32",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -20251,7 +20326,7 @@
   },
   {
    "address": 2148388556,
-   "type": "Menu",
+   "type": "char[]",
    "source": "match"
   },
   {
@@ -20566,7 +20641,7 @@
   },
   {
    "address": 2148392164,
-   "type": "Menu",
+   "type": "char[]",
    "source": "match"
   },
   {
@@ -21061,7 +21136,7 @@
   },
   {
    "address": 2148422752,
-   "type": "s32 *",
+   "type": "char *",
    "source": "match"
   },
   {
@@ -21086,7 +21161,7 @@
   },
   {
    "address": 2148422848,
-   "type": "Ref[]",
+   "type": "u32 *[][2]",
    "source": "match"
   },
   {
