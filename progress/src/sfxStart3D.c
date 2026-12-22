@@ -13,14 +13,14 @@ typedef struct Vec3s { s16 x, y, z; } Vec3s;
 typedef struct Listener { Vec3s *pos; s32 pad4; s32 mtx; } Listener;
 typedef struct Vec3i { s32 x, y, z; } Vec3i;
 
-extern Slot D_80047E40[16];
+extern Slot gSfxVoiceSlots[16];
 extern volatile s16 D_800233B2;
 extern f32 gSfxVolumeLevel;
 extern u32 D_80000880;
 extern void *pfsErrorMsg;
 extern u32 gSfxMsgQueue;
 extern s32 D_8012DCC0;
-extern Vec3i D_8014BC10;
+extern Vec3i gSfxRelPos;
 extern s32 osSendMesg(void *mq, void *msg, s32 flag);
 void sfxStart(u32, void (*)(), f32);
 s16 func_800E4A30(s16);
@@ -28,7 +28,7 @@ void func_8010B144(s32, Vec3s *, Vec3i *);
 s32 func_8010B8E4(Vec3i *);
 f32 sqrtf(f32);
 
-void func_800078BC(u32 arg0, Listener *arg1, Vec3s *arg2, void (*arg3)(), f32 arg4) {
+void sfxStart3D(u32 arg0, Listener *arg1, Vec3s *arg2, void (*arg3)(), f32 arg4) {
     Vec3s d;
     Slot *slot;
     s32 i;
@@ -49,14 +49,14 @@ void func_800078BC(u32 arg0, Listener *arg1, Vec3s *arg2, void (*arg3)(), f32 ar
             sfxStart(arg0, arg3, arg4);
             return;
         }
-        slot = D_80047E40;
+        slot = gSfxVoiceSlots;
         for (i = 0; i < 16; i++, slot++) {
             if (slot->state == 0) {
                 d.x = arg2->x - arg1->pos->x;
                 d.y = arg2->y - arg1->pos->y;
                 d.z = arg2->z - arg1->pos->z;
-                func_8010B144(arg1->mtx, &d, &D_8014BC10);
-                life = D_8014BC10.x + D_8014BC10.z;
+                func_8010B144(arg1->mtx, &d, &gSfxRelPos);
+                life = gSfxRelPos.x + gSfxRelPos.z;
                 angle = func_800E4A30(life);
                 if (angle < -0x400) {
                     pan = -0x400;
@@ -65,12 +65,12 @@ void func_800078BC(u32 arg0, Listener *arg1, Vec3s *arg2, void (*arg3)(), f32 ar
                 } else {
                     pan = angle;
                 }
-                if (D_8014BC10.x < 0) {
+                if (gSfxRelPos.x < 0) {
                     pan = -pan;
                 }
                 pan = pan * 63 / 1024;
                 pan += 63;
-                dist = sqrtf(func_8010B8E4(&D_8014BC10));
+                dist = sqrtf(func_8010B8E4(&gSfxRelPos));
                 if (dist <= 0x2000) {
                     life = 25000 - dist * 24000 / 8192;
                 } else {

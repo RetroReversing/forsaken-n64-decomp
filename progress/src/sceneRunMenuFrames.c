@@ -16,7 +16,7 @@ typedef struct {
 typedef struct { char pad0[0x90]; u32 *m90[2]; } MtxBufs_;
 
 void func_800D1538(void);
-void func_800C7790(void);
+void gfxBeginFrame(void);
 void func_800C70E8();
 void updateSceneFade(void);
 s32 sceneBlendUpdate(void);
@@ -47,11 +47,12 @@ extern u16 gPerspectiveMtx;
 extern MtxBufs_ D_800E54C0;
 extern f32 gSceneBlendProgress;
 
-void func_800CAC18(void) {
-    s32 v;
+/* Scene/menu draw loop: while the scene is not in its ready state, builds the display list for one frame (fade, blend, lights, menu text and items) and advances the frame counter. */
+void sceneRunMenuFrames(void) {
+    s32 blendVal;
     while (!(gSceneStateFlags & 7) || (gSceneStateFlags & 8) || ((gSceneStateFlags & 1) && gSceneBlendProgress < 0.99f)) {
         func_800D1538();
-        func_800C7790();
+        gfxBeginFrame();
         func_800C70E8(gCurrentMenuPtr);
         gMatrixSlotIndex = 0;
         { Gfx_ *g = gDisplayListPtr++; g->w0 = 0xBC00000E; g->w1 = gPerspectiveMtx; }
@@ -61,8 +62,8 @@ void func_800CAC18(void) {
         if (gSceneStateFlags & 8) {
             updateSceneFade();
         }
-        v = sceneBlendUpdate();
-        { Gfx_ *g = gDisplayListPtr++; g->w0 = 0x01020040; g->w1 = v; }
+        blendVal = sceneBlendUpdate();
+        { Gfx_ *g = gDisplayListPtr++; g->w0 = 0x01020040; g->w1 = blendVal; }
         func_800C8734(gCurrentMenuPtr->m20);
         if (!(gCurrentMenuPtr->mC & 1)) {
             applyPointLightsToVerts(0x12, 0);

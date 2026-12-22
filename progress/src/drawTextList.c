@@ -5,7 +5,7 @@ extern s32 gLanguageIndex;
 extern u8 *gCspBankPtrs[];
 s32 fontStringWidth(u8 *, u8 *);
 void func_800C8418(u8 *, u8 *, s16, s16, u32, u32, u32, u32);
-void func_800C8BE0(u8 *, u8 *, s16, s16, s32, u32, u32, u32, u32);
+void drawFadingText(u8 *, u8 *, s16, s16, s32, u32, u32, u32, u32);
 
 /**
  * Draw a list of text entries
@@ -36,7 +36,7 @@ void drawTextList(View *view, It *items, s16 n, s16 x0, s16 y0) {
                     func_800C8418(gCspBankPtrs[it->s.font], it->text[gLanguageIndex], xoff, y0 + it->s.y, it->s.r, it->s.g, it->s.b, it->s.a);
                 }
             } else {
-                func_800C8BE0(it->text[gLanguageIndex], gCspBankPtrs[it->s.font], x0 + it->s.x, y0 + it->s.y, z, it->s.r, it->s.g, it->s.b, it->s.a);
+                drawFadingText(it->text[gLanguageIndex], gCspBankPtrs[it->s.font], x0 + it->s.x, y0 + it->s.y, z, it->s.r, it->s.g, it->s.b, it->s.a);
             }
         } else {
             if (!(it->s.flags & 1)) xoff += it->s.x;
@@ -62,7 +62,7 @@ void drawTextList(View *view, It *items, s16 n, s16 x0, s16 y0) {
                     else
                         x = half - (fontStringWidth(it->text[gLanguageIndex], gCspBankPtrs[it->s.font]) >> 1);
                 }
-                func_800C8BE0(it->text[gLanguageIndex], gCspBankPtrs[it->s.font], x, y, z, it->s.r, it->s.g, it->s.b, it->s.a);
+                drawFadingText(it->text[gLanguageIndex], gCspBankPtrs[it->s.font], x, y, z, it->s.r, it->s.g, it->s.b, it->s.a);
             }
             y += *gCspBankPtrs[it->s.font];
         }

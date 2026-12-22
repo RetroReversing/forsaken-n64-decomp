@@ -10,7 +10,7 @@ void sndPostRequest(s32, s16);
 void pfsPostRequest(s32);
 void func_800C4780(void);
 void func_800C6CE0(void);
-extern s32 gZBufferMegBoundaryErrorText;
+extern s32 gZBufferBoundaryErrorText;
 extern s16 gPhase;
 extern s16 gMenuSlotIndex;
 extern u8 gPlayerFrags[];
@@ -30,17 +30,18 @@ extern s16 D_8004017A;
 extern u8 D_800B4580[];
 extern s32 D_800B4780;
 
-void func_8000295C(void) {
+/* Game main loop, run by the system init thread: checks the z-buffer layout, starts the pak and sound threads, then runs each phase until it ends. */
+void gameMainLoop(void) {
     s32 i;
     s32 j;
     s32 k;
-    s32 saved;
-    s32 result;
-    s32 code;
+    s32 savedSlotIndex;
+    s32 menuResult;
+    s32 phaseSoundCode;
     s32 one = 1;
 
     if ((D_800B4780 & 0xFFF00000) != ((s32)D_800B4580 & 0xFFF00000)) {
-        pfsErrorMsg = (u32 *)&gZBufferMegBoundaryErrorText;
+        pfsErrorMsg = (u32 *)&gZBufferBoundaryErrorText;
         *(s32 *)0 = -1;
     }
     for (i = 0; i < 0x1E; i++) {
@@ -85,20 +86,20 @@ void func_8000295C(void) {
         D_80040148 = 0;
         copyFourShorts();
         while (D_80040148 == 0) {
-            saved = gMenuSlotIndex;
-            result = func_80002064();
+            savedSlotIndex = gMenuSlotIndex;
+            menuResult = func_80002064();
             D_8004013C[1] = D_8004013C[0];
             gPlayerFrags[3] = 0;
             gPlayerFrags[2] = 0;
             gPlayerFrags[1] = 0;
             gPlayerFrags[0] = 0;
-            code = getPhaseCode();
-            if (code != -1) {
-                sndPostRequest(code, 0x100);
+            phaseSoundCode = getPhaseCode();
+            if (phaseSoundCode != -1) {
+                sndPostRequest(phaseSoundCode, 0x100);
             }
             loadUpkEntryAndFlush(0);
             func_800C6CE0();
-            if (result != 1) {
+            if (menuResult != 1) {
                 break;
             }
         }
@@ -116,7 +117,7 @@ void func_8000295C(void) {
             phaseState = 7;
             gPhase = one;
             gPlayerFrags[0] = one;
-            gMenuSlotIndex = saved;
+            gMenuSlotIndex = savedSlotIndex;
         }
     }
 }

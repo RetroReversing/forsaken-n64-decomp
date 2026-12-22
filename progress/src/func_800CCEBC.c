@@ -6,7 +6,7 @@ void guRotateRPYF(float mf[4][4], float roll, float pitch, float heading);
 void sfxStart(u32 arg0, void *arg1, f32 arg2);
 s32 menuCursorStep(u32 mask, u8 move, u8 load, u8 check);
 void drawMenuCell(s32 arg0, void *arg1, f32 arg2);
-void func_800CCBDC(void *arg0, f32 arg1);
+void menuDrawFadingCells(void *arg0, f32 arg1);
 extern Gfx *gDisplayListPtr;
 extern s16 gMenuSlotIndex;
 extern s32 gLanguageIndex;
@@ -78,7 +78,7 @@ void func_800CCEBC(void) {
     drawMenuCell(0x400, m, gMenuCarouselAngle);
     CMD(gDisplayListPtr++, 0xE7000000, 0);
     drawMenuCell(0x200, m, gMenuCarouselAngle);
-    func_800CCBDC(m, gMenuCarouselAngle);
+    menuDrawFadingCells(m, gMenuCarouselAngle);
     CMD(gDisplayListPtr++, 0xB6000000, 0x20000);
     sprintf(gMissionBriefingTextSlots[0], gMissionTitleFmt, gMissionNameTable[gMenuSlotIndex][gLanguageIndex]);
     sprintf(gMissionBriefingTextSlots[1], gMissionTitleFmt, gMissionNameTable[gMenuSlotIndex][gLanguageIndex]);

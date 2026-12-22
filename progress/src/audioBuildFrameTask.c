@@ -5,7 +5,7 @@ Cmd *alAudioFrame(Cmd *, s32 *, s16 *, s32);
 void audioReclaimIdleVoices(void);
 s32 aiDmaStart(s32, s32);
 s32 osVirtualToPhysical(void *);
-void func_80007494(void);
+void musicRequestUpdate(void);
 void sfxUpdate(void);
 void func_8000DAB0(void);
 s32 osSendMesg(void *, void *, s32);
@@ -28,17 +28,18 @@ extern u32 D_8004827C;
 extern Cmd *D_80048280[];
 extern void *D_80048290[];
 
-void func_800070D0(void) {
+/* Per-frame audio step: returns the previous output buffer to the RSP through the gfx queue, builds the next audio command list into D_80048280 and fills in the RSP task that plays it. */
+void audioBuildFrameTask(void) {
     s32 cmdLen;
-    s32 buf;
-    s16 *audioOutp;
-    Cmd *cmdlp;
+    s32 bufIdx;
+    s16 *outPtr;
+    Cmd *cmdPtr;
 
     if (D_800233F4) {
         D_8002340C = *(volatile u32 *) 0xA4500004 >> 2;
-        buf = (D_800233EC + 2) % 3;
+        bufIdx = (D_800233EC + 2) % 3;
         func_8000DAB0();
-        aiDmaStart((s32) D_80048290[buf], D_800233E4[buf] << 2);
+        aiDmaStart((s32) D_80048290[bufIdx], D_800233E4[bufIdx] << 2);
         D_80047DB0[D_800233F0].next = 0;
         D_80047DB0[D_800233F0].task = &D_80047D30[D_800233F0];
         D_80047DB0[D_800233F0].type = 0;
@@ -48,18 +49,18 @@ void func_800070D0(void) {
         D_800233F0 ^= 1;
         D_800233EC++;
     }
-    buf = D_800233EC % 3;
-    audioOutp = (s16 *) osVirtualToPhysical(D_80048290[buf]);
-    D_800233E4[buf] = 16 + ((D_80048278 - D_8002340C + 0x50) & ~0xF);
-    if (D_800233E4[buf] < D_8004827C) {
-        D_800233E4[buf] = D_8004827C;
+    bufIdx = D_800233EC % 3;
+    outPtr = (s16 *) osVirtualToPhysical(D_80048290[bufIdx]);
+    D_800233E4[bufIdx] = 16 + ((D_80048278 - D_8002340C + 0x50) & ~0xF);
+    if (D_800233E4[bufIdx] < D_8004827C) {
+        D_800233E4[bufIdx] = D_8004827C;
     }
-    if ((((s32) D_80048290[buf] + (D_800233E4[buf] << 2)) & 0x1FFF) == 0) {
-        D_800233E4[buf] += 0x10;
+    if ((((s32) D_80048290[bufIdx] + (D_800233E4[bufIdx] << 2)) & 0x1FFF) == 0) {
+        D_800233E4[bufIdx] += 0x10;
     }
-    cmdlp = alAudioFrame(D_80048280[D_800233F0], &cmdLen, audioOutp, D_800233E4[buf]);
+    cmdPtr = alAudioFrame(D_80048280[D_800233F0], &cmdLen, outPtr, D_800233E4[bufIdx]);
     sfxUpdate();
-    func_80007494();
+    musicRequestUpdate();
     if (cmdLen == 0) {
         pfsErrorMsg = gNoTaskListErrorText;
         *(s32 *) cmdLen = -1;
@@ -75,5 +76,5 @@ void func_800070D0(void) {
     D_80047D30[D_800233F0].ucode_size = 0x1000;
     D_80047D30[D_800233F0].ucode_data_size = 0x800;
     D_80047D30[D_800233F0].data_ptr = D_80048280[D_800233F0];
-    D_80047D30[D_800233F0].data_size = (cmdlp - D_80048280[D_800233F0]) * sizeof(Cmd);
+    D_80047D30[D_800233F0].data_size = (cmdPtr - D_80048280[D_800233F0]) * sizeof(Cmd);
 }

@@ -14,29 +14,30 @@ extern u8 gMenuSlotModels[];
 extern u8 gMenuCellDrawn[][3];
 extern u8 gMenuCellFadeLevels[][3];
 
-void func_800CCBDC(void *arg0, f32 arg1) {
-    s32 i;
-    s32 j;
+/* Fades menu grid cells in: each cell that is not yet drawn and has a fade level above zero steps its level down by 10, sets its render mode from its slot state, and draws its model. Levels too low to step are cleared. */
+void menuDrawFadingCells(void *ctx, f32 scroll) {
+    s32 col;
+    s32 row;
     f32 x;
     f32 y;
     f32 z;
-    s32 idx;
-    u32 state;
-    u8 model;
+    s32 slot;
+    u32 slotState;
+    u8 slotModel;
 
-    for (j = 0; j < 10; j++) {
-        for (i = 0; i < 3; i++) {
-            if (gMenuCellDrawn[j][i] == 0 && gMenuCellFadeLevels[j][i] != 0) {
-                if (gMenuCellFadeLevels[j][i] >= 10) {
-                    gMenuCellFadeLevels[j][i] -= 10;
-                    idx = gMenuSlotTable[j][i];
-                    model = gMenuSlotModels[idx];
-                    state = gMenuSlotStates[idx];
-                    x = gMenuGridBaseX + i * gMenuCellColumnStep;
-                    y = gMenuCarouselBaseOffset + j * gMenuAnglePerSlot - arg1;
+    for (row = 0; row < 10; row++) {
+        for (col = 0; col < 3; col++) {
+            if (gMenuCellDrawn[row][col] == 0 && gMenuCellFadeLevels[row][col] != 0) {
+                if (gMenuCellFadeLevels[row][col] >= 10) {
+                    gMenuCellFadeLevels[row][col] -= 10;
+                    slot = gMenuSlotTable[row][col];
+                    slotModel = gMenuSlotModels[slot];
+                    slotState = gMenuSlotStates[slot];
+                    x = gMenuGridBaseX + col * gMenuCellColumnStep;
+                    y = gMenuCarouselBaseOffset + row * gMenuAnglePerSlot - scroll;
                     z = gMenuCellFixedCoord;
                     CMD(gDisplayListPtr++, 0xE7000000, 0);
-                    switch (state) {
+                    switch (slotState) {
                     case 0:
                     default:
                         CMD(gDisplayListPtr++, 0xFC327E64, 0xFFFFF7FB);
@@ -54,10 +55,10 @@ void func_800CCBDC(void *arg0, f32 arg1) {
                         CMD(gDisplayListPtr++, 0xBC00240A, 0x23232300);
                         break;
                     }
-                    CMD(gDisplayListPtr++, 0xFA000000, gMenuCellFadeLevels[j][i] | 0xFFFFFF00);
-                    drawModelInstance(arg0, x, z, y, model, 0, gMenuCellScale);
+                    CMD(gDisplayListPtr++, 0xFA000000, gMenuCellFadeLevels[row][col] | 0xFFFFFF00);
+                    drawModelInstance(ctx, x, z, y, slotModel, 0, gMenuCellScale);
                 } else {
-                    gMenuCellFadeLevels[j][i] = 0;
+                    gMenuCellFadeLevels[row][col] = 0;
                 }
             }
         }

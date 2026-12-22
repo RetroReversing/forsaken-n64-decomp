@@ -11,29 +11,30 @@ extern u8 gMenuSlotModels[];
 typedef struct { s32 a, b; } Ref;
 extern Ref D_800E54C0[];
 
-s32 menuCursorStep(u32 mask, u8 move, u8 load, u8 check) {
-    s32 oldCount = gMenuCol;
-    s32 oldFrame = gMenuRow;
-    u16 flags = gMenuItemStateTable[gMenuRow][gMenuCol];
+/* Moves the menu cursor one cell in the direction given by dirMask (0x200 down, 0x400 up, 0x3000 left, 0xC000 right), skipping rows and columns that the cell flags say to skip. Returns 0 if the current cell does not allow that direction, else 1. With doMove set, the cursor moves; with checkEmpty set, it stays put if the new cell has no slot; with loadModels set, the old and new slot models are resolved. */
+s32 menuCursorStep(u32 dirMask, u8 doMove, u8 loadModels, u8 checkEmpty) {
+    s32 oldCol = gMenuCol;
+    s32 oldRow = gMenuRow;
+    u16 cellFlags = gMenuItemStateTable[gMenuRow][gMenuCol];
     s32 slot;
-    s32 prev;
+    s32 prevSlot;
 
-    if (flags & mask) {
-    if (move) {
-        switch (mask) {
+    if (cellFlags & dirMask) {
+    if (doMove) {
+        switch (dirMask) {
         case 0x200:
             gMenuRow++;
             break;
         case 0x3000:
-            if (flags & 0x1000) {
+            if (cellFlags & 0x1000) {
                 gMenuRow++;
-            } else if (flags & 0x2000) {
+            } else if (cellFlags & 0x2000) {
                 gMenuRow--;
             }
             gMenuCol--;
             break;
         case 0xC000:
-            if (flags & 0x4000) {
+            if (cellFlags & 0x4000) {
                 gMenuRow++;
             }
             if (gMenuItemStateTable[gMenuRow][gMenuCol] & 0x8000) {
@@ -49,14 +50,14 @@ s32 menuCursorStep(u32 mask, u8 move, u8 load, u8 check) {
             __builtin_mips_debug_break_1_1();
             break;
         }
-        if (gMenuSlotStates[gMenuSlotTable[gMenuRow][gMenuCol]] == 0 && check) {
-            gMenuCol = oldCount;
-            gMenuRow = oldFrame;
+        if (gMenuSlotStates[gMenuSlotTable[gMenuRow][gMenuCol]] == 0 && checkEmpty) {
+            gMenuCol = oldCol;
+            gMenuRow = oldRow;
         } else {
-            prev = gMenuSlotTable[oldFrame][oldCount];
+            prevSlot = gMenuSlotTable[oldRow][oldCol];
             slot = gMenuSlotTable[gMenuRow][gMenuCol];
-            if (load) {
-                resolveRefTable(D_800E54C0[gMenuSlotModels[prev]].a, 1);
+            if (loadModels) {
+                resolveRefTable(D_800E54C0[gMenuSlotModels[prevSlot]].a, 1);
                 resolveRefTable(D_800E54C0[gMenuSlotModels[slot]].a, 0);
             }
             gMenuSlotIndex = gMenuSlotTable[gMenuRow][gMenuCol];

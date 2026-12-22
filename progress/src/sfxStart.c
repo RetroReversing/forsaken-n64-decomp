@@ -9,7 +9,7 @@ typedef struct Slot {
     void (*cb)(u32, struct Slot *, s32);
 } Slot;
 
-extern Slot D_80047E40[16];
+extern Slot gSfxVoiceSlots[16];
 extern volatile s16 D_800233B2;
 extern f32 gSfxVolumeLevel;
 extern u32 D_80000880;
@@ -27,7 +27,7 @@ void sfxStart(u32 arg0, void (*arg1)(u32, Slot *, s32), f32 arg2) {
             pfsErrorMsg = &D_80000880;
             *(s32 *) 0 = -1;
         }
-        slot = D_80047E40; cb = arg1;
+        slot = gSfxVoiceSlots; cb = arg1;
         for (i = 0; i < 16; i++, slot++) {
             if (slot->state == 0) {
                 slot->id = arg0;

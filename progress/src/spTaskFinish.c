@@ -23,7 +23,7 @@ extern char D_80137674[];
 s32 osSpTaskYielded(void *);
 void func_800063D0(Obj *);
 void spTaskQueueAdvance(void);
-void func_8000AD90(void *, s32);
+void stopTimerRecord(void *, s32);
 
 /* Finishes an SP task when the RSP reports done: a yielded task is parked on the queue's list, otherwise its flags are cleared and it is handed to the completion callback. Then the queue advances to the next task. */ void spTaskFinish(Obj *task) {
     Mgr *queue;
@@ -53,7 +53,7 @@ void func_8000AD90(void *, s32);
     } else {
         task->flags = task->flags & 0xFE;
         if (D_800233B4 != 0 && *task->sync == 1) {
-            func_8000AD90(D_80137674, 0);
+            stopTimerRecord(D_80137674, 0);
         }
         func_800063D0(task);
     }

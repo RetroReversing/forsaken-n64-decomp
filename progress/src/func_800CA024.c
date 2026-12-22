@@ -78,7 +78,7 @@ extern s8 gSceneFillG;
 extern s8 gSceneFillB;
 extern f32 gSceneTimerSeconds;
 extern f32 D_800E5644;
-extern s32 D_800E5A40;
+extern s32 gSaveFileCount;
 extern s32 gStorageFreeSpace;
 extern Cell gFullscreenBuffer[2][0x960];
 extern Menu *gCurrentDataSet;
@@ -223,7 +223,7 @@ void func_800CA024(void) {
             gCurrentMenuPtr = &gPakFallbackDataSet;
             gSavedSceneDataPtr = gStorageDataSet.data;
             data = gSavedSceneDataPtr;
-        } else if (D_800E5A40 == 0x10 || gStorageFreeSpace / 256 == 0) {
+        } else if (gSaveFileCount == 0x10 || gStorageFreeSpace / 256 == 0) {
             if (status != 0) {
                 gCurrentMenuPtr = &gStorageDataSet;
                 data = gCurrentMenuPtr->data;
