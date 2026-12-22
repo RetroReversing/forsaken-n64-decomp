@@ -3,7 +3,7 @@ typedef struct { u8 pad[0x68]; } Pfs;
 typedef struct { u8 present; u8 state; } Pak;
 s32 osMotorInit(void *, Pfs *, s32);
 extern s32 gPfsActiveSlot;
-extern u8 pfsRequestQueue[];
+extern u8 gPfsRequestQueue[];
 extern ContStatus gContStatus[];
 extern Pfs gPfsHandles[];
 extern Pak gPakStatus[];
@@ -15,7 +15,7 @@ void pfsDetectPaks(void) {
 
     for (i = 0; i < 4; i++) {
         if (!(gContStatus[i].err & 8)) {
-            if (osMotorInit(pfsRequestQueue, &gPfsHandles[i], i) == 0) {
+            if (osMotorInit(gPfsRequestQueue, &gPfsHandles[i], i) == 0) {
                 gPakStatus[i].present = 1;
             }
         } else {

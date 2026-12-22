@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1797955672.381155,
- "revision": 3213,
+ "saved_at": 1797955798.59594,
+ "revision": 3218,
  "title": "Forsaken",
  "platform": "n64",
  "game": {
@@ -2456,7 +2456,7 @@
   },
   "8479628:2148329020": {
    "vram": 2148329020,
-   "function": "func_800CE63C",
+   "function": "menuSelectSlotList",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -3108,7 +3108,7 @@
   },
   "52032:2147532608": {
    "vram": 2147532608,
-   "function": "func_8000BF40",
+   "function": "cheatGetPressedButtons",
    "toolchain": "sn-n64-272-0004",
    "flags": [
     "-G0",
@@ -5706,13 +5706,12 @@
   "fontTextWidth": {
    "vram": 2147529944,
    "matched_by": "manual-30565e163f8d49e9",
-   "readable": false
+   "readable": true
   },
   "pfsThreadStart": {
    "vram": 2147530048,
    "matched_by": "autopilot",
-   "readable": true,
-   "build": "src/io/pfsThreadStart.c"
+   "readable": true
   },
   "pfsRequestPakCheck": {
    "vram": 2147530160,
@@ -5733,20 +5732,17 @@
   "pfsHandleRequest": {
    "vram": 2147531752,
    "matched_by": "",
-   "readable": true,
-   "build": "src/io/pfsHandleRequest.c"
+   "readable": true
   },
   "pfsPostRequest": {
    "vram": 2147532168,
    "matched_by": "manual-b90012dbd5934f36",
-   "readable": false,
-   "build": "src/code_80006250/pfsPostRequest.c"
+   "readable": true
   },
   "pfsRequest": {
    "vram": 2147532260,
    "matched_by": "",
-   "readable": true,
-   "build": "src/io/pfsRequest.c"
+   "readable": true
   },
   "initVoiceTables": {
    "vram": 2147532528,
@@ -5754,11 +5750,10 @@
    "readable": true,
    "build": "src/audio/initVoiceTables.c"
   },
-  "func_8000BF40": {
+  "cheatGetPressedButtons": {
    "vram": 2147532608,
    "matched_by": "manual-5dc0f26c37ff4994",
-   "readable": false,
-   "build": "src/code_80006250/func_8000BF40.c"
+   "readable": true
   },
   "cheatCodeUpdate": {
    "vram": 2147532700,
@@ -8316,11 +8311,10 @@
    "matched_by": "manual-9433b01975754bf2",
    "readable": true
   },
-  "func_800CE63C": {
+  "menuSelectSlotList": {
    "vram": 2148329020,
    "matched_by": "manual-273d980f77a14ca3",
-   "readable": false,
-   "build": "src/program_800B82B0_80CEE0/func_800CE63C.c"
+   "readable": true
   },
   "updateMenuList": {
    "vram": 2148329132,
@@ -8745,7 +8739,7 @@
   "menuAdvanceTransition": "local_source_382252089903",
   "menuTransitionInit": "local_source_382252089904",
   "menuTransitionUpdate": "local_source_382252089905",
-  "func_800CE63C": "local_source_382252089906",
+  "menuSelectSlotList": "local_source_382252089906",
   "updateMenuList": "local_source_382252089907",
   "optionsRefreshValueLabels": "local_source_382252089908",
   "optionsUpdateVolumeRows": "local_source_382252089909",
@@ -9372,7 +9366,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000BF40",
+   "name": "cheatGetPressedButtons",
    "vram": 2147532608,
    "size": 92,
    "status": "open"
@@ -12162,7 +12156,7 @@
    "status": "open"
   },
   {
-   "name": "func_800CE63C",
+   "name": "menuSelectSlotList",
    "vram": 2148329020,
    "size": 112,
    "status": "open"
@@ -13613,6 +13607,12 @@
    "name": "initVoiceTables",
    "address": 2147532528,
    "size": 80,
+   "kind": "func"
+  },
+  {
+   "name": "cheatGetPressedButtons",
+   "address": 2147532608,
+   "size": 92,
    "kind": "func"
   },
   {
@@ -15758,6 +15758,12 @@
    "kind": "data"
   },
   {
+   "name": "gPfsRequestIndex",
+   "address": 2147649460,
+   "size": 4,
+   "kind": "data"
+  },
+  {
    "name": "gPfsActiveSlot",
    "address": 2147649468,
    "size": 4,
@@ -15772,6 +15778,12 @@
   {
    "name": "gCheatMsgTimer",
    "address": 2147650064,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gCheatPrevButtons",
+   "address": 2147650068,
    "size": 4,
    "kind": "data"
   },
@@ -16112,7 +16124,7 @@
    "kind": "data"
   },
   {
-   "name": "pfsRequestQueue",
+   "name": "gPfsRequestQueue",
    "address": 2148066816,
    "size": 0,
    "kind": "data"
@@ -16138,6 +16150,12 @@
   {
    "name": "gContStatus",
    "address": 2148067080,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "gPfsRequestPool",
+   "address": 2148067096,
    "size": 0,
    "kind": "data"
   },
@@ -17642,6 +17660,12 @@
    "kind": "func"
   },
   {
+   "name": "menuSelectSlotList",
+   "address": 2148329020,
+   "size": 112,
+   "kind": "func"
+  },
+  {
    "name": "updateMenuList",
    "address": 2148329132,
    "size": 1464,
@@ -18320,6 +18344,12 @@
    "kind": "data"
   },
   {
+   "name": "gMenuSlotLists",
+   "address": 2148410340,
+   "size": 1160,
+   "kind": "data"
+  },
+  {
    "name": "gOptionRowTable",
    "address": 2148411608,
    "size": 208,
@@ -18887,6 +18917,12 @@
    "name": "gPlayerSelectAvailableCount",
    "address": 2149016342,
    "size": 2,
+   "kind": "data"
+  },
+  {
+   "name": "gMenuSlotEntry",
+   "address": 2149016344,
+   "size": 4,
    "kind": "data"
   },
   {
@@ -19894,7 +19930,7 @@
   },
   {
    "address": 2147628724,
-   "type": "char *",
+   "type": "s32 *",
    "source": "match"
   },
   {
@@ -19905,6 +19941,11 @@
   {
    "address": 2147637952,
    "type": "char",
+   "source": "match"
+  },
+  {
+   "address": 2147649460,
+   "type": "volatile s32",
    "source": "match"
   },
   {
@@ -19920,6 +19961,11 @@
   {
    "address": 2147650064,
    "type": "s32",
+   "source": "match"
+  },
+  {
+   "address": 2147650068,
+   "type": "volatile s32",
    "source": "match"
   },
   {
@@ -20184,7 +20230,7 @@
   },
   {
    "address": 2148066816,
-   "type": "u8[]",
+   "type": "char[]",
    "source": "match"
   },
   {
@@ -20208,6 +20254,11 @@
    "source": "match"
   },
   {
+   "address": 2148067096,
+   "type": "PfsRequest[]",
+   "source": "match"
+  },
+  {
    "address": 2148068256,
    "type": "Pfs[]",
    "source": "match"
@@ -20219,7 +20270,7 @@
   },
   {
    "address": 2148068680,
-   "type": "ContPad[]",
+   "type": "char[]",
    "source": "match"
   },
   {
@@ -21924,12 +21975,12 @@
   },
   {
    "address": 2149016344,
-   "type": "MenuList *",
+   "type": "SlotEntry *",
    "source": "match"
   },
   {
    "address": 2149016348,
-   "type": "u16",
+   "type": "s16",
    "source": "match"
   },
   {

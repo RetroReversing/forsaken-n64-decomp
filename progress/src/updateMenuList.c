@@ -35,7 +35,7 @@ extern s16 gFadeAlpha;
 extern char *gNextMenu;
 extern s32 D_800E5624;
 extern s32 D_800E5628;
-extern MenuList *D_80176318;
+extern MenuList *gMenuSlotEntry;
 extern u16 gListSelectedIndex;
 
 /**
@@ -49,7 +49,7 @@ void updateMenuList(void) {
     s16 arrowAlpha;
     s32 arrowPulse;
 
-    item = &D_80176318->items[gListSelectedIndex];
+    item = &gMenuSlotEntry->items[gListSelectedIndex];
     savedFadeAlpha = gFadeAlpha;
     if (!(gSceneFlags & 8) && D_800E286C == 0) {
         if (gSaveSlotTable.pressed[gActiveSlotIndex] & 0x8000) {
@@ -61,7 +61,7 @@ void updateMenuList(void) {
             D_800E5396 = gListSelectedIndex;
             D_800E5394 = gListSelectedIndex - 1;
             D_800E286C = 1;
-        } else if (((gSaveSlotTable.pressed[gActiveSlotIndex] & 4) || (gSaveSlotTable.pressed[gActiveSlotIndex] & 0x400)) && gListSelectedIndex < D_80176318->count - 1) {
+        } else if (((gSaveSlotTable.pressed[gActiveSlotIndex] & 4) || (gSaveSlotTable.pressed[gActiveSlotIndex] & 0x400)) && gListSelectedIndex < gMenuSlotEntry->count - 1) {
             D_800E5396 = gListSelectedIndex;
             D_800E5394 = gListSelectedIndex + 1;
             D_800E286C = 1;
@@ -71,8 +71,8 @@ void updateMenuList(void) {
             if (D_800E286E + 30 >= 0xFF) {
                 D_800E286C = -1;
                 gListSelectedIndex = D_800E5394;
-                if (item->kind == D_80176318->items[D_800E5394].kind) {
-                    { MenuItem *dst = &D_80176318->items[gListSelectedIndex]; dst->rot = item->rot; }
+                if (item->kind == gMenuSlotEntry->items[D_800E5394].kind) {
+                    { MenuItem *dst = &gMenuSlotEntry->items[gListSelectedIndex]; dst->rot = item->rot; }
                 }
             } else {
                 D_800E286E += 30;
@@ -86,7 +86,7 @@ void updateMenuList(void) {
             }
         }
         gFadeAlpha = D_800E286E;
-        if (D_80176318->items[D_800E5396].kind != D_80176318->items[D_800E5394].kind) {
+        if (gMenuSlotEntry->items[D_800E5396].kind != gMenuSlotEntry->items[D_800E5394].kind) {
             shade = D_800E286E * 0.023529414f;
         } else {
             shade = 0;
@@ -109,7 +109,7 @@ void updateMenuList(void) {
     gFadeAlpha = savedFadeAlpha;
     arrowPulse = (u8)(u32)(cosf(D_800E2870) * 64.0f) + 180;
     arrowAlpha = gFadeAlpha < arrowPulse ? arrowPulse - gFadeAlpha : 0;
-    if (gListSelectedIndex < D_80176318->count - 1) {
+    if (gListSelectedIndex < gMenuSlotEntry->count - 1) {
         queueSpriteDraw(0x3C, 0xBC, 0x20, 0x10, D_800E5624, 0, 3, 0xFF, 0xFF, 0xFF, gFadeAlpha >= arrowAlpha ? (arrowAlpha = 0) : (arrowAlpha -= gFadeAlpha), 0);
     }
     if (gListSelectedIndex != 0) {

@@ -26,7 +26,7 @@ extern u8 D_800287B1;
 extern volatile s32 D_800287B8;
 extern volatile s32 gPfsActiveSlot;
 extern volatile s32 D_800287C0;
-extern u8 pfsRequestQueue[];
+extern u8 gPfsRequestQueue[];
 extern u8 D_8008E620[];
 extern u8 pfsReplyQueue[];
 extern u8 D_8008E690[];
@@ -58,10 +58,10 @@ void pfsThreadLoop(void) {
     event.type = 2;
     memFill(gPadState, 0, 0x18);
     memFill(gContStatus, 0, 0x10);
-    osCreateMesgQueue(pfsRequestQueue, D_8008E620, 0x14);
+    osCreateMesgQueue(gPfsRequestQueue, D_8008E620, 0x14);
     osCreateMesgQueue(pfsReplyQueue, D_8008E690, 0x14);
-    osSetEventMesg(5, pfsRequestQueue, &event);
-    osContInit(pfsRequestQueue, &D_800287B0, gContQueryData);
+    osSetEventMesg(5, gPfsRequestQueue, &event);
+    osContInit(gPfsRequestQueue, &D_800287B0, gContQueryData);
     state = 0x8000;
     gPakStatus[3].state = 0x17;
     gPakStatus[2].state = 0x17;
@@ -70,7 +70,7 @@ void pfsThreadLoop(void) {
     D_800287B1 = D_800287B0;
     while (1) {
         D_800287C0 = 1;
-        osRecvMesg(pfsRequestQueue, &msg, 1);
+        osRecvMesg(gPfsRequestQueue, &msg, 1);
         D_800287C0 = 0;
         switch (msg->type) {
         case 8:
@@ -126,13 +126,13 @@ void pfsThreadLoop(void) {
             if (!busy) {
                 switch (state) {
                 case 0x8000:
-                    if (osContStartQuery(pfsRequestQueue) == 0) {
+                    if (osContStartQuery(gPfsRequestQueue) == 0) {
                         state = 0x8001;
                         busy = 1;
                     }
                     break;
                 case 0x8001:
-                    if (osContStartReadData(pfsRequestQueue) == 0) {
+                    if (osContStartReadData(gPfsRequestQueue) == 0) {
                         state = 0x8000;
                         busy = 1;
                     }

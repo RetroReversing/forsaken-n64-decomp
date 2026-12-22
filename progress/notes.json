@@ -1556,7 +1556,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4cbbfaa1e3e75e41f9c2624e3bc3959994aa29fc9672b0bb92fc89eb43e1f718"
  },
  {
-  "function": "func_8000BF40",
+  "function": "cheatGetPressedButtons",
   "text": "Best saved 755 (from an earlier attempt; my rewrites score 950). Target: `sltiu v0,a0,4; bnez v0,skip` (body runs when arg0>=4), then `lui/addiu D_80001154`, `sw` to D_800236B4, `addiu v0,zero,-1`, and `sw v0,0(a1)` with `a1=0` set in the delay slot (null store). After the label: table index arg0*6 via sll/addu chain, `lhu a1`, copy to a0, load old D_80028A14, store new, `nor`/`and`. Our versions emit `bnel` and hoist the table lui above the branch; the `if (arg0 < 4) goto skip` form also gave 950. Next step: start from saved_best (755) and compare its branch shape; try a `u16 *tbl` local for the table, and try_local_repairs branch_orientation/guard_forward_jump on that base.",
   "by": "claude-haiku-62",
   "created_at": 1797179340.868336,
@@ -2056,7 +2056,7 @@
   "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:42bbcec971a60cb49ab4818112a264d6da9d5ca758b3f29d9ab59d448c152d80"
  },
  {
-  "function": "func_800CE63C",
+  "function": "menuSelectSlotList",
   "text": "Best 515 (-O2, expression (D_80022098*0x28)+((D_800220B4*8)+D_800E23E4) as void**, D_8017631C=0 first). Target emits the sh to D_8017631C before the lui of D_800220B4, and loads D_80022098 before D_800220B4. Tried -O1 (710) and a separate off local (845, worse). Next step: write D_8017631C=0 after the temp_v1 assignment so the sh gets scheduled, or give the lh a s16 local read first.",
   "by": "claude-haiku-63",
   "created_at": 1797182513.469433,
@@ -3100,7 +3100,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:c1aeb77301cb04944d594a946c62a3898be0bcb853655e6655b3d7b0dd4bfdb3"
  },
  {
-  "function": "func_8000BF40",
+  "function": "cheatGetPressedButtons",
   "text": "Not matched. Three compiles at score 950 (saved best 520 remains). Target branches with bnez on (arg0<4) so the body runs for arg0>=4; compiler emits bnel with the null store, not the target's move $a1,$zero + bnez. Null-pointer variants (s32 *p=0 before/inside if, *(s32*)0) did not produce the target's a1 reuse. Table index arg0*6 is target sll/addu chain on D_8008ED48 with lhu; mine used D_8008ED48[arg0*3] which scores the same. Next step: try branch_orientation / guard_forward_jump repairs with try_local_repairs on the saved best, and consider a1 being reused as a temporary holding 0 that is then overwritten by lhu.",
   "by": "claude-haiku-63",
   "created_at": 1797190754.611108,
@@ -3413,7 +3413,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:95672a9334561d5f9d01280041162d9646cd2b0ca65cb00075104753bf5aeac4"
  },
  {
-  "function": "func_800CE63C",
+  "function": "menuSelectSlotList",
   "text": "Saved best 515 (m2c-shaped draft). My variant casting D_800E23E4 to s32 with char* deref scored 840 (worse; avoid the cast form, it turns the index into byte arithmetic). Target stores D_8017631C=0 first (lui $v0 + sh $zero), then loads D_80022098 (lh) and D_800220B4 (lw) with separate luis, and the sll/addu/sll chain scales by 8 and 0x28. Next step: keep the m2c skeleton, keep the void** pointer arithmetic scaled by 8 and the struct field loads, and put the D_8017631C store first. Releasing now: a single compile shows a worse structural change that needs a fresh hypothesis.",
   "by": "claude-haiku-62",
   "created_at": 1797191714.787801,
@@ -4969,7 +4969,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:a97df2f8073b569f1ef3cfb3f30f9f72518954f067c998d60d35c167e12d5b61"
  },
  {
-  "function": "func_800CE63C",
+  "function": "menuSelectSlotList",
   "text": "Not matched. Saved best 515 (`temp_v1 = (void **)((D_80022098 * 0x28) + ((D_800220B4 * 8) + D_800E23E4))`, D_8017631C = 0 first). Target order: lui/sh D_8017631C first, then lh D_80022098, sll 2 / addu (x*5), sll 3 (x*40), then lui/lw D_800220B4, sll 3, add base, addu, lw. The 515 draft schedules lui D_800220B4 before the lh. Tried and worse: `s32 off` local (665); `(s32)D_800E23E4` cast (840); moving the D_8017631C store after the temp_v1 computation (515, same diff). Next step: try expressing D_80022098*0x28 as ((D_80022098*5)<<3) with a temporary so the lh is emitted first, or a separate statement that loads D_80022098 before D_800220B4.",
   "by": "claude-haiku-63",
   "created_at": 1797196899.431303,
@@ -7463,7 +7463,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:45b860edc73f4d2b7eab1c5d4e58c832777141da9eb4af7b0ddb989d5d309af9"
  },
  {
-  "function": "func_800CE63C",
+  "function": "menuSelectSlotList",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (run 2): still not matched. O2 variants (sn-n64-272-0004 -G0 -mips3 -O2): array form `temp_v1 = (void**)((D_80022098*40) + &D_800E23E4[D_800220B4*8])` with temp_v0 = *temp_v1 before storing D_80176318 scores 515 (= saved best). `(x*40) + ((y*8)+(s32)D_800E23E4)` scores 840; `off`/`base` locals 880; `(D_800220B4*8)+D_800E23E4` as left operand 665. O1 variants ~1830 (worse). Remaining diff: compiler hoists lui/lw D_800220B4 ahead of the lh chain and places sh D_8017631C=0 after the address math; target does sh first, then lh, sll x*5 <<3, then lw y. Next step: try to force sh-first ordering, or accept the array form as closest.",
   "by": "claude-haiku-62",
   "created_at": 1797215930.498477,
@@ -7471,7 +7471,7 @@
   "score_after": 445
  },
  {
-  "function": "func_800CE63C",
+  "function": "menuSelectSlotList",
   "text": "claude-haiku-63 (run 2): not matched. -O1 draft (sn-n64-272-0004): 825. Target schedules prologue (addiu sp / sw ra) after lui D_8017631C and computes x*40 + ((y*8)+&D_800E23E4) with lw D_800220B4 before lui D_800E23E4. -O2 draft with `(void**)((D_80022098*0x28)+((D_800220B4*8)+(s32)D_800E23E4))` and field-load call args: 840. Store-first reorder: no change (840). Saved best 445 remains the best; the current candidate is worse. Next step: restore saved_best (445) and try M2C_FIELD-style temp_v0 field reads.\n-O2 draft with explicit casts and store-first reorder\n840 (worse than saved 445); -O1 825",
   "by": "claude-haiku-63",
   "created_at": 1797216004.206471,
@@ -7560,7 +7560,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4cfef136269d765040db3982f6092dea4ca13a0e3869e430b2c6839d8c18d7ab"
  },
  {
-  "function": "func_800CE63C",
+  "function": "menuSelectSlotList",
   "text": "claude-haiku-62 (run 3): not matched; 3 compiles without improvement. Results (sn-n64-272-0004 -O2 unless noted): `(D_80022098*0x28)+(D_800220B4*8)+(s32)D_800E23E4` 665; `(D_80022098*0x28)+(s32)&D_800E23E4[D_800220B4*8]` 840; `temp_a0=y*8+(s32)E23E4` separate temp 1060; -O1 draft 825. Target loads D_800220B4 after computing 40*x into v1 and builds y*8+&D_800E23E4 in a0, then adds to v1; the D_8017631C store comes first. Saved best 445 remains the best. Next step: restore saved_best and try a compile_patch that changes only the y-term order, or accept as hard.",
   "by": "claude-haiku-62",
   "created_at": 1797216911.306613,
@@ -8200,7 +8200,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d31e4682fbb7369635179b4d1a4a9345ee8810583ccbbf8147e91c2fd90f9dcd"
  },
  {
-  "function": "func_8000BF40",
+  "function": "cheatGetPressedButtons",
   "text": "Best C in this session scores 105 (95%): `temp_a1 = 0; if (arg0 >= 4U) { D_800236B4 = D_80001154; *(s32*)NULL = -1; } temp_a1 = *(u16*)((arg0*6)+D_8008ED48); temp_v0 = D_80028A14; keep = temp_a1; D_80028A14 = keep; return temp_a1 & ~temp_v0;`. Only remaining diff: target does `move $a0,$a1` after lhu (copy of the loaded u16) and stores $a0, while mine stores $a1 directly. Tried: keep/temp copies, u16 temp, u32 temp_v0, and removing the NULL-store temp (950). try_local_repairs families (copy_register_reuse, signedness, declaration_order, split_integer_lifetime) gave no gain. Next step: force a separate copy of the u16 value that the store reads (e.g., store through a second u16 temp or a s16 cast) and keep `temp_a1 = 0` at the top, since removing it changes the branch shape. The saved-best draft (score 15) used the pg_ wrapper; keep it as a fallback.",
   "by": "claude-haiku-63",
   "created_at": 1797267854.967378,
@@ -8344,7 +8344,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:1843d403904f7f947eb0ac1ad093a9c631f185b1ddb7142e8de4785be8c0571a"
  },
  {
-  "function": "func_800CE63C",
+  "function": "menuSelectSlotList",
   "text": "Not matched. Saved best stays 360 (restore with get_candidate(base=\"saved_best\")). This session's rewrite scored 1640: splitting the `(x*5)<<3` offset into a temp and the loads into separate statements moved the D_800220B4 load and the D_8017631C store out of order. Target order: `sh $zero, D_8017631C` first, then `lh` of D_80022098, `sll/addu` for x*40, `lw` of D_800220B4 and `sll 3`, `lui/addiu` of D_800E23E4 with addu into a0, `addu v1` and `lw v0,0(v1)`, then `sw v1, D_80176318`, and the call with `lhu a2,4(v0)` and `lw a0,0(v0)`. Next step: keep the saved 360 source and change only the order of the D_8017631C store relative to the D_80022098 load, plus the `lw` of the D_80176318 target pointer.",
   "by": "claude-haiku-62",
   "created_at": 1797268672.069965,
@@ -8423,7 +8423,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:cd2f2418642e38ebb58c2e6178175ea15cb3d6a3602e5fbc73dac7e074fe34d9"
  },
  {
-  "function": "func_8000BF40",
+  "function": "cheatGetPressedButtons",
   "text": "Still stuck at saved best 15 (revision f7efe94ae6f5f73c6912). Tried this round: separate `st` copy stored to D_80028A14 (105; the target's `move $a0,$a1` is missing). Earlier: u16 temp with (s32) casts (950), s32 cast on return (1020), renamed temp copies (235). The compiler folds every copy into a1. Next step: try a store through a value computed differently (e.g. `D_80028A14 = (s32)*(u16*)(...)` as a second read of the same table entry) or accept 15.",
   "by": "claude-haiku-63",
   "created_at": 1797269018.157242,
@@ -8716,7 +8716,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:787171943c7feb5457188774f48f162f53004b60a33fb2d07ec0474c0f45c39f"
  },
  {
-  "function": "func_800CE63C",
+  "function": "menuSelectSlotList",
   "text": "Not matched; saved best 360 stays (revision 776ec52563b868a35144, m2c-style with do{}while(0) call). Clean rewrite (x=D_80022098; p=((x+(x<<2))<<3)+((D_800220B4<<3)+(s32)D_800E23E4); D_8017631C=0 first; call with *(u16*)(v+4)) scored 1110: the compiler moved the D_8017631C sh after the address math and reloaded D_800220B4 into a0 separately, so target's lui/sh at the top and single lui for D_800220B4 are missed. Next step: keep the sh of D_8017631C as the first statement with the address math in a separate temp, and check whether D_800220B4 is read once (target loads it at one site only, after sll of x*40).",
   "by": "claude-haiku-62",
   "created_at": 1797269596.630883,
@@ -8878,7 +8878,7 @@
   "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:b622fc97c28e09e80f6b7115bdd59cb6e5717dc1239c118a35ae94d6b5b1c080"
  },
  {
-  "function": "func_8000BF40",
+  "function": "cheatGetPressedButtons",
   "text": "claude-haiku-63: no match. Saved best (rev f7efe94ae6f5f73c6912) scores 15. This session: a plain version (`temp_a1 = *(u16*)(...); temp_v0 = D_80028A14; D_80028A14 = temp_a1; return temp_a1 & ~temp_v0;`) scored 105 (95%). The only difference is the target's `move $a0, $a1` after `lhu $a1`, with `sw $a0` storing the copy and the return using $a1. Earlier copy and temp variants gave 105 or worse. Next step: write the stored value as a separate u32 copy made after the return-value load, and check whether the return needs the u16 value converted to s32 via a second variable.",
   "by": "claude-haiku-63",
   "created_at": 1797269946.996033,
@@ -9130,7 +9130,7 @@
   "score_after": 70
  },
  {
-  "function": "func_800CE63C",
+  "function": "menuSelectSlotList",
   "text": "Not matched. Saved best 360 (rev 776ec52563b868a35144) remains best. Tried this session: (1) clean rewrite with off=(x+x*4)<<3 and p=off+(D_800220B4<<3)+(s32)D_800E23E4 scored 800 (target's lw of D_800220B4 and sll 3 are missing/reordered); (2) saved-style expression scored 1110 (sh D_8017631C moved after address math); (3) split into temporaries a/b scored 635 (sh D_8017631C and lui still reordered after lh). Target order: sh D_8017631C first, then lh D_80022098, x*5<<3 via sll/addu, lw D_800220B4, sll 3, lui/addiu D_800E23E4, addu, addu.\nClean rewrites with temporaries; expression-order variants of the D_800220B4<<3 term\nscores 800/1110/635, all worse than saved 360",
   "by": "claude-haiku-63",
   "created_at": 1797270551.801698,
@@ -10436,7 +10436,7 @@
   "score_after": 2950
  },
  {
-  "function": "func_8000BF40",
+  "function": "cheatGetPressedButtons",
   "text": "Saved best stays 15 (rev f7efe94ae6f5f73c6912). Asm: `sltiu v0,a0,4; bnez v0,skip; move a1,zero` (the zero is in the delay slot, before the test), then the if-body stores D_800236B4 and `sw v0,0(a1)` (= *NULL = -1), then the table lookup `lhu a1` runs on both paths and the return is a1 & ~old. Rewriting the guard with z=0 before the if, or z=0 inside it, gives bnel and 950 (worse). Next step: find a body shape the compiler will emit as bnez with the store in the fall-through, e.g. a separate noinline-style pointer or the old m2c guard with the table lookup moved after the if.",
   "by": "claude-haiku-63",
   "created_at": 1797273375.216934,
@@ -11045,7 +11045,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:26de8cfbb6bccf90f11c79f704cb3b93690429ed229ea38726eda9515b628ad3"
  },
  {
-  "function": "func_8000BF40",
+  "function": "cheatGetPressedButtons",
   "text": "Saved best 15 stays. This session: clean `p = 0; if (arg0>=4) { D=&buf; *p=-1; }` version under the function's sn-0004 -O1 profile scored 950 (bnel guard, lui for D_8008ED48 hoisted before the if). Under sn-n64-272-0006 -O2 the same source scored 700 (move $a1,$zero in the bnez delay slot is right, but the rest is off). Next step: keep the saved 15 form and try a `s32 *p` that is set to 0 before the guard with the guard written as `if (arg0 < 4U) {} else {...}` so the bnez targets the join; judge under -O1 only.\nclean p=0 guard under -O1 (950) and -O2 sn-0006 (700)\nboth worse than saved best 15",
   "by": "claude-haiku-62",
   "created_at": 1797286776.769272,
@@ -11176,7 +11176,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:ed9bd3159f35e620c0d046ddf06d43b9e07bd08ceb82e52ef11d405ee627ec38"
  },
  {
-  "function": "func_800CE63C",
+  "function": "menuSelectSlotList",
   "text": "Not matched; saved best 360 (rev 776ec52563b868a35144) stays. This claim: a split-temporary version (x*5<<3 first, then D_800220B4<<3 + D_800E23E4) scored 835 \u2014 the target's sh of D_8017631C is first, then lh D_80022098 into v0 and the lui/lw of D_800220B4 are interleaved, which this form does not reproduce. Next step: keep the saved best's shape and reorder only the lh/lui pair, or leave it alone; the target's frame (addiu sp,-0x18 + sw ra) means a non-tail call.",
   "by": "claude-haiku-62",
   "created_at": 1797287247.306493,
@@ -11281,7 +11281,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:2e2f869dfcf4fddd79c442fe8a7297c07ad87c39897aaeb7d1538ad5ca90db11"
  },
  {
-  "function": "func_8000BF40",
+  "function": "cheatGetPressedButtons",
   "text": "Stalled; saved best stays 15 (rev f7efe94ae6f5f73c6912). Session trials (none beat 15): declare-at-top `s32 *p; p=0;` + `t=v; old=D_80028A14; D_80028A14=t; return v&~old;` = 325; dropping the p=0 before the guard = 320; `u16 *tbl` local with `tbl[arg0*3]` = 325; the `*(s32*)0` / `arg0 > 3` / `(char*)` cast variants = 325 or worse. Two findings: (a) the target keeps the null pointer p in $a1 (`sw $v0,0($a1)`); when p is provably 0 the compiler writes `sw $v0,($zero)` instead. So the store must go through a pointer the compiler cannot fold to 0, and that is the next thing to test. (b) the target fills the bnez delay slot with `move $a1,$zero`, while mine fills it with `lui v1,%hi(D_8008ED48)`. Next step: make p an opaque-looking s32* (e.g. a local that is assigned from a volatile-free expression the compiler cannot constant-fold) so the store uses a1, then re-check the delay slot.",
   "by": "claude-haiku-62",
   "created_at": 1797287792.176517,
@@ -11508,7 +11508,7 @@
   "score_after": 1560
  },
  {
-  "function": "func_8000BF40",
+  "function": "cheatGetPressedButtons",
   "text": "Haiku-64: Stalled; saved best 15 kept (the candidate with score 950 is worse and is not the best). One new trial: a `s32 *p; p = 0;` guard with `old = D_80028A14; D_80028A14 = v; return v & ~old;` scored 950 (bnel guard, lui D_8008ED48 hoisted before the branch). Target has `bnez $v0` with `move $a1,$zero` in the delay slot and computes D_8008ED48 address after the guard; ours does the opposite. Trials in earlier notes cover the same space. Next step: try a guard that uses a volatile-free `if (arg0 < 4U)` form with the D_8008ED48 index computed inside the else path, since the target's delay-slot move suggests p is set to 0 only in the taken branch.",
   "by": "claude-haiku-62",
   "created_at": 1797288954.474128,
@@ -11621,7 +11621,7 @@
   "score_after": 180
  },
  {
-  "function": "func_800CE63C",
+  "function": "menuSelectSlotList",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim (no compile). Saved best 360 (rev 776ec52563b868a35144) stays. Prior handoffs: the sh of D_8017631C must come first, then lh D_80022098 and the lui/lw of D_800220B4 interleaved; the split-temporary and clean-expression forms all scored 635-1110. Next step: start from the saved best and reorder only the lh/lui pair.",
   "by": "claude-haiku-62",
   "created_at": 1797289319.390109,
@@ -12430,7 +12430,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:ed9bd3159f35e620c0d046ddf06d43b9e07bd08ceb82e52ef11d405ee627ec38"
  },
  {
-  "function": "func_800CE63C",
+  "function": "menuSelectSlotList",
   "text": "Not matched. Saved best 360 is the m2c draft (candidate revision 776ec52563b868a35144) with M2C macros, and it compiles with its own statement order. My hand rewrites with plain casts scored 835 to 1110: the target's first two instructions are the D_8017631C store (lui/sh), and my versions schedule that store late or drop the lui. Target order: store to D_8017631C, then lui/lh D_80022098, then the frame setup (addiu sp) and the D_800220B4 load. The index math is (temp*8) + D_800220B4*8 + D_800E23E4 with temp = s*5, which matches. Next step: take the saved best and permute only the statement order of D_8017631C = 0 relative to the temp computation, keeping the do-while(0) call wrapper. Do not rewrite the pointer cast form; it changed the schedule.",
   "by": "claude-haiku-62",
   "created_at": 1797294853.04491,
@@ -14371,7 +14371,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4cbbfaa1e3e75e41f9c2624e3bc3959994aa29fc9672b0bb92fc89eb43e1f718"
  },
  {
-  "function": "func_8000BF40",
+  "function": "cheatGetPressedButtons",
   "text": "Best now score 105 (was 15 recorded; 15 was not reproducible in source form). Shape: `if (arg0 >= 4U) { pfsErrorMsg = (s32 *)D_80001154; *(s32 *)NULL = -1; }`, then `temp_a1 = *(u16 *)((arg0_late*6) + D_8008ED48); temp_v0 = D_80028A14; D_80028A14 = (s32)temp_a1; return temp_a1 & ~temp_v0;` with externs declared in the source. Remaining diff: target copies a1 into a0 (`move $a0,$a1`) before the store to D_80028A14; splitting into temp_a0 gets folded away. Tried: u16 temp (950/worse), volatile/pointer NULL store (950: compiler emits bnel and drops the null-store delay-slot move), temp_a0 copy (105). Next step: find a form that keeps a0 live as the stored value, e.g. store through a separate s32 cast of the u16 or put the D_80028A14 store before the pfsErrorMsg branch-related code is not allowed; try_local_repairs on the 105 candidate for the copy family.",
   "by": "claude-haiku-63",
   "created_at": 1797778322.632294,
@@ -14503,7 +14503,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4d89a864e286cc25a243847bedafbd902408c49364e1b174c7714cf3946cc683"
  },
  {
-  "function": "func_800CE63C",
+  "function": "menuSelectSlotList",
   "text": "Not matched. Saved best 360 (rev 776ec525) still best. Target order (asm): lui/sh $zero to D_8017631C first; then lui/lh v0 = D_80022098; sll v1,v0,2; addu v1,v1,v0; sll v1,v1,3 (the *5<<3 chain completes before D_800220B4 is loaded); lui/lw a0 = D_800220B4; sll a0,a0,3; lui/addiu v0 = D_800E23E4; addu a0,a0,v0; addu v1,v1,a0; lw v0,(v1); sw v1 to D_80176318; lui/addiu a1 = D_800E22FC; lw a0,(v0); lhu a2,4(v0); jal func_800C5A24. Tried this session: (a) the draft written with plain casts: 430; the compiler hoists lui/lw of D_800220B4 above the *5<<3 chain. (b) explicit `idx` statements with the D_800220B4*8 term: 1110, and the sh $zero store moved after the lui. Next step: keep the saved 360 draft's statement order and only try moving `D_8017631C = 0` into the same statement as the lh (for example a single expression `D_8017631C = 0, temp = ...`) so the sh stays first and the lh follows it immediately.",
   "by": "claude-haiku-63",
   "created_at": 1797778850.085678,
@@ -14599,7 +14599,7 @@
   "score_after": 250
  },
  {
-  "function": "func_8000BF40",
+  "function": "cheatGetPressedButtons",
   "text": "claude-haiku-62: saved best 15 is a near-match; only 3 register rows remain (target: move a0,a1 before lw v0 and stores a0; ours stores a1 and uses v0/v1). Tried this session, all worse or equal: pointer-local `p=0` form (950, bnel branch shape wrong); `temp_a0 = temp_a1` copy (105); `u16 temp_a1` (660, branch shape changed); pg_ with cast copy (15, same diff); try_local_repairs on 15-rev: families ptr_add_int_cast_commute 15, mirror_local_drop 15, inline_scalar_shape 15, explicit_loop_backedge 105, paired_integer_lifetimes 35, split_integer_phase 235. Next step: keep the bnez/branch shape from the 15 rev and force the value copy before the old-value load, e.g. read old into a temp declared after the store value, or use score_permutations over statement order.",
   "by": "claude-haiku-62",
   "created_at": 1797781158.111541,
@@ -16728,7 +16728,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:dfac42b91551528e041f688374c67b17466feaa4caa59db128a10bf464e37350"
  },
  {
-  "function": "func_8000BF40",
+  "function": "cheatGetPressedButtons",
   "text": "claude-haiku-62: the saved best (score 15, the m2c draft with `temp_a1 = 0`, `*(s32 *)NULL = -1` and the `pg_` do-while) is the starting point. Target shape: sltiu v0,a0,4; bnez v0,0x24 with `move $a1,$zero` in its delay slot; error block lui/addiu for pfsErrorMsg = D_80001154, sw to pfsErrorMsg, li -1, sw v0,0($a1); join: lui/addiu D_8008ED48, sll/addu index*6, lhu a1, lui v1 D_80028A14, lw old, move a0,a1, sw a0 to D_80028A14, nor, jr, and. Tried this session: a plain rewrite without the error block (1445, dropped the branch); clean version with `nul` pointer variable (325, branch lands at 0x28 and table lui is hoisted before the join); `u32 *nul` variant (compile error on the `*0` variant, the `u32` variant also 325). Remaining diff vs the 15 draft: the branch offset (0x24 vs 0x28) and the table-address lui placement. Next step: keep the draft's error block exactly, and give the join block the table-address lui after the branch target rather than before it; try the zero store as `*(s32 *)NULL` with `temp_a1 = 0` in the delay slot (move a1,zero should be scheduled into the delay slot).",
   "by": "claude-haiku-62",
   "created_at": 1797807378.524328,
@@ -16884,7 +16884,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:26de8cfbb6bccf90f11c79f704cb3b93690429ed229ea38726eda9515b628ad3"
  },
  {
-  "function": "func_800CE63C",
+  "function": "menuSelectSlotList",
   "text": "Not matched. Compiled a clean form (p = (char*)D_800E23E4 + gLanguageIndex*8 + gPhaseIndex*40; rec=*p; D_80176318=p; recordStoreSlotWords(rec->0, D_800E22FC, rec->4)) at 515, worse than saved 360. Target schedules gListSelectedIndex=0 store first, then the lh gPhaseIndex, then lw gLanguageIndex; the compiler here puts the lw gLanguageIndex first. Next step: keep the saved 360 structure, and only reorder the gListSelectedIndex store to the top (before the gPhaseIndex load), which the handoffs did not test.",
   "by": "claude-haiku-62",
   "created_at": 1797808049.093169,

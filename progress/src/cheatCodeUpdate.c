@@ -5,7 +5,7 @@ typedef struct {
     u16 pos;
 } Cheat;
 u32 guRandom(void);
-s32 func_8000BF40(s32);
+s32 cheatGetPressedButtons(s32);
 s32 fontStringWidth(void *, void *);
 void drawFontTextFaded(void *, void *, s32, s32, s32, s32, s32, s32);
 void sfxStart(u32, void *, f32);
@@ -24,7 +24,7 @@ void cheatCodeUpdate(void) {
     s32 width;
     Cheat *r;
 
-    pressed = func_8000BF40(0);
+    pressed = cheatGetPressedButtons(0);
     if (gCheatMsgCheat != NULL) {
         if (--gCheatMsgTimer <= 0) {
             gCheatMsgTimer = 0;
