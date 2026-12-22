@@ -6,50 +6,54 @@ void *matrixPoolAlloc(void);
 void guMtxCatF(float mf[4][4], float n[4][4], float res[4][4]);
 void guMtxF2L(float mf[4][4], void *m);
 void guRotateRPYF(float mf[4][4], float roll, float pitch, float heading);
-extern Gfx_ *D_8004011C;
-extern s32 D_800DBCC0;
-extern f32 D_800DCDD8;
-extern f32 D_800DCDDC;
-extern f32 D_800DCDE0;
-extern f32 D_800DCDE4;
-extern f32 D_800DCDE8;
-extern f32 D_800DCDEC;
-extern f32 D_800DCDF0;
+extern Gfx_ *gDisplayListPtr;
+extern s32 gSpinModelDl;
+extern f32 gSpinAngle;
+extern f32 gSpinSpeed;
+extern f32 gSpinScale;
+extern f32 gSpinScaleRate;
+extern f32 gSpinPosX;
+extern f32 gSpinPosY;
+extern f32 gSpinPosZ;
 
-void func_800C9CE0(u16 *arg0) {
-    float rot[4][4];
-    float scale[4][4];
+/* Draws the spinning model on the menu. While the state flag 8 is clear the
+ * scale fades out, and the frame ends early once it reaches zero. With the flag
+ * set it fades in to full size. The angle advances by gSpinSpeed each frame and
+ * wraps at 360 degrees. Appends the matrix and display list commands. */
+void func_800C9CE0(u16 *state) {
+    float rotMtx[4][4];
+    float scaleMtx[4][4];
     void *mtx;
 
-    if (!(arg0[6] & 8)) {
-        D_800DCDE0 -= D_800DCDE4;
-        if (D_800DCDE0 <= 0.0f) {
-            D_800DCDE0 = 0.0f;
+    if (!(state[6] & 8)) {
+        gSpinScale -= gSpinScaleRate;
+        if (gSpinScale <= 0.0f) {
+            gSpinScale = 0.0f;
             return;
         }
     } else {
-        D_800DCDE0 += D_800DCDE4;
-        if (D_800DCDE0 > 1.0f) {
-            D_800DCDE0 = 1.0f;
+        gSpinScale += gSpinScaleRate;
+        if (gSpinScale > 1.0f) {
+            gSpinScale = 1.0f;
         }
     }
     mtx = matrixPoolAlloc();
-    D_800DCDD8 += D_800DCDDC;
-    if (D_800DCDD8 > 360.0f) {
-        D_800DCDD8 -= 360.0f;
+    gSpinAngle += gSpinSpeed;
+    if (gSpinAngle > 360.0f) {
+        gSpinAngle -= 360.0f;
     }
-    if (D_800DCDD8 < 0.0f) {
-        D_800DCDD8 += 360.0f;
+    if (gSpinAngle < 0.0f) {
+        gSpinAngle += 360.0f;
     }
-    guRotateRPYF(rot, 0.0f, D_800DCDD8, 0.0f);
-    rot[3][0] = D_800DCDE8;
-    rot[3][1] = D_800DCDEC;
-    rot[3][2] = D_800DCDF0;
-    guScaleF(scale, D_800DCDE0, 1.0f, D_800DCDE0);
-    guMtxCatF(scale, rot, rot);
-    guMtxF2L(rot, mtx);
-    { Gfx_ *g = D_8004011C++; g->w0 = 0x01040040; g->w1 = (u32)mtx; }
-    { Gfx_ *g = D_8004011C++; g->w0 = 0x06000000; g->w1 = (u32)&D_800DBCC0; }
-    { Gfx_ *g = D_8004011C++; g->w0 = 0xBD000000; g->w1 = 0; }
+    guRotateRPYF(rotMtx, 0.0f, gSpinAngle, 0.0f);
+    rotMtx[3][0] = gSpinPosX;
+    rotMtx[3][1] = gSpinPosY;
+    rotMtx[3][2] = gSpinPosZ;
+    guScaleF(scaleMtx, gSpinScale, 1.0f, gSpinScale);
+    guMtxCatF(scaleMtx, rotMtx, rotMtx);
+    guMtxF2L(rotMtx, mtx);
+    { Gfx_ *g = gDisplayListPtr++; g->w0 = 0x01040040; g->w1 = (u32)mtx; }
+    { Gfx_ *g = gDisplayListPtr++; g->w0 = 0x06000000; g->w1 = (u32)&gSpinModelDl; }
+    { Gfx_ *g = gDisplayListPtr++; g->w0 = 0xBD000000; g->w1 = 0; }
 }
 

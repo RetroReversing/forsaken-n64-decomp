@@ -15,14 +15,14 @@ typedef struct Vec3s { s16 x, y, z; } Vec3s;
 typedef struct Listener { Vec3s *pos; s32 pad4; s32 mtx; } Listener;
 typedef struct Vec3i { s32 x, y, z; } Vec3i;
 
-extern Slot D_80047E40[16];
+extern Slot gSfxVoiceSlots[16];
 extern volatile s16 D_800233B2;
 extern f32 gSfxVolumeLevel;
-extern u32 D_80000880;
+extern u32 gSfxBadIdMsg;
 extern void *pfsErrorMsg;
-extern u32 D_80047DE0;
+extern u32 gSfxMsgQueue;
 extern s32 D_8012DCC0;
-extern Vec3i D_8014BC10;
+extern Vec3i gSfxRelPos;
 extern s32 osSendMesg(void *mq, void *msg, s32 flag);
 void sfxStart(u32, void (*)(), f32);
 s16 func_800E4A30(s16);
@@ -30,80 +30,83 @@ void func_8010B144(s32, Vec3s *, Vec3i *);
 s32 func_8010B8E4(Vec3i *);
 f32 sqrtf(f32);
 
-void func_800078BC(u32 arg0, Listener *arg1, Vec3s *arg2, void (*arg3)(), f32 arg4) {
-    Vec3s d;
-    Slot *slot;
+// Starts a positional sound effect: works out pan and volume from the emitter's
+// position relative to the listener, then queues it on a free voice slot.
+// Calls onDone if the sound is silent or no voice is free.
+void func_800078BC(u32 soundId, Listener *listener, Vec3s *emitterPos, void (*onDone)(), f32 volumeScale) {
+    Vec3s offset;
+    Slot *voice;
     s32 i;
-    f32 vol;
-    s16 angle;
+    f32 volume;
+    s16 azimuth;
     s32 pan;
     s32 dist;
-    s32 life;
+    s32 level;
     s32 sum;
 
-    vol = gSfxVolumeLevel * arg4;
+    volume = gSfxVolumeLevel * volumeScale;
     if (D_800233B2 == 0) {
-        if (arg0 >= 0x87U) {
-            pfsErrorMsg = &D_80000880;
+        if (soundId >= 0x87U) {
+            pfsErrorMsg = &gSfxBadIdMsg;
             *(s32 *) 0 = -1;
         }
         if (D_8012DCC0 != 0) {
-            sfxStart(arg0, arg3, arg4);
+            sfxStart(soundId, onDone, volumeScale);
             return;
         }
-        slot = D_80047E40;
-        for (i = 0; i < 16; i++, slot++) {
-            if (slot->state == 0) {
-                d.x = arg2->x - arg1->pos->x;
-                d.y = arg2->y - arg1->pos->y;
-                d.z = arg2->z - arg1->pos->z;
-                func_8010B144(arg1->mtx, &d, &D_8014BC10);
-                life = D_8014BC10.x + D_8014BC10.z;
-                angle = func_800E4A30(life);
-                if (angle < -0x400) {
+        voice = gSfxVoiceSlots;
+        for (i = 0; i < 16; i++, voice++) {
+            if (voice->state == 0) {
+                offset.x = emitterPos->x - listener->pos->x;
+                offset.y = emitterPos->y - listener->pos->y;
+                offset.z = emitterPos->z - listener->pos->z;
+                func_8010B144(listener->mtx, &offset, &gSfxRelPos);
+                level = gSfxRelPos.x + gSfxRelPos.z;
+                azimuth = func_800E4A30(level);
+                if (azimuth < -0x400) {
                     pan = -0x400;
-                } else if (angle > 0x400) {
+                } else if (azimuth > 0x400) {
                     pan = 0x400;
                 } else {
-                    pan = angle;
+                    pan = azimuth;
                 }
-                if (D_8014BC10.x < 0) {
+                if (gSfxRelPos.x < 0) {
                     pan = -pan;
                 }
                 pan = pan * 63 / 1024;
                 pan += 63;
-                dist = sqrtf(func_8010B8E4(&D_8014BC10));
+                dist = sqrtf(func_8010B8E4(&gSfxRelPos));
                 if (dist <= 0x2000) {
-                    life = 25000 - dist * 24000 / 8192;
+                    level = 25000 - dist * 24000 / 8192;
                 } else {
-                    life = 1000;
+                    level = 1000;
                 }
-                life = life * vol;
-                if (life <= 1000) {
-                    if (arg3 != NULL) {
-                        arg3();
+                level = level * volume;
+                if (level <= 1000) {
+                    if (onDone != NULL) {
+                        onDone();
                     }
                     return;
                 }
-                if (life > 25000) {
-                    life = 25000;
+                if (level > 25000) {
+                    level = 25000;
                 }
-                if (arg0 >= 0x44U) {
-                    life += 7767;
+                if (soundId >= 0x44U) {
+                    level += 7767;
                 }
-                slot->id = arg0;
-                slot->time = 0.7f;
-                slot->b13 = 0;
-                slot->b12 = pan;
-                slot->life = life;
-                slot->cb = arg3;
-                slot->state = 2;
-                osSendMesg(&D_80047DE0, slot, 0);
+                voice->id = soundId;
+                voice->time = 0.7f;
+                voice->b13 = 0;
+                voice->b12 = pan;
+                voice->life = level;
+                voice->cb = onDone;
+                voice->state = 2;
+                osSendMesg(&gSfxMsgQueue, voice, 0);
                 return;
             }
         }
-        if (arg3 != NULL) {
-            arg3();
+        if (onDone != NULL) {
+            onDone();
         }
     }
 }

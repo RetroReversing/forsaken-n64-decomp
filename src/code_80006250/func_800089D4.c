@@ -22,41 +22,41 @@ s32 * threadNodeAlloc();
 u32 checksumBytes();
 s32 debugPrintf();
 s32 checkThreadStacks();
-extern char gDebugTextBlock[];
-extern char D_80023430[];
+extern char gChecksumFmt[];
+extern char sStackRegions[];
 
-void func_800089D4(s32 arg0, u32 arg1, s32 arg2) {
-    s32 *temp_v0;
+/* Appends a checksum-guarded region (data, length) to a stack slot's list, filling the slot head first, and logs the checksum. */ void func_800089D4(s32 data, u32 length, s32 slot) {
+    s32 *node;
     u32 temp_v0_2;
-    u32 temp_v0_3;
-    void *temp_s0;
-    void *var_s1;
+    u32 checksum;
+    void *head;
+    void *tail;
 
-    checkThreadStacks(arg2);
-    temp_v0_2 = (u32) (D_80023430);
-    temp_s0 = (arg2 * 0x14) + ((char *) temp_v0_2);
-    if (M2C_FIELD(temp_s0, s32 *, 0) != 0) {
-        var_s1 = temp_s0;
-        if (M2C_FIELD(temp_s0, s32 *, 0x10) != 0) {
+    checkThreadStacks(slot);
+    temp_v0_2 = (u32) (sStackRegions);
+    head = (slot * 0x14) + ((char *) temp_v0_2);
+    if (M2C_FIELD(head, s32 *, 0) != 0) {
+        tail = head;
+        if (M2C_FIELD(head, s32 *, 0x10) != 0) {
             do {
-                var_s1 = M2C_FIELD(var_s1, s32 **, 0x10);
-            } while (M2C_FIELD(var_s1, s32 *, 0x10) != 0);
+                tail = M2C_FIELD(tail, s32 **, 0x10);
+            } while (M2C_FIELD(tail, s32 *, 0x10) != 0);
         }
-        temp_v0 = threadNodeAlloc();
-        M2C_FIELD(temp_v0, s32 *, 0) = arg0;
-        M2C_FIELD(temp_v0, s32 *, 4) = 1;
-        M2C_FIELD(temp_v0, u32 *, 8) = arg1;
-        M2C_FIELD(temp_v0, u32 *, 0xC) = checksumBytes(arg0, arg1);
-        M2C_FIELD(temp_v0, s32 *, 0x10) = 0;
-        debugPrintf(gDebugTextBlock, M2C_FIELD(temp_v0, u32 *, 0xC));
-        M2C_FIELD(var_s1, s32 **, 0x10) = temp_v0;
+        node = threadNodeAlloc();
+        M2C_FIELD(node, s32 *, 0) = data;
+        M2C_FIELD(node, s32 *, 4) = 1;
+        M2C_FIELD(node, u32 *, 8) = length;
+        M2C_FIELD(node, u32 *, 0xC) = checksumBytes(data, length);
+        M2C_FIELD(node, s32 *, 0x10) = 0;
+        debugPrintf(gChecksumFmt, M2C_FIELD(node, u32 *, 0xC));
+        M2C_FIELD(tail, s32 **, 0x10) = node;
         return;
     }
-    M2C_FIELD(temp_s0, s32 *, 0) = arg0;
-    M2C_FIELD(temp_s0, s32 *, 4) = 1;
-    M2C_FIELD(temp_s0, u32 *, 8) = arg1;
-    temp_v0_3 = checksumBytes(arg0, arg1);
-    M2C_FIELD(temp_s0, u32 *, 0xC) = temp_v0_3;
-    debugPrintf(gDebugTextBlock, temp_v0_3);
+    M2C_FIELD(head, s32 *, 0) = data;
+    M2C_FIELD(head, s32 *, 4) = 1;
+    M2C_FIELD(head, u32 *, 8) = length;
+    checksum = checksumBytes(data, length);
+    M2C_FIELD(head, u32 *, 0xC) = checksum;
+    debugPrintf(gChecksumFmt, checksum);
 }
 

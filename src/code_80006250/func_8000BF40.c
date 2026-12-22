@@ -3,7 +3,7 @@
 extern char D_80001154[];
 extern s32 *pfsErrorMsg;
 extern volatile s32 D_80028A14;
-extern char D_8008ED48[];
+extern char gPadState[];
 typedef struct { u16 a, b, c; } Row6;
 typedef volatile s32 VT;
 s32 func_8000BF40(u32 arg0) {
@@ -12,6 +12,6 @@ s32 func_8000BF40(u32 arg0) {
         pfsErrorMsg = (s32 *) D_80001154;
         *(s32 *)NULL = -1;
     }
-    z = ((Row6 *) D_8008ED48)[arg0].a; p = &D_80028A14; k = z; m = k; old = *p; *p = m; return z & ~old;
+    z = ((Row6 *) gPadState)[arg0].a; p = &D_80028A14; k = z; m = k; old = *p; *p = m; return z & ~old;
 }
 

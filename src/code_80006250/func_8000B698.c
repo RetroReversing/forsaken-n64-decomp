@@ -32,14 +32,17 @@ extern u8 pfsRequestQueue[];
 extern u8 D_8008E620[];
 extern u8 pfsReplyQueue[];
 extern u8 D_8008E690[];
-extern ContStatus D_8008E6E0[];
-extern ContPad D_8008E6F0[];
-extern ContStatus D_8008E708[];
-extern Pfs D_8008EBA0[];
-extern Pak D_8008ED40[];
-extern ContPad D_8008ED48[];
+extern ContStatus gContQueryData[];
+extern ContPad gContReadData[];
+extern ContStatus gContStatus[];
+extern Pfs gPfsHandles[];
+extern Pak gPakStatus[];
+extern ContPad gPadState[];
 extern u8 contPifRam[];
 
+/**
+ * Controller and pak thread main loop
+ */
 void func_8000B698(void) {
     PfsRequest saved;
     PfsRequest event;
@@ -55,17 +58,17 @@ void func_8000B698(void) {
     func_80002E80(&event, 0, 0x24);
     busy = 0;
     event.type = 2;
-    func_80002E80(D_8008ED48, 0, 0x18);
-    func_80002E80(D_8008E708, 0, 0x10);
+    func_80002E80(gPadState, 0, 0x18);
+    func_80002E80(gContStatus, 0, 0x10);
     osCreateMesgQueue(pfsRequestQueue, D_8008E620, 0x14);
     osCreateMesgQueue(pfsReplyQueue, D_8008E690, 0x14);
     osSetEventMesg(5, pfsRequestQueue, &event);
-    osContInit(pfsRequestQueue, &D_800287B0, D_8008E6E0);
+    osContInit(pfsRequestQueue, &D_800287B0, gContQueryData);
     state = 0x8000;
-    D_8008ED40[3].state = 0x17;
-    D_8008ED40[2].state = 0x17;
-    D_8008ED40[1].state = 0x17;
-    D_8008ED40[0].state = 0x17;
+    gPakStatus[3].state = 0x17;
+    gPakStatus[2].state = 0x17;
+    gPakStatus[1].state = 0x17;
+    gPakStatus[0].state = 0x17;
     D_800287B1 = D_800287B0;
     while (1) {
         D_800287C0 = 1;
@@ -73,28 +76,28 @@ void func_8000B698(void) {
         D_800287C0 = 0;
         switch (msg->type) {
         case 8:
-            D_8008ED40[0].state = 0x16;
+            gPakStatus[0].state = 0x16;
             break;
         case 9:
-            D_8008ED40[1].state = 0x16;
+            gPakStatus[1].state = 0x16;
             break;
         case 10:
-            D_8008ED40[2].state = 0x16;
+            gPakStatus[2].state = 0x16;
             break;
         case 11:
-            D_8008ED40[3].state = 0x16;
+            gPakStatus[3].state = 0x16;
             break;
         case 4:
-            D_8008ED40[0].state = 0x15;
+            gPakStatus[0].state = 0x15;
             break;
         case 5:
-            D_8008ED40[1].state = 0x15;
+            gPakStatus[1].state = 0x15;
             break;
         case 6:
-            D_8008ED40[2].state = 0x15;
+            gPakStatus[2].state = 0x15;
             break;
         case 7:
-            D_8008ED40[3].state = 0x15;
+            gPakStatus[3].state = 0x15;
             break;
         case 3:
             if (busy) {
@@ -111,10 +114,10 @@ void func_8000B698(void) {
         case 18:
         case 19:
         case 20:
-            D_8008ED40[0].present = 0;
-            D_8008ED40[1].present = 0;
-            D_8008ED40[2].present = 0;
-            D_8008ED40[3].present = 0;
+            gPakStatus[0].present = 0;
+            gPakStatus[1].present = 0;
+            gPakStatus[2].present = 0;
+            gPakStatus[3].present = 0;
             if (busy) {
                 saved = *msg;
             } else {
@@ -144,25 +147,25 @@ void func_8000B698(void) {
                 switch (state) {
                 case 0x8000:
                     osInvalDCache(contPifRam, 0x40);
-                    osContGetReadData(D_8008E6F0);
+                    osContGetReadData(gContReadData);
                     for (i = 0; i < 4; i++) {
-                        st = &D_8008E708[i];
-                        pad = &D_8008E6F0[i];
+                        st = &gContStatus[i];
+                        pad = &gContReadData[i];
                         if (!(st->err & 8) && pad->button != 0xFFFF) {
-                            D_8008ED48[i] = *pad;
+                            gPadState[i] = *pad;
                         } else {
-                            D_8008ED48[i].button = 0;
-                            D_8008ED48[i].stick_x = 0;
-                            D_8008ED48[i].stick_y = 0;
+                            gPadState[i].button = 0;
+                            gPadState[i].stick_x = 0;
+                            gPadState[i].stick_y = 0;
                         }
                     }
                     D_800287B8 = -1;
                     break;
                 case 0x8001:
                     osInvalDCache(contPifRam, 0x40);
-                    osContGetQuery(D_8008E6E0);
+                    osContGetQuery(gContQueryData);
                     for (i = 0; i < 4; i++) {
-                        D_8008E708[i] = D_8008E6E0[i];
+                        gContStatus[i] = gContQueryData[i];
                     }
                     D_800287B1 = D_800287B0;
                     break;
@@ -174,24 +177,24 @@ void func_8000B698(void) {
                 func_8000B5D0();
             }
             for (i = 0; i < 4; i++) {
-                if (D_8008ED40[i].state != 0) {
-                    switch (D_8008ED40[i].state) {
+                if (gPakStatus[i].state != 0) {
+                    switch (gPakStatus[i].state) {
                     case 0x17:
                         break;
                     case 0x15:
-                        if (D_8008ED40[i].present) {
-                            rumblePakReadState(&D_8008EBA0[i]);
+                        if (gPakStatus[i].present) {
+                            rumblePakReadState(&gPfsHandles[i]);
                         }
-                        D_8008ED40[i].state = 0x17;
+                        gPakStatus[i].state = 0x17;
                         D_800287BC = -1;
                         break;
                     case 0x16:
-                        if (D_8008ED40[i].present) {
-                            osMotorCheck(&D_8008EBA0[i]);
-                            osMotorCheck(&D_8008EBA0[i]);
-                            osMotorCheck(&D_8008EBA0[i]);
+                        if (gPakStatus[i].present) {
+                            osMotorCheck(&gPfsHandles[i]);
+                            osMotorCheck(&gPfsHandles[i]);
+                            osMotorCheck(&gPfsHandles[i]);
                         }
-                        D_8008ED40[i].state = 0x17;
+                        gPakStatus[i].state = 0x17;
                         D_800287BC = -1;
                         break;
                     default:

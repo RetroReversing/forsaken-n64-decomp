@@ -31,14 +31,17 @@ void func_800143A0(void *, s16);
 void osInvalDCache(void *, s32);
 extern u16 D_800233B2;
 extern void *D_800233D0;
-extern Slot D_800465A0[16];
-extern u32 D_80047DE0;
+extern Slot gSfxSlots[16];
+extern u32 gSfxMsgQueue;
 extern Inst *D_80047FC0;
 extern s32 sfxFadeState;
 extern f32 sfxFadeLevel;
 extern f32 D_8007B1BC;
 extern volatile u16 D_8007B9B4;
 
+/**
+ * Per-frame sfx update
+ */
 void func_80007B54(void) {
     Slot *msg;
     Slot *slot;
@@ -46,7 +49,7 @@ void func_80007B54(void) {
     s32 vol;
 
     D_8007B9B4 = 0;
-    for (i = 0, slot = D_800465A0; i < 16; i++, slot++) {
+    for (i = 0, slot = gSfxSlots; i < 16; i++, slot++) {
         switch ((u32)slot->state) {
         case 1:
         case 3:
@@ -74,9 +77,9 @@ void func_80007B54(void) {
             break;
         }
     }
-    while (osRecvMesg(&D_80047DE0, &msg, 0) != -1) {
+    while (osRecvMesg(&gSfxMsgQueue, &msg, 0) != -1) {
         osInvalDCache(msg, sizeof(Slot));
-        slot = D_800465A0;
+        slot = gSfxSlots;
         for (i = 0; i < 16; i++, slot++) {
             if (slot->state == 0) {
                 *slot = *msg;
@@ -114,7 +117,7 @@ void func_80007B54(void) {
         osInvalDCache(msg, sizeof(Slot));
     }
     if (sfxFadeState != 0) {
-        for (i = 0, slot = D_800465A0; i < 16; i++, slot++) {
+        for (i = 0, slot = gSfxSlots; i < 16; i++, slot++) {
             if (slot->state == 1) {
                 vol = (s16)slot->vol * sfxFadeLevel;
                 if (vol <= 1000) {

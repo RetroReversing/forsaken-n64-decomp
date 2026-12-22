@@ -28,8 +28,9 @@ void alSeqpSetSeq(s32, s32);
 void alSeqpSetVol(s32, s16);
 void alSeqpStop(s32);
 
+/* Music request state machine, run once a frame. State 0 waits for a song request and starts loading it; 5 waits for the load and starts the sequence; 2 fades the volume up, 3 fades it down and stops, 4 waits for the sequence to finish. Master volume changes are applied while playing. */
 void func_80007494(void) {
-    s32 vol;
+    s32 masterVol;
 
     switch (sndRequest.state) {
     case 0:
@@ -78,11 +79,11 @@ void func_80007494(void) {
         break;
     }
     if (sndMasterLevelDirty && sndRequest.state == 1) {
-        vol = sndRequest.vol * sndMasterLevel;
-        if (vol > 0x7FFF) {
-            vol = 0x7FFF;
+        masterVol = sndRequest.vol * sndMasterLevel;
+        if (masterVol > 0x7FFF) {
+            masterVol = 0x7FFF;
         }
-        alSeqpSetVol(D_800233D4, vol);
+        alSeqpSetVol(D_800233D4, masterVol);
         sndMasterLevelDirty = 0;
     }
 }

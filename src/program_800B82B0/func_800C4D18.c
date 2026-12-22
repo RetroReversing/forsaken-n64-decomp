@@ -16,40 +16,43 @@ typedef struct {
 void memBlockUnlink(void *arg0);
 extern Head gMemBlockList;
 
+/* Defragments the memory block list. Empty blocks are removed, the rest are
+ * sorted by address (key), and each block that directly follows the one before
+ * it is merged into that block. */
 void func_800C4D18(void) {
-    Node *arr[64];
-    Node *p;
-    Node *q;
-    s16 n;
+    Node *sorted[64];
+    Node *blk;
+    Node *tmp;
+    s16 count;
     s16 i;
     s16 j;
 
     if (gMemBlockList.head == NULL) return;
-    for (p = gMemBlockList.head; p != NULL; p = p->next) {
-        if (p->size == 0) {
-            memBlockUnlink(p);
+    for (blk = gMemBlockList.head; blk != NULL; blk = blk->next) {
+        if (blk->size == 0) {
+            memBlockUnlink(blk);
         }
     }
-    n = 0;
-    for (p = gMemBlockList.head; p != NULL; p = p->next) {
-        arr[n++] = p;
+    count = 0;
+    for (blk = gMemBlockList.head; blk != NULL; blk = blk->next) {
+        sorted[count++] = blk;
     }
-    for (i = 0; i < n; i++) {
-        for (j = 0; j < n; j++) {
-            if (arr[i]->key < arr[j]->key) {
-                q = arr[i];
-                arr[i] = arr[j];
-                arr[j] = q;
+    for (i = 0; i < count; i++) {
+        for (j = 0; j < count; j++) {
+            if (sorted[i]->key < sorted[j]->key) {
+                tmp = sorted[i];
+                sorted[i] = sorted[j];
+                sorted[j] = tmp;
             }
         }
     }
     i = 0;
-    while (i < n - 1) {
-        p = arr[i];
-        if (p->key + p->size == arr[i + 1]->key) {
-            p->size += arr[i + 1]->size;
-            memBlockUnlink(arr[i + 1]);
-            n--;
+    while (i < count - 1) {
+        blk = sorted[i];
+        if (blk->key + blk->size == sorted[i + 1]->key) {
+            blk->size += sorted[i + 1]->size;
+            memBlockUnlink(sorted[i + 1]);
+            count--;
             i = 0;
         } else {
             i++;

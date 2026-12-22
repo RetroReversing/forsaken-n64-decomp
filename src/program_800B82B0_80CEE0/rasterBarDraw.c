@@ -2,35 +2,35 @@
 #line 1 "func.c"
 extern u8 gRasterBarEnabled;
 extern char gCrashFramebuffer[];
-extern char D_803B5000[];
+extern char gCrashFramebufferB[];
 u32 viGetCurrentLine(void);
 
-void rasterBarDraw(s32 arg0, s32 arg1, u32 arg2) {
-    u32 idx;
-    s32 off;
-    u16 px;
-    u32 hi;
-    char *p1;
-    char *p2;
-    u16 i;
+/* Paints one 320-pixel crash raster bar row in both crash framebuffers for the current VI scanline, using the r/g/b colour; does nothing unless gRasterBarEnabled is set. */ void rasterBarDraw(s32 r, s32 g, u32 b) {
+    u32 line;
+    s32 lineOffset;
+    u16 pixel;
+    u32 colorBits;
+    char *bufB;
+    char *bufA;
+    u16 count;
 
     if (gRasterBarEnabled != 0) {
-        idx = viGetCurrentLine() >> 1;
-        if (idx >= 0xF0) {
-            idx = 0xEF;
+        line = viGetCurrentLine() >> 1;
+        if (line >= 0xF0) {
+            line = 0xEF;
         }
-        off = idx * 0x280;
-        p2 = gCrashFramebuffer + off;
-        p1 = D_803B5000 + off;
-        hi = ((arg0 << 8) & 0xF800U) | ((arg1 << 3) & 0x7C0);
-        px = ((arg2 >> 2) & 0x3E) | hi;
-        i = 0;
+        lineOffset = line * 0x280;
+        bufA = gCrashFramebuffer + lineOffset;
+        bufB = gCrashFramebufferB + lineOffset;
+        colorBits = ((r << 8) & 0xF800U) | ((g << 3) & 0x7C0);
+        pixel = ((b >> 2) & 0x3E) | colorBits;
+        count = 0;
         do {
-            *(u16 *)p1 = px;
-            p1 += 2;
-            *(u16 *)p2 = px;
-            p2 += 2;
-            i++;
-        } while (i < 0x3C0);
+            *(u16 *)bufB = pixel;
+            bufB += 2;
+            *(u16 *)bufA = pixel;
+            bufA += 2;
+            count++;
+        } while (count < 0x3C0);
     }
 }

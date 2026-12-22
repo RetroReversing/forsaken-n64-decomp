@@ -13,7 +13,7 @@ typedef struct {
 } Head;
 
 extern Head gMemBlockList;
-void func_800C4D18(void);
+void memBlockDefrag(void);
 void func_800C4FC0(void);
 
 s32 func_800C4C78(s32 arg0) {
@@ -34,7 +34,7 @@ s32 func_800C4C78(s32 arg0) {
                 n->next->prev = n;
             }
             gMemBlockList.head = n;
-            func_800C4D18();
+            memBlockDefrag();
             func_800C4FC0();
             return 0;
         }

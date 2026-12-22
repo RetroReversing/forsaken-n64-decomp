@@ -1,27 +1,27 @@
 #include "decompdecomp_sync_ef50537ec77316eb192f.h"
 #line 1 "func.c"
 extern void resolveRefTable(s32, s32);
-extern s16 gPhaseIndex;
+extern s16 gMenuSlotIndex;
 extern s32 gPhaseFlags;
-extern u8 D_800220A9;
-extern s16 gSlotCountdown;
-extern s16 slotFrameCount;
-extern u8 D_800DD484[];
+extern u8 gMenuSelectedState;
+extern s16 gMenuCol;
+extern s16 gMenuRow;
+extern u8 gMenuSlotModels[];
 extern s32 gMenuScreenDesc;
-extern s32 *gActiveDataPtr;
+extern s32 *gNextMenu;
 typedef struct { s32 a, b; } Ref; extern Ref D_800E54C0[]; typedef struct { u8 a, b; } It; typedef struct { It e[3]; } Row; extern Row gMenuItemStateTable[];
-void func_800CC6F8(void) {
-    s32 i;
-    It *row; s32 t;
+/* Re-resolves the 30 menu slot references, caches the selected item's state byte, and returns to the menu screen when the last slot (0x1D) is chosen. */ void func_800CC6F8(void) {
+    s32 slot;
+    It *itemRow; s32 itemValue;
 
-    for (i = 0; i < 0x1E; i++) {
-        resolveRefTable(D_800E54C0[D_800DD484[i]].a, 0);
+    for (slot = 0; slot < 0x1E; slot++) {
+        resolveRefTable(D_800E54C0[gMenuSlotModels[slot]].a, 0);
     }
-    row = gMenuItemStateTable[slotFrameCount].e;
-    t = gSlotCountdown * 2 + (s32)row; t = ((u8 *)t)[1]; D_800220A9 = t; t = gPhaseIndex;
-    if (t == 0x1D) {
-        gPhaseIndex = 5;
-        gActiveDataPtr = &gMenuScreenDesc;
+    itemRow = gMenuItemStateTable[gMenuRow].e;
+    itemValue = gMenuCol * 2 + (s32)itemRow; itemValue = ((u8 *)itemValue)[1]; gMenuSelectedState = itemValue; itemValue = gMenuSlotIndex;
+    if (itemValue == 0x1D) {
+        gMenuSlotIndex = 5;
+        gNextMenu = &gMenuScreenDesc;
         gPhaseFlags &= ~0x2000;
     }
 }

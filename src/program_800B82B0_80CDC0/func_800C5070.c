@@ -2,25 +2,25 @@
 #line 1 "func.c"
 typedef struct { s32 a; s32 b; s32 c; } SlotEntry;
 extern f32 gSceneTimerSeconds;
-extern u16 gSlotCountdown;
-extern u16 slotFrameCount;
-extern u8 slotStates[];
-extern SlotEntry slotTable[];
+extern u16 gMenuCol;
+extern u16 gMenuRow;
+extern u8 gMenuSlotStates[];
+extern SlotEntry gMenuSlotTable[];
 
-void func_800C5070(void) {
-    f32 t = gSceneTimerSeconds;
+/* Advances the menu cursor and marks the slots it lands on, with more or fewer steps depending on how far into the scene timer we are. */ void func_800C5070(void) {
+    f32 sceneSeconds = gSceneTimerSeconds;
 
-    if (t <= 100.0f) {
-        gSlotCountdown++;
-        slotFrameCount++;
-        slotStates[slotTable[(s16)slotFrameCount].a] = 2;
-        slotStates[slotTable[(s16)slotFrameCount].b] = 2;
-    } else if (t <= 150.0f) {
-        slotFrameCount++;
-        slotStates[slotTable[(s16)slotFrameCount].a] = 2;
+    if (sceneSeconds <= 100.0f) {
+        gMenuCol++;
+        gMenuRow++;
+        gMenuSlotStates[gMenuSlotTable[(s16)gMenuRow].a] = 2;
+        gMenuSlotStates[gMenuSlotTable[(s16)gMenuRow].b] = 2;
+    } else if (sceneSeconds <= 150.0f) {
+        gMenuRow++;
+        gMenuSlotStates[gMenuSlotTable[(s16)gMenuRow].a] = 2;
     } else {
-        gSlotCountdown--;
-        slotFrameCount++;
+        gMenuCol--;
+        gMenuRow++;
     }
 }
 

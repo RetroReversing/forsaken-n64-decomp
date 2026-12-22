@@ -2,90 +2,89 @@
 #line 1 "func.c"
 typedef struct { u32 w0, w1; } Gfx;
 #define CMD(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (a); _g->w1 = (b); }
-void func_800C5B4C(void *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4, s16 arg5, f32 arg6);
-s32 func_800CC084(u32 mask, u8 move, u8 load, u8 check);
-extern Gfx *D_8004011C;
-extern s16 gPhaseIndex;
-extern s16 gSlotCountdown;
-extern s16 slotFrameCount;
-extern u8 slotStates[];
-extern s32 slotTable[][3];
+void drawModelInstance(void *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4, s16 arg5, f32 arg6);
+s32 menuCursorStep(u32 mask, u8 move, u8 load, u8 check);
+extern Gfx *gDisplayListPtr;
+extern s16 gMenuSlotIndex;
+extern s16 gMenuCol;
+extern s16 gMenuRow;
+extern u8 gMenuSlotStates[];
+extern s32 gMenuSlotTable[][3];
 extern f32 gMenuCellScale;
 extern f32 gMenuGridBaseX;
 extern f32 gMenuCellFixedCoord;
 extern f32 gMenuCarouselBaseOffset;
 extern f32 gMenuCellColumnStep;
 extern f32 gMenuAnglePerSlot;
-extern u8 D_800DD484[];
-extern u8 D_800DD4A4[][3];
+extern u8 gMenuSlotModels[];
+extern u8 gMenuCellDrawn[][3];
 extern u8 gMenuCellFadeLevels[][3];
 
-void func_800CC7E0(s32 arg0, void *arg1, f32 arg2) {
-    s32 savedCountdown = gSlotCountdown;
-    s32 savedFrame = slotFrameCount;
-    s32 savedPhase = gPhaseIndex;
-    s32 j;
-    s32 i;
+void func_800CC7E0(s32 cursorMask, void *parentMtx, f32 scrollOffset) {
+    s32 savedCol = gMenuCol;
+    s32 savedRow = gMenuRow;
+    s32 savedSlotIndex = gMenuSlotIndex;
+    s32 row;
+    s32 col;
     f32 x;
     f32 y;
     f32 z;
-    u8 model;
-    u8 level;
+    u8 slotModel;
+    u8 fadeLevel;
     u8 *p;
 
-    if (func_800CC084(arg0, 1, 0, 0) != 0 || arg0 == 0) {
-        j = slotFrameCount;
-        i = gSlotCountdown;
-        model = D_800DD484[slotTable[j][i]];
-        x = gMenuGridBaseX + i * gMenuCellColumnStep;
-        y = gMenuCarouselBaseOffset + j * gMenuAnglePerSlot - arg2;
+    if (menuCursorStep(cursorMask, 1, 0, 0) != 0 || cursorMask == 0) {
+        row = gMenuRow;
+        col = gMenuCol;
+        slotModel = gMenuSlotModels[gMenuSlotTable[row][col]];
+        x = gMenuGridBaseX + col * gMenuCellColumnStep;
+        y = gMenuCarouselBaseOffset + row * gMenuAnglePerSlot - scrollOffset;
         z = gMenuCellFixedCoord;
-        if (arg0 == 0) {
-            CMD(D_8004011C++, 0xFC123224, 0xFF67CFE7);
-            level = 0xFF;
+        if (cursorMask == 0) {
+            CMD(gDisplayListPtr++, 0xFC123224, 0xFF67CFE7);
+            fadeLevel = 0xFF;
         } else {
-            switch ((u32)slotStates[gPhaseIndex]) {
+            switch ((u32)gMenuSlotStates[gMenuSlotIndex]) {
             case 0:
             default:
-                CMD(D_8004011C++, 0xFC327E64, 0xFFFFF7FB);
-                CMD(D_8004011C++, 0xBC00200A, 0);
-                CMD(D_8004011C++, 0xBC00240A, 0);
-                if (gMenuCellFadeLevels[j][i] < 0x46) {
-                    gMenuCellFadeLevels[j][i] += 10;
+                CMD(gDisplayListPtr++, 0xFC327E64, 0xFFFFF7FB);
+                CMD(gDisplayListPtr++, 0xBC00200A, 0);
+                CMD(gDisplayListPtr++, 0xBC00240A, 0);
+                if (gMenuCellFadeLevels[row][col] < 0x46) {
+                    gMenuCellFadeLevels[row][col] += 10;
                 } else {
-                    gMenuCellFadeLevels[j][i] = 0x50;
+                    gMenuCellFadeLevels[row][col] = 0x50;
                 }
                 break;
             case 1:
-                CMD(D_8004011C++, 0xFC123224, 0xFF67CFE7);
-                CMD(D_8004011C++, 0xBC00200A, 0x64646400);
-                CMD(D_8004011C++, 0xBC00240A, 0x64646400);
-                if (gMenuCellFadeLevels[j][i] < 0x76) {
-                    gMenuCellFadeLevels[j][i] += 10;
+                CMD(gDisplayListPtr++, 0xFC123224, 0xFF67CFE7);
+                CMD(gDisplayListPtr++, 0xBC00200A, 0x64646400);
+                CMD(gDisplayListPtr++, 0xBC00240A, 0x64646400);
+                if (gMenuCellFadeLevels[row][col] < 0x76) {
+                    gMenuCellFadeLevels[row][col] += 10;
                 } else {
-                    gMenuCellFadeLevels[j][i] = 0x80;
+                    gMenuCellFadeLevels[row][col] = 0x80;
                 }
                 break;
             case 2:
-                CMD(D_8004011C++, 0xFC327E64, 0xFFFFF7FB);
-                CMD(D_8004011C++, 0xBC00200A, 0x23232300);
-                CMD(D_8004011C++, 0xBC00240A, 0x23232300);
-                if (gMenuCellFadeLevels[j][i] < 0x76) {
-                    gMenuCellFadeLevels[j][i] += 10;
+                CMD(gDisplayListPtr++, 0xFC327E64, 0xFFFFF7FB);
+                CMD(gDisplayListPtr++, 0xBC00200A, 0x23232300);
+                CMD(gDisplayListPtr++, 0xBC00240A, 0x23232300);
+                if (gMenuCellFadeLevels[row][col] < 0x76) {
+                    gMenuCellFadeLevels[row][col] += 10;
                 } else {
-                    gMenuCellFadeLevels[j][i] = 0x80;
+                    gMenuCellFadeLevels[row][col] = 0x80;
                 }
                 break;
             }
-            level = gMenuCellFadeLevels[slotFrameCount][gSlotCountdown];
+            fadeLevel = gMenuCellFadeLevels[gMenuRow][gMenuCol];
         }
-        CMD(D_8004011C++, 0xFA000000, level | 0xFFFFFF00);
-        func_800C5B4C(arg1, x, z, y, model, 0, gMenuCellScale);
-        D_800DD4A4[slotFrameCount][gSlotCountdown] = 1;
-        gMenuCellFadeLevels[slotFrameCount][gSlotCountdown] = level;
-        gSlotCountdown = savedCountdown;
-        slotFrameCount = savedFrame;
-        gPhaseIndex = savedPhase;
+        CMD(gDisplayListPtr++, 0xFA000000, fadeLevel | 0xFFFFFF00);
+        drawModelInstance(parentMtx, x, z, y, slotModel, 0, gMenuCellScale);
+        gMenuCellDrawn[gMenuRow][gMenuCol] = 1;
+        gMenuCellFadeLevels[gMenuRow][gMenuCol] = fadeLevel;
+        gMenuCol = savedCol;
+        gMenuRow = savedRow;
+        gMenuSlotIndex = savedSlotIndex;
     }
 }
-

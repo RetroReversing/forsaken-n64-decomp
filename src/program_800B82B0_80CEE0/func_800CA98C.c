@@ -22,21 +22,21 @@ void guScaleF(void *, f32, f32, f32); /* matched callee */
 s32 osRecvMesg(void *, void *, s32); /* matched callee */
 M2C_UNK sceneBlendBegin(s32, M2C_UNK);                /* extern */
 M2C_UNK func_800C9F64(M2C_UNK *);                   /* extern */
-M2C_UNK func_800CAC18();                            /* extern */
+M2C_UNK sceneRunMenuFrames();                            /* extern */
 M2C_UNK guPerspective(M2C_UNK *, M2C_UNK *, f32, f32, f32, f32, f32); /* extern */
 extern u16 gPhase;
 extern u16 gPhaseArg;
 extern f32 D_800B8D50;
 extern f32 D_800B8D54;
 extern f32 D_800B8D58;
-extern M2C_UNK D_800DD070;
-extern s16 gActiveRecordIndex;
-extern M2C_UNK D_800E5400;
-extern u16 gSceneStateFlags;
+extern M2C_UNK gRootMenu;
+extern s16 gMenuStackDepth;
+extern M2C_UNK gMenuStack;
+extern u16 gSceneFlags;
 extern u16 gMenuCachedValue;
-extern M2C_UNK *gCurrentMenuPtr;
-extern M2C_UNK *gActiveDataPtr;
-extern s32 gCurrentSceneDataPtr;
+extern M2C_UNK *gCurrentMenu;
+extern M2C_UNK *gNextMenu;
+extern s32 gCurrentSceneData;
 extern M2C_UNK gSceneTransformMtxF;
 extern M2C_UNK gPerspectiveMtx;
 extern M2C_UNK gFrameSyncMesgQueue;
@@ -59,66 +59,69 @@ typedef struct {
     s32 m1C;
 } Rec_func_800CA98C_D_800E5460;
 
+// Runs the menu state machine for one scene frame: calls the current menu's
+// enter/leave hooks, runs the menu frames, then pushes or pops menus on the
+// menu stack based on the scene flags.
 void func_800CA98C(void) {
-    M2C_UNK (*temp_v0)(void);
-    M2C_UNK (*temp_v0_2)();
-    M2C_UNK **temp_v0_4;
+    M2C_UNK (*enterFn)(void);
+    M2C_UNK (*leaveFn)();
+    M2C_UNK **stackSlot;
     M2C_UNK var_a1;
-    f32 temp_fs0;
-    s16 temp_v0_3;
+    f32 one;
+    s16 newDepth;
     s32 var_a0;
 
-    temp_fs0 = 1.0f;
-    guScaleF(&gSceneTransformMtxF, temp_fs0, -1.0f, temp_fs0);
-    guPerspective(&D_80178820, &gPerspectiveMtx, 40.8f, 1.333f, 50.0f, 10000.0f, temp_fs0);
-    while (!(gSceneStateFlags & 1)) {
-      gSceneStateFlags = 0;
-      temp_v0 = M2C_FIELD(gCurrentMenuPtr, M2C_UNK (**)(M2C_UNK *), 0x24);
-      if (temp_v0 != NULL) {
-          temp_v0();
+    one = 1.0f;
+    guScaleF(&gSceneTransformMtxF, one, -1.0f, one);
+    guPerspective(&D_80178820, &gPerspectiveMtx, 40.8f, 1.333f, 50.0f, 10000.0f, one);
+    while (!(gSceneFlags & 1)) {
+      gSceneFlags = 0;
+      enterFn = M2C_FIELD(gCurrentMenu, M2C_UNK (**)(M2C_UNK *), 0x24);
+      if (enterFn != NULL) {
+          enterFn();
       }
-      gSceneStateFlags |= 0x18;
-      gMenuCachedValue = (((Rec_func_800CA98C_D_800E545C *) gCurrentMenuPtr)->m16);
-      func_800C9F64(gCurrentMenuPtr);
-      func_800CAC18();
-      temp_v0_2 = M2C_FIELD(gCurrentMenuPtr, M2C_UNK (**)(), 0x28);
-      if (temp_v0_2 != NULL) {
-          temp_v0_2();
+      gSceneFlags |= 0x18;
+      gMenuCachedValue = (((Rec_func_800CA98C_D_800E545C *) gCurrentMenu)->m16);
+      func_800C9F64(gCurrentMenu);
+      sceneRunMenuFrames();
+      leaveFn = M2C_FIELD(gCurrentMenu, M2C_UNK (**)(), 0x28);
+      if (leaveFn != NULL) {
+          leaveFn();
       }
-      if ((gSceneStateFlags & 3) == 2) {
-          if (gSceneStateFlags & 4) {
-              if (gSceneStateFlags & 0x20) {
-                  if (gSceneStateFlags & 0x40) {
-                      sceneBlendBegin(gCurrentSceneDataPtr, 1);
+      if ((gSceneFlags & 3) == 2) {
+          if (gSceneFlags & 4) {
+              if (gSceneFlags & 0x20) {
+                  if (gSceneFlags & 0x40) {
+                      sceneBlendBegin(gCurrentSceneData, 1);
                   } else {
-                      sceneBlendBegin(gCurrentSceneDataPtr, 0);
+                      sceneBlendBegin(gCurrentSceneData, 0);
                   }
               } else {
-                  if (((Rec_func_800CA98C_D_800E545C *) gCurrentMenuPtr)->mC & 0x20) {
-                      sceneBlendBegin(((Rec_func_800CA98C_D_800E545C *) gCurrentMenuPtr)->m1C, 1);
+                  if (((Rec_func_800CA98C_D_800E545C *) gCurrentMenu)->mC & 0x20) {
+                      sceneBlendBegin(((Rec_func_800CA98C_D_800E545C *) gCurrentMenu)->m1C, 1);
                   } else {
-                      sceneBlendBegin(((Rec_func_800CA98C_D_800E545C *) gCurrentMenuPtr)->m1C, 0);
+                      sceneBlendBegin(((Rec_func_800CA98C_D_800E545C *) gCurrentMenu)->m1C, 0);
                   }
               }
-              if (gActiveRecordIndex > 0) {
-                  temp_v0_3 = (u16) gActiveRecordIndex - 1;
-                  gCurrentMenuPtr = *(s32 *)(((s32) (temp_v0_3 << 0x10) >> 0xE) + (u8 *)&D_800E5400);
-                  gActiveRecordIndex = temp_v0_3;
+              if (gMenuStackDepth > 0) {
+                  newDepth = (u16) gMenuStackDepth - 1;
+                  gCurrentMenu = *(s32 *)(((s32) (newDepth << 0x10) >> 0xE) + (u8 *)&gMenuStack);
+                  gMenuStackDepth = newDepth;
               } else {
-                  gCurrentMenuPtr = &D_800DD070;
+                  gCurrentMenu = &gRootMenu;
               }
           } else {
-              if (!((((Rec_func_800CA98C_D_800E545C *) gCurrentMenuPtr)->mC) & 4)) {
-                  { s32 __add_a = ((s32) ((u16) gActiveRecordIndex << 0x10) >> 0xE); s32 __add_b = &D_800E5400; temp_v0_4 = __add_b + __add_a; }
-                  gActiveRecordIndex = (u16) gActiveRecordIndex + 1;
-                  *temp_v0_4 = gCurrentMenuPtr;
+              if (!((((Rec_func_800CA98C_D_800E545C *) gCurrentMenu)->mC) & 4)) {
+                  { s32 __add_a = ((s32) ((u16) gMenuStackDepth << 0x10) >> 0xE); s32 __add_b = &gMenuStack; stackSlot = __add_b + __add_a; }
+                  gMenuStackDepth = (u16) gMenuStackDepth + 1;
+                  *stackSlot = gCurrentMenu;
               }
-              gCurrentMenuPtr = gActiveDataPtr;
-              (((Rec_func_800CA98C_D_800E5460 *) gActiveDataPtr)->m6) = 0;
-              if ((((Rec_func_800CA98C_D_800E5460 *) gActiveDataPtr)->mC) & 0x20) {
-                  sceneBlendBegin((((Rec_func_800CA98C_D_800E5460 *) gActiveDataPtr)->m1C), 0);
+              gCurrentMenu = gNextMenu;
+              (((Rec_func_800CA98C_D_800E5460 *) gNextMenu)->m6) = 0;
+              if ((((Rec_func_800CA98C_D_800E5460 *) gNextMenu)->mC) & 0x20) {
+                  sceneBlendBegin((((Rec_func_800CA98C_D_800E5460 *) gNextMenu)->m1C), 0);
               } else {
-                  sceneBlendBegin((((Rec_func_800CA98C_D_800E5460 *) gActiveDataPtr)->m1C), 1);
+                  sceneBlendBegin((((Rec_func_800CA98C_D_800E5460 *) gNextMenu)->m1C), 1);
               }
           }
       }

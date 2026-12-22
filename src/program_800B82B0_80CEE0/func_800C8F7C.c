@@ -19,13 +19,16 @@ typedef struct {
 float cosf(float);
 void guMtxXFMF(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 void matrixTransposeRotation(void *, void *);
-extern Light_ gObjectSlotPool[];
+extern Light_ gPointLights[];
 extern s16 gMatrixBufferIndex;
 extern VtxList_ *D_800E54C0[][2];
 extern u8 gSceneFillR;
 extern u8 gSceneFillG;
 extern u8 gSceneFillB;
 
+/**
+ * Apply point lights to vertex colours
+ */
 void func_800C8F7C(s32 arg0, void *arg1) {
     f32 m[4][4];
     f32 px, py, pz;
@@ -51,7 +54,7 @@ void func_800C8F7C(s32 arg0, void *arg1) {
         v->cn[1] = gSceneFillG;
         v->cn[2] = gSceneFillB;
     }
-    for (k = 0, l = gObjectSlotPool; k < 10; k++, l++) {
+    for (k = 0, l = gPointLights; k < 10; k++, l++) {
         if (l->active == 0) {
             continue;
         }

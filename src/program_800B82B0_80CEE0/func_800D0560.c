@@ -13,7 +13,7 @@ typedef struct { u8 p[0x28]; s32 f[8]; } Tb;
 extern MenuItem gSelectionMenuLayout[];
 extern StrRow gControllerPakMenuStrings[];
 extern SaveRec gSaveRecords[];
-extern MenuRec *gCurrentMenuPtr;
+extern MenuRec *gCurrentMenu;
 extern Tb gSaveSlotTable;
 extern s32 gLanguageIndex;
 extern u8 *D_800E4B84[];
@@ -27,10 +27,10 @@ extern s16 D_800E4BC8;
 extern s16 D_800E4BCA;
 extern s16 D_800E4BCC;
 extern s16 D_800E4BCE;
-extern u16 gSceneStateFlags;
+extern u16 gSceneFlags;
 extern s16 gActiveSlotIndex;
 extern s16 gFadeAlpha;
-extern s32 D_800E5A40;
+extern s32 gSaveFileCount;
 extern s32 gStorageFreeSpace;
 extern s32 gSaveFileSizeTotal;
 extern s32 D_800E5624;
@@ -42,6 +42,9 @@ f32 cosf(f32);
 s32 sprintf(char *, const char *, ...);
 void queueSpriteDraw(s16 x, s16 y, s16 sx, s16 sy, s32 data, u16 flagsLo, u16 flagsHi, s32 layer, u8 red, u8 green, u8 blue, s16 extra);
 
+/**
+ * Refresh the save slot menu
+ */
 void func_800D0560(void) {
     s32 i;
     s32 e;
@@ -73,8 +76,8 @@ void func_800D0560(void) {
     sprintf(gControllerPakMenuStrings[1].text[gLanguageIndex], "%s : %d", D_800E4B84[gLanguageIndex], gStorageFreeSpace / 256);
     sprintf(gControllerPakMenuStrings[2].text[gLanguageIndex], "%s : %d", D_800E4B98[gLanguageIndex], gSaveFileSizeTotal / 256);
     sprintf(gControllerPakMenuStrings[3].text[gLanguageIndex], "%s : 1", D_800E4BAC[gLanguageIndex]);
-    sprintf(gControllerPakMenuStrings[4].text[gLanguageIndex], "%s : %d", D_800E4B5C[gLanguageIndex], 16 - D_800E5A40);
-    sprintf(gControllerPakMenuStrings[5].text[gLanguageIndex], "%s : %d", D_800E4B70[gLanguageIndex], D_800E5A40);
+    sprintf(gControllerPakMenuStrings[4].text[gLanguageIndex], "%s : %d", D_800E4B5C[gLanguageIndex], 16 - gSaveFileCount);
+    sprintf(gControllerPakMenuStrings[5].text[gLanguageIndex], "%s : %d", D_800E4B70[gLanguageIndex], gSaveFileCount);
     gSelectionMenuLayout[3].next = 3;
     gSelectionMenuLayout[7].next = 7;
     gSelectionMenuLayout[3].flags |= 0x80;
@@ -93,23 +96,23 @@ void func_800D0560(void) {
     if (gMenuRowBase + 5 < max) {
         queueSpriteDraw(D_800E4BCC, D_800E4BCE, 0x20, 0x10, D_800E5624, 0, 3, 0xFF, 0xFF, 0xFF, (gFadeAlpha >= alpha) ? (alpha = 0) : (alpha -= gFadeAlpha), 0);
     }
-    if (!(gSceneStateFlags & 8)) {
-        if (gCurrentMenuPtr->state >= 3) {
-            if (gCurrentMenuPtr->state >= 6) {
+    if (!(gSceneFlags & 8)) {
+        if (gCurrentMenu->state >= 3) {
+            if (gCurrentMenu->state >= 6) {
                 if (gMenuRowBase + 5 < max) {
                     gMenuRowBase++;
-                    gCurrentMenuPtr->state = 5;
+                    gCurrentMenu->state = 5;
                 }
-            } else if (gCurrentMenuPtr->state < 5 && gMenuRowBase > 0) {
+            } else if (gCurrentMenu->state < 5 && gMenuRowBase > 0) {
                 gMenuRowBase--;
-                gCurrentMenuPtr->state = 5;
+                gCurrentMenu->state = 5;
             }
         }
         if (gSaveSlotTable.f[gActiveSlotIndex] & 0x4000) {
-            if (gCurrentMenuPtr->state >= 3) {
-                gCurrentMenuPtr->state = D_80176332;
+            if (gCurrentMenu->state >= 3) {
+                gCurrentMenu->state = D_80176332;
             } else {
-                gCurrentMenuPtr->state = 2;
+                gCurrentMenu->state = 2;
             }
         }
     }

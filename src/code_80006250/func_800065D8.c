@@ -58,10 +58,10 @@ typedef struct BootHeader {
     s32 magic;
 } BootHeader;
 
-extern Q spTaskQueue;
+extern Q gSpTaskQueue;
 extern char *pfsErrorMsg;
 extern char gOnlyGfxAudioTasksErrorText[];
-extern u8 D_80022090[4];
+extern u8 gOptionsRowSavedValues[4];
 extern f32 D_800220BC;
 extern f32 D_800220C0;
 extern BootHeader *D_800220C4;
@@ -72,8 +72,8 @@ extern u32 D_800233C0;
 extern f32 gSfxVolumeLevel;
 extern f32 sndMasterLevel;
 extern ViMode D_80028E10[];
-extern char D_80046568[];
-extern char D_80046580[];
+extern char gGfxMsgQueue[];
+extern char gViRetraceQueue[];
 
 s32 osRecvMesg(void *, void *, s32);
 void osSetEventMesg(s32, void *, s32);
@@ -90,6 +90,9 @@ s32 osSendMesg(void *, s32, s32);
 s32 osViGetCurrentMode(void);
 void pfsPostRequest(s32);
 
+/**
+ * Graphics task thread main loop
+ */
 void func_800065D8(void *arg) {
     u32 msg;
     u32 count;
@@ -99,27 +102,27 @@ void func_800065D8(void *arg) {
     Task *p;
 
     count = 0;
-    spTaskQueue.m0 = NULL;
-    spTaskQueue.m4 = NULL;
-    spTaskQueue.m8 = NULL;
-    spTaskQueue.mC = NULL;
-    spTaskQueue.m10 = NULL;
-    osSetEventMesg(4, D_80046568, 0);
-    osSetEventMesg(9, D_80046568, 1);
-    osSetEventMesg(0xE, D_80046568, 4);
-    osViSetEvent(D_80046568, 3, 1);
+    gSpTaskQueue.m0 = NULL;
+    gSpTaskQueue.m4 = NULL;
+    gSpTaskQueue.m8 = NULL;
+    gSpTaskQueue.mC = NULL;
+    gSpTaskQueue.m10 = NULL;
+    osSetEventMesg(4, gGfxMsgQueue, 0);
+    osSetEventMesg(9, gGfxMsgQueue, 1);
+    osSetEventMesg(0xE, gGfxMsgQueue, 4);
+    osViSetEvent(gGfxMsgQueue, 3, 1);
     func_8000DAB0();
     for (;;) {
-        osRecvMesg(D_80046568, &msg, 1);
+        osRecvMesg(gGfxMsgQueue, &msg, 1);
         switch (msg) {
         case 4:
             D_800233B2 = 0x1E;
             mode = osViGetCurrentMode();
             sndSetRequestParam(0x492);
-            D_800220C4->b[0] = D_80022090[0];
-            D_800220C4->b[1] = D_80022090[1];
-            D_800220C4->b[2] = D_80022090[2];
-            D_800220C4->b[3] = D_80022090[3];
+            D_800220C4->b[0] = gOptionsRowSavedValues[0];
+            D_800220C4->b[1] = gOptionsRowSavedValues[1];
+            D_800220C4->b[2] = gOptionsRowSavedValues[2];
+            D_800220C4->b[3] = gOptionsRowSavedValues[3];
             D_800220C4->f4 = D_800220BC;
             D_800220C4->f8 = D_800220C0;
             D_800220C4->fC = gSfxVolumeLevel;
@@ -128,10 +131,10 @@ void func_800065D8(void *arg) {
             pfsPostRequest(3);
             break;
         case 0:
-            spTaskFinish(spTaskQueue.m0);
+            spTaskFinish(gSpTaskQueue.m0);
             break;
         case 1:
-            spTaskBegin(spTaskQueue.m4);
+            spTaskBegin(gSpTaskQueue.m4);
             break;
         case 3:
             D_800233B8++;
@@ -150,17 +153,17 @@ void func_800065D8(void *arg) {
                 }
             }
             count++;
-            if (spTaskQueue.m10 != NULL && count >= D_800233C0) {
+            if (gSpTaskQueue.m10 != NULL && count >= D_800233C0) {
                 count = 0;
-                if (spTaskQueue.m10->mq != NULL) {
-                    osSendMesg(spTaskQueue.m10->mq, 2, 0);
+                if (gSpTaskQueue.m10->mq != NULL) {
+                    osSendMesg(gSpTaskQueue.m10->mq, 2, 0);
                 }
-                spTaskQueue.m10 = spTaskQueue.m10->next;
-                if (spTaskQueue.m10 != NULL) {
-                    osViSwapBuffer(spTaskQueue.m10->fb);
+                gSpTaskQueue.m10 = gSpTaskQueue.m10->next;
+                if (gSpTaskQueue.m10 != NULL) {
+                    osViSwapBuffer(gSpTaskQueue.m10->fb);
                 }
             }
-            osSendMesg(D_80046580, 3, 0);
+            osSendMesg(gViRetraceQueue, 3, 0);
             break;
         case 5:
             break;
@@ -175,30 +178,30 @@ void func_800065D8(void *arg) {
             }
             if (task->sync->kind == 1) {
                 task->flags |= 3;
-                if (spTaskQueue.m8 != NULL) {
-                    p = spTaskQueue.m8;
+                if (gSpTaskQueue.m8 != NULL) {
+                    p = gSpTaskQueue.m8;
                     while (p->link != NULL) {
                         p = p->link;
                     }
                     p->link = task;
                 } else {
-                    spTaskQueue.m8 = task;
+                    gSpTaskQueue.m8 = task;
                 }
-                if (spTaskQueue.m0 == NULL && spTaskQueue.m4 == NULL) {
+                if (gSpTaskQueue.m0 == NULL && gSpTaskQueue.m4 == NULL) {
                     spTaskQueueAdvance();
                 }
-            } else if (spTaskQueue.mC != NULL) {
+            } else if (gSpTaskQueue.mC != NULL) {
                 task->flags |= 1;
-                spTaskQueue.mC = task;
+                gSpTaskQueue.mC = task;
             } else {
                 task->flags |= 1;
-                spTaskQueue.mC = task;
-                if (spTaskQueue.m0 == NULL) {
+                gSpTaskQueue.mC = task;
+                if (gSpTaskQueue.m0 == NULL) {
                     spTaskQueueAdvance();
-                } else if (spTaskQueue.m0->sync->kind != 1) {
-                    spTaskQueue.mC = NULL;
+                } else if (gSpTaskQueue.m0->sync->kind != 1) {
+                    gSpTaskQueue.mC = NULL;
                 } else {
-                    spTaskQueue.m0->flags |= 0x10;
+                    gSpTaskQueue.m0->flags |= 0x10;
                     spSetSignalStatus();
                 }
             }

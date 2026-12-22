@@ -6,19 +6,19 @@ typedef struct { char pad0[0xC]; u16 flags; } MenuRecord;
 
 s32 guRandom(void);
 void sfxStart(s32, void *, f32);
-void func_800C5D20(f32 (*)[4], f32, f32, f32, s16, s8, f32, s32);
+void drawMenuItemModel(f32 (*)[4], f32, f32, f32, s16, s8, f32, s32);
 s16 func_800CB414(s32);
 s16 func_800CB4C8(s32);
 void playerSelectSetDone(void);
 void guRotateRPYF(f32 (*)[4], f32, f32, f32);
 
-extern s8 D_8002208C[];
+extern s8 gAvailablePadIndices[];
 extern s16 gPhase;
 extern s16 gSceneStepTable[];
 extern s16 D_80040178;
 extern s32 gSelectNamePtrTable[];
 extern s32 D_800DC6A8[];
-extern s32 D_800DD070;
+extern s32 gRootMenu;
 extern f32 D_800DD184;
 extern f32 D_800DD188;
 extern f32 D_800DD18C;
@@ -30,8 +30,8 @@ extern s32 D_800DD794;
 extern s32 D_800E34AC;
 extern s8 D_800E5392;
 extern PadState gSaveSlotTable;
-extern u16 gSceneStateFlags;
-extern s32 *gActiveDataPtr;
+extern u16 gSceneFlags;
+extern s32 *gNextMenu;
 extern s16 gPlayerSelectIndex;
 extern s16 gPlayerSelectChoice;
 extern s16 gPlayerSelectNumber;
@@ -50,7 +50,7 @@ void func_800CB70C(void) {
     u8 prev = 0;
     u8 select = 0;
 
-    if (!(gSceneStateFlags & 8)) {
+    if (!(gSceneFlags & 8)) {
         if (gPlayerSelectFeedbackActive) {
             gPlayerSelectFeedbackFrame++;
             if (gPlayerSelectFeedbackFrame == 6) {
@@ -80,12 +80,12 @@ void func_800CB70C(void) {
             }
         } else if (!gPlayerSelectLocked) {
             if (gPlayerSelectIndex <= D_80040178) {
-                if (gSaveSlotTable.buttons[D_8002208C[gPlayerSelectIndex]] & 0x200) {
+                if (gSaveSlotTable.buttons[gAvailablePadIndices[gPlayerSelectIndex]] & 0x200) {
                     prev = 1;
-                } else if (gSaveSlotTable.buttons[D_8002208C[gPlayerSelectIndex]] & 0x100) {
+                } else if (gSaveSlotTable.buttons[gAvailablePadIndices[gPlayerSelectIndex]] & 0x100) {
                     next = 1;
                 }
-                if (gSaveSlotTable.buttons[D_8002208C[gPlayerSelectIndex]] & 0x8000) {
+                if (gSaveSlotTable.buttons[gAvailablePadIndices[gPlayerSelectIndex]] & 0x8000) {
                     select = 1;
                     gPlayerSelectLocked = 1;
                 }
@@ -129,16 +129,16 @@ void func_800CB70C(void) {
             gPlayerSelectDoneFlag = 0;
             gPlayerSelectIndex++;
             if (gPlayerSelectIndex >= gPlayerSelectNumber) {
-                gActiveDataPtr = &D_800DD070;
-                gSceneStateFlags |= 0xA;
+                gNextMenu = &gRootMenu;
+                gSceneFlags |= 0xA;
                 gPlayerSelectMenuRecord.flags &= ~4;
                 if (gPhase == 1) {
-                    gActiveDataPtr = &gSceneMenuRecord;
+                    gNextMenu = &gSceneMenuRecord;
                     gPlayerSelectMenuRecord.flags |= 4;
                 } else if (gPhase == 3) {
-                    gActiveDataPtr = &D_800E34AC;
+                    gNextMenu = &D_800E34AC;
                 } else {
-                    gActiveDataPtr = &D_800DD794;
+                    gNextMenu = &D_800DD794;
                 }
             } else {
                 gSceneStepTable[gPlayerSelectIndex] = func_800CB414(gSceneStepTable[gPlayerSelectIndex]);
@@ -161,6 +161,6 @@ void func_800CB70C(void) {
         D_800DD194 = 360.0f;
     }
     guRotateRPYF(mtx, D_800DD190, D_800DD194, D_800DD198);
-    func_800C5D20(mtx, D_800DD184, D_800DD188, D_800DD18C, gPlayerSelectChoice, gPlayerSelectFeedbackFrame, 1.0f, 1);
+    drawMenuItemModel(mtx, D_800DD184, D_800DD188, D_800DD18C, gPlayerSelectChoice, gPlayerSelectFeedbackFrame, 1.0f, 1);
 }
 

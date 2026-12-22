@@ -77,8 +77,11 @@ typedef struct {
     s32 mC0;
     s32 mC4;
 } Rec_func_800CDF40_D_800DDAF8;
-extern Rec_func_800CDF40_D_800DDAF8 D_800DDAF8;
+extern Rec_func_800CDF40_D_800DDAF8 gStatsStrings;
 
+/**
+ * Format the stats screen strings
+ */
 void func_800CDF40(void) {
     s32 temp_s0;
     s32 temp_s1;
@@ -86,38 +89,38 @@ void func_800CDF40(void) {
     temp_s0 = (s32) (gSortKeys.m0 * 0.00027777778f);
     temp_s0 %= 60;
     temp_s1 = (s32) gSceneTimerSeconds[0] % 60;
-    sprintf(D_800DDAF8.m24, "TIME PLAYED  %d:%02d", temp_s0, temp_s1);
-    sprintf(D_800DDAF8.m28, "DUREE DE JEU  %d:%02d", temp_s0, temp_s1);
-    sprintf(D_800DDAF8.m2C, "SPIELZEIT  %d:%02d", temp_s0, temp_s1);
-    sprintf(D_800DDAF8.m30, "TIEMPO JUGADO  %d:%02d", temp_s0, temp_s1);
-    sprintf(D_800DDAF8.m34, "TEMPO DI GIOCO  %d:%02d", temp_s0, temp_s1);
-    sprintf(D_800DDAF8.m48, "PERCENT KILLS %d", (s32) D_800E5644);
-    sprintf(D_800DDAF8.m4C, "TUES (%%) %d", (s32) D_800E5644);
-    sprintf(D_800DDAF8.m50, &D_800BA2CC, (s32) D_800E5644);
-    sprintf(D_800DDAF8.m54, "PORCENTAJE DE BAJAS %d", (s32) D_800E5644);
-    sprintf(D_800DDAF8.m58, "PERCENTUALE UCCISI %d", (s32) D_800E5644);
-    sprintf(D_800DDAF8.m6C, "SHOTS FIRED %d", (s32) gSortKeys.m8);
-    sprintf(D_800DDAF8.m70, "NBRE DE TIRS %d", (s32) gSortKeys.m8);
-    sprintf(D_800DDAF8.m74, &D_800BA32C, (s32) gSortKeys.m8);
-    sprintf(D_800DDAF8.m78, "DISPAROS REALIZADOS %d", (s32) gSortKeys.m8);
-    sprintf(D_800DDAF8.m7C, "COLPI SPARATI %d", (s32) gSortKeys.m8);
-    sprintf(D_800DDAF8.m90, &s_SHOTS_HIT_d_800BA370, (s32) gSortKeys.mC);
-    sprintf(D_800DDAF8.m94, &s_TIRS_REUSSIS_d_800BA380, (s32) gSortKeys.mC);
-    sprintf(D_800DDAF8.m98, &s_GEFEUERTE_TREFFER_d_800BA390, (s32) gSortKeys.mC);
-    sprintf(D_800DDAF8.m9C, &s_IMPACTOS_d_800BA3A8, (s32) gSortKeys.mC);
-    sprintf(D_800DDAF8.mA0, &s_COLPI_A_SEGNO_d_800BA3B4, (s32) gSortKeys.mC);
+    sprintf(gStatsStrings.m24, "TIME PLAYED  %d:%02d", temp_s0, temp_s1);
+    sprintf(gStatsStrings.m28, "DUREE DE JEU  %d:%02d", temp_s0, temp_s1);
+    sprintf(gStatsStrings.m2C, "SPIELZEIT  %d:%02d", temp_s0, temp_s1);
+    sprintf(gStatsStrings.m30, "TIEMPO JUGADO  %d:%02d", temp_s0, temp_s1);
+    sprintf(gStatsStrings.m34, "TEMPO DI GIOCO  %d:%02d", temp_s0, temp_s1);
+    sprintf(gStatsStrings.m48, "PERCENT KILLS %d", (s32) D_800E5644);
+    sprintf(gStatsStrings.m4C, "TUES (%%) %d", (s32) D_800E5644);
+    sprintf(gStatsStrings.m50, &D_800BA2CC, (s32) D_800E5644);
+    sprintf(gStatsStrings.m54, "PORCENTAJE DE BAJAS %d", (s32) D_800E5644);
+    sprintf(gStatsStrings.m58, "PERCENTUALE UCCISI %d", (s32) D_800E5644);
+    sprintf(gStatsStrings.m6C, "SHOTS FIRED %d", (s32) gSortKeys.m8);
+    sprintf(gStatsStrings.m70, "NBRE DE TIRS %d", (s32) gSortKeys.m8);
+    sprintf(gStatsStrings.m74, &D_800BA32C, (s32) gSortKeys.m8);
+    sprintf(gStatsStrings.m78, "DISPAROS REALIZADOS %d", (s32) gSortKeys.m8);
+    sprintf(gStatsStrings.m7C, "COLPI SPARATI %d", (s32) gSortKeys.m8);
+    sprintf(gStatsStrings.m90, &s_SHOTS_HIT_d_800BA370, (s32) gSortKeys.mC);
+    sprintf(gStatsStrings.m94, &s_TIRS_REUSSIS_d_800BA380, (s32) gSortKeys.mC);
+    sprintf(gStatsStrings.m98, &s_GEFEUERTE_TREFFER_d_800BA390, (s32) gSortKeys.mC);
+    sprintf(gStatsStrings.m9C, &s_IMPACTOS_d_800BA3A8, (s32) gSortKeys.mC);
+    sprintf(gStatsStrings.mA0, &s_COLPI_A_SEGNO_d_800BA3B4, (s32) gSortKeys.mC);
     if (gSortKeys.m8 == 0.0f) {
-        sprintf(D_800DDAF8.mB4, "SHOT HIT PERCENT 100");
-        sprintf(D_800DDAF8.mB8, &s_TIRS_REUSSIS_100_800BA3C8);
-        sprintf(D_800DDAF8.mBC, &s_GEFEUERTE_TREFFER_IN_100_800BA3E0);
-        sprintf(D_800DDAF8.mC0, "PORCENTAJE DE IMPACTOS 100");
-        sprintf(D_800DDAF8.mC4, "PERCENTUALE COLPI A SEGNO 100");
+        sprintf(gStatsStrings.mB4, "SHOT HIT PERCENT 100");
+        sprintf(gStatsStrings.mB8, &s_TIRS_REUSSIS_100_800BA3C8);
+        sprintf(gStatsStrings.mBC, &s_GEFEUERTE_TREFFER_IN_100_800BA3E0);
+        sprintf(gStatsStrings.mC0, "PORCENTAJE DE IMPACTOS 100");
+        sprintf(gStatsStrings.mC4, "PERCENTUALE COLPI A SEGNO 100");
         return;
     }
-    sprintf(D_800DDAF8.mB4, &s_SHOT_HIT_PERCENT_d_800BA3FC, (s32) ((gSortKeys.mC / gSortKeys.m8) * 100.0f));
-    sprintf(D_800DDAF8.mB8, &s_TIRS_REUSSIS_d_800BA410, (s32) ((gSortKeys.mC / gSortKeys.m8) * 100.0f));
-    sprintf(D_800DDAF8.mBC, &s_GEFEUERTE_TREFFER_IN_d_800BA428, (s32) ((gSortKeys.mC / gSortKeys.m8) * 100.0f));
-    sprintf(D_800DDAF8.mC0, &s_PORCENTAJE_DE_IMPACTOS_d_800BA444, (s32) ((gSortKeys.mC / gSortKeys.m8) * 100.0f));
-    sprintf(D_800DDAF8.mC4, &s_PERCENTUALE_COLPI_A_800BA460, (s32) ((gSortKeys.mC / gSortKeys.m8) * 100.0f));
+    sprintf(gStatsStrings.mB4, &s_SHOT_HIT_PERCENT_d_800BA3FC, (s32) ((gSortKeys.mC / gSortKeys.m8) * 100.0f));
+    sprintf(gStatsStrings.mB8, &s_TIRS_REUSSIS_d_800BA410, (s32) ((gSortKeys.mC / gSortKeys.m8) * 100.0f));
+    sprintf(gStatsStrings.mBC, &s_GEFEUERTE_TREFFER_IN_d_800BA428, (s32) ((gSortKeys.mC / gSortKeys.m8) * 100.0f));
+    sprintf(gStatsStrings.mC0, &s_PORCENTAJE_DE_IMPACTOS_d_800BA444, (s32) ((gSortKeys.mC / gSortKeys.m8) * 100.0f));
+    sprintf(gStatsStrings.mC4, &s_PERCENTUALE_COLPI_A_800BA460, (s32) ((gSortKeys.mC / gSortKeys.m8) * 100.0f));
 }
 

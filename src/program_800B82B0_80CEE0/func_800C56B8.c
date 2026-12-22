@@ -16,7 +16,7 @@ extern SaveRecord gSaveRecords[16];
 extern u8 gSaveFileTagStr[4];
 extern s32 gPakRequestBuf;
 extern s32 gStorageFreeSpace;
-extern s32 D_800E5A40;
+extern s32 gSaveFileCount;
 extern s32 gSaveFileSizeTotal;
 extern s32 gMatchingSaveFileCount;
 extern char D_800B8A84[];
@@ -27,12 +27,13 @@ s32 sprintf(char *, const char *, ...);
 void debugPrintf(const char *, ...);
 s32 textCodeToAscii(s32);
 
+/* Scans the 16 controller pak slots into gSaveRecords: marks each slot as this game's save, another game's, or empty, totals the save sizes, and counts this game's saves. Then picks the first tag letter that no save uses yet. Returns the first pak error code, or 0. */
 s32 func_800C56B8(void) {
     s32 i;
     s32 j;
     s32 ret;
 
-    D_800E5A40 = 0;
+    gSaveFileCount = 0;
     gSaveFileSizeTotal = 0;
     for (i = 0; i < 16; i++) {
         ret = pfsRequest(0x12, &gPakRequestBuf, i, &gSaveRecords[i], 0, 0, 0, 0, 0);
@@ -42,7 +43,7 @@ s32 func_800C56B8(void) {
             }
             gSaveFileSizeTotal += gSaveRecords[i].size;
             gSaveRecords[i].index = i;
-            D_800E5A40++;
+            gSaveFileCount++;
         } else if (ret == 5) {
             sprintf(gSaveRecords[i].name, "EMPTY");
         } else {

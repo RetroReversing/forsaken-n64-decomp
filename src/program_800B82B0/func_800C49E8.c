@@ -14,52 +14,52 @@ typedef struct {
 } Head;
 
 extern Head gMemBlockList;
-extern s32 D_800DBAB0[];
+extern s32 gMemAlignValues[];
 
 Blk *memBlockAlloc(void);
 void memBlockAppend(Blk *a, Blk *b);
 s32 func_800C4FC0(void);
 
-s32 func_800C49E8(s32 arg0, u32 arg1) {
-    u32 s1;
-    Blk *s0;
-    Blk *s2;
-    s32 s3;
-    s32 s4;
-    s32 s5;
-    s32 v;
+/* Allocates allocSize bytes aligned to gMemAlignValues[alignIndex] from the first free block that fits, splitting that block and linking the new block into the used list; returns the block's address or 0. */ s32 func_800C49E8(s32 allocSize, u32 alignIndex) {
+    u32 blockSize;
+    Blk *freeBlock;
+    Blk *newBlock;
+    s32 freeAddr;
+    s32 padBytes;
+    s32 alignedAddr;
+    s32 alignValue;
 
-    s1 = (arg0 + 7) & ~7;
-    if (s1 != 0) {
-        if (arg1 < 0x81U) {
-            s0 = gMemBlockList.head;
-            if (s0 != NULL) {
+    blockSize = (allocSize + 7) & ~7;
+    if (blockSize != 0) {
+        if (alignIndex < 0x81U) {
+            freeBlock = gMemBlockList.head;
+            if (freeBlock != NULL) {
                 do {
-                    if (s0->size >= s1) {
-                        s2 = memBlockAlloc();
-                        s3 = s0->f8;
-                        v = D_800DBAB0[arg1];
-                        { { s5 = (s3 + v) & -v; } }
-                        s4 = s5 - s3;
-                        if (s0->size >= s1 + s4) {
+                    if (freeBlock->size >= blockSize) {
+                        newBlock = memBlockAlloc();
+                        freeAddr = freeBlock->f8;
+                        alignValue = gMemAlignValues[alignIndex];
+                        { { alignedAddr = (freeAddr + alignValue) & -alignValue; } }
+                        padBytes = alignedAddr - freeAddr;
+                        if (freeBlock->size >= blockSize + padBytes) {
                             if (gMemBlockList.second != NULL) {
-                                memBlockAppend(s2, gMemBlockList.second);
+                                memBlockAppend(newBlock, gMemBlockList.second);
                             } else {
-                                gMemBlockList.second = s2;
+                                gMemBlockList.second = newBlock;
                             }
-                            s1 += s4;
-                            s2->f8 = s3;
-                            s2->fC = s5;
-                            s2->size = s1;
-                            s0->f8 += s1;
-                            s0->fC += s1;
-                            s0->size -= s1;
+                            blockSize += padBytes;
+                            newBlock->f8 = freeAddr;
+                            newBlock->fC = alignedAddr;
+                            newBlock->size = blockSize;
+                            freeBlock->f8 += blockSize;
+                            freeBlock->fC += blockSize;
+                            freeBlock->size -= blockSize;
                             func_800C4FC0();
-                            return s2->fC;
+                            return newBlock->fC;
                         }
                     }
-                    s0 = s0->next;
-                } while (s0 != NULL);
+                    freeBlock = freeBlock->next;
+                } while (freeBlock != NULL);
             }
         }
     }

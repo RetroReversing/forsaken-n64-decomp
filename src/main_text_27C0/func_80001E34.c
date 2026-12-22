@@ -3,9 +3,9 @@
 void debugPrintf();
 void piReadWord(int, u32 *);
 extern u32 osTvType;
-extern u32 D_80000304;
-extern u32 D_80000308;
-extern u32 D_8000030C;
+extern u32 osRomType;
+extern u32 osRomBase;
+extern u32 osResetType;
 extern u32 D_80000314;
 extern s32 osMemSize;
 extern int gN64InfoBannerText;
@@ -29,30 +29,30 @@ extern int gResetTypeColdText;
 extern int gResetTypeNmiText;
 extern int gResetTypeUnknownErrorFmt;
 
-void func_80001E34(void) {
+/* Prints the boot banner with the N64 hardware details: release version, RCP and chip versions, DRAM size, TV type, ROM type and base, and reset type. */ void func_80001E34(void) {
     union { u32 w; u8 b[4]; } sp10;
-    s32 temp_a2;
-    s32 var_a1;
-    u32 temp_s0;
+    s32 releaseWord;
+    s32 memSize;
+    u32 rcpVersion;
 
     piReadWord(0xC, &sp10.w);
-    temp_s0 = *(u32 *)0xA4300004;
+    rcpVersion = *(u32 *)0xA4300004;
     debugPrintf(&gN64InfoBannerText);
-    temp_a2 = sp10.w >> 8;
-    debugPrintf(&gReleaseVersionFormat, (temp_a2 & 0xFFFF) / 10, (temp_a2 & 0xFFFF) % 10, sp10.b[3]);
-    if (temp_s0 == 0x01010101) {
+    releaseWord = sp10.w >> 8;
+    debugPrintf(&gReleaseVersionFormat, (releaseWord & 0xFFFF) / 10, (releaseWord & 0xFFFF) % 10, sp10.b[3]);
+    if (rcpVersion == 0x01010101) {
         debugPrintf(&gRcpVersion1StrText);
-    } else if (temp_s0 == 0x02020102) {
+    } else if (rcpVersion == 0x02020102) {
         debugPrintf(&gRcpVersion2StrText);
     } else {
-        debugPrintf(&gIoVersionFmtText, temp_s0 & 0xFF);
-        debugPrintf(&gRacVersionFmtText, (temp_s0 >> 8) & 0xFF);
-        debugPrintf(&gRdpVersionFmtText, (temp_s0 >> 0x10) & 0xFF);
-        debugPrintf(&gRspVersionFmtText, temp_s0 >> 0x18);
+        debugPrintf(&gIoVersionFmtText, rcpVersion & 0xFF);
+        debugPrintf(&gRacVersionFmtText, (rcpVersion >> 8) & 0xFF);
+        debugPrintf(&gRdpVersionFmtText, (rcpVersion >> 0x10) & 0xFF);
+        debugPrintf(&gRspVersionFmtText, rcpVersion >> 0x18);
     }
     debugPrintf(&gPifVersionFmtText, D_80000314);
-    var_a1 = osMemSize;
-    debugPrintf(&gDramSizeFmtText, var_a1 / 0x400);
+    memSize = osMemSize;
+    debugPrintf(&gDramSizeFmtText, memSize / 0x400);
     if (osTvType == 0) {
         debugPrintf(&gVideoModePalText);
     } else if (osTvType == 1) {
@@ -60,21 +60,21 @@ void func_80001E34(void) {
     } else {
         debugPrintf(&gVideoModeUnknownErrorFmt, osTvType);
     }
-    debugPrintf(&gRomBaseAddrFmtText, D_80000308);
-    if (D_80000304 == 0) {
+    debugPrintf(&gRomBaseAddrFmtText, osRomBase);
+    if (osRomType == 0) {
         debugPrintf(&gRomTypeCartridgeText);
-    } else if (D_80000304 == 1) {
+    } else if (osRomType == 1) {
         debugPrintf(&gRomTypeBulkMediaText);
     } else {
-        debugPrintf(&gRomTypeUnknownErrorFmt, D_80000304);
+        debugPrintf(&gRomTypeUnknownErrorFmt, osRomType);
     }
-    if (D_8000030C == 0) {
+    if (osResetType == 0) {
         debugPrintf(&gResetTypeColdText);
         return;
     }
-    if (D_8000030C == 1) {
+    if (osResetType == 1) {
         debugPrintf(&gResetTypeNmiText);
         return;
     }
-    debugPrintf(&gResetTypeUnknownErrorFmt, D_8000030C);
+    debugPrintf(&gResetTypeUnknownErrorFmt, osResetType);
 }

@@ -3,39 +3,40 @@
 typedef struct {
     f32 *out;
     s64 time;
-} Rec;
+} TimerRecord;
 
-extern u32 D_80023830;
-extern Rec D_8008C250[];
+extern u32 gTimerRecordCount;
+extern TimerRecord gTimerRecords[];
 s64 osGetTime(void);
 
-void func_8000AD90(f32 *out, s32 mode) {
-    s16 i;
+/* Stops the timer record that was started for dest: stores the elapsed time in dest, converted by mode (0 = 60 Hz frames, 1 = raw OS ticks, 2 = microseconds, 3 = nanoseconds). Each record is used once. */
+void func_8000AD90(f32 *dest, s32 mode) {
+    s16 idx;
     f32 now;
     f32 start;
-    f32 diff;
+    f32 elapsed;
 
-    for (i = 0; (u32) i < D_80023830; i++) {
-        if (D_8008C250[i].out == out) {
-            if (D_8008C250[i].time == -1) {
+    for (idx = 0; (u32) idx < gTimerRecordCount; idx++) {
+        if (gTimerRecords[idx].out == dest) {
+            if (gTimerRecords[idx].time == -1) {
                 return;
             }
             now = (u64) osGetTime();
-            start = (u64) D_8008C250[i].time;
-            D_8008C250[i].time = -1;
-            diff = now - start;
+            start = (u64) gTimerRecords[idx].time;
+            gTimerRecords[idx].time = -1;
+            elapsed = now - start;
             switch (mode) {
             case 0:
-                *D_8008C250[i].out = diff * 1.2787724e-06f;
+                *gTimerRecords[idx].out = elapsed * 1.2787724e-06f;
                 break;
             case 1:
-                *D_8008C250[i].out = diff;
+                *gTimerRecords[idx].out = elapsed;
                 break;
             case 2:
-                *D_8008C250[i].out = (((u64) diff * 64) / 3000);
+                *gTimerRecords[idx].out = (((u64) elapsed * 64) / 3000);
                 break;
             case 3:
-                *D_8008C250[i].out = (((u64) diff * 64) / 3);
+                *gTimerRecords[idx].out = (((u64) elapsed * 64) / 3);
                 break;
             }
         }

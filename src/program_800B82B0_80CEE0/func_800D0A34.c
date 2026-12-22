@@ -8,7 +8,7 @@ typedef struct {
 } MenuItem;
 typedef struct { u8 pad[6]; s16 state; } MenuPage;
 typedef struct { u8 p[0x28]; s32 f[8]; } Tb;
-extern MenuItem D_800E4954[];
+extern MenuItem gSaveListItems[];
 extern MenuPage gMenuPageInfo;
 extern Tb gSaveSlotTable;
 extern s32 gLanguageIndex;
@@ -16,13 +16,13 @@ extern s32 gMenuRowBase;
 extern s32 gMatchingSaveFileCount;
 extern s32 D_800E5624;
 extern s32 D_800E5628;
-extern f32 D_800E4BD0;
-extern f32 D_800E4BD4;
+extern f32 gSaveArrowBobAngle;
+extern f32 gSaveArrowBobSpeed;
 extern s16 D_800E4BD8;
 extern s16 D_800E4BDA;
 extern s16 D_800E4BDC;
 extern s16 D_800E4BDE;
-extern u16 gSceneStateFlags;
+extern u16 gSceneFlags;
 extern s16 gActiveSlotIndex;
 extern s16 gFadeAlpha;
 u8 *stringCopyEnd(u8 *dest, u8 *src);
@@ -32,41 +32,41 @@ void *saveRecordFindUsed(s32 wantedIndex);
 char *strcpy(char *, const char *);
 
 void func_800D0A34(void) {
-    s32 i;
-    u8 *rec;
-    s32 alpha;
+    s32 row;
+    u8 *saveRec;
+    s32 arrowAlpha;
 
-    for (i = 0; i < 7; i++) {
-        D_800E4954[i + 2].flags = 0x100;
-        rec = saveRecordFindUsed(i + gMenuRowBase);
-        if (rec == NULL) {
-            D_800E4954[i + 1].next = i + 1;
-            D_800E4954[i + 1].flags |= 0x40;
+    for (row = 0; row < 7; row++) {
+        gSaveListItems[row + 2].flags = 0x100;
+        saveRec = saveRecordFindUsed(row + gMenuRowBase);
+        if (saveRec == NULL) {
+            gSaveListItems[row + 1].next = row + 1;
+            gSaveListItems[row + 1].flags |= 0x40;
             break;
         }
-        stringCopyEnd(D_800E4954[i + 2].text[gLanguageIndex], rec + 0x20);
+        stringCopyEnd(gSaveListItems[row + 2].text[gLanguageIndex], saveRec + 0x20);
     }
-    for (; i < 7; i++) {
-        strcpy((char *)D_800E4954[i + 2].text[gLanguageIndex], "    ");
+    for (; row < 7; row++) {
+        strcpy((char *)gSaveListItems[row + 2].text[gLanguageIndex], "    ");
     }
-    D_800E4954[8].next = 8;
-    D_800E4954[2].next = 2;
-    D_800E4954[8].flags |= 0x40;
-    D_800E4954[2].flags |= 0x80;
-    D_800E4BD0 += D_800E4BD4;
-    alpha = (u8)(cosf(D_800E4BD0) * 64.0f) + 0xB4;
-    if (gFadeAlpha < alpha) {
-        alpha -= gFadeAlpha;
+    gSaveListItems[8].next = 8;
+    gSaveListItems[2].next = 2;
+    gSaveListItems[8].flags |= 0x40;
+    gSaveListItems[2].flags |= 0x80;
+    gSaveArrowBobAngle += gSaveArrowBobSpeed;
+    arrowAlpha = (u8)(cosf(gSaveArrowBobAngle) * 64.0f) + 0xB4;
+    if (gFadeAlpha < arrowAlpha) {
+        arrowAlpha -= gFadeAlpha;
     } else {
-        alpha = 0;
+        arrowAlpha = 0;
     }
     if (gMenuRowBase > 0) {
-        queueSpriteDraw(D_800E4BD8, D_800E4BDA, 0x20, 0x10, D_800E5628, 0, 3, 0xFF, 0xFF, 0xFF, (gFadeAlpha >= alpha) ? (alpha = 0) : (alpha -= gFadeAlpha), 0);
+        queueSpriteDraw(D_800E4BD8, D_800E4BDA, 0x20, 0x10, D_800E5628, 0, 3, 0xFF, 0xFF, 0xFF, (gFadeAlpha >= arrowAlpha) ? (arrowAlpha = 0) : (arrowAlpha -= gFadeAlpha), 0);
     }
     if (gMenuRowBase + 7 < gMatchingSaveFileCount) {
-        queueSpriteDraw(D_800E4BDC, D_800E4BDE, 0x20, 0x10, D_800E5624, 0, 3, 0xFF, 0xFF, 0xFF, (gFadeAlpha >= alpha) ? (alpha = 0) : (alpha -= gFadeAlpha), 0);
+        queueSpriteDraw(D_800E4BDC, D_800E4BDE, 0x20, 0x10, D_800E5624, 0, 3, 0xFF, 0xFF, 0xFF, (gFadeAlpha >= arrowAlpha) ? (arrowAlpha = 0) : (arrowAlpha -= gFadeAlpha), 0);
     }
-    if (!(gSceneStateFlags & 8)) {
+    if (!(gSceneFlags & 8)) {
         if (gMenuPageInfo.state >= 2) {
             if (gMenuPageInfo.state >= 6) {
                 if (gMenuRowBase + 7 < gMatchingSaveFileCount) {
@@ -87,4 +87,3 @@ void func_800D0A34(void) {
         }
     }
 }
-

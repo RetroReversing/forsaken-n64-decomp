@@ -2,35 +2,35 @@
 #line 1 "func.c"
 s32 debugPrintf();
 s32 checksumBytes();
-extern char gDebugStringTable[];
-extern char D_80023430[];
+extern char gChecksumMismatchFmt[];
+extern char sStackRegions[];
 
-s32 checkStackSlot(s32 arg0) {
-    s32 *var_s0;
-    s32 var_s1;
-    s32 once;
-    s32 *node;
+/* Walks one slot's guard region list; returns the 1-based index of the first bad region (|0x8000 on checksum mismatch), or 0 if intact. */ s32 checkStackSlot(s32 slot) {
+    s32 *entry;
+    s32 index;
+    s32 mode;
+    s32 *data;
 
-    var_s1 = 1;
-    var_s0 = (s32 *)(D_80023430 + arg0 * 0x14);
-    while (var_s0 != NULL) {
-        node = (s32 *)var_s0[0];
-        if (node != NULL) {
-            once = var_s0[1];
-            if (once == 0) {
-                if (*node != 0xFACEFACE) {
-                    return var_s1;
+    index = 1;
+    entry = (s32 *)(sStackRegions + slot * 0x14);
+    while (entry != NULL) {
+        data = (s32 *)entry[0];
+        if (data != NULL) {
+            mode = entry[1];
+            if (mode == 0) {
+                if (*data != 0xFACEFACE) {
+                    return index;
                 }
-            } else if (once == 1) {
-                if (var_s0[3] != checksumBytes(node, var_s0[2])) {
-                    debugPrintf(gDebugStringTable, var_s0[3], checksumBytes((s32 *)var_s0[0], var_s0[2]));
-                    var_s0[3] = checksumBytes((s32 *)var_s0[0], var_s0[2]);
-                    return var_s1 | 0x8000;
+            } else if (mode == 1) {
+                if (entry[3] != checksumBytes(data, entry[2])) {
+                    debugPrintf(gChecksumMismatchFmt, entry[3], checksumBytes((s32 *)entry[0], entry[2]));
+                    entry[3] = checksumBytes((s32 *)entry[0], entry[2]);
+                    return index | 0x8000;
                 }
             }
         }
-        var_s0 = (s32 *)var_s0[4];
-        var_s1++;
+        entry = (s32 *)entry[4];
+        index++;
     }
     return 0;
 }

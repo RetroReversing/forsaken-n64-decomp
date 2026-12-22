@@ -1,81 +1,86 @@
 #include "decompdecomp_sync_ef50537ec77316eb192f.h"
 #line 1 "func.c"
 extern s32 pfsRequest(s32, void *, u8, s32, s32, s32, u8 *, s32, s32);
-extern u8 D_80022090;
+extern u8 gOptionsRowSavedValues;
 extern s16 gPhase;
-extern s16 gPhaseIndex;
+extern s16 gMenuSlotIndex;
 extern s32 gPhaseFlags;
 extern s32 gLanguageIndex;
 extern f32 D_800220BC;
 extern f32 D_800220C0;
 extern f32 gSfxVolumeLevel;
 extern f32 sndMasterLevel;
-extern u8 slotStates;
-extern s16 D_8004010E;
+extern u8 gMenuSlotStates;
+extern s16 gSceneStepStride;
 extern s32 D_8004013C;
 extern s16 gSceneStepTable;
-extern u16 gSlotCountdown;
-extern u16 slotFrameCount;
+extern u16 gMenuCol;
+extern u16 gMenuRow;
 extern s16 D_80040178;
 extern s32 gSceneMenuRecord;
 extern s32 D_800E4494;
-extern u16 gSceneStateFlags;
-extern s32 *gActiveDataPtr;
+extern u16 gSceneFlags;
+extern s32 *gNextMenu;
 extern s32 gPakRequestBuf;
-typedef struct { u8 pad0[0x20]; u8 name[0x15]; u8 m35; u8 m36; u8 m37; } SaveRec;
+typedef struct { u8 pad0[0x20]; u8 name[0x15]; u8 pakFile; u8 status; u8 m37; } SaveRec;
 extern SaveRec gSaveRecords[];
 extern s32 gCurrentRecordIndex;
 
-struct un4 { u8 b[4]; };
+typedef struct { u8 b[4]; } Bytes4;
 
+/* Reads the save for gCurrentRecordIndex from the controller pak into a 256-byte
+ * buffer, checks the byte-sum checksum at 0x48 and the 0xC0D0FACE magic at 0x44,
+ * then restores the saved game state. Points gNextMenu at the record menu on
+ * success or the error menu on failure. */
 void func_800CFDC4(void) {
-    u8 sp28[0x100];
-    s32 var_a1;
-    s32 var_a3;
+    u8 saveBuf[0x100];
+    s32 checksum;
+    s32 status;
     s32 i;
-    u8 *p;
+    u8 *src;
 
-    var_a3 = pfsRequest(0xF, &gPakRequestBuf, gSaveRecords[gCurrentRecordIndex].m35, 0, 0, 0x100, sp28, 0, 0);
-    if (var_a3 == 0) {
-        p = sp28;
-        var_a1 = 0;
+    status = pfsRequest(0xF, &gPakRequestBuf, gSaveRecords[gCurrentRecordIndex].pakFile, 0, 0, 0x100, saveBuf, 0, 0);
+    if (status == 0) {
+        src = saveBuf;
+        checksum = 0;
         for (i = 0x47; i >= 0; i--) {
-            var_a1 += *p++;
+            checksum += *src++;
         }
-        if (var_a1 == *(s32 *)(sp28 + 0x48)) {
-            if (*(s32 *)(sp28 + 0x44) != (s32)0xC0D0FACE) {
-                var_a3 = 1;
+        if (checksum == *(s32 *)(saveBuf + 0x48)) {
+            if (*(s32 *)(saveBuf + 0x44) != (s32)0xC0D0FACE) {
+                status = 1;
             } else {
                 for (i = 0; i < 0x1E; i++) {
-                    (&slotStates)[i] = sp28[i];
+                    (&gMenuSlotStates)[i] = saveBuf[i];
                 }
                 for (i = 0; i < 4; i++) {
-                    (&D_80022090)[i] = sp28[0x1E + i];
+                    (&gOptionsRowSavedValues)[i] = saveBuf[0x1E + i];
                 }
-                *(struct un4 *)&D_8004013C = *(struct un4 *)(sp28 + 0x24);
+                *(Bytes4 *)&D_8004013C = *(Bytes4 *)(saveBuf + 0x24);
                 gPhase = 1;
                 D_80040178 = 0;
-                D_8004010E = 0;
-                gSceneStepTable = sp28[0x22];
-                gPhaseIndex = sp28[0x23];
-                D_800220C0 = *(f32 *)(sp28 + 0x28);
-                D_800220BC = *(f32 *)(sp28 + 0x2C);
-                gSfxVolumeLevel = *(f32 *)(sp28 + 0x30);
-                sndMasterLevel = *(f32 *)(sp28 + 0x34);
-                gSlotCountdown = *(u16 *)(sp28 + 0x38);
-                slotFrameCount = *(u16 *)(sp28 + 0x3A);
-                gPhaseFlags = *(s32 *)(sp28 + 0x3C);
-                gLanguageIndex = *(s32 *)(sp28 + 0x40);
+                gSceneStepStride = 0;
+                gSceneStepTable = saveBuf[0x22];
+                gMenuSlotIndex = saveBuf[0x23];
+                D_800220C0 = *(f32 *)(saveBuf + 0x28);
+                D_800220BC = *(f32 *)(saveBuf + 0x2C);
+                gSfxVolumeLevel = *(f32 *)(saveBuf + 0x30);
+                sndMasterLevel = *(f32 *)(saveBuf + 0x34);
+                gMenuCol = *(u16 *)(saveBuf + 0x38);
+                gMenuRow = *(u16 *)(saveBuf + 0x3A);
+                gPhaseFlags = *(s32 *)(saveBuf + 0x3C);
+                gLanguageIndex = *(s32 *)(saveBuf + 0x40);
                 gPhaseFlags = (gPhaseFlags & ~0x13BF) | 0x40;
             }
         } else {
-            var_a3 = 1;
+            status = 1;
         }
     }
-    if (var_a3 != 0) {
-        gActiveDataPtr = &D_800E4494;
+    if (status != 0) {
+        gNextMenu = &D_800E4494;
     } else {
-        gActiveDataPtr = &gSceneMenuRecord;
+        gNextMenu = &gSceneMenuRecord;
     }
-    gSceneStateFlags |= 0xA;
+    gSceneFlags |= 0xA;
 }
+

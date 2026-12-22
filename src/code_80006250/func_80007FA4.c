@@ -29,62 +29,66 @@ void alLink(void *, void *);
 void alUnlink(void *);
 s32 osPiStartDma(void *, s32, s32, u32, void *, u32, void *);
 
+/* Returns the physical address of the audio data at addr for len bytes. Uses a
+ * 512-byte buffer already holding that range if one exists, otherwise takes the
+ * least recently used free buffer and starts a DMA into it. The address offset
+ * within the 2-byte-aligned block is added back to the result. */
 s32 func_80007FA4(s32 addr, s32 len, void *state) {
-    void *freeBuffer;
+    void *buf;
     s32 delta = 0;
-    DMABuffer *dmaPtr;
-    DMABuffer *lastDmaPtr;
+    DMABuffer *node;
+    DMABuffer *prevNode;
     s32 addrEnd;
     s32 buffEnd;
 
-    lastDmaPtr = 0;
-    dmaPtr = audioNodeList.firstUsed;
+    prevNode = 0;
+    node = audioNodeList.firstUsed;
     addrEnd = addr + len;
-    while (dmaPtr) {
-        buffEnd = dmaPtr->startAddr + 0x200;
-        if (dmaPtr->startAddr > addr) {
+    while (node) {
+        buffEnd = node->startAddr + 0x200;
+        if (node->startAddr > addr) {
             break;
         } else if (addrEnd <= buffEnd) {
-            dmaPtr->lastFrame = audioFrameCounter;
-            freeBuffer = dmaPtr->ptr + addr - dmaPtr->startAddr;
-            return osVirtualToPhysical(freeBuffer);
+            node->lastFrame = audioFrameCounter;
+            buf = node->ptr + addr - node->startAddr;
+            return osVirtualToPhysical(buf);
         }
-        lastDmaPtr = dmaPtr;
-        dmaPtr = dmaPtr->next;
+        prevNode = node;
+        node = node->next;
     }
-    dmaPtr = audioNodeList.firstFree;
-    if (!dmaPtr) {
+    node = audioNodeList.firstFree;
+    if (!node) {
         return osVirtualToPhysical(audioNodeList.firstUsed);
     }
-    audioNodeList.firstFree = dmaPtr->next;
-    alUnlink(dmaPtr);
-    if (lastDmaPtr) {
-        alLink(dmaPtr, lastDmaPtr);
+    audioNodeList.firstFree = node->next;
+    alUnlink(node);
+    if (prevNode) {
+        alLink(node, prevNode);
     } else if (audioNodeList.firstUsed) {
-        lastDmaPtr = audioNodeList.firstUsed;
-        audioNodeList.firstUsed = dmaPtr;
-        dmaPtr->next = lastDmaPtr;
-        dmaPtr->prev = 0;
-        lastDmaPtr->prev = dmaPtr;
+        prevNode = audioNodeList.firstUsed;
+        audioNodeList.firstUsed = node;
+        node->next = prevNode;
+        node->prev = 0;
+        prevNode->prev = node;
     } else {
-        audioNodeList.firstUsed = dmaPtr;
-        dmaPtr->next = 0;
-        dmaPtr->prev = 0;
+        audioNodeList.firstUsed = node;
+        node->next = 0;
+        node->prev = 0;
     }
     if (sPendingDmaCount >= 200) {
         pfsErrorMsg = gAudioDmaQueueDebugText;
         *(s32 *)0 = -1;
     }
-    freeBuffer = dmaPtr->ptr;
+    buf = node->ptr;
     delta = addr & 1;
     addr -= delta;
-    dmaPtr->startAddr = addr;
-    dmaPtr->lastFrame = audioFrameCounter;
-    osPiStartDma(&D_80046A70[sPendingDmaCount++], 0, 0, addr, freeBuffer, 0x200, audioMsgQueue);
+    node->startAddr = addr;
+    node->lastFrame = audioFrameCounter;
+    osPiStartDma(&D_80046A70[sPendingDmaCount++], 0, 0, addr, buf, 0x200, audioMsgQueue);
     if (sPendingDmaCount >= 200) {
         pfsErrorMsg = gAudioDmaQueueDebugText;
         *(s32 *)0 = -1;
     }
-    return osVirtualToPhysical(freeBuffer) + delta;
+    return osVirtualToPhysical(buf) + delta;
 }
 

@@ -10,20 +10,20 @@ void loadUpkEntryAndFlush(s32);
 void createSystemThreads(void);
 void sndPostRequest(s32, s16);
 void pfsPostRequest(s32);
-void func_800C4780(void);
+void phaseAdvanceOrMenu(void);
 void func_800C6CE0(void);
-extern s32 gZBufferMegBoundaryErrorText;
+extern s32 gZBufferBoundaryErrorText;
 extern s16 gPhase;
-extern s16 gPhaseIndex;
-extern u8 D_800220A4[];
+extern s16 gMenuSlotIndex;
+extern u8 gPlayerFrags[];
 extern s32 phaseState;
 extern s32 D_800220B8;
 extern u32 *pfsErrorMsg;
 extern f32 gSortKeys[];
-extern u8 slotStates[];
-extern s16 D_8004010E;
+extern u8 gMenuSlotStates[];
+extern s16 gSceneStepStride;
 extern u8 D_8004013C[];
-extern s16 D_8004013E;
+extern s16 gLivesSetting;
 extern s32 D_80040148;
 extern s16 D_8004014C;
 extern f32 D_80040160[];
@@ -32,48 +32,49 @@ extern s16 D_8004017A;
 extern u8 D_800B4580[];
 extern s32 D_800B4780;
 
+/* Game main loop, run by the system init thread: checks the z-buffer layout, starts the pak and sound threads, then runs each phase until it ends. */
 void func_8000295C(void) {
     s32 i;
     s32 j;
     s32 k;
-    s32 saved;
-    s32 result;
-    s32 code;
+    s32 savedSlotIndex;
+    s32 menuResult;
+    s32 phaseSoundCode;
     s32 one = 1;
 
     if ((D_800B4780 & 0xFFF00000) != ((s32)D_800B4580 & 0xFFF00000)) {
-        pfsErrorMsg = (u32 *)&gZBufferMegBoundaryErrorText;
+        pfsErrorMsg = (u32 *)&gZBufferBoundaryErrorText;
         *(s32 *)0 = -1;
     }
     for (i = 0; i < 0x1E; i++) {
-        slotStates[i] = 0;
+        gMenuSlotStates[i] = 0;
     }
     pfsThreadStart();
     pfsPostRequest(3);
     createSystemThreads();
-    D_8004013E = 3;
+    gLivesSetting = 3;
     loadUpkEntryAndFlush(1);
-    func_800C4780();
+    phaseAdvanceOrMenu();
     gPhase = 2;
     D_80040178 = -1;
-    D_8004010E = 0;
-    gPhaseIndex = 0x16;
+    gSceneStepStride = 0;
+    gMenuSlotIndex = 0x16;
     loadUpkEntryAndFlush(0);
     func_800C6CE0();
     gPhase = 2;
     D_80040178 = -1;
-    D_8004010E = 3;
-    gPhaseIndex = 0x14;
+    gSceneStepStride = 3;
+    gMenuSlotIndex = 0x14;
     loadUpkEntryAndFlush(0);
     func_800C6CE0();
     gPhase = 0;
     while (1) {
-        if (gPhaseIndex < 0) {
-            gPhaseIndex &= 0x7FFF;
+        if (gMenuSlotIndex < 0) {
+            gMenuSlotIndex &= 0x7FFF;
         } else {
             sndPostRequest(3, 0x100);
             loadUpkEntryAndFlush(1);
-            func_800C4780();
+            phaseAdvanceOrMenu();
         }
         D_800220B8 = 0;
         if (phaseState != 0) {
@@ -82,25 +83,25 @@ void func_8000295C(void) {
                 D_80040160[j] = gSortKeys[j];
             }
             D_8004014C = D_80040178;
-            D_8004017A = D_8004010E;
+            D_8004017A = gSceneStepStride;
         }
         D_80040148 = 0;
         copyFourShorts();
         while (D_80040148 == 0) {
-            saved = gPhaseIndex;
-            result = func_80002064();
+            savedSlotIndex = gMenuSlotIndex;
+            menuResult = func_80002064();
             D_8004013C[1] = D_8004013C[0];
-            D_800220A4[3] = 0;
-            D_800220A4[2] = 0;
-            D_800220A4[1] = 0;
-            D_800220A4[0] = 0;
-            code = getPhaseCode();
-            if (code != -1) {
-                sndPostRequest(code, 0x100);
+            gPlayerFrags[3] = 0;
+            gPlayerFrags[2] = 0;
+            gPlayerFrags[1] = 0;
+            gPlayerFrags[0] = 0;
+            phaseSoundCode = getPhaseCode();
+            if (phaseSoundCode != -1) {
+                sndPostRequest(phaseSoundCode, 0x100);
             }
             loadUpkEntryAndFlush(0);
             func_800C6CE0();
-            if (result != 1) {
+            if (menuResult != 1) {
                 break;
             }
         }
@@ -111,15 +112,14 @@ void func_8000295C(void) {
                 gSortKeys[k] = D_80040160[k];
             }
             D_80040178 = D_8004014C;
-            D_8004010E = D_8004017A;
+            gSceneStepStride = D_8004017A;
         }
         if (phaseState != 0) {
             sndSilenceAndRestoreLevel();
             phaseState = 7;
             gPhase = one;
-            D_800220A4[0] = one;
-            gPhaseIndex = saved;
+            gPlayerFrags[0] = one;
+            gMenuSlotIndex = savedSlotIndex;
         }
     }
 }
-

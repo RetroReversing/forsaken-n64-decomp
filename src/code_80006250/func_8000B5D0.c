@@ -6,22 +6,22 @@ typedef struct { u8 present; u8 state; } Pak;
 s32 osMotorInit(void *, Pfs *, s32);
 extern s32 D_800287BC;
 extern u8 pfsRequestQueue[];
-extern ContStatus D_8008E708[];
-extern Pfs D_8008EBA0[];
-extern Pak D_8008ED40[];
+extern ContStatus gContStatus[];
+extern Pfs gPfsHandles[];
+extern Pak gPakStatus[];
 
 void func_8000B5D0(void) {
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        if (!(D_8008E708[i].err & 8)) {
-            if (osMotorInit(pfsRequestQueue, &D_8008EBA0[i], i) == 0) {
-                D_8008ED40[i].present = 1;
+        if (!(gContStatus[i].err & 8)) {
+            if (osMotorInit(pfsRequestQueue, &gPfsHandles[i], i) == 0) {
+                gPakStatus[i].present = 1;
             }
         } else {
-            D_8008ED40[i].present = 0;
+            gPakStatus[i].present = 0;
         }
-if (D_8008ED40[i].present) { D_8008ED40[i].state = 0x16; } else { D_8008ED40[i].state = 0x17; }
+if (gPakStatus[i].present) { gPakStatus[i].state = 0x16; } else { gPakStatus[i].state = 0x17; }
     }
     D_800287BC = -1;
 }

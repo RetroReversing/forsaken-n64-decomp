@@ -65,28 +65,28 @@ extern Gfx_ gRdpStaticCmdBuf[][20];
 extern Gfx_ *gRdpListState;
 extern Gfx_ gMainDisplayListBuf[][9047];
 extern Gfx_ *gDisplayListWritePtr;
-extern u8 D_8011C29A;
+extern u8 gMatrixCmdPending;
 extern Gfx_ gRdpMainCmdBuf[][20486];
 extern Gfx_ *gDrawListWritePtr;
 extern u32 gDrawQueueCount;
 extern DrawRec gDrawQueue[];
-extern Gfx_ *D_8004011C;
+extern Gfx_ *gDisplayListPtr;
 
 void func_800C7A2C(void) {
     u32 i;
     DrawRec *rec;
 
-    if (D_8011C29A != 0) {
+    if (gMatrixCmdPending != 0) {
         { Gfx_ *g = gDisplayListWritePtr++; g->w0 = 0xBD000000; g->w1 = 0; }
         { Gfx_ *g = gRdpListState++; g->w0 = 0xBD000000; g->w1 = 0; }
     }
     { Gfx_ *g = gDisplayListWritePtr++; g->w0 = 0xB7000000; g->w1 = 0x2000; }
     { Gfx_ *g = gDisplayListWritePtr++; g->w0 = 0xB8000000; g->w1 = 0; }
-    { Gfx_ *g = D_8004011C++; g->w0 = 0x06000000; g->w1 = (u32)gMainDisplayListBuf[gMatrixBufferIndex]; }
+    { Gfx_ *g = gDisplayListPtr++; g->w0 = 0x06000000; g->w1 = (u32)gMainDisplayListBuf[gMatrixBufferIndex]; }
     { Gfx_ *g = gRdpListState++; g->w0 = 0xB7000000; g->w1 = 0x2000; }
     { Gfx_ *g = gRdpListState++; g->w0 = 0xB8000000; g->w1 = 0; }
-    { Gfx_ *g = D_8004011C++; g->w0 = 0x06000000; g->w1 = (u32)gRdpStaticCmdBuf[gMatrixBufferIndex]; }
-    { Gfx_ *g = D_8004011C++; g->w0 = 0xED000000; g->w1 = 0x5003C0; }
+    { Gfx_ *g = gDisplayListPtr++; g->w0 = 0x06000000; g->w1 = (u32)gRdpStaticCmdBuf[gMatrixBufferIndex]; }
+    { Gfx_ *g = gDisplayListPtr++; g->w0 = 0xED000000; g->w1 = 0x5003C0; }
 
     for (i = 0; i < gDrawQueueCount; i++) {
         { Gfx_ *g = gDrawListWritePtr++; g->w0 = 0xFA000000; g->w1 = (gDrawQueue[i].r << 24) | (gDrawQueue[i].g << 16) | (gDrawQueue[i].b << 8) | gDrawQueue[i].a; }
@@ -109,6 +109,6 @@ void func_800C7A2C(void) {
     }
     { Gfx_ *g = gDrawListWritePtr++; g->w0 = 0xBA001301; g->w1 = 0x80000; }
     { Gfx_ *g = gDrawListWritePtr++; g->w0 = 0xB8000000; g->w1 = 0; }
-    { Gfx_ *g = D_8004011C++; g->w0 = 0x06000000; g->w1 = (u32)gRdpMainCmdBuf[gMatrixBufferIndex]; }
+    { Gfx_ *g = gDisplayListPtr++; g->w0 = 0x06000000; g->w1 = (u32)gRdpMainCmdBuf[gMatrixBufferIndex]; }
 }
 

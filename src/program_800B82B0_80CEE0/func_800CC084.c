@@ -1,67 +1,68 @@
 #include "decompdecomp_sync_76d675dfdf6e6fcff5e0.h"
 #line 1 "func.c"
 extern void resolveRefTable(s32, s32);
-extern u16 gPhaseIndex;
+extern u16 gMenuSlotIndex;
 extern char *pfsErrorMsg;
-extern u8 slotStates[];
-extern s16 gSlotCountdown;
-extern s16 slotFrameCount;
+extern u8 gMenuSlotStates[];
+extern s16 gMenuCol;
+extern s16 gMenuRow;
 extern char s_doh_800B9468[];
 extern u16 gMenuItemStateTable[][3];
-extern s32 slotTable[][3];
-extern u8 D_800DD484[];
+extern s32 gMenuSlotTable[][3];
+extern u8 gMenuSlotModels[];
 typedef struct { s32 a, b; } Ref;
 extern Ref D_800E54C0[];
 
-s32 func_800CC084(u32 mask, u8 move, u8 load, u8 check) {
-    s32 oldCount = gSlotCountdown;
-    s32 oldFrame = slotFrameCount;
-    u16 flags = gMenuItemStateTable[slotFrameCount][gSlotCountdown];
+/* Moves the menu cursor one cell in the direction given by dirMask (0x200 down, 0x400 up, 0x3000 left, 0xC000 right), skipping rows and columns that the cell flags say to skip. Returns 0 if the current cell does not allow that direction, else 1. With doMove set, the cursor moves; with checkEmpty set, it stays put if the new cell has no slot; with loadModels set, the old and new slot models are resolved. */
+s32 func_800CC084(u32 dirMask, u8 doMove, u8 loadModels, u8 checkEmpty) {
+    s32 oldCol = gMenuCol;
+    s32 oldRow = gMenuRow;
+    u16 cellFlags = gMenuItemStateTable[gMenuRow][gMenuCol];
     s32 slot;
-    s32 prev;
+    s32 prevSlot;
 
-    if (flags & mask) {
-    if (move) {
-        switch (mask) {
+    if (cellFlags & dirMask) {
+    if (doMove) {
+        switch (dirMask) {
         case 0x200:
-            slotFrameCount++;
+            gMenuRow++;
             break;
         case 0x3000:
-            if (flags & 0x1000) {
-                slotFrameCount++;
-            } else if (flags & 0x2000) {
-                slotFrameCount--;
+            if (cellFlags & 0x1000) {
+                gMenuRow++;
+            } else if (cellFlags & 0x2000) {
+                gMenuRow--;
             }
-            gSlotCountdown--;
+            gMenuCol--;
             break;
         case 0xC000:
-            if (flags & 0x4000) {
-                slotFrameCount++;
+            if (cellFlags & 0x4000) {
+                gMenuRow++;
             }
-            if (gMenuItemStateTable[slotFrameCount][gSlotCountdown] & 0x8000) {
-                slotFrameCount--;
+            if (gMenuItemStateTable[gMenuRow][gMenuCol] & 0x8000) {
+                gMenuRow--;
             }
-            gSlotCountdown++;
+            gMenuCol++;
             break;
         case 0x400:
-            slotFrameCount--;
+            gMenuRow--;
             break;
         default:
             pfsErrorMsg = s_doh_800B9468;
             __builtin_mips_debug_break_1_1();
             break;
         }
-        if (slotStates[slotTable[slotFrameCount][gSlotCountdown]] == 0 && check) {
-            gSlotCountdown = oldCount;
-            slotFrameCount = oldFrame;
+        if (gMenuSlotStates[gMenuSlotTable[gMenuRow][gMenuCol]] == 0 && checkEmpty) {
+            gMenuCol = oldCol;
+            gMenuRow = oldRow;
         } else {
-            prev = slotTable[oldFrame][oldCount];
-            slot = slotTable[slotFrameCount][gSlotCountdown];
-            if (load) {
-                resolveRefTable(D_800E54C0[D_800DD484[prev]].a, 1);
-                resolveRefTable(D_800E54C0[D_800DD484[slot]].a, 0);
+            prevSlot = gMenuSlotTable[oldRow][oldCol];
+            slot = gMenuSlotTable[gMenuRow][gMenuCol];
+            if (loadModels) {
+                resolveRefTable(D_800E54C0[gMenuSlotModels[prevSlot]].a, 1);
+                resolveRefTable(D_800E54C0[gMenuSlotModels[slot]].a, 0);
             }
-            gPhaseIndex = slotTable[slotFrameCount][gSlotCountdown];
+            gMenuSlotIndex = gMenuSlotTable[gMenuRow][gMenuCol];
         }
     }
     return 1;

@@ -10,6 +10,7 @@ extern Vtx_ *gCurrentFrameBufferPtr;
 extern Gfx_ *gDisplayListWritePtr;
 extern s16 gFullscreenStripCursor;
 
+/* Draws one glyph of a font as a textured quad: four vertices into the frame buffer, then the RDP texture and rect commands. */
 void func_800C88B0(Font_ *font, u8 c, s16 x, s16 y, s16 z) {
 
     gCurrentFrameBufferPtr->x = x; gCurrentFrameBufferPtr->y = y; gCurrentFrameBufferPtr->z = z; gCurrentFrameBufferPtr->s = 0; gCurrentFrameBufferPtr->t = 0; gCurrentFrameBufferPtr++;
@@ -36,4 +37,3 @@ void func_800C88B0(Font_ *font, u8 c, s16 x, s16 y, s16 z) {
       g->w1 = ((((i + 1) * 2) & 0xFF) << 16) | ((((i + 2) * 2) & 0xFF) << 8) | (((i + 3) * 2) & 0xFF); }
     gFullscreenStripCursor += 4;
 }
-

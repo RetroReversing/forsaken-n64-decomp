@@ -5,7 +5,7 @@ void sndPostRequest(s32, s16);
 void sndStopAndResetLevel(void);
 extern s16 gPhase;
 extern u16 gPhaseArg;
-extern s16 gPhaseIndex;
+extern s16 gMenuSlotIndex;
 extern s16 D_8002209A;
 extern u8 D_800220A8;
 extern s32 phaseState;
@@ -15,7 +15,7 @@ extern u8 D_800220D4[];
 extern s32 D_800220D8;
 extern s32 D_800220DC;
 extern s32 D_800220E0;
-extern s16 D_8004010E;
+extern s16 gSceneStepStride;
 extern s16 gSceneStepTable[4];
 extern s16 D_80040178;
 
@@ -35,8 +35,8 @@ s32 func_80002064(void) {
         gPhase = 9;
         gPhaseArg = 8;
         D_80040178 = 0;
-        D_8004010E = 0;
-        gPhaseIndex = 0xE;
+        gSceneStepStride = 0;
+        gMenuSlotIndex = 0xE;
         D_8002209A = 10;
         sndStopAndResetLevel();
         sndPostRequest(2, 0x100);
@@ -45,8 +45,8 @@ s32 func_80002064(void) {
         gPhase = 9;
         gPhaseArg = 8;
         D_80040178 = 0;
-        D_8004010E = 0;
-        gPhaseIndex = 5;
+        gSceneStepStride = 0;
+        gMenuSlotIndex = 5;
         D_8002209A = 10;
         sndStopAndResetLevel();
         sndPostRequest(2, 0x100);
@@ -55,8 +55,8 @@ s32 func_80002064(void) {
         gPhase = 9;
         gPhaseArg = 8;
         D_80040178 = 0;
-        D_8004010E = 0;
-        gPhaseIndex = 3;
+        gSceneStepStride = 0;
+        gMenuSlotIndex = 3;
         D_8002209A = 10;
         sndStopAndResetLevel();
         sndPostRequest(2, 0x100);
@@ -66,8 +66,8 @@ s32 func_80002064(void) {
         gPhase = 7;
         gPhaseArg = 0;
         D_80040178 = -1;
-        D_8004010E = 0;
-        gPhaseIndex = 0x19;
+        gSceneStepStride = 0;
+        gMenuSlotIndex = 0x19;
         D_8002209A = 10;
         phaseState = 5;
         return 1;
@@ -75,8 +75,8 @@ s32 func_80002064(void) {
         gPhase = 7;
         gPhaseArg = 0;
         D_80040178 = -1;
-        D_8004010E = 0;
-        gPhaseIndex = 0x1D;
+        gSceneStepStride = 0;
+        gMenuSlotIndex = 0x1D;
         D_8002209A = 10;
         phaseState = 6;
         return 1;
@@ -84,8 +84,8 @@ s32 func_80002064(void) {
         gPhase = 7;
         gPhaseArg = 0;
         D_80040178 = -1;
-        D_8004010E = 0;
-        gPhaseIndex = 0x1A;
+        gSceneStepStride = 0;
+        gMenuSlotIndex = 0x1A;
         D_8002209A = 10;
         return 0;
     case 0:
@@ -105,8 +105,8 @@ s32 func_80002064(void) {
                     gPhase = 9;
                     gPhaseArg = 7;
                     D_80040178 = -1;
-                    D_8004010E = 1;
-                    gPhaseIndex = D_800220D4[guRandom() % 3];
+                    gSceneStepStride = 1;
+                    gMenuSlotIndex = D_800220D4[guRandom() % 3];
                     D_8002209A = 10;
                     sndPostRequest(2, 0x100);
                 } else {
@@ -134,8 +134,8 @@ s32 func_80002064(void) {
                     }
                     gPhase = 7;
                     D_80040178 = -1;
-                    D_8004010E = count;
-                    gPhaseIndex = D_800220D4[guRandom() % 3];
+                    gSceneStepStride = count;
+                    gMenuSlotIndex = D_800220D4[guRandom() % 3];
                     D_8002209A = 10;
                     sndPostRequest(4, 0x100);
                 }
@@ -149,8 +149,8 @@ s32 func_80002064(void) {
                 gSceneStepTable[3] = (r + 3) % 8;
                 gPhase = 2;
                 D_80040178 = -1;
-                D_8004010E = 3;
-                gPhaseIndex = 0x14;
+                gSceneStepStride = 3;
+                gMenuSlotIndex = 0x14;
                 D_8002209A = 10;
                 break;
             case 2:
@@ -162,8 +162,8 @@ s32 func_80002064(void) {
                 gSceneStepTable[3] = (b + 1) % 8 + 8;
                 gPhase = 2;
                 D_80040178 = -1;
-                D_8004010E = (s32)guRandom() % 3 + 2;
-                gPhaseIndex = D_800220CC[guRandom() % 5];
+                gSceneStepStride = (s32)guRandom() % 3 + 2;
+                gMenuSlotIndex = D_800220CC[guRandom() % 5];
                 D_8002209A = 10;
                 guRandom();
                 sndPostRequest(1, 0x100);
@@ -171,8 +171,8 @@ s32 func_80002064(void) {
             case 3:
                 gPhase = 2;
                 D_80040178 = -1;
-                D_8004010E = 0;
-                gPhaseIndex = 0x16;
+                gSceneStepStride = 0;
+                gMenuSlotIndex = 0x16;
                 break;
             }
             D_800220DC += (s32)guRandom() % 2;

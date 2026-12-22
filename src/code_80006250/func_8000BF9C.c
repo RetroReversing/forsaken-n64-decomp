@@ -9,16 +9,17 @@ typedef struct {
 u32 guRandom(void);
 s32 func_8000BF40(s32);
 s32 fontStringWidth(void *, void *);
-void func_800C8418(void *, void *, s32, s32, s32, s32, s32, s32);
+void drawFontTextFaded(void *, void *, s32, s32, s32, s32, s32, s32);
 void sfxStart(u32, void *, f32);
 extern u8 D_80001170[];
 extern u8 D_80001174[];
-extern Cheat voiceRecords[];
-extern s32 D_80028A10;
+extern Cheat gCheatCodes[];
+extern s32 gCheatMsgTimer;
 extern u8 voiceSlotMap[];
-extern Cheat *D_8008ED70;
+extern Cheat *gCheatMsgCheat;
 extern u8 D_800D84A8[];
 
+/* Cheat code input, run once a frame: shows the name of the last entered cheat for a while, then matches the pressed button against every cheat's sequence and toggles the cheat's slot when one completes. */
 void func_8000BF9C(void) {
     u16 pressed;
     s32 i;
@@ -26,30 +27,30 @@ void func_8000BF9C(void) {
     Cheat *r;
 
     pressed = func_8000BF40(0);
-    if (D_8008ED70 != NULL) {
-        if (--D_80028A10 <= 0) {
-            D_80028A10 = 0;
-            D_8008ED70 = NULL;
+    if (gCheatMsgCheat != NULL) {
+        if (--gCheatMsgTimer <= 0) {
+            gCheatMsgTimer = 0;
+            gCheatMsgCheat = NULL;
         } else {
-            width = fontStringWidth(D_8008ED70->name, D_800D84A8);
-            func_800C8418(D_800D84A8, D_8008ED70->name, (0x140 - width) / 2, 0x50,
+            width = fontStringWidth(gCheatMsgCheat->name, D_800D84A8);
+            drawFontTextFaded(D_800D84A8, gCheatMsgCheat->name, (0x140 - width) / 2, 0x50,
                           (s32) guRandom() % 128 + 0x7F, (s32) guRandom() % 128 + 0x7F,
                           (s32) guRandom() % 128 + 0x7F, 0xFF);
-            if (voiceSlotMap[D_8008ED70->slot] == 0x11) {
+            if (voiceSlotMap[gCheatMsgCheat->slot] == 0x11) {
                 width = fontStringWidth(D_80001170, D_800D84A8);
-                func_800C8418(D_800D84A8, D_80001170, (0x140 - width) / 2, 0x5A,
+                drawFontTextFaded(D_800D84A8, D_80001170, (0x140 - width) / 2, 0x5A,
                               (s32) guRandom() % 128 + 0x7F, (s32) guRandom() % 128 + 0x7F,
                               (s32) guRandom() % 128 + 0x7F, 0xFF);
             } else {
                 width = fontStringWidth(D_80001174, D_800D84A8);
-                func_800C8418(D_800D84A8, D_80001174, (0x140 - width) / 2, 0x5A,
+                drawFontTextFaded(D_800D84A8, D_80001174, (0x140 - width) / 2, 0x5A,
                               (s32) guRandom() % 128 + 0x7F, (s32) guRandom() % 128 + 0x7F,
                               (s32) guRandom() % 128 + 0x7F, 0xFF);
             }
         }
     }
     for (i = 0; i < 16; i++) {
-        r = &voiceRecords[i];
+        r = &gCheatCodes[i];
         if (pressed != 0) {
             if (pressed == r->buttons[r->pos]) {
                 r->pos++;
@@ -61,8 +62,8 @@ void func_8000BF9C(void) {
                     } else {
                         voiceSlotMap[i] = 0x12;
                     }
-                    D_8008ED70 = r;
-                    D_80028A10 = 0x3C;
+                    gCheatMsgCheat = r;
+                    gCheatMsgTimer = 0x3C;
                 }
             } else {
                 r->pos = 0;

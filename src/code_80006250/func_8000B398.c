@@ -1,7 +1,7 @@
 #include "decompdecomp_sync_ef50537ec77316eb192f.h"
 #line 1 "func.c"
 s32 fontDrawGlyph(s32, s16, s16, s32);
-s16 func_8000B4D8();
+s16 fontTextWidth();
 
 void func_8000B398(s32 font, u8 *text, s16 y) {
     s16 nextIndex;
@@ -9,7 +9,7 @@ void func_8000B398(s32 font, u8 *text, s16 y) {
     s16 penX;
     s16 width;
 
-    width = func_8000B4D8(font, text);
+    width = fontTextWidth(font, text);
     charIndex = 0;
     penX = (0x140 - width) / 2;
 
