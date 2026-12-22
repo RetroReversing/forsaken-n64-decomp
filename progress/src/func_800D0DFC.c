@@ -11,7 +11,7 @@ extern s32 gMenuMode;
 extern s32 gMenuRowBase;
 extern u8 *gCurrentDataSet;
 extern s32 gSavedSceneDataPtr;
-extern void func_800D1218(void);
+extern void saveSlotActivate(void);
 
 void func_800D0DFC(void) {
     s32 r;
@@ -42,7 +42,7 @@ other:
         *(s16 *)(gDefaultMenuRecord + 0xE) = 5;
         *(s16 *)(gDefaultMenuRecord + 4) = 0;
         *(s32 *)(gDefaultMenuRecord + 8) = 0;
-        *(void (**)(void))(gDefaultMenuRecord + 0x2C) = func_800D1218;
+        *(void (**)(void))(gDefaultMenuRecord + 0x2C) = saveSlotActivate;
         return;
     }
     if (gMatchingSaveFileCount <= 0) {

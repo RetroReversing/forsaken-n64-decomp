@@ -11,7 +11,7 @@ extern s32 gMenuMode;
 extern s32 gMenuRowBase;
 extern void *gCurrentDataSet;
 extern void *gSavedSceneDataPtr;
-extern void func_800D1218(void);
+extern void saveSlotActivate(void);
 s32 pakCheckSaveFiles(void *);
 
 typedef struct {
@@ -87,6 +87,6 @@ extern Rec_D_800E430C gDefaultMenuRecord;
     }
     if (menuResult != 0) {
         gCurrentMenu = &gDefaultMenuRecord;
-        gDefaultMenuRecord.m2C = func_800D1218;
+        gDefaultMenuRecord.m2C = saveSlotActivate;
     }
 }

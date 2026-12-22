@@ -10,7 +10,7 @@ extern s32 gMenuMode;
 extern s32 gMenuRowBase;
 extern s32 *gCurrentDataSet;
 extern s32 *gSavedSceneDataPtr;
-extern s32 func_800D1218;
+extern s32 saveSlotActivate;
 
 /* Resets the menu to the default data set, then picks the storage or default menu from the storage check result. */ void storageMenuInit(void) {
     s32 storageStatus;
@@ -39,7 +39,7 @@ extern s32 func_800D1218;
         *(s16 *)((u8 *)&gDefaultMenuRecord + 0xE) = 5;
         *(s16 *)((u8 *)&gDefaultMenuRecord + 4) = 0;
         *(s32 *)((u8 *)&gDefaultMenuRecord + 8) = 0;
-        *(s32 **)((u8 *)&gDefaultMenuRecord + 0x2C) = &func_800D1218;
+        *(s32 **)((u8 *)&gDefaultMenuRecord + 0x2C) = &saveSlotActivate;
         return;
     }
     if (gSaveFileMissingFlag != 0) {

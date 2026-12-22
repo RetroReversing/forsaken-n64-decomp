@@ -9,19 +9,19 @@ extern s32 *gCurrentSceneData;
 extern s32 gCurrentDataSet;
 extern s32 *gSavedSceneDataPtr;
 
-void func_800D1218(void) {
-    s32 temp_v1;
+/* Activates the selected save slot unless a scene flag blocks it: a slot flagged 0x8000 returns to the current data set; 0x4000 loads the default scene data for the default set or the saved scene otherwise. */ void saveSlotActivate(void) {
+    s32 slotFlags;
     
 
     if (!(gSceneFlags & 8)) {
-        temp_v1 = gSaveSlotTable.f[gActiveSlotIndex];
-        if (temp_v1 & 0x8000) {
+        slotFlags = gSaveSlotTable.f[gActiveSlotIndex];
+        if (slotFlags & 0x8000) {
             sfxStart(0x3E, 0, 1.0f);
             gNextMenu = gCurrentDataSet;
             gSceneFlags |= 0xA;
             return;
         }
-        if (temp_v1 & 0x4000) {
+        if (slotFlags & 0x4000) {
             sfxStart(0x2E, 0, 1.0f);
             gSceneFlags |= 0xE;
             if (gCurrentDataSet == (s32) gDefaultDataSet) {
