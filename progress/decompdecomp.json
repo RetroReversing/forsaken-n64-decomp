@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1797955553.051286,
- "revision": 3209,
+ "saved_at": 1797955672.381155,
+ "revision": 3213,
  "title": "Forsaken",
  "platform": "n64",
  "game": {
@@ -3613,7 +3613,7 @@
   },
   "8483744:2148333136": {
    "vram": 2148333136,
-   "function": "func_800CF650",
+   "function": "sceneSetModeMenuItems",
    "toolchain": "sn-n64-272-0004",
    "flags": [
     "-G0",
@@ -3691,7 +3691,7 @@
   },
   "14976:2147495552": {
    "vram": 2147495552,
-   "function": "func_80002E80",
+   "function": "memFill",
    "toolchain": "sn-n64-272-0004",
    "flags": [
     "-G0",
@@ -3873,7 +3873,7 @@
   },
   "28240:2147508816": {
    "vram": 2147508816,
-   "function": "func_80006250",
+   "function": "audioThreadLoop",
    "toolchain": "sn-n64-272-0004",
    "flags": [
     "-G0",
@@ -5332,11 +5332,10 @@
    "readable": true,
    "build": "src/boot/debugNoopS64.c"
   },
-  "func_80002E80": {
+  "memFill": {
    "vram": 2147495552,
    "matched_by": "claude-haiku-62",
-   "readable": false,
-   "build": "src/main_text_27C0/func_80002E80.c"
+   "readable": true
   },
   "stringCopyEnd": {
    "vram": 2147495688,
@@ -5344,17 +5343,15 @@
    "readable": true,
    "build": "src/util/stringCopyEnd.c"
   },
-  "func_80006250": {
+  "audioThreadLoop": {
    "vram": 2147508816,
    "matched_by": "manual-8dad00c2177342a0",
-   "readable": false,
-   "build": "src/code_80006250/func_80006250.c"
+   "readable": true
   },
   "createSystemThreads": {
    "vram": 2147508956,
    "matched_by": "claude-haiku-63",
-   "readable": true,
-   "build": "src/boot/createSystemThreads.c"
+   "readable": true
   },
   "spTaskDispatch": {
    "vram": 2147509200,
@@ -5550,8 +5547,7 @@
   "createCrashHandlerThread": {
    "vram": 2147519200,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/code_80006250/createCrashHandlerThread.c"
+   "readable": true
   },
   "crashHandlerThread": {
    "vram": 2147519320,
@@ -8393,11 +8389,10 @@
    "readable": true,
    "build": "src/game/scene/sceneSlotUnlockSfx2.cpp"
   },
-  "func_800CF650": {
+  "sceneSetModeMenuItems": {
    "vram": 2148333136,
    "matched_by": "manual-df3ac0221fec48bc",
-   "readable": false,
-   "build": "src/program_800B82B0_80CEE0/func_800CF650.c"
+   "readable": true
   },
   "sceneActivateCurrentDataSet": {
    "vram": 2148333256,
@@ -8858,7 +8853,7 @@
    "status": "open"
   },
   {
-   "name": "func_80002E80",
+   "name": "memFill",
    "vram": 2147495552,
    "size": 136,
    "status": "open"
@@ -8870,7 +8865,7 @@
    "status": "open"
   },
   {
-   "name": "func_80006250",
+   "name": "audioThreadLoop",
    "vram": 2147508816,
    "size": 140,
    "status": "open"
@@ -12245,7 +12240,7 @@
    "status": "open"
   },
   {
-   "name": "func_800CF650",
+   "name": "sceneSetModeMenuItems",
    "vram": 2148333136,
    "size": 120,
    "status": "open"
@@ -13207,6 +13202,12 @@
    "kind": "func"
   },
   {
+   "name": "memFill",
+   "address": 2147495552,
+   "size": 136,
+   "kind": "func"
+  },
+  {
    "name": "stringCopyEnd",
    "address": 2147495688,
    "size": 28,
@@ -13217,6 +13218,12 @@
    "address": 2147495952,
    "size": 352,
    "kind": "data"
+  },
+  {
+   "name": "audioThreadLoop",
+   "address": 2147508816,
+   "size": 140,
+   "kind": "func"
   },
   {
    "name": "createSystemThreads",
@@ -15673,6 +15680,12 @@
    "kind": "data"
   },
   {
+   "name": "gAudioFrameBusy",
+   "address": 2147627952,
+   "size": 2,
+   "kind": "data"
+  },
+  {
    "name": "gSfxVolumeLevel",
    "address": 2147628024,
    "size": 4,
@@ -15957,7 +15970,7 @@
   {
    "name": "gViRetraceQueue",
    "address": 2147771776,
-   "size": 0,
+   "size": 4,
    "kind": "data"
   },
   {
@@ -17701,6 +17714,12 @@
    "kind": "func"
   },
   {
+   "name": "sceneSetModeMenuItems",
+   "address": 2148333136,
+   "size": 120,
+   "kind": "func"
+  },
+  {
    "name": "sceneActivateCurrentDataSet",
    "address": 2148333256,
    "size": 36,
@@ -18382,6 +18401,24 @@
    "name": "gMenuScreenDesc",
    "address": 2148413368,
    "size": 52,
+   "kind": "data"
+  },
+  {
+   "name": "gModeMenuItems1",
+   "address": 2148413420,
+   "size": 216,
+   "kind": "data"
+  },
+  {
+   "name": "gModeMenuItems2",
+   "address": 2148413636,
+   "size": 216,
+   "kind": "data"
+  },
+  {
+   "name": "gModeMenuItems3",
+   "address": 2148413852,
+   "size": 180,
    "kind": "data"
   },
   {
@@ -19806,6 +19843,11 @@
    "source": "match"
   },
   {
+   "address": 2147627952,
+   "type": "u16",
+   "source": "match"
+  },
+  {
    "address": 2147628024,
    "type": "f32",
    "source": "match"
@@ -20042,7 +20084,7 @@
   },
   {
    "address": 2147771776,
-   "type": "char[]",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -21272,7 +21314,7 @@
   },
   {
    "address": 2148414032,
-   "type": "Menu",
+   "type": "MenuList",
    "source": "match"
   },
   {

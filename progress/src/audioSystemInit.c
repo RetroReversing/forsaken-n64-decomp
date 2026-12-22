@@ -25,7 +25,7 @@ void alCSPNew(void *, SeqpConfig *);
 void alSndpNew(void *, SndpConfig *);
 s32 osAiSetFrequency(u32);
 extern char gAudioHeapSizeFmtText[];
-extern u16 D_800233B0;
+extern u16 gAudioFrameBusy;
 extern void *D_800233D0;
 extern void *D_800233D4;
 extern Bank *D_800233D8;
@@ -136,7 +136,7 @@ void audioSystemInit(void) {
     for (i = 0; i < 0x10; i++) {
         gSfxSlots[i].active = 0;
     }
-    D_800233B0 = 0;
+    gAudioFrameBusy = 0;
     sfxFadeState = 0;
     sndRequest.m0 = 0;
     sndRequest.m4 = 0;

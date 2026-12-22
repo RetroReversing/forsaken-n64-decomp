@@ -1,6 +1,6 @@
 void osViSetSpecialFeatures();
 void osViBlack();
-s32 func_80002E80();
+s32 memFill();
 s32 memBlockPoolInit();
 s32 func_800CA024();
 s32 sceneMenuLoop();
@@ -48,8 +48,8 @@ extern char D_803DA800[];
             sceneMenuLoop();
         }
     }
-    func_80002E80(gCrashFramebuffer, 0, 0x25800);
-    func_80002E80(gCrashFramebufferB, 0, 0x25800);
-    func_80002E80(D_803DA800, 0, 0x25800);
+    memFill(gCrashFramebuffer, 0, 0x25800);
+    memFill(gCrashFramebufferB, 0, 0x25800);
+    memFill(D_803DA800, 0, 0x25800);
     gSlotCountdownEnabled = 0;
 }

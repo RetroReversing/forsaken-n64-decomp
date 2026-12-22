@@ -4,7 +4,7 @@ typedef struct { u8 pad[0x68]; } Pfs;
 typedef struct { u8 present; u8 state; } Pak;
 typedef struct { s32 type; s32 data[8]; } PfsRequest;
 
-void *func_80002E80(void *, s32, u32);
+void *memFill(void *, s32, u32);
 void pfsDetectPaks(void);
 void pfsHandleRequest(void *);
 void osCreateMesgQueue(void *, void *, s32);
@@ -53,11 +53,11 @@ void pfsThreadLoop(void) {
     ContPad *pad;
 
     pending = 0;
-    func_80002E80(&event, 0, 0x24);
+    memFill(&event, 0, 0x24);
     busy = 0;
     event.type = 2;
-    func_80002E80(gPadState, 0, 0x18);
-    func_80002E80(gContStatus, 0, 0x10);
+    memFill(gPadState, 0, 0x18);
+    memFill(gContStatus, 0, 0x10);
     osCreateMesgQueue(pfsRequestQueue, D_8008E620, 0x14);
     osCreateMesgQueue(pfsReplyQueue, D_8008E690, 0x14);
     osSetEventMesg(5, pfsRequestQueue, &event);

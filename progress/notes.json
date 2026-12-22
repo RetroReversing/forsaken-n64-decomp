@@ -1565,7 +1565,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:e18ab126b6ab9ca93ea056158bed72689c278fd625036b8bfa7d0ac431420656"
  },
  {
-  "function": "func_80006250",
+  "function": "audioThreadLoop",
   "text": "Best 295 (91.5%), kept. Thread loop: `s3=1` is the `while (run)` flag, `s1=3` is the message compare, frame 0x30. Working source: `run=1; D_800233B0=0; while(run){ do { do { osRecvMesg(&D_80046580,&sp10,1); } while (sp10 != 3); } while (run==0); D_800233B0 += 1; func_800070D0(&D_80046580,&sp10); D_800233B0=0; }`. Remaining diff is register allocation: target has `lui s2` for D_80046580 with constant 3 in s1 and spills `sw s2,0x20` / `sw s1,0x1c`; ours swaps them. Tried, all worse: `want=3` local (710), `base` pointer local (1040, the base was re-materialised as move), try_local_repairs families (explicit_loop_backedge, declaration_order, signedness, call_arity, allocation_lever: equal or worse). Next step: keep the 295 source and try a `u32`/`s16` type for sp10 only, or put the `lui` of D_80046580 in a separate statement before `run`.",
   "by": "claude-haiku-62",
   "created_at": 1797179392.378924,
@@ -1574,7 +1574,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:2e2f869dfcf4fddd79c442fe8a7297c07ad87c39897aaeb7d1538ad5ca90db11"
  },
  {
-  "function": "func_80002E80",
+  "function": "memFill",
   "text": "memset-like (dst, c, n) returning dst. Best 1205 (saved, the ret=dst / val=c&0xFF / head-while(cnt) with break form). Target keeps the return pointer in $t0 and reuses $a0 for the word value; byte stores use raw $a1. Mine returns from $a0 and puts the masked value in $v1, so register assignment is off. The compiler emits branch-likely (bnel/beql) where the target has plain branches. Tried: ret copy, masked value in a new variable (1205), `while (cnt && p&3)` head (1225), words computed before head (1705, worse), break-after-increment (1205). Next step: try writing the head loop as a do/while under `if (cnt)`, or reassigning the parameter c to c&0xFF after the return pointer is copied.",
   "by": "claude-haiku-63",
   "created_at": 1797179410.946737,
@@ -2065,7 +2065,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:b1d1b1775410a85d5070925a0139d064b7e49ab304c977586d29ecf18688994e"
  },
  {
-  "function": "func_800CF650",
+  "function": "sceneSetModeMenuItems",
   "text": "Best is 1510 (revision d1c682a96162180f9d0b): a shared `u8 *var_v0` pointer with `*(u8 **)(var_v0 + 0x10)` and `*(s16 *)(var_v0 + 0xE)`. The version that writes to D_800E3250 directly in each arm scored 3220 (the compiler folds +0x10 into the lui/addiu). The target's control flow is: `beq D==2 -> arm A (30C4, 6)`; `slti D<3 / bnez -> arm B (2FEC, 6)`; `beq D==3 -> arm C (319C, 5)`; else fall into B. The arms share one `sh` tail. Untested next step: keep the shared pointer variable, but write the branch as `if (D==2) A; else if (D<3) B; else if (D==3) C; else B` so the D<3 test comes before the D==3 test. Expect the 2FEC arm to be duplicated, which the target does not do, so check that the emitted layout matches.",
   "by": "claude-haiku-62",
   "created_at": 1797182559.812055,
@@ -3207,7 +3207,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:626fda72026e979191a03a04d728dbe7ee7c04138823bfebd06d67c559a420ca"
  },
  {
-  "function": "func_80006250",
+  "function": "audioThreadLoop",
   "text": "Stuck at 295 (91.5%). Two compiles this claim, both no better: the locals declaration-order swap gave an identical diff. Remaining diff is register/stack allocation (s2 vs s1 for &D_80046580 and the constant 3; stack slots 0x1c/0x20). Re-compiling the same shape cannot close it; the next agent needs a different structure (for example, a single pointer temp shared across both calls) and should not repeat the declaration-order swap. Next step: try a pointer temp `s32 *q = &D_80046580;` used in both osRecvMesg and func_800070D0.",
   "by": "claude-haiku-63",
   "created_at": 1797191029.873291,
@@ -3643,7 +3643,7 @@
   "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:42bbcec971a60cb49ab4818112a264d6da9d5ca758b3f29d9ab59d448c152d80"
  },
  {
-  "function": "func_800CF650",
+  "function": "sceneSetModeMenuItems",
   "text": "Not matched. Saved best is 1300 (-O2 closer attempt) / 1510 under own profile. The plain if/else-if draft with `*(u8 **)(D_800E3250 + 0x10) = ...` and `*(s16 *)(D_800E3250 + 0xE) = ...` in each branch scores 2680 (worse). Target layout: `beq v1,v0` on ==2 with the default block (D_800E2FEC, value 6) falling through first, then `slti v0,v1,3; bnez` to the D_800E30C4 block, then `beq ==3` to D_800E319C (value 5); each block has its own lui pair and sw 0x10, and the tail `sh` of the value to 0xE is shared by a jump. Next step: write it as explicit gotos-free ordering: `if (D==2) {B} else if (D < 3) {C-or-A}`, i.e. test ==2 first, then `<3` for the 6-value block, then ==3, and keep the shared `sh` at the join (not per branch). Try with the 1300 candidate as the start, not the plain draft.",
   "by": "claude-haiku-63",
   "created_at": 1797192566.475607,
@@ -4771,7 +4771,7 @@
   "score_after": 120
  },
  {
-  "function": "func_80006250",
+  "function": "audioThreadLoop",
   "text": "Not matched; saved best 295 stays. This claim: pointer-temp variant `u16 *cnt = &D_800233B0` with `*cnt` accesses scored 1355 (the address is re-materialized as a separate addiu instead of %lo offsets). The target keeps a `lui` of D_800233B0 in s0 across the function and uses `sh/lhu %lo(D_800233B0)(s0)`, so the global should stay a direct symbol access, not a pointer. Remaining 295-diff is register choice only (s2 vs s1 for the D_80046580 hi and the constant 3, and the s0 save slot). Next step: keep the direct-symbol form and try declaring the 3 as a local initialised before the first loop (`s32 want = 3;`) so the constant gets the s1 slot.",
   "by": "claude-haiku-62",
   "created_at": 1797196333.695409,
@@ -4987,7 +4987,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9056724042a8c1781430ee7bc9352a548c959cc5a8650d406f0b0146f9f82881"
  },
  {
-  "function": "func_800CF650",
+  "function": "sceneSetModeMenuItems",
   "text": "Not matched. Saved best 1510 (the machine-draft shape: if/else-if chain on D_8004010E with `*(u8 **)(var+0x10)` stores and a shared `*(s16*)(var+0xE) = var_v1` tail). Target is a different block layout: test `== 2` first, then `slti 3` (a `< 3` branch to the D_800E2FEC block), then `== 3` to the D_800E319C block, with `sh` written in each block rather than a shared tail. Tried this session: reversed if/else order (2680), switch-like var-first (2340), `== 2`/`< 3`/`== 3` chain (3980, worst). All of these lost the 1510 layout. Next step: start from the saved 1510 candidate, keep the shared tail, and only change the first comparison (`D_8004010E == 2` vs `< 3`).",
   "by": "claude-haiku-63",
   "created_at": 1797196929.677798,
@@ -7632,7 +7632,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:57cc68254a6d8f9ddda548fb6dba76e01abf42b72653edba73ff508315944f3e"
  },
  {
-  "function": "func_800CF650",
+  "function": "sceneSetModeMenuItems",
   "text": "claude-haiku-63 (2nd session): not matched. Tried at -O2: if/else-if with base local and D loaded once (2365), switch with cases 2/3/default (1980), if chain with reloads (2820). Saved best is the earlier 1510 under own profile (rev f60640e7212e3a32d9e5). Target control flow, decoded from get_assembly: lh D_8004010E once; `beq ==2` to the E30C4 block; `slti <3; bnez` to the default (E2FEC, 6) block, whose delay slot already loads %hi(D_800E3250); `beq ==3` to the E319C block (5); fallthrough to default. Each block stores its pointer then jumps to one shared tail `jr ra; sh v1,0xE(v0)`.",
   "by": "claude-haiku-63",
   "created_at": 1797217935.293389,
@@ -8057,7 +8057,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:98a99598624cec4dc70cf2e0b09d6163c2b1665d909239db760371da7604e1d8"
  },
  {
-  "function": "func_80002E80",
+  "function": "memFill",
   "text": "Four compiles this claim. Best this claim: 1130 (candidate revision 5ef1e2bd52176e89de36), while saved best stays 805 from a different source. Using while-loops (no break, no branch-likely) for the alignment, word, and tail loops removed the bnel/beql problem and scored 1130. Remaining differences: the target has `move $t0,$a0` (dst kept in $t0) and computes val in $a0, while mine uses $v0 for val; the target's alignment test is `andi $v0,$t0,3` on the original dst, not on p. Next step: rewrite the alignment test to use the original dst (e.g. test (u32)ret & 3 with ret as the saved dst, and only then enter the byte loop), and check whether the word section needs its own if guard.",
   "by": "claude-haiku-62",
   "created_at": 1797226661.877263,
@@ -8129,7 +8129,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:720dc226864c7b151f896452b68d594c942b7f6837b7b3735f580b6cc5730fb5"
  },
  {
-  "function": "func_80006250",
+  "function": "audioThreadLoop",
   "text": "Best stays 245 (the if(run)/break version, revision da57b7a5805fb8946c7d). This claim: (1) dropping the `if (run) ... else break` wrapper (run is never reset, so target has no break path, and target ends in j back to the top with no outer branch) gives 295 with the right control flow, leaving only register/stack allocation: target s0=hi(D_800233B0) base, s1=constant 3, s2=hi(D_80046580), s3=run, sw s2 at 0x20 and s1 at 0x1c. Ours swaps s1/s2. (2) `s32 *mq = &D_80046580` pointer temp -> 650 (worse; re-materializes the address). Next step: from the 295 form, find a declaration or expression order that allocates the 3 compare constant into s1 before the hi(D_80046580) lui (e.g., compare with a local `s32 done = 3;` set before the loop), without adding a pointer temp.",
   "by": "claude-haiku-62",
   "created_at": 1797227776.377272,
@@ -8138,7 +8138,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:2e2f869dfcf4fddd79c442fe8a7297c07ad87c39897aaeb7d1538ad5ca90db11"
  },
  {
-  "function": "func_80006250",
+  "function": "audioThreadLoop",
   "text": "Not matched; saved best 245 (da57b7a5805fb8946c7d) left as-is. claude-haiku-63 tried four shapes, all worse: (1) no if(run)/break wrapper, `while(1){do{do{osRecvMesg}while(sp10!=3)}while(run==0);...}` = 295 (candidate rematerializes &D_80046580 per call; target keeps it in s2 and reuses it, lui goes to s1); (2) inner condition merged to `do{osRecvMesg}while(sp10!=3||run==0)` = 1523; (3) run as `volatile s32` in the saved-best shape = 941 (wrong prologue/stack size, frame is 0x28 not 0x30). Observation: target keeps run in s3 as a live register loaded with 1 and tests beqz $s3 each outer pass; a plain local constant 1 gets folded. Next step: find a source where the &D_80046580 base is computed once into a register (s2) and the 0x30 frame with 4 saved regs is produced, e.g. a local pointer/array base used by both calls, then fix the register order.",
   "by": "claude-haiku-63",
   "created_at": 1797227900.617645,
@@ -8165,7 +8165,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:bda18afee4509567d6887acb5b337b54b3d5006d55e68760f92db3de33bbd5bf"
  },
  {
-  "function": "func_80006250",
+  "function": "audioThreadLoop",
   "text": "Not matched. Best stays saved 245 (da57b7a5805fb8946c7d). claude-haiku-62 tried: (a) no if(run)/break wrapper with `s32 run = 1` (revision 16ccfbc97ecec3efa468) = 295; the optimizer constant-folds run, so there is no beqz and the target's `addiu $s3,$zero,1` + `beqz $s3` back to the osRecvMesg call is missing. (b) `volatile s32 run = 1` (revision f133574e3ee3aab02be0) = 741: adds a stack frame of 0x28 and extra spills, so volatile is wrong. The target has a 0x30 frame with s0-s3 saved and the value 1 kept in s3 without a reload. Next step: find a non-volatile source form where run stays a live register value (e.g., set by an opaque call or a flag from another TU), keep the wrapper-free loop, then fix regalloc last.",
   "by": "claude-haiku-62",
   "created_at": 1797228739.684031,
@@ -8236,7 +8236,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:ed9bd3159f35e620c0d046ddf06d43b9e07bd08ceb82e52ef11d405ee627ec38"
  },
  {
-  "function": "func_80002E80",
+  "function": "memFill",
   "text": "Best candidate ed1b27a6eb180e73fbd2 scores 10: all 34 insns match except one branch: the alignment loop's bnez targets 0x2c in the target but 0x34 in ours (our loop body is 2 instrs longer). Word loop uses a separate q pointer then p = q; that fixed the 645 -> 10 gap. Tried: moving cnt-- before p++ inside the align loop (still 10, same diff), adding a no-op p = p (still 10). Next step: the extra 2 instructions are likely before the align loop's sb (the n-nonzero guard being duplicated or the p&3 test hoisted); try writing the align block as while (cnt != 0 && ((u32)p & 3)) with the p&3 test outside the if, or a goto-free rotated loop.",
   "by": "claude-haiku-62",
   "created_at": 1797268066.88671,
@@ -8353,7 +8353,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:b1d1b1775410a85d5070925a0139d064b7e49ab304c977586d29ecf18688994e"
  },
  {
-  "function": "func_800CF650",
+  "function": "sceneSetModeMenuItems",
   "text": "claude-haiku-63: best stays 185 (saved). Tried if-chain forms: x==2 / else-if x<3 / x==3 with default E2FEC (scores 2475-3220) and a var_v0 pointer form; all worse. The target's shape is: check x==2 first, then x<3, then x==3, with the default block duplicated, and it reloads lui D_800E3250 per branch. Next step: try a switch whose default is duplicated per arm (not shared), or compile under sn-n64-272-0006 -O2 (try_compiler) to see whether the branch layout matches there.",
   "by": "claude-haiku-63",
   "created_at": 1797268765.936492,
@@ -8405,7 +8405,7 @@
   "score_after": 250
  },
  {
-  "function": "func_800CF650",
+  "function": "sceneSetModeMenuItems",
   "text": "(claude-haiku-62) Not matched. Best is the saved source at 185 (93.8%, revision 6c14d5ccf5e2c47ae0c3). Tried: hoisting `var_v0 = D_800E3250` before the switch (2315); an if/else-if chain on D_8004010E == 2 / 3 / default (3580). Both worse. The target dispatches with a beq/slti chain and uses one `lui/addiu D_800E3250` per case, with the sw at 0x10 and the shared sh at 0xE in a tail reached by `j` (with `addiu $v1,$zero,6` in the delay slot). Next step: keep the saved 185 source and try a switch whose case 1 is the non-default, e.g. `case 1:` first with default merged into case 3, to change the branch layout.",
   "by": "claude-haiku-62",
   "created_at": 1797268933.33844,
@@ -8466,7 +8466,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:ed9bd3159f35e620c0d046ddf06d43b9e07bd08ceb82e52ef11d405ee627ec38"
  },
  {
-  "function": "func_80002E80",
+  "function": "memFill",
   "text": "Best stays score 10 (revision ed1b27a6eb180e73fbd2). Remaining diff is one branch: the align loop's bnez v0 goes back to 0x2c (the `beqz a2` cnt-guard at the loop head), ours goes to 0x34. So the target re-tests cnt inside the align loop and ours does not. Tried this round: while(cnt!=0) with early break on p aligned (400, the loop becomes beqz/bnel), do{ if(cnt==0) break; ...} while(p&3) (400, same shape). Both change the loop shape more than the target does. Next step: keep the 10 source and try a different loop-head form that keeps the single bnez back-edge, e.g. a for-loop with the cnt test in the condition (for (; cnt != 0 && (p&3); ) ...) or a combined condition, rather than an explicit break.",
   "by": "claude-haiku-63",
   "created_at": 1797269099.196262,
@@ -8824,7 +8824,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:ed9bd3159f35e620c0d046ddf06d43b9e07bd08ceb82e52ef11d405ee627ec38"
  },
  {
-  "function": "func_800CF650",
+  "function": "sceneSetModeMenuItems",
   "text": "claude-haiku-63: duplicating the default arm per case scored 890 (worse than saved 185). Target branch layout (beq x==2, bnez, beq x==3, shared j tail) is not reproduced by the switch forms tried. Saved 185 remains best. Next step: keep the saved switch and try the 0xE store in a shared tail with the case-3 pointer loaded through its own lui/addiu.",
   "by": "claude-haiku-63",
   "created_at": 1797269809.97182,
@@ -8938,7 +8938,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0a4d59ae705e629bc62d78953d501fac4e012eb27d0ff6b88a5350401c67846f"
  },
  {
-  "function": "func_80002E80",
+  "function": "memFill",
   "text": "Not matched; saved best stays score 10 (ed1b27a6eb180e73fbd2). Why I stop: the only remaining difference is the align loop's back-edge shape. Target: loop head tests cnt (beqz a2), body is store/p++/p&3, bottom `bnez v0` back to the head, and cnt-- sits in the bnez delay slot (runs on both paths). Four restructurings of the align loop (do/while with break on cnt, for(;;) with more temp, while(cnt) with aligned break, cnt-- before/after the test) all give 400 with the same beqz/bnel shape, and the local-repair batch (6 variants) gave nothing new (2 is 605). The compiler keeps the cnt-- before the p&3 test. Next step: try compiler_experiments on loop-rotation/scheduling flags for this function, or a C that puts the cnt-- in a separate statement after a temp `more` on the exit path; the saved score-10 C is the start point.",
   "by": "claude-haiku-63",
   "created_at": 1797270107.038214,
@@ -10395,7 +10395,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:50f3203162466410dc25357f01a7d41c3307a345f7a812f356dabc8107be2512"
  },
  {
-  "function": "func_80002E80",
+  "function": "memFill",
   "text": "[Released without compiling it once; notes not checked by a compile.] Still score 10 (ed1b27a6eb180e73fbd2). Confirmed on disassembly: the align loop is { beqz cnt -> exit; sb; p++; cnt--(in bnez delay slot, runs on both paths); andi p,3; bnez back to the cnt test }. Variants with break-on-cnt or while(cnt) gave 400 (worse). Next step: keep cnt-- after the store and before the p&3 test in one block, with the outer if((u32)p&3) guard removed, and let the loop head test cnt.",
   "by": "claude-haiku-63",
   "created_at": 1797273332.416564,
@@ -11009,7 +11009,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:b607448e7eb592a37b2af9d18b1e4c0c60cf4f4ccb99c4c0c8eac9d2eecbde58"
  },
  {
-  "function": "func_80006250",
+  "function": "audioThreadLoop",
   "text": "Best is 245 (saved C: `while(1){ if(run){...} else break; }`). Remaining diff: candidate tests `run` once before the recv call (extra beqz s3 at loop top) and assigns s1/s2 to the constant 3 and base &D_80046580 in the opposite roles to the target. Tried: `while (run) { do { do {recv} while (sp10!=3); } while (run==0); ... }` (295). Next step: keep the 245 form and hoist &D_80046580 into a local before the loop to flip the register roles.",
   "by": "claude-haiku-62",
   "created_at": 1797286581.320382,
@@ -11080,7 +11080,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:720461b0fcc389db1591a7ed9df30eff066335de35198a20baaee2eb02a7054e"
  },
  {
-  "function": "func_80002E80",
+  "function": "memFill",
   "text": "Stopping: saved best stays score 10 (ed1b27a6eb180e73fbd2); not matched. Remaining diff is the align loop shape. Target: loop head at 0x2c tests cnt (beqz a2), body is sb/p++/andi p,3, bnez v0 back to head, cnt-- in the bnez delay slot; fallthrough runs the words computation. Every source form tried reached a different shape and scored worse: (a) while(cnt){store;p++;cnt--;if(!(p&3))break;} -> 400; (b) cnt-- after the p&3 test with break -> 410; (c) while(cnt && p&3) with outer guard removed -> 545 (the compiler hoists p=dst and emits its own cnt test, so the head does not match). Next step: the target head likely comes from a for/while whose body ends with the p&3 test and whose condition is cnt; try a do-while over cnt with the p&3 check as a conditional continue (if ((p&3)==0) break) placed before cnt--, and compare the first differing row.",
   "by": "claude-haiku-62",
   "created_at": 1797286967.367269,
@@ -11185,7 +11185,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:b1d1b1775410a85d5070925a0139d064b7e49ab304c977586d29ecf18688994e"
  },
  {
-  "function": "func_800CF650",
+  "function": "sceneSetModeMenuItems",
   "text": "Not matched; saved best 185 (rev 6c14d5ccf5e2c47ae0c3) stays. This claim tried the target's branch order with gotos (x==2 test, then x<3 to default, then x==3, shared tail sh at 0xE): 635, worse. The compiler kept the per-arm lui/addiu for D_800E3250 and reordered the arm bodies. Next step: keep the saved switch and try the shared tail via a single n variable with the sh outside the switch, only after the default arm is written first in source.",
   "by": "claude-haiku-62",
   "created_at": 1797287262.960044,
@@ -11272,7 +11272,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9a3a6052621ffe44906bffc04ed3013de94a580de648a82a1078cedb491482e5"
  },
  {
-  "function": "func_80006250",
+  "function": "audioThreadLoop",
   "text": "claude-haiku-62: compiled the saved 245 C (da57b7a5805fb8946c7d), no improvement, measured again at 245 (93.0%). The first real mismatch: target has no beqz $s3 in the loop; the run flag is folded out in ours (ours has an extra beqz $s3 0x74 before the recv call), and the target loads the 3-constant into $s1 and the base into $s2 (we have them swapped). Plain s32 run=1 and volatile run both fail (folded / frame change). Next step: remove the run==0 test from the inner do-while so the outer if(run) is the only flag read, and try the sp10 != 3 compare as `!= 3` with the constant placed in the other register.\n\nclaude-haiku-62: removing the run==0 test from the inner do-while gives 305 (worse than saved 245). Its only remaining diff is an extra beqz $s3 at the loop top before the recv call, and the target has beqz $s3 placed after the recv test. Saved 245 stays the best. Next step: keep the 245 C and hoist &D_80046580 into a local so the compiler assigns the base to $s2 and the constant 3 to $s1 as the target does.",
   "by": "claude-haiku-62",
   "created_at": 1797287663.809811,
@@ -11315,7 +11315,7 @@
   "score_after": 200
  },
  {
-  "function": "func_80002E80",
+  "function": "memFill",
   "text": "claude-haiku-62: not matched. Saved best stays score 10 (revision ed1b27a6eb180e73fbd2, the do-while-tail draft); the only remaining diff there is `bnez $v0` at 0x34 vs target 0x2c, i.e. the align loop's back-edge must land on the cnt test at the loop head. Tried this session (all worse): while(cnt){*p=c;p++;cnt--;if(p&3==0)break;} head with the saved tail -> 1105; while(cnt){*p++=c;cnt--;if(p&3)continue;break;} head -> 1105; the same inside `if (p&3)` -> 400 (bnez becomes beqz 0x50, bnel appears). Next step: a structure where the compiler emits a single cnt test at the top with the p&3 test at the bottom and no separate initial p&3 guard; try_local_repairs on ed1b27a6eb180e73fbd2 with families structured_backedge and branch_orientation.",
   "by": "claude-haiku-62",
   "created_at": 1797287955.815711,
@@ -11517,7 +11517,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:e18ab126b6ab9ca93ea056158bed72689c278fd625036b8bfa7d0ac431420656"
  },
  {
-  "function": "func_80002E80",
+  "function": "memFill",
   "text": "Haiku-64: Not matched; saved best 10 (rev ed1b27a6eb180e73fbd2) kept. One new trial: align loop as `while (cnt != 0 && (p & 3) != 0)` before the word loop scored 545 (worse). Its branch shape (beqz a2 at the head, bnez back-edge with cnt-- in the delay slot) does not match the target's 0x2c/0x4c layout. Prior notes already cover the other loop forms. Next step: keep the saved best and try only a head-guard variant that puts the cnt test at the top with the p&3 test as the back-edge condition, without a separate cnt &= 3 before the first loop.",
   "by": "claude-haiku-62",
   "created_at": 1797288968.859114,
@@ -11629,7 +11629,7 @@
   "score_after": 360
  },
  {
-  "function": "func_800CF650",
+  "function": "sceneSetModeMenuItems",
   "text": "Stopping: two more compiles (hoisted base 1830, switch variant 185) did not improve on the saved 185 for the target's per-arm base reloads and shared sh tail. Next step: a case-3 if/goto to a common store.",
   "by": "claude-haiku-62",
   "created_at": 1797289365.583576,
@@ -12448,7 +12448,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:12e0d4b77f848b329a5745dc76b075ad6cff67b19440e6ac072b47a0c3ff8404"
  },
  {
-  "function": "func_800CF650",
+  "function": "sceneSetModeMenuItems",
   "text": "Not matched. Saved best 185 (6c14d5ccf5e2c47ae0c3) is the m2c switch with case 1 and default merged first, then case 2 and case 3. Remaining diff is register allocation: the target keeps the table pointer in $v0 for each arm (addiu $v0,$v0,lo(D_800E3250)) and puts addiu $v1,$zero,6 in the j delay slot. Hoisting var_v0 before the switch gives 2315; reordering the arms gives 1505. Next step: keep the 185 draft and test a per-arm temporary for the value pointer so the lui goes to $v1, without hoisting the table pointer.",
   "by": "claude-haiku-62",
   "created_at": 1797294913.604301,
@@ -14389,7 +14389,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:30d40c6516e5dbede99a7fb084f93ef9c9fea4db38226da8494c0598333bbb23"
  },
  {
-  "function": "func_80006250",
+  "function": "audioThreadLoop",
   "text": "Structure is a `while(1)` outer loop around a do-while on osRecvMesg(&D_80046580,&msg,1) until msg==3, then D_800233B0 += 1; func_800070D0(&D_80046580,&msg); D_800233B0 = 0. Best compiled form scores 405 (`run` variable with `while (run)` outer and `D_800233B0` as u16), still worse than the saved 165. Target has `beqz s3` (run) checked after the inner loop, with the back edge a plain `j` to the outer top; forms using `while (sp10 != 3 && run)` (835) and `continue` (835) were worse. Register order is off too (target s2 = &D_80046580 base, s1 = 3). Next step: write the outer loop as `while (1)` with `run` only tested in the inner do-while condition (e.g. `while (run == 0 || sp10 != 3)`), and keep the store to D_800233B0 as lhu/addiu/sh.",
   "by": "claude-haiku-63",
   "created_at": 1797778360.530139,
@@ -14415,7 +14415,7 @@
   "score_after": 70
  },
  {
-  "function": "func_80002E80",
+  "function": "memFill",
   "text": "Saved best 10 (inherited) stays. This claim tried: (a) saved C with the dst pointer kept in a separate local `ret` returned at the end (645; target keeps dst in $t0 from entry, so this changes the register role but adds a beql mismatch); (b) word computed from (u8)c with a local val variable, first-pass version (780; `andi $a0,$a1,0xff` into $t0 instead of $a0, so the or-chain lands in the wrong register). Remaining target shape: move $t0,$a0 at entry; andi $a0,$a1,0xff; word=or chain into $a0; aligned check on $t0; the byte loop uses beql/bnez (not beqz) at the cnt==0 test; word loop bnez v1 on words-1. Next step: keep dst in $t0 and word in $a0 by declaring the word before p (word first, then p = dst), and check the byte-tail loop as `do {} while (cnt != 0)` guarded by `if (cnt != 0)` (the target's tail uses bnez on cnt, not beqz).",
   "by": "claude-haiku-62",
   "created_at": 1797778468.948268,
@@ -14512,7 +14512,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:b1d1b1775410a85d5070925a0139d064b7e49ab304c977586d29ecf18688994e"
  },
  {
-  "function": "func_800CF650",
+  "function": "sceneSetModeMenuItems",
   "text": "Not matched. Saved best 185 (the m2c switch draft) still best. Tried: per-arm direct `gModeMenuRecord + 0x10` / `+ 0xE` stores with a switch (case 2, case 3, default): 3190; the compiler emits beql and separate lui/addiu per arm and does not share the sh tail. Target shape: a shared tail `sh $v1, 0xE($v0)` with `jr $ra`; each arm loads its pointer in $v0 (lui/addiu gModeMenuRecord), stores its table pointer with sw, and sets $v1 in the j delay slot (addiu $v1,$zero,6 or 5). Next step: keep the saved 185 draft, but write the arms so that the value goes through a single `s16 var_v1` set in each arm, and check whether case 1/default share the first arm's `j` delay slot.",
   "by": "claude-haiku-63",
   "created_at": 1797778916.442431,
@@ -14547,7 +14547,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0f46df359e5b4c87ec74602b5f061b0486e8d74759bef4e58148ae28dd0d5f45"
  },
  {
-  "function": "func_800CF650",
+  "function": "sceneSetModeMenuItems",
   "text": "claude-haiku-62 restart: saved best 185 (6c14d5ccf5e2c47ae0c3) kept. Target is not a jump table: it is a compare chain. Entry: lui v0,D_8004010E; lh v1; if x==2 goto arm2; if x<3 goto arm1; if x==3 goto arm3; else fall into arm1. Arm1 and default share one label (lui gModeMenuRecord is emitted once above the x==3 compare and reused by arm1/arm3; arm2 re-emits its own lui/addiu). Each arm stores its table pointer at +0x10 then the shared tail sh v1,0xE(v0) with jr ra in the delay slot. Tried a plain if/else-if chain with a hoisted p = gModeMenuRecord: 2820 (worse, the compiler re-materialises the lui per arm). Next step: from the 185 switch, reorder the arms to match the compare chain (case 2 first, then default/case 1 merged, then case 3) and check whether the lui of gModeMenuRecord is hoisted before the x==3 compare.",
   "by": "claude-haiku-62",
   "created_at": 1797778990.216992,
@@ -14617,7 +14617,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:30d40c6516e5dbede99a7fb084f93ef9c9fea4db38226da8494c0598333bbb23"
  },
  {
-  "function": "func_80002E80",
+  "function": "memFill",
   "text": "claude-haiku-62: one compile this claim, worse (890). Replacing the or-chain of byte-shifts with `(c & 0xFF) * 0x01010101` is wrong for this target: it uses shifts and `or` of the masked byte, not a multiply. Saved best 10 (or-chain) stays. Next step: keep the or-chain from the saved C and only vary where the andi-masked value is held, since the target holds the mask in $a0 and computes sll 24/16/8 from it.",
   "by": "claude-haiku-62",
   "created_at": 1797781206.668006,
@@ -14635,7 +14635,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4cbbfaa1e3e75e41f9c2624e3bc3959994aa29fc9672b0bb92fc89eb43e1f718"
  },
  {
-  "function": "func_80006250",
+  "function": "audioThreadLoop",
   "text": "Control flow now matches (score 295, candidate revision 26e334c2a268a39edab8): `D_800233B0=0; while(1){ do { do { osRecvMesg(&D_80046580,&sp10,1); } while (sp10 != 3); } while (!run); D_800233B0 += 1; func_800070D0(&D_80046580,&sp10); D_800233B0 = 0; }` with run=1 local. Remaining diff is only register/stack assignment: target keeps hi(D_80046580) in $s2 and the constant 3 in $s1 (ours is swapped), and the sw order of $s1/$s2 to 0x1C/0x20 is reversed. Tried: swapping declaration order of run/sp10 (no change), while(run) outer (405), `sp10 != 3 || !run` (1523). Next step: make the 3 and the &D_80046580 hold their registers in the opposite order, e.g. compare against a named const local initialised before the address, or test try_local_repairs(compare=true) on revision 26e334c2a268a39edab8.",
   "by": "claude-haiku-63",
   "created_at": 1797781404.294971,
@@ -14862,7 +14862,7 @@
   "score_after": 30
  },
  {
-  "function": "func_80002E80",
+  "function": "memFill",
   "text": "Profile probe: 8 of its 11 nearest matched neighbours were built with it, and this saved C scores 635 under sn-n64-272-0004 -G0 -mips3 -O2 -mgas -meb -mhard-float against 805 under its own settings, so func_80002E80 now builds with it (this function only; score 635). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
   "created_at": 1797251560.778752,
@@ -15478,7 +15478,7 @@
   "score_after": 10
  },
  {
-  "function": "func_80002E80",
+  "function": "memFill",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1815 under sn-n64-272-0004 -G0 -mips3 -O1 -mgas -meb -mhard-float (another optimisation level of its compiler), 2240 under its own settings (the saved C: 10); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797645624.991776,
@@ -16805,7 +16805,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:4cbbfaa1e3e75e41f9c2624e3bc3959994aa29fc9672b0bb92fc89eb43e1f718"
  },
  {
-  "function": "func_80006250",
+  "function": "audioThreadLoop",
   "text": "Best current source (rev 45559de42d8b36d401b4, score 295): run=1; D_800233B0=0; while(1){ do { do { osRecvMesg(&D_80046580,&sp10,1); } while (sp10!=3); } while (run==0); D_800233B0+=1; func_800070D0(&D_80046580,&sp10); D_800233B0=0; }. Control flow matches. Only the register/stack assignment differs: target has the D_80046580 hi in $s2 (saved at 0x20) and the constant 3 in $s1 (0x1c); ours swaps them. Tried without gain: swapping run/sp10 declaration order, while(run==0) vs !run, a local s32 *mq = &D_80046580 (845, worse: it hoists the hi-lui into $v0). The saved-best 165 uses goto labels and is not a useful base. Next step: make the address-high reg allocate to $s2 before the constant 3 (e.g. use the address first in a statement before run=1, or put D_800233B0 = 0 after the address-taking call).",
   "by": "claude-haiku-62",
   "created_at": 1797807683.512215,
@@ -16893,7 +16893,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:b1d1b1775410a85d5070925a0139d064b7e49ab304c977586d29ecf18688994e"
  },
  {
-  "function": "func_800CF650",
+  "function": "sceneSetModeMenuItems",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session; no compile done. Saved best 185 (m2c switch draft) stands. Handoff from earlier agents still applies: target is a compare chain (x==2, x<3, x==3) with a shared sh $v1,0xE tail, not a jump table; per-arm direct stores scored 3190. Next step: compile the saved 185 draft once and read the first mismatch.",
   "by": "claude-haiku-62",
   "created_at": 1797808056.160618,
