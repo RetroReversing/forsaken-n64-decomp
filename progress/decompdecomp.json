@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1797954893.146155,
- "revision": 3170,
+ "saved_at": 1797955022.596626,
+ "revision": 3172,
  "title": "Forsaken",
  "platform": "n64",
  "game": {
@@ -3360,8 +3360,7 @@
     "-mgas",
     "-meb",
     "-mhard-float"
-   ],
-   "timeout": 20
+   ]
   },
   "8454204:2148303596": {
    "vram": 2148303596,
@@ -4808,7 +4807,7 @@
   },
   "8441280:2148290672": {
    "vram": 2148290672,
-   "function": "func_800C5070",
+   "function": "menuAdvanceByScene",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -5430,7 +5429,7 @@
   "sfxStart": {
    "vram": 2147514264,
    "matched_by": "manual-f901eede3191499e",
-   "readable": false
+   "readable": true
   },
   "sfxStart3D": {
    "vram": 2147514556,
@@ -5496,8 +5495,7 @@
   "checkStackSlot": {
    "vram": 2147517872,
    "matched_by": "manual-3929a8b52aef4cdd",
-   "readable": false,
-   "build": "src/code_80006250/checkStackSlot.c"
+   "readable": true
   },
   "checkThreadStacks": {
    "vram": 2147518136,
@@ -5514,26 +5512,22 @@
   "threadStackBind": {
    "vram": 2147518464,
    "matched_by": "claude-haiku-63",
-   "readable": true,
-   "build": "src/code_80006250/threadStackBind.c"
+   "readable": true
   },
   "updateChecksumChain": {
    "vram": 2147518644,
    "matched_by": "autopilot",
-   "readable": true,
-   "build": "src/code_80006250/updateChecksumChain.c"
+   "readable": true
   },
   "threadQueueRemove": {
    "vram": 2147518768,
    "matched_by": "",
-   "readable": true,
-   "build": "src/code_80006250/threadQueueRemove.c"
+   "readable": true
   },
   "func_800089D4": {
    "vram": 2147518932,
    "matched_by": "manual-e94eede4a77d4f4a",
-   "readable": false,
-   "build": "src/code_80006250/func_800089D4.c"
+   "readable": false
   },
   "func_80008AD4": {
    "vram": 2147519188,
@@ -7647,10 +7641,10 @@
    "readable": false,
    "build": "src/program_800B82B0/func_800C4FC0.c"
   },
-  "func_800C5070": {
+  "menuAdvanceByScene": {
    "vram": 2148290672,
    "matched_by": "manual-599fe98edfdf4513",
-   "readable": false
+   "readable": true
   },
   "slotFrameCountAdvance": {
    "vram": 2148290960,
@@ -8596,7 +8590,7 @@
   "memBlockAllocAligned": "local_source_382252089784",
   "memBlockDefrag": "local_source_382252089787",
   "func_800C4FC0": "local_source_382252089791",
-  "func_800C5070": "local_source_382252089961",
+  "menuAdvanceByScene": "local_source_382252089961",
   "advanceSlotMark": "local_source_382252089801",
   "sceneSlotCountdownTick": "local_source_382252089811",
   "encodeFontString": "local_source_382252089816",
@@ -11387,7 +11381,7 @@
    "status": "open"
   },
   {
-   "name": "func_800C5070",
+   "name": "menuAdvanceByScene",
    "vram": 2148290672,
    "size": 288,
    "status": "open"
@@ -12685,7 +12679,7 @@
    "kind": "data"
   },
   {
-   "name": "gDebugStringTable",
+   "name": "gChecksumMismatchFmt",
    "address": 2147485888,
    "size": 88,
    "kind": "data"
@@ -15541,6 +15535,12 @@
    "kind": "data"
   },
   {
+   "name": "sStackRegions",
+   "address": 2147628080,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "threadNodePool",
    "address": 2147628280,
    "size": 4,
@@ -16780,6 +16780,12 @@
    "name": "memBlockAppend",
    "address": 2148290448,
    "size": 48,
+   "kind": "func"
+  },
+  {
+   "name": "menuAdvanceByScene",
+   "address": 2148290672,
+   "size": 288,
    "kind": "func"
   },
   {
@@ -19514,6 +19520,11 @@
    "source": "match"
   },
   {
+   "address": 2147628080,
+   "type": "char[]",
+   "source": "match"
+  },
+  {
    "address": 2147628280,
    "type": "s32",
    "source": "match"
@@ -19660,7 +19671,7 @@
   },
   {
    "address": 2147746032,
-   "type": "u8",
+   "type": "u8[]",
    "source": "match"
   },
   {
@@ -20360,7 +20371,7 @@
   },
   {
    "address": 2148386596,
-   "type": "s32[][3]",
+   "type": "SlotEntry[]",
    "source": "match"
   },
   {
@@ -21355,7 +21366,7 @@
   },
   {
    "address": 2148423232,
-   "type": "f32[]",
+   "type": "f32",
    "source": "match"
   },
   {

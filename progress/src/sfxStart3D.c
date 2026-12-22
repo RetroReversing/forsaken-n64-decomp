@@ -16,7 +16,7 @@ typedef struct Vec3i { s32 x, y, z; } Vec3i;
 extern Slot gSfxVoiceSlots[16];
 extern volatile s16 D_800233B2;
 extern f32 gSfxVolumeLevel;
-extern u32 D_80000880;
+extern u32 gSfxBadIdMsg;
 extern void *pfsErrorMsg;
 extern u32 gSfxMsgQueue;
 extern s32 D_8012DCC0;
@@ -45,7 +45,7 @@ void sfxStart3D(u32 soundId, Listener *listener, Vec3s *emitterPos, void (*onDon
     volume = gSfxVolumeLevel * volumeScale;
     if (D_800233B2 == 0) {
         if (soundId >= 0x87U) {
-            pfsErrorMsg = &D_80000880;
+            pfsErrorMsg = &gSfxBadIdMsg;
             *(s32 *) 0 = -1;
         }
         if (D_8012DCC0 != 0) {

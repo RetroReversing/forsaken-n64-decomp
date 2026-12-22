@@ -5,15 +5,15 @@ extern u16 gMenuRow;
 extern u8 gMenuSlotStates[];
 extern SlotEntry gMenuSlotTable[];
 
-void func_800C5070(void) {
-    f32 t = gSceneTimerSeconds;
+/* Advances the menu cursor and marks the slots it lands on, with more or fewer steps depending on how far into the scene timer we are. */ void menuAdvanceByScene(void) {
+    f32 sceneSeconds = gSceneTimerSeconds;
 
-    if (t <= 100.0f) {
+    if (sceneSeconds <= 100.0f) {
         gMenuCol++;
         gMenuRow++;
         gMenuSlotStates[gMenuSlotTable[(s16)gMenuRow].a] = 2;
         gMenuSlotStates[gMenuSlotTable[(s16)gMenuRow].b] = 2;
-    } else if (t <= 150.0f) {
+    } else if (sceneSeconds <= 150.0f) {
         gMenuRow++;
         gMenuSlotStates[gMenuSlotTable[(s16)gMenuRow].a] = 2;
     } else {
