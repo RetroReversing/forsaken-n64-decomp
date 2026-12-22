@@ -17,8 +17,8 @@ extern u16 gMenuRow;
 extern s16 D_80040178;
 extern s32 gSceneMenuRecord;
 extern s32 D_800E4494;
-extern u16 gSceneStateFlags;
-extern s32 *gActiveDataPtr;
+extern u16 gSceneFlags;
+extern s32 *gNextMenu;
 extern s32 gPakRequestBuf;
 typedef struct { u8 pad0[0x20]; u8 name[0x15]; u8 m35; u8 m36; u8 m37; } SaveRec;
 extern SaveRec gSaveRecords[];
@@ -71,9 +71,9 @@ void func_800CFDC4(void) {
         }
     }
     if (var_a3 != 0) {
-        gActiveDataPtr = &D_800E4494;
+        gNextMenu = &D_800E4494;
     } else {
-        gActiveDataPtr = &gSceneMenuRecord;
+        gNextMenu = &gSceneMenuRecord;
     }
-    gSceneStateFlags |= 0xA;
+    gSceneFlags |= 0xA;
 }

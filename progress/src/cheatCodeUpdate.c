@@ -7,7 +7,7 @@ typedef struct {
 u32 guRandom(void);
 s32 func_8000BF40(s32);
 s32 fontStringWidth(void *, void *);
-void func_800C8418(void *, void *, s32, s32, s32, s32, s32, s32);
+void drawFontTextFaded(void *, void *, s32, s32, s32, s32, s32, s32);
 void sfxStart(u32, void *, f32);
 extern u8 D_80001170[];
 extern u8 D_80001174[];
@@ -31,17 +31,17 @@ void cheatCodeUpdate(void) {
             gCheatMsgCheat = NULL;
         } else {
             width = fontStringWidth(gCheatMsgCheat->name, D_800D84A8);
-            func_800C8418(D_800D84A8, gCheatMsgCheat->name, (0x140 - width) / 2, 0x50,
+            drawFontTextFaded(D_800D84A8, gCheatMsgCheat->name, (0x140 - width) / 2, 0x50,
                           (s32) guRandom() % 128 + 0x7F, (s32) guRandom() % 128 + 0x7F,
                           (s32) guRandom() % 128 + 0x7F, 0xFF);
             if (voiceSlotMap[gCheatMsgCheat->slot] == 0x11) {
                 width = fontStringWidth(D_80001170, D_800D84A8);
-                func_800C8418(D_800D84A8, D_80001170, (0x140 - width) / 2, 0x5A,
+                drawFontTextFaded(D_800D84A8, D_80001170, (0x140 - width) / 2, 0x5A,
                               (s32) guRandom() % 128 + 0x7F, (s32) guRandom() % 128 + 0x7F,
                               (s32) guRandom() % 128 + 0x7F, 0xFF);
             } else {
                 width = fontStringWidth(D_80001174, D_800D84A8);
-                func_800C8418(D_800D84A8, D_80001174, (0x140 - width) / 2, 0x5A,
+                drawFontTextFaded(D_800D84A8, D_80001174, (0x140 - width) / 2, 0x5A,
                               (s32) guRandom() % 128 + 0x7F, (s32) guRandom() % 128 + 0x7F,
                               (s32) guRandom() % 128 + 0x7F, 0xFF);
             }

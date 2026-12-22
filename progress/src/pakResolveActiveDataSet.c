@@ -1,0 +1,33 @@
+s32 pfsRequest(s32, void *, s32, s32, s32, s32, s32, s32, s32);
+void pakSelectStorageDataSet(void);
+extern u8 gPakFallbackDataSet[];
+extern u8 gStorageDataSet[];
+extern u8 gDefaultMenuRecord[];
+extern u16 gSceneFlags;
+extern void *gNextMenu;
+extern u8 gPakRequestBuf[];
+extern void *gCurrentDataSet;
+
+/* Queries the controller pak after a pak request: error statuses fall back to gPakFallbackDataSet, a successful status keeps the storage data set, and a zero status calls pakSelectStorageDataSet. */ void pakResolveActiveDataSet(void) {
+    s32 status;
+
+    status = pfsRequest(0x14, gPakRequestBuf, 0, 0, 0, 0, 0, 0, 0);
+    if ((u32)(status - 3) < 2U) goto a;
+    if (status == 6) goto a;
+    if (status != 0xA) goto b;
+a:
+    gNextMenu = gPakFallbackDataSet;
+    gSceneFlags |= 0xA;
+    return;
+b:
+    if (status != 0) {
+        if (gCurrentDataSet == gStorageDataSet) {
+            gNextMenu = gCurrentDataSet;
+        } else {
+            gNextMenu = gDefaultMenuRecord;
+        }
+        gSceneFlags |= 0xA;
+        return;
+    }
+    pakSelectStorageDataSet();
+}

@@ -44,7 +44,7 @@ extern u16 gMenuItemStateTable[][3];
 extern s32 gMenuSlotTable[][3];
 extern void (*D_800DCB80[])(void);
 extern Menu D_800DCECC;
-extern Menu D_800DD070;
+extern Menu gRootMenu;
 extern f32 gSceneParamTable[];
 extern Menu gPlayerSelectMenuRecord;
 extern Menu D_800DD280;
@@ -65,12 +65,12 @@ extern Menu gPakFallbackDataSet;
 extern Menu gNoStorageDataSet;
 extern Menu gDefaultDataSet;
 extern Menu gSelectionMenuRecord;
-extern s16 gActiveRecordIndex;
-extern Menu *D_800E5400[];
+extern s16 gMenuStackDepth;
+extern Menu *gMenuStack[];
 extern s16 gActiveSlotIndex;
 extern s16 gFadeAlpha;
 extern s16 gSceneTransitionTimer;
-extern Menu *gCurrentMenuPtr;
+extern Menu *gCurrentMenu;
 extern EntryPair D_800E54C0[];
 extern s32 gFadeOverlayParam[];
 extern s8 gSceneFillR;
@@ -117,7 +117,7 @@ void func_800CA024(void) {
     gSceneFillB = 8;
     gFadeAlpha = 0xFF;
     gSceneTransitionTimer = 0;
-    gActiveRecordIndex = 0;
+    gMenuStackDepth = 0;
     gActiveSlotIndex = 0;
     debugPrintf(s_Complete_read_800B8CF4);
     pfsPostRequest(1);
@@ -132,19 +132,19 @@ void func_800CA024(void) {
         gSceneTimerSeconds = (s32)(gSortKeys[0] * 0.016666668f);
         D_800E5644 = gSortKeys[1] * 100.0f;
         if (D_8004013C[0] < 0) {
-            gCurrentMenuPtr = &D_800DD070;
-            data = D_800DD070.data;
+            gCurrentMenu = &gRootMenu;
+            data = gRootMenu.data;
             resetPhaseState();
         } else if (gPlayerFrags == 1) {
-            D_800E5400[gActiveRecordIndex++] = &D_800DD070;
-            D_800E5400[gActiveRecordIndex++] = &gSceneMenuRecord;
+            gMenuStack[gMenuStackDepth++] = &gRootMenu;
+            gMenuStack[gMenuStackDepth++] = &gSceneMenuRecord;
             if (D_800220AD != 0) {
                 if ((gMenuItemStateTable[gMenuRow][gMenuCol] & 0x100)
                     || (gMenuSlotIndex == 8 && gSlotCountdownEnabled != 0)) {
-                    D_800E5400[gActiveRecordIndex++] = &gDefaultDataSet;
+                    gMenuStack[gMenuStackDepth++] = &gDefaultDataSet;
                 }
             }
-            gCurrentMenuPtr = &D_800DDBD0;
+            gCurrentMenu = &D_800DDBD0;
             data = D_800DDBD0.data;
             gMenuSlotStates[gMenuSlotIndex] = 1;
             if (D_800DCB80[gMenuSlotIndex] != NULL) {
@@ -156,24 +156,24 @@ void func_800CA024(void) {
             }
         } else if (gPlayerFrags == 0) {
             D_8004013C[0] = D_8004013C[1];
-            D_800E5400[gActiveRecordIndex++] = &D_800DD070;
-            gCurrentMenuPtr = &gSceneMenuRecord;
-            data = gCurrentMenuPtr->data;
+            gMenuStack[gMenuStackDepth++] = &gRootMenu;
+            gCurrentMenu = &gSceneMenuRecord;
+            data = gCurrentMenu->data;
         } else {
-            D_800E5400[gActiveRecordIndex++] = &D_800DD070;
-            gCurrentMenuPtr = &gSceneMenuRecord;
-            data = gCurrentMenuPtr->data;
+            gMenuStack[gMenuStackDepth++] = &gRootMenu;
+            gCurrentMenu = &gSceneMenuRecord;
+            data = gCurrentMenu->data;
         }
         break;
     case 4:
     case 5:
     case 6:
-        D_800E5400[gActiveRecordIndex++] = &D_800DD070;
-        D_800E5400[gActiveRecordIndex++] = &D_800DD8B8;
-        D_800E5400[gActiveRecordIndex++] = &D_800DD280;
-        D_800E5400[gActiveRecordIndex++] = &gPlayerSelectMenuRecord;
-        D_800E5400[gActiveRecordIndex++] = &D_800DD794;
-        gCurrentMenuPtr = &gMatchResultsMenuRecord;
+        gMenuStack[gMenuStackDepth++] = &gRootMenu;
+        gMenuStack[gMenuStackDepth++] = &D_800DD8B8;
+        gMenuStack[gMenuStackDepth++] = &D_800DD280;
+        gMenuStack[gMenuStackDepth++] = &gPlayerSelectMenuRecord;
+        gMenuStack[gMenuStackDepth++] = &D_800DD794;
+        gCurrentMenu = &gMatchResultsMenuRecord;
         data = gMatchResultsMenuRecord.data;
         break;
     case 3:
@@ -184,68 +184,68 @@ void func_800CA024(void) {
                 }
             }
             if (i == 7) {
-                D_800E5400[gActiveRecordIndex++] = &D_800DD070;
-                D_800E5400[gActiveRecordIndex++] = &D_800E35A0;
-                gCurrentMenuPtr = &gModeMenuRecord;
+                gMenuStack[gMenuStackDepth++] = &gRootMenu;
+                gMenuStack[gMenuStackDepth++] = &D_800E35A0;
+                gCurrentMenu = &gModeMenuRecord;
                 data = gModeMenuRecord.data;
             } else {
                 data = gSceneParamTable;
                 gMenuSlotIndex = gMissionEntryTable[i + 1][gLanguageIndex].id;
-                D_800E5400[gActiveRecordIndex++] = &D_800DD070;
-                gCurrentMenuPtr = &D_800E3CD0;
-                D_800E5400[gActiveRecordIndex++] = &D_800E35A0;
-                D_800E5400[gActiveRecordIndex++] = &D_800E3310;
+                gMenuStack[gMenuStackDepth++] = &gRootMenu;
+                gCurrentMenu = &D_800E3CD0;
+                gMenuStack[gMenuStackDepth++] = &D_800E35A0;
+                gMenuStack[gMenuStackDepth++] = &D_800E3310;
             }
         } else {
-            gCurrentMenuPtr = &D_800DD070;
-            data = gCurrentMenuPtr->data;
+            gCurrentMenu = &gRootMenu;
+            data = gCurrentMenu->data;
         }
         break;
     case 2:
     case 7:
-        gCurrentMenuPtr = &D_800DCECC;
-        data = gCurrentMenuPtr->data;
+        gCurrentMenu = &D_800DCECC;
+        data = gCurrentMenu->data;
         break;
     case 0:
     default:
         if ((D_8008E70B & 8) && gPhaseArg == 0) {
-            gCurrentMenuPtr = &D_800DDCB0;
-            data = gCurrentMenuPtr->data;
+            gCurrentMenu = &D_800DDCB0;
+            data = gCurrentMenu->data;
             break;
         }
         menuTransitionInit();
-        D_800E5400[gActiveRecordIndex++] = &gFallbackMenuRecord;
+        gMenuStack[gMenuStackDepth++] = &gFallbackMenuRecord;
         if (gPhaseArg != 0) {
-            gCurrentMenuPtr = D_800E5400[--gActiveRecordIndex];
-            data = gCurrentMenuPtr->data;
+            gCurrentMenu = gMenuStack[--gMenuStackDepth];
+            data = gCurrentMenu->data;
         } else if (status == 3 || status == 4 || status == 6 || status == 10) {
             gCurrentDataSet = &gStorageDataSet;
-            gCurrentMenuPtr = &gPakFallbackDataSet;
+            gCurrentMenu = &gPakFallbackDataSet;
             gSavedSceneDataPtr = gStorageDataSet.data;
             data = gSavedSceneDataPtr;
         } else if (gSaveFileCount == 0x10 || gStorageFreeSpace / 256 == 0) {
             if (status != 0) {
-                gCurrentMenuPtr = &gStorageDataSet;
-                data = gCurrentMenuPtr->data;
+                gCurrentMenu = &gStorageDataSet;
+                data = gCurrentMenu->data;
             } else {
                 if (gPadState & 0x1000) {
-                    gCurrentMenuPtr = &gSelectionMenuRecord;
+                    gCurrentMenu = &gSelectionMenuRecord;
                 } else {
-                    gCurrentMenuPtr = &gNoStorageDataSet;
+                    gCurrentMenu = &gNoStorageDataSet;
                 }
-                data = gCurrentMenuPtr->data;
+                data = gCurrentMenu->data;
             }
         } else if (status != 0) {
-            gCurrentMenuPtr = &gStorageDataSet;
-            data = gCurrentMenuPtr->data;
+            gCurrentMenu = &gStorageDataSet;
+            data = gCurrentMenu->data;
         } else {
             D_800220AD = 1;
             if (gPadState & 0x1000) {
-                gCurrentMenuPtr = &gSelectionMenuRecord;
+                gCurrentMenu = &gSelectionMenuRecord;
             } else {
-                gCurrentMenuPtr = D_800E5400[--gActiveRecordIndex];
+                gCurrentMenu = gMenuStack[--gMenuStackDepth];
             }
-            data = gCurrentMenuPtr->data;
+            data = gCurrentMenu->data;
         }
         break;
     }

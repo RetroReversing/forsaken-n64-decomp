@@ -6,7 +6,7 @@ extern f32 gTimerDecrementPerFrame;
 extern s32 gLanguageIndex;
 extern u8 *gCspBankPtrs[];
 s32 fontStringWidth(u8 *, u8 *);
-void func_800C8418(u8 *, u8 *, s16, s16, u32, u32, u32, u32);
+void drawFontTextFaded(u8 *, u8 *, s16, s16, u32, u32, u32, u32);
 void drawFadingText(u8 *, u8 *, s16, s16, s32, u32, u32, u32, u32);
 
 void drawMenuItemList(Ctx *c) {
@@ -67,7 +67,7 @@ void drawMenuItemList(Ctx *c) {
             } else {
                 x = xOffset + c->x;
             }
-            func_800C8418(gCspBankPtrs[it[i].font], it[i].text[gLanguageIndex], x, y, it[i].r, it[i].g, it[i].b, it[i].a);
+            drawFontTextFaded(gCspBankPtrs[it[i].font], it[i].text[gLanguageIndex], x, y, it[i].r, it[i].g, it[i].b, it[i].a);
         } else {
             if (it[i].flags & 2) {
                 if (it[i].flags2 & 1) {

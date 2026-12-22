@@ -41,11 +41,11 @@ void pfsPostRequest(s32);
 extern PadStatus_ gContStatus[];
 extern Pad_ gPadState[];
 extern Ctl_ gSaveSlotTable;
-extern u16 gSceneStateFlags;
+extern u16 gSceneFlags;
 extern u16 gMenuCachedValue;
 extern s16 gActiveSlotIndex;
-extern Menu_ *gCurrentMenuPtr;
-extern s32 gActiveDataPtr;
+extern Menu_ *gCurrentMenu;
+extern s32 gNextMenu;
 
 void func_800C70E8(Menu_ *menu) {
     Item_ *items;
@@ -59,7 +59,7 @@ void func_800C70E8(Menu_ *menu) {
     for (i = 0; i < 4; i++) {
         gSaveSlotTable.pad[i] = gPadState[i];
         gSaveSlotTable.status[i] = gContStatus[i];
-        if ((gSceneStateFlags & 0xF) || (gSaveSlotTable.status[i].errnum & 8)) {
+        if ((gSceneFlags & 0xF) || (gSaveSlotTable.status[i].errnum & 8)) {
             gSaveSlotTable.prev[i] = 0;
             gSaveSlotTable.pressed[i] = 0;
             gSaveSlotTable.cur[i] = 0;
@@ -83,32 +83,32 @@ void func_800C70E8(Menu_ *menu) {
         if (gActiveSlotIndex != i) {
             continue;
         }
-        if (gCurrentMenuPtr->count != 0) {
+        if (gCurrentMenu->count != 0) {
             if (gSaveSlotTable.pressed[i] & 0x800) {
-                if (items[gCurrentMenuPtr->sel].flags & 0x80) {
-                    gMenuCachedValue = gCurrentMenuPtr->m16;
-                    gCurrentMenuPtr->sel = items[gCurrentMenuPtr->sel].u.s.next;
+                if (items[gCurrentMenu->sel].flags & 0x80) {
+                    gMenuCachedValue = gCurrentMenu->m16;
+                    gCurrentMenu->sel = items[gCurrentMenu->sel].u.s.next;
                     sfxStart(0x3E, 0, 1.0f);
                 } else {
-                    gCurrentMenuPtr->sel--;
-                    if (gCurrentMenuPtr->sel < 0) {
-                        gCurrentMenuPtr->sel = gCurrentMenuPtr->count - 1;
+                    gCurrentMenu->sel--;
+                    if (gCurrentMenu->sel < 0) {
+                        gCurrentMenu->sel = gCurrentMenu->count - 1;
                     }
                     sfxStart(0x3E, 0, 1.0f);
-                    gMenuCachedValue = gCurrentMenuPtr->m16;
+                    gMenuCachedValue = gCurrentMenu->m16;
                 }
             } else if (gSaveSlotTable.pressed[i] & 0x400) {
-                if (items[gCurrentMenuPtr->sel].flags & 0x40) {
-                    gMenuCachedValue = gCurrentMenuPtr->m16;
-                    gCurrentMenuPtr->sel = items[gCurrentMenuPtr->sel].u.s.next;
+                if (items[gCurrentMenu->sel].flags & 0x40) {
+                    gMenuCachedValue = gCurrentMenu->m16;
+                    gCurrentMenu->sel = items[gCurrentMenu->sel].u.s.next;
                     sfxStart(0x3E, 0, 1.0f);
                 } else {
-                    gCurrentMenuPtr->sel++;
-                    if (gCurrentMenuPtr->sel >= gCurrentMenuPtr->count) {
-                        gCurrentMenuPtr->sel = 0;
+                    gCurrentMenu->sel++;
+                    if (gCurrentMenu->sel >= gCurrentMenu->count) {
+                        gCurrentMenu->sel = 0;
                     }
                     sfxStart(0x3E, 0, 1.0f);
-                    gMenuCachedValue = gCurrentMenuPtr->m16;
+                    gMenuCachedValue = gCurrentMenu->m16;
                 }
             }
             if (items[menu->sel].flags & 8) {
@@ -153,9 +153,9 @@ void func_800C70E8(Menu_ *menu) {
             if (f & 4) {
                 if (gSaveSlotTable.pressed[gActiveSlotIndex] & 0x1000) {
                     sfxStart(0x3E, 0, 1.0f);
-                    gActiveDataPtr = items[menu->sel].data;
-                    gSceneStateFlags |= 0xA;
-                    gMenuCachedValue = gCurrentMenuPtr->m16;
+                    gNextMenu = items[menu->sel].data;
+                    gSceneFlags |= 0xA;
+                    gMenuCachedValue = gCurrentMenu->m16;
                 }
             } else if ((gSaveSlotTable.pressed[gActiveSlotIndex] & 0x8000) && !(f & 1)) {
                 if (f & 0x10) {
@@ -168,26 +168,26 @@ void func_800C70E8(Menu_ *menu) {
                     if (items[menu->sel].func != NULL) {
                         items[menu->sel].func();
                     }
-                    gSceneStateFlags |= 0xE;
+                    gSceneFlags |= 0xE;
                 } else {
                     sfxStart(0x3E, 0, 1.0f);
                     if (!(items[menu->sel].flags & 0x100)) {
-                        gActiveDataPtr = items[menu->sel].data;
-                        gSceneStateFlags |= 0xA;
+                        gNextMenu = items[menu->sel].data;
+                        gSceneFlags |= 0xA;
                     }
                     if (items[menu->sel].func != NULL) {
                         items[menu->sel].func();
                     }
                 }
             }
-        } else if ((gCurrentMenuPtr->flags & 0x10) && (gSaveSlotTable.pressed[i] & 0x8000)) {
+        } else if ((gCurrentMenu->flags & 0x10) && (gSaveSlotTable.pressed[i] & 0x8000)) {
             sfxStart(0x3E, 0, 1.0f);
-            gSceneStateFlags |= 0xA;
-            gActiveDataPtr = gCurrentMenuPtr->m30;
+            gSceneFlags |= 0xA;
+            gNextMenu = gCurrentMenu->m30;
         }
         if ((gSaveSlotTable.pressed[gActiveSlotIndex] & 0x4000) && !(menu->flags & 2)) {
             sfxStart(0x2E, 0, 1.0f);
-            gSceneStateFlags |= 0xE;
+            gSceneFlags |= 0xE;
         }
     }
 }

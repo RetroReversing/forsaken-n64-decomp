@@ -16,7 +16,7 @@ extern s16 gSceneStepTable[];
 extern s16 D_80040178;
 extern s32 gSelectNamePtrTable[];
 extern s32 D_800DC6A8[];
-extern s32 D_800DD070;
+extern s32 gRootMenu;
 extern f32 D_800DD184;
 extern f32 D_800DD188;
 extern f32 D_800DD18C;
@@ -28,8 +28,8 @@ extern s32 D_800DD794;
 extern s32 D_800E34AC;
 extern s8 D_800E5392;
 extern PadState gSaveSlotTable;
-extern u16 gSceneStateFlags;
-extern s32 *gActiveDataPtr;
+extern u16 gSceneFlags;
+extern s32 *gNextMenu;
 extern s16 gPlayerSelectIndex;
 extern s16 gPlayerSelectChoice;
 extern s16 gPlayerSelectNumber;
@@ -48,7 +48,7 @@ void func_800CB70C(void) {
     u8 prev = 0;
     u8 select = 0;
 
-    if (!(gSceneStateFlags & 8)) {
+    if (!(gSceneFlags & 8)) {
         if (gPlayerSelectFeedbackActive) {
             gPlayerSelectFeedbackFrame++;
             if (gPlayerSelectFeedbackFrame == 6) {
@@ -127,16 +127,16 @@ void func_800CB70C(void) {
             gPlayerSelectDoneFlag = 0;
             gPlayerSelectIndex++;
             if (gPlayerSelectIndex >= gPlayerSelectNumber) {
-                gActiveDataPtr = &D_800DD070;
-                gSceneStateFlags |= 0xA;
+                gNextMenu = &gRootMenu;
+                gSceneFlags |= 0xA;
                 gPlayerSelectMenuRecord.flags &= ~4;
                 if (gPhase == 1) {
-                    gActiveDataPtr = &gSceneMenuRecord;
+                    gNextMenu = &gSceneMenuRecord;
                     gPlayerSelectMenuRecord.flags |= 4;
                 } else if (gPhase == 3) {
-                    gActiveDataPtr = &D_800E34AC;
+                    gNextMenu = &D_800E34AC;
                 } else {
-                    gActiveDataPtr = &D_800DD794;
+                    gNextMenu = &D_800DD794;
                 }
             } else {
                 gSceneStepTable[gPlayerSelectIndex] = func_800CB414(gSceneStepTable[gPlayerSelectIndex]);

@@ -1,6 +1,6 @@
 typedef struct { u32 w0; u32 w1; } Gfx_;
 typedef struct { u8 height; u8 width[1]; } Font_;
-extern u16 gSceneStateFlags;
+extern u16 gSceneFlags;
 extern s16 gFadeAlpha;
 extern Gfx_ *gDisplayListWritePtr;
 void drawFontGlyph(Font_ *, u8, s16, s16, s16);
@@ -16,7 +16,7 @@ void drawFadingText(u8 *text, Font_ *font, s16 x, s16 y, s16 z, u8 r, u8 g, u8 b
     } else {
         a -= gFadeAlpha;
     }
-    if (gSceneStateFlags & 8) {
+    if (gSceneFlags & 8) {
         Gfx_ *p = gDisplayListWritePtr++;
         p->w0 = 0xFA000000;
         p->w1 = (r << 24) | (g << 16) | (b << 8) | ((u32) (a * 0.6666667f) & 0xFF);
@@ -34,7 +34,7 @@ void drawFadingText(u8 *text, Font_ *font, s16 x, s16 y, s16 z, u8 r, u8 g, u8 b
             y += font->height;
         } else {
             glyph = c - 0x20;
-            if (gSceneStateFlags & 8) {
+            if (gSceneFlags & 8) {
                 drawFontGlyph(font, glyph, x - gFadeAlpha / 30, y, z);
                 drawFontGlyph(font, glyph, x + gFadeAlpha / 30, y, z);
             } else {

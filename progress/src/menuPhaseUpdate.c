@@ -11,7 +11,7 @@ extern void *D_800DD6C0;
 extern void *D_800DD6F4;
 extern s32 *gPhaseTable;
 s16 menuNextEnabledEntry(s16 a);
-s32 func_800CD5B0(void);
+s32 menuRefreshOptionLabels(void);
 
 /* Per-frame menu update: picks the table for the current phase (4-6), moves the cursor to the next enabled entry if the current one is disabled, sets two phase-object floats from gPhaseFlags bits, then runs the menu tick. */ void menuPhaseUpdate(void) {
     switch (gPhase) {
@@ -39,5 +39,5 @@ s32 func_800CD5B0(void);
     } else {
         ((s32 *) D_800DD6F4)[1] = 0;
     }
-    func_800CD5B0();
+    menuRefreshOptionLabels();
 }

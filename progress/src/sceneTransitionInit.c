@@ -25,7 +25,7 @@ extern s16 D_8004010E;
 extern s16 D_80040178;
 extern s32 D_80040190;
 extern M2C_UNK gSceneFloatBlock;
-extern u16 gSceneStateFlags;
+extern u16 gSceneFlags;
 
 typedef struct {
     s8 m0;
@@ -45,7 +45,7 @@ extern Rec_func_800CB1D8_D_8008ED40 gPakStatus;
     gPakStatus.m0 = 0;
     D_80040190 = 1;
     sceneInitStepTable();
-    gSceneStateFlags |= 9;
+    gSceneFlags |= 9;
     sceneBlendBegin(&gSceneFloatBlock, 0);
     gPhase = 2;
     D_80040178 = -1;

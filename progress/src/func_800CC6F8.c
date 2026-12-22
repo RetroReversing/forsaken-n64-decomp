@@ -6,7 +6,7 @@ extern s16 gMenuCol;
 extern s16 gMenuRow;
 extern u8 gMenuSlotModels[];
 extern s32 gMenuScreenDesc;
-extern s32 *gActiveDataPtr;
+extern s32 *gNextMenu;
 typedef struct { s32 a, b; } Ref; extern Ref D_800E54C0[]; typedef struct { u8 a, b; } It; typedef struct { It e[3]; } Row; extern Row gMenuItemStateTable[];
 void func_800CC6F8(void) {
     s32 i;
@@ -19,7 +19,7 @@ void func_800CC6F8(void) {
     t = gMenuCol * 2 + (s32)row; t = ((u8 *)t)[1]; D_800220A9 = t; t = gMenuSlotIndex;
     if (t == 0x1D) {
         gMenuSlotIndex = 5;
-        gActiveDataPtr = &gMenuScreenDesc;
+        gNextMenu = &gMenuScreenDesc;
         gPhaseFlags &= ~0x2000;
     }
 }

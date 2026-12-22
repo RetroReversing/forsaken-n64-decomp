@@ -1,6 +1,6 @@
 typedef struct { u32 w0; u32 w1; } Gfx_;
 extern Gfx_ *gDisplayListPtr;
-extern u16 gSceneStateFlags;
+extern u16 gSceneFlags;
 extern s16 gFadeAlpha;
 extern u32 gSceneFrameCounter;
 extern u32 *D_800E54C0[][2];
@@ -22,7 +22,7 @@ void drawMenuItemModel(void *parentMtx, f32 x, f32 y, f32 z, s32 modelIndex, s16
 
     mtx = matrixPoolAlloc();
     scaleFactor = scale * 0.75f;
-    if (gSceneStateFlags & 8) {
+    if (gSceneFlags & 8) {
         f = gFadeAlpha;
         f *= 0.023529414f;
         fadeStep = f;

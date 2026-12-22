@@ -11,7 +11,7 @@ extern s16 D_80040178;
 extern u8 D_8004017C;
 extern u8 D_8008ED6E;
 extern s32 D_800DDAC4;
-extern s32 *gActiveDataPtr;
+extern s32 *gNextMenu;
 
 /* Starts the phase requested in D_800400F1 if one is pending, otherwise resets phase state. When D_8008ED6E is 0x12, sets the 30 phase flags that are still zero to 2 and adds the 0x1C000 flag bits. */ void phaseStartPending(void) {
     s32 flagIndex;
@@ -23,7 +23,7 @@ extern s32 *gActiveDataPtr;
         gPhase = pendingState;
         D_80040178 = 0;
         D_8004010E = 0;
-        gActiveDataPtr = &D_800DDAC4;
+        gNextMenu = &D_800DDAC4;
         gSceneStepTable = D_8004017C;
         gMenuSlotIndex = D_8004013A;
     } else {

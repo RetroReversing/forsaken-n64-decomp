@@ -29,10 +29,10 @@ extern char gMenuScreenDesc[];
 extern s16 D_800E5394;
 extern s16 D_800E5396;
 extern SlotTable gSaveSlotTable;
-extern u16 gSceneStateFlags;
+extern u16 gSceneFlags;
 extern s16 gActiveSlotIndex;
 extern s16 gFadeAlpha;
-extern char *gActiveDataPtr;
+extern char *gNextMenu;
 extern s32 D_800E5624;
 extern s32 D_800E5628;
 extern MenuList *D_80176318;
@@ -51,11 +51,11 @@ void updateMenuList(void) {
 
     item = &D_80176318->items[gListSelectedIndex];
     savedFadeAlpha = gFadeAlpha;
-    if (!(gSceneStateFlags & 8) && D_800E286C == 0) {
+    if (!(gSceneFlags & 8) && D_800E286C == 0) {
         if (gSaveSlotTable.pressed[gActiveSlotIndex] & 0x8000) {
             sfxStart(0x3E, 0, 1.0f);
-            gActiveDataPtr = gMenuScreenDesc;
-            gSceneStateFlags |= 0xA;
+            gNextMenu = gMenuScreenDesc;
+            gSceneFlags |= 0xA;
         }
         if (((gSaveSlotTable.pressed[gActiveSlotIndex] & 8) || (gSaveSlotTable.pressed[gActiveSlotIndex] & 0x800)) && gListSelectedIndex != 0) {
             D_800E5396 = gListSelectedIndex;

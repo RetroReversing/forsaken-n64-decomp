@@ -3,7 +3,7 @@ void osViBlack();
 s32 func_80002E80();
 s32 memBlockPoolInit();
 s32 func_800CA024();
-s32 func_800CA98C();
+s32 sceneMenuLoop();
 s32 frameBuffersInit();
 extern s16 gPhase;
 extern u16 gMenuSlotIndex;
@@ -33,7 +33,7 @@ void func_800C4780(void) {
                 phaseState = 0;
                 func_800CA024();
                 if (phaseState == 0) {
-                    func_800CA98C();
+                    sceneMenuLoop();
                 }
             } else {
                 gPhaseFlags |= 0x10000;
@@ -45,7 +45,7 @@ void func_800C4780(void) {
     } else {
         func_800CA024();
         if (phaseState == 0) {
-            func_800CA98C();
+            sceneMenuLoop();
         }
     }
     func_80002E80(gCrashFramebuffer, 0, 0x25800);

@@ -20,7 +20,7 @@ extern s16 D_800E4BD8;
 extern s16 D_800E4BDA;
 extern s16 D_800E4BDC;
 extern s16 D_800E4BDE;
-extern u16 gSceneStateFlags;
+extern u16 gSceneFlags;
 extern s16 gActiveSlotIndex;
 extern s16 gFadeAlpha;
 u8 *stringCopyEnd(u8 *dest, u8 *src);
@@ -64,7 +64,7 @@ void updateSaveListScroll(void) {
     if (gMenuRowBase + 7 < gMatchingSaveFileCount) {
         queueSpriteDraw(D_800E4BDC, D_800E4BDE, 0x20, 0x10, D_800E5624, 0, 3, 0xFF, 0xFF, 0xFF, (gFadeAlpha >= arrowAlpha) ? (arrowAlpha = 0) : (arrowAlpha -= gFadeAlpha), 0);
     }
-    if (!(gSceneStateFlags & 8)) {
+    if (!(gSceneFlags & 8)) {
         if (gMenuPageInfo.state >= 2) {
             if (gMenuPageInfo.state >= 6) {
                 if (gMenuRowBase + 7 < gMatchingSaveFileCount) {

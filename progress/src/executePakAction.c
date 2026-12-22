@@ -4,7 +4,7 @@ typedef struct { u8 pad0[6]; s16 m6; } MenuRec;
 u8 *stringCopyEnd(u8 *, u8 *);
 void debugPrintf();
 s32 pakCheckSaveFiles(void);
-void func_800CFB54(void);
+void pakWriteSaveFile(void);
 void func_800CFDC4(void);
 void *saveRecordFindUsed(s32);
 extern s32 gLanguageIndex;
@@ -25,9 +25,9 @@ extern MenuText D_800E4170;
 extern MenuText D_800E4404;
 extern MenuText D_800E44C8;
 extern MenuText D_800E458C;
-extern u16 gSceneStateFlags;
-extern MenuRec *gCurrentMenuPtr;
-extern MenuRec *gActiveDataPtr;
+extern u16 gSceneFlags;
+extern MenuRec *gCurrentMenu;
+extern MenuRec *gNextMenu;
 extern MenuRec *gCurrentDataSet;
 extern SaveRec gSaveRecords[];
 extern s32 gMenuMode;
@@ -38,32 +38,32 @@ extern u16 D_80176332;
 void executePakAction(void) {
     s32 pakResult;
 
-    if (gCurrentMenuPtr == &gDefaultDataSet || gCurrentMenuPtr == &gSelectionMenuRecord) {
-        gCurrentRecordIndex = gCurrentMenuPtr->m6 + gMenuRowBase - 3;
-    } else if (gCurrentMenuPtr == &gMenuPageInfo) {
-        gCurrentRecordIndex = ((u8 *)saveRecordFindUsed(gCurrentMenuPtr->m6 + gMenuRowBase - 2))[0x35];
+    if (gCurrentMenu == &gDefaultDataSet || gCurrentMenu == &gSelectionMenuRecord) {
+        gCurrentRecordIndex = gCurrentMenu->m6 + gMenuRowBase - 3;
+    } else if (gCurrentMenu == &gMenuPageInfo) {
+        gCurrentRecordIndex = ((u8 *)saveRecordFindUsed(gCurrentMenu->m6 + gMenuRowBase - 2))[0x35];
     }
     switch ((u32) gMenuMode) {
     case 0:
         stringCopyEnd(D_800E4170.lines[gLanguageIndex], gSaveRecords[gCurrentRecordIndex].name);
         if (gSaveRecords[gCurrentRecordIndex].m36 != 0) {
-            func_800CFB54();
+            pakWriteSaveFile();
             pakResult = pakCheckSaveFiles();
             if (pakResult == 3 || pakResult == 4 || pakResult == 6 || pakResult == 0xA) {
-                gActiveDataPtr = &gPakFallbackDataSet;
-                gSceneStateFlags |= 0xA;
+                gNextMenu = &gPakFallbackDataSet;
+                gSceneFlags |= 0xA;
             } else if (pakResult != 0) {
-                gActiveDataPtr = &gDefaultMenuRecord;
-                gSceneStateFlags |= 0xA;
+                gNextMenu = &gDefaultMenuRecord;
+                gSceneFlags |= 0xA;
             } else {
-                gActiveDataPtr = gCurrentDataSet;
-                gSceneStateFlags |= 0xA;
+                gNextMenu = gCurrentDataSet;
+                gSceneFlags |= 0xA;
             }
         } else {
             debugPrintf(s_CPAK_EXECUTE_SAVE_800C44B0, gSaveRecords[gCurrentRecordIndex].name);
             stringCopyEnd(D_800E44C8.lines[gLanguageIndex], gSaveRecords[gCurrentRecordIndex].name);
-            gActiveDataPtr = &D_800E4558;
-            gSceneStateFlags |= 0xA;
+            gNextMenu = &D_800E4558;
+            gSceneFlags |= 0xA;
         }
         break;
     case 1:
@@ -81,13 +81,13 @@ void executePakAction(void) {
         } else {
             debugPrintf(s_CPAK_EXECUTE_DELETE_s_800C4530, gSaveRecords[gCurrentRecordIndex].name);
             stringCopyEnd(D_800E458C.lines[gLanguageIndex], gSaveRecords[gCurrentRecordIndex].name);
-            gActiveDataPtr = &D_800E461C;
-            gSceneStateFlags |= 0xA;
+            gNextMenu = &D_800E461C;
+            gSceneFlags |= 0xA;
         }
         break;
     case 3:
         debugPrintf(s_CPAK_EXECUTE_ERROR_800C454C);
         break;
     }
-    gCurrentMenuPtr->m6 = D_80176332;
+    gCurrentMenu->m6 = D_80176332;
 }

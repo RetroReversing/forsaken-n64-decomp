@@ -39,9 +39,9 @@ extern u32 D_800DCCA0[];
 extern u32 D_800DCD00[];
 extern s16 gMatrixBufferIndex;
 extern f32 gTimerDecrementPerFrame;
-extern s16 gSceneStateFlags;
+extern s16 gSceneFlags;
 extern s16 gMenuCachedValue;
-extern Menu_ *gCurrentMenuPtr;
+extern Menu_ *gCurrentMenu;
 extern s16 gMatrixSlotIndex;
 extern u16 gPerspectiveMtx;
 extern MtxBufs_ D_800E54C0;
@@ -50,40 +50,40 @@ extern f32 gSceneBlendProgress;
 /* Scene/menu draw loop: while the scene is not in its ready state, builds the display list for one frame (fade, blend, lights, menu text and items) and advances the frame counter. */
 void sceneRunMenuFrames(void) {
     s32 blendVal;
-    while (!(gSceneStateFlags & 7) || (gSceneStateFlags & 8) || ((gSceneStateFlags & 1) && gSceneBlendProgress < 0.99f)) {
+    while (!(gSceneFlags & 7) || (gSceneFlags & 8) || ((gSceneFlags & 1) && gSceneBlendProgress < 0.99f)) {
         func_800D1538();
         gfxBeginFrame();
-        func_800C70E8(gCurrentMenuPtr);
+        func_800C70E8(gCurrentMenu);
         gMatrixSlotIndex = 0;
         { Gfx_ *g = gDisplayListPtr++; g->w0 = 0xBC00000E; g->w1 = gPerspectiveMtx; }
         { Gfx_ *g = gDisplayListPtr++; g->w0 = 0x06000000; g->w1 = (u32)D_800DCBF8; }
         { Gfx_ *g = gDisplayListPtr++; g->w0 = 0x06000000; g->w1 = (u32)D_800DCCA0; }
         { Gfx_ *g = gDisplayListPtr++; g->w0 = 0x06000000; g->w1 = (u32)D_800DCD00; }
-        if (gSceneStateFlags & 8) {
+        if (gSceneFlags & 8) {
             updateSceneFade();
         }
         blendVal = sceneBlendUpdate();
         { Gfx_ *g = gDisplayListPtr++; g->w0 = 0x01020040; g->w1 = blendVal; }
-        func_800C8734(gCurrentMenuPtr->m20);
-        if (!(gCurrentMenuPtr->mC & 1)) {
+        func_800C8734(gCurrentMenu->m20);
+        if (!(gCurrentMenu->mC & 1)) {
             applyPointLightsToVerts(0x12, 0);
             { Gfx_ *g = gDisplayListPtr++; g->w0 = 0x06000000; g->w1 = *D_800E54C0.m90[gMatrixBufferIndex]; }
-            func_800C9E94(gCurrentMenuPtr);
+            func_800C9E94(gCurrentMenu);
         }
         if (gMenuCachedValue > 0) {
             gMenuCachedValue -= gTimerDecrementPerFrame;
             if (gMenuCachedValue <= 0) {
-                if (gCurrentMenuPtr->m18 != NULL) {
-                    gCurrentMenuPtr->m18();
+                if (gCurrentMenu->m18 != NULL) {
+                    gCurrentMenu->m18();
                 }
             }
         }
-        if (gCurrentMenuPtr->m2C != NULL) {
-            gCurrentMenuPtr->m2C();
+        if (gCurrentMenu->m2C != NULL) {
+            gCurrentMenu->m2C();
         }
-        drawTextList(gCurrentMenuPtr->m20, gCurrentMenuPtr->m10, gCurrentMenuPtr->mE, gCurrentMenuPtr->m0, gCurrentMenuPtr->m2);
-        drawMenuItemList(gCurrentMenuPtr);
-        func_800C9CE0(gCurrentMenuPtr);
+        drawTextList(gCurrentMenu->m20, gCurrentMenu->m10, gCurrentMenu->mE, gCurrentMenu->m0, gCurrentMenu->m2);
+        drawMenuItemList(gCurrentMenu);
+        func_800C9CE0(gCurrentMenu);
         func_800C7A2C();
         gfxEndFrame();
         sceneTransitionTimerTick();

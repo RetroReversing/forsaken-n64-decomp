@@ -88,6 +88,7 @@ u64 unsignedDiv64(u64 n, u64 d, u64 *rp)
 	    {
 	      n1 -= d0;
 	      q1 = 1;
+	      udiv_qrnnd (q0, n0, n1, n0, d0);
 	    }
 	  else
 	    {
@@ -97,8 +98,8 @@ u64 unsignedDiv64(u64 n, u64 d, u64 *rp)
 	      n1 = (n1 << bm) | (n0 >> b);
 	      n0 = n0 << bm;
 	      udiv_qrnnd (q1, n1, n2, n1, d0);
+	      udiv_qrnnd (q0, n0, n1, n0, d0);
 	    }
-	  udiv_qrnnd (q0, n0, n1, n0, d0);
 	}
       if (rp != 0)
 	{

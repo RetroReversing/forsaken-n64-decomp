@@ -25,15 +25,17 @@ extern u8 D_80177C0F[];
 extern Gfx_ gFrameDisplayListBuffers[][0x800];
 extern u8 gCrashFramebuffer[][0x25800];
 
+// Ends the frame's display list: appends the end-of-frame commands, fills in the
+// RSP task record for the current matrix buffer, and queues it for the graphics thread.
 void gfxSubmitFrame(void) {
-    s32 n;
-    s32 i;
+    s32 usedCmds;
+    s32 bufIdx;
 
-    { Gfx_ *g = gDisplayListPtr++; g->w0 = 0xE9000000; g->w1 = 0; }
-    { Gfx_ *g = gDisplayListPtr++; g->w0 = 0xB8000000; g->w1 = 0; }
-    n = ((u32) gDisplayListPtr - (u32) D_80040120) >> 3;
-    if (gUpkLoadBusy < n) {
-        gUpkLoadBusy = n;
+    { Gfx_ *cmd = gDisplayListPtr++; cmd->w0 = 0xE9000000; cmd->w1 = 0; }
+    { Gfx_ *cmd = gDisplayListPtr++; cmd->w0 = 0xB8000000; cmd->w1 = 0; }
+    usedCmds = ((u32) gDisplayListPtr - (u32) D_80040120) >> 3;
+    if (gUpkLoadBusy < usedCmds) {
+        gUpkLoadBusy = usedCmds;
     }
     if (gUpkLoadBusy >= 0x800) {
         pfsErrorMsg = D_800C4760;
@@ -49,13 +51,13 @@ void gfxSubmitFrame(void) {
         gFrameBufferRecords[gMatrixBufferIndex].ucode = sRspUcodeDataStart;
         gFrameBufferRecords[gMatrixBufferIndex].ucode_data = D_800220F0;
     }
-    gFrameBufferRecords[(i = gMatrixBufferIndex)].data_ptr = gFrameDisplayListBuffers[i];
-    gFrameBufferRecords[i].data_size = (u32) gDisplayListPtr - (u32) D_80040120;
-    gFrameBufferRecords[i].yield_data_ptr = (void *) (((u32) D_80177C0F >> 4) << 4);
-    gFrameBufferRecords[i].yield_data_size = 0xC00;
-    D_80177780[i].type = 8;
-    D_80177780[i].fb = gCrashFramebuffer[i];
-    D_80177780[i].task = &gFrameBufferRecords[i];
+    gFrameBufferRecords[(bufIdx = gMatrixBufferIndex)].data_ptr = gFrameDisplayListBuffers[bufIdx];
+    gFrameBufferRecords[bufIdx].data_size = (u32) gDisplayListPtr - (u32) D_80040120;
+    gFrameBufferRecords[bufIdx].yield_data_ptr = (void *) (((u32) D_80177C0F >> 4) << 4);
+    gFrameBufferRecords[bufIdx].yield_data_size = 0xC00;
+    D_80177780[bufIdx].type = 8;
+    D_80177780[bufIdx].fb = gCrashFramebuffer[bufIdx];
+    D_80177780[bufIdx].task = &gFrameBufferRecords[bufIdx];
     D_80177780[gMatrixBufferIndex].mq = gFrameSyncMesgQueue;
     func_8000DAB0();
     osSendMesg(&gGfxMsgQueue, &D_80177780[gMatrixBufferIndex], 0);

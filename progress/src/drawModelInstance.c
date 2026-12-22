@@ -1,6 +1,6 @@
 typedef struct { u32 w0; u32 w1; } Gfx_;
 extern Gfx_ *gDisplayListPtr;
-extern u16 gSceneStateFlags;
+extern u16 gSceneFlags;
 extern s16 gFadeAlpha;
 extern u32 *D_800E54C0[][2];
 void guScaleF(void *, f32, f32, f32);
@@ -18,7 +18,7 @@ void drawModelInstance(void *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4, s16 a
 
     mtx = matrixPoolAlloc();
     scale = arg6 * 0.75f;
-    if (gSceneStateFlags & 8) {
+    if (gSceneFlags & 8) {
         f = gFadeAlpha;
         f *= 0.023529414f;
         arg5 = f;

@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 
 M2C_UNK sfxStart(M2C_UNK, M2C_UNK, f32);   /* extern */
 extern M2C_UNK gSaveSlotTable;
-extern u16 gSceneStateFlags;
+extern u16 gSceneFlags;
 extern s16 gActiveSlotIndex;
-extern s32 gActiveDataPtr;
-extern s32 gCurrentSceneDataPtr;
+extern s32 gNextMenu;
+extern s32 gCurrentSceneData;
 extern s32 gCurrentDataSet;
 extern s32 gSavedSceneDataPtr;
 
@@ -30,20 +30,20 @@ extern s32 gSavedSceneDataPtr;
     s32 slotFlags;
     s32 temp_v1;
 
-    if (!(gSceneStateFlags & 8)) {
+    if (!(gSceneFlags & 8)) {
         gMenuSlotTable = &gSaveSlotTable;
         slotFlags = M2C_FIELD((((gActiveSlotIndex) + gMenuSlotTable)), s32 *, 0x28);
         slotFlags = slotFlags;
         if (slotFlags & 0x8000) {
             sfxStart(0x3E, 0, 1.0f);
-            gActiveDataPtr = gCurrentDataSet;
-            gSceneStateFlags |= 0xA;
+            gNextMenu = gCurrentDataSet;
+            gSceneFlags |= 0xA;
             return;
         }
         if (slotFlags & 0x4000) {
             sfxStart(0x2E, 0, 1.0f);
-            gSceneStateFlags |= 0x2E;
-            gCurrentSceneDataPtr = gSavedSceneDataPtr;
+            gSceneFlags |= 0x2E;
+            gCurrentSceneData = gSavedSceneDataPtr;
         }
     }
 }
