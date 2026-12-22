@@ -10,7 +10,7 @@ typedef struct { s32 m0; s32 m4; s16 m8; s32 mC; s32 m10; } SndRequest;
 typedef struct { u8 *base; u8 *cur; s32 len; s32 count; } Heap;
 
 void debugPrintf(char *format, ...);
-void func_800089D4(void *, u32, s32);
+void stackRegionAdd(void *, u32, s32);
 void upkLoadEntry(s32, void *, s32 *, s32 *);
 void func_8000DAB0(void);
 void osCreateMesgQueue(void *, void *, s32);
@@ -144,6 +144,6 @@ void audioSystemInit(void) {
     sndRequest.mC = -1;
     sndRequest.m10 = 5;
     sfxFadeLevel = 1.0f;
-    func_800089D4(D_80046720, 0x6D60, 4);
-    func_800089D4(D_80046724, 0x4E20, 4);
+    stackRegionAdd(D_80046720, 0x6D60, 4);
+    stackRegionAdd(D_80046724, 0x4E20, 4);
 }

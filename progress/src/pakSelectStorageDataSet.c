@@ -11,19 +11,19 @@ extern s32 gStorageFreeSpace;
 extern u8 *gCurrentDataSet;
 extern s32 gSavedSceneDataPtr;
 
-void pakSelectStorageDataSet(void) {
-    s32 r;
+/* Picks the save data set after the Controller Pak check: storage or fallback sets on pak errors, a no-storage set when the save directory is full, otherwise loads the active record. */ void pakSelectStorageDataSet(void) {
+    s32 pakStatus;
 
-    r = pakCheckSaveFiles();
-    if (r == 3 || r == 4 || r == 6 || r == 0xA) {
+    pakStatus = pakCheckSaveFiles();
+    if (pakStatus == 3 || pakStatus == 4 || pakStatus == 6 || pakStatus == 0xA) {
         gCurrentDataSet = gStorageDataSet;
         gSavedSceneDataPtr = 0;
         gNextMenu = gPakFallbackDataSet;
         gSceneFlags |= 0xA;
-    } else if (r != 0) {
+    } else if (pakStatus != 0) {
         gNextMenu = gStorageDataSet;
         gSceneFlags |= 0xA;
-    } else if ((gSaveFileCount == 0x10 || gStorageFreeSpace / 256 == 0) && r == 0) {
+    } else if ((gSaveFileCount == 0x10 || gStorageFreeSpace / 256 == 0) && pakStatus == 0) {
         gNextMenu = gNoStorageDataSet;
         gSceneFlags |= 0xA;
     } else {

@@ -1825,7 +1825,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:e739cfdea2d108ec1e8955a15e76cad1ba56c827d15877c4bba4f3a569f73517"
  },
  {
-  "function": "func_800089D4",
+  "function": "stackRegionAdd",
   "text": "Stalled at 380 (94%) on revision 3e90f257496e3418afbb, after 6 compiles. The struct rewrite (Ent {a,b,c,d,next}, extern Ent D_80023430[], e = &D_80023430[arg2], v walk, n filled a,b,c,d, then func_80002E50, n->next=0, v->next=n) fixed the list logic. Remaining: the else branch order. Moving the `e->d = t` store after the func_80002E50 call gave 650 (register shift: target keeps arg0 in s2, ours in s1). Next step: from revision 3e90f257496e3418afbb, reduce the extra `sw $a1,0xc` by changing only the else branch, or change the declaration order so arg0 lands in s2.",
   "by": "claude-haiku-62",
   "created_at": 1797181009.2470322,
@@ -3431,7 +3431,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:ed9bd3159f35e620c0d046ddf06d43b9e07bd08ceb82e52ef11d405ee627ec38"
  },
  {
-  "function": "func_800089D4",
+  "function": "stackRegionAdd",
   "text": "claude-haiku-63: best this claim 260 at revision 1abed25784faf53d3744 (struct Ent, base = D_80023430; e = base + arg2; the base-first shape fixed the lui order). Remaining diff: the target stores n->d (sw v0,0xc(s0)) right after the func_8000A0B4 call, before the move to a1; mine stores it after the move/call. Tried with no gain: n->d = func(...) then call with n->d (still 260). Next step: keep t but place n->d = t directly after the call and before func_80002E50, or try try_local_repairs(compare=true) on 1abed25784faf53d3744 for temporary_lifetime families.",
   "by": "claude-haiku-63",
   "created_at": 1797191764.804273,
@@ -11158,7 +11158,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:509fb8d8aa6d5de16135328e13102cb5a3dbc868a8dbd48850cec68c029ec5fe"
  },
  {
-  "function": "func_800089D4",
+  "function": "stackRegionAdd",
   "text": "Best 260 (95.9%) at revision 649a315a550cbee78543: struct Ent {s32 a,b; u32 c,d; Ent *next}, base = D_80023430, e = base + arg2, list walk, branch 1 n = func_800087B4(). Remaining diff is in the branch-1 call path: target stores n->d right after the func_8000A0B4 call (before the move a1,v0), and next=0 sits in the delay slot of func_80002E50. Tried, all worse or same: n->d = call then t = n->d (260, no change); next=0 before d store (270); the 380 version using e = &D_80023430[arg2] (380). Next step: try a branch-1 shape where the d store comes from the call result directly and the next store moves into the jal delay slot (e.g. a temp for the func_8000A0B4 result declared in the branch), or compile_variants over those orderings.",
   "by": "claude-haiku-62",
   "created_at": 1797287219.425142,
@@ -11596,7 +11596,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:509fb8d8aa6d5de16135328e13102cb5a3dbc868a8dbd48850cec68c029ec5fe"
  },
  {
-  "function": "func_800089D4",
+  "function": "stackRegionAdd",
   "text": "Best still 80 (revision 52c031b81d0363d2923f). Remaining diff: target keeps the D_80023430 base in $v1 (lui/addiu $v1), candidate uses $a1 for it; target also stores n->d right after func_8000A0B4 call. try_local_repairs (6 variants: debug_statement_boundary joins) all stayed at 80, no change. One untried compile: hoisting base = (u32)D_80023430 before func_800086B8 with a plain u32 local (my attempt failed only because I omitted the M2C_FIELD macro defines, so it was never judged). Next step: retry that with the M2C_DEFINES preamble included.",
   "by": "claude-haiku-62",
   "created_at": 1797289251.657905,
@@ -12413,7 +12413,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:509fb8d8aa6d5de16135328e13102cb5a3dbc868a8dbd48850cec68c029ec5fe"
  },
  {
-  "function": "func_800089D4",
+  "function": "stackRegionAdd",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (low effort): claimed and read the handoff only; no new compile, so no new evidence. Saved best 80 (rev 52c031b81d0363d2923f): the only remaining diff is the D_80023430 base kept in $v1 in the target versus $a1 in the candidate, plus n->d being stored right after the func_8000A0B4 call. Next step: compile the saved 260 variant (rev 649a315a550cbee78543) with the base hoisted as a plain u32 local before func_800086B8, and check whether the base register follows the arg2 call order.",
   "by": "claude-haiku-62",
   "created_at": 1797294757.383164,
@@ -12632,7 +12632,7 @@
   "score_after": 846
  },
  {
-  "function": "func_800089D4",
+  "function": "stackRegionAdd",
   "text": "claude-haiku-62 (this session): no match. Saved best 80 (rev 52c031b81d0363d2923f) still the best. Tried (a) a rewrite using char*/pointer-indexed fields for n->d etc.: 380 (worse). (b) base hoisted as `(arg2*0x14)+D_80023430`: 380 (worse). (c) a separate `u32 base` local in the saved-best form failed to compile because I omitted the M2C_DEFINES header; not re-compiled. Remaining diff from saved best: target keeps D_80023430 base in $v1 (lui/addiu $v1 before the sll/addu that forms s0), candidate uses $a1 for it; target stores n->d (0xC) right after the func_8000A0B4 call, before `move $a1,$v0`.\nNext step: restore saved_best, keep the M2C_DEFINES header, and try the separate `u32 base` local (variant c) to see whether lui/addiu lands in $v1.",
   "by": "claude-haiku-62",
   "created_at": 1797295772.954631,
@@ -14467,7 +14467,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:f76b7103539fb004b64daa33d07718cd09894216e9d8ecb8943a263eab59eb0c"
  },
  {
-  "function": "func_800089D4",
+  "function": "stackRegionAdd",
   "text": "Not matched. Saved best 80 (rev 52c031b8) still best. Tried: (a) separate `u32 base` for D_80023430: 260; lui/addiu land in $v1, but the inner-branch store `sw $v0,0xc($s0)` moves after `move $a1,$v0`. (b) same plus separate `temp_v0_3` for the inner call result: 260, same ordering diff. (c) base inlined into temp_s0 with no variable: 380, lui/addiu scheduled too late. Target order in the inner branch: jal func_8000A0B4 (delay sw $a1,8($s0)), sw $v0,0xC($s0), move $a1,$v0, lui/addiu a0 for D_80000944, jal func_80002E50 (delay sw $zero,0x10($s0)). Next step: from the saved 80 C, try compile_variants that moves `M2C_FIELD(temp_v0,u32*,0xC)=temp_v0_2` before the `0x10=0` store, and a `s32 base` type.",
   "by": "claude-haiku-63",
   "created_at": 1797778605.028816,
@@ -16160,7 +16160,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:509fb8d8aa6d5de16135328e13102cb5a3dbc868a8dbd48850cec68c029ec5fe"
  },
  {
-  "function": "func_800089D4",
+  "function": "stackRegionAdd",
   "text": "Not matched. Saved best 80 (rev 52c031b8) stays. This claim tried a clean rewrite with `temp_s0 = D_80023430 + arg2 * 0x14;` and element stores via s32 casts: 380 (worse). The target computes the base before the first lw: `sll/addu/sll/addu` on arg2 with lui/addiu of D_80023430 scheduled right after the `jal func_800086B8` delay slot, and the inner branch stores `sw v0,0xc(s0)` straight after `jal func_8000A0B4`, with `move a1,v0` only for the debugPrintf argument. The candidate instead emits the lui/addiu after the first `lw` and stores from a1. Next step: keep saved best 80, and try `temp_v0[3] = func_8000A0B4(arg0, arg1);` as a direct store (no temp), then debugPrintf with a separate read of the returned value, and leave the lui/addiu order to the compiler.",
   "by": "claude-haiku-63",
   "created_at": 1797782814.7469141,
@@ -16866,7 +16866,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:509fb8d8aa6d5de16135328e13102cb5a3dbc868a8dbd48850cec68c029ec5fe"
  },
  {
-  "function": "func_800089D4",
+  "function": "stackRegionAdd",
   "text": "Not matched. Saved best 80 (rev 52c031b81d0363d2923f) differs only in base register ($v1 target vs $a1). A 260 variant computes t=(u32)D_80023430 before head=base+arg2*20, which fixes the base register; remaining diff: target stores n->sum (sw v0,0xc) before moving v0 to $a1 for debugPrintf, but gcc sinks the store after the move. Tried, no better: separate sum local (260), n->sum read back (260), s32 sum field (260), shared u32 temp for base and sum (275, base register wrong). Next step: take the 260 structure and try reordering the threadNodeAlloc field stores or moving n->next=0 relative to the checksum call.",
   "by": "claude-haiku-62",
   "created_at": 1797808013.389771,

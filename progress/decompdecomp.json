@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1797955022.596626,
- "revision": 3172,
+ "saved_at": 1797955104.604054,
+ "revision": 3176,
  "title": "Forsaken",
  "platform": "n64",
  "game": {
@@ -2170,7 +2170,7 @@
   },
   "38356:2147518932": {
    "vram": 2147518932,
-   "function": "func_800089D4",
+   "function": "stackRegionAdd",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -5524,10 +5524,10 @@
    "matched_by": "",
    "readable": true
   },
-  "func_800089D4": {
+  "stackRegionAdd": {
    "vram": 2147518932,
    "matched_by": "manual-e94eede4a77d4f4a",
-   "readable": false
+   "readable": true
   },
   "func_80008AD4": {
    "vram": 2147519188,
@@ -7857,8 +7857,7 @@
   "sceneBlendBegin": {
    "vram": 2148296044,
    "matched_by": "manual-daf0eb1b60ad4839",
-   "readable": false,
-   "build": "src/program_800B82B0_80CEE0/sceneBlendBegin.c"
+   "readable": true
   },
   "sceneBlendUpdate": {
    "vram": 2148296300,
@@ -8355,7 +8354,7 @@
   "pakSelectStorageDataSet": {
    "vram": 2148333788,
    "matched_by": "manual-d4ef66d73d8f4f32",
-   "readable": false
+   "readable": true
   },
   "controllerPakMenuInit": {
    "vram": 2148334036,
@@ -8541,7 +8540,7 @@
   "func_80008354": "local_source_382252089385",
   "checkStackSlot": "local_source_382252089389",
   "checkThreadStacks": "local_source_382252089390",
-  "func_800089D4": "local_source_382252089395",
+  "stackRegionAdd": "local_source_382252089395",
   "func_80008C4C": "local_source_382252089398",
   "upkFormatLabel": "local_source_382252089399",
   "crashBlitGlyph": "local_source_382252089401",
@@ -8985,7 +8984,7 @@
    "status": "open"
   },
   {
-   "name": "func_800089D4",
+   "name": "stackRegionAdd",
    "vram": 2147518932,
    "size": 256,
    "status": "open"
@@ -12697,7 +12696,7 @@
    "kind": "data"
   },
   {
-   "name": "gDebugTextBlock",
+   "name": "gChecksumFmt",
    "address": 2147486020,
    "size": 668,
    "kind": "data"
@@ -13276,6 +13275,12 @@
    "name": "threadQueueRemove",
    "address": 2147518768,
    "size": 164,
+   "kind": "func"
+  },
+  {
+   "name": "stackRegionAdd",
+   "address": 2147518932,
+   "size": 256,
    "kind": "func"
   },
   {
@@ -17731,6 +17736,18 @@
    "kind": "data"
   },
   {
+   "name": "gSceneBlendSource",
+   "address": 2148386776,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gSceneBlendDirection",
+   "address": 2148386780,
+   "size": 4,
+   "kind": "data"
+  },
+  {
    "name": "gSceneFrameCounter",
    "address": 2148387008,
    "size": 4,
@@ -21011,17 +21028,17 @@
   },
   {
    "address": 2148417272,
-   "type": "MenuRec",
+   "type": "u8[]",
    "source": "match"
   },
   {
    "address": 2148417536,
-   "type": "Menu",
+   "type": "u8[]",
    "source": "match"
   },
   {
    "address": 2148417852,
-   "type": "Menu",
+   "type": "u8[]",
    "source": "match"
   },
   {
@@ -21306,7 +21323,7 @@
   },
   {
    "address": 2148422752,
-   "type": "s32",
+   "type": "u8 *",
    "source": "match"
   },
   {
@@ -21421,7 +21438,7 @@
   },
   {
    "address": 2148424384,
-   "type": "f32",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -21601,7 +21618,7 @@
   },
   {
    "address": 2149016372,
-   "type": "s32",
+   "type": "u8 *",
    "source": "match"
   },
   {
