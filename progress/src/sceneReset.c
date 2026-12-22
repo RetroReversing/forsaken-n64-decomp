@@ -21,7 +21,7 @@ u32 guRandom(void); /* matched callee */
 M2C_UNK sceneBlendBegin(M2C_UNK *, M2C_UNK);   /* extern */
 M2C_UNK sceneSetPhaseIndex(s32);                         /* extern */
 extern s16 gPhase;
-extern s16 gPhaseIndex;
+extern s16 gMenuSlotIndex;
 extern s16 D_8004010E;
 extern s16 D_80040178;
 extern s32 D_80040190;
@@ -50,7 +50,7 @@ extern Rec_func_800CB118_D_8008ED40 gPakStatus;
     D_8004010E = 4;
     gSceneStateFlags |= 9;
     sceneBlendBegin(&gSceneFloatBlock, 0);
-    gPhaseIndex = 0;
+    gMenuSlotIndex = 0;
     sceneInitStepTable();
     sceneSetPhaseIndex(guRandom() % 150);
 }

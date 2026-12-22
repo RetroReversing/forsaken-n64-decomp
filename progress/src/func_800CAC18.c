@@ -21,10 +21,10 @@ void func_800C70E8();
 void updateSceneFade(void);
 s32 sceneBlendUpdate(void);
 void func_800C8734(s32);
-void func_800C8F7C(s32, s32);
+void applyPointLightsToVerts(s32, s32);
 void func_800C9E94();
 void drawTextList(s32, s32, s16, u16, u16);
-void func_800C993C(Menu_ *);
+void drawMenuItemList(Menu_ *);
 void func_800C9CE0(Menu_ *);
 void func_800C7A2C(void);
 void gfxEndFrame(void);
@@ -65,7 +65,7 @@ void func_800CAC18(void) {
         { Gfx_ *g = gDisplayListPtr++; g->w0 = 0x01020040; g->w1 = v; }
         func_800C8734(gCurrentMenuPtr->m20);
         if (!(gCurrentMenuPtr->mC & 1)) {
-            func_800C8F7C(0x12, 0);
+            applyPointLightsToVerts(0x12, 0);
             { Gfx_ *g = gDisplayListPtr++; g->w0 = 0x06000000; g->w1 = *D_800E54C0.m90[gMatrixBufferIndex]; }
             func_800C9E94(gCurrentMenuPtr);
         }
@@ -81,7 +81,7 @@ void func_800CAC18(void) {
             gCurrentMenuPtr->m2C();
         }
         drawTextList(gCurrentMenuPtr->m20, gCurrentMenuPtr->m10, gCurrentMenuPtr->mE, gCurrentMenuPtr->m0, gCurrentMenuPtr->m2);
-        func_800C993C(gCurrentMenuPtr);
+        drawMenuItemList(gCurrentMenuPtr);
         func_800C9CE0(gCurrentMenuPtr);
         func_800C7A2C();
         gfxEndFrame();

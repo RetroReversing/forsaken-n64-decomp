@@ -4,14 +4,14 @@ s32 sprintf();
 float cosf(float);
 void guRotateRPYF(float mf[4][4], float roll, float pitch, float heading);
 void sfxStart(u32 arg0, void *arg1, f32 arg2);
-s32 func_800CC084(u32 mask, u8 move, u8 load, u8 check);
-void func_800CC7E0(s32 arg0, void *arg1, f32 arg2);
+s32 menuCursorStep(u32 mask, u8 move, u8 load, u8 check);
+void drawMenuCell(s32 arg0, void *arg1, f32 arg2);
 void func_800CCBDC(void *arg0, f32 arg1);
 extern Gfx *gDisplayListPtr;
-extern s16 gPhaseIndex;
+extern s16 gMenuSlotIndex;
 extern s32 gLanguageIndex;
-extern u8 slotStates[];
-extern s16 slotFrameCount;
+extern u8 gMenuSlotStates[];
+extern s16 gMenuRow;
 extern s32 gMissionBriefingTextSlots[];
 extern char gMissionTitleFmt[];
 extern char gMissionTitleFmtAlt[];
@@ -24,7 +24,7 @@ extern s32 gMissionNameTable[][5];
 extern s32 gMissionStatusStrTable[][5];
 extern f32 gMenuCarouselAngle;
 extern f32 gMenuAnglePerSlot;
-extern u8 D_800DD4A4[][3];
+extern u8 gMenuCellDrawn[][3];
 extern u8 D_800DD4F0[];
 extern f32 D_800DD500;
 extern f32 D_800DD504;
@@ -49,7 +49,7 @@ void func_800CCEBC(void) {
     u8 c;
     u32 color;
     s32 flags;
-    char *slotTable;
+    char *gMenuSlotTable;
 
     D_800DD500 += D_800DD50C;
     D_800DD504 += D_800DD510;
@@ -61,7 +61,7 @@ void func_800CCEBC(void) {
     CMD(gDisplayListPtr++, 0x03880010, D_800DD4F0 - 8);
     for (k = 0; k < 10; k++) {
         for (j = 0; j < 3; j++) {
-            D_800DD4A4[k][j] = 0;
+            gMenuCellDrawn[k][j] = 0;
         }
     }
     D_800DD518 += D_800DD51C;
@@ -69,50 +69,50 @@ void func_800CCEBC(void) {
     color = (c << 24) | (c << 16) | (c << 8);
     CMD(gDisplayListPtr++, 0xBC00200A, color);
     CMD(gDisplayListPtr++, 0xBC00240A, color);
-    func_800CC7E0(0, m, gMenuCarouselAngle);
+    drawMenuCell(0, m, gMenuCarouselAngle);
     CMD(gDisplayListPtr++, 0xE7000000, 0);
-    func_800CC7E0(0x3000, m, gMenuCarouselAngle);
+    drawMenuCell(0x3000, m, gMenuCarouselAngle);
     CMD(gDisplayListPtr++, 0xE7000000, 0);
-    func_800CC7E0(0xC000, m, gMenuCarouselAngle);
+    drawMenuCell(0xC000, m, gMenuCarouselAngle);
     CMD(gDisplayListPtr++, 0xE7000000, 0);
-    func_800CC7E0(0x400, m, gMenuCarouselAngle);
+    drawMenuCell(0x400, m, gMenuCarouselAngle);
     CMD(gDisplayListPtr++, 0xE7000000, 0);
-    func_800CC7E0(0x200, m, gMenuCarouselAngle);
+    drawMenuCell(0x200, m, gMenuCarouselAngle);
     func_800CCBDC(m, gMenuCarouselAngle);
     CMD(gDisplayListPtr++, 0xB6000000, 0x20000);
-    sprintf(gMissionBriefingTextSlots[0], gMissionTitleFmt, gMissionNameTable[gPhaseIndex][gLanguageIndex]);
-    sprintf(gMissionBriefingTextSlots[1], gMissionTitleFmt, gMissionNameTable[gPhaseIndex][gLanguageIndex]);
-    sprintf(gMissionBriefingTextSlots[2], gMissionTitleFmtAlt, gMissionNameTable[gPhaseIndex][gLanguageIndex]);
-    sprintf(gMissionBriefingTextSlots[3], gMissionTitleFmtSpanish, gMissionNameTable[gPhaseIndex][gLanguageIndex]);
-    sprintf(gMissionBriefingTextSlots[4], gMissionTitleFmtItalian, gMissionNameTable[gPhaseIndex][gLanguageIndex]);
-    sprintf(gMissionBriefingTextSlots[9], gStatusLineFmt, gMissionStatusStrTable[slotStates[gPhaseIndex]][gLanguageIndex]);
-    sprintf(gMissionBriefingTextSlots[10], gStatusLineFmtFrench, gMissionStatusStrTable[slotStates[gPhaseIndex]][gLanguageIndex]);
-    sprintf(gMissionBriefingTextSlots[11], gStatusLineFmt, gMissionStatusStrTable[slotStates[gPhaseIndex]][gLanguageIndex]);
-    sprintf(gMissionBriefingTextSlots[12], gStatusLineFmtSpanish, gMissionStatusStrTable[slotStates[gPhaseIndex]][gLanguageIndex]);
-    sprintf(gMissionBriefingTextSlots[13], gStatusLineFmt, gMissionStatusStrTable[slotStates[gPhaseIndex]][gLanguageIndex]);
+    sprintf(gMissionBriefingTextSlots[0], gMissionTitleFmt, gMissionNameTable[gMenuSlotIndex][gLanguageIndex]);
+    sprintf(gMissionBriefingTextSlots[1], gMissionTitleFmt, gMissionNameTable[gMenuSlotIndex][gLanguageIndex]);
+    sprintf(gMissionBriefingTextSlots[2], gMissionTitleFmtAlt, gMissionNameTable[gMenuSlotIndex][gLanguageIndex]);
+    sprintf(gMissionBriefingTextSlots[3], gMissionTitleFmtSpanish, gMissionNameTable[gMenuSlotIndex][gLanguageIndex]);
+    sprintf(gMissionBriefingTextSlots[4], gMissionTitleFmtItalian, gMissionNameTable[gMenuSlotIndex][gLanguageIndex]);
+    sprintf(gMissionBriefingTextSlots[9], gStatusLineFmt, gMissionStatusStrTable[gMenuSlotStates[gMenuSlotIndex]][gLanguageIndex]);
+    sprintf(gMissionBriefingTextSlots[10], gStatusLineFmtFrench, gMissionStatusStrTable[gMenuSlotStates[gMenuSlotIndex]][gLanguageIndex]);
+    sprintf(gMissionBriefingTextSlots[11], gStatusLineFmt, gMissionStatusStrTable[gMenuSlotStates[gMenuSlotIndex]][gLanguageIndex]);
+    sprintf(gMissionBriefingTextSlots[12], gStatusLineFmtSpanish, gMissionStatusStrTable[gMenuSlotStates[gMenuSlotIndex]][gLanguageIndex]);
+    sprintf(gMissionBriefingTextSlots[13], gStatusLineFmt, gMissionStatusStrTable[gMenuSlotStates[gMenuSlotIndex]][gLanguageIndex]);
     if (!(gSceneStateFlags & 8)) {
-        f32 target = gMenuAnglePerSlot * (f32)slotFrameCount;
+        f32 target = gMenuAnglePerSlot * (f32)gMenuRow;
         if (gMenuCarouselAngle < target) {
             gMenuCarouselAngle += 5.0f;
         } else if (target < gMenuCarouselAngle) {
             gMenuCarouselAngle -= 5.0f;
         } else {
-            slotTable = gSaveSlotTable;
-            flags = ((s32 *)(slotTable + (gActiveSlotIndex << 2)))[10];
+            gMenuSlotTable = gSaveSlotTable;
+            flags = ((s32 *)(gMenuSlotTable + (gActiveSlotIndex << 2)))[10];
             if (flags & 0x200) {
-                func_800CC084(0x3000, 1, 1, 1);
+                menuCursorStep(0x3000, 1, 1, 1);
             } else if (flags & 0x100) {
-                func_800CC084(0xC000, 1, 1, 1);
+                menuCursorStep(0xC000, 1, 1, 1);
             }
-            slotTable = gSaveSlotTable;
-            flags = ((s32 *)(slotTable + (gActiveSlotIndex << 2)))[10];
+            gMenuSlotTable = gSaveSlotTable;
+            flags = ((s32 *)(gMenuSlotTable + (gActiveSlotIndex << 2)))[10];
             if (flags & 0x800) {
-                func_800CC084(0x400, 1, 1, 1);
+                menuCursorStep(0x400, 1, 1, 1);
             } else if (flags & 0x400) {
-                func_800CC084(0x200, 1, 1, 1);
+                menuCursorStep(0x200, 1, 1, 1);
             }
-            slotTable = gSaveSlotTable;
-            flags = ((s32 *)(slotTable + (gActiveSlotIndex << 2)))[10];
+            gMenuSlotTable = gSaveSlotTable;
+            flags = ((s32 *)(gMenuSlotTable + (gActiveSlotIndex << 2)))[10];
             if (flags & 0x8000) {
                 sfxStart(0x3E, 0, 1.0f);
                 gActiveDataPtr = D_800E23B0;

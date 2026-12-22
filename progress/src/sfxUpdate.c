@@ -30,14 +30,17 @@ void osInvalDCache(void *, s32);
 extern u16 D_800233B2;
 extern void *D_800233D0;
 extern Slot gSfxSlots[16];
-extern u32 D_80047DE0;
+extern u32 gSfxMsgQueue;
 extern Inst *D_80047FC0;
 extern s32 sfxFadeState;
 extern f32 sfxFadeLevel;
 extern f32 D_8007B1BC;
 extern volatile u16 D_8007B9B4;
 
-void func_80007B54(void) {
+/**
+ * Per-frame sfx update
+ */
+void sfxUpdate(void) {
     Slot *msg;
     Slot *slot;
     s16 i;
@@ -72,7 +75,7 @@ void func_80007B54(void) {
             break;
         }
     }
-    while (osRecvMesg(&D_80047DE0, &msg, 0) != -1) {
+    while (osRecvMesg(&gSfxMsgQueue, &msg, 0) != -1) {
         osInvalDCache(msg, sizeof(Slot));
         slot = gSfxSlots;
         for (i = 0; i < 16; i++, slot++) {

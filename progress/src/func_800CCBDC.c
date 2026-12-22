@@ -1,17 +1,17 @@
 typedef struct { u32 w0, w1; } Gfx;
 #define CMD(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (a); _g->w1 = (b); }
-void func_800C5B4C(void *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4, s16 arg5, f32 arg6);
+void drawModelInstance(void *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4, s16 arg5, f32 arg6);
 extern Gfx *gDisplayListPtr;
-extern u8 slotStates[];
-extern s32 slotTable[][3];
+extern u8 gMenuSlotStates[];
+extern s32 gMenuSlotTable[][3];
 extern f32 gMenuCellScale;
 extern f32 gMenuGridBaseX;
 extern f32 gMenuCellFixedCoord;
 extern f32 gMenuCarouselBaseOffset;
 extern f32 gMenuCellColumnStep;
 extern f32 gMenuAnglePerSlot;
-extern u8 D_800DD484[];
-extern u8 D_800DD4A4[][3];
+extern u8 gMenuSlotModels[];
+extern u8 gMenuCellDrawn[][3];
 extern u8 gMenuCellFadeLevels[][3];
 
 void func_800CCBDC(void *arg0, f32 arg1) {
@@ -26,12 +26,12 @@ void func_800CCBDC(void *arg0, f32 arg1) {
 
     for (j = 0; j < 10; j++) {
         for (i = 0; i < 3; i++) {
-            if (D_800DD4A4[j][i] == 0 && gMenuCellFadeLevels[j][i] != 0) {
+            if (gMenuCellDrawn[j][i] == 0 && gMenuCellFadeLevels[j][i] != 0) {
                 if (gMenuCellFadeLevels[j][i] >= 10) {
                     gMenuCellFadeLevels[j][i] -= 10;
-                    idx = slotTable[j][i];
-                    model = D_800DD484[idx];
-                    state = slotStates[idx];
+                    idx = gMenuSlotTable[j][i];
+                    model = gMenuSlotModels[idx];
+                    state = gMenuSlotStates[idx];
                     x = gMenuGridBaseX + i * gMenuCellColumnStep;
                     y = gMenuCarouselBaseOffset + j * gMenuAnglePerSlot - arg1;
                     z = gMenuCellFixedCoord;
@@ -55,7 +55,7 @@ void func_800CCBDC(void *arg0, f32 arg1) {
                         break;
                     }
                     CMD(gDisplayListPtr++, 0xFA000000, gMenuCellFadeLevels[j][i] | 0xFFFFFF00);
-                    func_800C5B4C(arg0, x, z, y, model, 0, gMenuCellScale);
+                    drawModelInstance(arg0, x, z, y, model, 0, gMenuCellScale);
                 } else {
                     gMenuCellFadeLevels[j][i] = 0;
                 }

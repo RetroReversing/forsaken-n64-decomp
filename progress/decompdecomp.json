@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1797947354.640643,
- "revision": 3090,
+ "saved_at": 1797948353.948865,
+ "revision": 3102,
  "title": "Forsaken",
  "platform": "n64",
  "game": {
@@ -3314,7 +3314,7 @@
   },
   "8444060:2148293452": {
    "vram": 2148293452,
-   "function": "func_800C5B4C",
+   "function": "drawModelInstance",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -3573,7 +3573,7 @@
   },
   "34644:2147515220": {
    "vram": 2147515220,
-   "function": "func_80007B54",
+   "function": "sfxUpdate",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -4598,7 +4598,7 @@
   },
   "8477840:2148327232": {
    "vram": 2148327232,
-   "function": "func_800CDF40",
+   "function": "formatStatsStrings",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -4611,7 +4611,7 @@
   },
   "8476864:2148326256": {
    "vram": 2148326256,
-   "function": "func_800CDB70",
+   "function": "formatMatchResultRows",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -4729,7 +4729,7 @@
   },
   "8486248:2148335640": {
    "vram": 2148335640,
-   "function": "func_800D0018",
+   "function": "executePakAction",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -4755,7 +4755,7 @@
   },
   "8470652:2148320044": {
    "vram": 2148320044,
-   "function": "func_800CC32C",
+   "function": "initMissionBriefing",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -4768,7 +4768,7 @@
   },
   "8459916:2148309308": {
    "vram": 2148309308,
-   "function": "func_800C993C",
+   "function": "drawMenuItemList",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -4846,7 +4846,7 @@
   },
   "8469972:2148319364": {
    "vram": 2148319364,
-   "function": "func_800CC084",
+   "function": "menuCursorStep",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -4913,7 +4913,7 @@
   },
   "8488836:2148338228": {
    "vram": 2148338228,
-   "function": "func_800D0A34",
+   "function": "updateSaveListScroll",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -4926,7 +4926,7 @@
   },
   "8471856:2148321248": {
    "vram": 2148321248,
-   "function": "func_800CC7E0",
+   "function": "drawMenuCell",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -4939,7 +4939,7 @@
   },
   "8487600:2148336992": {
    "vram": 2148336992,
-   "function": "func_800D0560",
+   "function": "updateSaveSlotMenu",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -4952,7 +4952,7 @@
   },
   "8457420:2148306812": {
    "vram": 2148306812,
-   "function": "func_800C8F7C",
+   "function": "applyPointLightsToVerts",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -5004,7 +5004,7 @@
   },
   "29144:2147509720": {
    "vram": 2147509720,
-   "function": "func_800065D8",
+   "function": "gfxTaskThreadLoop",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -5283,14 +5283,12 @@
   "func_80002064": {
    "vram": 2147491940,
    "matched_by": "manual-28e5e27784724e32",
-   "readable": false,
-   "build": "src/main_text_27C0/func_80002064.c"
+   "readable": false
   },
   "getPhaseCode": {
    "vram": 2147493856,
    "matched_by": "claude-haiku-62",
-   "readable": true,
-   "build": "src/main_text_27C0/getPhaseCode.c"
+   "readable": true
   },
   "copyFourShorts": {
    "vram": 2147494124,
@@ -5307,8 +5305,7 @@
   "func_8000295C": {
    "vram": 2147494236,
    "matched_by": "manual-c714071d557c4b1c",
-   "readable": false,
-   "build": "src/main_text_27C0/func_8000295C.c"
+   "readable": false
   },
   "assetTableInit": {
    "vram": 2147495052,
@@ -5349,8 +5346,7 @@
   "func_80006250": {
    "vram": 2147508816,
    "matched_by": "manual-8dad00c2177342a0",
-   "readable": false,
-   "build": "src/code_80006250/func_80006250.c"
+   "readable": false
   },
   "createSystemThreads": {
    "vram": 2147508956,
@@ -5360,26 +5356,22 @@
   "func_800063D0": {
    "vram": 2147509200,
    "matched_by": "claude-haiku-62",
-   "readable": false,
-   "build": "src/code_80006250/func_800063D0.c"
+   "readable": false
   },
   "spTaskQueueAdvance": {
    "vram": 2147509372,
    "matched_by": "",
-   "readable": true,
-   "build": "src/code_80006250/spTaskQueueAdvance.c"
+   "readable": true
   },
-  "func_800065D8": {
+  "gfxTaskThreadLoop": {
    "vram": 2147509720,
    "matched_by": "manual-deedcc28b6044ef1",
-   "readable": false,
-   "build": "src/code_80006250/func_800065D8.c"
+   "readable": true
   },
   "spTaskFinish": {
    "vram": 2147510772,
    "matched_by": "claude-haiku-62",
-   "readable": true,
-   "build": "src/code_80006250/spTaskFinish.c"
+   "readable": true
   },
   "spTaskBegin": {
    "vram": 2147511076,
@@ -5395,8 +5387,7 @@
   "func_800070D0": {
    "vram": 2147512528,
    "matched_by": "manual-7028a9f35fc647cd",
-   "readable": false,
-   "build": "src/code_80006250/func_800070D0.c"
+   "readable": false
   },
   "sndSetMasterLevel": {
    "vram": 2147513304,
@@ -5443,19 +5434,17 @@
   "sfxStart": {
    "vram": 2147514264,
    "matched_by": "manual-f901eede3191499e",
-   "readable": false,
-   "build": "src/code_80006250/sfxStart.c"
+   "readable": false
   },
   "func_800078BC": {
    "vram": 2147514556,
    "matched_by": "manual-e8bf46bf6fd54469",
-   "readable": false,
-   "build": "src/code_80006250/func_800078BC.c"
+   "readable": false
   },
-  "func_80007B54": {
+  "sfxUpdate": {
    "vram": 2147515220,
    "matched_by": "manual-20fb5b74ce5e4c22",
-   "readable": false
+   "readable": true
   },
   "func_80007FA4": {
    "vram": 2147516324,
@@ -7627,8 +7616,7 @@
   "func_800C4780": {
    "vram": 2148288384,
    "matched_by": "manual-86da8c1229554e56",
-   "readable": false,
-   "build": "src/program_800B82B0/func_800C4780.c"
+   "readable": false
   },
   "memBlockPoolInit": {
    "vram": 2148288768,
@@ -7687,56 +7675,47 @@
   "func_800C5070": {
    "vram": 2148290672,
    "matched_by": "manual-599fe98edfdf4513",
-   "readable": false,
-   "build": "src/program_800B82B0_80CDC0/func_800C5070.c"
+   "readable": false
   },
   "slotFrameCountAdvance": {
    "vram": 2148290960,
    "matched_by": "autopilot",
-   "readable": true,
-   "build": "src/program_800B82B0_80CEE0/slotFrameCountAdvance.c"
+   "readable": true
   },
   "slotFrameCountIncrement": {
    "vram": 2148290980,
    "matched_by": "autopilot",
-   "readable": true,
-   "build": "src/program_800B82B0_80CEE0/slotFrameCountIncrement.c"
+   "readable": true
   },
   "slotCountersTick": {
    "vram": 2148291000,
    "matched_by": "claude-haiku-63",
-   "readable": true,
-   "build": "src/program_800B82B0_80CEE0/slotCountersTick.c"
+   "readable": true
   },
   "slotFrameCountStep": {
    "vram": 2148291052,
    "matched_by": "autopilot",
-   "readable": true,
-   "build": "src/program_800B82B0_80CEE0/slotFrameCountStep.c"
+   "readable": true
   },
   "slotFrameCountAdvanceAlt": {
    "vram": 2148291072,
    "matched_by": "autopilot",
-   "readable": true,
-   "build": "src/program_800B82B0_80CEE0/slotFrameCountAdvanceAlt.c"
+   "readable": true
   },
   "slotFrameCountAdvanceCopy": {
    "vram": 2148291092,
    "matched_by": "autopilot",
-   "readable": true,
-   "build": "src/program_800B82B0_80CEE0/slotFrameCountAdvanceCopy.c"
+   "readable": true
   },
   "slotFrameCountAdvanceDup": {
    "vram": 2148291112,
    "matched_by": "autopilot",
-   "readable": true,
-   "build": "src/program_800B82B0_80CEE0/slotFrameCountAdvanceDup.c"
+   "readable": true
   },
   "slotFrameCountAdvanceFromTable": {
    "vram": 2148291132,
    "matched_by": "autopilot",
-   "readable": true,
-   "build": "src/program_800B82B0_80CEE0/slotFrameCountAdvanceFromTable.c"
+   "readable": true
   },
   "phaseCycle": {
    "vram": 2148291152,
@@ -7747,44 +7726,37 @@
   "advanceSlotMark": {
    "vram": 2148291224,
    "matched_by": "",
-   "readable": true,
-   "build": "src/program_800B82B0_80CEE0/advanceSlotMark.c"
+   "readable": true
   },
   "slotFrameCountAdvanceTableCopy": {
    "vram": 2148291328,
    "matched_by": "autopilot",
-   "readable": true,
-   "build": "src/program_800B82B0_80CEE0/slotFrameCountAdvanceTableCopy.c"
+   "readable": true
   },
   "slotFrameCountAdvanceTableCopy2": {
    "vram": 2148291348,
    "matched_by": "autopilot",
-   "readable": true,
-   "build": "src/program_800B82B0_80CEE0/slotFrameCountAdvanceTableCopy2.c"
+   "readable": true
   },
   "slotFrameCountAdvanceTableCopy3": {
    "vram": 2148291368,
    "matched_by": "autopilot",
-   "readable": true,
-   "build": "src/program_800B82B0_80CEE0/slotFrameCountAdvanceTableCopy3.c"
+   "readable": true
   },
   "sceneSlotCountdownReverse": {
    "vram": 2148291388,
    "matched_by": "",
-   "readable": true,
-   "build": "src/program_800B82B0_80CEE0/sceneSlotCountdownReverse.c"
+   "readable": true
   },
   "slotFrameCountAdvanceTableCopy4": {
    "vram": 2148291460,
    "matched_by": "autopilot",
-   "readable": true,
-   "build": "src/program_800B82B0_80CEE0/slotFrameCountAdvanceTableCopy4.c"
+   "readable": true
   },
   "slotFrameCountAdvanceTableCopy5": {
    "vram": 2148291480,
    "matched_by": "autopilot",
-   "readable": true,
-   "build": "src/program_800B82B0_80CEE0/slotFrameCountAdvanceTableCopy5.c"
+   "readable": true
   },
   "phaseCycleAlt": {
    "vram": 2148291500,
@@ -7795,26 +7767,22 @@
   "slotFrameCountAdvanceTableCopy6": {
    "vram": 2148291572,
    "matched_by": "autopilot",
-   "readable": true,
-   "build": "src/program_800B82B0_80CEE0/slotFrameCountAdvanceTableCopy6.c"
+   "readable": true
   },
   "slotFrameCountBump": {
    "vram": 2148291592,
    "matched_by": "autopilot",
-   "readable": true,
-   "build": "src/program_800B82B0_80CEE0/slotFrameCountBump.c"
+   "readable": true
   },
   "sceneSlotCountdownTick": {
    "vram": 2148291612,
    "matched_by": "autopilot",
-   "readable": true,
-   "build": "src/program_800B82B0_80CEE0/sceneSlotCountdownTick.c"
+   "readable": true
   },
   "slotFrameCountAdvanceTableCopy7": {
    "vram": 2148291700,
    "matched_by": "autopilot",
-   "readable": true,
-   "build": "src/program_800B82B0_80CEE0/slotFrameCountAdvanceTableCopy7.c"
+   "readable": true
   },
   "noOpCallback": {
    "vram": 2148291720,
@@ -7875,7 +7843,7 @@
    "readable": true,
    "build": "src/program_800B82B0_80CEE0/matrixPoolAlloc.c"
   },
-  "func_800C5B4C": {
+  "drawModelInstance": {
    "vram": 2148293452,
    "matched_by": "manual-a1f4a1fd81384208",
    "readable": false
@@ -8022,8 +7990,7 @@
   "objectSlotClearAll": {
    "vram": 2148306660,
    "matched_by": "autopilot",
-   "readable": true,
-   "build": "src/program_800B82B0_80CEE0/objectSlotClearAll.c"
+   "readable": true
   },
   "squareFieldAndMarkDirty": {
    "vram": 2148306712,
@@ -8034,8 +8001,7 @@
   "objectSlotFindFree": {
    "vram": 2148306736,
    "matched_by": "claude-haiku-63",
-   "readable": true,
-   "build": "src/program_800B82B0_80CEE0/objectSlotFindFree.c"
+   "readable": true
   },
   "clearObjectFlagByte": {
    "vram": 2148306804,
@@ -8043,11 +8009,10 @@
    "readable": true,
    "build": "src/program_800B82B0_80CEE0/clearObjectFlagByte.c"
   },
-  "func_800C8F7C": {
+  "applyPointLightsToVerts": {
    "vram": 2148306812,
    "matched_by": "manual-0bd2f85512044f0f",
-   "readable": false,
-   "build": "src/program_800B82B0_80CEE0/func_800C8F7C.c"
+   "readable": true
   },
   "sceneTransitionTimerTick": {
    "vram": 2148307908,
@@ -8064,13 +8029,12 @@
   "drawTextList": {
    "vram": 2148308128,
    "matched_by": "manual-4bc66896805a43e3",
-   "readable": false
+   "readable": true
   },
-  "func_800C993C": {
+  "drawMenuItemList": {
    "vram": 2148309308,
    "matched_by": "manual-3d03011769774d35",
-   "readable": false,
-   "build": "src/program_800B82B0_80CEE0/func_800C993C.c"
+   "readable": true
   },
   "func_800C9CE0": {
    "vram": 2148310240,
@@ -8107,14 +8071,12 @@
   "resetPhaseState": {
    "vram": 2148314872,
    "matched_by": "",
-   "readable": true,
-   "build": "src/program_800B82B0_80CEE0/resetPhaseState.c"
+   "readable": true
   },
   "phaseStartPending": {
    "vram": 2148315008,
    "matched_by": "autopilot",
-   "readable": true,
-   "build": "src/program_800B82B0_80CEE0/phaseStartPending.c"
+   "readable": true
   },
   "phaseResetToStateThree": {
    "vram": 2148315220,
@@ -8165,8 +8127,7 @@
   "syncSaveStatusFlags": {
    "vram": 2148316036,
    "matched_by": "",
-   "readable": true,
-   "build": "src/program_800B82B0_80CEE0/syncSaveStatusFlags.c"
+   "readable": true
   },
   "func_800CB414": {
    "vram": 2148316180,
@@ -8236,31 +8197,27 @@
   "sceneSetPhaseIndex": {
    "vram": 2148319268,
    "matched_by": "claude-haiku-62",
-   "readable": true,
-   "build": "src/program_800B82B0_80CEE0/sceneSetPhaseIndex.c"
+   "readable": true
   },
-  "func_800CC084": {
+  "menuCursorStep": {
    "vram": 2148319364,
    "matched_by": "manual-6ebd1e9a31d948e1",
-   "readable": false,
-   "build": "src/program_800B82B0_80CEE0/func_800CC084.c"
+   "readable": false
   },
-  "func_800CC32C": {
+  "initMissionBriefing": {
    "vram": 2148320044,
    "matched_by": "manual-b3dbfaf807434ec8",
-   "readable": false,
-   "build": "src/program_800B82B0_80CEE0/func_800CC32C.c"
+   "readable": true
   },
   "func_800CC6F8": {
    "vram": 2148321016,
    "matched_by": "manual-dfd11cff75994712",
-   "readable": false,
-   "build": "src/program_800B82B0_80CEE0/func_800CC6F8.c"
+   "readable": false
   },
-  "func_800CC7E0": {
+  "drawMenuCell": {
    "vram": 2148321248,
    "matched_by": "manual-1f87da25d5134a76",
-   "readable": false
+   "readable": true
   },
   "func_800CCBDC": {
    "vram": 2148322268,
@@ -8281,20 +8238,17 @@
   "func_800CD5B0": {
    "vram": 2148324784,
    "matched_by": "manual-735be1adfe1943ae",
-   "readable": false,
-   "build": "src/program_800B82B0_80CEE0/func_800CD5B0.c"
+   "readable": false
   },
   "menuPhaseUpdate": {
    "vram": 2148325400,
    "matched_by": "",
-   "readable": true,
-   "build": "src/program_800B82B0_80CEE0/menuPhaseUpdate.c"
+   "readable": true
   },
   "menuPollCursorInput": {
    "vram": 2148325660,
    "matched_by": "claude-haiku-63",
-   "readable": true,
-   "build": "src/program_800B82B0_80CEE0/menuPollCursorInput.c"
+   "readable": true
   },
   "sortIndexByKeyDesc": {
    "vram": 2148325836,
@@ -8305,14 +8259,12 @@
   "sortIndicesByKey": {
    "vram": 2148326052,
    "matched_by": "",
-   "readable": true,
-   "build": "src/program_800B82B0_80CEE0/sortIndicesByKey.c"
+   "readable": true
   },
-  "func_800CDB70": {
+  "formatMatchResultRows": {
    "vram": 2148326256,
    "matched_by": "manual-af165e94a9804c59",
-   "readable": false,
-   "build": "src/program_800B82B0_80CEE0/func_800CDB70.c"
+   "readable": true
   },
   "playSlotEventSfxOnce": {
    "vram": 2148327120,
@@ -8320,11 +8272,10 @@
    "readable": true,
    "build": "src/program_800B82B0_80CEE0/playSlotEventSfxOnce.c"
   },
-  "func_800CDF40": {
+  "formatStatsStrings": {
    "vram": 2148327232,
    "matched_by": "manual-4291e67dd96440ce",
-   "readable": false,
-   "build": "src/program_800B82B0_80CEE0/func_800CDF40.c"
+   "readable": true
   },
   "sceneUseDefaultFloatsOnMenu": {
    "vram": 2148328296,
@@ -8411,8 +8362,7 @@
   "phaseStateReset": {
    "vram": 2148332404,
    "matched_by": "claude-haiku-63",
-   "readable": true,
-   "build": "src/program_800B82B0_80CEE0/phaseStateReset.c"
+   "readable": true
   },
   "menuApplyPhaseFlagEnables": {
    "vram": 2148332456,
@@ -8423,8 +8373,7 @@
   "func_800CF454": {
    "vram": 2148332628,
    "matched_by": "manual-0279aa3c8db84f08",
-   "readable": false,
-   "build": "src/program_800B82B0_80CEE0/func_800CF454.c"
+   "readable": false
   },
   "sceneSlotUnlockSfx2": {
    "vram": 2148333024,
@@ -8495,14 +8444,12 @@
   "func_800CFB54": {
    "vram": 2148334420,
    "matched_by": "manual-469e760fabb24d87",
-   "readable": false,
-   "build": "src/program_800B82B0_80CEE0/func_800CFB54.c"
+   "readable": false
   },
   "func_800CFDC4": {
    "vram": 2148335044,
    "matched_by": "manual-94339c5ce5a64e94",
-   "readable": false,
-   "build": "src/program_800B82B0_80CEE0/func_800CFDC4.c"
+   "readable": false
   },
   "saveRecordFindUsed": {
    "vram": 2148335568,
@@ -8510,11 +8457,10 @@
    "readable": true,
    "build": "src/program_800B82B0_80CEE0/saveRecordFindUsed.c"
   },
-  "func_800D0018": {
+  "executePakAction": {
    "vram": 2148335640,
    "matched_by": "manual-c6c9318585ed46ef",
-   "readable": false,
-   "build": "src/program_800B82B0_80CEE0/func_800D0018.c"
+   "readable": true
   },
   "menuEnterMessageA": {
    "vram": 2148336520,
@@ -8546,17 +8492,15 @@
    "readable": true,
    "build": "src/program_800B82B0_80CEE0/sceneResetToDefaultData.c"
   },
-  "func_800D0560": {
+  "updateSaveSlotMenu": {
    "vram": 2148336992,
    "matched_by": "manual-42b4b36ef01149f1",
-   "readable": false,
-   "build": "src/program_800B82B0_80CEE0/func_800D0560.c"
+   "readable": true
   },
-  "func_800D0A34": {
+  "updateSaveListScroll": {
    "vram": 2148338228,
    "matched_by": "manual-19e24b416c1c4938",
-   "readable": false,
-   "build": "src/program_800B82B0_80CEE0/func_800D0A34.c"
+   "readable": true
   },
   "func_800D0DFC": {
    "vram": 2148339196,
@@ -8591,8 +8535,7 @@
   "applySaveSlotFlags": {
    "vram": 2148340488,
    "matched_by": "",
-   "readable": true,
-   "build": "src/program_800B82B0_80CEE0/applySaveSlotFlags.c"
+   "readable": true
   },
   "sceneCheckSlotTransitionDefault": {
    "vram": 2148340672,
@@ -8671,7 +8614,7 @@
   "func_80002064": "local_source_382252089350",
   "func_8000295C": "local_source_382252089354",
   "loadUpkEntryAndFlush": "local_source_382252089356",
-  "func_800065D8": "local_source_382252089365",
+  "gfxTaskThreadLoop": "local_source_382252089365",
   "audioSystemInit": "local_source_382252089368",
   "func_800070D0": "local_source_382252089369",
   "sndSetRequestParam": "local_source_382252089372",
@@ -8679,7 +8622,7 @@
   "latchFloatOnce": "local_source_382252089374",
   "sfxStart": "local_source_382252089377",
   "func_800078BC": "local_source_382252089378",
-  "func_80007B54": "local_source_382252089379",
+  "sfxUpdate": "local_source_382252089379",
   "func_80007FA4": "local_source_382252089380",
   "func_80008354": "local_source_382252089385",
   "checkStackSlot": "local_source_382252089389",
@@ -8738,7 +8681,7 @@
   "sceneSlotCountdownTick": "local_source_382252089811",
   "encodeFontString": "local_source_382252089816",
   "matrixTransposeRotation": "local_source_382252089821",
-  "func_800C5B4C": "local_source_382252089823",
+  "drawModelInstance": "local_source_382252089823",
   "drawMenuItemModel": "local_source_382252089824",
   "resolveRefTable": "local_source_382252089825",
   "func_800C60A8": "local_source_382252089826",
@@ -8761,10 +8704,10 @@
   "func_800C88B0": "local_source_382252089845",
   "func_800C8BE0": "local_source_382252089846",
   "fontStringWidth": "local_source_382252089847",
-  "func_800C8F7C": "local_source_382252089852",
+  "applyPointLightsToVerts": "local_source_382252089852",
   "sceneTransitionTimerTick": "local_source_382252089853",
   "drawTextList": "local_source_382252089855",
-  "func_800C993C": "local_source_382252089856",
+  "drawMenuItemList": "local_source_382252089856",
   "func_800C9CE0": "local_source_382252089857",
   "func_800C9E94": "local_source_382252089858",
   "func_800CA024": "local_source_382252089860",
@@ -8781,10 +8724,10 @@
   "func_800CB4C8": "local_source_382252089875",
   "func_800CBD78": "local_source_382252089881",
   "menuNextEnabledEntry": "local_source_382252089883",
-  "func_800CC084": "local_source_382252089886",
-  "func_800CC32C": "local_source_382252089887",
+  "menuCursorStep": "local_source_382252089886",
+  "initMissionBriefing": "local_source_382252089887",
   "func_800CC6F8": "local_source_382252089888",
-  "func_800CC7E0": "local_source_382252089889",
+  "drawMenuCell": "local_source_382252089889",
   "func_800CCBDC": "local_source_382252089890",
   "func_800CCEBC": "local_source_382252089891",
   "func_800CD5B0": "local_source_382252089893",
@@ -8816,11 +8759,11 @@
   "pakSelectStorageDataSet": "local_source_382252089926",
   "func_800CFB54": "local_source_382252089929",
   "func_800CFDC4": "local_source_382252089930",
-  "func_800D0018": "local_source_382252089932",
+  "executePakAction": "local_source_382252089932",
   "menuEnterSavedCursorMode": "local_source_382252089935",
   "sceneResetToDefaultData": "local_source_382252089937",
-  "func_800D0560": "local_source_382252089938",
-  "func_800D0A34": "local_source_382252089939",
+  "updateSaveSlotMenu": "local_source_382252089938",
+  "updateSaveListScroll": "local_source_382252089939",
   "func_800D0DFC": "local_source_382252089940",
   "updateSceneSlotEvents": "local_source_382252089941",
   "func_800D0FE8": "local_source_382252089942",
@@ -8941,7 +8884,7 @@
    "status": "open"
   },
   {
-   "name": "func_800065D8",
+   "name": "gfxTaskThreadLoop",
    "vram": 2147509720,
    "size": 1052,
    "status": "open"
@@ -9025,7 +8968,7 @@
    "status": "open"
   },
   {
-   "name": "func_80007B54",
+   "name": "sfxUpdate",
    "vram": 2147515220,
    "size": 1104,
    "status": "open"
@@ -11716,7 +11659,7 @@
    "status": "open"
   },
   {
-   "name": "func_800C5B4C",
+   "name": "drawModelInstance",
    "vram": 2148293452,
    "size": 468,
    "status": "open"
@@ -11890,7 +11833,7 @@
    "status": "open"
   },
   {
-   "name": "func_800C8F7C",
+   "name": "applyPointLightsToVerts",
    "vram": 2148306812,
    "size": 1096,
    "status": "open"
@@ -11914,7 +11857,7 @@
    "status": "open"
   },
   {
-   "name": "func_800C993C",
+   "name": "drawMenuItemList",
    "vram": 2148309308,
    "size": 932,
    "status": "open"
@@ -12094,13 +12037,13 @@
    "status": "open"
   },
   {
-   "name": "func_800CC084",
+   "name": "menuCursorStep",
    "vram": 2148319364,
    "size": 680,
    "status": "open"
   },
   {
-   "name": "func_800CC32C",
+   "name": "initMissionBriefing",
    "vram": 2148320044,
    "size": 972,
    "status": "open"
@@ -12112,7 +12055,7 @@
    "status": "open"
   },
   {
-   "name": "func_800CC7E0",
+   "name": "drawMenuCell",
    "vram": 2148321248,
    "size": 1020,
    "status": "open"
@@ -12166,7 +12109,7 @@
    "status": "open"
   },
   {
-   "name": "func_800CDB70",
+   "name": "formatMatchResultRows",
    "vram": 2148326256,
    "size": 864,
    "status": "open"
@@ -12178,7 +12121,7 @@
    "status": "open"
   },
   {
-   "name": "func_800CDF40",
+   "name": "formatStatsStrings",
    "vram": 2148327232,
    "size": 1064,
    "status": "open"
@@ -12370,7 +12313,7 @@
    "status": "open"
   },
   {
-   "name": "func_800D0018",
+   "name": "executePakAction",
    "vram": 2148335640,
    "size": 880,
    "status": "open"
@@ -12406,13 +12349,13 @@
    "status": "open"
   },
   {
-   "name": "func_800D0560",
+   "name": "updateSaveSlotMenu",
    "vram": 2148336992,
    "size": 1236,
    "status": "open"
   },
   {
-   "name": "func_800D0A34",
+   "name": "updateSaveListScroll",
    "vram": 2148338228,
    "size": 968,
    "status": "open"
@@ -13224,6 +13167,12 @@
    "kind": "func"
   },
   {
+   "name": "gfxTaskThreadLoop",
+   "address": 2147509720,
+   "size": 1052,
+   "kind": "func"
+  },
+  {
    "name": "spTaskFinish",
    "address": 2147510772,
    "size": 304,
@@ -13281,6 +13230,12 @@
    "name": "sfxStart",
    "address": 2147514264,
    "size": 292,
+   "kind": "func"
+  },
+  {
+   "name": "sfxUpdate",
+   "address": 2147515220,
+   "size": 1104,
    "kind": "func"
   },
   {
@@ -15492,7 +15447,7 @@
    "kind": "data"
   },
   {
-   "name": "gPhaseIndex",
+   "name": "gMenuSlotIndex",
    "address": 2147623064,
    "size": 2,
    "kind": "data"
@@ -15501,6 +15456,12 @@
    "name": "gPhaseFlags",
    "address": 2147623068,
    "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gPlayerFrags",
+   "address": 2147623076,
+   "size": 0,
    "kind": "data"
   },
   {
@@ -15714,7 +15675,7 @@
    "kind": "data"
   },
   {
-   "name": "slotStates",
+   "name": "gMenuSlotStates",
    "address": 2147746032,
    "size": 1,
    "kind": "data"
@@ -15732,13 +15693,13 @@
    "kind": "data"
   },
   {
-   "name": "gSlotCountdown",
+   "name": "gMenuCol",
    "address": 2147746136,
    "size": 2,
    "kind": "data"
   },
   {
-   "name": "slotFrameCount",
+   "name": "gMenuRow",
    "address": 2147746138,
    "size": 2,
    "kind": "data"
@@ -15750,8 +15711,20 @@
    "kind": "data"
   },
   {
-   "name": "spTaskQueue",
+   "name": "gSpTaskQueue",
    "address": 2147746288,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "gGfxMsgQueue",
+   "address": 2147771752,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "gViRetraceQueue",
+   "address": 2147771776,
    "size": 0,
    "kind": "data"
   },
@@ -15764,6 +15737,12 @@
   {
    "name": "audioMsgQueue",
    "address": 2147772208,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gSfxMsgQueue",
+   "address": 2147778016,
    "size": 4,
    "kind": "data"
   },
@@ -16878,6 +16857,12 @@
    "kind": "func"
   },
   {
+   "name": "drawModelInstance",
+   "address": 2148293452,
+   "size": 468,
+   "kind": "func"
+  },
+  {
    "name": "drawMenuItemModel",
    "address": 2148293920,
    "size": 804,
@@ -16992,6 +16977,12 @@
    "kind": "func"
   },
   {
+   "name": "applyPointLightsToVerts",
+   "address": 2148306812,
+   "size": 1096,
+   "kind": "func"
+  },
+  {
    "name": "sceneTransitionTimerTick",
    "address": 2148307908,
    "size": 56,
@@ -17007,6 +16998,12 @@
    "name": "drawTextList",
    "address": 2148308128,
    "size": 1180,
+   "kind": "func"
+  },
+  {
+   "name": "drawMenuItemList",
+   "address": 2148309308,
+   "size": 932,
    "kind": "func"
   },
   {
@@ -17118,6 +17115,24 @@
    "kind": "func"
   },
   {
+   "name": "menuCursorStep",
+   "address": 2148319364,
+   "size": 680,
+   "kind": "func"
+  },
+  {
+   "name": "initMissionBriefing",
+   "address": 2148320044,
+   "size": 972,
+   "kind": "func"
+  },
+  {
+   "name": "drawMenuCell",
+   "address": 2148321248,
+   "size": 1020,
+   "kind": "func"
+  },
+  {
    "name": "menuSetPrevIndex",
    "address": 2148324760,
    "size": 24,
@@ -17148,9 +17163,21 @@
    "kind": "func"
   },
   {
+   "name": "formatMatchResultRows",
+   "address": 2148326256,
+   "size": 864,
+   "kind": "func"
+  },
+  {
    "name": "playSlotEventSfxOnce",
    "address": 2148327120,
    "size": 112,
+   "kind": "func"
+  },
+  {
+   "name": "formatStatsStrings",
+   "address": 2148327232,
+   "size": 1064,
    "kind": "func"
   },
   {
@@ -17286,6 +17313,12 @@
    "kind": "func"
   },
   {
+   "name": "executePakAction",
+   "address": 2148335640,
+   "size": 880,
+   "kind": "func"
+  },
+  {
    "name": "menuEnterMessageA",
    "address": 2148336520,
    "size": 44,
@@ -17313,6 +17346,18 @@
    "name": "sceneResetToDefaultData",
    "address": 2148336956,
    "size": 36,
+   "kind": "func"
+  },
+  {
+   "name": "updateSaveSlotMenu",
+   "address": 2148336992,
+   "size": 1236,
+   "kind": "func"
+  },
+  {
+   "name": "updateSaveListScroll",
+   "address": 2148338228,
+   "size": 968,
    "kind": "func"
   },
   {
@@ -17418,7 +17463,7 @@
    "kind": "data"
   },
   {
-   "name": "slotTable",
+   "name": "gMenuSlotTable",
    "address": 2148386596,
    "size": 124,
    "kind": "data"
@@ -17436,7 +17481,7 @@
    "kind": "data"
   },
   {
-   "name": "gObjectSlotPool",
+   "name": "gPointLights",
    "address": 2148387012,
    "size": 600,
    "kind": "data"
@@ -17475,6 +17520,12 @@
    "name": "gSceneBlendVecB",
    "address": 2148388296,
    "size": 12,
+   "kind": "data"
+  },
+  {
+   "name": "gMenuSelBlinkTimer",
+   "address": 2148388308,
+   "size": 4,
    "kind": "data"
   },
   {
@@ -17568,6 +17619,18 @@
    "kind": "data"
   },
   {
+   "name": "gMenuSlotModels",
+   "address": 2148390020,
+   "size": 32,
+   "kind": "data"
+  },
+  {
+   "name": "gMenuCellDrawn",
+   "address": 2148390052,
+   "size": 32,
+   "kind": "data"
+  },
+  {
    "name": "gMenuCellFadeLevels",
    "address": 2148390084,
    "size": 12,
@@ -17580,9 +17643,21 @@
    "kind": "data"
   },
   {
+   "name": "gMatchResultRows",
+   "address": 2148391248,
+   "size": 180,
+   "kind": "data"
+  },
+  {
    "name": "gMatchResultsMenuRecord",
    "address": 2148391428,
    "size": 52,
+   "kind": "data"
+  },
+  {
+   "name": "gStatsStrings",
+   "address": 2148391672,
+   "size": 216,
    "kind": "data"
   },
   {
@@ -17754,9 +17829,27 @@
    "kind": "data"
   },
   {
+   "name": "gSaveListItems",
+   "address": 2148419924,
+   "size": 220,
+   "kind": "data"
+  },
+  {
    "name": "gMenuPageInfo",
    "address": 2148420392,
    "size": 52,
+   "kind": "data"
+  },
+  {
+   "name": "gSaveArrowBobAngle",
+   "address": 2148420560,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gSaveArrowBobSpeed",
+   "address": 2148420564,
+   "size": 4,
    "kind": "data"
   },
   {
@@ -18959,6 +19052,11 @@
    "source": "match"
   },
   {
+   "address": 2147623076,
+   "type": "s8[]",
+   "source": "match"
+  },
+  {
    "address": 2147623084,
    "type": "u8",
    "source": "match"
@@ -19140,7 +19238,7 @@
   },
   {
    "address": 2147746076,
-   "type": "Gfx_ *",
+   "type": "Gfx *",
    "source": "match"
   },
   {
@@ -19169,13 +19267,28 @@
    "source": "match"
   },
   {
+   "address": 2147771752,
+   "type": "char[]",
+   "source": "match"
+  },
+  {
+   "address": 2147771776,
+   "type": "char[]",
+   "source": "match"
+  },
+  {
    "address": 2147771808,
-   "type": "SfxSlot[]",
+   "type": "Slot[16]",
    "source": "match"
   },
   {
    "address": 2147772208,
    "type": "s32",
+   "source": "match"
+  },
+  {
+   "address": 2147778016,
+   "type": "u32",
    "source": "match"
   },
   {
@@ -19795,7 +19908,7 @@
   },
   {
    "address": 2148386596,
-   "type": "s32[][3]",
+   "type": "CellRow[]",
    "source": "match"
   },
   {
@@ -20435,7 +20548,7 @@
   },
   {
    "address": 2148417272,
-   "type": "Menu",
+   "type": "MenuRec",
    "source": "match"
   },
   {
@@ -20515,12 +20628,12 @@
   },
   {
    "address": 2148419784,
-   "type": "Menu",
+   "type": "MenuRec",
    "source": "match"
   },
   {
    "address": 2148419836,
-   "type": "Menu",
+   "type": "MenuRec",
    "source": "match"
   },
   {
@@ -20530,7 +20643,7 @@
   },
   {
    "address": 2148420392,
-   "type": "MenuPage",
+   "type": "MenuRec",
    "source": "match"
   },
   {
@@ -20675,7 +20788,7 @@
   },
   {
    "address": 2148422560,
-   "type": "SlotTable",
+   "type": "Tb",
    "source": "match"
   },
   {
@@ -20725,12 +20838,12 @@
   },
   {
    "address": 2148422748,
-   "type": "Menu *",
+   "type": "MenuRec *",
    "source": "match"
   },
   {
    "address": 2148422752,
-   "type": "char *",
+   "type": "MenuRec *",
    "source": "match"
   },
   {
@@ -20755,7 +20868,7 @@
   },
   {
    "address": 2148422848,
-   "type": "EntryPair[]",
+   "type": "Ref[]",
    "source": "match"
   },
   {
@@ -20775,22 +20888,22 @@
   },
   {
    "address": 2148423228,
-   "type": "s8",
+   "type": "u8",
    "source": "match"
   },
   {
    "address": 2148423229,
-   "type": "s8",
+   "type": "u8",
    "source": "match"
   },
   {
    "address": 2148423230,
-   "type": "s8",
+   "type": "u8",
    "source": "match"
   },
   {
    "address": 2148423232,
-   "type": "f32",
+   "type": "f32[]",
    "source": "match"
   },
   {
@@ -21025,7 +21138,7 @@
   },
   {
    "address": 2149016372,
-   "type": "Menu *",
+   "type": "MenuRec *",
    "source": "match"
   },
   {

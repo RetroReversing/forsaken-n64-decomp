@@ -9,7 +9,7 @@ s32 matrixPoolAlloc(void);
 void guMtxCatF(void *, void *, void *);
 void guMtxF2L(void *, s32);
 
-void func_800C5B4C(void *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4, s16 arg5, f32 arg6) {
+void drawModelInstance(void *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4, s16 arg5, f32 arg6) {
     f32 sp10[4][4];
     f32 sp50[4][4];
     f32 scale;

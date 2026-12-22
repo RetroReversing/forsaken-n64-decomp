@@ -22,18 +22,18 @@ extern void menuTransitionInit(void);
 
 extern s16 gPhase;
 extern s16 gPhaseArg;
-extern s16 gPhaseIndex;
-extern s8 D_800220A4;
+extern s16 gMenuSlotIndex;
+extern s8 gPlayerFrags;
 extern u8 gSlotCountdownEnabled;
 extern u8 D_800220AD;
 extern s32 gLanguageIndex;
 extern s32 D_800287B8;
 extern f32 gSortKeys[];
-extern u8 slotStates[];
+extern u8 gMenuSlotStates[];
 extern s32 D_80040128;
 extern s8 D_8004013C[];
-extern s16 gSlotCountdown;
-extern s16 slotFrameCount;
+extern s16 gMenuCol;
+extern s16 gMenuRow;
 extern u8 D_8008E70B;
 extern u16 gPadState;
 extern EntryList D_800B8B8C;
@@ -41,7 +41,7 @@ extern EntryIds D_800B8CE4;
 extern char s_Complete_read_800B8CF4[];
 extern char s_Complete_read_done_800B8D08[];
 extern u16 gMenuItemStateTable[][3];
-extern s32 slotTable[][3];
+extern s32 gMenuSlotTable[][3];
 extern void (*D_800DCB80[])(void);
 extern Menu D_800DCECC;
 extern Menu D_800DD070;
@@ -135,26 +135,26 @@ void func_800CA024(void) {
             gCurrentMenuPtr = &D_800DD070;
             data = D_800DD070.data;
             resetPhaseState();
-        } else if (D_800220A4 == 1) {
+        } else if (gPlayerFrags == 1) {
             D_800E5400[gActiveRecordIndex++] = &D_800DD070;
             D_800E5400[gActiveRecordIndex++] = &gSceneMenuRecord;
             if (D_800220AD != 0) {
-                if ((gMenuItemStateTable[slotFrameCount][gSlotCountdown] & 0x100)
-                    || (gPhaseIndex == 8 && gSlotCountdownEnabled != 0)) {
+                if ((gMenuItemStateTable[gMenuRow][gMenuCol] & 0x100)
+                    || (gMenuSlotIndex == 8 && gSlotCountdownEnabled != 0)) {
                     D_800E5400[gActiveRecordIndex++] = &gDefaultDataSet;
                 }
             }
             gCurrentMenuPtr = &D_800DDBD0;
             data = D_800DDBD0.data;
-            slotStates[gPhaseIndex] = 1;
-            if (D_800DCB80[gPhaseIndex] != NULL) {
-                D_800DCB80[gPhaseIndex]();
+            gMenuSlotStates[gMenuSlotIndex] = 1;
+            if (D_800DCB80[gMenuSlotIndex] != NULL) {
+                D_800DCB80[gMenuSlotIndex]();
             }
-            gPhaseIndex = slotTable[slotFrameCount][gSlotCountdown];
-            if (slotStates[gPhaseIndex] == 0) {
-                slotStates[gPhaseIndex] = 2;
+            gMenuSlotIndex = gMenuSlotTable[gMenuRow][gMenuCol];
+            if (gMenuSlotStates[gMenuSlotIndex] == 0) {
+                gMenuSlotStates[gMenuSlotIndex] = 2;
             }
-        } else if (D_800220A4 == 0) {
+        } else if (gPlayerFrags == 0) {
             D_8004013C[0] = D_8004013C[1];
             D_800E5400[gActiveRecordIndex++] = &D_800DD070;
             gCurrentMenuPtr = &gSceneMenuRecord;
@@ -177,9 +177,9 @@ void func_800CA024(void) {
         data = gMatchResultsMenuRecord.data;
         break;
     case 3:
-        if (D_800220A4 == 1) {
+        if (gPlayerFrags == 1) {
             for (i = 0; i < 8; i++) {
-                if (gMissionEntryTable[i][gLanguageIndex].id == gPhaseIndex) {
+                if (gMissionEntryTable[i][gLanguageIndex].id == gMenuSlotIndex) {
                     break;
                 }
             }
@@ -190,7 +190,7 @@ void func_800CA024(void) {
                 data = gModeMenuRecord.data;
             } else {
                 data = gSceneParamTable;
-                gPhaseIndex = gMissionEntryTable[i + 1][gLanguageIndex].id;
+                gMenuSlotIndex = gMissionEntryTable[i + 1][gLanguageIndex].id;
                 D_800E5400[gActiveRecordIndex++] = &D_800DD070;
                 gCurrentMenuPtr = &D_800E3CD0;
                 D_800E5400[gActiveRecordIndex++] = &D_800E35A0;

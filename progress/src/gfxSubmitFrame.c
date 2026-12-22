@@ -13,7 +13,7 @@ extern s32 gUpkLoadBusy;
 extern char *pfsErrorMsg;
 extern Gfx_ *gDisplayListPtr;
 extern Gfx_ *D_80040120;
-extern s32 D_80046568;
+extern s32 gGfxMsgQueue;
 extern u8 D_8008ED66;
 extern char D_800C4760[];
 extern s16 gMatrixBufferIndex;
@@ -58,5 +58,5 @@ void gfxSubmitFrame(void) {
     D_80177780[i].task = &gFrameBufferRecords[i];
     D_80177780[gMatrixBufferIndex].mq = gFrameSyncMesgQueue;
     func_8000DAB0();
-    osSendMesg(&D_80046568, &D_80177780[gMatrixBufferIndex], 0);
+    osSendMesg(&gGfxMsgQueue, &D_80177780[gMatrixBufferIndex], 0);
 }

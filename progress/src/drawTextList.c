@@ -7,6 +7,9 @@ s32 fontStringWidth(u8 *, u8 *);
 void func_800C8418(u8 *, u8 *, s16, s16, u32, u32, u32, u32);
 void func_800C8BE0(u8 *, u8 *, s16, s16, s32, u32, u32, u32, u32);
 
+/**
+ * Draw a list of text entries
+ */
 void drawTextList(View *view, It *items, s16 n, s16 x0, s16 y0) {
     s32 i;
     s16 x;

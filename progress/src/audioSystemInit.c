@@ -39,7 +39,7 @@ extern void *D_80046724;
 extern void *D_80046728;
 extern s32 audioMsgQueue;
 extern s32 D_80046750;
-extern s32 D_80047DE0;
+extern s32 gSfxMsgQueue;
 extern s32 D_80047E00;
 extern void *D_80047FC0;
 extern SeqpConfig gSeqpConfig;
@@ -70,7 +70,7 @@ void audioSystemInit(void) {
     f32 fsize;
 
     debugPrintf(gAudioHeapSizeFmtText, 0x32F00);
-    osCreateMesgQueue(&D_80047DE0, &D_80047E00, 0x10);
+    osCreateMesgQueue(&gSfxMsgQueue, &D_80047E00, 0x10);
     osCreateMesgQueue(&audioMsgQueue, &D_80046750, 0xC8);
     D_8007B1B0 = (u8 *) ((u32) D_800482A0 & ~0xF);
     alHeapInit(&gAudioHeap, D_8007B1B0, 0x32F00);

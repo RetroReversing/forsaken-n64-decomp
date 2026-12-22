@@ -9,7 +9,7 @@ void guTranslateF(void *, f32, f32, f32);
 s32 matrixPoolAlloc(void);
 void guMtxCatF(void *, void *, void *);
 void guMtxF2L(void *, s32);
-void func_800C8F7C(s32, void *);
+void applyPointLightsToVerts(s32, void *);
 
 void drawMenuItemModel(void *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4, s16 arg5, f32 arg6, u32 arg7) {
     f32 sp10[4][4];
@@ -57,7 +57,7 @@ void drawMenuItemModel(void *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4, s16 a
         case 0:
         default:
             { Gfx_ *g = gDisplayListPtr++; g->w0 = 0xFC123224; g->w1 = 0xFF67CFE7; }
-            func_800C8F7C(arg4, sp10);
+            applyPointLightsToVerts(arg4, sp10);
             break;
         }
         guScaleF(sp50, f, f, f);
