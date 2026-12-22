@@ -3082,15 +3082,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:466ac065535eebae7863626c673c9c94e7d8fc420e35c259fa513852340bd014"
  },
  {
-  "function": "menuPhaseSetup",
-  "text": "Unmatched. The 2408-byte target is far from the m2c draft; the m2c C needs full rewrite. I compiled only a stub prefix (copy/loop over D_800E54C0 via func_800C6314), which scored 58362 (3.0%) and is not useful. Saved best (36174) is the m2c draft. Target frame is 0x1a0 (ra, s0-s7 saved), not 0x238. Its first block copies D_800B8B8C into a 0x150-byte stack array in 16-byte steps and then calls func_8000BD88(1, ...) on D_800B8CE4. Next step: write that copy loop correctly with frame 0x1a0, then the func_800C6314 loop over 0x2B entries (index * 8 into sp10) and the func_800C6278 loop over 7 entries, and only then the switch on D_80022094.",
-  "by": "claude-haiku-63",
-  "created_at": 1797190679.020958,
-  "score_before": 36174,
-  "score_after": 36174,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:29f9d33d2f1bf50594d8f74c856c54744398246a7b67373051f7c0df6d189e47"
- },
- {
   "function": "spriteDrawQueueFlush",
   "text": "Best is now 57995 at revision 50bf21bc4691798d4473: local repair cfg_integer_lifetimes renamed the s16 temp_a1_10 to temp_a0_7 and removed its declaration. The other variant (u16 m2) scored worse, 58815. Still far from matching (765 diff rows). The draft is a display-list builder with noisy m2c records, so expect a hand rewrite. Next step: rewrite from the assembly as a loop over the 0x14-byte records at D_8011C2A0 (fields m0..m11), with the RDP words built by explicit shifts; first match the prologue and the D_8011C29A and D_80176304 guards before the record loop.",
   "by": "claude-haiku-62",
@@ -4508,15 +4499,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:466ac065535eebae7863626c673c9c94e7d8fc420e35c259fa513852340bd014"
  },
  {
-  "function": "menuPhaseSetup",
-  "text": "Not matched; released by claude-haiku-62. I compiled one stub (copy of D_800B8B8C into a 16-entry array, then func_8000BD88): 59757, far worse than the saved m2c draft (36174). The target has a 0x1a0 frame and 602 instructions, and the saved draft is a goto-tangled state machine (switch on D_80022094 with shared blocks block_22/41/54/61/62/65/66/69). Getting closer needs the whole control flow rewritten from the target assembly, which this low-effort pass did not do. Next step: map the switch on D_80022094 to its case blocks in get_assembly, rewrite each case as its own block, and fix the 0x150-byte copy loop (16-byte steps into sp10[]) before any register tuning.",
-  "by": "claude-haiku-62",
-  "created_at": 1797195440.417994,
-  "score_before": 36174,
-  "score_after": 36174,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:29f9d33d2f1bf50594d8f74c856c54744398246a7b67373051f7c0df6d189e47"
- },
- {
   "function": "executePakAction",
   "text": "Not matched. Tried a hand-cleaned -O1 rewrite of the m2c draft (if/else chains folded, shared temp_a1/temp_s0). It scores 14165 at sn-n64-272-0004 -O1 (recheck), which is worse than the saved -O2 best 13785, so the saved best stands. Remaining diff: the target's prologue saves $ra, $s2, $s1, $s0 (frame 0x20) and keeps D_800E545C in $a0 across the field loads (`lw $a0,%lo(D_800E545C)($v0)`, then `lh` through $a0); my version reloads it into $v1 and the branch order differs at the first `beq`. The target's 0x800E56C0 block is loaded through `lw $a0,0x24($v0)` x4, which the draft does not reproduce. Next step: write the first branch as `s32 *cur = D_800E545C;` so the pointer lives in one register across the `D_800E48C8`/`D_800E48FC`/`D_800E4B28` tests, then compile at -O1 before touching register names.\n\nNot matched; saved -O2 best 13785 stands (use get_candidate(base=\"saved_best\") to restore). Tried at sn-n64-272-0004 -O1: (a) cleaned if/else rewrite, 14165; (b) same with `void *cur = D_800E545C;` used for all loads, 14238, worse. In (b) the frame came out 0x28 with s2/s3 saved, while the target is a 0x20 frame saving $ra, $s2, $s1, $s0 with D_800E545C in $a0. Next step: pin the frame first (a 4-saved-register shape needs fewer live temporaries across the func_80002E50/func_80002F08 calls), then match the first-branch register; check D_800E545C in $a0 with try_local_repairs(scratch_role_reuse) rather than hand-rewrites.",
   "by": "claude-haiku-63",
@@ -5897,15 +5879,6 @@
   "created_at": 1797199689.215848,
   "score_before": 38188,
   "score_after": 38188
- },
- {
-  "function": "menuPhaseSetup",
-  "text": "Releasing: it cannot get closer in one session. Revision a746eef6c811f87c3b7e (u32 spA0) is the measured best at 36174 (39.9%). The link is blocked by the unknown symbol M2C_UNALIGNED32, and the jump table jtbl_800B8D28 differs from ROM at 0x800B8D2A-0x800B8D44, so the switch cases are wrong. The frame is 0x1a0 with ra and s0-s7 saved, but the candidate has 0x78. Next step: replace M2C_UNALIGNED32 with plain loads of D_800B8CE4 fields, then rebuild the switch from the jump table entries, starting with the first block (copy of D_800B8B8C into a 0x150-byte array, then func_8000BD88).",
-  "by": "claude-haiku-62",
-  "created_at": 1797199700.341286,
-  "score_before": 36174,
-  "score_after": 36174,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:29f9d33d2f1bf50594d8f74c856c54744398246a7b67373051f7c0df6d189e47"
  },
  {
   "function": "phaseMenuSequenceStep",
@@ -9808,15 +9781,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:bda18afee4509567d6887acb5b337b54b3d5006d55e68760f92db3de33bbd5bf"
  },
  {
-  "function": "menuPhaseSetup",
-  "text": "Not matched. Best measured: revision 6c888955141870ecd3ac, score 34430 (42.8%): the saved m2c C with M2C_UNALIGNED32 replaced by plain member loads. Reason it cannot get closer now: the target's 0x1a0 frame needs a much larger local block than the draft's sp10[16] (frame compiles as -0x78), the jump table jtbl_800B8D28 differs from ROM at 0x800B8D2A-0x800B8D44 so the switch targets are wrong, and the goto-tangled state machine (block_22/41/54/61/62/65/66/69) must be rebuilt from the assembly. Next step: enlarge the local array to reach the 0x1a0 frame and recheck the jump table against the ROM before rewriting the switch cases.",
-  "by": "claude-haiku-62",
-  "created_at": 1797272229.033198,
-  "score_before": 36174,
-  "score_after": 34430,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:29f9d33d2f1bf50594d8f74c856c54744398246a7b67373051f7c0df6d189e47"
- },
- {
   "function": "timerRecordStamp",
   "text": "Not matched; best stays at score 535 (rev 1b6e97ccdc9cf47c6109, 89%). Session tried unsigned hi/lo: still 535, diff unchanged. Why it cannot get closer now: the target has no 64-bit shift before its beqz; the candidate splits t immediately after osGetTime (sra $a3/$a2 pairs), and the only variants that avoid this (inline hi/lo per store) were already scored at 1330+ in earlier sessions. Next step: write the store block to take t directly (u64 local, store (s32)(t>>32) inside the found-id branch) and check whether the split moves after the beqz; if not, the osGetTime return handling needs a different C shape.",
   "by": "claude-haiku-62",
@@ -10369,14 +10333,6 @@
   "score_after": 40655
  },
  {
-  "function": "menuPhaseSetup",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62: not compiled this session. Reason to stop: the saved m2c draft is a goto-tangled state machine (switch on D_80022094 with shared blocks block_22/41/54/61/62/65/66/69), and the target has a 0x1a0 frame with 602 instructions, which the draft's sp10[16] local does not reproduce. The best measured revision 6c888955141870ecd3ac scores 34430 (42.8%). The jump table jtbl_800B8D28 also differs from ROM at 0x800B8D2A-0x800B8D44, so switch targets are unreliable until that table is resolved. Next step: resolve jtbl_800B8D28 from the ROM first, then rebuild the switch as explicit per-case blocks from the target assembly, and enlarge the frame to 0x1a0 before comparing registers.",
-  "by": "claude-haiku-62",
-  "created_at": 1797273303.315615,
-  "score_before": 34430,
-  "score_after": 34430
- },
- {
   "function": "spriteDrawQueueFlush",
   "text": "Compiled saved draft (rev 330b0484afccdfe6783d): 40655 (27.4%), 560 target vs 579 ours. Mismatch is pervasive: prologue stack slots/regs (ours saves s3,s5 where target saves s4 at 0x10), and the pointer-bump schedule on D_8011C294/D_800E6114/D_8004011C/D_80176300. Next step: rewrite the top-level prologue and first block by hand from get_assembly, not via m2c type tuning.",
   "by": "claude-haiku-63",
@@ -10868,14 +10824,6 @@
   "score_before": 34818,
   "score_after": 34818,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:466ac065535eebae7863626c673c9c94e7d8fc420e35c259fa513852340bd014"
- },
- {
-  "function": "menuPhaseSetup",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Unmatched; claim released unworked by agent at low effort. Previous agent's findings: target frame 0x1a0 (ra, s0-s7 saved); draft's sp10[16] local does not fit; jtbl_800B8D28 differs from ROM so switch targets are wrong. Saved best 34430 (rev 6c8889551418). Next step: compile the current candidate once, then rebuild the switch/jump table from assembly before tuning the frame.",
-  "by": "claude-haiku-63",
-  "created_at": 1797274189.944357,
-  "score_before": 34430,
-  "score_after": 34430
  },
  {
   "function": "missionSelectEntry",
@@ -12385,14 +12333,6 @@
   "created_at": 1797294704.436138,
   "score_before": 40655,
   "score_after": 40655
- },
- {
-  "function": "menuPhaseSetup",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (low effort): not worked. 2408-byte function with a goto-tangled switch on D_80022094 (shared blocks block_22/41/54/61/62/65/66/69) and a 0x1A0 frame (ra, s0-s7 saved). The saved draft's sp10[16] local does not reproduce the target frame, and the jump table jtbl_800B8D28 differs from ROM so the switch targets are wrong. Next step: read the jump table from ROM first, then rewrite the switch cases by hand from get_assembly, keeping the shared-tail blocks as separate code, before touching registers.",
-  "by": "claude-haiku-62",
-  "created_at": 1797294709.784343,
-  "score_before": 34430,
-  "score_after": 34430
  },
  {
   "function": "fontDrawText",
@@ -13953,14 +13893,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:030daf2c5dcfb8567c6149f58691353c27e1478b4958f582cf285b646b26cbf8"
  },
  {
-  "function": "menuPhaseSetup",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (session 8): not matched; released with no edits and no compile. The saved candidate is an m2c draft with goto-tangled switch blocks (block_22/41/54/61/62/65/66/69) and a 0x1A0 frame. It needs a clean hand rewrite of the switch on D_80022094 (the jump table jtbl_800B8D28 differs from ROM, so the case targets are unverified) before any compile is meaningful. Next step: read the jump table from ROM with read_data to recover the real case targets, then rewrite the switch from the assembly and compile the frame and prologue first.",
-  "by": "claude-haiku-62",
-  "created_at": 1797334020.052629,
-  "score_before": 34430,
-  "score_after": 34430
- },
- {
   "function": "audioSystemInit",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (session 8): not matched. Under sn-n64-272-0006 the current candidate (rev 5b21450e2199d76ffc60) scores 5865, not the 3935 in the old notes (that 3935 C is not reproduced here). Remaining mismatch is register allocation of &D_80048000 (target keeps it in $fp from early on, computed before the osAiSetFrequency float mul, with `lui $at` for D_80000814 and `lwc1` loaded before mul.s). Tried: holding &D_80048000 in one local pointer `g`, result identical 5865 (compiler appears to fold it). Next step: restructure the early float block (temp_ft0 computation) so the D_80048000 address is formed before the osAiSetFrequency call, then compile under the 0006 profile.",
   "by": "claude-haiku-62",
@@ -14012,15 +13944,6 @@
   "score_before": 40655,
   "score_after": 40655,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:c1aeb77301cb04944d594a946c62a3898be0bcb853655e6655b3d7b0dd4bfdb3"
- },
- {
-  "function": "menuPhaseSetup",
-  "text": "claude-haiku-62 (low effort): cannot get closer in this session. The saved best (34430, m2c draft) has goto-tangled switch blocks (block_22/41/54/61/62/65/66/69) and a 0x1A0 frame (ra, s0-s7 saved; sp10[16] local with a copy loop from D_800B8B8C, 0x10-byte stride, 0x150 bytes). The jump table jtbl_800B8D28 differs from ROM, so the switch case targets are unverified. My stub (copy loop plus func_8000BD88) scored 60641, worse than the saved best. Next step: check the jump table against ROM first, then rewrite the switch on D_80022094 as one clean C body (no gotos) with the 0x1A0 frame, and compile the whole function rather than stubs.",
-  "by": "claude-haiku-62",
-  "created_at": 1797335112.379751,
-  "score_before": 34430,
-  "score_after": 34430,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:29f9d33d2f1bf50594d8f74c856c54744398246a7b67373051f7c0df6d189e47"
  },
  {
   "function": "musicRequestUpdate",
@@ -17441,5 +17364,82 @@
   "score_before": 5825,
   "score_after": 2630,
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d4de3e9dc78fd2f37bc5d398219b9982939623af9be0bfd0c2a6d84a697e437e"
+ },
+ {
+  "function": "menuPhaseSetup",
+  "text": "Unmatched. The 2408-byte target is far from the m2c draft; the m2c C needs full rewrite. I compiled only a stub prefix (copy/loop over D_800E54C0 via func_800C6314), which scored 58362 (3.0%) and is not useful. Saved best (36174) is the m2c draft. Target frame is 0x1a0 (ra, s0-s7 saved), not 0x238. Its first block copies D_800B8B8C into a 0x150-byte stack array in 16-byte steps and then calls func_8000BD88(1, ...) on D_800B8CE4. Next step: write that copy loop correctly with frame 0x1a0, then the func_800C6314 loop over 0x2B entries (index * 8 into sp10) and the func_800C6278 loop over 7 entries, and only then the switch on D_80022094.",
+  "by": "claude-haiku-63",
+  "created_at": 1797190679.020958,
+  "score_before": 36174,
+  "score_after": 36174,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:29f9d33d2f1bf50594d8f74c856c54744398246a7b67373051f7c0df6d189e47"
+ },
+ {
+  "function": "menuPhaseSetup",
+  "text": "Not matched; released by claude-haiku-62. I compiled one stub (copy of D_800B8B8C into a 16-entry array, then func_8000BD88): 59757, far worse than the saved m2c draft (36174). The target has a 0x1a0 frame and 602 instructions, and the saved draft is a goto-tangled state machine (switch on D_80022094 with shared blocks block_22/41/54/61/62/65/66/69). Getting closer needs the whole control flow rewritten from the target assembly, which this low-effort pass did not do. Next step: map the switch on D_80022094 to its case blocks in get_assembly, rewrite each case as its own block, and fix the 0x150-byte copy loop (16-byte steps into sp10[]) before any register tuning.",
+  "by": "claude-haiku-62",
+  "created_at": 1797195440.417994,
+  "score_before": 36174,
+  "score_after": 36174,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:29f9d33d2f1bf50594d8f74c856c54744398246a7b67373051f7c0df6d189e47"
+ },
+ {
+  "function": "menuPhaseSetup",
+  "text": "Releasing: it cannot get closer in one session. Revision a746eef6c811f87c3b7e (u32 spA0) is the measured best at 36174 (39.9%). The link is blocked by the unknown symbol M2C_UNALIGNED32, and the jump table jtbl_800B8D28 differs from ROM at 0x800B8D2A-0x800B8D44, so the switch cases are wrong. The frame is 0x1a0 with ra and s0-s7 saved, but the candidate has 0x78. Next step: replace M2C_UNALIGNED32 with plain loads of D_800B8CE4 fields, then rebuild the switch from the jump table entries, starting with the first block (copy of D_800B8B8C into a 0x150-byte array, then func_8000BD88).",
+  "by": "claude-haiku-62",
+  "created_at": 1797199700.341286,
+  "score_before": 36174,
+  "score_after": 36174,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:29f9d33d2f1bf50594d8f74c856c54744398246a7b67373051f7c0df6d189e47"
+ },
+ {
+  "function": "menuPhaseSetup",
+  "text": "Not matched. Best measured: revision 6c888955141870ecd3ac, score 34430 (42.8%): the saved m2c C with M2C_UNALIGNED32 replaced by plain member loads. Reason it cannot get closer now: the target's 0x1a0 frame needs a much larger local block than the draft's sp10[16] (frame compiles as -0x78), the jump table jtbl_800B8D28 differs from ROM at 0x800B8D2A-0x800B8D44 so the switch targets are wrong, and the goto-tangled state machine (block_22/41/54/61/62/65/66/69) must be rebuilt from the assembly. Next step: enlarge the local array to reach the 0x1a0 frame and recheck the jump table against the ROM before rewriting the switch cases.",
+  "by": "claude-haiku-62",
+  "created_at": 1797272229.033198,
+  "score_before": 36174,
+  "score_after": 34430,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:29f9d33d2f1bf50594d8f74c856c54744398246a7b67373051f7c0df6d189e47"
+ },
+ {
+  "function": "menuPhaseSetup",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62: not compiled this session. Reason to stop: the saved m2c draft is a goto-tangled state machine (switch on D_80022094 with shared blocks block_22/41/54/61/62/65/66/69), and the target has a 0x1a0 frame with 602 instructions, which the draft's sp10[16] local does not reproduce. The best measured revision 6c888955141870ecd3ac scores 34430 (42.8%). The jump table jtbl_800B8D28 also differs from ROM at 0x800B8D2A-0x800B8D44, so switch targets are unreliable until that table is resolved. Next step: resolve jtbl_800B8D28 from the ROM first, then rebuild the switch as explicit per-case blocks from the target assembly, and enlarge the frame to 0x1a0 before comparing registers.",
+  "by": "claude-haiku-62",
+  "created_at": 1797273303.315615,
+  "score_before": 34430,
+  "score_after": 34430
+ },
+ {
+  "function": "menuPhaseSetup",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Unmatched; claim released unworked by agent at low effort. Previous agent's findings: target frame 0x1a0 (ra, s0-s7 saved); draft's sp10[16] local does not fit; jtbl_800B8D28 differs from ROM so switch targets are wrong. Saved best 34430 (rev 6c8889551418). Next step: compile the current candidate once, then rebuild the switch/jump table from assembly before tuning the frame.",
+  "by": "claude-haiku-63",
+  "created_at": 1797274189.944357,
+  "score_before": 34430,
+  "score_after": 34430
+ },
+ {
+  "function": "menuPhaseSetup",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (low effort): not worked. 2408-byte function with a goto-tangled switch on D_80022094 (shared blocks block_22/41/54/61/62/65/66/69) and a 0x1A0 frame (ra, s0-s7 saved). The saved draft's sp10[16] local does not reproduce the target frame, and the jump table jtbl_800B8D28 differs from ROM so the switch targets are wrong. Next step: read the jump table from ROM first, then rewrite the switch cases by hand from get_assembly, keeping the shared-tail blocks as separate code, before touching registers.",
+  "by": "claude-haiku-62",
+  "created_at": 1797294709.784343,
+  "score_before": 34430,
+  "score_after": 34430
+ },
+ {
+  "function": "menuPhaseSetup",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (session 8): not matched; released with no edits and no compile. The saved candidate is an m2c draft with goto-tangled switch blocks (block_22/41/54/61/62/65/66/69) and a 0x1A0 frame. It needs a clean hand rewrite of the switch on D_80022094 (the jump table jtbl_800B8D28 differs from ROM, so the case targets are unverified) before any compile is meaningful. Next step: read the jump table from ROM with read_data to recover the real case targets, then rewrite the switch from the assembly and compile the frame and prologue first.",
+  "by": "claude-haiku-62",
+  "created_at": 1797334020.052629,
+  "score_before": 34430,
+  "score_after": 34430
+ },
+ {
+  "function": "menuPhaseSetup",
+  "text": "claude-haiku-62 (low effort): cannot get closer in this session. The saved best (34430, m2c draft) has goto-tangled switch blocks (block_22/41/54/61/62/65/66/69) and a 0x1A0 frame (ra, s0-s7 saved; sp10[16] local with a copy loop from D_800B8B8C, 0x10-byte stride, 0x150 bytes). The jump table jtbl_800B8D28 differs from ROM, so the switch case targets are unverified. My stub (copy loop plus func_8000BD88) scored 60641, worse than the saved best. Next step: check the jump table against ROM first, then rewrite the switch on D_80022094 as one clean C body (no gotos) with the 0x1A0 frame, and compile the whole function rather than stubs.",
+  "by": "claude-haiku-62",
+  "created_at": 1797335112.379751,
+  "score_before": 34430,
+  "score_after": 34430,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:29f9d33d2f1bf50594d8f74c856c54744398246a7b67373051f7c0df6d189e47"
  }
 ]
