@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1797952980.484593,
- "revision": 3153,
+ "saved_at": 1797953549.237165,
+ "revision": 3157,
  "title": "Forsaken",
  "platform": "n64",
  "game": {
@@ -2597,7 +2597,7 @@
   },
   "8440424:2148289816": {
    "vram": 2148289816,
-   "function": "func_800C4D18",
+   "function": "memBlockDefrag",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -2950,7 +2950,7 @@
   },
   "8482080:2148331472": {
    "vram": 2148331472,
-   "function": "func_800CEFD0",
+   "function": "cspDrawInfoLines",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -4171,7 +4171,7 @@
   },
   "8483236:2148332628": {
    "vram": 2148332628,
-   "function": "func_800CF454",
+   "function": "missionSelectEntry",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -7611,20 +7611,17 @@
   "func_800C4B30": {
    "vram": 2148289328,
    "matched_by": "manual-c695c541f3344892",
-   "readable": false,
-   "build": "src/program_800B82B0/func_800C4B30.c"
+   "readable": false
   },
   "func_800C4C78": {
    "vram": 2148289656,
    "matched_by": "manual-9f42a1cdad714ddc",
-   "readable": false,
-   "build": "src/program_800B82B0/func_800C4C78.c"
+   "readable": false
   },
-  "func_800C4D18": {
+  "memBlockDefrag": {
    "vram": 2148289816,
    "matched_by": "manual-5e1bc359fcde460b",
-   "readable": false,
-   "build": "src/program_800B82B0/func_800C4D18.c"
+   "readable": true
   },
   "memBlockAlloc": {
    "vram": 2148290240,
@@ -8294,16 +8291,15 @@
    "readable": true,
    "build": "src/program_800B82B0_80CEE0/optionsRefreshLabels.c"
   },
-  "func_800CEFD0": {
+  "cspDrawInfoLines": {
    "vram": 2148331472,
    "matched_by": "manual-cff9d3f29ca6411c",
-   "readable": false
+   "readable": true
   },
   "func_800CF16C": {
    "vram": 2148331884,
    "matched_by": "manual-e2f3374959744b28",
-   "readable": false,
-   "build": "src/program_800B82B0_80CEE0/func_800CF16C.c"
+   "readable": false
   },
   "sceneCheckSlotEventBlend": {
    "vram": 2148332272,
@@ -8327,7 +8323,7 @@
    "readable": true,
    "build": "src/program_800B82B0_80CEE0/menuApplyPhaseFlagEnables.c"
   },
-  "func_800CF454": {
+  "missionSelectEntry": {
    "vram": 2148332628,
    "matched_by": "manual-0279aa3c8db84f08",
    "readable": false
@@ -8610,7 +8606,7 @@
   "func_800C4780": "local_source_382252089782",
   "memBlockPoolInit": "local_source_382252089783",
   "func_800C49E8": "local_source_382252089784",
-  "func_800C4D18": "local_source_382252089787",
+  "memBlockDefrag": "local_source_382252089787",
   "func_800C4FC0": "local_source_382252089791",
   "func_800C5070": "local_source_382252089961",
   "advanceSlotMark": "local_source_382252089801",
@@ -8681,11 +8677,11 @@
   "func_800CEC64": "local_source_382252089908",
   "optionsUpdateVolumeRows": "local_source_382252089909",
   "optionsRefreshLabels": "local_source_382252089910",
-  "func_800CEFD0": "local_source_382252089911",
+  "cspDrawInfoLines": "local_source_382252089911",
   "sceneCheckSlotEventBlend": "local_source_382252089913",
   "phaseStateReset": "local_source_382252089915",
   "menuApplyPhaseFlagEnables": "local_source_382252089916",
-  "func_800CF454": "local_source_382252089917",
+  "missionSelectEntry": "local_source_382252089917",
   "sceneSlotUnlockSfx2": "local_source_382252089918",
   "sceneActivateCurrentDataSet": "local_source_382252089920",
   "sceneSelectFloatData": "local_source_382252089921",
@@ -11373,7 +11369,7 @@
    "status": "open"
   },
   {
-   "name": "func_800C4D18",
+   "name": "memBlockDefrag",
    "vram": 2148289816,
    "size": 424,
    "status": "open"
@@ -12123,7 +12119,7 @@
    "status": "open"
   },
   {
-   "name": "func_800CEFD0",
+   "name": "cspDrawInfoLines",
    "vram": 2148331472,
    "size": 412,
    "status": "open"
@@ -12159,7 +12155,7 @@
    "status": "open"
   },
   {
-   "name": "func_800CF454",
+   "name": "missionSelectEntry",
    "vram": 2148332628,
    "size": 396,
    "status": "open"
@@ -15479,6 +15475,12 @@
    "kind": "data"
   },
   {
+   "name": "gMissionTimeLimit",
+   "address": 2147623072,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "gPlayerFrags",
    "address": 2147623076,
    "size": 0,
@@ -16721,6 +16723,12 @@
    "kind": "func"
   },
   {
+   "name": "memBlockDefrag",
+   "address": 2148289816,
+   "size": 424,
+   "kind": "func"
+  },
+  {
    "name": "memBlockAlloc",
    "address": 2148290240,
    "size": 116,
@@ -17363,6 +17371,12 @@
    "kind": "func"
   },
   {
+   "name": "cspDrawInfoLines",
+   "address": 2148331472,
+   "size": 412,
+   "kind": "func"
+  },
+  {
    "name": "sceneCheckSlotEventBlend",
    "address": 2148332272,
    "size": 100,
@@ -17384,6 +17398,12 @@
    "name": "menuApplyPhaseFlagEnables",
    "address": 2148332456,
    "size": 172,
+   "kind": "func"
+  },
+  {
+   "name": "missionSelectEntry",
+   "address": 2148332628,
+   "size": 396,
    "kind": "func"
   },
   {
@@ -17942,6 +17962,30 @@
    "name": "gLivesLabelByLanguage",
    "address": 2148411908,
    "size": 20,
+   "kind": "data"
+  },
+  {
+   "name": "gCspTextStrings",
+   "address": 2148411928,
+   "size": 280,
+   "kind": "data"
+  },
+  {
+   "name": "gCspTitleStrings",
+   "address": 2148412208,
+   "size": 360,
+   "kind": "data"
+  },
+  {
+   "name": "gCspInfoPages",
+   "address": 2148412920,
+   "size": 16,
+   "kind": "data"
+  },
+  {
+   "name": "gCspInfoPageLineCounts",
+   "address": 2148412936,
+   "size": 16,
    "kind": "data"
   },
   {
@@ -20206,7 +20250,7 @@
   },
   {
    "address": 2148386736,
-   "type": "u8 *[]",
+   "type": "Blob",
    "source": "match"
   },
   {

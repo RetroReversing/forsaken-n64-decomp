@@ -5,7 +5,7 @@ extern s16 gPhase;
 extern s16 gMenuSlotIndex;
 extern s16 D_8002209A;
 extern s32 gPhaseFlags;
-extern f32 D_800220A0;
+extern f32 gMissionTimeLimit;
 extern s32 gLanguageIndex;
 extern char *gMissionNameTable[][5];
 extern char *D_800DD4D0[][5];
@@ -36,7 +36,7 @@ extern char *D_800DD804[][5];
     }
     optValue = D_800DD65C[3].setting->value;
     sprintf(D_800DD65C[3].text[gLanguageIndex], "%s%s", D_800DD7F0[gLanguageIndex], D_800DD55C[optValue][gLanguageIndex]);
-    D_800220A0 = optValue * 20.0f;
+    gMissionTimeLimit = optValue * 20.0f;
     optValue = D_800DD65C[4].setting->value;
     sprintf(D_800DD65C[4].text[gLanguageIndex], "%s%d", D_800DD4D0[gPhase][gLanguageIndex], optValue);
     D_8002209A = optValue;

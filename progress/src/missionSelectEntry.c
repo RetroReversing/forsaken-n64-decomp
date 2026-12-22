@@ -5,7 +5,7 @@ s32 sprintf();
 s32 recordStoreSlotWords();
 extern s16 gMenuSlotIndex;
 extern s32 gPhaseFlags;
-extern f32 D_800220A0;
+extern f32 gMissionTimeLimit;
 extern s32 gLanguageIndex;
 extern s16 D_8004010E;
 extern MissionEntry gMissionEntryTable[][5];
@@ -15,7 +15,7 @@ extern char *gMissionNameTable[][5];
 extern s32 D_80176320;
 extern SceneSteps gSceneStepTable;
 
-void func_800CF454(void) {
+void missionSelectEntry(void) {
     s32 i;
     s32 n;
 
@@ -25,7 +25,7 @@ void func_800CF454(void) {
             sprintf(D_800E3B44.lines[gLanguageIndex], "%s%s", D_800E3D04[gLanguageIndex], gMissionNameTable[gMenuSlotIndex][gLanguageIndex]);
             recordStoreSlotWords(gMissionEntryTable[i][gLanguageIndex].values, D_800E3B44.slots, gMissionEntryTable[i][gLanguageIndex].count);
             gPhaseFlags |= 0x800;
-            D_800220A0 = gMissionEntryTable[i][gLanguageIndex].time;
+            gMissionTimeLimit = gMissionEntryTable[i][gLanguageIndex].time;
             gMenuSlotIndex = gMissionEntryTable[i][gLanguageIndex].phase;
             n = D_8004010E * i;
             gSceneStepTable.a = n & 0xF;
