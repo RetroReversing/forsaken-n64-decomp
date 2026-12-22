@@ -59,7 +59,7 @@ typedef struct BootHeader {
 extern Q gSpTaskQueue;
 extern char *pfsErrorMsg;
 extern char gOnlyGfxAudioTasksErrorText[];
-extern u8 D_80022090[4];
+extern u8 gOptionsRowSavedValues[4];
 extern f32 D_800220BC;
 extern f32 D_800220C0;
 extern BootHeader *D_800220C4;
@@ -117,10 +117,10 @@ void gfxTaskThreadLoop(void *arg) {
             D_800233B2 = 0x1E;
             mode = osViGetCurrentMode();
             sndSetRequestParam(0x492);
-            D_800220C4->b[0] = D_80022090[0];
-            D_800220C4->b[1] = D_80022090[1];
-            D_800220C4->b[2] = D_80022090[2];
-            D_800220C4->b[3] = D_80022090[3];
+            D_800220C4->b[0] = gOptionsRowSavedValues[0];
+            D_800220C4->b[1] = gOptionsRowSavedValues[1];
+            D_800220C4->b[2] = gOptionsRowSavedValues[2];
+            D_800220C4->b[3] = gOptionsRowSavedValues[3];
             D_800220C4->f4 = D_800220BC;
             D_800220C4->f8 = D_800220C0;
             D_800220C4->fC = gSfxVolumeLevel;

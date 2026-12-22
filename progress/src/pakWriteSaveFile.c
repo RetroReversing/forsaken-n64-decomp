@@ -6,7 +6,7 @@ extern char gSaveFileTagStr[];
 extern char gPakRequestBuf[];
 extern u8 gSceneStepTable[];
 extern u8 gMenuSlotIndex[];
-extern u8 D_80022090[];
+extern u8 gOptionsRowSavedValues[];
 extern char gMenuSlotStates[];
 extern char D_8004013C[];
 extern f32 D_800220BC;
@@ -82,7 +82,7 @@ void pakWriteSaveFile(void) {
         saveRec.slots[i] = gMenuSlotStates[i];
     }
     for (i = 0; i < 4; i++) {
-        saveRec.tag[i] = D_80022090[i];
+        saveRec.tag[i] = gOptionsRowSavedValues[i];
     }
     saveRec.b0 = gSceneStepTable[1];
     saveRec.b1 = gMenuSlotIndex[1];

@@ -1,4 +1,4 @@
-extern s8 D_80022090;
+extern s8 gOptionsRowSavedValues;
 extern s32 gPhaseFlags;
 extern f32 D_800B8D78;
 extern f32 D_800B8D7C;
@@ -26,7 +26,7 @@ void drawFadedTextureStrip(f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32
     if (voiceSlotMap.mF == 0x12) {
         voiceSlotMap.mE = 0x12;
         voiceSlotMap.m5 = 0x12;
-        D_80022090 = 1;
+        gOptionsRowSavedValues = 1;
         gPhaseFlags |= 0x1C000;
     }
     if (voiceSlotMap.mE == 0x12) {

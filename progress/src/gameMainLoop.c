@@ -8,7 +8,7 @@ void loadUpkEntryAndFlush(s32);
 void createSystemThreads(void);
 void sndPostRequest(s32, s16);
 void pfsPostRequest(s32);
-void func_800C4780(void);
+void phaseAdvanceOrMenu(void);
 void func_800C6CE0(void);
 extern s32 gZBufferBoundaryErrorText;
 extern s16 gPhase;
@@ -19,7 +19,7 @@ extern s32 D_800220B8;
 extern u32 *pfsErrorMsg;
 extern f32 gSortKeys[];
 extern u8 gMenuSlotStates[];
-extern s16 D_8004010E;
+extern s16 gSceneStepStride;
 extern u8 D_8004013C[];
 extern s16 D_8004013E;
 extern s32 D_80040148;
@@ -52,16 +52,16 @@ void gameMainLoop(void) {
     createSystemThreads();
     D_8004013E = 3;
     loadUpkEntryAndFlush(1);
-    func_800C4780();
+    phaseAdvanceOrMenu();
     gPhase = 2;
     D_80040178 = -1;
-    D_8004010E = 0;
+    gSceneStepStride = 0;
     gMenuSlotIndex = 0x16;
     loadUpkEntryAndFlush(0);
     func_800C6CE0();
     gPhase = 2;
     D_80040178 = -1;
-    D_8004010E = 3;
+    gSceneStepStride = 3;
     gMenuSlotIndex = 0x14;
     loadUpkEntryAndFlush(0);
     func_800C6CE0();
@@ -72,7 +72,7 @@ void gameMainLoop(void) {
         } else {
             sndPostRequest(3, 0x100);
             loadUpkEntryAndFlush(1);
-            func_800C4780();
+            phaseAdvanceOrMenu();
         }
         D_800220B8 = 0;
         if (phaseState != 0) {
@@ -81,7 +81,7 @@ void gameMainLoop(void) {
                 D_80040160[j] = gSortKeys[j];
             }
             D_8004014C = D_80040178;
-            D_8004017A = D_8004010E;
+            D_8004017A = gSceneStepStride;
         }
         D_80040148 = 0;
         copyFourShorts();
@@ -110,7 +110,7 @@ void gameMainLoop(void) {
                 gSortKeys[k] = D_80040160[k];
             }
             D_80040178 = D_8004014C;
-            D_8004010E = D_8004017A;
+            gSceneStepStride = D_8004017A;
         }
         if (phaseState != 0) {
             sndSilenceAndRestoreLevel();

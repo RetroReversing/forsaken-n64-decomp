@@ -22,7 +22,7 @@ void osStartThread(void *); /* matched callee */
 M2C_UNK osCreateThread(M2C_UNK *, M2C_UNK, M2C_UNK *, M2C_UNK, s32 *, s32); /* extern */
 M2C_UNK osInitialize();                             /* extern */
 extern s32 osResetType;
-extern M2C_UNK D_80022090;
+extern M2C_UNK gOptionsRowSavedValues;
 extern f32 D_800220BC;
 extern f32 D_800220C0;
 extern void *D_800220C4;
@@ -40,10 +40,10 @@ extern M2C_UNK systemInitThread;
     D_800B4780 = (s32) &D_8008EE7F & ~0xFF;
     initVoiceTables();
     if ((osResetType == 1) && (M2C_FIELD(D_800220C4, s32 *, 0x14) == 0x0C0DFACE)) {
-        M2C_FIELD(&D_80022090, u8 *, 0) = (u8) M2C_FIELD(D_800220C4, u8 *, 0);
-        M2C_FIELD(&D_80022090, u8 *, 1) = (u8) M2C_FIELD(D_800220C4, u8 *, 1);
-        M2C_FIELD(&D_80022090, u8 *, 2) = (u8) M2C_FIELD(D_800220C4, u8 *, 2);
-        M2C_FIELD(&D_80022090, u8 *, 3) = (u8) M2C_FIELD(D_800220C4, u8 *, 3);
+        M2C_FIELD(&gOptionsRowSavedValues, u8 *, 0) = (u8) M2C_FIELD(D_800220C4, u8 *, 0);
+        M2C_FIELD(&gOptionsRowSavedValues, u8 *, 1) = (u8) M2C_FIELD(D_800220C4, u8 *, 1);
+        M2C_FIELD(&gOptionsRowSavedValues, u8 *, 2) = (u8) M2C_FIELD(D_800220C4, u8 *, 2);
+        M2C_FIELD(&gOptionsRowSavedValues, u8 *, 3) = (u8) M2C_FIELD(D_800220C4, u8 *, 3);
         D_800220BC = M2C_FIELD(D_800220C4, f32 *, 4);
         D_800220C0 = M2C_FIELD(D_800220C4, f32 *, 8);
         gSfxVolumeLevel = M2C_FIELD(D_800220C4, f32 *, 0xC);

@@ -6,7 +6,7 @@ void sortIndicesByKey(u8 *order);
 extern s16 gPhase;
 extern s8 gPlayerFrags[];
 extern f32 gSortKeys[];
-extern s16 D_8004010E;
+extern s16 gSceneStepStride;
 extern s16 D_80040178;
 extern Row gMatchResultRows[];
 extern Menu gMatchResultsMenuRecord;
@@ -34,7 +34,7 @@ void formatMatchResultRows(void) {
     if (gPhase == 4) {
         i = 0;
         sortIndicesByKey(order.b);
-        for (; i <= D_8004010E + D_80040178; i++) {
+        for (; i <= gSceneStepStride + D_80040178; i++) {
             sprintf(gMatchResultRows[i + 1].text[0], s_PLAYER_d_GOT_d_frags_800B9E0C, order.b[i] + 1, gPlayerFrags[order.b[i]]);
             sprintf(gMatchResultRows[i + 1].text[1], s_JOUEUR_d_d_TUES_800B9E24, order.b[i] + 1, gPlayerFrags[order.b[i]]);
             sprintf(gMatchResultRows[i + 1].text[2], D_800B9E38, order.b[i] + 1, gPlayerFrags[order.b[i]]);
@@ -44,7 +44,7 @@ void formatMatchResultRows(void) {
     } else {
         i = 0;
         sortIndexByKeyDesc(order.b);
-        for (; i <= D_8004010E + D_80040178; i++) {
+        for (; i <= gSceneStepStride + D_80040178; i++) {
             sec = gSortKeys[order.b[i]] * 0.016666668f;
             sec %= 60;
             min = gSortKeys[order.b[i]] * 0.00027777778f;
@@ -57,5 +57,5 @@ void formatMatchResultRows(void) {
         }
     }
     n = gMatchResultsMenuRecord.count - 3;
-    gMatchResultsMenuRecord.count = n + (D_8004010E + D_80040178);
+    gMatchResultsMenuRecord.count = n + (gSceneStepStride + D_80040178);
 }

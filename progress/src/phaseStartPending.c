@@ -4,7 +4,7 @@ extern u16 gMenuSlotIndex;
 extern s32 gPhaseFlags;
 extern u8 gMenuSlotStates;
 extern u8 D_800400F1;
-extern s16 D_8004010E;
+extern s16 gSceneStepStride;
 extern u16 D_8004013A;
 extern s16 gSceneStepTable;
 extern s16 D_80040178;
@@ -22,7 +22,7 @@ extern s32 *gNextMenu;
     if (pendingState == 1) {
         gPhase = pendingState;
         D_80040178 = 0;
-        D_8004010E = 0;
+        gSceneStepStride = 0;
         gNextMenu = &D_800DDAC4;
         gSceneStepTable = D_8004017C;
         gMenuSlotIndex = D_8004013A;

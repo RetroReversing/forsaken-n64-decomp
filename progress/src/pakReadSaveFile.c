@@ -1,5 +1,5 @@
 extern s32 pfsRequest(s32, void *, u8, s32, s32, s32, u8 *, s32, s32);
-extern u8 D_80022090;
+extern u8 gOptionsRowSavedValues;
 extern s16 gPhase;
 extern s16 gMenuSlotIndex;
 extern s32 gPhaseFlags;
@@ -9,7 +9,7 @@ extern f32 D_800220C0;
 extern f32 gSfxVolumeLevel;
 extern f32 sndMasterLevel;
 extern u8 gMenuSlotStates;
-extern s16 D_8004010E;
+extern s16 gSceneStepStride;
 extern s32 D_8004013C;
 extern s16 gSceneStepTable;
 extern u16 gMenuCol;
@@ -52,12 +52,12 @@ void pakReadSaveFile(void) {
                     (&gMenuSlotStates)[i] = saveBuf[i];
                 }
                 for (i = 0; i < 4; i++) {
-                    (&D_80022090)[i] = saveBuf[0x1E + i];
+                    (&gOptionsRowSavedValues)[i] = saveBuf[0x1E + i];
                 }
                 *(Bytes4 *)&D_8004013C = *(Bytes4 *)(saveBuf + 0x24);
                 gPhase = 1;
                 D_80040178 = 0;
-                D_8004010E = 0;
+                gSceneStepStride = 0;
                 gSceneStepTable = saveBuf[0x22];
                 gMenuSlotIndex = saveBuf[0x23];
                 D_800220C0 = *(f32 *)(saveBuf + 0x28);

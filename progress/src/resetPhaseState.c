@@ -1,7 +1,7 @@
 extern s16 gPhase;
 extern s16 gMenuSlotIndex;
 extern s32 gPhaseFlags;
-extern s8 D_800220AB;
+extern s8 gPhaseSequenceIndex;
 extern s8 gMenuSlotStates;
 extern s8 D_800400F1;
 extern s8 D_8004013C[];
@@ -34,5 +34,5 @@ extern s16 gMenuRow;
     gMenuCol = 1;
     gMenuRow = 0;
     D_800400F1 = 2; } while (0);
-    D_800220AB = 0;
+    gPhaseSequenceIndex = 0;
 }

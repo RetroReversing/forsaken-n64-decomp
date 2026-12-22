@@ -1,5 +1,5 @@
 extern s8 gPlayerFrags[];
-extern s16 D_8004010E;
+extern s16 gSceneStepStride;
 extern s16 D_80040178;
 
 /* Exchange-sorts the index list in ascending order of the key values in gPlayerFrags. */ void sortIndicesByKey(u8 *indices) {
@@ -10,9 +10,9 @@ extern s16 D_80040178;
     u8 idxA;
     u8 idxB;
 
-    for (i = 0; i < D_8004010E + D_80040178; i++) {
+    for (i = 0; i < gSceneStepStride + D_80040178; i++) {
         p = indices + i;
-        for (j = i + 1; j <= D_8004010E + D_80040178; j++) {
+        for (j = i + 1; j <= gSceneStepStride + D_80040178; j++) {
             q = indices + j;
             idxA = *(indices + i);
             idxB = *q;

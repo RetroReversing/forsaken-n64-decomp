@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1797953811.803175,
- "revision": 3158,
+ "saved_at": 1797954400.081117,
+ "revision": 3162,
  "title": "Forsaken",
  "platform": "n64",
  "game": {
@@ -2604,8 +2604,7 @@
     "-mips3",
     "-O2",
     "-mgas"
-   ],
-   "timeout": 20
+   ]
   },
   "8484360:2148333752": {
    "vram": 2148333752,
@@ -2663,7 +2662,7 @@
   },
   "8438992:2148288384": {
    "vram": 2148288384,
-   "function": "func_800C4780",
+   "function": "phaseAdvanceOrMenu",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -3289,7 +3288,7 @@
   },
   "8482492:2148331884": {
    "vram": 2148331884,
-   "function": "func_800CF16C",
+   "function": "optionsUpdateSelectedRow",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -7592,10 +7591,10 @@
    "readable": true,
    "build": "src/code_80006250_text_22C40/unsignedMod64.c"
   },
-  "func_800C4780": {
+  "phaseAdvanceOrMenu": {
    "vram": 2148288384,
    "matched_by": "manual-86da8c1229554e56",
-   "readable": false
+   "readable": true
   },
   "memBlockPoolInit": {
    "vram": 2148288768,
@@ -8119,8 +8118,7 @@
   "playerSelectReset": {
    "vram": 2148316572,
    "matched_by": "claude-haiku-62",
-   "readable": true,
-   "build": "src/program_800B82B0_80CEE0/playerSelectReset.c"
+   "readable": true
   },
   "playerSelectSetDone": {
    "vram": 2148316924,
@@ -8136,8 +8134,7 @@
   "func_800CBD78": {
    "vram": 2148318584,
    "matched_by": "manual-f5d8fc9c44ad407a",
-   "readable": false,
-   "build": "src/program_800B82B0_80CEE0/func_800CBD78.c"
+   "readable": false
   },
   "playerSelectUpdateLabels": {
    "vram": 2148318656,
@@ -8214,8 +8211,7 @@
   "sortIndexByKeyDesc": {
    "vram": 2148325836,
    "matched_by": "autopilot",
-   "readable": true,
-   "build": "src/program_800B82B0_80CEE0/sortIndexByKeyDesc.c"
+   "readable": true
   },
   "sortIndicesByKey": {
    "vram": 2148326052,
@@ -8289,18 +8285,17 @@
   "optionsRefreshLabels": {
    "vram": 2148331228,
    "matched_by": "",
-   "readable": true,
-   "build": "src/program_800B82B0_80CEE0/optionsRefreshLabels.c"
+   "readable": true
   },
   "cspDrawInfoLines": {
    "vram": 2148331472,
    "matched_by": "manual-cff9d3f29ca6411c",
    "readable": true
   },
-  "func_800CF16C": {
+  "optionsUpdateSelectedRow": {
    "vram": 2148331884,
    "matched_by": "manual-e2f3374959744b28",
-   "readable": false
+   "readable": true
   },
   "sceneCheckSlotEventBlend": {
    "vram": 2148332272,
@@ -8327,7 +8322,7 @@
   "missionSelectEntry": {
    "vram": 2148332628,
    "matched_by": "manual-0279aa3c8db84f08",
-   "readable": false
+   "readable": true
   },
   "sceneSlotUnlockSfx2": {
    "vram": 2148333024,
@@ -8337,8 +8332,7 @@
   "func_800CF650": {
    "vram": 2148333136,
    "matched_by": "manual-df3ac0221fec48bc",
-   "readable": false,
-   "build": "src/program_800B82B0_80CEE0/func_800CF650.c"
+   "readable": false
   },
   "sceneActivateCurrentDataSet": {
    "vram": 2148333256,
@@ -8604,7 +8598,7 @@
   "compareS64": "local_source_382252089774",
   "f32ToU64": "local_source_382252089776",
   "func_80021920": "local_source_382252089778",
-  "func_800C4780": "local_source_382252089782",
+  "phaseAdvanceOrMenu": "local_source_382252089782",
   "memBlockPoolInit": "local_source_382252089783",
   "func_800C49E8": "local_source_382252089784",
   "memBlockDefrag": "local_source_382252089787",
@@ -11340,7 +11334,7 @@
    "status": "open"
   },
   {
-   "name": "func_800C4780",
+   "name": "phaseAdvanceOrMenu",
    "vram": 2148288384,
    "size": 376,
    "status": "open"
@@ -12126,7 +12120,7 @@
    "status": "open"
   },
   {
-   "name": "func_800CF16C",
+   "name": "optionsUpdateSelectedRow",
    "vram": 2148331884,
    "size": 388,
    "status": "open"
@@ -15452,6 +15446,12 @@
    "kind": "data"
   },
   {
+   "name": "gOptionsRowSavedValues",
+   "address": 2147623056,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "gPhase",
    "address": 2147623060,
    "size": 2,
@@ -15484,7 +15484,13 @@
   {
    "name": "gPlayerFrags",
    "address": 2147623076,
-   "size": 0,
+   "size": 1,
+   "kind": "data"
+  },
+  {
+   "name": "gPhaseSequenceIndex",
+   "address": 2147623083,
+   "size": 1,
    "kind": "data"
   },
   {
@@ -16724,6 +16730,12 @@
    "kind": "string"
   },
   {
+   "name": "phaseAdvanceOrMenu",
+   "address": 2148288384,
+   "size": 376,
+   "kind": "func"
+  },
+  {
    "name": "memBlockPoolInit",
    "address": 2148288768,
    "size": 232,
@@ -17384,6 +17396,12 @@
    "kind": "func"
   },
   {
+   "name": "optionsUpdateSelectedRow",
+   "address": 2148331884,
+   "size": 388,
+   "kind": "func"
+  },
+  {
    "name": "sceneCheckSlotEventBlend",
    "address": 2148332272,
    "size": 100,
@@ -17622,6 +17640,12 @@
    "address": 2148342100,
    "size": 16,
    "kind": "func"
+  },
+  {
+   "name": "gPhaseSequence",
+   "address": 2148383392,
+   "size": 16,
+   "kind": "data"
   },
   {
    "name": "gSpinModelDl",
@@ -19363,6 +19387,11 @@
    "source": "match"
   },
   {
+   "address": 2147623056,
+   "type": "s8[]",
+   "source": "match"
+  },
+  {
    "address": 2147623060,
    "type": "s16",
    "source": "match"
@@ -19374,7 +19403,7 @@
   },
   {
    "address": 2147623064,
-   "type": "s16",
+   "type": "u16",
    "source": "match"
   },
   {
@@ -19383,13 +19412,23 @@
    "source": "match"
   },
   {
+   "address": 2147623072,
+   "type": "f32",
+   "source": "match"
+  },
+  {
    "address": 2147623076,
-   "type": "u8[]",
+   "type": "s8",
+   "source": "match"
+  },
+  {
+   "address": 2147623083,
+   "type": "u8",
    "source": "match"
   },
   {
    "address": 2147623084,
-   "type": "u8",
+   "type": "s8",
    "source": "match"
   },
   {
@@ -19578,13 +19617,18 @@
    "source": "match"
   },
   {
+   "address": 2147746062,
+   "type": "s16",
+   "source": "match"
+  },
+  {
    "address": 2147746076,
    "type": "Gfx_ *",
    "source": "match"
   },
   {
    "address": 2147746128,
-   "type": "s16",
+   "type": "SceneSteps",
    "source": "match"
   },
   {
@@ -20874,7 +20918,7 @@
   },
   {
    "address": 2148415684,
-   "type": "MissionLang[][5]",
+   "type": "MissionEntry[][5]",
    "source": "match"
   },
   {
@@ -21144,7 +21188,7 @@
   },
   {
    "address": 2148422560,
-   "type": "PadStatus[]",
+   "type": "SlotTable",
    "source": "match"
   },
   {
@@ -21534,7 +21578,7 @@
   },
   {
    "address": 2151217152,
-   "type": "u8[][0x25800]",
+   "type": "char[]",
    "source": "match"
   }
  ],

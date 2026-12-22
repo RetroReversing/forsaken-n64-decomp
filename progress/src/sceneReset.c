@@ -22,7 +22,7 @@ M2C_UNK sceneBlendBegin(M2C_UNK *, M2C_UNK);   /* extern */
 M2C_UNK sceneSetPhaseIndex(s32);                         /* extern */
 extern s16 gPhase;
 extern s16 gMenuSlotIndex;
-extern s16 D_8004010E;
+extern s16 gSceneStepStride;
 extern s16 D_80040178;
 extern s32 D_80040190;
 extern M2C_UNK gSceneFloatBlock;
@@ -47,7 +47,7 @@ extern Rec_func_800CB118_D_8008ED40 gPakStatus;
     D_80040190 = 0;
     gPhase = 2;
     D_80040178 = -1;
-    D_8004010E = 4;
+    gSceneStepStride = 4;
     gSceneFlags |= 9;
     sceneBlendBegin(&gSceneFloatBlock, 0);
     gMenuSlotIndex = 0;
