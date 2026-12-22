@@ -17,7 +17,7 @@ typedef struct { char pad0[0x90]; u32 *m90[2]; } MtxBufs_;
 
 void frameDisplayListBegin(void);
 void gfxBeginFrame(void);
-void func_800C70E8();
+void sceneMenuHandleInput();
 void updateSceneFade(void);
 s32 sceneBlendUpdate(void);
 void objectSetupTransform(s32);
@@ -53,7 +53,7 @@ void sceneRunMenuFrames(void) {
     while (!(gSceneFlags & 7) || (gSceneFlags & 8) || ((gSceneFlags & 1) && gSceneBlendProgress < 0.99f)) {
         frameDisplayListBegin();
         gfxBeginFrame();
-        func_800C70E8(gCurrentMenu);
+        sceneMenuHandleInput(gCurrentMenu);
         gMatrixSlotIndex = 0;
         { Gfx_ *g = gDisplayListPtr++; g->w0 = 0xBC00000E; g->w1 = gPerspectiveMtx; }
         { Gfx_ *g = gDisplayListPtr++; g->w0 = 0x06000000; g->w1 = (u32)D_800DCBF8; }

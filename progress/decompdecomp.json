@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1797955927.251113,
- "revision": 3225,
+ "saved_at": 1797955982.924848,
+ "revision": 3229,
  "title": "Forsaken",
  "platform": "n64",
  "game": {
@@ -5017,7 +5017,7 @@
   },
   "8473612:2148323004": {
    "vram": 2148323004,
-   "function": "func_800CCEBC",
+   "function": "missionBriefingFrame",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -5030,7 +5030,7 @@
   },
   "8449592:2148298984": {
    "vram": 2148298984,
-   "function": "func_800C70E8",
+   "function": "sceneMenuHandleInput",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -7909,11 +7909,10 @@
    "matched_by": "manual-4c3ed2f3714d4db3",
    "readable": true
   },
-  "func_800C70E8": {
+  "sceneMenuHandleInput": {
    "vram": 2148298984,
    "matched_by": "manual-25c721d304864319",
-   "readable": false,
-   "build": "src/program_800B82B0_80CEE0/func_800C70E8.c"
+   "readable": true
   },
   "gfxBeginFrame": {
    "vram": 2148300688,
@@ -8218,11 +8217,10 @@
    "matched_by": "manual-6f8c45853d124a5f",
    "readable": true
   },
-  "func_800CCEBC": {
+  "missionBriefingFrame": {
    "vram": 2148323004,
    "matched_by": "manual-64de587775f14c0b",
-   "readable": false,
-   "build": "src/program_800B82B0_80CEE0/func_800CCEBC.c"
+   "readable": true
   },
   "menuSetPrevIndex": {
    "vram": 2148324760,
@@ -8682,7 +8680,7 @@
   "sceneBlendUpdate": "local_source_382252089832",
   "drawFadedTextureStrip": "local_source_382252089833",
   "drawTextureRect": "local_source_382252089834",
-  "func_800C70E8": "local_source_382252089835",
+  "sceneMenuHandleInput": "local_source_382252089835",
   "gfxBeginFrame": "local_source_382252089836",
   "func_800C7A2C": "local_source_382252089837",
   "queueSpriteDraw": "local_source_382252089838",
@@ -8718,7 +8716,7 @@
   "menuSlotsRefresh": "local_source_382252089888",
   "drawMenuCell": "local_source_382252089889",
   "menuDrawFadingCells": "local_source_382252089890",
-  "func_800CCEBC": "local_source_382252089891",
+  "missionBriefingFrame": "local_source_382252089891",
   "menuRefreshOptionLabels": "local_source_382252089893",
   "menuPhaseUpdate": "local_source_382252089894",
   "menuPollCursorInput": "local_source_382252089895",
@@ -11720,7 +11718,7 @@
    "status": "open"
   },
   {
-   "name": "func_800C70E8",
+   "name": "sceneMenuHandleInput",
    "vram": 2148298984,
    "size": 1704,
    "status": "open"
@@ -12056,7 +12054,7 @@
    "status": "open"
   },
   {
-   "name": "func_800CCEBC",
+   "name": "missionBriefingFrame",
    "vram": 2148323004,
    "size": 1756,
    "status": "open"
@@ -17272,6 +17270,12 @@
    "kind": "func"
   },
   {
+   "name": "sceneMenuHandleInput",
+   "address": 2148298984,
+   "size": 1704,
+   "kind": "func"
+  },
+  {
    "name": "gfxBeginFrame",
    "address": 2148300688,
    "size": 668,
@@ -17587,6 +17591,12 @@
    "name": "menuDrawFadingCells",
    "address": 2148322268,
    "size": 736,
+   "kind": "func"
+  },
+  {
+   "name": "missionBriefingFrame",
+   "address": 2148323004,
+   "size": 1756,
    "kind": "func"
   },
   {
@@ -20129,7 +20139,7 @@
   },
   {
    "address": 2147746076,
-   "type": "Gfx_ *",
+   "type": "Gfx *",
    "source": "match"
   },
   {
@@ -20299,7 +20309,7 @@
   },
   {
    "address": 2148067080,
-   "type": "ContStatus[]",
+   "type": "PadStatus_[]",
    "source": "match"
   },
   {
@@ -20319,7 +20329,7 @@
   },
   {
    "address": 2148068680,
-   "type": "char[]",
+   "type": "Pad_[]",
    "source": "match"
   },
   {
@@ -20814,7 +20824,7 @@
   },
   {
    "address": 2148385808,
-   "type": "char *[][5]",
+   "type": "s32[][5]",
    "source": "match"
   },
   {
@@ -21719,7 +21729,7 @@
   },
   {
    "address": 2148422560,
-   "type": "PadState",
+   "type": "char[]",
    "source": "match"
   },
   {
@@ -21769,17 +21779,17 @@
   },
   {
    "address": 2148422748,
-   "type": "u8 *",
+   "type": "Menu_ *",
    "source": "match"
   },
   {
    "address": 2148422752,
-   "type": "s32 *",
+   "type": "char *",
    "source": "match"
   },
   {
    "address": 2148422756,
-   "type": "s32 *",
+   "type": "s32",
    "source": "match"
   },
   {
