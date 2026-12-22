@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1797955869.671567,
- "revision": 3221,
+ "saved_at": 1797955927.251113,
+ "revision": 3225,
  "title": "Forsaken",
  "platform": "n64",
  "game": {
@@ -4585,7 +4585,7 @@
   },
   "8467548:2148316940": {
    "vram": 2148316940,
-   "function": "func_800CB70C",
+   "function": "scenePlayerSelectUpdate",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -4651,7 +4651,7 @@
   },
   "48512:2147529088": {
    "vram": 2147529088,
-   "function": "func_8000B180",
+   "function": "fontLineWidth",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -5668,11 +5668,10 @@
    "best_score": 500,
    "best_by": "autopilot"
   },
-  "func_8000B180": {
+  "fontLineWidth": {
    "vram": 2147529088,
    "matched_by": "manual-de92dd6d106442d8",
-   "readable": false,
-   "build": "src/code_80006250/func_8000B180.c"
+   "readable": true
   },
   "fontDrawText": {
    "vram": 2147529156,
@@ -8161,10 +8160,10 @@
    "readable": true,
    "build": "src/game/menu/playerSelectSetDone.c"
   },
-  "func_800CB70C": {
+  "scenePlayerSelectUpdate": {
    "vram": 2148316940,
    "matched_by": "manual-45de05716a2d4c59",
-   "readable": false
+   "readable": true
   },
   "sceneUpdateStepStride": {
    "vram": 2148318584,
@@ -8628,7 +8627,7 @@
   "upkExpandMem": "local_source_382252089408",
   "stopTimerRecord": "local_source_382252089425",
   "timerRecordStamp": "local_source_382252089426",
-  "func_8000B180": "local_source_382252089964",
+  "fontLineWidth": "local_source_382252089964",
   "fontDrawText": "local_source_382252089428",
   "fontDrawChar": "local_source_382252089429",
   "fontDrawString": "local_source_382252089430",
@@ -9267,7 +9266,7 @@
    "gone": true
   },
   {
-   "name": "func_8000B180",
+   "name": "fontLineWidth",
    "vram": 2147529088,
    "size": 68,
    "status": "open"
@@ -11991,7 +11990,7 @@
    "status": "open"
   },
   {
-   "name": "func_800CB70C",
+   "name": "scenePlayerSelectUpdate",
    "vram": 2148316940,
    "size": 1644,
    "status": "open"
@@ -13514,6 +13513,12 @@
    "name": "timerRecordStamp",
    "address": 2147528880,
    "size": 196,
+   "kind": "func"
+  },
+  {
+   "name": "fontLineWidth",
+   "address": 2147529088,
+   "size": 68,
    "kind": "func"
   },
   {
@@ -17519,6 +17524,12 @@
    "kind": "func"
   },
   {
+   "name": "scenePlayerSelectUpdate",
+   "address": 2148316940,
+   "size": 1644,
+   "kind": "func"
+  },
+  {
    "name": "sceneUpdateStepStride",
    "address": 2148318584,
    "size": 72,
@@ -18185,6 +18196,12 @@
    "kind": "data"
   },
   {
+   "name": "gPlayerSelectSpinAngle",
+   "address": 2148389268,
+   "size": 4,
+   "kind": "data"
+  },
+  {
    "name": "gAvailablePadText",
    "address": 2148389312,
    "size": 36,
@@ -18614,6 +18631,24 @@
    "name": "gMemAllocList",
    "address": 2148422532,
    "size": 12,
+   "kind": "data"
+  },
+  {
+   "name": "gPlayerSelectCpuRolls",
+   "address": 2148422544,
+   "size": 2,
+   "kind": "data"
+  },
+  {
+   "name": "gPlayerSelectCpuPrevDir",
+   "address": 2148422545,
+   "size": 1,
+   "kind": "data"
+  },
+  {
+   "name": "gPlayerSelectCpuDelay",
+   "address": 2148422546,
+   "size": 2,
    "kind": "data"
   },
   {
@@ -20944,7 +20979,7 @@
   },
   {
    "address": 2148388976,
-   "type": "Menu",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -20959,7 +20994,7 @@
   },
   {
    "address": 2148389200,
-   "type": "Menu",
+   "type": "MenuRecord",
    "source": "match"
   },
   {
@@ -21169,7 +21204,7 @@
   },
   {
    "address": 2148390804,
-   "type": "Menu",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -21663,6 +21698,11 @@
    "source": "match"
   },
   {
+   "address": 2148422545,
+   "type": "u8",
+   "source": "match"
+  },
+  {
    "address": 2148422546,
    "type": "s8",
    "source": "match"
@@ -21679,7 +21719,7 @@
   },
   {
    "address": 2148422560,
-   "type": "Tb",
+   "type": "PadState",
    "source": "match"
   },
   {
