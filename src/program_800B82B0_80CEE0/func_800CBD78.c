@@ -1,21 +1,22 @@
 #include "decompdecomp_sync_ef50537ec77316eb192f.h"
 #line 1 "func.c"
 extern s16 gSceneStepStride;
-extern s16 D_80040178;
-extern u16 D_800DD286;
+extern s16 gSceneStepRemaining;
+extern u16 gSceneStepCounter;
 extern s8 gPlayerSelectAvailableCount;
 
+/* Sets the scene step stride from the step counter and the number of available players. Stride is never negative. */
 void func_800CBD78(void) {
-    s32 v;
-    s32 n;
-    D_80040178 = D_800DD286 + 1;
-    v = D_80040178;
-    n = gPlayerSelectAvailableCount - 1;
-    v -= n;
-    if (v < 0) {
-        v = 0;
-    }
-    gSceneStepStride = v;
-    D_80040178 -= v;
-}
+    s32 stride;
+    s32 playersMinusOne;
 
+    gSceneStepRemaining = gSceneStepCounter + 1;
+    stride = gSceneStepRemaining;
+    playersMinusOne = gPlayerSelectAvailableCount - 1;
+    stride -= playersMinusOne;
+    if (stride < 0) {
+        stride = 0;
+    }
+    gSceneStepStride = stride;
+    gSceneStepRemaining -= stride;
+}

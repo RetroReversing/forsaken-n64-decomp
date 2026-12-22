@@ -6,8 +6,8 @@ typedef struct { u8 pad[0x68]; } Pfs;
 typedef struct { u8 present; u8 state; } Pak;
 typedef struct { s32 type; s32 data[8]; } PfsRequest;
 
-void *func_80002E80(void *, s32, u32);
-void func_8000B5D0(void);
+void *memFill(void *, s32, u32);
+void pfsDetectPaks(void);
 void pfsHandleRequest(void *);
 void osCreateMesgQueue(void *, void *, s32);
 s32 osRecvMesg(void *, void *, s32);
@@ -26,9 +26,9 @@ extern char *pfsErrorMsg;
 extern u8 D_800287B0;
 extern u8 D_800287B1;
 extern volatile s32 D_800287B8;
-extern volatile s32 D_800287BC;
+extern volatile s32 gPfsActiveSlot;
 extern volatile s32 D_800287C0;
-extern u8 pfsRequestQueue[];
+extern u8 gPfsRequestQueue[];
 extern u8 D_8008E620[];
 extern u8 pfsReplyQueue[];
 extern u8 D_8008E690[];
@@ -55,15 +55,15 @@ void func_8000B698(void) {
     ContPad *pad;
 
     pending = 0;
-    func_80002E80(&event, 0, 0x24);
+    memFill(&event, 0, 0x24);
     busy = 0;
     event.type = 2;
-    func_80002E80(gPadState, 0, 0x18);
-    func_80002E80(gContStatus, 0, 0x10);
-    osCreateMesgQueue(pfsRequestQueue, D_8008E620, 0x14);
+    memFill(gPadState, 0, 0x18);
+    memFill(gContStatus, 0, 0x10);
+    osCreateMesgQueue(gPfsRequestQueue, D_8008E620, 0x14);
     osCreateMesgQueue(pfsReplyQueue, D_8008E690, 0x14);
-    osSetEventMesg(5, pfsRequestQueue, &event);
-    osContInit(pfsRequestQueue, &D_800287B0, gContQueryData);
+    osSetEventMesg(5, gPfsRequestQueue, &event);
+    osContInit(gPfsRequestQueue, &D_800287B0, gContQueryData);
     state = 0x8000;
     gPakStatus[3].state = 0x17;
     gPakStatus[2].state = 0x17;
@@ -72,7 +72,7 @@ void func_8000B698(void) {
     D_800287B1 = D_800287B0;
     while (1) {
         D_800287C0 = 1;
-        osRecvMesg(pfsRequestQueue, &msg, 1);
+        osRecvMesg(gPfsRequestQueue, &msg, 1);
         D_800287C0 = 0;
         switch (msg->type) {
         case 8:
@@ -103,7 +103,7 @@ void func_8000B698(void) {
             if (busy) {
                 pending = 1;
             } else {
-                func_8000B5D0();
+                pfsDetectPaks();
             }
             break;
         case 13:
@@ -128,13 +128,13 @@ void func_8000B698(void) {
             if (!busy) {
                 switch (state) {
                 case 0x8000:
-                    if (osContStartQuery(pfsRequestQueue) == 0) {
+                    if (osContStartQuery(gPfsRequestQueue) == 0) {
                         state = 0x8001;
                         busy = 1;
                     }
                     break;
                 case 0x8001:
-                    if (osContStartReadData(pfsRequestQueue) == 0) {
+                    if (osContStartReadData(gPfsRequestQueue) == 0) {
                         state = 0x8000;
                         busy = 1;
                     }
@@ -174,7 +174,7 @@ void func_8000B698(void) {
             }
             if (pending) {
                 pending = 0;
-                func_8000B5D0();
+                pfsDetectPaks();
             }
             for (i = 0; i < 4; i++) {
                 if (gPakStatus[i].state != 0) {
@@ -186,7 +186,7 @@ void func_8000B698(void) {
                             rumblePakReadState(&gPfsHandles[i]);
                         }
                         gPakStatus[i].state = 0x17;
-                        D_800287BC = -1;
+                        gPfsActiveSlot = -1;
                         break;
                     case 0x16:
                         if (gPakStatus[i].present) {
@@ -195,7 +195,7 @@ void func_8000B698(void) {
                             osMotorCheck(&gPfsHandles[i]);
                         }
                         gPakStatus[i].state = 0x17;
-                        D_800287BC = -1;
+                        gPfsActiveSlot = -1;
                         break;
                     default:
                         pfsErrorMsg = D_80000F90;

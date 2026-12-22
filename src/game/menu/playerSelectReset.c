@@ -3,7 +3,7 @@
 extern s16 gPhase;
 extern u16 gSceneStepStride;
 extern u16 gSceneStepTable[];
-extern u16 D_80040178;
+extern u16 gSceneStepRemaining;
 extern s32 gSelectNamePtrTable[];
 extern s32 gPlayerLabelTable[];
 extern s16 gPlayerSelectIndex;
@@ -20,11 +20,11 @@ int sprintf();
 
     gPlayerSelectIndex = 0;
     if (gPhase == 1 || gPhase == 3) {
-        D_80040178 = 0;
+        gSceneStepRemaining = 0;
         gSceneStepStride = 0;
         gPlayerSelectNumber = 1;
     } else {
-        gPlayerSelectNumber = D_80040178 + gSceneStepStride + 1;
+        gPlayerSelectNumber = gSceneStepRemaining + gSceneStepStride + 1;
     }
     gSceneStepTable[3] = 1;
     gSceneStepTable[2] = 1;

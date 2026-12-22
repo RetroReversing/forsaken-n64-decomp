@@ -44,14 +44,14 @@ extern char *gNextMenu;
 extern s32 gCurrentSceneData;
 extern f32 gSceneParamTable[];
 
-void func_800CCEBC(void) {
+/* One frame of the mission briefing screen: spins the carousel, draws the mission cells and title/status text, and moves the cursor or activates the selected item. */ void func_800CCEBC(void) {
     f32 m[4][4];
-    s32 k;
-    s32 j;
-    u8 c;
+    s32 row;
+    s32 col;
+    u8 fadeAlpha;
     u32 color;
     s32 flags;
-    char *gMenuSlotTable;
+    char *slotBase;
 
     D_800DD500 += D_800DD50C;
     D_800DD504 += D_800DD510;
@@ -61,14 +61,14 @@ void func_800CCEBC(void) {
     CMD(gDisplayListPtr++, 0xBC000002, 0x80000040);
     CMD(gDisplayListPtr++, 0x03860010, D_800DD4F0);
     CMD(gDisplayListPtr++, 0x03880010, D_800DD4F0 - 8);
-    for (k = 0; k < 10; k++) {
-        for (j = 0; j < 3; j++) {
-            gMenuCellDrawn[k][j] = 0;
+    for (row = 0; row < 10; row++) {
+        for (col = 0; col < 3; col++) {
+            gMenuCellDrawn[row][col] = 0;
         }
     }
     D_800DD518 += D_800DD51C;
-    c = (u32)(cosf(D_800DD518) * 128.0f) - 128;
-    color = (c << 24) | (c << 16) | (c << 8);
+    fadeAlpha = (u32)(cosf(D_800DD518) * 128.0f) - 128;
+    color = (fadeAlpha << 24) | (fadeAlpha << 16) | (fadeAlpha << 8);
     CMD(gDisplayListPtr++, 0xBC00200A, color);
     CMD(gDisplayListPtr++, 0xBC00240A, color);
     drawMenuCell(0, m, gMenuCarouselAngle);
@@ -99,22 +99,22 @@ void func_800CCEBC(void) {
         } else if (target < gMenuCarouselAngle) {
             gMenuCarouselAngle -= 5.0f;
         } else {
-            gMenuSlotTable = gSaveSlotTable;
-            flags = ((s32 *)(gMenuSlotTable + (gActiveSlotIndex << 2)))[10];
+            slotBase = gSaveSlotTable;
+            flags = ((s32 *)(slotBase + (gActiveSlotIndex << 2)))[10];
             if (flags & 0x200) {
                 menuCursorStep(0x3000, 1, 1, 1);
             } else if (flags & 0x100) {
                 menuCursorStep(0xC000, 1, 1, 1);
             }
-            gMenuSlotTable = gSaveSlotTable;
-            flags = ((s32 *)(gMenuSlotTable + (gActiveSlotIndex << 2)))[10];
+            slotBase = gSaveSlotTable;
+            flags = ((s32 *)(slotBase + (gActiveSlotIndex << 2)))[10];
             if (flags & 0x800) {
                 menuCursorStep(0x400, 1, 1, 1);
             } else if (flags & 0x400) {
                 menuCursorStep(0x200, 1, 1, 1);
             }
-            gMenuSlotTable = gSaveSlotTable;
-            flags = ((s32 *)(gMenuSlotTable + (gActiveSlotIndex << 2)))[10];
+            slotBase = gSaveSlotTable;
+            flags = ((s32 *)(slotBase + (gActiveSlotIndex << 2)))[10];
             if (flags & 0x8000) {
                 sfxStart(0x3E, 0, 1.0f);
                 gNextMenu = D_800E23B0;

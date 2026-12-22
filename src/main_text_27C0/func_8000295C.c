@@ -5,7 +5,7 @@ void copyFourShorts(void);
 void copyFourShortsToWork(void);
 void sndSilenceAndRestoreLevel(void);
 void pfsThreadStart(void);
-s32 func_80002064(void);
+s32 phaseMenuSequenceStep(void);
 void loadUpkEntryAndFlush(s32);
 void createSystemThreads(void);
 void sndPostRequest(s32, s16);
@@ -27,7 +27,7 @@ extern s16 gLivesSetting;
 extern s32 D_80040148;
 extern s16 D_8004014C;
 extern f32 D_80040160[];
-extern s16 D_80040178;
+extern s16 gSceneStepRemaining;
 extern s16 D_8004017A;
 extern u8 D_800B4580[];
 extern s32 D_800B4780;
@@ -56,13 +56,13 @@ void func_8000295C(void) {
     loadUpkEntryAndFlush(1);
     phaseAdvanceOrMenu();
     gPhase = 2;
-    D_80040178 = -1;
+    gSceneStepRemaining = -1;
     gSceneStepStride = 0;
     gMenuSlotIndex = 0x16;
     loadUpkEntryAndFlush(0);
     func_800C6CE0();
     gPhase = 2;
-    D_80040178 = -1;
+    gSceneStepRemaining = -1;
     gSceneStepStride = 3;
     gMenuSlotIndex = 0x14;
     loadUpkEntryAndFlush(0);
@@ -82,14 +82,14 @@ void func_8000295C(void) {
             for (j = 0; j < 4; j++) {
                 D_80040160[j] = gSortKeys[j];
             }
-            D_8004014C = D_80040178;
+            D_8004014C = gSceneStepRemaining;
             D_8004017A = gSceneStepStride;
         }
         D_80040148 = 0;
         copyFourShorts();
         while (D_80040148 == 0) {
             savedSlotIndex = gMenuSlotIndex;
-            menuResult = func_80002064();
+            menuResult = phaseMenuSequenceStep();
             D_8004013C[1] = D_8004013C[0];
             gPlayerFrags[3] = 0;
             gPlayerFrags[2] = 0;
@@ -111,7 +111,7 @@ void func_8000295C(void) {
             for (k = 0; k < 4; k++) {
                 gSortKeys[k] = D_80040160[k];
             }
-            D_80040178 = D_8004014C;
+            gSceneStepRemaining = D_8004014C;
             gSceneStepStride = D_8004017A;
         }
         if (phaseState != 0) {

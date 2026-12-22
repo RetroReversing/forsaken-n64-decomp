@@ -27,7 +27,7 @@ extern M2C_UNK gCrashMsgQueue;
 extern M2C_UNK gCrashMsgBuf;
 extern M2C_UNK crashHandlerThread;
 
-/* Creates the crash handler's message queue and thread (priority 50) and starts it. */ void createCrashHandlerThread(void) {
+/* Creates the crash handler's message queue and thread (priority 50) and starts it. */ /* Creates the crash handler's message queue and thread (priority 50) and starts it. */ void createCrashHandlerThread(void) {
     osCreateMesgQueue(&gCrashMsgQueue, (s32) &gCrashMsgBuf, 1);
     osCreateThread(&gCrashThread, 7, &crashHandlerThread, 0, &gCrashThreadStack, 0x32);
     osStartThread(&gCrashThread);

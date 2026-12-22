@@ -14,28 +14,28 @@ typedef struct {
 
 extern Head gMemBlockList;
 void memBlockDefrag(void);
-void func_800C4FC0(void);
+void memBlockCheckLists(void);
 
-s32 func_800C4C78(s32 arg0) {
-    ListNode *n;
+/* Frees the in-use block with this id: it is unlinked from the used list, put at the head of the free list, and the lists are defragmented and checked. Returns -1 if no block has the id. */ s32 func_800C4C78(s32 blockId) {
+    ListNode *block;
 
-    if (arg0 == 0) return -1;
-    for (n = gMemBlockList.second; n != NULL; n = n->next) {
-        if (n->id == arg0) {
-            if (n->prev != NULL) {
-                n->prev->next = n->next;
+    if (blockId == 0) return -1;
+    for (block = gMemBlockList.second; block != NULL; block = block->next) {
+        if (block->id == blockId) {
+            if (block->prev != NULL) {
+                block->prev->next = block->next;
             }
-            if (n->next != NULL) {
-                n->next->prev = n->prev;
+            if (block->next != NULL) {
+                block->next->prev = block->prev;
             }
-            n->next = gMemBlockList.head;
-            n->prev = NULL;
-            if (n->next != NULL) {
-                n->next->prev = n;
+            block->next = gMemBlockList.head;
+            block->prev = NULL;
+            if (block->next != NULL) {
+                block->next->prev = block;
             }
-            gMemBlockList.head = n;
+            gMemBlockList.head = block;
             memBlockDefrag();
-            func_800C4FC0();
+            memBlockCheckLists();
             return 0;
         }
     }

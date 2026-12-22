@@ -2,16 +2,16 @@
 #line 1 "func.c"
 s32 osSendMesg();
 typedef struct { s32 type; u8 pad[0x20]; } PfsRequest;
-extern volatile s32 D_800287B4;
-extern char pfsRequestQueue[];
-extern PfsRequest D_8008E718[];
+extern volatile s32 gPfsRequestIndex;
+extern char gPfsRequestQueue[];
+extern PfsRequest gPfsRequestPool[];
 
-void pfsPostRequest(s32 arg0) {
+/* Queues one PFS request type on the pak thread. Requests come from a 32-entry ring of PfsRequest slots. */
+void pfsPostRequest(s32 requestType) {
     PfsRequest *req;
 
-    req = &D_8008E718[D_800287B4];
-    req->type = arg0;
-    D_800287B4 = (D_800287B4 + 1) & 0x1F;
-    osSendMesg(pfsRequestQueue, req, 1);
+    req = &gPfsRequestPool[gPfsRequestIndex];
+    req->type = requestType;
+    gPfsRequestIndex = (gPfsRequestIndex + 1) & 0x1F;
+    osSendMesg(gPfsRequestQueue, req, 1);
 }
-

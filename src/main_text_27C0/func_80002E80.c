@@ -1,48 +1,48 @@
 #include "decompdecomp_sync_ef50537ec77316eb192f.h"
 #line 1 "func.c"
-void *func_80002E80(void *dst, s32 c, u32 n) {
-    u8 *p;
-    u8 *q;
-    u32 val;
-    u32 word;
-    u32 cnt;
-    u32 words;
+/* Sets size bytes at dest to value (memset): leading bytes up to a word boundary, then whole words, then the tail bytes. */ void *func_80002E80(void *dest, s32 value, u32 size) {
+    u8 *bytePtr;
+    u8 *wordPtr;
+    u32 byteVal;
+    u32 fillWord;
+    u32 remaining;
+    u32 wordCount;
 
-    p = dst;
-    val = c & 0xFF;
-    word = (val << 24) | (val << 16) | (val << 8) | val;
-    cnt = n;
-    if ((u32)p & 3) {
+    bytePtr = dest;
+    byteVal = value & 0xFF;
+    fillWord = (byteVal << 24) | (byteVal << 16) | (byteVal << 8) | byteVal;
+    remaining = size;
+    if ((u32)bytePtr & 3) {
         while (1) {
-            if (cnt == 0) {
+            if (remaining == 0) {
                 break;
             }
-            *p = c;
-            p++;
-            cnt--;
-            if (((u32)p & 3) == 0) {
+            *bytePtr = value;
+            bytePtr++;
+            remaining--;
+            if (((u32)bytePtr & 3) == 0) {
                 break;
             }
         }
     }
-    words = cnt >> 2;
-    q = p;
-    if (words != 0) {
+    wordCount = remaining >> 2;
+    wordPtr = bytePtr;
+    if (wordCount != 0) {
         do {
-            *(u32 *)q = word;
-            words--;
-            q += 4;
-        } while (words != 0);
+            *(u32 *)wordPtr = fillWord;
+            wordCount--;
+            wordPtr += 4;
+        } while (wordCount != 0);
     }
-    p = q;
-    cnt &= 3;
-    if (cnt != 0) {
+    bytePtr = wordPtr;
+    remaining &= 3;
+    if (remaining != 0) {
         do {
-            *p = c;
-            p++;
-            cnt--;
-        } while (cnt != 0);
+            *bytePtr = value;
+            bytePtr++;
+            remaining--;
+        } while (remaining != 0);
     }
-    return dst;
+    return dest;
 }
 

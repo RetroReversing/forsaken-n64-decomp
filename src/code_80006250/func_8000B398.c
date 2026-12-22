@@ -2,7 +2,7 @@
 #line 1 "func.c"
 s32 fontDrawGlyph(s32, s16, s16, s32);
 s16 fontTextWidth();
-
+/* Draws a string centred horizontally on a 320-pixel line at height y. */
 void func_8000B398(s32 font, u8 *text, s16 y) {
     s16 nextIndex;
     s16 charIndex;

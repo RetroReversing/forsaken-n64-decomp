@@ -23,7 +23,7 @@ extern char gSpTaskNoAudioYieldErrorText[];
 extern char D_80137674[];
 
 s32 osSpTaskYielded(void *);
-void func_800063D0(Obj *);
+void spTaskDispatch(Obj *);
 void spTaskQueueAdvance(void);
 void stopTimerRecord(void *, s32);
 
@@ -57,7 +57,7 @@ void stopTimerRecord(void *, s32);
         if (D_800233B4 != 0 && *task->sync == 1) {
             stopTimerRecord(D_80137674, 0);
         }
-        func_800063D0(task);
+        spTaskDispatch(task);
     }
     spTaskQueueAdvance();
 }

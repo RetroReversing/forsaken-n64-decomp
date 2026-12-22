@@ -22,47 +22,47 @@ M2C_UNK debugPrintf();         /* extern */
 extern M2C_UNK s_MEM_info_Free_List_Error_800B82C0;
 extern M2C_UNK s_MEM_info_Alloc_List_800B82DC;
 extern void *gMemBlockList;
-extern void *D_800E5384;
+extern void *gMemAllocList;
 
-void func_800C4FC0(void) {
-    u16 var_a1;
-    u16 var_a2;
+/* Debug check of the memory block lists: a node whose back link (offset 4) does not point at the node before it is reported as a corrupt free or allocated list. */ void func_800C4FC0(void) {
+    u16 index;
+    u16 corrupt;
     
-    void *var_a0;
-    void *var_a0_2;
-    void *var_v1;
-    void *var_v1_2;
+    void *freePrev;
+    void *allocPrev;
+    void *freeNode;
+    void *allocNode;
 
-    var_a2 = 0;
-    var_a1 = 0;
-    var_v1 = gMemBlockList;
-    var_a0 = NULL;
-    if (var_v1 != NULL) {
+    corrupt = 0;
+    index = 0;
+    freeNode = gMemBlockList;
+    freePrev = NULL;
+    if (freeNode != NULL) {
         do {
-            if (M2C_FIELD(var_v1, s32 *, 4) != var_a0) {
-                var_a2 = var_a1;
+            if (M2C_FIELD(freeNode, s32 *, 4) != freePrev) {
+                corrupt = index;
             }
-            var_a0 = var_v1;
-            var_v1 = M2C_FIELD(var_v1, M2C_UNK **, 0);
-            var_a1 += 1;
-        } while (var_v1 != NULL);
+            freePrev = freeNode;
+            freeNode = M2C_FIELD(freeNode, M2C_UNK **, 0);
+            index += 1;
+        } while (freeNode != NULL);
     }
-    if (var_a2) {
+    if (corrupt) {
         debugPrintf(&s_MEM_info_Free_List_Error_800B82C0);
     }
-    var_a2 = 0;
-    var_v1_2 = D_800E5384;
-    var_a0_2 = NULL;
-    if (var_v1_2 != NULL) {
+    corrupt = 0;
+    allocNode = gMemAllocList;
+    allocPrev = NULL;
+    if (allocNode != NULL) {
         do {
-            if (M2C_FIELD(var_v1_2, s32 *, 4) != var_a0_2) {
-                var_a2 = 1;
+            if (M2C_FIELD(allocNode, s32 *, 4) != allocPrev) {
+                corrupt = 1;
             }
-            var_a0_2 = var_v1_2;
-            var_v1_2 = M2C_FIELD(var_v1_2, M2C_UNK **, 0);
-        } while (var_v1_2 != NULL);
+            allocPrev = allocNode;
+            allocNode = M2C_FIELD(allocNode, M2C_UNK **, 0);
+        } while (allocNode != NULL);
     }
-    if (var_a2) {
+    if (corrupt) {
         debugPrintf(&s_MEM_info_Alloc_List_800B82DC);
     }
 }

@@ -18,7 +18,7 @@ extern s32 gMemAlignValues[];
 
 Blk *memBlockAlloc(void);
 void memBlockAppend(Blk *a, Blk *b);
-s32 func_800C4FC0(void);
+s32 memBlockCheckLists(void);
 
 /* Allocates allocSize bytes aligned to gMemAlignValues[alignIndex] from the first free block that fits, splitting that block and linking the new block into the used list; returns the block's address or 0. */ s32 func_800C49E8(s32 allocSize, u32 alignIndex) {
     u32 blockSize;
@@ -54,7 +54,7 @@ s32 func_800C4FC0(void);
                             freeBlock->f8 += blockSize;
                             freeBlock->fC += blockSize;
                             freeBlock->size -= blockSize;
-                            func_800C4FC0();
+                            memBlockCheckLists();
                             return newBlock->fC;
                         }
                     }

@@ -3,25 +3,25 @@
 extern s16 gSceneStepTable[];
 extern s16 gPlayerSelectIndex;
 
-s16 func_800CB414(s32 arg0) {
-    s16 i;
-    s16 a1;
+/* Returns the next slot after slot (wrapping at 8) that is not in the step table. */ s16 func_800CB414(s32 slot) {
+    s16 k;
+    s16 next;
 
-    a1 = arg0 + 1;
-    if (a1 >= 8) {
-        a1 = 0;
+    next = slot + 1;
+    if (next >= 8) {
+        next = 0;
     }
     do {
-        for (i = 0; i < gPlayerSelectIndex; i++) {
-            if (a1 == gSceneStepTable[i]) {
-                a1++;
-                if (a1 >= 8) {
-                    a1 = 0;
+        for (k = 0; k < gPlayerSelectIndex; k++) {
+            if (next == gSceneStepTable[k]) {
+                next++;
+                if (next >= 8) {
+                    next = 0;
                 }
                 break;
             }
         }
-    } while (i != gPlayerSelectIndex);
-    return a1;
+    } while (k != gPlayerSelectIndex);
+    return next;
 }
 

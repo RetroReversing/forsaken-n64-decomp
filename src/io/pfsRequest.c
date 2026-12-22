@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 
 s32 osRecvMesg(void *, void *, s32); /* matched callee */
 M2C_UNK osSendMesg(M2C_UNK *, s32 *, M2C_UNK);      /* extern */
-extern M2C_UNK pfsRequestQueue;
+extern M2C_UNK gPfsRequestQueue;
 extern M2C_UNK pfsReplyQueue;
 
 /* Sends a nine-word request to the pfs thread and waits for its reply, retrying up to ten times while the result is nonzero; returns the result code. */ s32 pfsRequest(s32 cmd, s32 data, s32 param2, s32 param3, s32 param4, s32 param5, s32 param6, s32 param7, s32 param8) {
@@ -42,7 +42,7 @@ for (;;)
         request[7] = param7;
         request[8] = param8;
         request[3] = param3;
-        osSendMesg(&pfsRequestQueue, request, 1);
+        osSendMesg(&gPfsRequestQueue, request, 1);
         osRecvMesg(&pfsReplyQueue, &result, 1);
         attempt += 1;
         if (attempt >= 0xA) {

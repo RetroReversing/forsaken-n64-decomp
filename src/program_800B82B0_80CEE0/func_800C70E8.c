@@ -49,44 +49,44 @@ extern s16 gActiveSlotIndex;
 extern Menu_ *gCurrentMenu;
 extern s32 gNextMenu;
 
-void func_800C70E8(Menu_ *menu) {
+/* Reads the four pads into gSaveSlotTable (edge-detected presses, stick-as-dpad bits), then drives the menu for the active pad: moves the selection, adjusts sliders, activates items, and handles back/pause. */ void func_800C70E8(Menu_ *menu) {
     Item_ *items;
-    Slider_ *sl;
-    s32 v;
-    u16 f;
-    s32 i;
+    Slider_ *sliderEntry;
+    s32 heldButtons;
+    u16 curItemFlags;
+    s32 padIndex;
 
     items = menu->items;
     pfsPostRequest(1);
-    for (i = 0; i < 4; i++) {
-        gSaveSlotTable.pad[i] = gPadState[i];
-        gSaveSlotTable.status[i] = gContStatus[i];
-        if ((gSceneFlags & 0xF) || (gSaveSlotTable.status[i].errnum & 8)) {
-            gSaveSlotTable.prev[i] = 0;
-            gSaveSlotTable.pressed[i] = 0;
-            gSaveSlotTable.cur[i] = 0;
+    for (padIndex = 0; padIndex < 4; padIndex++) {
+        gSaveSlotTable.pad[padIndex] = gPadState[padIndex];
+        gSaveSlotTable.status[padIndex] = gContStatus[padIndex];
+        if ((gSceneFlags & 0xF) || (gSaveSlotTable.status[padIndex].errnum & 8)) {
+            gSaveSlotTable.prev[padIndex] = 0;
+            gSaveSlotTable.pressed[padIndex] = 0;
+            gSaveSlotTable.cur[padIndex] = 0;
             continue;
         }
-        gSaveSlotTable.cur[i] = gSaveSlotTable.pad[i].button;
-        if (gSaveSlotTable.pad[i].stick_y > 60) {
-            gSaveSlotTable.cur[i] |= 0x800;
+        gSaveSlotTable.cur[padIndex] = gSaveSlotTable.pad[padIndex].button;
+        if (gSaveSlotTable.pad[padIndex].stick_y > 60) {
+            gSaveSlotTable.cur[padIndex] |= 0x800;
         }
-        if (gSaveSlotTable.pad[i].stick_y < -60) {
-            gSaveSlotTable.cur[i] |= 0x400;
+        if (gSaveSlotTable.pad[padIndex].stick_y < -60) {
+            gSaveSlotTable.cur[padIndex] |= 0x400;
         }
-        if (gSaveSlotTable.pad[i].stick_x > 60) {
-            gSaveSlotTable.cur[i] |= 0x100;
+        if (gSaveSlotTable.pad[padIndex].stick_x > 60) {
+            gSaveSlotTable.cur[padIndex] |= 0x100;
         }
-        if (gSaveSlotTable.pad[i].stick_x < -60) {
-            gSaveSlotTable.cur[i] |= 0x200;
+        if (gSaveSlotTable.pad[padIndex].stick_x < -60) {
+            gSaveSlotTable.cur[padIndex] |= 0x200;
         }
-        gSaveSlotTable.pressed[i] = gSaveSlotTable.cur[i] & ~gSaveSlotTable.prev[i];
-        gSaveSlotTable.prev[i] = gSaveSlotTable.cur[i];
-        if (gActiveSlotIndex != i) {
+        gSaveSlotTable.pressed[padIndex] = gSaveSlotTable.cur[padIndex] & ~gSaveSlotTable.prev[padIndex];
+        gSaveSlotTable.prev[padIndex] = gSaveSlotTable.cur[padIndex];
+        if (gActiveSlotIndex != padIndex) {
             continue;
         }
         if (gCurrentMenu->count != 0) {
-            if (gSaveSlotTable.pressed[i] & 0x800) {
+            if (gSaveSlotTable.pressed[padIndex] & 0x800) {
                 if (items[gCurrentMenu->sel].flags & 0x80) {
                     gMenuCachedValue = gCurrentMenu->m16;
                     gCurrentMenu->sel = items[gCurrentMenu->sel].u.s.next;
@@ -99,7 +99,7 @@ void func_800C70E8(Menu_ *menu) {
                     sfxStart(0x3E, 0, 1.0f);
                     gMenuCachedValue = gCurrentMenu->m16;
                 }
-            } else if (gSaveSlotTable.pressed[i] & 0x400) {
+            } else if (gSaveSlotTable.pressed[padIndex] & 0x400) {
                 if (items[gCurrentMenu->sel].flags & 0x40) {
                     gMenuCachedValue = gCurrentMenu->m16;
                     gCurrentMenu->sel = items[gCurrentMenu->sel].u.s.next;
@@ -114,58 +114,58 @@ void func_800C70E8(Menu_ *menu) {
                 }
             }
             if (items[menu->sel].flags & 8) {
-                sl = items[menu->sel].u.slider;
-                if (sl->flags & 4) {
-                    v = gSaveSlotTable.cur[gActiveSlotIndex];
-                    if (v & 0x200) {
-                        sl->val -= sl->step;
-                        if (!(sl->flags & 1) && sl->val < sl->min) {
-                            sl->val = sl->min;
+                sliderEntry = items[menu->sel].u.slider;
+                if (sliderEntry->flags & 4) {
+                    heldButtons = gSaveSlotTable.cur[gActiveSlotIndex];
+                    if (heldButtons & 0x200) {
+                        sliderEntry->val -= sliderEntry->step;
+                        if (!(sliderEntry->flags & 1) && sliderEntry->val < sliderEntry->min) {
+                            sliderEntry->val = sliderEntry->min;
                         } else {
                             sfxStart(0x3E, 0, 1.0f);
                         }
-                    } else if (v & 0x100) {
-                        sl->val += sl->step;
-                        if (!(sl->flags & 2) && sl->max < sl->val) {
-                            sl->val = sl->max;
+                    } else if (heldButtons & 0x100) {
+                        sliderEntry->val += sliderEntry->step;
+                        if (!(sliderEntry->flags & 2) && sliderEntry->max < sliderEntry->val) {
+                            sliderEntry->val = sliderEntry->max;
                         } else {
                             sfxStart(0x3E, 0, 1.0f);
                         }
                     }
                 } else {
-                    v = gSaveSlotTable.pressed[gActiveSlotIndex];
-                    if (v & 0x200) {
-                        sl->val -= sl->step;
-                        if (!(sl->flags & 1) && sl->val < sl->min) {
-                            sl->val = sl->min;
+                    heldButtons = gSaveSlotTable.pressed[gActiveSlotIndex];
+                    if (heldButtons & 0x200) {
+                        sliderEntry->val -= sliderEntry->step;
+                        if (!(sliderEntry->flags & 1) && sliderEntry->val < sliderEntry->min) {
+                            sliderEntry->val = sliderEntry->min;
                         } else {
                             sfxStart(0x3E, 0, 1.0f);
                         }
-                    } else if (v & 0x100) {
-                        sl->val += sl->step;
-                        if (!(sl->flags & 2) && sl->max < sl->val) {
-                            sl->val = sl->max;
+                    } else if (heldButtons & 0x100) {
+                        sliderEntry->val += sliderEntry->step;
+                        if (!(sliderEntry->flags & 2) && sliderEntry->max < sliderEntry->val) {
+                            sliderEntry->val = sliderEntry->max;
                         } else {
                             sfxStart(0x3E, 0, 1.0f);
                         }
                     }
                 }
             }
-            f = items[menu->sel].flags;
-            if (f & 4) {
+            curItemFlags = items[menu->sel].flags;
+            if (curItemFlags & 4) {
                 if (gSaveSlotTable.pressed[gActiveSlotIndex] & 0x1000) {
                     sfxStart(0x3E, 0, 1.0f);
                     gNextMenu = items[menu->sel].data;
                     gSceneFlags |= 0xA;
                     gMenuCachedValue = gCurrentMenu->m16;
                 }
-            } else if ((gSaveSlotTable.pressed[gActiveSlotIndex] & 0x8000) && !(f & 1)) {
-                if (f & 0x10) {
+            } else if ((gSaveSlotTable.pressed[gActiveSlotIndex] & 0x8000) && !(curItemFlags & 1)) {
+                if (curItemFlags & 0x10) {
                     if (items[menu->sel].func != NULL) {
                         sfxStart(0x3E, 0, 1.0f);
                         items[menu->sel].func();
                     }
-                } else if (f & 0x20) {
+                } else if (curItemFlags & 0x20) {
                     sfxStart(0x3E, 0, 1.0f);
                     if (items[menu->sel].func != NULL) {
                         items[menu->sel].func();
@@ -182,7 +182,7 @@ void func_800C70E8(Menu_ *menu) {
                     }
                 }
             }
-        } else if ((gCurrentMenu->flags & 0x10) && (gSaveSlotTable.pressed[i] & 0x8000)) {
+        } else if ((gCurrentMenu->flags & 0x10) && (gSaveSlotTable.pressed[padIndex] & 0x8000)) {
             sfxStart(0x3E, 0, 1.0f);
             gSceneFlags |= 0xA;
             gNextMenu = gCurrentMenu->m30;

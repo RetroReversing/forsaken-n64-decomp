@@ -5,12 +5,12 @@ s32 threadStackBind();
 s32 osCreateThread();
 s32 osStartThread();
 extern char pfsThread[];
-extern char pfsRequestQueue[];
+extern char gPfsRequestQueue[];
 extern s32 pfsThreadLoop;
 
 /* Creates and starts the controller-pak (PFS) request thread at priority 0x7D, then binds its stack to the thread-stack pool. */ void pfsThreadStart(void) {
-    osCreateThread(pfsThread, 6, &pfsThreadLoop, 0, pfsRequestQueue, 0x7D);
+    osCreateThread(pfsThread, 6, &pfsThreadLoop, 0, gPfsRequestQueue, 0x7D);
     osStartThread(pfsThread);
-    threadStackBind(pfsRequestQueue - 0x2000, 6);
+    threadStackBind(gPfsRequestQueue - 0x2000, 6);
 }
 

@@ -72,7 +72,7 @@ extern u32 gDrawQueueCount;
 extern DrawRec gDrawQueue[];
 extern Gfx_ *gDisplayListPtr;
 
-void func_800C7A2C(void) {
+/* Writes the queued 2D sprites (gDrawQueue) into the draw display list as textured rectangles, then closes the list and links back to the main RDP command buffer. */ void func_800C7A2C(void) {
     u32 i;
     DrawRec *rec;
 

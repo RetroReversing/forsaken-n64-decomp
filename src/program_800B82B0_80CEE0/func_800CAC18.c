@@ -17,9 +17,9 @@ typedef struct {
 } Menu_;
 typedef struct { char pad0[0x90]; u32 *m90[2]; } MtxBufs_;
 
-void func_800D1538(void);
+void frameDisplayListBegin(void);
 void gfxBeginFrame(void);
-void func_800C70E8();
+void sceneMenuHandleInput();
 void updateSceneFade(void);
 s32 sceneBlendUpdate(void);
 void objectSetupTransform(s32);
@@ -28,7 +28,7 @@ void textureScrollUpdate();
 void drawTextList(s32, s32, s16, u16, u16);
 void drawMenuItemList(Menu_ *);
 void menuDrawSpinningModel(Menu_ *);
-void func_800C7A2C(void);
+void spriteDrawQueueFlush(void);
 void gfxEndFrame(void);
 void sceneTransitionTimerTick(void);
 u32 guRandom(void);
@@ -53,9 +53,9 @@ extern f32 gSceneBlendProgress;
 void func_800CAC18(void) {
     s32 blendVal;
     while (!(gSceneFlags & 7) || (gSceneFlags & 8) || ((gSceneFlags & 1) && gSceneBlendProgress < 0.99f)) {
-        func_800D1538();
+        frameDisplayListBegin();
         gfxBeginFrame();
-        func_800C70E8(gCurrentMenu);
+        sceneMenuHandleInput(gCurrentMenu);
         gMatrixSlotIndex = 0;
         { Gfx_ *g = gDisplayListPtr++; g->w0 = 0xBC00000E; g->w1 = gPerspectiveMtx; }
         { Gfx_ *g = gDisplayListPtr++; g->w0 = 0x06000000; g->w1 = (u32)D_800DCBF8; }
@@ -86,7 +86,7 @@ void func_800CAC18(void) {
         drawTextList(gCurrentMenu->m20, gCurrentMenu->m10, gCurrentMenu->mE, gCurrentMenu->m0, gCurrentMenu->m2);
         drawMenuItemList(gCurrentMenu);
         menuDrawSpinningModel(gCurrentMenu);
-        func_800C7A2C();
+        spriteDrawQueueFlush();
         gfxEndFrame();
         sceneTransitionTimerTick();
         D_800400C0 += guRandom();

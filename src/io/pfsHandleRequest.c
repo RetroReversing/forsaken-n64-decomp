@@ -25,7 +25,7 @@ s32 osPfsInitPak();
 s32 osPfsRepairId();
 extern char pfsUnknownMsgStr[];
 extern s32 *pfsErrorMsg;
-extern char pfsRequestQueue[];
+extern char gPfsRequestQueue[];
 extern char pfsReplyQueue[];
 
 /* Serves one controller pak request: arg0 holds the request type in its first word and the
@@ -39,7 +39,7 @@ void pfsHandleRequest(void *arg0) {
     result = -1;
     switch (reqType) {
     case 13:
-        result = osPfsInitPak(pfsRequestQueue, M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8));
+        result = osPfsInitPak(gPfsRequestQueue, M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8));
         break;
     case 14:
         result = osPfsFindFile(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, u16 *, 0xA), M2C_FIELD(arg0, s32 *, 0xC), M2C_FIELD(arg0, s32 *, 0x10), M2C_FIELD(arg0, s32 *, 0x14), M2C_FIELD(arg0, s32 *, 0x18));

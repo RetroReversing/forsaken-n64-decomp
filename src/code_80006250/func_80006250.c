@@ -2,22 +2,22 @@
 #line 1 "func.c"
 s32 osRecvMesg();
 s32 audioBuildFrameTask();
-extern u16 D_800233B0;
+extern u16 gAudioFrameBusy;
 extern s32 gViRetraceQueue;
 
-void func_80006250(void) {
-    s32 sp10;
-    s32 run;
+/* Audio thread body (priority 4): waits for messages on the retrace queue and, for each type-3 message, builds one audio frame while gAudioFrameBusy is set. */ void func_80006250(void) {
+    s32 msg;
+    s32 running;
 
-    run = 1;
-    D_800233B0 = 0;
+    running = 1;
+    gAudioFrameBusy = 0;
     while (1) {
-        osRecvMesg(&gViRetraceQueue, &sp10, 1);
-        if (sp10 == 3) {
-            if (run) {
-                D_800233B0 += 1;
+        osRecvMesg(&gViRetraceQueue, &msg, 1);
+        if (msg == 3) {
+            if (running) {
+                gAudioFrameBusy += 1;
                 audioBuildFrameTask();
-                D_800233B0 = 0;
+                gAudioFrameBusy = 0;
             }
         }
     }

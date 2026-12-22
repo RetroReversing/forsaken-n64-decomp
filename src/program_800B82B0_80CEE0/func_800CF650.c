@@ -3,21 +3,21 @@
 typedef struct { u8 pad[0xE]; s16 count; void *items; } MenuList;
 extern s16 gSceneStepStride;
 extern MenuList gModeMenuRecord;
-extern u8 D_800E2FEC[], D_800E30C4[], D_800E319C[];
+extern u8 gModeMenuItems1[], gModeMenuItems2[], gModeMenuItems3[];
 
-void func_800CF650(void) {
+/* Points the mode menu at the item list for the current player-count stride (1 players: list 1, 2: list 2, 3: list 3 with five entries). */ void func_800CF650(void) {
     switch (gSceneStepStride) {
     case 1:
     default:
-        gModeMenuRecord.items = D_800E2FEC;
+        gModeMenuRecord.items = gModeMenuItems1;
         gModeMenuRecord.count = 6;
         break;
     case 2:
-        gModeMenuRecord.items = D_800E30C4;
+        gModeMenuRecord.items = gModeMenuItems2;
         gModeMenuRecord.count = 6;
         break;
     case 3:
-        gModeMenuRecord.items = D_800E319C;
+        gModeMenuRecord.items = gModeMenuItems3;
         gModeMenuRecord.count = 5;
         break;
     }

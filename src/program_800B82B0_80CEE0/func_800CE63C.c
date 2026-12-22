@@ -6,13 +6,13 @@ s32 recordStoreSlotWords();
 extern s16 gMenuSlotIndex;
 extern s32 gLanguageIndex;
 extern char gMenuTextRecords[];
-extern SlotEntry D_800E23E4[][5];
-extern SlotEntry *D_80176318;
+extern SlotEntry gMenuSlotLists[][5];
+extern SlotEntry *gMenuSlotEntry;
 extern s16 gListSelectedIndex;
 
-void func_800CE63C(void) {
+/* Resets the list selection, then makes the slot list for the current menu slot and language the active one and records its words into the menu text. */ void func_800CE63C(void) {
     gListSelectedIndex = 0;
-    D_80176318 = &D_800E23E4[gMenuSlotIndex][gLanguageIndex];
-    recordStoreSlotWords(D_80176318->list->values, gMenuTextRecords, D_80176318->list->count);
+    gMenuSlotEntry = &gMenuSlotLists[gMenuSlotIndex][gLanguageIndex];
+    recordStoreSlotWords(gMenuSlotEntry->list->values, gMenuTextRecords, gMenuSlotEntry->list->count);
 }
 

@@ -3,25 +3,25 @@
 extern s16 gSceneStepTable[];
 extern s16 gPlayerSelectIndex;
 
-s16 func_800CB4C8(s32 arg0) {
-    s16 i;
-    s16 a1;
+/* Returns the slot before slot (wrapping at 8) that is not in the step table. Counterpart of sceneNextFreeSlot. */ s16 func_800CB4C8(s32 slot) {
+    s16 k;
+    s16 prevSlot;
 
-    a1 = arg0 - 1;
-    if (a1 < 0) {
-        a1 = 7;
+    prevSlot = slot - 1;
+    if (prevSlot < 0) {
+        prevSlot = 7;
     }
     do {
-        for (i = 0; i < gPlayerSelectIndex; i++) {
-            if (a1 == gSceneStepTable[i]) {
-                a1--;
-                if (a1 < 0) {
-                    a1 = 7;
+        for (k = 0; k < gPlayerSelectIndex; k++) {
+            if (prevSlot == gSceneStepTable[k]) {
+                prevSlot--;
+                if (prevSlot < 0) {
+                    prevSlot = 7;
                 }
                 break;
             }
         }
-    } while (i != gPlayerSelectIndex);
-    return a1;
+    } while (k != gPlayerSelectIndex);
+    return prevSlot;
 }
 
