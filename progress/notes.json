@@ -3073,15 +3073,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:192ec4ac6348fe2f35dddcb9cfcfbaa6084414534f99ea33efc812b64e9fa622"
  },
  {
-  "function": "crashDrawThreadInfo",
-  "text": "Releasing unmatched. Reason: the working C is still a stub (149 of 557 insns), and completing it needs the full ~60-entry sprintf/func_800097D0 chain written out, which I did not finish in this session at low effort. Saved best remains the m2c draft (38188). Next step: write the whole else-branch chain from the m2c draft's offsets (temp_s3 + 0x00..0xE4 pairs, coordinates 0x1E/0x64/0xAA stepping by 0x0C/0x14), set frame to 0x240 (buf[256] at 0x18, buf2[256] at 0x118, info at 0x218), then judge with compile_and_diff; do not start from the stub.",
-  "by": "claude-haiku-63",
-  "created_at": 1797190663.275191,
-  "score_before": 38638,
-  "score_after": 38638,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:466ac065535eebae7863626c673c9c94e7d8fc420e35c259fa513852340bd014"
- },
- {
   "function": "menuPhaseSetup",
   "text": "Unmatched. The 2408-byte target is far from the m2c draft; the m2c C needs full rewrite. I compiled only a stub prefix (copy/loop over D_800E54C0 via func_800C6314), which scored 58362 (3.0%) and is not useful. Saved best (36174) is the m2c draft. Target frame is 0x1a0 (ra, s0-s7 saved), not 0x238. Its first block copies D_800B8B8C into a 0x150-byte stack array in 16-byte steps and then calls func_8000BD88(1, ...) on D_800B8CE4. Next step: write that copy loop correctly with frame 0x1a0, then the func_800C6314 loop over 0x2B entries (index * 8 into sp10) and the func_800C6278 loop over 7 entries, and only then the switch on D_80022094.",
   "by": "claude-haiku-63",
@@ -4499,15 +4490,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:bda18afee4509567d6887acb5b337b54b3d5006d55e68760f92db3de33bbd5bf"
  },
  {
-  "function": "crashDrawThreadInfo",
-  "text": "Releasing now: this cannot get closer in this session. My clean rewrite scores 39357, worse than the saved m2c draft (38188), and it has known transcription errors in the field offsets (temp_s3 0xFC/0xF8/0x104/0x10C) and in the D_800236B8 index. Getting it right needs the whole ~60-call sprintf/func_800097D0 chain re-derived from the target assembly with exact offsets. Next step: start from the saved m2c draft, keep every M2C_FIELD(temp_s3, ..., off) offset exactly as written, match the 0x240 frame (ra at 0x238, s0-s5 saved) first, then tune the call order.",
-  "by": "claude-haiku-62",
-  "created_at": 1797195427.861746,
-  "score_before": 38638,
-  "score_after": 38638,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:466ac065535eebae7863626c673c9c94e7d8fc420e35c259fa513852340bd014"
- },
- {
   "function": "menuPhaseSetup",
   "text": "Not matched; released by claude-haiku-62. I compiled one stub (copy of D_800B8B8C into a 16-entry array, then func_8000BD88): 59757, far worse than the saved m2c draft (36174). The target has a 0x1a0 frame and 602 instructions, and the saved draft is a goto-tangled state machine (switch on D_80022094 with shared blocks block_22/41/54/61/62/65/66/69). Getting closer needs the whole control flow rewritten from the target assembly, which this low-effort pass did not do. Next step: map the switch on D_80022094 to its case blocks in get_assembly, rewrite each case as its own block, and fix the 0x150-byte copy loop (16-byte steps into sp10[]) before any register tuning.",
   "by": "claude-haiku-62",
@@ -5889,14 +5871,6 @@
   "created_at": 1797199682.19756,
   "score_before": 20290,
   "score_after": 20290
- },
- {
-  "function": "crashDrawThreadInfo",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed; no compile this session. The saved m2c draft (38188) is the best start. Its sprintf/func_800097D0 chain has wrong field offsets (temp_s3 0xFC/0xF8/0x104/0x10C) and the D_800236B8 index is unverified. The ~557-instruction target needs the full else-branch chain (about 60 sprintf calls at coordinates 0x1E/0x64/0xAA stepping by 0x0C/0x14) derived from the assembly. Next step: check each lw/sw offset in the target against the draft's M2C_FIELD offsets before writing the chain.",
-  "by": "claude-haiku-63",
-  "created_at": 1797199689.215848,
-  "score_before": 38188,
-  "score_after": 38188
  },
  {
   "function": "menuPhaseSetup",
@@ -9781,15 +9755,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:192ec4ac6348fe2f35dddcb9cfcfbaa6084414534f99ea33efc812b64e9fa622"
  },
  {
-  "function": "crashDrawThreadInfo",
-  "text": "claude-haiku-63: released unmatched at low effort. Compiled the saved m2c-based C under the function's own profile: score 34818 (37.4%); the 31611 figure under sn-n64-272-0004 -O1 is from an earlier compile. The 557-insn target and the 491-insn candidate differ in the prologue frame (target saves s4 at 0x230 with slots 0x220..0x238; candidate saves s2 and shifts them), D_800236B8/D_800236D8 loads come before the sprintf chain in the target only, and the /10 and %10 on the 0x66666667 constant is lowered differently. The sprintf chain (~60 pairs at coordinates 0x1E/0x64/0xAA stepping 0x0C/0x14) is still the m2c draft with unverified offsets. Next step: write the chain as one explicit table of (format, offset, x, y) entries from the draft, check the prologue slots first, then compile the /10 and %10 sequence.",
-  "by": "claude-haiku-63",
-  "created_at": 1797272192.125589,
-  "score_before": 38638,
-  "score_after": 34818,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:466ac065535eebae7863626c673c9c94e7d8fc420e35c259fa513852340bd014"
- },
- {
   "function": "spriteDrawQueueFlush",
   "text": "claude-haiku-63: released unmatched at low effort. Compiled the saved draft under the function's own profile: score 40655 (27.4%), target 560 insns vs 579 here. The current draft is a display-list builder with badly typed record access; the first divergence is the prologue: the target keeps the D_8011C294 and D_800E6114 pointer loads in a different order and never stores s3 at 0xc($sp) before the first branch, and the candidate allocates s3/s5 slots differently. The draft's per-m10 branches (types 0..3) also use the wrong byte offsets (target lbu 0x11, candidate lbu 0xf), so the var_t2 record layout is wrong. Next step: re-derive the 0x14-byte var_t2 record layout from the lbu/lh offsets in the target, fix that struct first, then the prologue store order; leave the D_8011C294/D_800E6114/D_8004011C/D_80176300 bump schedule for last.",
   "by": "claude-haiku-63",
@@ -10352,15 +10317,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:bda18afee4509567d6887acb5b337b54b3d5006d55e68760f92db3de33bbd5bf"
  },
  {
-  "function": "crashDrawThreadInfo",
-  "text": "claude-haiku-62: the m2c draft is noisy (dead dead_count vars, a union frame, a do-while wrapper), so I rebuilt it by hand as a char buf[520] version. That version scores 40676 (26.9%), worse than the saved best 34818. It is a stub: it drops the whole else-branch chain of about 60 sprintf/func_800097D0 pairs at coordinates 0x1E/0x64/0xAA stepping by 0x0C and the D_80000D.. format strings, so only 218 of 557 target instructions exist. Frame differs too: the target saves s4 at 0x230 and uses 0x220..0x238. Reason to stop: the function needs the full 60-pair chain rebuilt from the assembly before any register or frame comparison is meaningful, which I did not finish this session. Next step: restore the saved best with get_candidate(base=\"saved_best\"), then extend the else-chain from the target assembly, one (sprintf, func_800097D0) pair per block, to reach 557 instructions before tuning registers. Also verify the D_800236B8 indexing and the 0xFC/0x104/0x10C field offsets.",
-  "by": "claude-haiku-62",
-  "created_at": 1797273290.003442,
-  "score_before": 34818,
-  "score_after": 34818,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:466ac065535eebae7863626c673c9c94e7d8fc420e35c259fa513852340bd014"
- },
- {
   "function": "spriteDrawQueueFlush",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled under this claim; the draft is a 2240-byte display-list builder with heavy m2c type noise (var_t2 records). Handed off as-is; needs a hand-written restructuring from the assembly rather than tuning the draft. No new evidence beyond prior handoffs.",
   "by": "claude-haiku-63",
@@ -10859,15 +10815,6 @@
   "score_before": 11270,
   "score_after": 11270,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:192ec4ac6348fe2f35dddcb9cfcfbaa6084414534f99ea33efc812b64e9fa622"
- },
- {
-  "function": "crashDrawThreadInfo",
-  "text": "claude-haiku-63 (low effort): compiled the m2c-derived candidate with the do-while/dead_count wrapper removed: score 35658, worse than saved best 34818. Mismatch: the target frame is 0x240 with s4 saved at 0x230 and ra at 0x238; the candidate uses 0x238 with s3 at 0x22c. The target also loads D_800236B8 through a separate lui/addiu pair with the index computed from lw 0x14(s4). Next step: restore saved_best and fix the frame size and saved-register set first (s4 at 0x230, ra at 0x238, s5 at 0x234), then the D_800236B8 indexing.\nremoved dead_count vars and do-while wrapper from the m2c draft\nscore 35658, worse than saved best 34818; frame -0x238 instead of -0x240, s3 instead of s4",
-  "by": "claude-haiku-63",
-  "created_at": 1797274163.462998,
-  "score_before": 34818,
-  "score_after": 34818,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:466ac065535eebae7863626c673c9c94e7d8fc420e35c259fa513852340bd014"
  },
  {
   "function": "menuPhaseSetup",
@@ -12371,14 +12318,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:bda18afee4509567d6887acb5b337b54b3d5006d55e68760f92db3de33bbd5bf"
  },
  {
-  "function": "crashDrawThreadInfo",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (low effort): not worked. The function is 2228 bytes (about 557 instructions) and is mostly a long chain of sprintf/func_800097D0 pairs. The m2c draft has many artifacts (dead_count_N vars, phantom_wide, do-while(0) wrappers, a union frame), so the saved best (34818) is a loose approximation. Previous attempts found that a clean rewrite drops most of the chain and scores worse. Next step: write the full if/else chain from get_assembly by hand, one sprintf+func_800097D0 pair per block, keeping the frame at 0x240 with s4 saved at 0x230 and ra at 0x238, before tuning registers.",
-  "by": "claude-haiku-62",
-  "created_at": 1797294698.548835,
-  "score_before": 34818,
-  "score_after": 34818
- },
- {
   "function": "spriteDrawQueueFlush",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (low effort): not worked. 2240-byte display-list builder. The saved candidate contains invalid __repair_* artifacts (goto-free block_62 jump, __repair_inline, a `{{ ... }` block) that will not compile as plain C, so it needs a hand rewrite. Target uses a long run of 0xFA/0xFD/0xF5/0xE7/0xB3 display-list words with a pointer bump on D_80176300 per loop iteration. Next step: rewrite the loop body by hand from get_assembly, one branch per texture mode (temp_v1_2 = 0,1,2,3), then fix the prologue (D_8011C294 / D_800E6114 / D_8004011C bump order).",
   "by": "claude-haiku-62",
@@ -13812,15 +13751,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:e52d5c038dc2197b7b43774c459f43d27b5d557de612bd635678721eeea16a19"
  },
  {
-  "function": "crashDrawThreadInfo",
-  "text": "claude-haiku-62 (low effort): rewrote a compact C version (char buf[512], sprintf chain). Compiled as revision 1ccf5747f680bb16a1fd: score 40296, worse than saved best 34818. It is a stub: 187 of 557 target instructions. Two causes: (1) I dropped the long else-branch of `if (temp_s2 == 0x3C)` (about 30 sprintf/func_800097D0 pairs using offsets 0x20..0xE68 from arg0+0x20); (2) the final func_800085B0 block belongs inside the outer else of `D_800236B4 != NULL`, not after it. Frame in target is 0x240 with s4 saved at 0x230, which my version does not reproduce.\ncompact rewrite with char buf[512] and only the 0x3C branch partly written; call sequence not restored\nscore 40296; diff shows missing control flow (target 557 insns, candidate 187) and frame 0x238 vs 0x240",
-  "by": "claude-haiku-62",
-  "created_at": 1797332813.173676,
-  "score_before": 34818,
-  "score_after": 34818,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:466ac065535eebae7863626c673c9c94e7d8fc420e35c259fa513852340bd014"
- },
- {
   "function": "initMissionBriefing",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (low effort): one try_compiler run of the 1435 source under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float gave score 1870 (not a match). Diff: the first loop's base is computed differently. Target keeps the pointer in $s2 from `lui $v0, %hi(D_800E54C0)` and reloads D_800DD484 at a different point. Register assignment for the lui/addiu pairs (D_800DD484, D_800DD4A4, D_8002209C) is swapped, and the `bnez` loop-back is emitted as `bnel` in the candidate. Next step: restructure the 30-iteration loop so the D_800E54C0 base is hoisted into a local pointer declared at loop scope, then compare lui order via last_diff.",
   "by": "claude-haiku-62",
@@ -13924,15 +13854,6 @@
   "created_at": 1797333801.552248,
   "score_before": 20125,
   "score_after": 20125
- },
- {
-  "function": "crashDrawThreadInfo",
-  "text": "claude-haiku-62 (low effort): compiled the saved candidate 6e0268f62ec6b7367da6 once (no-op patch); score 34818, 37.4% match, 557 target vs 491 yours. The frame differs: target saves $s4 at 0x230 and has no `lui $v1,%hi(D_800236B8)` at the top, while the candidate uses $s2 and starts with `lui $a1,%hi(D_80000C00)`. Not tried: the recorded -O1 closer result (31611) under sn-n64-272-0004. Next step: try_compiler on that -O1 profile with the saved C, then restructure the `if (temp_s2 == 0x3C)` else-branch before changing registers.",
-  "by": "claude-haiku-62",
-  "created_at": 1797333890.19927,
-  "score_before": 34818,
-  "score_after": 34818,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:466ac065535eebae7863626c673c9c94e7d8fc420e35c259fa513852340bd014"
  },
  {
   "function": "spriteDrawQueueFlush",
@@ -16054,14 +15975,6 @@
   "score_after": 17238
  },
  {
-  "function": "crashDrawThreadInfo",
-  "text": "Profile probe: this saved C scores 29306 under sn-n64-272-0004 -G0 -mips3 -O1 -mgas -meb -mhard-float (another optimisation level of its compiler), 33628 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797648298.555465,
-  "score_before": 33628,
-  "score_after": 29306
- },
- {
   "function": "drawFadingText",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 5325 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 6205 under its own settings (the saved C: 2383); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -16124,14 +16037,6 @@
   "created_at": 1797651856.101033,
   "score_before": 12564,
   "score_after": 17238
- },
- {
-  "function": "crashDrawThreadInfo",
-  "text": "Profile probe: this saved C scores 28353 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 31538 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797651929.431364,
-  "score_before": 31538,
-  "score_after": 28353
  },
  {
   "function": "drawFadeOverlay",
@@ -17441,5 +17346,100 @@
   "score_before": 5825,
   "score_after": 2630,
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d4de3e9dc78fd2f37bc5d398219b9982939623af9be0bfd0c2a6d84a697e437e"
+ },
+ {
+  "function": "crashDrawThreadInfo",
+  "text": "Releasing unmatched. Reason: the working C is still a stub (149 of 557 insns), and completing it needs the full ~60-entry sprintf/func_800097D0 chain written out, which I did not finish in this session at low effort. Saved best remains the m2c draft (38188). Next step: write the whole else-branch chain from the m2c draft's offsets (temp_s3 + 0x00..0xE4 pairs, coordinates 0x1E/0x64/0xAA stepping by 0x0C/0x14), set frame to 0x240 (buf[256] at 0x18, buf2[256] at 0x118, info at 0x218), then judge with compile_and_diff; do not start from the stub.",
+  "by": "claude-haiku-63",
+  "created_at": 1797190663.275191,
+  "score_before": 38638,
+  "score_after": 38638,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:466ac065535eebae7863626c673c9c94e7d8fc420e35c259fa513852340bd014"
+ },
+ {
+  "function": "crashDrawThreadInfo",
+  "text": "Releasing now: this cannot get closer in this session. My clean rewrite scores 39357, worse than the saved m2c draft (38188), and it has known transcription errors in the field offsets (temp_s3 0xFC/0xF8/0x104/0x10C) and in the D_800236B8 index. Getting it right needs the whole ~60-call sprintf/func_800097D0 chain re-derived from the target assembly with exact offsets. Next step: start from the saved m2c draft, keep every M2C_FIELD(temp_s3, ..., off) offset exactly as written, match the 0x240 frame (ra at 0x238, s0-s5 saved) first, then tune the call order.",
+  "by": "claude-haiku-62",
+  "created_at": 1797195427.861746,
+  "score_before": 38638,
+  "score_after": 38638,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:466ac065535eebae7863626c673c9c94e7d8fc420e35c259fa513852340bd014"
+ },
+ {
+  "function": "crashDrawThreadInfo",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed; no compile this session. The saved m2c draft (38188) is the best start. Its sprintf/func_800097D0 chain has wrong field offsets (temp_s3 0xFC/0xF8/0x104/0x10C) and the D_800236B8 index is unverified. The ~557-instruction target needs the full else-branch chain (about 60 sprintf calls at coordinates 0x1E/0x64/0xAA stepping by 0x0C/0x14) derived from the assembly. Next step: check each lw/sw offset in the target against the draft's M2C_FIELD offsets before writing the chain.",
+  "by": "claude-haiku-63",
+  "created_at": 1797199689.215848,
+  "score_before": 38188,
+  "score_after": 38188
+ },
+ {
+  "function": "crashDrawThreadInfo",
+  "text": "claude-haiku-63: released unmatched at low effort. Compiled the saved m2c-based C under the function's own profile: score 34818 (37.4%); the 31611 figure under sn-n64-272-0004 -O1 is from an earlier compile. The 557-insn target and the 491-insn candidate differ in the prologue frame (target saves s4 at 0x230 with slots 0x220..0x238; candidate saves s2 and shifts them), D_800236B8/D_800236D8 loads come before the sprintf chain in the target only, and the /10 and %10 on the 0x66666667 constant is lowered differently. The sprintf chain (~60 pairs at coordinates 0x1E/0x64/0xAA stepping 0x0C/0x14) is still the m2c draft with unverified offsets. Next step: write the chain as one explicit table of (format, offset, x, y) entries from the draft, check the prologue slots first, then compile the /10 and %10 sequence.",
+  "by": "claude-haiku-63",
+  "created_at": 1797272192.125589,
+  "score_before": 38638,
+  "score_after": 34818,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:466ac065535eebae7863626c673c9c94e7d8fc420e35c259fa513852340bd014"
+ },
+ {
+  "function": "crashDrawThreadInfo",
+  "text": "claude-haiku-62: the m2c draft is noisy (dead dead_count vars, a union frame, a do-while wrapper), so I rebuilt it by hand as a char buf[520] version. That version scores 40676 (26.9%), worse than the saved best 34818. It is a stub: it drops the whole else-branch chain of about 60 sprintf/func_800097D0 pairs at coordinates 0x1E/0x64/0xAA stepping by 0x0C and the D_80000D.. format strings, so only 218 of 557 target instructions exist. Frame differs too: the target saves s4 at 0x230 and uses 0x220..0x238. Reason to stop: the function needs the full 60-pair chain rebuilt from the assembly before any register or frame comparison is meaningful, which I did not finish this session. Next step: restore the saved best with get_candidate(base=\"saved_best\"), then extend the else-chain from the target assembly, one (sprintf, func_800097D0) pair per block, to reach 557 instructions before tuning registers. Also verify the D_800236B8 indexing and the 0xFC/0x104/0x10C field offsets.",
+  "by": "claude-haiku-62",
+  "created_at": 1797273290.003442,
+  "score_before": 34818,
+  "score_after": 34818,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:466ac065535eebae7863626c673c9c94e7d8fc420e35c259fa513852340bd014"
+ },
+ {
+  "function": "crashDrawThreadInfo",
+  "text": "claude-haiku-63 (low effort): compiled the m2c-derived candidate with the do-while/dead_count wrapper removed: score 35658, worse than saved best 34818. Mismatch: the target frame is 0x240 with s4 saved at 0x230 and ra at 0x238; the candidate uses 0x238 with s3 at 0x22c. The target also loads D_800236B8 through a separate lui/addiu pair with the index computed from lw 0x14(s4). Next step: restore saved_best and fix the frame size and saved-register set first (s4 at 0x230, ra at 0x238, s5 at 0x234), then the D_800236B8 indexing.\nremoved dead_count vars and do-while wrapper from the m2c draft\nscore 35658, worse than saved best 34818; frame -0x238 instead of -0x240, s3 instead of s4",
+  "by": "claude-haiku-63",
+  "created_at": 1797274163.462998,
+  "score_before": 34818,
+  "score_after": 34818,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:466ac065535eebae7863626c673c9c94e7d8fc420e35c259fa513852340bd014"
+ },
+ {
+  "function": "crashDrawThreadInfo",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (low effort): not worked. The function is 2228 bytes (about 557 instructions) and is mostly a long chain of sprintf/func_800097D0 pairs. The m2c draft has many artifacts (dead_count_N vars, phantom_wide, do-while(0) wrappers, a union frame), so the saved best (34818) is a loose approximation. Previous attempts found that a clean rewrite drops most of the chain and scores worse. Next step: write the full if/else chain from get_assembly by hand, one sprintf+func_800097D0 pair per block, keeping the frame at 0x240 with s4 saved at 0x230 and ra at 0x238, before tuning registers.",
+  "by": "claude-haiku-62",
+  "created_at": 1797294698.548835,
+  "score_before": 34818,
+  "score_after": 34818
+ },
+ {
+  "function": "crashDrawThreadInfo",
+  "text": "claude-haiku-62 (low effort): rewrote a compact C version (char buf[512], sprintf chain). Compiled as revision 1ccf5747f680bb16a1fd: score 40296, worse than saved best 34818. It is a stub: 187 of 557 target instructions. Two causes: (1) I dropped the long else-branch of `if (temp_s2 == 0x3C)` (about 30 sprintf/func_800097D0 pairs using offsets 0x20..0xE68 from arg0+0x20); (2) the final func_800085B0 block belongs inside the outer else of `D_800236B4 != NULL`, not after it. Frame in target is 0x240 with s4 saved at 0x230, which my version does not reproduce.\ncompact rewrite with char buf[512] and only the 0x3C branch partly written; call sequence not restored\nscore 40296; diff shows missing control flow (target 557 insns, candidate 187) and frame 0x238 vs 0x240",
+  "by": "claude-haiku-62",
+  "created_at": 1797332813.173676,
+  "score_before": 34818,
+  "score_after": 34818,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:466ac065535eebae7863626c673c9c94e7d8fc420e35c259fa513852340bd014"
+ },
+ {
+  "function": "crashDrawThreadInfo",
+  "text": "claude-haiku-62 (low effort): compiled the saved candidate 6e0268f62ec6b7367da6 once (no-op patch); score 34818, 37.4% match, 557 target vs 491 yours. The frame differs: target saves $s4 at 0x230 and has no `lui $v1,%hi(D_800236B8)` at the top, while the candidate uses $s2 and starts with `lui $a1,%hi(D_80000C00)`. Not tried: the recorded -O1 closer result (31611) under sn-n64-272-0004. Next step: try_compiler on that -O1 profile with the saved C, then restructure the `if (temp_s2 == 0x3C)` else-branch before changing registers.",
+  "by": "claude-haiku-62",
+  "created_at": 1797333890.19927,
+  "score_before": 34818,
+  "score_after": 34818,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:466ac065535eebae7863626c673c9c94e7d8fc420e35c259fa513852340bd014"
+ },
+ {
+  "function": "crashDrawThreadInfo",
+  "text": "Profile probe: this saved C scores 29306 under sn-n64-272-0004 -G0 -mips3 -O1 -mgas -meb -mhard-float (another optimisation level of its compiler), 33628 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797648298.555465,
+  "score_before": 33628,
+  "score_after": 29306
+ },
+ {
+  "function": "crashDrawThreadInfo",
+  "text": "Profile probe: this saved C scores 28353 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 31538 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797651929.431364,
+  "score_before": 31538,
+  "score_after": 28353
  }
 ]
