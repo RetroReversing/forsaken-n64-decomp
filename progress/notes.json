@@ -2314,15 +2314,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:339dfcf179509c56cdbf87144a52cad2cd8005c274b5864f7637b2edb730a0e4"
  },
  {
-  "function": "saveMenuEnter",
-  "text": "Typed rewrite with s32 globals and s8-offset field access, with the D_80176334/D_800E4B28 init reordered (1985 both). Neighbours use -O1 (fresh -O1 draft 2380). Mismatch is in pointer-register assignment: target loads D_80176334 via $v0 and D_800E4B28 via $v1, ours swaps them.\nNo change from 1985 in two compiles; remaining diff is regalloc of the two lui bases plus branch shape (target bnel/beql chain vs ours bnez/beq).",
-  "by": "claude-haiku-62",
-  "created_at": 1797185207.981892,
-  "score_before": 1985,
-  "score_after": 1985,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0736616f0e6e50e5878ffc01b4b5f3eff3891d2e2e2e2ce8362a1bbee8484579"
- },
- {
   "function": "menuSlotsRefresh",
   "text": "Best 1675 (revision 358f587b70777343366d): do-while i=0..0x1E calling func_800C6044(D_800E54C0[D_800DD484[i]*2], 0), then p = D_800DC6E8 + D_8004015A*6 + D_80040158*2; D_800220A9 = p[1]; then the D_80022098==0x1D block (D_800E5460=&D_800E2FB8; D_8002209C &= ~0x2000). Remaining diff: target keeps D_800E54C0 in s2 and D_800DD484 in s1; candidate swaps them. Tried and worse: local pointer t=D_800E54C0 (2260), for-loop with p[i] (2825), reordered p terms (1870), local q=D_800DD484 pointer (2120). Next step: try a pointer-iterating loop (u8 *q = D_800DD484 + i, advance q per iteration) or split D_800220A9 store before the loop.",
   "by": "claude-haiku-63",
@@ -3928,15 +3919,6 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0a4d59ae705e629bc62d78953d501fac4e012eb27d0ff6b88a5350401c67846f"
  },
  {
-  "function": "saveMenuEnter",
-  "text": "Haiku-63: new best 1260 (77.8%) under the function's own -O2 profile, down from saved 1985. Source: D_80176334 = D_800E4B28; f = *(s32*)(D_800E4B28+0x1C) read before the D_80176324=3 and D_8017632C=0 stores, D_80177778 = f after them; r = func_800C5968(&D_80176324); `if ((u32)(r-3)<2U || r==6 || r==0xA) D_800E545C = D_800E3EF8; else if (r!=0) {struct block; return;} else if (D_800E5A50<=0) D_800E545C = D_800E43D0;`. Remaining diff: target has the `||` test as bnel/beql with the lui %hi(D_800E545C) hoisted before the test, and our test compiles to xori/sltiu/or/bnez. Also the two lui bases (D_80176334 vs D_800E4B28) are swapped between $v0/$v1. Tried at -O1: 1820/2120/2295 (worse); separate early-return ifs are worse at both levels. Next step: rewrite the r==6 / r==0xA test as `if (r == 6 || r == 0xA)` in its own branch before the (r-3)<2 test, and try the D_800E545C pointer as a local `u8 **slot = &D_800E545C` to match the lui reuse.",
-  "by": "claude-haiku-63",
-  "created_at": 1797193687.142013,
-  "score_before": 1985,
-  "score_after": 1260,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0736616f0e6e50e5878ffc01b4b5f3eff3891d2e2e2e2ce8362a1bbee8484579"
- },
- {
   "function": "memBlockPoolInit",
   "text": "Haiku-63: released early. My rewrite (3605) is worse than saved best 1410 and should not be the start. Its errors: the zero-store base uses %lo(D_800E4D80+0x14) on the array symbol instead of a plain base plus 0x14 field offset, and the D_800E5380 pointer chain is reordered. Next step: restore saved_best (1410) with get_candidate(base=\"saved_best\") and change only the zero-store line to `*(s32 *)((u8 *)D_800E4D80 + i * 0x18 + 0x14) = 0;`, then compile.",
   "by": "claude-haiku-63",
@@ -5181,15 +5163,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:339dfcf179509c56cdbf87144a52cad2cd8005c274b5864f7637b2edb730a0e4"
  },
  {
-  "function": "saveMenuEnter",
-  "text": "Best 335 (94.1%) at revision 68527de3d1ebc93f23c3: goto-based shape `if ((u32)(r-3)<2U) goto taken; if (r==6) goto taken; if (r!=0xA) goto other; taken: D_800E545C=D_800E3EF8; return; other: if (r!=0) {...return;} if (D_800E5A50<=0) D_800E545C=D_800E43D0;`. Remaining diff is register allocation only: target uses $v0 for the D_80176334 base and $v1 for D_800E4B28 (ours swaps them), plus lui a0/D_80176324 placement. Tried and worse: -O1 profile (1500); local pointer p=D_800E4B28 (480); local-temp and split-store variants (415/455). Next step: the target stores D_80176334 before the lw of 0x1c, so the lw must stay after the store; try an explicit `u8 *base = D_800E4B28` used only for the lw while D_80176334 is assigned from the global, to change which lui is allocated first.",
-  "by": "claude-haiku-62",
-  "created_at": 1797197425.606739,
-  "score_before": 1260,
-  "score_after": 335,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0736616f0e6e50e5878ffc01b4b5f3eff3891d2e2e2e2ce8362a1bbee8484579"
- },
- {
   "function": "memBlockPoolInit",
   "text": "Haiku-63 (session 2): Best under -O2 is revision 5f083b32e2310443f8f4 at 1595 (72.5%), still worse than saved 1410. It uses a global struct `Holder {Node *head; s32 tail;}` for D_800E5380 (head store, tail=0), a 6-word `Ent` struct with `.f` zeroing in the loop, and a local `start = D_80022070` reused for two fields. Remaining diff: the target loads D_80022070 into $a0 right after `sw $zero`, and loads D_80022078 into $a1 later; the target also keeps `lui $s1,%hi(D_800E5380)` live across the call. Tried and worse: u8-array loop base with +0x14 folded into the symbol (3605); pointer-to-s32 global (3295/3150); -O1 with the same source (2215). Next step: from revision 5f083b32e2310443f8f4, try a second load of D_80022070 directly in the field stores (no local) and move `D_800E5380.tail = 0` after the `start` loads, to match the target's store order.",
   "by": "claude-haiku-63",
@@ -6164,15 +6137,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:1f24ff0cefb15f3cdca25faf5080f3a858f4fc79d11107918f920d9f13bbe451"
  },
  {
-  "function": "saveMenuEnter",
-  "text": "claude-haiku-62 (session 2): saved best 335 stays (goto-shape). -O1 profile draft scores 575, worse, so keep -O2. Tried: hoisting `f = *(D_800E4B28+0x1C)` before the D_80176334 store (1075, worse); a local `u8 *p = D_800E4B28` (480, worse). Remaining diff is only the $v0/$v1 assignment of the two lui bases (target: D_80176334 via $v0, D_800E4B28 via $v1) and the bnel/beql branch shape. Next step: try the statement order that makes the D_800E4B28 base get the lower register, e.g. load D_80176334 address through a separate pointer variable written after the D_800E4B28 load.",
-  "by": "claude-haiku-62",
-  "created_at": 1797203919.738322,
-  "score_before": 335,
-  "score_after": 335,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0736616f0e6e50e5878ffc01b4b5f3eff3891d2e2e2e2ce8362a1bbee8484579"
- },
- {
   "function": "func_800C55F8",
   "text": "claude-haiku-63 (session 3): stalled, saved best 300 unchanged. Tried: try_compiler at -O1 with the saved 300 source \u2192 1025 (worse, confirms -O2). Tried: arg0 copied to local `u8 *base` first, buffer ptr and `var_s0 = base+0xE` after \u2192 715 (worse). Target saves s3 (arg0) before s4 (arg1) and does `move $s3,$a0` then `move $s4,$a1` first; ours saves s4 first. Next step: keep the saved-300 source and try `s32 *`-free reorder where arg0 is moved to a local before the arg1 copy (declaration order of the locals matters for s3/s4 allocation), using try_local_repairs on revision 1f7b11b626ff8bb55050.",
   "by": "claude-haiku-63",
@@ -6419,15 +6383,6 @@
   "score_before": 2331,
   "score_after": 1155,
   "handoff_inputs": "62cf1bd396ce7b4e676588b92a55216ec4c8910fdfd7178a7a3e56fcfed08d4b:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7a95cffd440434d64123147a882b19aef320f5e984bff1465b26b975a6ba97c2"
- },
- {
-  "function": "saveMenuEnter",
-  "text": "Haiku-63: Compiled the saved 335 C at its own -O2 profile: still 335 (94.1%), unchanged. The -O1 neighbour-profile draft scores 575 (not better). Remaining diff is only register assignment: target uses $v0 for the D_80176334 base and $v1 for the D_800E4B28 base (ours swaps them), plus `lui $a0,%hi(D_80176324)` placed before `lw`. Not matched. Next step: at -O2, try the D_80176334 store as the last statement before the func_800C5968 call (so the $v0 base is live first); do not retry the -O1 profile.",
-  "by": "claude-haiku-63",
-  "created_at": 1797204861.36424,
-  "score_before": 335,
-  "score_after": 335,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0736616f0e6e50e5878ffc01b4b5f3eff3891d2e2e2e2ce8362a1bbee8484579"
  },
  {
   "function": "debugPrintHardwareInfo",
@@ -11411,15 +11366,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4d89a864e286cc25a243847bedafbd902408c49364e1b174c7714cf3946cc683"
  },
  {
-  "function": "saveMenuEnter",
-  "text": "claude-haiku-5-5: fresh -O1 draft of the saved candidate scores 575, worse than -O2's 335, so keep -O2. Recompiled the saved candidate at -O2: 335 (94.1%), unchanged. Remaining diff: the target uses $v0 for the D_80176334 base and $v1 for the D_800E4B28 base (ours swaps them), and `lui $a0,%hi(D_80176324)` comes before the `lw`. The `lui $v1, 0x800e` in the target is an unsymbolled address for D_800E545C, which our code renders with a symbol. Untested next step: write the D_800E545C stores through a `u8 **` alias (for example `*(u8 **)&D_800E545C = ...`) so the relocation rendering changes, then retry the base-register swap with try_local_repairs. Not matched.\n\nclaude-haiku-5-5: stopping here, no closer than 335 under -O2. Tried this session: -O1 profile (575, worse); `*(u8 **)&D_800E545C` alias (335, no change). Earlier sessions tried the hoisted field load (1075) and a local base pointer (480). The remaining diff is only the $v0/$v1 assignment of the two lui bases plus the `lui $a0` placement. I did not get try_local_repairs to run. Next step: try_local_repairs(family=\"paired_integer_lifetimes\") on the saved candidate.",
-  "by": "claude-haiku-62",
-  "created_at": 1797288412.628585,
-  "score_before": 335,
-  "score_after": 335,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0736616f0e6e50e5878ffc01b4b5f3eff3891d2e2e2e2ce8362a1bbee8484579"
- },
- {
   "function": "menuSlotsRefresh",
   "text": "Not matched; saved best 685 (rev 34c05ccdf15a) remains the lowest. This session: a for-loop rewrite of the first loop scored 1680 (worse, same asm shape). Base-register swap is unchanged in every variant: target puts &D_800E54C0 in $s2 and D_800DD484 in $s1 (the first lui in the target is D_800E54C0). Next step: try declaring/using D_800E54C0 before D_800DD484 in source order (e.g. a file-scope or local typed alias referenced first in the function), starting from saved_best, not the 1680 candidate.",
   "by": "claude-haiku-62",
@@ -11733,15 +11679,6 @@
   "score_before": 1710,
   "score_after": 1710,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4d89a864e286cc25a243847bedafbd902408c49364e1b174c7714cf3946cc683"
- },
- {
-  "function": "saveMenuEnter",
-  "text": "claude-haiku-62 (low effort), no improvement over saved best 335. Tried two more reorderings: (a) local `u8 *p = D_800E4B28` temp, scored 480; (b) moving `D_80176334 = D_800E4B28` after the D_80177778 store, scored 1435 (the compiler then hoists the lui for D_80176324 and the f load differently). Both are worse, so the saved 335 source is the start point. The target emits `lui $v0,%hi(D_80176334)` first, then `lui $v1,%hi(D_800E4B28)` + addiu, then `lui $a0,%hi(D_80176324)`, `sw $ra`, `sw $v1,%lo(D_80176334)($v0)`, `lw $v1,0x1c($v1)`. Next step: from saved 335, try the D_80176334 store through a separate pointer-typed global view or accept the $v0/$v1 swap as a register-allocation issue; try compiler_experiments on the -O2 scheduling flag before more source reorders.",
-  "by": "claude-haiku-62",
-  "created_at": 1797290026.314367,
-  "score_before": 335,
-  "score_after": 335,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0736616f0e6e50e5878ffc01b4b5f3eff3891d2e2e2e2ce8362a1bbee8484579"
  },
  {
   "function": "menuSlotsRefresh",
@@ -16973,15 +16910,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:4d89a864e286cc25a243847bedafbd902408c49364e1b174c7714cf3946cc683"
  },
  {
-  "function": "saveMenuEnter",
-  "text": "Claude Haiku session (after restart): saved best 335 (94.1%) rechecked. Compiled a version with the assignments reordered (gMenuMode/gMenuRowBase/gSavedSceneDataPtr stores before the pakCheckSaveFiles call, f read inline); still 335, with the same register swap of the gCurrentDataSet/gMenuPageInfo lui pair (target uses $v0 for gCurrentDataSet, $v1 for gMenuPageInfo). Remaining real difference is row 24: target has `lui $v1,0x800e` (a plain 0x800E0000 constant, probably a compare or store with a non-symbol address) where mine has `lui $v1,%hi(gCurrentMenuPtr)`. Next step: from saved 335, keep the source and replace the gCurrentMenuPtr store on the taken path so the 0x800E0000 hi is emitted as a raw constant (e.g. `*(u8 **)0x800E0000` style address on the path after the beql), then recheck the lui order.",
-  "by": "claude-haiku-62",
-  "created_at": 1797808380.556809,
-  "score_before": 335,
-  "score_after": 335,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:0736616f0e6e50e5878ffc01b4b5f3eff3891d2e2e2e2ce8362a1bbee8484579"
- },
- {
   "function": "menuSlotsRefresh",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claude Haiku session: tried the saved C under sn-n64-272-0006 via try_compiler with mode loaded once (mode = gPhaseIndex before the if): score 720, worse than the function's own profile (675). Diff shows the target loads D_800E54C0 before D_800DD484 and gSlotCountdown before slotFrameCount, i.e. the global access order is reversed from mine, and gPhaseIndex is loaded after the D_800220A9 store. Next step: under sn-n64-272-0006 try the saved C with the two array indexes swapped in source order, and move the gPhaseIndex read to after the D_800220A9 store.",
   "by": "claude-haiku-62",
@@ -17441,5 +17369,77 @@
   "score_before": 5825,
   "score_after": 2630,
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d4de3e9dc78fd2f37bc5d398219b9982939623af9be0bfd0c2a6d84a697e437e"
+ },
+ {
+  "function": "saveMenuEnter",
+  "text": "Typed rewrite with s32 globals and s8-offset field access, with the D_80176334/D_800E4B28 init reordered (1985 both). Neighbours use -O1 (fresh -O1 draft 2380). Mismatch is in pointer-register assignment: target loads D_80176334 via $v0 and D_800E4B28 via $v1, ours swaps them.\nNo change from 1985 in two compiles; remaining diff is regalloc of the two lui bases plus branch shape (target bnel/beql chain vs ours bnez/beq).",
+  "by": "claude-haiku-62",
+  "created_at": 1797185207.981892,
+  "score_before": 1985,
+  "score_after": 1985,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0736616f0e6e50e5878ffc01b4b5f3eff3891d2e2e2e2ce8362a1bbee8484579"
+ },
+ {
+  "function": "saveMenuEnter",
+  "text": "Haiku-63: new best 1260 (77.8%) under the function's own -O2 profile, down from saved 1985. Source: D_80176334 = D_800E4B28; f = *(s32*)(D_800E4B28+0x1C) read before the D_80176324=3 and D_8017632C=0 stores, D_80177778 = f after them; r = func_800C5968(&D_80176324); `if ((u32)(r-3)<2U || r==6 || r==0xA) D_800E545C = D_800E3EF8; else if (r!=0) {struct block; return;} else if (D_800E5A50<=0) D_800E545C = D_800E43D0;`. Remaining diff: target has the `||` test as bnel/beql with the lui %hi(D_800E545C) hoisted before the test, and our test compiles to xori/sltiu/or/bnez. Also the two lui bases (D_80176334 vs D_800E4B28) are swapped between $v0/$v1. Tried at -O1: 1820/2120/2295 (worse); separate early-return ifs are worse at both levels. Next step: rewrite the r==6 / r==0xA test as `if (r == 6 || r == 0xA)` in its own branch before the (r-3)<2 test, and try the D_800E545C pointer as a local `u8 **slot = &D_800E545C` to match the lui reuse.",
+  "by": "claude-haiku-63",
+  "created_at": 1797193687.142013,
+  "score_before": 1985,
+  "score_after": 1260,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0736616f0e6e50e5878ffc01b4b5f3eff3891d2e2e2e2ce8362a1bbee8484579"
+ },
+ {
+  "function": "saveMenuEnter",
+  "text": "Best 335 (94.1%) at revision 68527de3d1ebc93f23c3: goto-based shape `if ((u32)(r-3)<2U) goto taken; if (r==6) goto taken; if (r!=0xA) goto other; taken: D_800E545C=D_800E3EF8; return; other: if (r!=0) {...return;} if (D_800E5A50<=0) D_800E545C=D_800E43D0;`. Remaining diff is register allocation only: target uses $v0 for the D_80176334 base and $v1 for D_800E4B28 (ours swaps them), plus lui a0/D_80176324 placement. Tried and worse: -O1 profile (1500); local pointer p=D_800E4B28 (480); local-temp and split-store variants (415/455). Next step: the target stores D_80176334 before the lw of 0x1c, so the lw must stay after the store; try an explicit `u8 *base = D_800E4B28` used only for the lw while D_80176334 is assigned from the global, to change which lui is allocated first.",
+  "by": "claude-haiku-62",
+  "created_at": 1797197425.606739,
+  "score_before": 1260,
+  "score_after": 335,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0736616f0e6e50e5878ffc01b4b5f3eff3891d2e2e2e2ce8362a1bbee8484579"
+ },
+ {
+  "function": "saveMenuEnter",
+  "text": "claude-haiku-62 (session 2): saved best 335 stays (goto-shape). -O1 profile draft scores 575, worse, so keep -O2. Tried: hoisting `f = *(D_800E4B28+0x1C)` before the D_80176334 store (1075, worse); a local `u8 *p = D_800E4B28` (480, worse). Remaining diff is only the $v0/$v1 assignment of the two lui bases (target: D_80176334 via $v0, D_800E4B28 via $v1) and the bnel/beql branch shape. Next step: try the statement order that makes the D_800E4B28 base get the lower register, e.g. load D_80176334 address through a separate pointer variable written after the D_800E4B28 load.",
+  "by": "claude-haiku-62",
+  "created_at": 1797203919.738322,
+  "score_before": 335,
+  "score_after": 335,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0736616f0e6e50e5878ffc01b4b5f3eff3891d2e2e2e2ce8362a1bbee8484579"
+ },
+ {
+  "function": "saveMenuEnter",
+  "text": "Haiku-63: Compiled the saved 335 C at its own -O2 profile: still 335 (94.1%), unchanged. The -O1 neighbour-profile draft scores 575 (not better). Remaining diff is only register assignment: target uses $v0 for the D_80176334 base and $v1 for the D_800E4B28 base (ours swaps them), plus `lui $a0,%hi(D_80176324)` placed before `lw`. Not matched. Next step: at -O2, try the D_80176334 store as the last statement before the func_800C5968 call (so the $v0 base is live first); do not retry the -O1 profile.",
+  "by": "claude-haiku-63",
+  "created_at": 1797204861.36424,
+  "score_before": 335,
+  "score_after": 335,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0736616f0e6e50e5878ffc01b4b5f3eff3891d2e2e2e2ce8362a1bbee8484579"
+ },
+ {
+  "function": "saveMenuEnter",
+  "text": "claude-haiku-5-5: fresh -O1 draft of the saved candidate scores 575, worse than -O2's 335, so keep -O2. Recompiled the saved candidate at -O2: 335 (94.1%), unchanged. Remaining diff: the target uses $v0 for the D_80176334 base and $v1 for the D_800E4B28 base (ours swaps them), and `lui $a0,%hi(D_80176324)` comes before the `lw`. The `lui $v1, 0x800e` in the target is an unsymbolled address for D_800E545C, which our code renders with a symbol. Untested next step: write the D_800E545C stores through a `u8 **` alias (for example `*(u8 **)&D_800E545C = ...`) so the relocation rendering changes, then retry the base-register swap with try_local_repairs. Not matched.\n\nclaude-haiku-5-5: stopping here, no closer than 335 under -O2. Tried this session: -O1 profile (575, worse); `*(u8 **)&D_800E545C` alias (335, no change). Earlier sessions tried the hoisted field load (1075) and a local base pointer (480). The remaining diff is only the $v0/$v1 assignment of the two lui bases plus the `lui $a0` placement. I did not get try_local_repairs to run. Next step: try_local_repairs(family=\"paired_integer_lifetimes\") on the saved candidate.",
+  "by": "claude-haiku-62",
+  "created_at": 1797288412.628585,
+  "score_before": 335,
+  "score_after": 335,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0736616f0e6e50e5878ffc01b4b5f3eff3891d2e2e2e2ce8362a1bbee8484579"
+ },
+ {
+  "function": "saveMenuEnter",
+  "text": "claude-haiku-62 (low effort), no improvement over saved best 335. Tried two more reorderings: (a) local `u8 *p = D_800E4B28` temp, scored 480; (b) moving `D_80176334 = D_800E4B28` after the D_80177778 store, scored 1435 (the compiler then hoists the lui for D_80176324 and the f load differently). Both are worse, so the saved 335 source is the start point. The target emits `lui $v0,%hi(D_80176334)` first, then `lui $v1,%hi(D_800E4B28)` + addiu, then `lui $a0,%hi(D_80176324)`, `sw $ra`, `sw $v1,%lo(D_80176334)($v0)`, `lw $v1,0x1c($v1)`. Next step: from saved 335, try the D_80176334 store through a separate pointer-typed global view or accept the $v0/$v1 swap as a register-allocation issue; try compiler_experiments on the -O2 scheduling flag before more source reorders.",
+  "by": "claude-haiku-62",
+  "created_at": 1797290026.314367,
+  "score_before": 335,
+  "score_after": 335,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0736616f0e6e50e5878ffc01b4b5f3eff3891d2e2e2e2ce8362a1bbee8484579"
+ },
+ {
+  "function": "saveMenuEnter",
+  "text": "Claude Haiku session (after restart): saved best 335 (94.1%) rechecked. Compiled a version with the assignments reordered (gMenuMode/gMenuRowBase/gSavedSceneDataPtr stores before the pakCheckSaveFiles call, f read inline); still 335, with the same register swap of the gCurrentDataSet/gMenuPageInfo lui pair (target uses $v0 for gCurrentDataSet, $v1 for gMenuPageInfo). Remaining real difference is row 24: target has `lui $v1,0x800e` (a plain 0x800E0000 constant, probably a compare or store with a non-symbol address) where mine has `lui $v1,%hi(gCurrentMenuPtr)`. Next step: from saved 335, keep the source and replace the gCurrentMenuPtr store on the taken path so the 0x800E0000 hi is emitted as a raw constant (e.g. `*(u8 **)0x800E0000` style address on the path after the beql), then recheck the lui order.",
+  "by": "claude-haiku-62",
+  "created_at": 1797808380.556809,
+  "score_before": 335,
+  "score_after": 335,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:0736616f0e6e50e5878ffc01b4b5f3eff3891d2e2e2e2ce8362a1bbee8484579"
  }
 ]
