@@ -2278,15 +2278,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d4c9e3de0be5dd97f95bf3686fcd255fbc03cae03ef2775a06fb5a464f8a8444"
  },
  {
-  "function": "textureScrollUpdate",
-  "text": "Best now 2845 (revision 145d02294b8c7186a6ad): dst = base + D_800E4CF0*0xC0 computed before the D_800DCDF4 update, loop over dst += 0x10 with 12 iterations. Tried and worse: indexed store form (base+off+i*0x10+8) scored 3130. Remaining diff: target keeps the D_800DC1D8 address in a register (lui v0 / addiu t0) and reloads D_800E4CF0 for the multiply, with a2 as the loop counter; candidate uses a3 as the counter and recomputes the address. Next step: try a2 as the loop counter (use u32 i declared last, or a distinct loop variable) and make the first statement the D_800DC1D8 base load so the register lives across the loop.",
-  "by": "claude-haiku-63",
-  "created_at": 1797185025.980893,
-  "score_before": 2990,
-  "score_after": 2845,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4d89a864e286cc25a243847bedafbd902408c49364e1b174c7714cf3946cc683"
- },
- {
   "function": "sortIndicesByKey",
   "text": "Current C at -O2 scores 285 (best). -O1 drafts: while-loop 2760, for-loop (j<=n) 3720. try_local_repairs on 03a0706: goto loop 515, temp/inline helper 285 (no change), u32 i 685. Indexed arrays instead of pointers (arg0[i]) at -O2: 590, worse.\nNo variant beat 285. Target re-materialises lui %hi(D_8004010E) and lui %hi(D_80040178) inside the inner loop for bound reloads; candidate hoists them to fresh regs. Loop-back and swap stores match in shape.",
   "by": "claude-haiku-62",
@@ -3685,15 +3676,6 @@
   "score_before": 30,
   "score_after": 30,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d4c9e3de0be5dd97f95bf3686fcd255fbc03cae03ef2775a06fb5a464f8a8444"
- },
- {
-  "function": "textureScrollUpdate",
-  "text": "Saved best 2845 (pointer-walk loop, revision 145d02294b8c7186a6ad) is far off; still the best. Target structure, read from the asm: base=D_800DC1D8 kept in $t0; src pointer over D_800DCDF8 in $a1; offset $a0 = E4CF0*0xC0 (lh, sll 1, addu, sll 6) starts the loop; loop body is lhu src, addiu src, addu dst=off+base, sh to 8(dst), off+=0x10, i in $a2 (u32, `move $a2,$zero` before loop). D_800DCDF4 is updated before the loop and the loop reads D_800DCDF6<<6 once into $a3. Tried: offset-form loop with `*src` and `src++` (4165, worse; compiler also split the two p stores into extra sw's and duplicated the base address). Next step: write the loop as `for (i = 0; i < 0xC; i++, src++, off += 0x10)` with `off` an s32 and the `D_800DCDF6 << 6` precomputed into a local u16 before the loop; the p[] stores must be after the loop, matching target order (p = D_8004011C; a2=p; D=p+8 then p+16).",
-  "by": "claude-haiku-62",
-  "created_at": 1797192728.978264,
-  "score_before": 2845,
-  "score_after": 2845,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4d89a864e286cc25a243847bedafbd902408c49364e1b174c7714cf3946cc683"
  },
  {
   "function": "func_800C4FC0",
@@ -5136,15 +5118,6 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0a4d59ae705e629bc62d78953d501fac4e012eb27d0ff6b88a5350401c67846f"
  },
  {
-  "function": "textureScrollUpdate",
-  "text": "Haiku-62: moving the D_800DCDF4 update after computing dst scored 3130 (worse than saved 2845). Target computes offset E4CF0*0xC0 after the store to D_800DCDF4, and keeps base D_800DC1D8 in $t0 across the loop; the loop body is lhu src / addu with (D_800DCDF6<<6) / sh 8(dst). Next step: build the loop with base in a register held across the loop (dst = base + off, store at dst+8) and reproduce the tail that reloads D_8004011C into a2.",
-  "by": "claude-haiku-62",
-  "created_at": 1797197330.83174,
-  "score_before": 2845,
-  "score_after": 2845,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4d89a864e286cc25a243847bedafbd902408c49364e1b174c7714cf3946cc683"
- },
- {
   "function": "sortIndexByKeyDesc",
   "text": "Best stays 380 (rev 1c2182ac976404b96f78, 92.9%). Remaining diffs: target's inner loop bound is reloaded with its own `lui $a1, %hi(D_8004010E)` after the store block, and the inner-loop branch is `bnez` to the body (ours `beqz`/`bnez` orientation differs). Tried this session: `j < D_8004010E + D_80040178 + 1` bound (970, worse; the compiler re-orders the compare to slt $v0,$a2,$v0). Next step: keep the `j <= ...` bound, and make the inner-loop body the 'else' of a guard so the backedge is the bnez the target uses; try_local_repairs(structured_backedge, branch_orientation) on the 380 revision.",
   "by": "claude-haiku-63",
@@ -6240,15 +6213,6 @@
   "score_before": 960,
   "score_after": 960,
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:3faf85056533d34346feaa6409b3db66ddc1992eeb124f5c8b92d1610dec3aa8"
- },
- {
-  "function": "textureScrollUpdate",
-  "text": "claude-haiku-62: Four rewrites this claim, none beat saved best 2650 (revision 145d02294b8c7186a6ad). (a) D_800DCDF4 update first, off = E4CF0*0xC0, loop stores *(s16*)(D_800DC1D8+off+8): 3515 (folds base into D_800DC1D8+8, wrong register). (b) base/src pointers, same loop: 4165. (c) dst = base + off, store at dst+8: 3490. (d) do-while with i=0 first and dst pointer: 3395 (revision 06986018a32943d762bb). Target facts from asm: D_800DCDF4 is s32 (lw/sw), updated before the offset is computed; t0 = base (D_800DC1D8) is kept across the loop; a2 (i) is zeroed first; a1 walks D_800DCDF8 by +2; loop: lhu src; addu v1 = off + t0; sh to 8(v1); off += 0x10; tail reuses p+8 and p+16 for the two D_8004011C stores. Next step: start from saved best (145d02294b8c7186a6ad) and only change the loop's base/offset form (base kept in a register, off as integer) with try_local_repairs; the C-level rewrites here keep the base constant folded into the store address.",
-  "by": "claude-haiku-62",
-  "created_at": 1797204351.429788,
-  "score_before": 2845,
-  "score_after": 2845,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4d89a864e286cc25a243847bedafbd902408c49364e1b174c7714cf3946cc683"
  },
  {
   "function": "objectSetupTransform",
@@ -8437,15 +8401,6 @@
   "score_before": 1260,
   "score_after": 1190,
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:0a4d59ae705e629bc62d78953d501fac4e012eb27d0ff6b88a5350401c67846f"
- },
- {
-  "function": "textureScrollUpdate",
-  "text": "Not matched. Best this claim: 2935 (rev c50de7be08aafb8f3a8a): do-while loop with i=0 first, base=D_800DC1D8 held in a variable, off=E4CF0*0xC0, store at base+off+8, off+=0x10. Still differs in register allocation (target: a2=i, a3=fld, t0=base, a0=off, a1=src) and in the D_800DCDF4 update (target stores the word via lui/sw at lo(D_800DCDF4)($a0), then addiu a0 and lhu 2($a0) for the field). Also the tail: p=*D_8004011C; p[1]=base+E4CF0*0xC0; q=p+2; store q, then q+2 into D_8004011C; p[0]=0x040030BF; q[0]=0x06000000; q[1]=&D_800DC358. Saved best 1905 is from another source and is better. Next step: start from saved_best and fix only the loop register assignment with try_local_repairs(families scratch_role_reuse, parameter_carriers).",
-  "by": "claude-haiku-62",
-  "created_at": 1797269131.016066,
-  "score_before": 2845,
-  "score_after": 2845,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4d89a864e286cc25a243847bedafbd902408c49364e1b174c7714cf3946cc683"
  },
  {
   "function": "saveSlotActivate",
@@ -11357,15 +11312,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:f2c171ba50023b08c3a9e5e741bc96debebfe056146ca113af954937b237bd95"
  },
  {
-  "function": "textureScrollUpdate",
-  "text": "Haiku-62: best 1710 (rev 0d9379142ddfbe9a335a): `i=0` first, then D_800DCDF4 update, src=D_800DCDF8, base=D_800DC1D8, off=E4CF0*0xC0, field=*(u16*)((char*)&D_800DCDF4+2), do-while(i<0xC) loop storing *(s16*)(base+off+8)=*src+(field<<6); tail p=D_8004011C; p[1]=base+E4CF0*0xC0; q=p+2; D_8004011C=q; D_8004011C=q+2; p[0]=0x040030BF; q[0]=0x06000000; q[1]=D_800DC358. Remaining: target keeps i in $a2, base in $t0, src in $a1, off cursor in $a0 (lui D_800DCDF4 first, then lui D_800DCDF8 into $v1); mine puts i in $a3 and src in $a2. Tried: struct-view field read 2820; index loop with dst pointer 2820/3485. Next step: try_local_repairs(compare=true) on rev 0d9379142ddfbe9a335a for register-role swaps (i vs src), or write src as `u16 *src = D_800DCDF8` declared before i.",
-  "by": "claude-haiku-62",
-  "created_at": 1797288373.962444,
-  "score_before": 2845,
-  "score_after": 1710,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4d89a864e286cc25a243847bedafbd902408c49364e1b174c7714cf3946cc683"
- },
- {
   "function": "menuSlotsRefresh",
   "text": "Not matched; saved best 685 (rev 34c05ccdf15a) remains the lowest. This session: a for-loop rewrite of the first loop scored 1680 (worse, same asm shape). Base-register swap is unchanged in every variant: target puts &D_800E54C0 in $s2 and D_800DD484 in $s1 (the first lui in the target is D_800E54C0). Next step: try declaring/using D_800E54C0 before D_800DD484 in source order (e.g. a file-scope or local typed alias referenced first in the function), starting from saved_best, not the 1680 candidate.",
   "by": "claude-haiku-62",
@@ -11670,15 +11616,6 @@
   "score_before": 255,
   "score_after": 255,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:f2c171ba50023b08c3a9e5e741bc96debebfe056146ca113af954937b237bd95"
- },
- {
-  "function": "textureScrollUpdate",
-  "text": "Haiku-62 session 3: recompiled saved best (rev 0d9379142ddfbe9a335a): score 1710, unchanged. Measured mismatch: first row target `move $a2,$zero` vs ours `move $a3,$zero`; target loads D_800DC1D8 into $t0 (base) and uses D_800DCDF8 as src pointer; ours has the loop-carried pointers swapped in register role. Target store is `sw $v0, 4($a2)`-style with addiu $a0,8 x2, ours uses off-based stores (8($a0), 0xc($a0)), so the loop is structured differently (pointer increment vs offset). Not matched. Next step: rewrite the loop with `base` as the loop-carried pointer (`dst += 8` per step, src++) instead of off+=0x10, then fix registers.",
-  "by": "claude-haiku-62",
-  "created_at": 1797289984.470396,
-  "score_before": 1710,
-  "score_after": 1710,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4d89a864e286cc25a243847bedafbd902408c49364e1b174c7714cf3946cc683"
  },
  {
   "function": "menuSlotsRefresh",
@@ -12462,15 +12399,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:f2c171ba50023b08c3a9e5e741bc96debebfe056146ca113af954937b237bd95"
  },
  {
-  "function": "textureScrollUpdate",
-  "text": "Haiku-62 session 4: no match. Saved best 1710 (rev 0d9379142ddfbe9a335a). try_local_repairs variant 2 (swap p[0] store to before D_8004011C = q+2) scores 1575 and is the best found; the base-first reordering scored 1815. Target loop: src in $a1 (lhu 0($a1), addiu $a1 2), i in $a2 (sltiu $a2,0xC loop test), off in $a0 (+0x10), base in $t0, field in $a3; ours uses slti on a3 and off-based stores. Tail matches (lw D_8004011C; store q, q+8; sw 0x040030BF; 0x06000000). Next step: write the loop as a pointer-walk (u16 *src, s32 i with i in a2 and base kept as a register across the loop) and recheck against the 1575 variant.",
-  "by": "claude-haiku-62",
-  "created_at": 1797295261.213663,
-  "score_before": 1710,
-  "score_after": 1575,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4d89a864e286cc25a243847bedafbd902408c49364e1b174c7714cf3946cc683"
- },
- {
   "function": "menuSlotsRefresh",
   "text": "Haiku-62 session 4: no match. Saved best 685 (rev 34c05ccdf15a) stays. Tried: (a) reordered externs with D_800E54C0 declared before D_800DD484: 1465 (also dropped the do-while wrappers, so that is not a clean test). (b) keep saved source but index through local pointers tab=D_800E54C0, idx=D_800DD484: 910. Target puts &D_800E54C0 in $s2 and &D_800DD484 in $s1 with the first lui being D_800E54C0, and saves s0/s1/s2 in the prologue; the local-pointer version stores s0 first and loses the s2 base. Next step: from the 685 source, keep the do-while wrappers and only change the first-loop base expression; try try_local_repairs on the saved revision before writing new sources.",
   "by": "claude-haiku-62",
@@ -12648,15 +12576,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:f2c171ba50023b08c3a9e5e741bc96debebfe056146ca113af954937b237bd95"
  },
  {
-  "function": "textureScrollUpdate",
-  "text": "Haiku-62 session 5: no match, stopping on budget. Best remains saved 1575 (revision 801c50fa59e43f836ab0, do-while form). A `for (i=0;i<0xC;i++)` form with setup reordered scored 2910, worse. Target keeps loop counter in $a2 (move $a2,$zero, sltiu $a2,0xC), src in $a1, off in $a0, base in $t0, field<<6 in $a3, field read via lhu 2($a0) after the D_800DCDF4 update. Next step: restore 1575 and make src a pointer advanced in the loop to force the $a1/$a2/$a0 assignment.",
-  "by": "claude-haiku-62",
-  "created_at": 1797296329.350794,
-  "score_before": 1575,
-  "score_after": 1575,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4d89a864e286cc25a243847bedafbd902408c49364e1b174c7714cf3946cc683"
- },
- {
   "function": "pfsRequest",
   "text": "Not matched. Two new source shapes tried this session, both worse than saved best 2502: (a) copy-into-msg[] do/while with `while (ret != 0 && i < 10)`: 3425; (b) `ret=-1; i=1; while (ret != 0) { ...; if (++i >= 10) break; }`: 2971. Target keeps arg0 in $fp, loads arg4..arg8 from caller slots 0x78..0x88 into s5..s1 before the loop, and stores arg1..arg3 once to home slots 0x6C..0x74. Both shapes spill arg4.. per iteration instead. Next step: try reading arg4..arg8 into locals before the loop so they stay in callee-saved registers, with arg1..arg3 left as plain parameters.",
   "by": "claude-haiku-62",
@@ -12795,15 +12714,6 @@
   "score_before": 4045,
   "score_after": 4045,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:45b860edc73f4d2b7eab1c5d4e58c832777141da9eb4af7b0ddb989d5d309af9"
- },
- {
-  "function": "textureScrollUpdate",
-  "text": "Haiku-62 session 6: no match. Saved best 1575 (do-while form) remains best; a for(i<0xC) form scored 2365 (worse). Confirmed: field = low halfword of D_800DCDF4 after the update; loop counter in $a2 with sltiu; p[0]=0x040030BF is the last store, after D_8004011C = q+2. Next step: from saved 1575, keep the do-while loop and move only the p[0] store to after D_8004011C = q+2, matching the target's store order.",
-  "by": "claude-haiku-62",
-  "created_at": 1797297336.7556,
-  "score_before": 1575,
-  "score_after": 1575,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4d89a864e286cc25a243847bedafbd902408c49364e1b174c7714cf3946cc683"
  },
  {
   "function": "pfsRequest",
@@ -14429,15 +14339,6 @@
   "score_before": 1000,
   "score_after": 960,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:26de8cfbb6bccf90f11c79f704cb3b93690429ed229ea38726eda9515b628ad3"
- },
- {
-  "function": "textureScrollUpdate",
-  "text": "Not matched; saved best (790 rechecked) kept. This claim tried a clean rewrite (field = low halfword of D_800DCDF4 after the masked update; off = gActiveBufferIndex*0xC0 stepping 0x10; loop writes s16 at base+off+8 from D_800DCDF8[i]+(field<<6); p[1]=base+off0; D_8004011C=q, then q+2; p[0]=0x040030BF after that; q[0]=0x06000000; q[1]=D_800DC358): 3045 (worse). The target keeps the base D_800DC1D8 in $t0 and the source pointer in $a1 (stepping 2), with the loop counter in $a2 (sltiu 0xC) and the field shift in $a3; my version rebuilds the global addresses per use. Next step: write the loop with explicit pointers (src pointer u16* in $a1, dst = base in $t0 + off) as in the handoff, and keep the store order from the target: p[1] store before D_8004011C writes, p[0] last.",
-  "by": "claude-haiku-62",
-  "created_at": 1797778818.836045,
-  "score_before": 1575,
-  "score_after": 1575,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4d89a864e286cc25a243847bedafbd902408c49364e1b174c7714cf3946cc683"
  },
  {
   "function": "func_800CE63C",
@@ -16901,15 +16802,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:9a3a6052621ffe44906bffc04ed3013de94a580de648a82a1078cedb491482e5"
  },
  {
-  "function": "textureScrollUpdate",
-  "text": "Claude Haiku session (after restart): four clean rewrites this claim, none beat saved best 790 (the saved best has the repair-marker goto form). Scores: 3405 and 3485 (base via lui/addiu of the array symbol: compiler folds +8 into the symbol when base is the global, so keep base as a local `char *base = D_800DC1D8`), 2590 (pointer walk over D_800DCDF8), 2045 (i=0 moved first, base and src after). Remaining diff is register and order only: target keeps i in a2 (mine a3), loads &D_800DCDF4 into a0 before D_800DCDF8 into a1, and computes the field with lhu 2(a0) after the lw/andi/sw. Next step: start from saved 790 and move only the D_800DCDF4 update and field read ahead of the loop setup, leaving the do-while loop intact.",
-  "by": "claude-haiku-62",
-  "created_at": 1797808363.868181,
-  "score_before": 3405,
-  "score_after": 2045,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:4d89a864e286cc25a243847bedafbd902408c49364e1b174c7714cf3946cc683"
- },
- {
   "function": "menuSlotsRefresh",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claude Haiku session: tried the saved C under sn-n64-272-0006 via try_compiler with mode loaded once (mode = gPhaseIndex before the if): score 720, worse than the function's own profile (675). Diff shows the target loads D_800E54C0 before D_800DD484 and gSlotCountdown before slotFrameCount, i.e. the global access order is reversed from mine, and gPhaseIndex is loaded after the D_800220A9 store. Next step: under sn-n64-272-0006 try the saved C with the two array indexes swapped in source order, and move the gPhaseIndex read to after the D_800220A9 store.",
   "by": "claude-haiku-62",
@@ -17441,5 +17333,113 @@
   "score_before": 335,
   "score_after": 335,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:0736616f0e6e50e5878ffc01b4b5f3eff3891d2e2e2e2ce8362a1bbee8484579"
+ },
+ {
+  "function": "textureScrollUpdate",
+  "text": "Best now 2845 (revision 145d02294b8c7186a6ad): dst = base + D_800E4CF0*0xC0 computed before the D_800DCDF4 update, loop over dst += 0x10 with 12 iterations. Tried and worse: indexed store form (base+off+i*0x10+8) scored 3130. Remaining diff: target keeps the D_800DC1D8 address in a register (lui v0 / addiu t0) and reloads D_800E4CF0 for the multiply, with a2 as the loop counter; candidate uses a3 as the counter and recomputes the address. Next step: try a2 as the loop counter (use u32 i declared last, or a distinct loop variable) and make the first statement the D_800DC1D8 base load so the register lives across the loop.",
+  "by": "claude-haiku-63",
+  "created_at": 1797185025.980893,
+  "score_before": 2990,
+  "score_after": 2845,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4d89a864e286cc25a243847bedafbd902408c49364e1b174c7714cf3946cc683"
+ },
+ {
+  "function": "textureScrollUpdate",
+  "text": "Saved best 2845 (pointer-walk loop, revision 145d02294b8c7186a6ad) is far off; still the best. Target structure, read from the asm: base=D_800DC1D8 kept in $t0; src pointer over D_800DCDF8 in $a1; offset $a0 = E4CF0*0xC0 (lh, sll 1, addu, sll 6) starts the loop; loop body is lhu src, addiu src, addu dst=off+base, sh to 8(dst), off+=0x10, i in $a2 (u32, `move $a2,$zero` before loop). D_800DCDF4 is updated before the loop and the loop reads D_800DCDF6<<6 once into $a3. Tried: offset-form loop with `*src` and `src++` (4165, worse; compiler also split the two p stores into extra sw's and duplicated the base address). Next step: write the loop as `for (i = 0; i < 0xC; i++, src++, off += 0x10)` with `off` an s32 and the `D_800DCDF6 << 6` precomputed into a local u16 before the loop; the p[] stores must be after the loop, matching target order (p = D_8004011C; a2=p; D=p+8 then p+16).",
+  "by": "claude-haiku-62",
+  "created_at": 1797192728.978264,
+  "score_before": 2845,
+  "score_after": 2845,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4d89a864e286cc25a243847bedafbd902408c49364e1b174c7714cf3946cc683"
+ },
+ {
+  "function": "textureScrollUpdate",
+  "text": "Haiku-62: moving the D_800DCDF4 update after computing dst scored 3130 (worse than saved 2845). Target computes offset E4CF0*0xC0 after the store to D_800DCDF4, and keeps base D_800DC1D8 in $t0 across the loop; the loop body is lhu src / addu with (D_800DCDF6<<6) / sh 8(dst). Next step: build the loop with base in a register held across the loop (dst = base + off, store at dst+8) and reproduce the tail that reloads D_8004011C into a2.",
+  "by": "claude-haiku-62",
+  "created_at": 1797197330.83174,
+  "score_before": 2845,
+  "score_after": 2845,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4d89a864e286cc25a243847bedafbd902408c49364e1b174c7714cf3946cc683"
+ },
+ {
+  "function": "textureScrollUpdate",
+  "text": "claude-haiku-62: Four rewrites this claim, none beat saved best 2650 (revision 145d02294b8c7186a6ad). (a) D_800DCDF4 update first, off = E4CF0*0xC0, loop stores *(s16*)(D_800DC1D8+off+8): 3515 (folds base into D_800DC1D8+8, wrong register). (b) base/src pointers, same loop: 4165. (c) dst = base + off, store at dst+8: 3490. (d) do-while with i=0 first and dst pointer: 3395 (revision 06986018a32943d762bb). Target facts from asm: D_800DCDF4 is s32 (lw/sw), updated before the offset is computed; t0 = base (D_800DC1D8) is kept across the loop; a2 (i) is zeroed first; a1 walks D_800DCDF8 by +2; loop: lhu src; addu v1 = off + t0; sh to 8(v1); off += 0x10; tail reuses p+8 and p+16 for the two D_8004011C stores. Next step: start from saved best (145d02294b8c7186a6ad) and only change the loop's base/offset form (base kept in a register, off as integer) with try_local_repairs; the C-level rewrites here keep the base constant folded into the store address.",
+  "by": "claude-haiku-62",
+  "created_at": 1797204351.429788,
+  "score_before": 2845,
+  "score_after": 2845,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4d89a864e286cc25a243847bedafbd902408c49364e1b174c7714cf3946cc683"
+ },
+ {
+  "function": "textureScrollUpdate",
+  "text": "Not matched. Best this claim: 2935 (rev c50de7be08aafb8f3a8a): do-while loop with i=0 first, base=D_800DC1D8 held in a variable, off=E4CF0*0xC0, store at base+off+8, off+=0x10. Still differs in register allocation (target: a2=i, a3=fld, t0=base, a0=off, a1=src) and in the D_800DCDF4 update (target stores the word via lui/sw at lo(D_800DCDF4)($a0), then addiu a0 and lhu 2($a0) for the field). Also the tail: p=*D_8004011C; p[1]=base+E4CF0*0xC0; q=p+2; store q, then q+2 into D_8004011C; p[0]=0x040030BF; q[0]=0x06000000; q[1]=&D_800DC358. Saved best 1905 is from another source and is better. Next step: start from saved_best and fix only the loop register assignment with try_local_repairs(families scratch_role_reuse, parameter_carriers).",
+  "by": "claude-haiku-62",
+  "created_at": 1797269131.016066,
+  "score_before": 2845,
+  "score_after": 2845,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4d89a864e286cc25a243847bedafbd902408c49364e1b174c7714cf3946cc683"
+ },
+ {
+  "function": "textureScrollUpdate",
+  "text": "Haiku-62: best 1710 (rev 0d9379142ddfbe9a335a): `i=0` first, then D_800DCDF4 update, src=D_800DCDF8, base=D_800DC1D8, off=E4CF0*0xC0, field=*(u16*)((char*)&D_800DCDF4+2), do-while(i<0xC) loop storing *(s16*)(base+off+8)=*src+(field<<6); tail p=D_8004011C; p[1]=base+E4CF0*0xC0; q=p+2; D_8004011C=q; D_8004011C=q+2; p[0]=0x040030BF; q[0]=0x06000000; q[1]=D_800DC358. Remaining: target keeps i in $a2, base in $t0, src in $a1, off cursor in $a0 (lui D_800DCDF4 first, then lui D_800DCDF8 into $v1); mine puts i in $a3 and src in $a2. Tried: struct-view field read 2820; index loop with dst pointer 2820/3485. Next step: try_local_repairs(compare=true) on rev 0d9379142ddfbe9a335a for register-role swaps (i vs src), or write src as `u16 *src = D_800DCDF8` declared before i.",
+  "by": "claude-haiku-62",
+  "created_at": 1797288373.962444,
+  "score_before": 2845,
+  "score_after": 1710,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4d89a864e286cc25a243847bedafbd902408c49364e1b174c7714cf3946cc683"
+ },
+ {
+  "function": "textureScrollUpdate",
+  "text": "Haiku-62 session 3: recompiled saved best (rev 0d9379142ddfbe9a335a): score 1710, unchanged. Measured mismatch: first row target `move $a2,$zero` vs ours `move $a3,$zero`; target loads D_800DC1D8 into $t0 (base) and uses D_800DCDF8 as src pointer; ours has the loop-carried pointers swapped in register role. Target store is `sw $v0, 4($a2)`-style with addiu $a0,8 x2, ours uses off-based stores (8($a0), 0xc($a0)), so the loop is structured differently (pointer increment vs offset). Not matched. Next step: rewrite the loop with `base` as the loop-carried pointer (`dst += 8` per step, src++) instead of off+=0x10, then fix registers.",
+  "by": "claude-haiku-62",
+  "created_at": 1797289984.470396,
+  "score_before": 1710,
+  "score_after": 1710,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4d89a864e286cc25a243847bedafbd902408c49364e1b174c7714cf3946cc683"
+ },
+ {
+  "function": "textureScrollUpdate",
+  "text": "Haiku-62 session 4: no match. Saved best 1710 (rev 0d9379142ddfbe9a335a). try_local_repairs variant 2 (swap p[0] store to before D_8004011C = q+2) scores 1575 and is the best found; the base-first reordering scored 1815. Target loop: src in $a1 (lhu 0($a1), addiu $a1 2), i in $a2 (sltiu $a2,0xC loop test), off in $a0 (+0x10), base in $t0, field in $a3; ours uses slti on a3 and off-based stores. Tail matches (lw D_8004011C; store q, q+8; sw 0x040030BF; 0x06000000). Next step: write the loop as a pointer-walk (u16 *src, s32 i with i in a2 and base kept as a register across the loop) and recheck against the 1575 variant.",
+  "by": "claude-haiku-62",
+  "created_at": 1797295261.213663,
+  "score_before": 1710,
+  "score_after": 1575,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4d89a864e286cc25a243847bedafbd902408c49364e1b174c7714cf3946cc683"
+ },
+ {
+  "function": "textureScrollUpdate",
+  "text": "Haiku-62 session 5: no match, stopping on budget. Best remains saved 1575 (revision 801c50fa59e43f836ab0, do-while form). A `for (i=0;i<0xC;i++)` form with setup reordered scored 2910, worse. Target keeps loop counter in $a2 (move $a2,$zero, sltiu $a2,0xC), src in $a1, off in $a0, base in $t0, field<<6 in $a3, field read via lhu 2($a0) after the D_800DCDF4 update. Next step: restore 1575 and make src a pointer advanced in the loop to force the $a1/$a2/$a0 assignment.",
+  "by": "claude-haiku-62",
+  "created_at": 1797296329.350794,
+  "score_before": 1575,
+  "score_after": 1575,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4d89a864e286cc25a243847bedafbd902408c49364e1b174c7714cf3946cc683"
+ },
+ {
+  "function": "textureScrollUpdate",
+  "text": "Haiku-62 session 6: no match. Saved best 1575 (do-while form) remains best; a for(i<0xC) form scored 2365 (worse). Confirmed: field = low halfword of D_800DCDF4 after the update; loop counter in $a2 with sltiu; p[0]=0x040030BF is the last store, after D_8004011C = q+2. Next step: from saved 1575, keep the do-while loop and move only the p[0] store to after D_8004011C = q+2, matching the target's store order.",
+  "by": "claude-haiku-62",
+  "created_at": 1797297336.7556,
+  "score_before": 1575,
+  "score_after": 1575,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4d89a864e286cc25a243847bedafbd902408c49364e1b174c7714cf3946cc683"
+ },
+ {
+  "function": "textureScrollUpdate",
+  "text": "Not matched; saved best (790 rechecked) kept. This claim tried a clean rewrite (field = low halfword of D_800DCDF4 after the masked update; off = gActiveBufferIndex*0xC0 stepping 0x10; loop writes s16 at base+off+8 from D_800DCDF8[i]+(field<<6); p[1]=base+off0; D_8004011C=q, then q+2; p[0]=0x040030BF after that; q[0]=0x06000000; q[1]=D_800DC358): 3045 (worse). The target keeps the base D_800DC1D8 in $t0 and the source pointer in $a1 (stepping 2), with the loop counter in $a2 (sltiu 0xC) and the field shift in $a3; my version rebuilds the global addresses per use. Next step: write the loop with explicit pointers (src pointer u16* in $a1, dst = base in $t0 + off) as in the handoff, and keep the store order from the target: p[1] store before D_8004011C writes, p[0] last.",
+  "by": "claude-haiku-62",
+  "created_at": 1797778818.836045,
+  "score_before": 1575,
+  "score_after": 1575,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4d89a864e286cc25a243847bedafbd902408c49364e1b174c7714cf3946cc683"
+ },
+ {
+  "function": "textureScrollUpdate",
+  "text": "Claude Haiku session (after restart): four clean rewrites this claim, none beat saved best 790 (the saved best has the repair-marker goto form). Scores: 3405 and 3485 (base via lui/addiu of the array symbol: compiler folds +8 into the symbol when base is the global, so keep base as a local `char *base = D_800DC1D8`), 2590 (pointer walk over D_800DCDF8), 2045 (i=0 moved first, base and src after). Remaining diff is register and order only: target keeps i in a2 (mine a3), loads &D_800DCDF4 into a0 before D_800DCDF8 into a1, and computes the field with lhu 2(a0) after the lw/andi/sw. Next step: start from saved 790 and move only the D_800DCDF4 update and field read ahead of the loop setup, leaving the do-while loop intact.",
+  "by": "claude-haiku-62",
+  "created_at": 1797808363.868181,
+  "score_before": 3405,
+  "score_after": 2045,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:4d89a864e286cc25a243847bedafbd902408c49364e1b174c7714cf3946cc683"
  }
 ]

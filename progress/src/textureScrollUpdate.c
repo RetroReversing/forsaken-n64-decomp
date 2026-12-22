@@ -7,7 +7,7 @@ extern u32 gScrollSubDl[];
 extern Gfx_ *gDisplayListPtr;
 extern s16 gMatrixBufferIndex;
 
-void textureScrollUpdate(void) {
+/* Advances the texture scroll phase, writes scrolled S coordinates into the current vertex buffer, and queues that buffer and the scroll sub-display-list. */ void textureScrollUpdate(void) {
  u32 i;
  gScrollPhase = (gScrollPhase + 1) & 0x7F;
  for (i = 0; i < 12; i++) {
