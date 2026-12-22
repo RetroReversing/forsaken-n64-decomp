@@ -3,7 +3,7 @@ typedef struct { SlotList *list; s32 unk4; } SlotEntry;
 s32 recordStoreSlotWords();
 extern s16 gPhaseIndex;
 extern s32 gLanguageIndex;
-extern char D_800E22FC[];
+extern char gMenuTextRecords[];
 extern SlotEntry D_800E23E4[][5];
 extern SlotEntry *D_80176318;
 extern s16 gListSelectedIndex;
@@ -11,5 +11,5 @@ extern s16 gListSelectedIndex;
 void func_800CE63C(void) {
     gListSelectedIndex = 0;
     D_80176318 = &D_800E23E4[gPhaseIndex][gLanguageIndex];
-    recordStoreSlotWords(D_80176318->list->values, D_800E22FC, D_80176318->list->count);
+    recordStoreSlotWords(D_80176318->list->values, gMenuTextRecords, D_80176318->list->count);
 }

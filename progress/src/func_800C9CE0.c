@@ -4,7 +4,7 @@ void *matrixPoolAlloc(void);
 void guMtxCatF(float mf[4][4], float n[4][4], float res[4][4]);
 void guMtxF2L(float mf[4][4], void *m);
 void guRotateRPYF(float mf[4][4], float roll, float pitch, float heading);
-extern Gfx_ *D_8004011C;
+extern Gfx_ *gDisplayListPtr;
 extern s32 D_800DBCC0;
 extern f32 D_800DCDD8;
 extern f32 D_800DCDDC;
@@ -46,7 +46,7 @@ void func_800C9CE0(u16 *arg0) {
     guScaleF(scale, D_800DCDE0, 1.0f, D_800DCDE0);
     guMtxCatF(scale, rot, rot);
     guMtxF2L(rot, mtx);
-    { Gfx_ *g = D_8004011C++; g->w0 = 0x01040040; g->w1 = (u32)mtx; }
-    { Gfx_ *g = D_8004011C++; g->w0 = 0x06000000; g->w1 = (u32)&D_800DBCC0; }
-    { Gfx_ *g = D_8004011C++; g->w0 = 0xBD000000; g->w1 = 0; }
+    { Gfx_ *g = gDisplayListPtr++; g->w0 = 0x01040040; g->w1 = (u32)mtx; }
+    { Gfx_ *g = gDisplayListPtr++; g->w0 = 0x06000000; g->w1 = (u32)&D_800DBCC0; }
+    { Gfx_ *g = gDisplayListPtr++; g->w0 = 0xBD000000; g->w1 = 0; }
 }

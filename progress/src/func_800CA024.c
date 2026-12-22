@@ -35,7 +35,7 @@ extern s8 D_8004013C[];
 extern s16 gSlotCountdown;
 extern s16 slotFrameCount;
 extern u8 D_8008E70B;
-extern u16 D_8008ED48;
+extern u16 gPadState;
 extern EntryList D_800B8B8C;
 extern EntryIds D_800B8CE4;
 extern char s_Complete_read_800B8CF4[];
@@ -228,7 +228,7 @@ void func_800CA024(void) {
                 gCurrentMenuPtr = &gStorageDataSet;
                 data = gCurrentMenuPtr->data;
             } else {
-                if (D_8008ED48 & 0x1000) {
+                if (gPadState & 0x1000) {
                     gCurrentMenuPtr = &gSelectionMenuRecord;
                 } else {
                     gCurrentMenuPtr = &gNoStorageDataSet;
@@ -240,7 +240,7 @@ void func_800CA024(void) {
             data = gCurrentMenuPtr->data;
         } else {
             D_800220AD = 1;
-            if (D_8008ED48 & 0x1000) {
+            if (gPadState & 0x1000) {
                 gCurrentMenuPtr = &gSelectionMenuRecord;
             } else {
                 gCurrentMenuPtr = D_800E5400[--gActiveRecordIndex];

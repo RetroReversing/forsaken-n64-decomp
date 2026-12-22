@@ -37,13 +37,13 @@ typedef struct {
     char pad5[0x1];
     s8 m6;
 } Rec_func_800CB118_D_8008ED40;
-extern Rec_func_800CB118_D_8008ED40 D_8008ED40;
+extern Rec_func_800CB118_D_8008ED40 gPakStatus;
 
 /* Resets the scene state: clears the scene record, sets the phase to 2, rebuilds the scene float block and blend vectors, then sets the phase index to a random step below 150. */ void sceneReset(void) {
-    D_8008ED40.m6 = 0;
-    D_8008ED40.m4 = 0;
-    D_8008ED40.m2 = 0;
-    D_8008ED40.m0 = 0;
+    gPakStatus.m6 = 0;
+    gPakStatus.m4 = 0;
+    gPakStatus.m2 = 0;
+    gPakStatus.m0 = 0;
     D_80040190 = 0;
     gPhase = 2;
     D_80040178 = -1;

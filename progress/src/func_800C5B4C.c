@@ -1,5 +1,5 @@
 typedef struct { u32 w0; u32 w1; } Gfx_;
-extern Gfx_ *D_8004011C;
+extern Gfx_ *gDisplayListPtr;
 extern u16 gSceneStateFlags;
 extern s16 gFadeAlpha;
 extern u32 *D_800E54C0[][2];
@@ -41,8 +41,8 @@ void func_800C5B4C(void *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4, s16 arg5,
         guScaleF(sp50, f, f, f);
         guMtxCatF(sp50, sp10, sp10);
         guMtxF2L(sp10, mtx);
-        { Gfx_ *g = D_8004011C++; g->w0 = 0x01040040; g->w1 = mtx; }
-        { Gfx_ *g = D_8004011C++; g->w0 = 0x06000000; g->w1 = *D_800E54C0[arg4][0]; }
-        { Gfx_ *g = D_8004011C++; g->w0 = 0xBD000000; g->w1 = 0; }
+        { Gfx_ *g = gDisplayListPtr++; g->w0 = 0x01040040; g->w1 = mtx; }
+        { Gfx_ *g = gDisplayListPtr++; g->w0 = 0x06000000; g->w1 = *D_800E54C0[arg4][0]; }
+        { Gfx_ *g = gDisplayListPtr++; g->w0 = 0xBD000000; g->w1 = 0; }
     }
 }

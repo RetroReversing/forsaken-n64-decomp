@@ -23,7 +23,7 @@ s32 sceneBlendUpdate(void);
 void func_800C8734(s32);
 void func_800C8F7C(s32, s32);
 void func_800C9E94();
-void func_800C94A0(s32, s32, s16, u16, u16);
+void drawTextList(s32, s32, s16, u16, u16);
 void func_800C993C(Menu_ *);
 void func_800C9CE0(Menu_ *);
 void func_800C7A2C(void);
@@ -32,7 +32,7 @@ void sceneTransitionTimerTick(void);
 u32 guRandom(void);
 
 extern s32 D_800400C0;
-extern Gfx_ *D_8004011C;
+extern Gfx_ *gDisplayListPtr;
 extern s32 gSceneFrameCounter;
 extern u32 D_800DCBF8[];
 extern u32 D_800DCCA0[];
@@ -54,19 +54,19 @@ void func_800CAC18(void) {
         func_800C7790();
         func_800C70E8(gCurrentMenuPtr);
         gMatrixSlotIndex = 0;
-        { Gfx_ *g = D_8004011C++; g->w0 = 0xBC00000E; g->w1 = gPerspectiveMtx; }
-        { Gfx_ *g = D_8004011C++; g->w0 = 0x06000000; g->w1 = (u32)D_800DCBF8; }
-        { Gfx_ *g = D_8004011C++; g->w0 = 0x06000000; g->w1 = (u32)D_800DCCA0; }
-        { Gfx_ *g = D_8004011C++; g->w0 = 0x06000000; g->w1 = (u32)D_800DCD00; }
+        { Gfx_ *g = gDisplayListPtr++; g->w0 = 0xBC00000E; g->w1 = gPerspectiveMtx; }
+        { Gfx_ *g = gDisplayListPtr++; g->w0 = 0x06000000; g->w1 = (u32)D_800DCBF8; }
+        { Gfx_ *g = gDisplayListPtr++; g->w0 = 0x06000000; g->w1 = (u32)D_800DCCA0; }
+        { Gfx_ *g = gDisplayListPtr++; g->w0 = 0x06000000; g->w1 = (u32)D_800DCD00; }
         if (gSceneStateFlags & 8) {
             updateSceneFade();
         }
         v = sceneBlendUpdate();
-        { Gfx_ *g = D_8004011C++; g->w0 = 0x01020040; g->w1 = v; }
+        { Gfx_ *g = gDisplayListPtr++; g->w0 = 0x01020040; g->w1 = v; }
         func_800C8734(gCurrentMenuPtr->m20);
         if (!(gCurrentMenuPtr->mC & 1)) {
             func_800C8F7C(0x12, 0);
-            { Gfx_ *g = D_8004011C++; g->w0 = 0x06000000; g->w1 = *D_800E54C0.m90[gMatrixBufferIndex]; }
+            { Gfx_ *g = gDisplayListPtr++; g->w0 = 0x06000000; g->w1 = *D_800E54C0.m90[gMatrixBufferIndex]; }
             func_800C9E94(gCurrentMenuPtr);
         }
         if (gMenuCachedValue > 0) {
@@ -80,7 +80,7 @@ void func_800CAC18(void) {
         if (gCurrentMenuPtr->m2C != NULL) {
             gCurrentMenuPtr->m2C();
         }
-        func_800C94A0(gCurrentMenuPtr->m20, gCurrentMenuPtr->m10, gCurrentMenuPtr->mE, gCurrentMenuPtr->m0, gCurrentMenuPtr->m2);
+        drawTextList(gCurrentMenuPtr->m20, gCurrentMenuPtr->m10, gCurrentMenuPtr->mE, gCurrentMenuPtr->m0, gCurrentMenuPtr->m2);
         func_800C993C(gCurrentMenuPtr);
         func_800C9CE0(gCurrentMenuPtr);
         func_800C7A2C();

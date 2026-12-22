@@ -38,8 +38,8 @@ typedef struct {
 
 void sfxStart(s32, s32, f32);
 void pfsPostRequest(s32);
-extern PadStatus_ D_8008E708[];
-extern Pad_ D_8008ED48[];
+extern PadStatus_ gContStatus[];
+extern Pad_ gPadState[];
 extern Ctl_ gSaveSlotTable;
 extern u16 gSceneStateFlags;
 extern u16 gMenuCachedValue;
@@ -57,8 +57,8 @@ void func_800C70E8(Menu_ *menu) {
     items = menu->items;
     pfsPostRequest(1);
     for (i = 0; i < 4; i++) {
-        gSaveSlotTable.pad[i] = D_8008ED48[i];
-        gSaveSlotTable.status[i] = D_8008E708[i];
+        gSaveSlotTable.pad[i] = gPadState[i];
+        gSaveSlotTable.status[i] = gContStatus[i];
         if ((gSceneStateFlags & 0xF) || (gSaveSlotTable.status[i].errnum & 8)) {
             gSaveSlotTable.prev[i] = 0;
             gSaveSlotTable.pressed[i] = 0;

@@ -1,353 +1,173 @@
-/* Partial candidate from function #1236950582118 in project #288; rechecked locally. */
+typedef union { struct { u32 high, low; } s; u64 ll; } DIunionU;
 extern u8 D_800011E0[];
+#define __ll_B (1L << 16)
+#define __ll_lowpart(t) ((u32) (t) % __ll_B)
+#define __ll_highpart(t) ((u32) (t) / __ll_B)
+#define sub_ddmmss(sh, sl, ah, al, bh, bl) \
+  do { u32 __x; __x = (al) - (bl); (sh) = (ah) - (bh) - (__x > (al)); (sl) = __x; } while (0)
+#define udiv_qrnnd(q, r, n1, n0, d) \
+  do {									\
+    u32 __d1, __d0, __q1, __q0;					\
+    u32 __r1, __r0, __m;						\
+    __d1 = __ll_highpart (d);						\
+    __d0 = __ll_lowpart (d);						\
+    __r1 = (n1) % __d1;							\
+    __q1 = (n1) / __d1;							\
+    __m = (u32) __q1 * __d0;					\
+    __r1 = __r1 * __ll_B | __ll_highpart (n0);				\
+    if (__r1 < __m)							\
+      {									\
+	__q1--, __r1 += (d);						\
+	if (__r1 >= (d))\
+	  if (__r1 < __m)						\
+	    __q1--, __r1 += (d);					\
+      }									\
+    __r1 -= __m;							\
+    __r0 = __r1 % __d1;							\
+    __q0 = __r1 / __d1;							\
+    __m = (u32) __q0 * __d0;					\
+    __r0 = __r0 * __ll_B | __ll_lowpart (n0);				\
+    if (__r0 < __m)							\
+      {									\
+	__q0--, __r0 += (d);						\
+	if (__r0 >= (d))						\
+	  if (__r0 < __m)						\
+	    __q0--, __r0 += (d);					\
+      }									\
+    __r0 -= __m;							\
+    (q) = (u32) __q1 * __ll_B | __q0;				\
+    (r) = __r0;								\
+  } while (0)
+#define count_leading_zeros(count, x) \
+  do {									\
+    u32 __xr = (x);							\
+    u32 __a;							\
+	__a = __xr < (1<<2*8)					\
+	  ? (__xr < (1<<8) ? 0 : 8)				\
+	  : (__xr < (1<<3*8) ?  2*8 : 3*8);		\
+    (count) = 32 - (D_800011E0[__xr >> __a] + __a);		\
+  } while (0)
+#define umul_ppmm(w1, w0, u, v) do { u64 __p = (u64)(u) * (u64)(v); (w0) = (u32)__p; (w1) = (u32)(__p >> 32) ; } while (0)
+u64 unsignedDiv64(u64 n, u64 d, u64 *rp)
+{
+  DIunionU ww;
+  DIunionU nn, dd;
+  DIunionU rr;
+  u32 d0, d1, n0, n1, n2;
+  u32 q0, q1;
+  u32 b, bm;
 
-s32 unsignedDiv64(u32 arg0, u32 arg1, u32 arg2, u32 arg3, void *arg4) {
-    void *arg4_2 = arg4;
-    u16 temp_a3;
-    s32 temp_a3_3;
-    u16 temp_a3_3_2;
-    s32 temp_t1;
-    s32 temp_t1_own;
-    s32 temp_t2;
-    s32 temp_t2_2;
-    s32 temp_t5;
-    s32 temp_t8;
-    s32 var_t4;
-    s32 var_t5;
-    s32 var_v0;
-    s32 var_v1;
-    s32 var_v1_4;
-    s32 var_v1_9;
-    u32 temp_a0;
-    u32 temp_a0_2;
-    u32 temp_a0_3;
-    u32 temp_a0_4;
-    u32 temp_a0_5;
-    u32 temp_a0_6;
-    u32 temp_a1;
-    u32 temp_a1_2;
-    u32 temp_a1_4;
-    u32 temp_a2;
-    u32 temp_a3_2;
-    u32 temp_a3_4;
-    u32 temp_lo;
-    u32 temp_lo_2;
-    u32 temp_lo_3;
-    u32 temp_lo_4;
-    u32 temp_lo_5;
-    u32 temp_lo_6;
-    u32 temp_lo_7;
-    u32 temp_lo_8;
-    u32 temp_t3;
-    u32 temp_v1;
-    u32 temp_v1_2;
-    u32 temp_v1_3;
-    u32 temp_v1_4;
-    u32 var_a0;
-    u32 var_a0_2;
-    u32 var_a1;
-    u32 var_a1_2;
-    u32 var_a3;
-    u32 var_t0;
-    u32 var_t0_2;
-    u32 var_t1;
-    u32 var_t2;
-    u32 var_t3;
-    u32 var_t3_2;
-    u32 var_t6;
-    u32 var_t7;
-    u32 var_v1_10;
-    u32 var_v1_11;
-    u32 var_v1_2;
-    u32 var_v1_3;
-    u32 var_v1_5;
-    u32 var_v1_6;
-    u32 var_v1_7;
-    u32 var_v1_8;
+  nn.ll = n;
+  dd.ll = d;
 
-    u64 frame_tmp = 0;
-    var_t1 = arg3;
-    var_t3 = arg1;
-    var_a1 = arg0;
-    { s8 *__loop_base = (s8 *)arg4 + 0;
-    if (arg2 == 0)
+  d0 = dd.s.low;
+  d1 = dd.s.high;
+  n0 = nn.s.low;
+  n1 = nn.s.high;
+
+  if (d1 == 0)
     {
-        if (var_a1 < var_t1)
-        {
-            s32 k;
-            k = 0x20;
-            do { do { if (var_t1 <= 0xFFFFU)
-            {
-                var_v1 = (var_t1 >= 0x100U) * 8;
-            }
-            else
-            {
-                var_v1 = (-(var_t1 > 0xFFFFFFU) & 0x18) | 0x10;
-            }
-            temp_a3_3 = (*(D_800011E0 + (var_t1 >> var_v1)) + var_v1); var_t5 = k - temp_a3_3;
-            if (var_t5 != 0)
-            {
-                var_t1 <<= var_t5;
-                var_a1 = (var_a1 << var_t5) | (var_t3 >> (k - var_t5));
-                var_t3 <<= var_t5;
-            }
-            temp_a0 = var_t1 >> 0x10;
-            temp_a3 = var_t1;
-            temp_a3_3 = (var_a1 / temp_a0); temp_lo = temp_a3 * temp_a3_3;
-            var_v1_2 = (var_t3 >> 0x10) | ((var_a1 % temp_a0) << 0x10);
-            if (var_v1_2 < temp_lo)
-            {
-                var_v1_2 += var_t1;
-                if ((var_v1_2 >= var_t1))
-                {
-                    if ((var_v1_2 < temp_lo))
-                    {
-                        var_v1_2 += var_t1;
-                    }
-                }
-            }
-            temp_v1 = var_v1_2 - temp_lo;
-            temp_t1 = (temp_v1 / temp_a0); temp_lo_2 = var_t1 * temp_t1;
-            var_v1_3 = (var_t3 & 0xFFFF) | ((temp_v1 % temp_a0) << 0x10);
-            if (var_v1_3 < temp_lo_2)
-            {
-                var_v1_3 += var_t1;
-                if (var_v1_3 >= var_t1)
-                {
-                    if (var_v1_3 < temp_lo_2)
-                    {
-                        var_v1_3 += var_t1;
-                    }
-                }
-            } } while (0);
-            var_t3_2 = var_v1_3 - temp_lo_2; var_t4 = 0; } while (0);
-            var_t7 = var_t3_2 >> var_t5;
-        }
-        else
-        {
-            if (var_t1 == 0)
-            {
-                var_t1 = 1U / arg2;
-                var_v0 = var_t1 > 0xFFFFU;
-            }
-            else
-            {
-              var_v0 = var_t1 > 0xFFFFU;
-            }
-            if (var_v0 == 0)
-            {
-                var_v1_4 = (var_t1 >= 0x100U) * 8;
-            }
-            else
-            {
-                var_v1_4 = (-(var_t1 > 0xFFFFFFU) & 0x18) | 0x10;
-            }
-            var_t5 = 0x20 - (*(D_800011E0 + (var_t1 >> var_v1_4)) + var_v1_4);
-            temp_t8 = 0x20 - var_t5;
-            if (var_t5 == 0)
-            {
-                var_a1_2 = var_a1 - var_t1;
-                var_t4 = 1;
-            }
-            else
-            {
-                var_t1 <<= var_t5;
-                temp_a0_2 = var_a1 >> temp_t8;
-                temp_a1 = (var_a1 << var_t5) | (var_t3 >> temp_t8);
-                temp_a3_2 = var_t1 >> 0x10;
-                var_t0 = temp_a0_2 / temp_a3_2;
-                temp_t2 = var_t1 & 0xFFFF;
-                temp_lo_3 = var_t0 * temp_t2;
-                var_v1_5 = ((temp_a0_2 % temp_a3_2) << 0x10) | (temp_a1 >> 0x10);
-                var_t3 <<= var_t5;
-                if (var_v1_5 < temp_lo_3)
-                {
-                    var_v1_5 += var_t1;
-                    var_t0 -= 2;
-                    var_t0++;
-                    if ((var_v1_5 >= var_t1))
-                    {
-                        if ((var_v1_5 < temp_lo_3))
-                        {
-                            var_t0 -= 1;
-                            var_v1_5 += var_t1;
-                        }
-                    }
-                }
-                temp_v1_2 = var_v1_5 - temp_lo_3;
-                var_a0 = temp_v1_2 / temp_a3_2;
-                temp_lo_4 = var_a0 * temp_t2;
-                var_v1_6 = (temp_a1 & 0xFFFF) | ((temp_v1_2 % temp_a3_2) << 0x10);
-                if (var_v1_6 < temp_lo_4)
-                {
-                    var_v1_6 += var_t1;
-                    var_a0 -= 1;
-                    if (var_v1_6 >= var_t1)
-                    {
-                        if (var_v1_6 < temp_lo_4)
-                        {
-                            var_a0 -= 1;
-                            var_v1_6 += var_t1;
-                            goto block_32;
-                        }
-                    }
-                    else
-                    {
-block_32:
-;
-                    }
-                }
-                var_t4 = (var_t0 * 0x10000) | var_a0;
-                var_a1_2 = var_v1_6 - temp_lo_4;
-            }
-            temp_a0_3 = var_t1 >> 0x10;
-            temp_a3_3_2 = var_t1;
-            temp_lo_5 = (var_a1_2 / temp_a0_3) * temp_a3_3_2;
-            var_v1_6 = (var_t3 >> 0x10); var_v1_7 = ((var_a1_2 % temp_a0_3) << 0x10) | var_v1_6;
-            if (var_v1_7 < temp_lo_5)
-            {
-                var_v1_7 += var_t1;
-                if ((var_v1_7 >= var_t1))
-                {
-                    if ((var_v1_7 < temp_lo_5))
-                    {
-                        var_v1_7 += var_t1;
-                    }
-                }
-            }
-            temp_v1_3 = var_v1_7 - temp_lo_5;
-            temp_lo_6 = (temp_v1_3 / temp_a0_3) * var_t1;
-            var_t3_2 = var_t3 & 0xFFFF;
-    var_v1_8 = ((temp_v1_3 % temp_a0_3) << 0x10) | (var_t3_2);
-            if (var_v1_8 < temp_lo_6)
-            {
-                var_v1_8 += var_t1;
-                if (var_v1_8 >= var_t1)
-                {
-                    if (var_v1_8 < temp_lo_6)
-                    {
-                        var_v1_8 += var_t1;
-                    }
-                }
-            }
-            var_t3_2 = var_v1_8 - temp_lo_6;
-            var_t7 = var_t3_2 >> var_t5;
-        }
-        if (arg4_2 != NULL)
-        {
-            var_t6 = 0;
-            goto block_72;
-        }
+      if (d0 > n1)
+	{
+	  count_leading_zeros (bm, d0);
+	  if (bm != 0)
+	    {
+	      d0 = d0 << bm;
+	      n1 = (n1 << bm) | (n0 >> (32 - bm));
+	      n0 = n0 << bm;
+	    }
+	  udiv_qrnnd (q0, n0, n1, n0, d0);
+	  q1 = 0;
+	}
+      else
+	{
+	  if (d0 == 0)
+	    d0 = 1 / d0;
+	  count_leading_zeros (bm, d0);
+	  if (bm == 0)
+	    {
+	      n1 -= d0;
+	      q1 = 1;
+	    }
+	  else
+	    {
+	      b = 32 - bm;
+	      d0 = d0 << bm;
+	      n2 = n1 >> b;
+	      n1 = (n1 << bm) | (n0 >> b);
+	      n0 = n0 << bm;
+	      udiv_qrnnd (q1, n1, n2, n1, d0);
+	    }
+	  udiv_qrnnd (q0, n0, n1, n0, d0);
+	}
+      if (rp != 0)
+	{
+	  rr.s.low = n0 >> bm;
+	  rr.s.high = 0;
+	  *rp = rr.ll;
+	}
     }
-    else if (var_a1 < arg2)
+  else
     {
-        var_t4 = 0;
-        if (arg4 != NULL) { goto arm_tail_0; }
-        goto block_72;
-arm_tail_0:
-        var_t7 = var_t3;
-        var_t6 = var_a1;
-        goto block_72;
-arm_tail_1:
-        var_t7 = var_t3;
-        var_t6 = var_a1;
-        goto block_72;
+      if (d1 > n1)
+	{
+	  q0 = 0;
+	  q1 = 0;
+	  if (rp != 0)
+	    {
+	      rr.s.low = n0;
+	      rr.s.high = n1;
+	      *rp = rr.ll;
+	    }
+	}
+      else
+	{
+	  count_leading_zeros (bm, d1);
+	  if (bm == 0)
+	    {
+	      if (n1 > d1 || n0 >= d0)
+		{
+		  q0 = 1;
+		  sub_ddmmss (n1, n0, n1, n0, d1, d0);
+		}
+	      else
+		q0 = 0;
+	      q1 = 0;
+	      if (rp != 0)
+		{
+		  rr.s.low = n0;
+		  rr.s.high = n1;
+		  *rp = rr.ll;
+		}
+	    }
+	  else
+	    {
+	      u32 m1, m0;
+	      b = 32 - bm;
+	      d1 = (d1 << bm) | (d0 >> b);
+	      d0 = d0 << bm;
+	      n2 = n1 >> b;
+	      n1 = (n1 << bm) | (n0 >> b);
+	      n0 = n0 << bm;
+	      udiv_qrnnd (q0, n1, n2, n1, d1);
+	      umul_ppmm (m1, m0, q0, d0);
+	      if (m1 > n1 || (m1 == n1 && m0 > n0))
+		{
+		  q0--;
+		  sub_ddmmss (m1, m0, m1, m0, d1, d0);
+		}
+	      q1 = 0;
+	      if (rp != 0)
+		{
+		  sub_ddmmss (n1, n0, n1, n0, m1, m0);
+		  rr.s.low = (n1 << b) | (n0 >> bm);
+		  rr.s.high = n1 >> bm;
+		  *rp = rr.ll;
+		}
+	    }
+	}
     }
-    else
-    {
-        if (arg2 <= 0xFFFFU)
-        {
-            var_v1_9 = (arg2 >= 0x100U) * 8;
-        }
-        else
-        {
-            var_v1_9 = (-(arg2 > 0xFFFFFFU) & 0x18) | 0x10;
-        }
-        temp_t5 = 0x20 - (*(D_800011E0 + (arg2 >> var_v1_9)) + var_v1_9);
-        temp_t8 = 0x20 - temp_t5;
-        if (temp_t5 == 0)
-        {
-            if (((arg2 < var_a1) | (var_t3 >= var_t1)) != 0)
-            {
-                temp_a0_4 = var_t3 - var_t1;
-                var_a1 = (var_a1 - arg2) - (var_t3 < temp_a0_4);
-                var_t3 = temp_a0_4;
-            }
-            var_t4 = 0;
-            if (arg4 != NULL) { {var_t6 = var_a1;
-        var_t7 = var_t3;
-        goto block_72;} }
-        }
-        else
-        {
-            temp_a2 = (arg2 << temp_t5) | (var_t1 >> temp_t8);
-            temp_t1_own = var_t1 << temp_t5;
-            temp_a0_5 = var_a1 >> temp_t8;
-            temp_a1_2 = (var_a1 << temp_t5) | (var_t3 >> temp_t8);
-            temp_a3_4 = temp_a2 >> 0x10;
-            var_t2 = temp_a0_5 / temp_a3_4;
-            temp_lo_7 = var_t2 * (temp_a2 & 0xFFFF);
-            var_v1_10 = ((temp_a0_5 % temp_a3_4) << 0x10) | (temp_a1_2 >> 0x10);
-            temp_t3 = var_t3 << temp_t5;
-            if (var_v1_10 < temp_lo_7)
-            {
-                var_v1_10 += temp_a2;
-                var_t2 -= 1;
-                if ((var_v1_10 >= temp_a2))
-                {
-                    if ((var_v1_10 < temp_lo_7))
-                    {
-                        var_t2 -= 1;
-                        var_v1_10 += temp_a2;
-                    }
-                }
-            }
-            temp_v1_4 = var_v1_10 - temp_lo_7;
-            var_a0_2 = temp_v1_4 / temp_a3_4;
-            temp_lo_8 = var_a0_2 * (temp_a2 & 0xFFFF);
-            var_v1_11 = ((temp_v1_4 % temp_a3_4) << 0x10) | (temp_a1_2 & 0xFFFF);
-            if (var_v1_11 < temp_lo_8)
-            {
-                var_v1_11 += temp_a2;
-                var_a0_2 -= 1;
-                if (var_v1_11 >= temp_a2)
-                {
-                    if (var_v1_11 < temp_lo_8)
-                    {
-                        var_a0_2 -= 1;
-                        var_v1_11 += temp_a2;
-                        goto block_66;
-                    }
-                }
-                else
-                {
-block_66:
-;
-                }
-            }
-            temp_t2_2 = (var_t2 * 0x10000) | var_a0_2;
-            var_a0_2 = var_v1_11 - temp_lo_8;
-            var_a3 = temp_t2_2 * temp_t1_own;
-            var_t0_2 = (u32)((((u64)temp_t2_2) * temp_t1_own) >> 32);
-            if ((var_a0_2 < var_t0_2) || ((((u32)((((u64)temp_t2_2) * temp_t1_own) >> 32)) == var_a0_2) & (temp_t3 < var_a3)))
-            {
-                temp_a0_6 = var_a3 - temp_t1_own;
-                var_t0_2 = (var_t0_2 - temp_a2) - (var_a3 < temp_a0_6);
-                var_a3 = temp_a0_6;
-            }
-            var_t4 = 0;
-            if (arg4 != NULL)
-            {
-                temp_v1_4 = temp_t3 - var_a3;
-                temp_a1_4 = (var_a0_2 - var_t0_2) - (temp_t3 < temp_v1_4);
-                var_t7 = (temp_a1_4 << temp_t8) | (temp_v1_4 >> temp_t5);
-                var_t6 = temp_a1_4 >> temp_t5;
-block_72:
-                *(u32 *)(__loop_base) = var_t6;
-                *(u32 *)((s8 *)arg4 + 4) = var_t7;
-            }
-        }
-    }
-    return var_t4;
+  ww.s.low = q0;
+  ww.s.high = q1;
+  return ww.ll;
 }
- }

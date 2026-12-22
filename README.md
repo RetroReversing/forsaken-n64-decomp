@@ -6,8 +6,8 @@
 - **Compiler:** sn-n64-272-0004
 <!-- decompdecomp:details:end -->
 <!-- decompdecomp:progress:start -->
-- **Progress:** 464 matching function(s), 118 best attempt(s)
-- **Completion:** 464 / 540 functions (85.9%). 72 set aside, excluded from completion.
+- **Progress:** 539 matching function(s), 43 best attempt(s)
+- **Completion:** 539 / 540 functions (99.8%). 72 set aside, excluded from completion.
 <!-- decompdecomp:progress:end -->
 <!-- decompdecomp:visuals:start -->
 ![Decompilation completion treemap](progress/decompdecomp-progress.svg)
@@ -23,7 +23,7 @@ A native build of the game (Windows, Linux, macOS) needs these steps. The game's
 
 | Step | Status | Detail |
 | :-- | :-- | :-- |
-| The game's code in C | ⬜ in progress | 464 of 612 functions in C |
+| The game's code in C | ⬜ in progress | 539 of 612 functions in C |
 | Compiles for a PC | ⬜ in progress | not checked yet |
 | Links for a PC | ⬜ in progress | not checked yet |
 | Assets extracted | ⬜ in progress | 308 resources mapped |
@@ -32,7 +32,7 @@ A native build of the game (Windows, Linux, macOS) needs these steps. The game's
 <!-- decompdecomp:port:end -->
 
 A matching decompilation of Forsaken for the Nintendo 64, started with [decompdecomp](https://github.com/RetroReversing/decompdecomp).
-435 of 621 functions are C that compiles to exactly the original code; the rest are still assembly.
+464 of 623 functions are C that compiles to exactly the original code; the rest are still assembly.
 `build.py` rebuilds the game from this tree and checks it against your original, byte for byte.
 
 Want to start your own decompilation? Follow [RetroReversing's AI-assisted N64 decompilation guide](https://www.retroreversing.com/ai-assisted-n64-decompilation).

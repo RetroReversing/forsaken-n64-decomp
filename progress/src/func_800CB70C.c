@@ -4,7 +4,7 @@ typedef struct { char pad0[0xC]; u16 flags; } MenuRecord;
 
 s32 guRandom(void);
 void sfxStart(s32, void *, f32);
-void func_800C5D20(f32 (*)[4], f32, f32, f32, s16, s8, f32, s32);
+void drawMenuItemModel(f32 (*)[4], f32, f32, f32, s16, s8, f32, s32);
 s16 func_800CB414(s32);
 s16 func_800CB4C8(s32);
 void playerSelectSetDone(void);
@@ -159,5 +159,5 @@ void func_800CB70C(void) {
         D_800DD194 = 360.0f;
     }
     guRotateRPYF(mtx, D_800DD190, D_800DD194, D_800DD198);
-    func_800C5D20(mtx, D_800DD184, D_800DD188, D_800DD18C, gPlayerSelectChoice, gPlayerSelectFeedbackFrame, 1.0f, 1);
+    drawMenuItemModel(mtx, D_800DD184, D_800DD188, D_800DD18C, gPlayerSelectChoice, gPlayerSelectFeedbackFrame, 1.0f, 1);
 }

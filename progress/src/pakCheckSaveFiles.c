@@ -2,7 +2,7 @@ typedef s32 M2C_UNK;
 s32 pfsRequest(M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32);
 s32 func_800C56B8();
 extern volatile s32 D_800287BC;
-extern u8 D_8008ED40;
+extern u8 gPakStatus;
 extern M2C_UNK gPakRequestBuf;
 extern s32 gMatchingSaveFileCount;
 
@@ -19,7 +19,7 @@ extern s32 gMatchingSaveFileCount;
         pfsRequestPakCheck();
         while (D_800287BC == 0) {
         }
-        if (D_8008ED40 == 1) {
+        if (gPakStatus == 1) {
             status = 1;
         }
     }

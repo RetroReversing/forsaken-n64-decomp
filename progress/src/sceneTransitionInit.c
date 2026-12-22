@@ -36,13 +36,13 @@ typedef struct {
     char pad5[0x1];
     s8 m6;
 } Rec_func_800CB1D8_D_8008ED40;
-extern Rec_func_800CB1D8_D_8008ED40 D_8008ED40;
+extern Rec_func_800CB1D8_D_8008ED40 gPakStatus;
 
 /* Resets the scene transition state, starts the blend on gSceneFloatBlock, and sets the phase and timing globals for the next scene step. */ void sceneTransitionInit(void) {
-    D_8008ED40.m6 = 0;
-    D_8008ED40.m4 = 0;
-    D_8008ED40.m2 = 0;
-    D_8008ED40.m0 = 0;
+    gPakStatus.m6 = 0;
+    gPakStatus.m4 = 0;
+    gPakStatus.m2 = 0;
+    gPakStatus.m0 = 0;
     D_80040190 = 1;
     sceneInitStepTable();
     gSceneStateFlags |= 9;

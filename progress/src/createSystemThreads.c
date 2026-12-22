@@ -1,4 +1,4 @@
-s32 func_80006BC0();
+s32 audioSystemInit();
 s32 threadStackBind();
 void osCreateMesgQueue();
 void osCreateThread();
@@ -19,7 +19,7 @@ extern s32 func_800065D8;
     char *stack5;
     osCreateMesgQueue(D_80046580, D_800401B0, 3);
     osCreateMesgQueue(D_80046568, D_800401C0, 0xA);
-    func_80006BC0();
+    audioSystemInit();
     stack4 = data_800463B8;
     osCreateThread(D_800463B8, 4, &func_80006250, 0, stack4, 0x7E);
     osStartThread(D_800463B8);
