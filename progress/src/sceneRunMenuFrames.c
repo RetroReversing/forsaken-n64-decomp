@@ -26,7 +26,7 @@ void textureScrollUpdate();
 void drawTextList(s32, s32, s16, u16, u16);
 void drawMenuItemList(Menu_ *);
 void menuDrawSpinningModel(Menu_ *);
-void func_800C7A2C(void);
+void spriteDrawQueueFlush(void);
 void gfxEndFrame(void);
 void sceneTransitionTimerTick(void);
 u32 guRandom(void);
@@ -84,7 +84,7 @@ void sceneRunMenuFrames(void) {
         drawTextList(gCurrentMenu->m20, gCurrentMenu->m10, gCurrentMenu->mE, gCurrentMenu->m0, gCurrentMenu->m2);
         drawMenuItemList(gCurrentMenu);
         menuDrawSpinningModel(gCurrentMenu);
-        func_800C7A2C();
+        spriteDrawQueueFlush();
         gfxEndFrame();
         sceneTransitionTimerTick();
         D_800400C0 += guRandom();

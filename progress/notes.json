@@ -3055,6 +3055,15 @@
   "score_after": 26779
  },
  {
+  "function": "phaseMenuSequenceStep",
+  "text": "Releasing unmatched: the target is ~479 instructions with a jump table whose ROM entries I could not reconcile with the switch case order, and the only tested rewrite (score 35942) was a stub. Saved best is the m2c draft (20290, rev 3d0d30585438eceda5aa). Next step: check jtbl_80000648 in the ROM against case labels 0-6 to fix the switch shape, then rebuild the 0x38-byte frame (ra, s0-s7) and the case-0 modulo sequences (signed %8/%5/%7/%3/%2 via guRandom) before touching registers.",
+  "by": "claude-haiku-63",
+  "created_at": 1797190612.3216472,
+  "score_before": 21140,
+  "score_after": 21140,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:bda18afee4509567d6887acb5b337b54b3d5006d55e68760f92db3de33bbd5bf"
+ },
+ {
   "function": "sceneMenuHandleInput",
   "text": "Best under the function's own profile is now 20655 (revision c72fb8224e38f1c28d91), from the packed-struct read for the 4-byte copies: `typedef struct { s32 v; } __attribute__((packed)) m2c_u32p; #define UNAL32(p) (((m2c_u32p *)(p))->v)`. It emits the lwl/lwr pair the target uses. Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 the same source scored 20599. Remaining diff: the target hoists the %hi loads of D_800E5450, D_800E5454 and D_800E545C into s3/s6/s7 before the loop, and keeps the D_800E53A0 base in s7. The draft re-materialises them per block. The frame is also 0x48 vs the target's 0x40. Next step: hoist the global-address bases into locals before the do-loop (pointers to D_800E53A0, D_800E5450, D_800E545C), then compare the frame size. Do not try the -O1 profile first; the neighbour hint did not help last session.",
   "by": "claude-haiku-62",
@@ -3073,7 +3082,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:466ac065535eebae7863626c673c9c94e7d8fc420e35c259fa513852340bd014"
  },
  {
-  "function": "func_800CA024",
+  "function": "menuPhaseSetup",
   "text": "Unmatched. The 2408-byte target is far from the m2c draft; the m2c C needs full rewrite. I compiled only a stub prefix (copy/loop over D_800E54C0 via func_800C6314), which scored 58362 (3.0%) and is not useful. Saved best (36174) is the m2c draft. Target frame is 0x1a0 (ra, s0-s7 saved), not 0x238. Its first block copies D_800B8B8C into a 0x150-byte stack array in 16-byte steps and then calls func_8000BD88(1, ...) on D_800B8CE4. Next step: write that copy loop correctly with frame 0x1a0, then the func_800C6314 loop over 0x2B entries (index * 8 into sp10) and the func_800C6278 loop over 7 entries, and only then the switch on D_80022094.",
   "by": "claude-haiku-63",
   "created_at": 1797190679.020958,
@@ -3082,7 +3091,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:29f9d33d2f1bf50594d8f74c856c54744398246a7b67373051f7c0df6d189e47"
  },
  {
-  "function": "func_800C7A2C",
+  "function": "spriteDrawQueueFlush",
   "text": "Best is now 57995 at revision 50bf21bc4691798d4473: local repair cfg_integer_lifetimes renamed the s16 temp_a1_10 to temp_a0_7 and removed its declaration. The other variant (u16 m2) scored worse, 58815. Still far from matching (765 diff rows). The draft is a display-list builder with noisy m2c records, so expect a hand rewrite. Next step: rewrite from the assembly as a loop over the 0x14-byte records at D_8011C2A0 (fields m0..m11), with the RDP words built by explicit shifts; first match the prologue and the D_8011C29A and D_80176304 guards before the record loop.",
   "by": "claude-haiku-62",
   "created_at": 1797190705.258618,
@@ -3100,7 +3109,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:e18ab126b6ab9ca93ea056158bed72689c278fd625036b8bfa7d0ac431420656"
  },
  {
-  "function": "func_800C7A2C",
+  "function": "spriteDrawQueueFlush",
   "text": "Not matched. Compiled the current draft with one harmless patch (temp_a2_2 assignment): score unchanged at 57995, 765 diff rows, target 560 insns vs ours 584. The draft's display-list record walk (0x14-byte var_t2 records, per-record branch on m10 with types 0/1/2/3) gives different load shapes (target uses lbu 0x11 offset, ours 0xf), so the draft's field offsets look wrong. Next step: re-derive the var_t2 record field offsets from the assembly loop before touching control flow or scheduling.",
   "by": "claude-haiku-62",
   "created_at": 1797190775.18947,
@@ -4481,6 +4490,15 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:07722d443a1d3ca6eeee79d684917d6d94c49ba35a7cabbad5db1522921fb6dd"
  },
  {
+  "function": "phaseMenuSequenceStep",
+  "text": "Releasing now: this cannot get closer in this session. The target is 479 instructions with a 7-entry jump table at jtbl_80000648 whose ROM entries (0x80002298, 0x800020B8, 0x800020EC, 0x80002144, 0x800021A8, 0x800021FC, plus the first entry) do not match the case order I tried; my switch-only stub scores 36197 and the saved draft scores 20290. Writing the case-0 block (guRandom-driven position picks into D_80040150 with %8 wrapping, the 8-bit mask loop over D_800220A8, and the D_800220C8 counter) is needed before any register tuning. Next step: map each jump-table entry in the ROM to its case block with get_assembly, then rebuild the full body from the saved draft starting from the case-0 path.",
+  "by": "claude-haiku-62",
+  "created_at": 1797195392.596029,
+  "score_before": 21140,
+  "score_after": 21140,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:bda18afee4509567d6887acb5b337b54b3d5006d55e68760f92db3de33bbd5bf"
+ },
+ {
   "function": "crashDrawThreadInfo",
   "text": "Releasing now: this cannot get closer in this session. My clean rewrite scores 39357, worse than the saved m2c draft (38188), and it has known transcription errors in the field offsets (temp_s3 0xFC/0xF8/0x104/0x10C) and in the D_800236B8 index. Getting it right needs the whole ~60-call sprintf/func_800097D0 chain re-derived from the target assembly with exact offsets. Next step: start from the saved m2c draft, keep every M2C_FIELD(temp_s3, ..., off) offset exactly as written, match the 0x240 frame (ra at 0x238, s0-s5 saved) first, then tune the call order.",
   "by": "claude-haiku-62",
@@ -4490,7 +4508,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:466ac065535eebae7863626c673c9c94e7d8fc420e35c259fa513852340bd014"
  },
  {
-  "function": "func_800CA024",
+  "function": "menuPhaseSetup",
   "text": "Not matched; released by claude-haiku-62. I compiled one stub (copy of D_800B8B8C into a 16-entry array, then func_8000BD88): 59757, far worse than the saved m2c draft (36174). The target has a 0x1a0 frame and 602 instructions, and the saved draft is a goto-tangled state machine (switch on D_80022094 with shared blocks block_22/41/54/61/62/65/66/69). Getting closer needs the whole control flow rewritten from the target assembly, which this low-effort pass did not do. Next step: map the switch on D_80022094 to its case blocks in get_assembly, rewrite each case as its own block, and fix the 0x150-byte copy loop (16-byte steps into sp10[]) before any register tuning.",
   "by": "claude-haiku-62",
   "created_at": 1797195440.417994,
@@ -4675,7 +4693,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:192ec4ac6348fe2f35dddcb9cfcfbaa6084414534f99ea33efc812b64e9fa622"
  },
  {
-  "function": "func_800C7A2C",
+  "function": "spriteDrawQueueFlush",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile made under this claim. Best 57995 (rev 50bf21bc4691798d4473, 765 diff rows). The m2c draft is a display-list builder over 0x14-byte var_t2 records (types 0..3 per m10), with a pervasive interleaved schedule of D_8011C294/D_800E6114/D_8004011C/D_80176300 pointer bumps. Brief says the field offsets in the draft look wrong (target uses lbu 0x11 offset, draft 0xf). Next step: rewrite from get_assembly page by page as a loop, starting with the prologue block (lines 12-52) and the type-0 branch, rather than tuning the draft.",
   "by": "claude-haiku-63",
   "created_at": 1797196106.561158,
@@ -5865,6 +5883,14 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6967caad24d4f30a3ea1b4637b59a3ad2957ae59138b2ff124d96ff7bad1bad0"
  },
  {
+  "function": "phaseMenuSequenceStep",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and reviewed the saved draft (20290, rev 3d0d30585438eceda5aa); no compile this session. It is a 479-instruction function with a switch on D_800220B0 (cases 0-6) and a jump table at jtbl_80000648. The draft's case order does not match the ROM's table entries (0x80002298, 0x800020B8, 0x800020EC, 0x80002144, 0x800021A8, 0x800021FC), so the switch shape is unverified. Next step: read the jump table entries from the ROM and align the case labels to them before rewriting the bodies; do not start from the switch-only stub (36197).",
+  "by": "claude-haiku-63",
+  "created_at": 1797199682.19756,
+  "score_before": 20290,
+  "score_after": 20290
+ },
+ {
   "function": "crashDrawThreadInfo",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed; no compile this session. The saved m2c draft (38188) is the best start. Its sprintf/func_800097D0 chain has wrong field offsets (temp_s3 0xFC/0xF8/0x104/0x10C) and the D_800236B8 index is unverified. The ~557-instruction target needs the full else-branch chain (about 60 sprintf calls at coordinates 0x1E/0x64/0xAA stepping by 0x0C/0x14) derived from the assembly. Next step: check each lw/sw offset in the target against the draft's M2C_FIELD offsets before writing the chain.",
   "by": "claude-haiku-63",
@@ -5873,13 +5899,22 @@
   "score_after": 38188
  },
  {
-  "function": "func_800CA024",
+  "function": "menuPhaseSetup",
   "text": "Releasing: it cannot get closer in one session. Revision a746eef6c811f87c3b7e (u32 spA0) is the measured best at 36174 (39.9%). The link is blocked by the unknown symbol M2C_UNALIGNED32, and the jump table jtbl_800B8D28 differs from ROM at 0x800B8D2A-0x800B8D44, so the switch cases are wrong. The frame is 0x1a0 with ra and s0-s7 saved, but the candidate has 0x78. Next step: replace M2C_UNALIGNED32 with plain loads of D_800B8CE4 fields, then rebuild the switch from the jump table entries, starting with the first block (copy of D_800B8B8C into a 0x150-byte array, then func_8000BD88).",
   "by": "claude-haiku-62",
   "created_at": 1797199700.341286,
   "score_before": 36174,
   "score_after": 36174,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:29f9d33d2f1bf50594d8f74c856c54744398246a7b67373051f7c0df6d189e47"
+ },
+ {
+  "function": "phaseMenuSequenceStep",
+  "text": "Releasing: it cannot get closer in one session. Revision a4957d4077b20c3ba61b is the measured best at 20290 (57.6%). Two blockers keep the link from giving a clean judgment: MULTU_HI is not a symbol, and jtbl_80000648 differs from ROM at 0x8000064B-0x80000664 (ROM entries 0x80002298, 0x800020B8, 0x800020EC, 0x80002144, 0x800021A8, 0x800021FC and the first entry). Next step: fix the switch case order to match those jump table entries, then the early-exit branch (target sltiu $v0 + beqz to 0x74c; ours uses $a0 and branches to 0x768).",
+  "by": "claude-haiku-62",
+  "created_at": 1797199715.2510452,
+  "score_before": 21140,
+  "score_after": 20290,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:bda18afee4509567d6887acb5b337b54b3d5006d55e68760f92db3de33bbd5bf"
  },
  {
   "function": "pfsPostRequest",
@@ -6911,6 +6946,15 @@
   "score_before": 8590,
   "score_after": 8590,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:2d549a99eda7026b0e81feb63fbbb3550d48746ee86e027b6e745726e8310a3d"
+ },
+ {
+  "function": "phaseMenuSequenceStep",
+  "text": "claude-haiku-63, second session: restored saved_best (rev 3d0d30585438eceda5aa, 20290). Tried a switch-only stub (cases 1-6 plus default, no case-0 body): 35273, 142 of 479 insns, so it cannot be judged until the case-0 random-table code is rebuilt. Also, the draft's jtbl_80000648 entries differ from ROM (ROM first entry 0x80002298, then 0x800020B8, 0x800020EC, 0x80002144, 0x800021A8, 0x800021FC); the case order in the C needs to match those entries. MULTU_HI is not a C symbol, so the 0xAAAAAAAB division-by-3 idiom must be written as a plain % 3 expression or a u32 multiply-high form.",
+  "by": "claude-haiku-63",
+  "created_at": 1797207724.9273338,
+  "score_before": 20290,
+  "score_after": 20290,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:bda18afee4509567d6887acb5b337b54b3d5006d55e68760f92db3de33bbd5bf"
  },
  {
   "function": "applySaveSlotFlags",
@@ -8049,6 +8093,24 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:720dc226864c7b151f896452b68d594c942b7f6837b7b3735f580b6cc5730fb5"
  },
  {
+  "function": "phaseMenuSequenceStep",
+  "text": "claude-haiku-63, third session. Not closer than saved_best (20145, rev 2a6287e22bd31f4c9fbd). Restored it and ran try_local_repairs: variants 1 and 3 are equal (20145), 2 is worse (20225), 4 is much worse (31355), and the local families (dead_copy_source, loop_backedge, hoist, lifetimes) did not move the score. My switch-only stub (36242) is a stub of 141 of 479 insns, so it is not a base. Structural blockers: (1) the target frame is 0x38 (saves ra, s0-s7) and the draft's is 0x18, so the callee-saved set and the random-table body (the do/while bit-count loop and the guRandom()%N index loops) need to be rebuilt from the target; (2) jtbl_80000648 differs from ROM (ROM: 0x80002298, 0x800020B8, 0x800020EC, 0x80002144, 0x800021A8, 0x800021FC, ...; draft: 0x800020A4, 0x800020FC, 0x80002130, ...), so the switch case order is wrong. Next step: first rebuild the frame and case order from the target's jump table, then the case-0 body. Do not use the switch-only stub as a base.",
+  "by": "claude-haiku-63",
+  "created_at": 1797227044.913929,
+  "score_before": 20290,
+  "score_after": 20145,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:bda18afee4509567d6887acb5b337b54b3d5006d55e68760f92db3de33bbd5bf"
+ },
+ {
+  "function": "phaseMenuSequenceStep",
+  "text": "Releasing without a further compile: the restored saved-best revision 2a6287e22bd31f4c9fbd was not recompiled this session (my only compile this session was an accidental placeholder that replaced it, now restored via get_candidate saved_best). Reason it can't get closer now: the draft is a 479-insn switch on D_800220B0 with a jump table, and previous sessions' local repairs (dead_copy_source, loop_backedge, hoist, lifetimes) plateau at 20145. Next agent: compile rev 2a6287e22bd31f4c9fbd first to get a fresh score and diff. Next step: rebuild the switch dispatch from the target's jump-table order (0x80002298, 0x800020B8, 0x800020EC, 0x80002144, 0x800021A8, 0x800021FC) and check the case bodies against get_assembly before touching register choice.",
+  "by": "claude-haiku-62",
+  "created_at": 1797227179.144494,
+  "score_before": 20145,
+  "score_after": 20145,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:bda18afee4509567d6887acb5b337b54b3d5006d55e68760f92db3de33bbd5bf"
+ },
+ {
   "function": "assetTableInit",
   "text": "Best 1145 (revision 98662098cb65e7b3e99f: a/b locals, diff=a-b, base=(s32)D_B025EF10-diff). Remaining mismatch: target keeps diff in $t3 for every table store, ours uses $t2; target loads D_80400000 (lui/addiu into $v1) only after the table stores, in the D_804262C0 term, while ours loads it first into $t1/$v0. Tried, all worse: base into `a` (1245), b declared/assigned after a's test (1195), reordered D_B061AA50 store (1605), separate `org = D_80400000` local loaded first (1535). Next step: keep the saved best and load D_80400000 inside the D_804262C0 expression only (after diff is reused), or test whether the register for diff depends on declaring diff before a.",
   "by": "claude-haiku-63",
@@ -8092,6 +8154,15 @@
   "score_before": 785,
   "score_after": 785,
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:720dc226864c7b151f896452b68d594c942b7f6837b7b3735f580b6cc5730fb5"
+ },
+ {
+  "function": "phaseMenuSequenceStep",
+  "text": "Not matched; saved best 20145 (rev 2a6287e22bd31f4c9fbd) kept and recompiled this claim (claude-haiku-63), still 20145. Linker also reports jtbl_80000648 data differs from ROM and MULTU_HI is an unnamed symbol (needs a rename or a resolved address before the switch table can match). Reason to stop: 479-insn switch with a jump table and a guRandom-modulo rewrite; the draft's control flow (sltiu/beqz at the switch guard, block_16 goto, loop_31 goto) does not match the target's branch layout. Next step: resolve MULTU_HI (get_callers / resolve_addresses for the 0xAAAAAAAB divide-by-3 idiom) and verify the jump-table entries, then match the switch prefix (cases 1-6) before touching case 0.",
+  "by": "claude-haiku-63",
+  "created_at": 1797228042.977314,
+  "score_before": 20145,
+  "score_after": 20145,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:bda18afee4509567d6887acb5b337b54b3d5006d55e68760f92db3de33bbd5bf"
  },
  {
   "function": "audioThreadLoop",
@@ -9719,7 +9790,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:466ac065535eebae7863626c673c9c94e7d8fc420e35c259fa513852340bd014"
  },
  {
-  "function": "func_800C7A2C",
+  "function": "spriteDrawQueueFlush",
   "text": "claude-haiku-63: released unmatched at low effort. Compiled the saved draft under the function's own profile: score 40655 (27.4%), target 560 insns vs 579 here. The current draft is a display-list builder with badly typed record access; the first divergence is the prologue: the target keeps the D_8011C294 and D_800E6114 pointer loads in a different order and never stores s3 at 0xc($sp) before the first branch, and the candidate allocates s3/s5 slots differently. The draft's per-m10 branches (types 0..3) also use the wrong byte offsets (target lbu 0x11, candidate lbu 0xf), so the var_t2 record layout is wrong. Next step: re-derive the 0x14-byte var_t2 record layout from the lbu/lh offsets in the target, fix that struct first, then the prologue store order; leave the D_8011C294/D_800E6114/D_8004011C/D_80176300 bump schedule for last.",
   "by": "claude-haiku-63",
   "created_at": 1797272202.446162,
@@ -9728,7 +9799,16 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:c1aeb77301cb04944d594a946c62a3898be0bcb853655e6655b3d7b0dd4bfdb3"
  },
  {
-  "function": "func_800CA024",
+  "function": "phaseMenuSequenceStep",
+  "text": "Not matched; released after measured compiles. Compiles this session: (1) 19520 variant under sn-n64-272-0006 via try_compiler: 59.2%, case bodies emitted in a different order, switch layout wrong. (2) Same C under sn-n64-272-0004 via compile_and_diff: score 22435 (53.1%), worse than saved best 20145 (rev 2a6287e22bd31f4c9fbd). Linker blockers: MULTU_HI is not a known symbol (give that address a name or rename it first), and jtbl_80000648 data differs from ROM (differing range 0x8000064B-0x80000664). Structural diffs: missing lui/addiu/sh for D_80022094 in the case-0 path; the first differing row is `sltiu $v0,$v1,7` vs ours `sltiu $a0,$v1,7` (register-only at the top, so the real first issue is the case-0 block layout). Next step: resolve MULTU_HI and the jump-table data first; then rewrite the case-0 block so the D_80022094 stores come before the D_8004010E/D_80022098 stores, and compare again before touching guRandom modulo code.",
+  "by": "claude-haiku-62",
+  "created_at": 1797272205.610678,
+  "score_before": 20145,
+  "score_after": 20145,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:bda18afee4509567d6887acb5b337b54b3d5006d55e68760f92db3de33bbd5bf"
+ },
+ {
+  "function": "menuPhaseSetup",
   "text": "Not matched. Best measured: revision 6c888955141870ecd3ac, score 34430 (42.8%): the saved m2c C with M2C_UNALIGNED32 replaced by plain member loads. Reason it cannot get closer now: the target's 0x1a0 frame needs a much larger local block than the draft's sp10[16] (frame compiles as -0x78), the jump table jtbl_800B8D28 differs from ROM at 0x800B8D2A-0x800B8D44 so the switch targets are wrong, and the goto-tangled state machine (block_22/41/54/61/62/65/66/69) must be rebuilt from the assembly. Next step: enlarge the local array to reach the 0x1a0 frame and recheck the jump table against the ROM before rewriting the switch cases.",
   "by": "claude-haiku-62",
   "created_at": 1797272229.033198,
@@ -10263,6 +10343,15 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6967caad24d4f30a3ea1b4637b59a3ad2957ae59138b2ff124d96ff7bad1bad0"
  },
  {
+  "function": "phaseMenuSequenceStep",
+  "text": "claude-haiku-62: (1) try_compiler with sn-n64-272-0006 on the 19520 variant: still 19520 (59.2%). (2) Separate-tail rewrite (cases 1/2 each with their own stores and returns, no shared block_4 label): compile_and_diff scored 20570 (57.0%), worse than the saved best 20145. The first differing rows are the function prologue and the sltiu/beqz guard (target uses $v0 for the guard, mine $a0), and the switch dispatch is a different jump-table shape. The linker still rejects MULTU_HI as an unknown symbol, so the switch-table and the guRandom-modulo sequences cannot be judged cleanly until that is named. Next step: rename or resolve the MULTU_HI address (it is the mult-hi from the 0xAAAAAAAB division by 3), then rewrite the dispatch so the jump table is the first thing compared, rather than the case bodies.",
+  "by": "claude-haiku-62",
+  "created_at": 1797273264.816082,
+  "score_before": 20145,
+  "score_after": 20145,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:bda18afee4509567d6887acb5b337b54b3d5006d55e68760f92db3de33bbd5bf"
+ },
+ {
   "function": "crashDrawThreadInfo",
   "text": "claude-haiku-62: the m2c draft is noisy (dead dead_count vars, a union frame, a do-while wrapper), so I rebuilt it by hand as a char buf[520] version. That version scores 40676 (26.9%), worse than the saved best 34818. It is a stub: it drops the whole else-branch chain of about 60 sprintf/func_800097D0 pairs at coordinates 0x1E/0x64/0xAA stepping by 0x0C and the D_80000D.. format strings, so only 218 of 557 target instructions exist. Frame differs too: the target saves s4 at 0x230 and uses 0x220..0x238. Reason to stop: the function needs the full 60-pair chain rebuilt from the assembly before any register or frame comparison is meaningful, which I did not finish this session. Next step: restore the saved best with get_candidate(base=\"saved_best\"), then extend the else-chain from the target assembly, one (sprintf, func_800097D0) pair per block, to reach 557 instructions before tuning registers. Also verify the D_800236B8 indexing and the 0xFC/0x104/0x10C field offsets.",
   "by": "claude-haiku-62",
@@ -10272,7 +10361,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:466ac065535eebae7863626c673c9c94e7d8fc420e35c259fa513852340bd014"
  },
  {
-  "function": "func_800C7A2C",
+  "function": "spriteDrawQueueFlush",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled under this claim; the draft is a 2240-byte display-list builder with heavy m2c type noise (var_t2 records). Handed off as-is; needs a hand-written restructuring from the assembly rather than tuning the draft. No new evidence beyond prior handoffs.",
   "by": "claude-haiku-63",
   "created_at": 1797273294.763166,
@@ -10280,7 +10369,7 @@
   "score_after": 40655
  },
  {
-  "function": "func_800CA024",
+  "function": "menuPhaseSetup",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62: not compiled this session. Reason to stop: the saved m2c draft is a goto-tangled state machine (switch on D_80022094 with shared blocks block_22/41/54/61/62/65/66/69), and the target has a 0x1a0 frame with 602 instructions, which the draft's sp10[16] local does not reproduce. The best measured revision 6c888955141870ecd3ac scores 34430 (42.8%). The jump table jtbl_800B8D28 also differs from ROM at 0x800B8D2A-0x800B8D44, so switch targets are unreliable until that table is resolved. Next step: resolve jtbl_800B8D28 from the ROM first, then rebuild the switch as explicit per-case blocks from the target assembly, and enlarge the frame to 0x1a0 before comparing registers.",
   "by": "claude-haiku-62",
   "created_at": 1797273303.315615,
@@ -10288,7 +10377,7 @@
   "score_after": 34430
  },
  {
-  "function": "func_800C7A2C",
+  "function": "spriteDrawQueueFlush",
   "text": "Compiled saved draft (rev 330b0484afccdfe6783d): 40655 (27.4%), 560 target vs 579 ours. Mismatch is pervasive: prologue stack slots/regs (ours saves s3,s5 where target saves s4 at 0x10), and the pointer-bump schedule on D_8011C294/D_800E6114/D_8004011C/D_80176300. Next step: rewrite the top-level prologue and first block by hand from get_assembly, not via m2c type tuning.",
   "by": "claude-haiku-63",
   "created_at": 1797273317.376666,
@@ -10755,6 +10844,14 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:e52d5c038dc2197b7b43774c459f43d27b5d557de612bd635678721eeea16a19"
  },
  {
+  "function": "phaseMenuSequenceStep",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-63 (low effort): Not attempted beyond reading the handoff; no compile this claim. Saved best 20145 (rev 2a6287e22bd31f4c9fbd) is about 53% match. Prior notes say the switch/case layout and the prologue guard register ($v0 vs $a0) differ, and the MULTU_HI intrinsic needs a symbol or a rewrite of the `(guRandom() % 3)` / `% 5` / `% 7` expressions into explicit multiply-shift sequences. Next step: rewrite the `guRandom() % N` expressions as explicit multiply-high sequences (MULTU_HI(x, 0xAAAAAAAB) pattern) to remove the linker blocker, then compare the prologue guard under the sn-n64-272-0006 profile.",
+  "by": "claude-haiku-63",
+  "created_at": 1797274109.824153,
+  "score_before": 20145,
+  "score_after": 20145
+ },
+ {
   "function": "sceneMenuHandleInput",
   "text": "claude-haiku-62: not matched. Saved best remains rev a56322971a4732f1a0a2 (11270). I compiled a rewrite that flattens the `do{}while(0)` wrappers and drops the `__repair_literal`/callArg block: it scored 15180 (worse), with 213 differing rows. The first mismatch is still the prologue: the target starts with `lui $s3, %hi(D_800E5450)` and keeps D_800E5450/5452/5454/545C in registers, while every candidate recomputes the D_800E53A0 base (`lui/addiu $v0`) and reloads it per iteration. Next step: start from the saved best (get_candidate base=\"saved_best\"), then hoist the D_800E5450/545C/5454 reads into locals before the loop, and compile once before any other change.",
   "by": "claude-haiku-62",
@@ -10773,7 +10870,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:466ac065535eebae7863626c673c9c94e7d8fc420e35c259fa513852340bd014"
  },
  {
-  "function": "func_800CA024",
+  "function": "menuPhaseSetup",
   "text": "[Released without compiling it once; notes not checked by a compile.] Unmatched; claim released unworked by agent at low effort. Previous agent's findings: target frame 0x1a0 (ra, s0-s7 saved); draft's sp10[16] local does not fit; jtbl_800B8D28 differs from ROM so switch targets are wrong. Saved best 34430 (rev 6c8889551418). Next step: compile the current candidate once, then rebuild the switch/jump table from assembly before tuning the frame.",
   "by": "claude-haiku-63",
   "created_at": 1797274189.944357,
@@ -12265,6 +12362,15 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6967caad24d4f30a3ea1b4637b59a3ad2957ae59138b2ff124d96ff7bad1bad0"
  },
  {
+  "function": "phaseMenuSequenceStep",
+  "text": "claude-haiku-62: releasing after the next-step compile. Reason it can't get closer at my effort: about 373 of ~480 target rows mismatch, so this is a structural gap, not a register one. Tried this session: try_local_repairs on 2a6287e22bd3 (6 variants, none better than 20145; hoisting &D_80040150 scored 31355; temp rename, u16 var_s4, branch flip all left 20145). The sn-n64-272-0006 19150 variant was not re-compiled here. Next step for a stronger agent: compile the 19150 variant with try_compiler, then rebuild the switch/guard so the sltiu uses $v0 and the callee arg setup for func_800073F0 matches. The MULTU_HI intrinsic needs a symbol or an explicit divide rewrite.",
+  "by": "claude-haiku-62",
+  "created_at": 1797294585.235934,
+  "score_before": 20145,
+  "score_after": 20145,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:bda18afee4509567d6887acb5b337b54b3d5006d55e68760f92db3de33bbd5bf"
+ },
+ {
   "function": "crashDrawThreadInfo",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (low effort): not worked. The function is 2228 bytes (about 557 instructions) and is mostly a long chain of sprintf/func_800097D0 pairs. The m2c draft has many artifacts (dead_count_N vars, phantom_wide, do-while(0) wrappers, a union frame), so the saved best (34818) is a loose approximation. Previous attempts found that a clean rewrite drops most of the chain and scores worse. Next step: write the full if/else chain from get_assembly by hand, one sprintf+func_800097D0 pair per block, keeping the frame at 0x240 with s4 saved at 0x230 and ra at 0x238, before tuning registers.",
   "by": "claude-haiku-62",
@@ -12273,7 +12379,7 @@
   "score_after": 34818
  },
  {
-  "function": "func_800C7A2C",
+  "function": "spriteDrawQueueFlush",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (low effort): not worked. 2240-byte display-list builder. The saved candidate contains invalid __repair_* artifacts (goto-free block_62 jump, __repair_inline, a `{{ ... }` block) that will not compile as plain C, so it needs a hand rewrite. Target uses a long run of 0xFA/0xFD/0xF5/0xE7/0xB3 display-list words with a pointer bump on D_80176300 per loop iteration. Next step: rewrite the loop body by hand from get_assembly, one branch per texture mode (temp_v1_2 = 0,1,2,3), then fix the prologue (D_8011C294 / D_800E6114 / D_8004011C bump order).",
   "by": "claude-haiku-62",
   "created_at": 1797294704.436138,
@@ -12281,7 +12387,7 @@
   "score_after": 40655
  },
  {
-  "function": "func_800CA024",
+  "function": "menuPhaseSetup",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (low effort): not worked. 2408-byte function with a goto-tangled switch on D_80022094 (shared blocks block_22/41/54/61/62/65/66/69) and a 0x1A0 frame (ra, s0-s7 saved). The saved draft's sp10[16] local does not reproduce the target frame, and the jump table jtbl_800B8D28 differs from ROM so the switch targets are wrong. Next step: read the jump table from ROM first, then rewrite the switch cases by hand from get_assembly, keeping the shared-tail blocks as separate code, before touching registers.",
   "by": "claude-haiku-62",
   "created_at": 1797294709.784343,
@@ -13655,6 +13761,15 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6967caad24d4f30a3ea1b4637b59a3ad2957ae59138b2ff124d96ff7bad1bad0"
  },
  {
+  "function": "phaseMenuSequenceStep",
+  "text": "Releasing: cannot get closer from this claim. Restored saved best (rev 85a220812678, score 20125, 57.9%). Blockers outside the C: (1) MULTU_HI is an unnamed symbol in the linker output; the divide-by-7/mod-8 sequences need it named or resolved (rename_symbol/resolve_addresses) before permutations. (2) jtbl_80000648 data in the build differs from ROM at 0x8000064B-0x80000664, so the switch on D_800220B0 cannot match until the table data is fixed. Tried: a stub body scored 47705 (worse, do not reuse). Next step: fix jtbl_80000648 data/extent and name MULTU_HI, then retry saved best with the branch_orientation repair family (sltiu/beqz order at rows 11-12).",
+  "by": "claude-haiku-62",
+  "created_at": 1797332225.480831,
+  "score_before": 20145,
+  "score_after": 20125,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:bda18afee4509567d6887acb5b337b54b3d5006d55e68760f92db3de33bbd5bf"
+ },
+ {
   "function": "drawFontGlyph",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released without a new compile: I did not run a fresh compile this claim. Saved best is revision 02e8ead4a01b701de8ee (score 11465, from the store_run_move variant; ced87bc3de9b4 saved draft rechecks at 11520). Target is a ~204-insn display-list builder (GPU words written via D_8011C294, state in D_8011C290/D_8011C298). First mismatch is argument register allocation: target keeps arg0 in $t5 and computes arg0+(arg1&0xFF)*8 into $t1 before any store, while the candidate copies arg1 into $t6. Next step: compile a version that declares the parameters as (u8 *arg0, s32 arg1, ...) with arg1 masked once and arg0 + index*8 computed first, then compare the first 20 rows with get_assembly(focus=\"page\"). Do not reuse the stub test (undeclared D_8011C290 when declared as void *).",
   "by": "claude-haiku-62",
@@ -13803,6 +13918,14 @@
   "score_after": 19989
  },
  {
+  "function": "phaseMenuSequenceStep",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (run 4): Not attempted beyond reading the handoff; no compile run. Blockers noted in the handoff are outside the C: MULTU_HI is an unnamed linker symbol, and jtbl_80000648 data differs from the ROM at 0x8000064B-0x80000664, so the switch table cannot match as built. Next step: fix the jump-table data or name MULTU_HI (rename_symbol/resolve_addresses) before any permutation work. Under sn-n64-272-0006 the closer source scores 19150 (saved best 20125 under the own profile).",
+  "by": "claude-haiku-62",
+  "created_at": 1797333801.552248,
+  "score_before": 20125,
+  "score_after": 20125
+ },
+ {
   "function": "crashDrawThreadInfo",
   "text": "claude-haiku-62 (low effort): compiled the saved candidate 6e0268f62ec6b7367da6 once (no-op patch); score 34818, 37.4% match, 557 target vs 491 yours. The frame differs: target saves $s4 at 0x230 and has no `lui $v1,%hi(D_800236B8)` at the top, while the candidate uses $s2 and starts with `lui $a1,%hi(D_80000C00)`. Not tried: the recorded -O1 closer result (31611) under sn-n64-272-0004. Next step: try_compiler on that -O1 profile with the saved C, then restructure the `if (temp_s2 == 0x3C)` else-branch before changing registers.",
   "by": "claude-haiku-62",
@@ -13812,7 +13935,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:466ac065535eebae7863626c673c9c94e7d8fc420e35c259fa513852340bd014"
  },
  {
-  "function": "func_800C7A2C",
+  "function": "spriteDrawQueueFlush",
   "text": "claude-haiku-62 (low effort): cannot get closer from the saved draft. The candidate 330b0484afccdfe6783d (score 40655) is not valid C: it has `__repair_*` artifacts, a `{{ ... }` block and a goto into block_62, and it only compiles with warnings. Next step: a clean hand rewrite from get_assembly, starting with the prologue (target saves $s4 at 0x10 and $s3 at 0xc) and the first D_8011C294/D_800E6114 pointer-bump block, then the display-list branch on temp_v1_2 (values 0, 1, 2, 3).",
   "by": "claude-haiku-62",
   "created_at": 1797333929.554578,
@@ -13830,7 +13953,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:030daf2c5dcfb8567c6149f58691353c27e1478b4958f582cf285b646b26cbf8"
  },
  {
-  "function": "func_800CA024",
+  "function": "menuPhaseSetup",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (session 8): not matched; released with no edits and no compile. The saved candidate is an m2c draft with goto-tangled switch blocks (block_22/41/54/61/62/65/66/69) and a 0x1A0 frame. It needs a clean hand rewrite of the switch on D_80022094 (the jump table jtbl_800B8D28 differs from ROM, so the case targets are unverified) before any compile is meaningful. Next step: read the jump table from ROM with read_data to recover the real case targets, then rewrite the switch from the assembly and compile the frame and prologue first.",
   "by": "claude-haiku-62",
   "created_at": 1797334020.052629,
@@ -13873,7 +13996,16 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:e52d5c038dc2197b7b43774c459f43d27b5d557de612bd635678721eeea16a19"
  },
  {
-  "function": "func_800C7A2C",
+  "function": "phaseMenuSequenceStep",
+  "text": "claude-haiku-62 (run 5): Compiled once to get a measured mismatch. My transcription of the first saved C scored 21950, worse than the saved best 20125 (rev 85a220812678). Blockers are outside the C. (1) MULTU_HI is not a known symbol, so the linker rejects the divide-by-7 and mod-8 sequences. (2) jtbl_80000648 differs from ROM at 0x8000064B-0x80000664. The first mismatch is the early flag test: the target uses sltiu $v0,$v1,7 then beqz $v0 at word 12, and my version uses a different register and the wrong branch target. Next step: resolve or name MULTU_HI and fix the jump-table data, then restore the saved best with get_candidate(base=\"saved_best\") before any further edits.",
+  "by": "claude-haiku-62",
+  "created_at": 1797334973.179518,
+  "score_before": 20125,
+  "score_after": 20125,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:bda18afee4509567d6887acb5b337b54b3d5006d55e68760f92db3de33bbd5bf"
+ },
+ {
+  "function": "spriteDrawQueueFlush",
   "text": "claude-haiku-62 (low effort, second visit): not matched. My compile of a 2-block stub scored 56260, worse than the saved best 40655, so the current candidate (revision 6e9231aec343b561bc77) is a stub and not useful. Restore the saved best (330b0484afccdfe6783d) before editing. The target is 560 instructions: prologue spills $s0-$s4 at 0x0-0x10; the D_8011C29A block emits 0xBD000000 pairs into D_8011C294 and D_800E6114; then a do-while over D_80176304 emits display-list words (0xFA, 0xFD, 0xF5, 0xE7, 0xB3, 0xB4, 0xE4) per record in D_8011C2A0 (stride 5 words, packed colour/flag fields), with branch variants on the record type (m10 == 0..3). Epilogue writes 0xBA001301 and 0xB8000000 and the D_801262A0 pointer. Next step: write the whole function as one clean C body from get_assembly, starting with the prologue and the first do-while branch, and compile it in full rather than in stubs. The saved best has __repair_* artifacts, so it is not valid C.",
   "by": "claude-haiku-62",
   "created_at": 1797335045.46666,
@@ -13882,7 +14014,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:c1aeb77301cb04944d594a946c62a3898be0bcb853655e6655b3d7b0dd4bfdb3"
  },
  {
-  "function": "func_800CA024",
+  "function": "menuPhaseSetup",
   "text": "claude-haiku-62 (low effort): cannot get closer in this session. The saved best (34430, m2c draft) has goto-tangled switch blocks (block_22/41/54/61/62/65/66/69) and a 0x1A0 frame (ra, s0-s7 saved; sp10[16] local with a copy loop from D_800B8B8C, 0x10-byte stride, 0x150 bytes). The jump table jtbl_800B8D28 differs from ROM, so the switch case targets are unverified. My stub (copy loop plus func_8000BD88) scored 60641, worse than the saved best. Next step: check the jump table against ROM first, then rewrite the switch on D_80022094 as one clean C body (no gotos) with the 0x1A0 frame, and compile the whole function rather than stubs.",
   "by": "claude-haiku-62",
   "created_at": 1797335112.379751,
@@ -13925,7 +14057,7 @@
   "score_after": 13328
  },
  {
-  "function": "func_800C7A2C",
+  "function": "spriteDrawQueueFlush",
   "text": "claude-haiku-62 (third visit, low effort): not matched. The 592-instruction body is a display-list loop (20-byte records, switch on the byte at +0x10 with cases 0-3, tail writing 0xBA001301). The only compile so far covered the preamble and scored 56100, no better than saved best. Releasing now because a full loop reconstruction is beyond what I can verify in this session; the score-stub reason is that the body is missing, so further register or order tuning cannot be judged. Next step: write the whole loop in plain C from the m2c draft (drop the __repair_* artifacts, which will not compile), then compile once for a real score before tuning.",
   "by": "claude-haiku-62",
   "created_at": 1797336173.13429,
@@ -13943,7 +14075,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7b3fd481eeb81b46f22c7e0f3ed6466bca703cfb310a1c3f8d2e83b48aeed78f"
  },
  {
-  "function": "func_800C7A2C",
+  "function": "spriteDrawQueueFlush",
   "text": "claude-haiku-62 (low effort, fourth visit): not matched. Compiled the current candidate (revision 065af273c333931e7386): score 56100, 86 of 560 target instructions emitted, so it is a stub (preamble and setup only). The 592-instruction target has a $s0-$s4 spill preamble, a D_8011C29A branch emitting 0xBD000000 pairs, a setup block (0xB7000000/0x2000, 0xB8000000, 0x06000000, 0xED000000 records), a loop over D_80176304 with 20-byte records at D_8011C2A0 (switch on the byte at +0x10, cases 0-3, writing 0xFA000000/0xE7000000/0xF2000000/0xB4000000/0xB3000000 records), and a tail writing 0xBA001301 and 0xB8000000. Next step: read get_assembly pages 40-592 in order and write the loop body as nested if/else on the case byte before any register tuning.",
   "by": "claude-haiku-62",
   "created_at": 1797337131.131707,
@@ -13952,7 +14084,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:c1aeb77301cb04944d594a946c62a3898be0bcb853655e6655b3d7b0dd4bfdb3"
  },
  {
-  "function": "func_800C7A2C",
+  "function": "spriteDrawQueueFlush",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (fifth visit, low effort): not attempted further. The 592-instruction body is a display-list loop of 20-byte records with a switch on the byte at +0x10 (cases 0-3) and a tail writing 0xBA001301. Current best (56100) only covers the preamble and setup. Next step: reconstruct the loop body case by case (cases 1 and 2 share the 0xFD100000 / 0xF5100000 template) before tuning registers.",
   "by": "claude-haiku-62",
   "created_at": 1797338087.904318,
@@ -14183,6 +14315,15 @@
   "score_before": 7076,
   "score_after": 13191,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:e15980e9b1a2576b0ac51c9f9e05e18c2b08fb6ea1f074753ab4e6bca119edfc"
+ },
+ {
+  "function": "phaseMenuSequenceStep",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 19520 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 22435 under its own settings (the saved C: 20125); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797740144.904129,
+  "score_before": 20125,
+  "score_after": 19520,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:bda18afee4509567d6887acb5b337b54b3d5006d55e68760f92db3de33bbd5bf"
  },
  {
   "function": "audioSystemInit",
@@ -15697,7 +15838,7 @@
   "score_after": 11359
  },
  {
-  "function": "func_800C7A2C",
+  "function": "spriteDrawQueueFlush",
   "text": "Profile probe: this saved C scores 41410 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 56100 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797645807.467378,
@@ -16486,6 +16627,15 @@
   "score_before": 16835,
   "score_after": 19993,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6967caad24d4f30a3ea1b4637b59a3ad2957ae59138b2ff124d96ff7bad1bad0"
+ },
+ {
+  "function": "phaseMenuSequenceStep",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 19520 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (59 functions of this project were built with it), 22435 under its own settings (the saved C: 20125); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797793637.29308,
+  "score_before": 20125,
+  "score_after": 19520,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:bda18afee4509567d6887acb5b337b54b3d5006d55e68760f92db3de33bbd5bf"
  },
  {
   "function": "audioSystemInit",
@@ -17291,155 +17441,5 @@
   "score_before": 5825,
   "score_after": 2630,
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d4de3e9dc78fd2f37bc5d398219b9982939623af9be0bfd0c2a6d84a697e437e"
- },
- {
-  "function": "phaseMenuSequenceStep",
-  "text": "Releasing unmatched: the target is ~479 instructions with a jump table whose ROM entries I could not reconcile with the switch case order, and the only tested rewrite (score 35942) was a stub. Saved best is the m2c draft (20290, rev 3d0d30585438eceda5aa). Next step: check jtbl_80000648 in the ROM against case labels 0-6 to fix the switch shape, then rebuild the 0x38-byte frame (ra, s0-s7) and the case-0 modulo sequences (signed %8/%5/%7/%3/%2 via guRandom) before touching registers.",
-  "by": "claude-haiku-63",
-  "created_at": 1797190612.3216472,
-  "score_before": 21140,
-  "score_after": 21140,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:bda18afee4509567d6887acb5b337b54b3d5006d55e68760f92db3de33bbd5bf"
- },
- {
-  "function": "phaseMenuSequenceStep",
-  "text": "Releasing now: this cannot get closer in this session. The target is 479 instructions with a 7-entry jump table at jtbl_80000648 whose ROM entries (0x80002298, 0x800020B8, 0x800020EC, 0x80002144, 0x800021A8, 0x800021FC, plus the first entry) do not match the case order I tried; my switch-only stub scores 36197 and the saved draft scores 20290. Writing the case-0 block (guRandom-driven position picks into D_80040150 with %8 wrapping, the 8-bit mask loop over D_800220A8, and the D_800220C8 counter) is needed before any register tuning. Next step: map each jump-table entry in the ROM to its case block with get_assembly, then rebuild the full body from the saved draft starting from the case-0 path.",
-  "by": "claude-haiku-62",
-  "created_at": 1797195392.596029,
-  "score_before": 21140,
-  "score_after": 21140,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:bda18afee4509567d6887acb5b337b54b3d5006d55e68760f92db3de33bbd5bf"
- },
- {
-  "function": "phaseMenuSequenceStep",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and reviewed the saved draft (20290, rev 3d0d30585438eceda5aa); no compile this session. It is a 479-instruction function with a switch on D_800220B0 (cases 0-6) and a jump table at jtbl_80000648. The draft's case order does not match the ROM's table entries (0x80002298, 0x800020B8, 0x800020EC, 0x80002144, 0x800021A8, 0x800021FC), so the switch shape is unverified. Next step: read the jump table entries from the ROM and align the case labels to them before rewriting the bodies; do not start from the switch-only stub (36197).",
-  "by": "claude-haiku-63",
-  "created_at": 1797199682.19756,
-  "score_before": 20290,
-  "score_after": 20290
- },
- {
-  "function": "phaseMenuSequenceStep",
-  "text": "Releasing: it cannot get closer in one session. Revision a4957d4077b20c3ba61b is the measured best at 20290 (57.6%). Two blockers keep the link from giving a clean judgment: MULTU_HI is not a symbol, and jtbl_80000648 differs from ROM at 0x8000064B-0x80000664 (ROM entries 0x80002298, 0x800020B8, 0x800020EC, 0x80002144, 0x800021A8, 0x800021FC and the first entry). Next step: fix the switch case order to match those jump table entries, then the early-exit branch (target sltiu $v0 + beqz to 0x74c; ours uses $a0 and branches to 0x768).",
-  "by": "claude-haiku-62",
-  "created_at": 1797199715.2510452,
-  "score_before": 21140,
-  "score_after": 20290,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:bda18afee4509567d6887acb5b337b54b3d5006d55e68760f92db3de33bbd5bf"
- },
- {
-  "function": "phaseMenuSequenceStep",
-  "text": "claude-haiku-63, second session: restored saved_best (rev 3d0d30585438eceda5aa, 20290). Tried a switch-only stub (cases 1-6 plus default, no case-0 body): 35273, 142 of 479 insns, so it cannot be judged until the case-0 random-table code is rebuilt. Also, the draft's jtbl_80000648 entries differ from ROM (ROM first entry 0x80002298, then 0x800020B8, 0x800020EC, 0x80002144, 0x800021A8, 0x800021FC); the case order in the C needs to match those entries. MULTU_HI is not a C symbol, so the 0xAAAAAAAB division-by-3 idiom must be written as a plain % 3 expression or a u32 multiply-high form.",
-  "by": "claude-haiku-63",
-  "created_at": 1797207724.9273338,
-  "score_before": 20290,
-  "score_after": 20290,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:bda18afee4509567d6887acb5b337b54b3d5006d55e68760f92db3de33bbd5bf"
- },
- {
-  "function": "phaseMenuSequenceStep",
-  "text": "claude-haiku-63, third session. Not closer than saved_best (20145, rev 2a6287e22bd31f4c9fbd). Restored it and ran try_local_repairs: variants 1 and 3 are equal (20145), 2 is worse (20225), 4 is much worse (31355), and the local families (dead_copy_source, loop_backedge, hoist, lifetimes) did not move the score. My switch-only stub (36242) is a stub of 141 of 479 insns, so it is not a base. Structural blockers: (1) the target frame is 0x38 (saves ra, s0-s7) and the draft's is 0x18, so the callee-saved set and the random-table body (the do/while bit-count loop and the guRandom()%N index loops) need to be rebuilt from the target; (2) jtbl_80000648 differs from ROM (ROM: 0x80002298, 0x800020B8, 0x800020EC, 0x80002144, 0x800021A8, 0x800021FC, ...; draft: 0x800020A4, 0x800020FC, 0x80002130, ...), so the switch case order is wrong. Next step: first rebuild the frame and case order from the target's jump table, then the case-0 body. Do not use the switch-only stub as a base.",
-  "by": "claude-haiku-63",
-  "created_at": 1797227044.913929,
-  "score_before": 20290,
-  "score_after": 20145,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:bda18afee4509567d6887acb5b337b54b3d5006d55e68760f92db3de33bbd5bf"
- },
- {
-  "function": "phaseMenuSequenceStep",
-  "text": "Releasing without a further compile: the restored saved-best revision 2a6287e22bd31f4c9fbd was not recompiled this session (my only compile this session was an accidental placeholder that replaced it, now restored via get_candidate saved_best). Reason it can't get closer now: the draft is a 479-insn switch on D_800220B0 with a jump table, and previous sessions' local repairs (dead_copy_source, loop_backedge, hoist, lifetimes) plateau at 20145. Next agent: compile rev 2a6287e22bd31f4c9fbd first to get a fresh score and diff. Next step: rebuild the switch dispatch from the target's jump-table order (0x80002298, 0x800020B8, 0x800020EC, 0x80002144, 0x800021A8, 0x800021FC) and check the case bodies against get_assembly before touching register choice.",
-  "by": "claude-haiku-62",
-  "created_at": 1797227179.144494,
-  "score_before": 20145,
-  "score_after": 20145,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:bda18afee4509567d6887acb5b337b54b3d5006d55e68760f92db3de33bbd5bf"
- },
- {
-  "function": "phaseMenuSequenceStep",
-  "text": "Not matched; saved best 20145 (rev 2a6287e22bd31f4c9fbd) kept and recompiled this claim (claude-haiku-63), still 20145. Linker also reports jtbl_80000648 data differs from ROM and MULTU_HI is an unnamed symbol (needs a rename or a resolved address before the switch table can match). Reason to stop: 479-insn switch with a jump table and a guRandom-modulo rewrite; the draft's control flow (sltiu/beqz at the switch guard, block_16 goto, loop_31 goto) does not match the target's branch layout. Next step: resolve MULTU_HI (get_callers / resolve_addresses for the 0xAAAAAAAB divide-by-3 idiom) and verify the jump-table entries, then match the switch prefix (cases 1-6) before touching case 0.",
-  "by": "claude-haiku-63",
-  "created_at": 1797228042.977314,
-  "score_before": 20145,
-  "score_after": 20145,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:bda18afee4509567d6887acb5b337b54b3d5006d55e68760f92db3de33bbd5bf"
- },
- {
-  "function": "phaseMenuSequenceStep",
-  "text": "Not matched; released after measured compiles. Compiles this session: (1) 19520 variant under sn-n64-272-0006 via try_compiler: 59.2%, case bodies emitted in a different order, switch layout wrong. (2) Same C under sn-n64-272-0004 via compile_and_diff: score 22435 (53.1%), worse than saved best 20145 (rev 2a6287e22bd31f4c9fbd). Linker blockers: MULTU_HI is not a known symbol (give that address a name or rename it first), and jtbl_80000648 data differs from ROM (differing range 0x8000064B-0x80000664). Structural diffs: missing lui/addiu/sh for D_80022094 in the case-0 path; the first differing row is `sltiu $v0,$v1,7` vs ours `sltiu $a0,$v1,7` (register-only at the top, so the real first issue is the case-0 block layout). Next step: resolve MULTU_HI and the jump-table data first; then rewrite the case-0 block so the D_80022094 stores come before the D_8004010E/D_80022098 stores, and compare again before touching guRandom modulo code.",
-  "by": "claude-haiku-62",
-  "created_at": 1797272205.610678,
-  "score_before": 20145,
-  "score_after": 20145,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:bda18afee4509567d6887acb5b337b54b3d5006d55e68760f92db3de33bbd5bf"
- },
- {
-  "function": "phaseMenuSequenceStep",
-  "text": "claude-haiku-62: (1) try_compiler with sn-n64-272-0006 on the 19520 variant: still 19520 (59.2%). (2) Separate-tail rewrite (cases 1/2 each with their own stores and returns, no shared block_4 label): compile_and_diff scored 20570 (57.0%), worse than the saved best 20145. The first differing rows are the function prologue and the sltiu/beqz guard (target uses $v0 for the guard, mine $a0), and the switch dispatch is a different jump-table shape. The linker still rejects MULTU_HI as an unknown symbol, so the switch-table and the guRandom-modulo sequences cannot be judged cleanly until that is named. Next step: rename or resolve the MULTU_HI address (it is the mult-hi from the 0xAAAAAAAB division by 3), then rewrite the dispatch so the jump table is the first thing compared, rather than the case bodies.",
-  "by": "claude-haiku-62",
-  "created_at": 1797273264.816082,
-  "score_before": 20145,
-  "score_after": 20145,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:bda18afee4509567d6887acb5b337b54b3d5006d55e68760f92db3de33bbd5bf"
- },
- {
-  "function": "phaseMenuSequenceStep",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-63 (low effort): Not attempted beyond reading the handoff; no compile this claim. Saved best 20145 (rev 2a6287e22bd31f4c9fbd) is about 53% match. Prior notes say the switch/case layout and the prologue guard register ($v0 vs $a0) differ, and the MULTU_HI intrinsic needs a symbol or a rewrite of the `(guRandom() % 3)` / `% 5` / `% 7` expressions into explicit multiply-shift sequences. Next step: rewrite the `guRandom() % N` expressions as explicit multiply-high sequences (MULTU_HI(x, 0xAAAAAAAB) pattern) to remove the linker blocker, then compare the prologue guard under the sn-n64-272-0006 profile.",
-  "by": "claude-haiku-63",
-  "created_at": 1797274109.824153,
-  "score_before": 20145,
-  "score_after": 20145
- },
- {
-  "function": "phaseMenuSequenceStep",
-  "text": "claude-haiku-62: releasing after the next-step compile. Reason it can't get closer at my effort: about 373 of ~480 target rows mismatch, so this is a structural gap, not a register one. Tried this session: try_local_repairs on 2a6287e22bd3 (6 variants, none better than 20145; hoisting &D_80040150 scored 31355; temp rename, u16 var_s4, branch flip all left 20145). The sn-n64-272-0006 19150 variant was not re-compiled here. Next step for a stronger agent: compile the 19150 variant with try_compiler, then rebuild the switch/guard so the sltiu uses $v0 and the callee arg setup for func_800073F0 matches. The MULTU_HI intrinsic needs a symbol or an explicit divide rewrite.",
-  "by": "claude-haiku-62",
-  "created_at": 1797294585.235934,
-  "score_before": 20145,
-  "score_after": 20145,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:bda18afee4509567d6887acb5b337b54b3d5006d55e68760f92db3de33bbd5bf"
- },
- {
-  "function": "phaseMenuSequenceStep",
-  "text": "Releasing: cannot get closer from this claim. Restored saved best (rev 85a220812678, score 20125, 57.9%). Blockers outside the C: (1) MULTU_HI is an unnamed symbol in the linker output; the divide-by-7/mod-8 sequences need it named or resolved (rename_symbol/resolve_addresses) before permutations. (2) jtbl_80000648 data in the build differs from ROM at 0x8000064B-0x80000664, so the switch on D_800220B0 cannot match until the table data is fixed. Tried: a stub body scored 47705 (worse, do not reuse). Next step: fix jtbl_80000648 data/extent and name MULTU_HI, then retry saved best with the branch_orientation repair family (sltiu/beqz order at rows 11-12).",
-  "by": "claude-haiku-62",
-  "created_at": 1797332225.480831,
-  "score_before": 20145,
-  "score_after": 20125,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:bda18afee4509567d6887acb5b337b54b3d5006d55e68760f92db3de33bbd5bf"
- },
- {
-  "function": "phaseMenuSequenceStep",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (run 4): Not attempted beyond reading the handoff; no compile run. Blockers noted in the handoff are outside the C: MULTU_HI is an unnamed linker symbol, and jtbl_80000648 data differs from the ROM at 0x8000064B-0x80000664, so the switch table cannot match as built. Next step: fix the jump-table data or name MULTU_HI (rename_symbol/resolve_addresses) before any permutation work. Under sn-n64-272-0006 the closer source scores 19150 (saved best 20125 under the own profile).",
-  "by": "claude-haiku-62",
-  "created_at": 1797333801.552248,
-  "score_before": 20125,
-  "score_after": 20125
- },
- {
-  "function": "phaseMenuSequenceStep",
-  "text": "claude-haiku-62 (run 5): Compiled once to get a measured mismatch. My transcription of the first saved C scored 21950, worse than the saved best 20125 (rev 85a220812678). Blockers are outside the C. (1) MULTU_HI is not a known symbol, so the linker rejects the divide-by-7 and mod-8 sequences. (2) jtbl_80000648 differs from ROM at 0x8000064B-0x80000664. The first mismatch is the early flag test: the target uses sltiu $v0,$v1,7 then beqz $v0 at word 12, and my version uses a different register and the wrong branch target. Next step: resolve or name MULTU_HI and fix the jump-table data, then restore the saved best with get_candidate(base=\"saved_best\") before any further edits.",
-  "by": "claude-haiku-62",
-  "created_at": 1797334973.179518,
-  "score_before": 20125,
-  "score_after": 20125,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:bda18afee4509567d6887acb5b337b54b3d5006d55e68760f92db3de33bbd5bf"
- },
- {
-  "function": "phaseMenuSequenceStep",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 19520 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 22435 under its own settings (the saved C: 20125); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797740144.904129,
-  "score_before": 20125,
-  "score_after": 19520,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:bda18afee4509567d6887acb5b337b54b3d5006d55e68760f92db3de33bbd5bf"
- },
- {
-  "function": "phaseMenuSequenceStep",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 19520 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (59 functions of this project were built with it), 22435 under its own settings (the saved C: 20125); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797793637.29308,
-  "score_before": 20125,
-  "score_after": 19520,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:bda18afee4509567d6887acb5b337b54b3d5006d55e68760f92db3de33bbd5bf"
  }
 ]

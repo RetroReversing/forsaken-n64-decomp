@@ -2,7 +2,7 @@ void osViSetSpecialFeatures();
 void osViBlack();
 s32 memFill();
 s32 memBlockPoolInit();
-s32 func_800CA024();
+s32 menuPhaseSetup();
 s32 sceneMenuLoop();
 s32 frameBuffersInit();
 extern s16 gPhase;
@@ -31,7 +31,7 @@ extern char D_803DA800[];
                 gPhaseFlags |= 0x10000;
                 gMenuSlotIndex = 0x1D;
                 phaseState = 0;
-                func_800CA024();
+                menuPhaseSetup();
                 if (phaseState == 0) {
                     sceneMenuLoop();
                 }
@@ -43,7 +43,7 @@ extern char D_803DA800[];
             gMenuSlotIndex = gPhaseSequence[gPhaseSequenceIndex++].phase;
         }
     } else {
-        func_800CA024();
+        menuPhaseSetup();
         if (phaseState == 0) {
             sceneMenuLoop();
         }

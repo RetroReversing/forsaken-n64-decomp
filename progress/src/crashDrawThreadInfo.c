@@ -84,15 +84,15 @@ extern char *pfsErrorMsg;
 extern char *D_800236B8[];
 extern Rec D_800236D8[];
 
-void crashDrawThreadInfo(CrashThread *thread) {
+/* Crash screen page for one thread: draws the thread header, cause, date, hardware and chip versions, and the register dump (or the PFS error line when one is set). */ void crashDrawThreadInfo(CrashThread *thread) {
     char buf[256];
     char buf2[256];
     u32 pif;
-    s32 hw;
+    s32 hwVersion;
     CrashContext *ctx;
     s32 x;
     s32 cause;
-    u32 version;
+    u32 rcpVersionWord;
 
     ctx = &thread->context;
     sprintf(buf, gCrashHandlerThreadFormatText, ctx->pc, ctx->badvaddr, D_800236B8[thread->id], thread->id);
@@ -101,18 +101,18 @@ void crashDrawThreadInfo(CrashThread *thread) {
     sprintf(buf, gCrashHandlerDateFormatText, buf, D_80002F30[0], D_80002F30[1], D_80002F30[2]);
     crashDrawString(0x1E, 0x3C, buf);
     piReadWord(0xC, &pif);
-    hw = (pif >> 8) & 0xFFFF;
-    version = *(u32 *)0xA4300004;
-    sprintf(buf, gCrashHandlerHwVersionFormatText, hw / 10, hw % 10, ((u8 *)&pif)[3]);
-    if (version == 0x01010101) {
+    hwVersion = (pif >> 8) & 0xFFFF;
+    rcpVersionWord = *(u32 *)0xA4300004;
+    sprintf(buf, gCrashHandlerHwVersionFormatText, hwVersion / 10, hwVersion % 10, ((u8 *)&pif)[3]);
+    if (rcpVersionWord == 0x01010101) {
         sprintf(buf, gCrashHandlerRcpVersionFormatText, buf);
-    } else if (version == 0x02020102) {
+    } else if (rcpVersionWord == 0x02020102) {
         sprintf(buf, gCrashHandlerRcpVersion2FormatText, buf);
     } else {
-        sprintf(buf, gCrashHandlerIoVersionFormatText, buf, version & 0xFF);
-        sprintf(buf, gCrashHandlerRacVersionFormatText, buf, (version >> 8) & 0xFF);
-        sprintf(buf, gCrashHandlerRdpVersionFormatText, buf, (version >> 16) & 0xFF);
-        sprintf(buf, gCrashHandlerRspVersionFormatText, buf, version >> 24);
+        sprintf(buf, gCrashHandlerIoVersionFormatText, buf, rcpVersionWord & 0xFF);
+        sprintf(buf, gCrashHandlerRacVersionFormatText, buf, (rcpVersionWord >> 8) & 0xFF);
+        sprintf(buf, gCrashHandlerRdpVersionFormatText, buf, (rcpVersionWord >> 16) & 0xFF);
+        sprintf(buf, gCrashHandlerRspVersionFormatText, buf, rcpVersionWord >> 24);
     }
     sprintf(buf, D_80000CE8, buf, D_80000314);
     crashDrawString(0x1E, 0x50, buf);

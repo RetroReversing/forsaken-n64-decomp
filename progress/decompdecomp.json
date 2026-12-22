@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1797956066.698859,
- "revision": 3233,
+ "saved_at": 1797956106.465062,
+ "revision": 3236,
  "title": "Forsaken",
  "platform": "n64",
  "game": {
@@ -3503,8 +3503,7 @@
     "-mgas",
     "-meb",
     "-mhard-float"
-   ],
-   "timeout": 20
+   ]
   },
   "85728:2147566304": {
    "vram": 2147566304,
@@ -5044,7 +5043,7 @@
   },
   "8451964:2148301356": {
    "vram": 2148301356,
-   "function": "func_800C7A2C",
+   "function": "spriteDrawQueueFlush",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -5071,7 +5070,7 @@
   },
   "8461684:2148311076": {
    "vram": 2148311076,
-   "function": "func_800CA024",
+   "function": "menuPhaseSetup",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -5557,7 +5556,7 @@
   "crashDrawThreadInfo": {
    "vram": 2147519564,
    "matched_by": "manual-114a58fda77249cb",
-   "readable": false
+   "readable": true
   },
   "upkFormatLabel": {
    "vram": 2147521792,
@@ -7918,11 +7917,10 @@
    "matched_by": "manual-96968b60ac034f06",
    "readable": true
   },
-  "func_800C7A2C": {
+  "spriteDrawQueueFlush": {
    "vram": 2148301356,
    "matched_by": "manual-7ece73296fba407a",
-   "readable": false,
-   "build": "src/program_800B82B0_80CEE0/func_800C7A2C.c"
+   "readable": true
   },
   "queueSpriteDraw": {
    "vram": 2148303596,
@@ -8046,11 +8044,10 @@
    "matched_by": "manual-56c6012195c849e1",
    "readable": true
   },
-  "func_800CA024": {
+  "menuPhaseSetup": {
    "vram": 2148311076,
    "matched_by": "manual-44da10f0715245a4",
-   "readable": false,
-   "build": "src/program_800B82B0_80CEE0/func_800CA024.c"
+   "readable": false
   },
   "sceneMenuLoop": {
    "vram": 2148313484,
@@ -8681,7 +8678,7 @@
   "drawTextureRect": "local_source_382252089834",
   "sceneMenuHandleInput": "local_source_382252089835",
   "gfxBeginFrame": "local_source_382252089836",
-  "func_800C7A2C": "local_source_382252089837",
+  "spriteDrawQueueFlush": "local_source_382252089837",
   "queueSpriteDraw": "local_source_382252089838",
   "drawFontTextFaded": "local_source_382252089839",
   "drawFontChar": "local_source_382252089840",
@@ -8696,7 +8693,7 @@
   "drawMenuItemList": "local_source_382252089856",
   "menuDrawSpinningModel": "local_source_382252089857",
   "textureScrollUpdate": "local_source_382252089858",
-  "func_800CA024": "local_source_382252089860",
+  "menuPhaseSetup": "local_source_382252089860",
   "sceneRunMenuFrames": "local_source_382252089862",
   "resetPhaseState": "local_source_382252089863",
   "phaseStartPending": "local_source_382252089864",
@@ -11729,7 +11726,7 @@
    "status": "open"
   },
   {
-   "name": "func_800C7A2C",
+   "name": "spriteDrawQueueFlush",
    "vram": 2148301356,
    "size": 2240,
    "status": "open"
@@ -11867,7 +11864,7 @@
    "status": "open"
   },
   {
-   "name": "func_800CA024",
+   "name": "menuPhaseSetup",
    "vram": 2148311076,
    "size": 2408,
    "status": "open"
@@ -17323,6 +17320,12 @@
    "kind": "func"
   },
   {
+   "name": "spriteDrawQueueFlush",
+   "address": 2148301356,
+   "size": 2240,
+   "kind": "func"
+  },
+  {
    "name": "queueSpriteDraw",
    "address": 2148303596,
    "size": 300,
@@ -17452,6 +17455,12 @@
    "name": "sceneMenuUpdateItemColors",
    "address": 2148310884,
    "size": 192,
+   "kind": "func"
+  },
+  {
+   "name": "menuPhaseSetup",
+   "address": 2148311076,
+   "size": 2408,
    "kind": "func"
   },
   {
@@ -20050,7 +20059,7 @@
   },
   {
    "address": 2147628724,
-   "type": "s32 *",
+   "type": "char *",
    "source": "match"
   },
   {
@@ -20205,7 +20214,7 @@
   },
   {
    "address": 2147746076,
-   "type": "Gfx *",
+   "type": "Gfx_ *",
    "source": "match"
   },
   {
@@ -22055,7 +22064,7 @@
   },
   {
    "address": 2149016324,
-   "type": "s32",
+   "type": "u32",
    "source": "match"
   },
   {
