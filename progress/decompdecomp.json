@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1797953549.237165,
- "revision": 3157,
+ "saved_at": 1797953811.803175,
+ "revision": 3158,
  "title": "Forsaken",
  "platform": "n64",
  "game": {
@@ -2604,7 +2604,8 @@
     "-mips3",
     "-O2",
     "-mgas"
-   ]
+   ],
+   "timeout": 20
   },
   "8484360:2148333752": {
    "vram": 2148333752,
@@ -15477,7 +15478,7 @@
   {
    "name": "gMissionTimeLimit",
    "address": 2147623072,
-   "size": 0,
+   "size": 4,
    "kind": "data"
   },
   {
@@ -15712,6 +15713,12 @@
    "name": "gMenuSlotStates",
    "address": 2147746032,
    "size": 1,
+   "kind": "data"
+  },
+  {
+   "name": "gSceneStepStride",
+   "address": 2147746062,
+   "size": 2,
    "kind": "data"
   },
   {
@@ -18037,6 +18044,12 @@
    "kind": "data"
   },
   {
+   "name": "gMissionLabelPrefixes",
+   "address": 2148416772,
+   "size": 20,
+   "kind": "data"
+  },
+  {
    "name": "gSaveFileMissingFlag",
    "address": 2148416792,
    "size": 4,
@@ -18477,6 +18490,12 @@
   {
    "name": "gListSelectedIndex",
    "address": 2149016348,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gSelectedMissionIndex",
+   "address": 2149016352,
    "size": 4,
    "kind": "data"
   },
