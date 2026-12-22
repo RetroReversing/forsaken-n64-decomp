@@ -25,7 +25,7 @@ extern s16 gLivesSetting;
 extern s32 D_80040148;
 extern s16 D_8004014C;
 extern f32 D_80040160[];
-extern s16 D_80040178;
+extern s16 gSceneStepRemaining;
 extern s16 D_8004017A;
 extern u8 D_800B4580[];
 extern s32 D_800B4780;
@@ -54,13 +54,13 @@ void gameMainLoop(void) {
     loadUpkEntryAndFlush(1);
     phaseAdvanceOrMenu();
     gPhase = 2;
-    D_80040178 = -1;
+    gSceneStepRemaining = -1;
     gSceneStepStride = 0;
     gMenuSlotIndex = 0x16;
     loadUpkEntryAndFlush(0);
     func_800C6CE0();
     gPhase = 2;
-    D_80040178 = -1;
+    gSceneStepRemaining = -1;
     gSceneStepStride = 3;
     gMenuSlotIndex = 0x14;
     loadUpkEntryAndFlush(0);
@@ -80,7 +80,7 @@ void gameMainLoop(void) {
             for (j = 0; j < 4; j++) {
                 D_80040160[j] = gSortKeys[j];
             }
-            D_8004014C = D_80040178;
+            D_8004014C = gSceneStepRemaining;
             D_8004017A = gSceneStepStride;
         }
         D_80040148 = 0;
@@ -109,7 +109,7 @@ void gameMainLoop(void) {
             for (k = 0; k < 4; k++) {
                 gSortKeys[k] = D_80040160[k];
             }
-            D_80040178 = D_8004014C;
+            gSceneStepRemaining = D_8004014C;
             gSceneStepStride = D_8004017A;
         }
         if (phaseState != 0) {

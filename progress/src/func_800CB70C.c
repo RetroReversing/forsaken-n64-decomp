@@ -13,7 +13,7 @@ void guRotateRPYF(f32 (*)[4], f32, f32, f32);
 extern s8 gAvailablePadIndices[];
 extern s16 gPhase;
 extern s16 gSceneStepTable[];
-extern s16 D_80040178;
+extern s16 gSceneStepRemaining;
 extern s32 gSelectNamePtrTable[];
 extern s32 D_800DC6A8[];
 extern s32 gRootMenu;
@@ -58,7 +58,7 @@ void func_800CB70C(void) {
                 gPlayerLabelTable.name[2] = gSelectNamePtrTable[gPlayerSelectChoice];
                 gPlayerLabelTable.name[3] = gSelectNamePtrTable[gPlayerSelectChoice];
                 gPlayerLabelTable.name[4] = gSelectNamePtrTable[gPlayerSelectChoice];
-                if (gPlayerSelectIndex <= D_80040178) {
+                if (gPlayerSelectIndex <= gSceneStepRemaining) {
                     sprintf((char *)gPlayerLabelTable.text[0], "PLAYER %d", gPlayerSelectIndex + 1);
                     sprintf((char *)gPlayerLabelTable.text[1], "JOUEUR %d", gPlayerSelectIndex + 1);
                     sprintf((char *)gPlayerLabelTable.text[2], "SPIELER %d", gPlayerSelectIndex + 1);
@@ -77,7 +77,7 @@ void func_800CB70C(void) {
                 gPlayerSelectFeedbackActive = 0;
             }
         } else if (!gPlayerSelectLocked) {
-            if (gPlayerSelectIndex <= D_80040178) {
+            if (gPlayerSelectIndex <= gSceneStepRemaining) {
                 if (gSaveSlotTable.buttons[gAvailablePadIndices[gPlayerSelectIndex]] & 0x200) {
                     prev = 1;
                 } else if (gSaveSlotTable.buttons[gAvailablePadIndices[gPlayerSelectIndex]] & 0x100) {
@@ -140,7 +140,7 @@ void func_800CB70C(void) {
                 }
             } else {
                 gSceneStepTable[gPlayerSelectIndex] = sceneNextFreeSlot(gSceneStepTable[gPlayerSelectIndex]);
-                if (gPlayerSelectIndex > D_80040178) {
+                if (gPlayerSelectIndex > gSceneStepRemaining) {
                     D_800E5392 = 10;
                     D_800E5390 = guRandom() % 8 + 2;
                     if (guRandom() % 100 > 50) {

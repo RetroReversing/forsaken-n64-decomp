@@ -14,7 +14,7 @@ extern s32 D_8004013C;
 extern s16 gSceneStepTable;
 extern u16 gMenuCol;
 extern u16 gMenuRow;
-extern s16 D_80040178;
+extern s16 gSceneStepRemaining;
 extern s32 gSceneMenuRecord;
 extern s32 D_800E4494;
 extern u16 gSceneFlags;
@@ -56,7 +56,7 @@ void pakReadSaveFile(void) {
                 }
                 *(Bytes4 *)&D_8004013C = *(Bytes4 *)(saveBuf + 0x24);
                 gPhase = 1;
-                D_80040178 = 0;
+                gSceneStepRemaining = 0;
                 gSceneStepStride = 0;
                 gSceneStepTable = saveBuf[0x22];
                 gMenuSlotIndex = saveBuf[0x23];

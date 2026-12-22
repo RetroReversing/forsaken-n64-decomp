@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1797955824.2279,
- "revision": 3219,
+ "saved_at": 1797955869.671567,
+ "revision": 3221,
  "title": "Forsaken",
  "platform": "n64",
  "game": {
@@ -2463,8 +2463,7 @@
     "-mips3",
     "-O2",
     "-mgas"
-   ],
-   "timeout": 20
+   ]
   },
   "43788:2147524364": {
    "vram": 2147524364,
@@ -4665,7 +4664,7 @@
   },
   "8469192:2148318584": {
    "vram": 2148318584,
-   "function": "func_800CBD78",
+   "function": "sceneUpdateStepStride",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -5283,8 +5282,7 @@
   "func_80002064": {
    "vram": 2147491940,
    "matched_by": "manual-28e5e27784724e32",
-   "readable": false,
-   "build": "src/main_text_27C0/func_80002064.c"
+   "readable": false
   },
   "getPhaseCode": {
    "vram": 2147493856,
@@ -8076,8 +8074,7 @@
   "phaseStartPending": {
    "vram": 2148315008,
    "matched_by": "autopilot",
-   "readable": true,
-   "build": "src/game/phaseStartPending.c"
+   "readable": true
   },
   "phaseResetToStateThree": {
    "vram": 2148315220,
@@ -8112,14 +8109,12 @@
   "sceneReset": {
    "vram": 2148315416,
    "matched_by": "",
-   "readable": true,
-   "build": "src/game/scene/sceneReset.c"
+   "readable": true
   },
   "sceneTransitionInit": {
    "vram": 2148315608,
    "matched_by": "",
-   "readable": true,
-   "build": "src/game/scene/sceneTransitionInit.c"
+   "readable": true
   },
   "drawFadeOverlay": {
    "vram": 2148315760,
@@ -8158,8 +8153,7 @@
   "playerSelectReset": {
    "vram": 2148316572,
    "matched_by": "claude-haiku-62",
-   "readable": true,
-   "build": "src/game/menu/playerSelectReset.c"
+   "readable": true
   },
   "playerSelectSetDone": {
    "vram": 2148316924,
@@ -8172,11 +8166,10 @@
    "matched_by": "manual-45de05716a2d4c59",
    "readable": false
   },
-  "func_800CBD78": {
+  "sceneUpdateStepStride": {
    "vram": 2148318584,
    "matched_by": "manual-f5d8fc9c44ad407a",
-   "readable": false,
-   "build": "src/program_800B82B0_80CEE0/func_800CBD78.c"
+   "readable": true
   },
   "playerSelectUpdateLabels": {
    "vram": 2148318656,
@@ -8258,14 +8251,12 @@
   "sortIndexByKeyDesc": {
    "vram": 2148325836,
    "matched_by": "autopilot",
-   "readable": true,
-   "build": "src/util/sortIndexByKeyDesc.c"
+   "readable": true
   },
   "sortIndicesByKey": {
    "vram": 2148326052,
    "matched_by": "",
-   "readable": true,
-   "build": "src/util/sortIndicesByKey.c"
+   "readable": true
   },
   "formatMatchResultRows": {
    "vram": 2148326256,
@@ -8364,8 +8355,7 @@
   "phaseStateReset": {
    "vram": 2148332404,
    "matched_by": "claude-haiku-63",
-   "readable": true,
-   "build": "src/game/phaseStateReset.c"
+   "readable": true
   },
   "menuApplyPhaseFlagEnables": {
    "vram": 2148332456,
@@ -8722,7 +8712,7 @@
   "syncSaveStatusFlags": "local_source_382252089873",
   "sceneNextFreeSlot": "local_source_382252089874",
   "scenePrevFreeSlot": "local_source_382252089875",
-  "func_800CBD78": "local_source_382252089881",
+  "sceneUpdateStepStride": "local_source_382252089881",
   "menuNextEnabledEntry": "local_source_382252089883",
   "menuCursorStep": "local_source_382252089886",
   "initMissionBriefing": "local_source_382252089887",
@@ -12007,7 +11997,7 @@
    "status": "open"
   },
   {
-   "name": "func_800CBD78",
+   "name": "sceneUpdateStepStride",
    "vram": 2148318584,
    "size": 72,
    "status": "open"
@@ -15969,6 +15959,12 @@
    "kind": "data"
   },
   {
+   "name": "gSceneStepRemaining",
+   "address": 2147746168,
+   "size": 2,
+   "kind": "data"
+  },
+  {
    "name": "gSpTaskQueue",
    "address": 2147746288,
    "size": 0,
@@ -17523,6 +17519,12 @@
    "kind": "func"
   },
   {
+   "name": "sceneUpdateStepStride",
+   "address": 2148318584,
+   "size": 72,
+   "kind": "func"
+  },
+  {
    "name": "playerSelectUpdateLabels",
    "address": 2148318656,
    "size": 520,
@@ -18192,6 +18194,12 @@
    "name": "gPlayerCountLabels",
    "address": 2148389348,
    "size": 156,
+   "kind": "data"
+  },
+  {
+   "name": "gSceneStepCounter",
+   "address": 2148389510,
+   "size": 46,
    "kind": "data"
   },
   {
@@ -20117,6 +20125,11 @@
   {
    "address": 2147746160,
    "type": "s32[]",
+   "source": "match"
+  },
+  {
+   "address": 2147746168,
+   "type": "s16",
    "source": "match"
   },
   {
