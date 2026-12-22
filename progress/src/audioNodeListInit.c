@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 extern M2C_UNK gDmaBuffers;
 extern M2C_UNK audioNodeList;
-extern M2C_UNK func_80007FA4;
+extern M2C_UNK audioDmaGetBuffer;
 
 /* Lazily initialises the global audio node list (empty, with its sentinel link) on first use, returns the list through outList and gives back the list's callback. */ M2C_UNK *audioNodeListInit(M2C_UNK **outList) {
     if (M2C_FIELD(&audioNodeList, u8 *, 0) == 0) {
@@ -27,5 +27,5 @@ extern M2C_UNK func_80007FA4;
         M2C_FIELD(&audioNodeList, u8 *, 0) = 1U;
     }
     *outList = &audioNodeList;
-    return &func_80007FA4;
+    return &audioDmaGetBuffer;
 }

@@ -5,7 +5,7 @@ u8 *stringCopyEnd(u8 *, u8 *);
 void debugPrintf();
 s32 pakCheckSaveFiles(void);
 void pakWriteSaveFile(void);
-void func_800CFDC4(void);
+void pakReadSaveFile(void);
 void *saveRecordFindUsed(s32);
 extern s32 gLanguageIndex;
 extern char s_CPAK_EXECUTE_SAVE_800C44B0[];
@@ -72,7 +72,7 @@ void executePakAction(void) {
         } else {
             debugPrintf(s_CPAK_EXECUTE_LOAD_s_800C44F4, gSaveRecords[gCurrentRecordIndex].name);
             stringCopyEnd(D_800E4404.lines[gLanguageIndex], gSaveRecords[gCurrentRecordIndex].name);
-            func_800CFDC4();
+            pakReadSaveFile();
         }
         break;
     case 2:

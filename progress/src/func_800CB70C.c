@@ -10,7 +10,7 @@ s16 func_800CB4C8(s32);
 void playerSelectSetDone(void);
 void guRotateRPYF(f32 (*)[4], f32, f32, f32);
 
-extern s8 D_8002208C[];
+extern s8 gAvailablePadIndices[];
 extern s16 gPhase;
 extern s16 gSceneStepTable[];
 extern s16 D_80040178;
@@ -78,12 +78,12 @@ void func_800CB70C(void) {
             }
         } else if (!gPlayerSelectLocked) {
             if (gPlayerSelectIndex <= D_80040178) {
-                if (gSaveSlotTable.buttons[D_8002208C[gPlayerSelectIndex]] & 0x200) {
+                if (gSaveSlotTable.buttons[gAvailablePadIndices[gPlayerSelectIndex]] & 0x200) {
                     prev = 1;
-                } else if (gSaveSlotTable.buttons[D_8002208C[gPlayerSelectIndex]] & 0x100) {
+                } else if (gSaveSlotTable.buttons[gAvailablePadIndices[gPlayerSelectIndex]] & 0x100) {
                     next = 1;
                 }
-                if (gSaveSlotTable.buttons[D_8002208C[gPlayerSelectIndex]] & 0x8000) {
+                if (gSaveSlotTable.buttons[gAvailablePadIndices[gPlayerSelectIndex]] & 0x8000) {
                     select = 1;
                     gPlayerSelectLocked = 1;
                 }

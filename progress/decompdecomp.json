@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1797950705.401405,
- "revision": 3143,
+ "saved_at": 1797952037.154021,
+ "revision": 3147,
  "title": "Forsaken",
  "platform": "n64",
  "game": {
@@ -3454,7 +3454,7 @@
   },
   "8469264:2148318656": {
    "vram": 2148318656,
-   "function": "func_800CBDC0",
+   "function": "playerSelectUpdateLabels",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -3951,7 +3951,7 @@
   },
   "139920:2147620496": {
    "vram": 2147620496,
-   "function": "func_80021690",
+   "function": "f32ToU64",
    "toolchain": "sn-n64-272-0001",
    "flags": [
     "-G0",
@@ -4056,7 +4056,7 @@
   },
   "8485652:2148335044": {
    "vram": 2148335044,
-   "function": "func_800CFDC4",
+   "function": "pakReadSaveFile",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -4690,7 +4690,7 @@
   },
   "35748:2147516324": {
    "vram": 2147516324,
-   "function": "func_80007FA4",
+   "function": "audioDmaGetBuffer",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -5441,11 +5441,10 @@
    "matched_by": "manual-20fb5b74ce5e4c22",
    "readable": true
   },
-  "func_80007FA4": {
+  "audioDmaGetBuffer": {
    "vram": 2147516324,
    "matched_by": "manual-8992596aa2a44c5e",
-   "readable": false,
-   "build": "src/code_80006250/func_80007FA4.c"
+   "readable": true
   },
   "audioNodeListInit": {
    "vram": 2147516804,
@@ -7558,11 +7557,10 @@
    "readable": true,
    "build": "src/code_80006250/signedDiv64.c"
   },
-  "func_80021690": {
+  "f32ToU64": {
    "vram": 2147620496,
    "matched_by": "manual-19f0beed7dff493f",
-   "readable": false,
-   "build": "src/code_80006250/func_80021690.c"
+   "readable": true
   },
   "int64ToDouble": {
    "vram": 2147620992,
@@ -8145,11 +8143,10 @@
    "readable": false,
    "build": "src/program_800B82B0_80CEE0/func_800CBD78.c"
   },
-  "func_800CBDC0": {
+  "playerSelectUpdateLabels": {
    "vram": 2148318656,
    "matched_by": "manual-d74d1148eed54423",
-   "readable": false,
-   "build": "src/program_800B82B0_80CEE0/func_800CBDC0.c"
+   "readable": true
   },
   "menuNextEnabledEntry": {
    "vram": 2148319176,
@@ -8398,10 +8395,10 @@
    "matched_by": "manual-469e760fabb24d87",
    "readable": true
   },
-  "func_800CFDC4": {
+  "pakReadSaveFile": {
    "vram": 2148335044,
    "matched_by": "manual-94339c5ce5a64e94",
-   "readable": false
+   "readable": true
   },
   "saveRecordFindUsed": {
    "vram": 2148335568,
@@ -8564,7 +8561,7 @@
   "sfxStart": "local_source_382252089377",
   "sfxStart3D": "local_source_382252089378",
   "sfxUpdate": "local_source_382252089379",
-  "func_80007FA4": "local_source_382252089380",
+  "audioDmaGetBuffer": "local_source_382252089380",
   "func_80008354": "local_source_382252089385",
   "checkStackSlot": "local_source_382252089389",
   "checkThreadStacks": "local_source_382252089390",
@@ -8610,7 +8607,7 @@
   "__osLeoResume": "local_source_382252089745",
   "lldiv": "local_source_382252089770",
   "compareS64": "local_source_382252089774",
-  "func_80021690": "local_source_382252089776",
+  "f32ToU64": "local_source_382252089776",
   "func_80021920": "local_source_382252089778",
   "func_800C4780": "local_source_382252089782",
   "memBlockPoolInit": "local_source_382252089783",
@@ -8699,7 +8696,7 @@
   "menuActivateSelectionRecord": "local_source_382252089925",
   "pakSelectStorageDataSet": "local_source_382252089926",
   "pakWriteSaveFile": "local_source_382252089929",
-  "func_800CFDC4": "local_source_382252089930",
+  "pakReadSaveFile": "local_source_382252089930",
   "executePakAction": "local_source_382252089932",
   "menuEnterSavedCursorMode": "local_source_382252089935",
   "sceneResetToDefaultData": "local_source_382252089937",
@@ -8915,7 +8912,7 @@
    "status": "open"
   },
   {
-   "name": "func_80007FA4",
+   "name": "audioDmaGetBuffer",
    "vram": 2147516324,
    "size": 480,
    "status": "open"
@@ -11312,7 +11309,7 @@
    "status": "open"
   },
   {
-   "name": "func_80021690",
+   "name": "f32ToU64",
    "vram": 2147620496,
    "size": 488,
    "status": "open"
@@ -11954,7 +11951,7 @@
    "status": "open"
   },
   {
-   "name": "func_800CBDC0",
+   "name": "playerSelectUpdateLabels",
    "vram": 2148318656,
    "size": 520,
    "status": "open"
@@ -12242,7 +12239,7 @@
    "status": "open"
   },
   {
-   "name": "func_800CFDC4",
+   "name": "pakReadSaveFile",
    "vram": 2148335044,
    "size": 524,
    "status": "open"
@@ -13225,6 +13222,12 @@
    "name": "sfxUpdate",
    "address": 2147515220,
    "size": 1104,
+   "kind": "func"
+  },
+  {
+   "name": "audioDmaGetBuffer",
+   "address": 2147516324,
+   "size": 480,
    "kind": "func"
   },
   {
@@ -15406,6 +15409,12 @@
    "kind": "func"
   },
   {
+   "name": "f32ToU64",
+   "address": 2147620496,
+   "size": 488,
+   "kind": "func"
+  },
+  {
    "name": "int64ToDouble",
    "address": 2147620992,
    "size": 148,
@@ -15439,6 +15448,12 @@
    "name": "gUpkLoadBusy",
    "address": 2147623044,
    "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gAvailablePadIndices",
+   "address": 2147623052,
+   "size": 0,
    "kind": "data"
   },
   {
@@ -17188,6 +17203,12 @@
    "kind": "func"
   },
   {
+   "name": "playerSelectUpdateLabels",
+   "address": 2148318656,
+   "size": 520,
+   "kind": "func"
+  },
+  {
    "name": "menuNextEnabledEntry",
    "address": 2148319176,
    "size": 48,
@@ -17413,6 +17434,12 @@
    "name": "pakWriteSaveFile",
    "address": 2148334420,
    "size": 624,
+   "kind": "func"
+  },
+  {
+   "name": "pakReadSaveFile",
+   "address": 2148335044,
+   "size": 524,
    "kind": "func"
   },
   {
@@ -17659,6 +17686,18 @@
    "name": "gPlayerSelectMenuRecord",
    "address": 2148389200,
    "size": 52,
+   "kind": "data"
+  },
+  {
+   "name": "gAvailablePadText",
+   "address": 2148389312,
+   "size": 36,
+   "kind": "data"
+  },
+  {
+   "name": "gPlayerCountLabels",
+   "address": 2148389348,
+   "size": 156,
    "kind": "data"
   },
   {
@@ -19180,6 +19219,11 @@
    "source": "match"
   },
   {
+   "address": 2147623052,
+   "type": "s8[]",
+   "source": "match"
+  },
+  {
    "address": 2147623060,
    "type": "s16",
    "source": "match"
@@ -19391,7 +19435,7 @@
   },
   {
    "address": 2147746032,
-   "type": "char[]",
+   "type": "u8",
    "source": "match"
   },
   {
@@ -19401,7 +19445,7 @@
   },
   {
    "address": 2147746128,
-   "type": "u8[]",
+   "type": "s16",
    "source": "match"
   },
   {
@@ -19441,7 +19485,7 @@
   },
   {
    "address": 2147772208,
-   "type": "s32",
+   "type": "char[]",
    "source": "match"
   },
   {
@@ -20311,7 +20355,7 @@
   },
   {
    "address": 2148389788,
-   "type": "Menu",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -20961,7 +21005,7 @@
   },
   {
    "address": 2148422560,
-   "type": "Tb",
+   "type": "PadStatus[]",
    "source": "match"
   },
   {
@@ -21086,12 +21130,12 @@
   },
   {
    "address": 2148423248,
-   "type": "char[]",
+   "type": "s32",
    "source": "match"
   },
   {
    "address": 2148423360,
-   "type": "SaveRecord[16]",
+   "type": "SaveRec[]",
    "source": "match"
   },
   {
