@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 void guScaleF(void *, f32, f32, f32); /* matched callee */
 s32 osRecvMesg(void *, void *, s32); /* matched callee */
 M2C_UNK sceneBlendBegin(s32, M2C_UNK);                /* extern */
-M2C_UNK func_800C9F64(M2C_UNK *);                   /* extern */
+M2C_UNK sceneMenuUpdateItemColors(M2C_UNK *);                   /* extern */
 M2C_UNK sceneRunMenuFrames();                            /* extern */
 M2C_UNK guPerspective(M2C_UNK *, M2C_UNK *, f32, f32, f32, f32, f32); /* extern */
 extern u16 gPhase;
@@ -80,7 +80,7 @@ void sceneMenuLoop(void) {
       }
       gSceneFlags |= 0x18;
       gMenuCachedValue = (((Rec_func_800CA98C_D_800E545C *) gCurrentMenu)->m16);
-      func_800C9F64(gCurrentMenu);
+      sceneMenuUpdateItemColors(gCurrentMenu);
       sceneRunMenuFrames();
       leaveFn = M2C_FIELD(gCurrentMenu, M2C_UNK (**)(), 0x28);
       if (leaveFn != NULL) {

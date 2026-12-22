@@ -20,7 +20,7 @@ extern s32 gMatchingSaveFileCount;
 extern char D_800B8A84[];
 
 s32 pfsRequest(s32, void *, s32, void *, s32, s32, s32, s32, s32);
-u8 func_800C55F8(SaveRecord *, char *);
+u8 pakFormatNoteName(SaveRecord *, char *);
 s32 sprintf(char *, const char *, ...);
 void debugPrintf(const char *, ...);
 s32 textCodeToAscii(s32);
@@ -36,7 +36,7 @@ s32 pakScanSaveFiles(void) {
     for (i = 0; i < 16; i++) {
         ret = pfsRequest(0x12, &gPakRequestBuf, i, &gSaveRecords[i], 0, 0, 0, 0, 0);
         if (ret == 0) {
-            if (func_800C55F8(&gSaveRecords[i], gSaveRecords[i].name)) {
+            if (pakFormatNoteName(&gSaveRecords[i], gSaveRecords[i].name)) {
                 sprintf(gSaveRecords[i].name, "OTHER-GAME");
             }
             gSaveFileSizeTotal += gSaveRecords[i].size;

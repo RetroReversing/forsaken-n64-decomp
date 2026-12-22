@@ -15,7 +15,7 @@ typedef struct {
 } Menu_;
 typedef struct { char pad0[0x90]; u32 *m90[2]; } MtxBufs_;
 
-void func_800D1538(void);
+void frameDisplayListBegin(void);
 void gfxBeginFrame(void);
 void func_800C70E8();
 void updateSceneFade(void);
@@ -51,7 +51,7 @@ extern f32 gSceneBlendProgress;
 void sceneRunMenuFrames(void) {
     s32 blendVal;
     while (!(gSceneFlags & 7) || (gSceneFlags & 8) || ((gSceneFlags & 1) && gSceneBlendProgress < 0.99f)) {
-        func_800D1538();
+        frameDisplayListBegin();
         gfxBeginFrame();
         func_800C70E8(gCurrentMenu);
         gMatrixSlotIndex = 0;

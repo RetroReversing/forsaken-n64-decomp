@@ -16,7 +16,7 @@ extern s8 D_8004013C;
 typedef struct { u16 id; u16 phase; } PhaseRec;
 extern PhaseRec gPhaseSequence[];
 extern char gCrashFramebuffer[];
-extern char D_803B5000[];
+extern char gCrashFramebufferB[];
 extern char D_803DA800[];
 
 /* Resets the frame's memory and display state, then either steps through the phase sequence (for the intro and mission flow) or runs the menu, and clears the three frame buffers. */ void phaseAdvanceOrMenu(void) {
@@ -49,7 +49,7 @@ extern char D_803DA800[];
         }
     }
     func_80002E80(gCrashFramebuffer, 0, 0x25800);
-    func_80002E80(D_803B5000, 0, 0x25800);
+    func_80002E80(gCrashFramebufferB, 0, 0x25800);
     func_80002E80(D_803DA800, 0, 0x25800);
     gSlotCountdownEnabled = 0;
 }

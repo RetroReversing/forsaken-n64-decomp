@@ -5,7 +5,7 @@ typedef struct { u8 present; u8 state; } Pak;
 typedef struct { s32 type; s32 data[8]; } PfsRequest;
 
 void *func_80002E80(void *, s32, u32);
-void func_8000B5D0(void);
+void pfsDetectPaks(void);
 void pfsHandleRequest(void *);
 void osCreateMesgQueue(void *, void *, s32);
 s32 osRecvMesg(void *, void *, s32);
@@ -24,7 +24,7 @@ extern char *pfsErrorMsg;
 extern u8 D_800287B0;
 extern u8 D_800287B1;
 extern volatile s32 D_800287B8;
-extern volatile s32 D_800287BC;
+extern volatile s32 gPfsActiveSlot;
 extern volatile s32 D_800287C0;
 extern u8 pfsRequestQueue[];
 extern u8 D_8008E620[];
@@ -101,7 +101,7 @@ void pfsThreadLoop(void) {
             if (busy) {
                 pending = 1;
             } else {
-                func_8000B5D0();
+                pfsDetectPaks();
             }
             break;
         case 13:
@@ -172,7 +172,7 @@ void pfsThreadLoop(void) {
             }
             if (pending) {
                 pending = 0;
-                func_8000B5D0();
+                pfsDetectPaks();
             }
             for (i = 0; i < 4; i++) {
                 if (gPakStatus[i].state != 0) {
@@ -184,7 +184,7 @@ void pfsThreadLoop(void) {
                             rumblePakReadState(&gPfsHandles[i]);
                         }
                         gPakStatus[i].state = 0x17;
-                        D_800287BC = -1;
+                        gPfsActiveSlot = -1;
                         break;
                     case 0x16:
                         if (gPakStatus[i].present) {
@@ -193,7 +193,7 @@ void pfsThreadLoop(void) {
                             osMotorCheck(&gPfsHandles[i]);
                         }
                         gPakStatus[i].state = 0x17;
-                        D_800287BC = -1;
+                        gPfsActiveSlot = -1;
                         break;
                     default:
                         pfsErrorMsg = D_80000F90;

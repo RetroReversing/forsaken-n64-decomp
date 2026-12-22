@@ -3,11 +3,11 @@ extern s32 D_800233B4;
 extern s32 *pfsErrorMsg;
 extern s32 D_800401F4;
 extern s32 D_80137678;
-s32 func_800063D0(void *);
+s32 spTaskDispatch(void *);
 void spTaskQueueAdvance(void);
 void stopTimerRecord(s32 *, s32);
 
-/* Begins an SP task: clears its flag bit 0x02, optionally calls stopTimerRecord for a kind-1 task, then advances the queue when func_800063D0 reports it cannot start. */
+/* Begins an SP task: clears its flag bit 0x02, optionally calls stopTimerRecord for a kind-1 task, then advances the queue when spTaskDispatch reports it cannot start. */
 void spTaskBegin(u8 *task) {
     if (task == NULL) {
         pfsErrorMsg = &gDpTaskNoTaskErrorText;
@@ -18,7 +18,7 @@ void spTaskBegin(u8 *task) {
     if (D_800233B4 != 0 && **(s32 ***)(task + 0xC) == 1) {
         stopTimerRecord(&D_80137678, 0);
     }
-    if (func_800063D0(task) != 0) {
+    if (spTaskDispatch(task) != 0) {
         spTaskQueueAdvance();
     }
 }

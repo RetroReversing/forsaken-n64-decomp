@@ -12,7 +12,7 @@ extern u8 D_800228F0[];
 extern s32 gUpkLoadBusy;
 extern char *pfsErrorMsg;
 extern Gfx_ *gDisplayListPtr;
-extern Gfx_ *D_80040120;
+extern Gfx_ *gDisplayListHead;
 extern s32 gGfxMsgQueue;
 extern u8 D_8008ED66;
 extern char D_800C4760[];
@@ -33,7 +33,7 @@ void gfxSubmitFrame(void) {
 
     { Gfx_ *cmd = gDisplayListPtr++; cmd->w0 = 0xE9000000; cmd->w1 = 0; }
     { Gfx_ *cmd = gDisplayListPtr++; cmd->w0 = 0xB8000000; cmd->w1 = 0; }
-    usedCmds = ((u32) gDisplayListPtr - (u32) D_80040120) >> 3;
+    usedCmds = ((u32) gDisplayListPtr - (u32) gDisplayListHead) >> 3;
     if (gUpkLoadBusy < usedCmds) {
         gUpkLoadBusy = usedCmds;
     }
@@ -52,7 +52,7 @@ void gfxSubmitFrame(void) {
         gFrameBufferRecords[gMatrixBufferIndex].ucode_data = D_800220F0;
     }
     gFrameBufferRecords[(bufIdx = gMatrixBufferIndex)].data_ptr = gFrameDisplayListBuffers[bufIdx];
-    gFrameBufferRecords[bufIdx].data_size = (u32) gDisplayListPtr - (u32) D_80040120;
+    gFrameBufferRecords[bufIdx].data_size = (u32) gDisplayListPtr - (u32) gDisplayListHead;
     gFrameBufferRecords[bufIdx].yield_data_ptr = (void *) (((u32) D_80177C0F >> 4) << 4);
     gFrameBufferRecords[bufIdx].yield_data_size = 0xC00;
     D_80177780[bufIdx].type = 8;
