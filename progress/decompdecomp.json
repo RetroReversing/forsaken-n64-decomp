@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1797955158.562595,
- "revision": 3179,
+ "saved_at": 1797955194.323145,
+ "revision": 3182,
  "title": "Forsaken",
  "platform": "n64",
  "game": {
@@ -3225,7 +3225,7 @@
   },
   "8489804:2148339196": {
    "vram": 2148339196,
-   "function": "func_800D0DFC",
+   "function": "saveMenuEnter",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -4677,7 +4677,7 @@
   },
   "8461284:2148310676": {
    "vram": 2148310676,
-   "function": "func_800C9E94",
+   "function": "textureScrollUpdate",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -7997,7 +7997,7 @@
    "matched_by": "manual-a6f7c45695884193",
    "readable": true
   },
-  "func_800C9E94": {
+  "textureScrollUpdate": {
    "vram": 2148310676,
    "matched_by": "manual-8357e9d1c4574e5b",
    "readable": false
@@ -8422,10 +8422,10 @@
    "matched_by": "manual-19e24b416c1c4938",
    "readable": true
   },
-  "func_800D0DFC": {
+  "saveMenuEnter": {
    "vram": 2148339196,
    "matched_by": "manual-8181ad4cf08242b1",
-   "readable": false
+   "readable": true
   },
   "updateSceneSlotEvents": {
    "vram": 2148339424,
@@ -8622,7 +8622,7 @@
   "drawTextList": "local_source_382252089855",
   "drawMenuItemList": "local_source_382252089856",
   "menuDrawSpinningModel": "local_source_382252089857",
-  "func_800C9E94": "local_source_382252089858",
+  "textureScrollUpdate": "local_source_382252089858",
   "func_800CA024": "local_source_382252089860",
   "sceneRunMenuFrames": "local_source_382252089862",
   "resetPhaseState": "local_source_382252089863",
@@ -8677,7 +8677,7 @@
   "sceneResetToDefaultData": "local_source_382252089937",
   "updateSaveSlotMenu": "local_source_382252089938",
   "updateSaveListScroll": "local_source_382252089939",
-  "func_800D0DFC": "local_source_382252089940",
+  "saveMenuEnter": "local_source_382252089940",
   "updateSceneSlotEvents": "local_source_382252089941",
   "saveSlotConfirm": "local_source_382252089942",
   "sceneCheckSlotTransition": "local_source_382252089943",
@@ -11782,7 +11782,7 @@
    "status": "open"
   },
   {
-   "name": "func_800C9E94",
+   "name": "textureScrollUpdate",
    "vram": 2148310676,
    "size": 208,
    "status": "open"
@@ -12274,7 +12274,7 @@
    "status": "open"
   },
   {
-   "name": "func_800D0DFC",
+   "name": "saveMenuEnter",
    "vram": 2148339196,
    "size": 228,
    "status": "open"
@@ -17178,6 +17178,12 @@
    "kind": "func"
   },
   {
+   "name": "textureScrollUpdate",
+   "address": 2148310676,
+   "size": 208,
+   "kind": "func"
+  },
+  {
    "name": "sceneMenuLoop",
    "address": 2148313484,
    "size": 652,
@@ -17610,6 +17616,12 @@
    "kind": "func"
   },
   {
+   "name": "saveMenuEnter",
+   "address": 2148339196,
+   "size": 228,
+   "kind": "func"
+  },
+  {
    "name": "updateSceneSlotEvents",
    "address": 2148339424,
    "size": 264,
@@ -17721,6 +17733,18 @@
    "name": "gSpinModelDl",
    "address": 2148383936,
    "size": 248,
+   "kind": "data"
+  },
+  {
+   "name": "gScrollVertices",
+   "address": 2148385240,
+   "size": 384,
+   "kind": "data"
+  },
+  {
+   "name": "gScrollSubDl",
+   "address": 2148385624,
+   "size": 184,
    "kind": "data"
   },
   {
@@ -17859,6 +17883,18 @@
    "name": "gSpinPosZ",
    "address": 2148388336,
    "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gScrollPhase",
+   "address": 2148388340,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gScrollOffsets",
+   "address": 2148388344,
+   "size": 24,
    "kind": "data"
   },
   {
@@ -21081,7 +21117,7 @@
   },
   {
    "address": 2148418316,
-   "type": "MenuRec",
+   "type": "u8[]",
    "source": "match"
   },
   {
@@ -21146,7 +21182,7 @@
   },
   {
    "address": 2148420392,
-   "type": "MenuRec",
+   "type": "u8[]",
    "source": "match"
   },
   {
@@ -21341,7 +21377,7 @@
   },
   {
    "address": 2148422748,
-   "type": "Menu_ *",
+   "type": "u8 *",
    "source": "match"
   },
   {
@@ -21641,7 +21677,7 @@
   },
   {
    "address": 2149016372,
-   "type": "s32",
+   "type": "u8 *",
    "source": "match"
   },
   {
@@ -21651,7 +21687,7 @@
   },
   {
    "address": 2149021560,
-   "type": "s32 *",
+   "type": "s32",
    "source": "match"
   },
   {

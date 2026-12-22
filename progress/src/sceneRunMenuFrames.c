@@ -22,7 +22,7 @@ void updateSceneFade(void);
 s32 sceneBlendUpdate(void);
 void objectSetupTransform(s32);
 void applyPointLightsToVerts(s32, s32);
-void func_800C9E94();
+void textureScrollUpdate();
 void drawTextList(s32, s32, s16, u16, u16);
 void drawMenuItemList(Menu_ *);
 void menuDrawSpinningModel(Menu_ *);
@@ -68,7 +68,7 @@ void sceneRunMenuFrames(void) {
         if (!(gCurrentMenu->mC & 1)) {
             applyPointLightsToVerts(0x12, 0);
             { Gfx_ *g = gDisplayListPtr++; g->w0 = 0x06000000; g->w1 = *D_800E54C0.m90[gMatrixBufferIndex]; }
-            func_800C9E94(gCurrentMenu);
+            textureScrollUpdate(gCurrentMenu);
         }
         if (gMenuCachedValue > 0) {
             gMenuCachedValue -= gTimerDecrementPerFrame;
