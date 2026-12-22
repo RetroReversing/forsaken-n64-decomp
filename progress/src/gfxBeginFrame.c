@@ -9,7 +9,7 @@ extern Gfx_ gMainDisplayListBuf[][9047];
 extern void *gCurrentFrameBufferPtr;
 extern Gfx_ *gDisplayListWritePtr;
 extern s16 gFullscreenStripCursor;
-extern u8 D_8011C29A;
+extern u8 gMatrixCmdPending;
 extern Gfx_ gRdpMainCmdBuf[][20486];
 extern Gfx_ *gDrawListWritePtr;
 extern s32 gDrawQueueCount;
@@ -18,7 +18,7 @@ extern s32 D_80176308;
 /* Starts a frame. Resets the strip cursor and draw counters, points the display list, RDP list, draw list and frame buffer at the set for the current matrix buffer, then writes each list's opening state commands. */
 void gfxBeginFrame(void) {
     gFullscreenStripCursor = 0;
-    D_8011C29A = 0;
+    gMatrixCmdPending = 0;
     gDrawQueueCount = 0;
     D_80176308 = 0;
     gDisplayListWritePtr = gMainDisplayListBuf[gMatrixBufferIndex];

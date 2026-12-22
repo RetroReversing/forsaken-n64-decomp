@@ -24,24 +24,24 @@ void memBlockAppend(void *, void *);
 void memBlockDefrag(void);
 void func_800C4FC0(void);
 
-u32 func_800C4B30(u32 arg0, s32 arg1) {
-    s32 size; Rec_var_s0 *n, *a, *b; 
-    arg1 = arg1 + 3;
-    size = arg1 & ~3;
-    if (size == 0) return 0;
+/* Reserves blockSize bytes at a fixed address by carving them out of the free block that contains that range; returns the address or 0 if no free block covers it. */ u32 memBlockAllocAt(u32 address, s32 reqSize) {
+    s32 blockSize; Rec_var_s0 *n, *a, *b; 
+    reqSize = reqSize + 3;
+    blockSize = reqSize & ~3;
+    if (blockSize == 0) return 0;
     
     for (n = gMemBlockList.m0; n != NULL; n = n->m0) {
-            if (arg0 >= n->m8 && n->m8 + n->m10 >= arg0 + size) {
+            if (address >= n->m8 && n->m8 + n->m10 >= address + blockSize) {
                 a = memBlockAlloc();
                 b = memBlockAlloc();
                 
-                a->m10 = size;
-                a->m8 = arg0;
-                a->mC = arg0;
-                b->m8 = arg0 + size;
-                b->mC = arg0 + size;
+                a->m10 = blockSize;
+                a->m8 = address;
+                a->mC = address;
+                b->m8 = address + blockSize;
+                b->mC = address + blockSize;
                 b->m10 = n->m8 + n->m10 - b->m8;
-                n->m10 = arg0 - n->m8;
+                n->m10 = address - n->m8;
                 if (gMemBlockList.m4 != NULL) memBlockAppend(a, gMemBlockList.m4);
                 else gMemBlockList.m4 = a;
                 if (gMemBlockList.m4 != NULL) memBlockAppend(b, gMemBlockList.m0);

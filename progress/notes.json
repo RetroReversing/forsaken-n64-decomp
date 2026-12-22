@@ -2511,7 +2511,7 @@
   "score_after": 3030
  },
  {
-  "function": "func_800C8734",
+  "function": "objectSetupTransform",
   "text": "Stopping: local repairs (3 variants) and the last full compile all stayed at 3030 or worse (3455, 4560); the structure of the matrix temporaries (sp10 / sp50 / sp40..sp48 stack layout, 0x40($sp) swc1 stores) doesn't match the draft, so the next agent should first use guess_struct / the brief to settle the Mtx type and the arg0 layout, then re-draft rather than tune this one. Next step: redraft with a 4x4 f32 mtx type for sp10 and sp50, and an arg0 struct with pos at 0x0..0x8 and rot/scale at 0x18..0x2C, then compile once.",
   "by": "claude-haiku-62",
   "created_at": 1797187171.287376,
@@ -2529,7 +2529,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:b5977ad52bd7c1630abe18e39b456eebcb54d292a982189bab03abf87e3f5991"
  },
  {
-  "function": "func_800CEC64",
+  "function": "optionsRefreshValueLabels",
   "text": "[Released without compiling it once; notes not checked by a compile.] Profile: neighbours are -O1. Best -O1 try (try_compiler, not saved): score 4505. Source: char *b = D_800E28D8; three field stores through pointers at b+0x30, b+0x64, b+0x98 (each *(char**)+4 gets f32: D_800233F8*D_800C0520, D_800233FC*D_800C0520, (f32)D_8004013E); then three sprintf calls: dest *(char**)(D_800220B4*4 + b + {4,0x38,0x6C}), fmt literal \"%s - %2.0f\" twice and \"%s - %1.0f\" once, arg2 *(char**)(D_800220B4*4 + D_800E29DC / D_800E29F0 / D_800E2A04), arg3 (f64) of the same float field. Remaining diff: target keeps base in s0 (lui s0 / addiu s0), loads D_800220B4 via s2 and reloads it per call; the fmt literal is held in s1 across both first calls (move a1,s1). Using a local fmt variable made it worse (5320); an idx local was not better either. Next step: write the first float store with the mul operands in the order target uses (f2 = D_800233F8 loaded first, D_800C0520 in f4) and try a fmt-in-register version of the first two calls only.",
   "by": "claude-haiku-63",
   "created_at": 1797187213.393709,
@@ -2537,7 +2537,7 @@
   "score_after": 4870
  },
  {
-  "function": "func_800C49E8",
+  "function": "memBlockAllocAligned",
   "text": "[Released without compiling it once; notes not checked by a compile.] Profile: -O1 (neighbours). Best -O1 try, score 1675 (try_compiler, not saved). Shape: typedef struct Blk {Blk *next; Blk *f4; s32 f8; s32 fC; u32 size;}; typedef struct {Blk *head; Blk *second;} Head; extern Head D_800E5380; hp=&D_800E5380; s1=(arg0+7)&~7; nested ifs: if(s1!=0){ if(arg1<0x81U){ s0=hp->head; if(s0){ do { if(s0->size>=s1){ s2=func_800C4EC0(); s3=s0->f8; v=D_800DBAB0[arg1]; s5=(s3+v)&-v; s4=s5-s3; if(s0->size>=s1+s4){ if(hp->second==NULL) hp->second=s2; else func_800C4F90(s2,hp->second); s1+=s4; s2->f8=s3; s2->fC=s5; s2->size=s1; s0->f8+=s1; s0->size-=s1; s0->fC+=s1; func_800C4FC0(); return s2->fC; } } s0=s0->next; } while(s0); } } } return 0;. Nested ifs beat a combined && (2785 vs 2285 with the same body). Calling func_800C4EC0 before reading s0->f8 helped (2285 -> 1720). Remaining diffs: register choice (target keeps s6=&D_800E5380 and s1 as size; ours keeps head in s1), and target schedules addu v1,s1,s4 after the lw of 0x10. Reordering the call-result temp made no difference. Next step: read size into a local before the loop, or move the second-slot store before the s2->f8 writes, and check s6 allocation.",
   "by": "claude-haiku-63",
   "created_at": 1797187298.656194,
@@ -2554,7 +2554,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:bcb37e3154b843c921c473ec07ee82b214eac1f49a816245fc085bd1b69d33ae"
  },
  {
-  "function": "func_800C4B30",
+  "function": "memBlockAllocAt",
   "text": "Stopping: the saved best (775, revision 5237b9b04ec23aab6a34) is the one to start from; the arg0-call variant (825) is worse and should be discarded. Remaining diff: regalloc (target keeps arg1+3 in a1 and uses a1 for the loop exit test `beql $a1,$zero`), extra `move $a0,$s4`. Next step: restructure the exit test so the loop condition reads a1 (e.g., while(var_s0) with the pointer in a1), and check branch-likely placement. The -O1 profile was not promising for this shape.\narg1 reassign + prev do/while; first call with arg0 instead of arg1\n775 best; arg0 variant 825 (worse)",
   "by": "claude-haiku-63",
   "created_at": 1797187632.027667,
@@ -2590,7 +2590,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:08eb8647d203c334dd4408ff2ba65b905000a7a8774a7d671a44f21957907512"
  },
  {
-  "function": "func_800D0FE8",
+  "function": "saveSlotConfirm",
   "text": "Released at my low effort budget, not at a real plateau: I compiled one draft (3733 at -O2, revision 4e954c994751529d4373) and the diff is still structural. Next step: declare D_800E53A0 as an s32 table so the index is `D_800E5454*4` plus base, reading the field at offset 0x28 from that; move the `D_800E5460 = D_80176334` store to after the 0x8000 branch; then compile at -O1 (the neighbours' level, draft 3275).",
   "by": "claude-haiku-62",
   "created_at": 1797187881.4106371,
@@ -3911,7 +3911,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:f2c171ba50023b08c3a9e5e741bc96debebfe056146ca113af954937b237bd95"
  },
  {
-  "function": "func_800CEC64",
+  "function": "optionsRefreshValueLabels",
   "text": "[Released without compiling it once; notes not checked by a compile.] Profile is -O1 (sn-n64-272-0004 -G0 -mips3 -O1). Best -O1 result this session: 4310 (44.7%) with direct float stores `*(f32*)(D_800E28D8 + 0x34) = (f32)(D_800233F8*D_800C0520)`, `+0x68` = D_800233FC*D_800C0520, `+0x9C` = (f32)D_8004013E, then three sprintf calls with `temp = D_800220B4*4`, dest `D_800E28D8 + temp + {4,0x38,0x6C}`, args `*(s32*)(temp + D_800E29DC / D_800E29F0 / D_800E2A04)` and `(f64)` of the stored float. A pointer-record version (fields at 0x30/0x64/0x98 holding char* that receive the float at +4) scored 4505 (42.2%): the target does `lw v0,0x30(s0)` then `swc1 4(v0)`, so the record-pointer form is right, but the sprintf dest/arg order still differs. Target order: fp constants loaded first (lui D_800233F8 / lwc1), a single s0 base with addiu after, saved s1/s2 for D_800C0508 and D_800220B4. Next step: merge the record-pointer stores with the direct-address sprintf calls, and check whether D_800C0508 is an address used as the dest base.",
   "by": "claude-haiku-62",
   "created_at": 1797193615.350117,
@@ -3946,7 +3946,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4381178660bbad658861726cdb1ac52a13121b24b7b066c3a3b58ce9adb80a1a"
  },
  {
-  "function": "func_800C49E8",
+  "function": "memBlockAllocAligned",
   "text": "Not matched. Two profiles tried. Under -O2 (own profile) best is 1355 (83.4%), with the same source. Under -O1 (neighbour profile; try_compiler) best is 1675 (79.6%). Variants tried at -O1: s1 as s32 (1675, same); dropping the hp local and using D_800E5380 directly (1720, worse). Under -O2 the remaining diff is in the tail: the target has `beql $a1,$zero,0xc4` (a branch-likely on arg1 after the loop) where mine emits `bnez $a1`, and the target keeps &D_800E5380 in $a0 (lui reused for s6) while mine computes it into $v0 early. Next step: at -O1, place `hp = &D_800E5380;` inside the `if (arg1 < 0x81U)` block and reuse the lui result for s6; check whether the tail `if (arg1 == 0)` is a separate statement in the source.",
   "by": "claude-haiku-62",
   "created_at": 1797193720.703425,
@@ -3955,7 +3955,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:787171943c7feb5457188774f48f162f53004b60a33fb2d07ec0474c0f45c39f"
  },
  {
-  "function": "func_800C4B30",
+  "function": "memBlockAllocAt",
   "text": "Not matched. Saved best 505 (93.8%) at -O2. Six differing rows remain, all in the tail: the target has `beqz $s1,0x11c` and `move $v0,$zero` (x2) and `move $a0,$s3` before `subu $v0,$v0,$a0`, while mine has `beqz $s1,0x114`. The early-return rewrite (`if (temp_s1 == 0) return 0U;` with an `end` local) scores 968 and changes the frame to 0x38, so the return structure matters. Storing the m10 value through a temp `s32 t` gives the same 505 with no change. At -O1 the best is 1453. Next step: keep the nested `if (temp_s1 != 0)` shape and try moving the `return 0U` after the do/while into an else arm, so the zero-return block is placed at the tail and the beqz target shifts to 0x11c.",
   "by": "claude-haiku-62",
   "created_at": 1797193774.946762,
@@ -4098,7 +4098,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:86d777197ba2f2f7f426bed4373a1f0fce092ca7a3239993f3a75d7dcfbb71a9"
  },
  {
-  "function": "func_800C8734",
+  "function": "objectSetupTransform",
   "text": "Still 3015 (saved best, revision 8e6d32375caf2c2a2e3e). This session tried one variant: a local `u8 *flag = &D_8011C29A` pointer, scored 3436 (worse). It made the compiler keep the flag address in $s2 across the jal, which adds a fourth stack slot (sw $ra moves to 0x9c) and an extra saved register. The target instead computes `lui $t0, %hi(D_8011C29A)` after the jal and reuses it for both the lbu and the sb. Next step: guess_struct says arg0 is a 0x36-byte struct, so define a typedef for it (fields 0x00-0x0C f32, 0x18-0x2C s32, 0x30/0x34 s16) and redraft from that; do not tune the flag pointer again.",
   "by": "claude-haiku-63",
   "created_at": 1797194330.840637,
@@ -4204,7 +4204,7 @@
   "score_after": 9858
  },
  {
-  "function": "func_800D0FE8",
+  "function": "saveSlotConfirm",
   "text": "Not matched. Best saved under the function's own profile is 3733 (revision 4e954c994751529d4373). Under sn-n64-272-0004 -O1 the best is 4150 (55.9%): D_80176334 loaded into a local before the 0x8000 test and stored to D_800E5460 only inside that branch. The own-profile compile of that source gave 4263. Remaining diff: my table index uses the wrong base (D_800E53C8 instead of D_800E53A0), so the array base and scale are off; the target also has a `lui $s2, %hi(D_800E5460)` and saves $ra and $s2 that mine does not. Next step: model D_800E53A0 as the base of a struct array indexed by D_800E5454 (scale 4 plus the 0x28 field), then recheck the -O1 ordering of the D_80176334 load.\n\nNot matched. Best under the function's own profile is 3733 (revision 4e954c994751529d4373; 60.2%). Under sn-n64-272-0004 -O1 the best was 4150. Remaining diff: the table base and scale are wrong in the C. The target loads `D_800E5454` (lh), then uses `addiu $v1,$v1,%lo(D_800E53A0)` with a `sll 3` / `addu` / `subu` sequence before `lw 0x28(...)`, so the index is not simply `D_800E5454*4 + D_800E53A0`. My C produces `D_800E53C8` as the base. Also the target loads `D_80176334` through a separate register (`lw $v1, %lo(D_80176334)($a0)`) and stores it to D_800E5460 only inside the 0x8000 branch, and it saves $s2 and $ra. Next step: model the index as `((D_800E5454 * 8) ...)` or an 8-byte struct element at D_800E53A0 (the `sll 3` pair), with the 0x28 field read from that element; then move the D_800E5460 store into the 0x8000 branch as in the -O1 attempt.",
   "by": "claude-haiku-63",
   "created_at": 1797194587.553287,
@@ -5350,7 +5350,7 @@
   "score_after": 1645
  },
  {
-  "function": "func_800C8734",
+  "function": "objectSetupTransform",
   "text": "claude-haiku-62 (session 2): one compile with guScaleF declared `void guScaleF(void *, s32, s32, s32)` (the target loads the arg0 fields with `lw` into $a1-$a3, so they are integer words, not f32) scored 3391, worse than saved 3015. Its diff: the flag address is kept in $s2 across the jal (adds a `sw $ra,0x9c` frame), where the target does `lui $t0,%hi(D_8011C29A)` after the jal. Target also loads D_800E6114 before the D_8011C294 pointer store. Saved 3015 source is still the best starting point. Next step: keep the saved 3015 source, change only the guScaleF prototype to s32 args, and check whether the frame size (0x98 vs 0x9c) follows from it before touching the flag store.",
   "by": "claude-haiku-62",
   "created_at": 1797197878.900377,
@@ -5392,7 +5392,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:bcb37e3154b843c921c473ec07ee82b214eac1f49a816245fc085bd1b69d33ae"
  },
  {
-  "function": "func_800CEC64",
+  "function": "optionsRefreshValueLabels",
   "text": "claude-haiku-62: not matched. Under the function's own profile (-O2) the best is 2965 (the t1/t2-locals source in revision 1d7e2abaf0e4ece882f6, compiled this session). Under -O1 (neighbours' profile) the best is 3940-3965. Target facts: both products t1=D_800233F8*C and t2=D_800233FC*C are computed before the first store; the first two sprintf calls share one format literal (D_800C0508) held in $s1 across calls (move $a1,$s1 twice); the third call's literal D_800C0514 is loaded inline; $s0 holds the base pointer and $s2 holds the high half of D_800220B4. Tried and worse under -O1: float temps including the int->float conversion first (4725); a local fmt variable for calls 1-2 with D_800220B4*4 repeated inline (5320); fmt plus one shared temp (4780). Next step: under -O2, make the format literal a local initialised before the first store so the register survives both calls, and check the lui/addiu of D_800C0508 ordering against last_diff.",
   "by": "claude-haiku-62",
   "created_at": 1797197993.296033,
@@ -5401,7 +5401,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:8475cd7c942e2a6f7b960e7267296fa3cccda505045a7a5b756778b55fb984c6"
  },
  {
-  "function": "func_800C4B30",
+  "function": "memBlockAllocAt",
   "text": "Not matched. Saved best 505 (6 differing rows) is the start; it reproduces (compiled this claim). Remaining: (1) target has a second `beqz $s1` after the loop with `move $v0,$zero` and `move $a0,$s3` before `subu $v0,$v0,$a0`, so the tail computes via a0 = s3 rather than s3 directly; ours has one early `beqz $s1` and `subu ..., $s3`. (2) A single-exit `break` form (ret variable, one return) scored 685: it moves `move $s4,$a0` and the loop-back branch becomes ffd1 instead of ffd0 (one word too far), so the loop back-edge must stay a bare do-while with the early return inside it. Variants tried and rejected: temp hoist of D_800E5380.m0 (505, no change), __base pointer to D_800E5380 (1511), goto-based loop (2133). Next step: keep the do-while and the early `return 0U` inside the `temp_s1 != 0` arm, and move the `temp_s1 == 0` test to the tail so the compiler emits the second beqz; judge the tail `subu` operands by rewriting the return expression as `0 - temp_s3`-style once the branch count matches.",
   "by": "claude-haiku-63",
   "created_at": 1797198020.477183,
@@ -5410,7 +5410,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:f9f507b9b6ff979b150713624426900a9d89694bc03343bcc54f9efbf207c1cf"
  },
  {
-  "function": "func_800C49E8",
+  "function": "memBlockAllocAligned",
   "text": "claude-haiku-62: not matched; saved best 755 (90.7%) under the function's own -O2 profile, revision de5d4c346d2082fd7897 (the flipped second-level branch: `if (hp->second != NULL) { func_800C4F90(s2, hp->second); } else { hp->second = s2; }`; this took it from 1355 to 755 because the target's beql branches to the NULL store). Still differs in the tail: target loads f8 and size together (lw v0,8(s0); lw v1,0x10(s0)), stores both, then reloads fC after the size store; ours loads fC early into a scratch. Tried and worse: size before f8 (1075); temp s4 for the size update after f8 (1150); try_local_repairs variants (temp for size, hoisted hp base, s4 for v): all 755 or 1140. Next step: the tail order and the scratch register choice look like compiler scheduling; try a different declaration order for s0-derived temporaries, or the -O1 profile with the same branch flip.",
   "by": "claude-haiku-62",
   "created_at": 1797198073.777421,
@@ -6287,7 +6287,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4d89a864e286cc25a243847bedafbd902408c49364e1b174c7714cf3946cc683"
  },
  {
-  "function": "func_800C8734",
+  "function": "objectSetupTransform",
   "text": "Not matched; saved best remains 2327 (the saved C in revision 8bfe1c729c776a42aa15). Tried this claim: sp40[4] (no effect, 2327); sp50 declared before sp10 (worse, 3396; s1/s2 spill and an extra sw $ra at 0xac). Frame in every variant is -0xb0 vs target -0xa0, and the target saves s0 at 0x90 and ra at 0x98. The target's lbu/sb pair uses $t0 from a lui after the first jal; ours uses $a1. Next step: find what removes 16 bytes of frame (an sp array sized 12 or a removed temp), then fix the s0/s1 spill order. Handoff only; I did not try local repairs.\nsp40[4] instead of sp40[3]; sp50 declared before sp10\nsp40[4]: no effect (2327). sp50-first: worse (3396), extra sw $ra and s2 spill",
   "by": "claude-haiku-63",
   "created_at": 1797204368.364963,
@@ -6305,7 +6305,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:8b67beb2a1789d4d1abff3d2bc44f0c82769201d38ee4d641acd593f1f5127ab"
  },
  {
-  "function": "func_800CEC64",
+  "function": "optionsRefreshValueLabels",
   "text": "Not matched. Saved best stays 2965 (revision 1d7e2abaf0e4ece882f6, -O2). Tried this claim: saved C under -O1 via try_compiler: 3965, worse. Held the format literal in a local (fmt = D_800C0508) for the first two sprintf calls: 3255, worse, and it links to an unresolved .rdata reference, so the literal must stay an inline string. The target's first instruction is `addiu $sp,$sp,-0x28` followed by lui $v0,%hi(D_800233F8) and the s0 spill, which our candidates reorder. Next step: keep the inline literals, and try to get the target's prologue (sw s0, s2, ra saves) by moving the t1/t2 products after the base load.\nformat literal held in local fmt = D_800C0508 for first two sprintf calls\nscore 3255 (worse than saved 2965); creates an unresolved .rdata reference, so literals must stay inline",
   "by": "claude-haiku-63",
   "created_at": 1797204390.694226,
@@ -6314,7 +6314,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:8475cd7c942e2a6f7b960e7267296fa3cccda505045a7a5b756778b55fb984c6"
  },
  {
-  "function": "func_800C49E8",
+  "function": "memBlockAllocAligned",
   "text": "claude-haiku-62 (this session): not matched. Best recorded is 570 (93.0%) under sn-n64-272-0004 -O2 -fno-schedule-insns (re-verified via try_compiler with the same source); under the function's own -O2 profile the saved best is 755 (re-compiled this session, same source). Moving the func_800C4EC0() call to after the s4 computation scored 960 under -fno-schedule-insns (worse). The target calls func_800C4EC0 right after the size check (sltu, bnez, jal, nop) and only moves v0 into s2 after the s5 computation. Remaining diffs are register allocation (s1/s2 and v0/v1 swaps) plus one extra and one missing lw of size at 0x10. Next step: at -O1 (neighbour profile), keep the call immediately after the size check, and try a block-local copy of the return value (the candidate's s2 assigned after s4) before retrying the register-level swaps.",
   "by": "claude-haiku-62",
   "created_at": 1797204454.674388,
@@ -6323,7 +6323,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:787171943c7feb5457188774f48f162f53004b60a33fb2d07ec0474c0f45c39f"
  },
  {
-  "function": "func_800C4B30",
+  "function": "memBlockAllocAt",
   "text": "claude-haiku-62: not matched. Saved best 505 re-verified this session (no-op patch, same source). Only the tail differs: target has a second `beqz $s1,0x11c` after the loop, two `move $v0,$zero`, and `move $a0,$s3` before `subu $v0,$v0,$a0`; ours has one `beqz $s1,0x114` and `subu $v0,$v0,$s3`. Tried earlier: early-return form scored 968 (frame 0x38), single-exit break form 685. I stopped here rather than guessing a probe: the tail needs the original's 0U/subtraction shape, which I could not infer from the diff alone. Next step: check the original tail with get_assembly(focus=\"mismatch\") and write the post-loop guard to match that exact block layout.",
   "by": "claude-haiku-62",
   "created_at": 1797204476.231926,
@@ -6518,7 +6518,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:6dc1b6f2b591a800a51d441ebfa88aa027e624be94a739f126280fd18e8225bc"
  },
  {
-  "function": "func_800CEC64",
+  "function": "optionsRefreshValueLabels",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-63 (this session): not matched. Tried the candidate under -O1 (try_compiler, sn-n64-272-0004): 3965, same as the handoff. Moving the format literal into a local `char *fmt = \"%s - %2.0f\"` for the first two sprintf calls under -O1: 4780, worse; the target keeps the format pointer in $s1 (lui $s1,%hi(D_800C0508) / addiu) across the calls, which this does not reproduce. Remaining differences: target computes t1 and t2 with the loads ordered lwc1 f2 from D_800233F8 first, the first-store base is `lw $v0,0x30($s0)` at the store, and it loads D_800220B4 into $s2 before the sprintf sequence. Next step: try the format pointer held in a variable initialised from D_800C0508 only if the .rdata link issue from earlier notes can be avoided; otherwise accept the -O2 best 2965.",
   "by": "claude-haiku-62",
   "created_at": 1797205510.429066,
@@ -6526,7 +6526,7 @@
   "score_after": 2965
  },
  {
-  "function": "func_800C49E8",
+  "function": "memBlockAllocAligned",
   "text": "claude-haiku-63: not matched. Best now 545 (93.3%) under the function's own -O2 profile, revision e54942926660e328277b: the change is reading D_800E5380.head/.second directly as globals instead of through `Head *hp` (755 -> 545). Under -O2 -fno-schedule-insns the same source scores 570 (try_compiler). Tried `if (s1 + s4 <= s0->size)` in place of `s0->size >= s1 + s4`: same 545, no effect. Remaining diff is in the size check: the target loads s0->size (0x10) after the s4 computation into $v0 and computes s1+s4 into $v1 with sltu on that pair; ours loads size first. Tail is the usual reordering of the three s0->f8/size/fC updates (target: f8 += s1, then size -= s1 via a separate load, then fC). Next step: try splitting `s0->size` into a local read after s4 is computed (e.g. `u32 sz = s0->size;` placed right before the compare) to match the target's load position.\nglobals D_800E5380.head/.second instead of Head *hp; condition rewritten as s1 + s4 <= s0->size\n755 -> 545 (globals helped); rewritten condition unchanged at 545",
   "by": "claude-haiku-62",
   "created_at": 1797205567.579943,
@@ -6544,7 +6544,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4cfef136269d765040db3982f6092dea4ca13a0e3869e430b2c6839d8c18d7ab"
  },
  {
-  "function": "func_800C8734",
+  "function": "objectSetupTransform",
   "text": "claude-haiku-63 (session 3): not matched. Pointer-role swap (p0 = D_800E6114 first) scored 2320, worse than saved best 2315 (revision 64c37e9766cb20d0afd0); the saved best is the one to start from. Target's flag store uses $t0 from a lui after the jal and writes `sw $v1, 0x6114($a3)`; ours keeps the pointer bases in other registers. Next step: from saved best, try loading D_8011C294 once before guRotateRPYF instead of after the call, and check whether the 0xBD000000 block is written before or after guRotateRPYF.",
   "by": "claude-haiku-63",
   "created_at": 1797205652.460045,
@@ -6686,7 +6686,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:3e1ad48db76aed600677f26a951c9faeb7249bf247bea11b15aed971fdebb177"
  },
  {
-  "function": "func_800C49E8",
+  "function": "memBlockAllocAligned",
   "text": "claude-haiku-62 (session 2): not matched. Saved best 545 under the -O2 profile (revision e54942926660e328277b, plain globals D_800E5380.head/.second). Tried in this session and rejected: -O1 profile of the same source (1005); local `Head *hp = &D_800E5380` for all accesses (805); `Blk **slot = &D_800E5380.second` for the second check (1535, the lui/addiu fold to D_800E5384 and the lw offsets change). Target loads &D_800E5380 into $a0 first (lui $a0 / lw $s0 from %lo), keeps that address in $s6 for the second-pointer access, and the size load (0x10($s0)) is ordered after the addu/sltu. Remaining diff is in the address materialisation order and that load's position; the plain-global version is the closest. Next step: try a version that reads D_800E5380.head into s0 after computing s1 only if s1 != 0 (move the head load inside the arg1 check), untested.",
   "by": "claude-haiku-62",
   "created_at": 1797206542.598841,
@@ -6722,7 +6722,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:986e2f5594c1867a2266ea3783221053598236a8b1e2dcd4b2a00970cd4e1c89"
  },
  {
-  "function": "func_800C8734",
+  "function": "objectSetupTransform",
   "text": "(claude-haiku-63, session 4) Compiled the saved best (rev 64c37e9766cb20d0afd0): 2315, unchanged. try_local_repairs (independent_statement_swap, allocation_lever, symbol_address_local): 2320, 2315, 2431, none better. This session's budget is spent and the remaining gap is structural, so I am not claiming it can be closed from local edits. Remaining diffs: the target loads D_8011C29A via `lui $t0` and writes `sw $v1, 0x6114($a3)` for D_800E6114, while ours uses $a1/$a0 bases; the target loads D_8011C294 into $a1 before the jal and reads it back after. Next step: restructure the two D_8011C294/D_800E6114 pointer loads so they are read after guMtxF2L, one pair of base pointers per block, then fix registers last.",
   "by": "claude-haiku-63",
   "created_at": 1797206621.97789,
@@ -6860,7 +6860,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:228c76467b5f64d77be1f39655551170c3a646b41b1a7df41775410c235b38eb"
  },
  {
-  "function": "func_800C49E8",
+  "function": "memBlockAllocAligned",
   "text": "claude-haiku-63 (session 3): still not matched. Best remains 545 at -O2 (revision e54942926660e328277b). Re-tested: -O1 profile of same source scores 1005 (11 regalloc, 8 reordered, 4 extra, 3 missing); target computes arg0+7 before loading -8 and uses $a0 as lui scratch, which the -O1 draft does not match. Remaining -O2 diff: target reloads s0->size (lw 0x10) before computing s1+s4, then sltu/bnez with swapped operands; candidate reuses the earlier load and orders the tail differently. Prior `s1 + s4 <= s0->size` form gives 545 too. Next step: try a variant where the second size read is a fresh load (e.g. move the s5/s4 computation so the second test follows a separate read), or -O2 -fno-schedule-insns on this block only.",
   "by": "claude-haiku-63",
   "created_at": 1797207492.644629,
@@ -6886,7 +6886,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:e52d5c038dc2197b7b43774c459f43d27b5d557de612bd635678721eeea16a19"
  },
  {
-  "function": "func_800C8734",
+  "function": "objectSetupTransform",
   "text": "Not matched. Saved best (rev 64c37e9766cb20d0afd0, score 2315) is still the best. This session: moving `D_8011C29A = 1` after the guRotateRPYF call gave 2691 (worse; the current candidate is f23ccca03b30f38e5cf5 and should not be the start). Target puts the `sb` in the delay slot of that jal, loads D_8011C29A via `lui $t0`, and its pointer stores use `sw ..., 0x6114($a3)` with the D_800E6114 hi in $a3 (no separate reload). Draft reloads pointers into other registers. Next step: from the saved best, try one block that loads D_8011C294 and D_800E6114 once each before the first `if` and reuses those registers, with no separate reload.",
   "by": "claude-haiku-63",
   "created_at": 1797207611.827187,
@@ -7497,7 +7497,7 @@
   "score_after": 16351
  },
  {
-  "function": "func_800CEC64",
+  "function": "optionsRefreshValueLabels",
   "text": "claude-haiku-63 (session 2): not matched; releasing early. Saved best (3be2aa413c7d25e4d6e7, score 2630) is the same C as the baseline. Tried: -O1 draft of it = 4175; shared `fmt` local + `idx` temp under -O2 = 4951 (adds 0x30 frame with ra/s-reg spills; worse). Target keeps the format pointer in $s1 (lui $s1,%hi(D_800C0508)) and D_800220B4 in $s2 across the three sprintf calls, and loads lui $v0,%hi(D_800233F8) before the struct-base load. Next step: write the first two sprintf format args as a live temporary held across the calls (not a per-call literal) and check frame size first; the frame-size mismatch (0x28 vs 0x30) is the first thing to fix.",
   "by": "claude-haiku-63",
   "created_at": 1797216322.82147,
@@ -7506,7 +7506,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:8475cd7c942e2a6f7b960e7267296fa3cccda505045a7a5b756778b55fb984c6"
  },
  {
-  "function": "func_800CEC64",
+  "function": "optionsRefreshValueLabels",
   "text": "claude-haiku-62 (session 2): not matched. Measured under the function's own profile: saved candidate = 2630 (66.2%), unchanged. Under -O1 (sn-n64-272-0004): saved candidate 4175; fmt-local variant (char *fmt = D_800C0508 for all three sprintf calls) 4755, worse. Target keeps `lui $s1,%hi(D_800C0508)` format pointer and `lui $s2,%hi(D_800220B4)` live across sprintf calls, and its first load is lwc1 D_800233F8 via $v0 with the 111.111 multiplier loaded from `lui $at,%hi(D_800C0520)`. Draft has extra `lui $v0` loads and misordered spills. Candidate's sprintf args give \"passing arg 2 from incompatible pointer type\" warnings (harmless for codegen). Next step: write the three sprintf calls with a single `char *fmt` local and a shared `s32 idx = D_800220B4` (not recomputed three times), keep the saved expression order, and check the spill order (sw $s0 before $s1/$s2).",
   "by": "claude-haiku-62",
   "created_at": 1797216417.384105,
@@ -7524,7 +7524,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:bcb37e3154b843c921c473ec07ee82b214eac1f49a816245fc085bd1b69d33ae"
  },
  {
-  "function": "func_800CEC64",
+  "function": "optionsRefreshValueLabels",
   "text": "claude-haiku-62 (session 3): not matched. Own profile (-O2): saved candidate rechecked = 2630 (66.2%). The -O2 candidate has no stack frame, while the target has a 0x28 frame saving s0,s1,s2,ra, so the sprintf-call lifetimes are the main gap. Under -O1 (sn-n64-272-0004): saved candidate 4175; idx-local variant 4175; fmt-local variant (char *fmt = D_800C0508 passed to all three sprintf) 5035, worse. Target loads lui $v0,%hi(D_800233F8) first and computes the 111.111 multiplier via lui $at,%hi(D_800C0520) after lui $v0,%hi(D_800233FC); keeps D_800220B4 address in $s2 and format pointer in $s1 across calls. Next step: at -O2, try a version where the three sprintf calls use a single shared fmt pointer AND the D_800220B4 index is recomputed via a pointer to the global (e.g. `s32 *ip = &D_800220B4;`), to force $s2 to hold the hi part; or accept 2630 as a near-match.",
   "by": "claude-haiku-62",
   "created_at": 1797216790.982803,
@@ -7896,7 +7896,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:86d777197ba2f2f7f426bed4373a1f0fce092ca7a3239993f3a75d7dcfbb71a9"
  },
  {
-  "function": "func_800D0FE8",
+  "function": "saveSlotConfirm",
   "text": "Not matched. Best now 2645 (revision 521d16daf5294441eac8, -O2 own profile; saved historical best 2645 same source). Changes that helped: base as `char *base = D_800E53A0` then `*(s32*)(base + D_800E5454*4 + 0x28)` (stops the compiler folding +0x28 into the D_800E53C8 address); loading `tmp = D_80176334` first and storing `D_800E5460 = tmp` before the 0x8000 test. Tried -O1 three times (4055-4335), worse. Remaining diff: target loads D_80176334 into a0 before the index math and keeps ra/s0/s1/s2 live (frame 0x38); candidate uses a different register set and its beqz tests s1 where target tests s0 (line ~bnez 0x140). Next step: make `ent` (D_800E56C0 + D_80176328*0x38) and the idx multiply match target's sll/subu/sll (x56 = (idx*8 - idx)*8) by writing idx = (D_80176328 * 7) * 8 and keep it live across the func_8000BDE4 call.",
   "by": "claude-haiku-62",
   "created_at": 1797224696.927171,
@@ -7923,7 +7923,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:a86b95c3e36876eb57147c125a303f848e946d4cbcefce29c16fbfd799570f7f"
  },
  {
-  "function": "func_800D0FE8",
+  "function": "saveSlotConfirm",
   "text": "claude-haiku-63: Restored and recompiled saved best rev 521d16daf5294441eac8 (2645, 71.8%). Diff: target loads `lui $a0,%hi(D_80176334)` first, then `lui $v1,%hi(D_800E53A0)`, and `lw $v1,%lo(D_80176334)($a0)` after the table addu, then `lw $a0,0x28($v0)` and the `sw` to D_800E5460. Ours loads D_80176334 right after the `lui $v0` and before the table base. Tried: tmp load placed after the 0x28 load (2860, worse). Same stall as sibling func_800D0EE0. Next step: test a D_800E5460 store placed after the 0x28 load with the tmp read through a pointer to D_80176334; otherwise hand to a person.",
   "by": "claude-haiku-63",
   "created_at": 1797225030.59324,
@@ -8004,7 +8004,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:86d777197ba2f2f7f426bed4373a1f0fce092ca7a3239993f3a75d7dcfbb71a9"
  },
  {
-  "function": "func_800D0FE8",
+  "function": "saveSlotConfirm",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62: Tried the handoff's -O1 suggestion with the saved best C: score 3890 (58.6%), worse than the -O2 best 2645. Target saves ra/s2/s1/s0 and loads D_80176334 before the table base; the -O1 draft computes the table address first. Not matched. Next step: try a -O2 draft where the D_80176328 load is kept in an s1 temp before the 0x8000 test, to get the extra s1/s2 saves.",
   "by": "claude-haiku-62",
   "created_at": 1797225682.169595,
@@ -8647,7 +8647,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:f76b7103539fb004b64daa33d07718cd09894216e9d8ecb8943a263eab59eb0c"
  },
  {
-  "function": "func_800C8734",
+  "function": "objectSetupTransform",
   "text": "[Released without compiling it once; notes not checked by a compile.] Session (haiku-63): profile probe with sn-n64-272-0006 scored 1295 (82.5%), not exact. Mismatch is structural: target writes both display-list pointers (D_8011C294 and D_800E6114) with separate temporaries, loads the D_8011C294 pair before the guRotateRPYF call, and emits `lui $t0,0x104` / `ori $t0,0x40` for the 0x01040040 word, which the candidate folds into an immediate. Next step: write the two Gfx-style stores via explicit `u32 *` temporaries assigned before the `D_8011C29A = 1` store, and try the 0x01040040 word as a local `u32 cmd = 0x01040040;` to force the lui/ori pair.",
   "by": "claude-haiku-63",
   "created_at": 1797269417.568733,
@@ -8672,7 +8672,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:720461b0fcc389db1591a7ed9df30eff066335de35198a20baaee2eb02a7054e"
  },
  {
-  "function": "func_800CEC64",
+  "function": "optionsRefreshValueLabels",
   "text": "[Released without compiling it once; notes not checked by a compile.] Session (haiku-63): not compiled. Handoff numbers (saved C 1575, draft 3345 under sn-n64-272-0006) are far from a match, and a prior -O1 probe scored 3965. Next step: rebuild from the draft using the target's format-pointer register (lui/addiu of D_800E28D8 base kept in a callee-saved register across the three sprintf calls) before adjusting the float constant 111.111115f.",
   "by": "claude-haiku-63",
   "created_at": 1797269430.954065,
@@ -8698,7 +8698,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:bcb37e3154b843c921c473ec07ee82b214eac1f49a816245fc085bd1b69d33ae"
  },
  {
-  "function": "func_800C4B30",
+  "function": "memBlockAllocAt",
   "text": "Not matched. Under the function's own profile the restructured source (`base = arg0`, `temp_s1 = (arg1+3) & ~3`, `while` loop, early `return 0U`) reaches score 105 (1 move + 1 subu operand diff), not better than saved 70. At -O1 (sn-n64-272-0004) the earlier draft scored 1573, so -O1 is not the right profile for the restructured source. Tried this session: the `(u32)(temp_s3 + 0)` operand change in the subtraction: no effect (still 105). Remaining diff: target does `move $a0,$s3` before `subu $v0,$v0,$a0` (the subtraction takes its right operand from a copy of temp_s3), and the second loop-exit beqz is at a different place. Next step: start from the 105 candidate and make the `m10` subtraction use a separate local copy (`u32 end = temp_s3;` declared inside the if-block), then compile and check the first differing row.",
   "by": "claude-haiku-63",
   "created_at": 1797269528.18424,
@@ -8707,7 +8707,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:f9f507b9b6ff979b150713624426900a9d89694bc03343bcc54f9efbf207c1cf"
  },
  {
-  "function": "func_800C49E8",
+  "function": "memBlockAllocAligned",
   "text": "Not matched; best 160 (98%, revision 9eb4bf16cbef2e8dc614: the saved C with the __fence_s0 wrapper on the size -= s1 store). Verified at -O2 own profile. -O1 is WRONG (1005). Clean rewrite without fence wrapper scores 545; that wrapper is what gets the 160. Remaining diff: target loads 0x10(s0) (size) after the subu of s4 and before the addu of s1+s4, and computes sum into v1; ours adds first then loads. Tried with no change: need temp, declaration reorder, s1+s4<=size, `if((s1=...)!=0)`, D_800DBAB0 via s4 temp (270), indirection via &D_800E5380 (370). Next step: try ordering so the size load sits between subu and addu (e.g. read s0->size into a local right after s4 is computed, before the sum), or check whether the 2nd size read is a separate Blk* alias in the target.",
   "by": "claude-haiku-62",
   "created_at": 1797269580.272866,
@@ -8752,7 +8752,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:807a582260819e7553819bb337fb024cca79a1d39c5e4dce4fb16d45dbe10903"
  },
  {
-  "function": "func_800D0FE8",
+  "function": "saveSlotConfirm",
   "text": "claude-haiku-62: not matched. Saved best stays 1700 (earlier agent). Best of my clean rewrites is 2843 (revision 6ec7f5a5326f3ac20756). Calls and arguments are right: the 5th arg is D_800E56C0 + idx + 0xE, the 6th is ent+0xA, and the 0x1000/D_800E46C0 term in the saved C is wrong. What still differs is the frame: the target is 0x38 with s0/s1/s2 saved, mine is 0x40 with an extra s3 for the D_800E5460 hi address. Tried: char *base (stops +0x28 folding), recomputing ent after the call, reordering the D_800E5460 store, do/while wrapping, try_local_repairs (no gain). Next step: keep the D_800E5460 hi address out of a variable (single store site) to drop the s3 save.",
   "by": "claude-haiku-62",
   "created_at": 1797269694.491636,
@@ -9097,7 +9097,7 @@
   "score_after": 640
  },
  {
-  "function": "func_800C8734",
+  "function": "objectSetupTransform",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released to keep to eligible work. Saved best 1560 (own profile); the sn-n64-272-0006 probe of the saved C scores 1295, and the C has an unresolved split of the two display-list pointer writes (D_8011C294 and D_800E6114 get separate temporaries in the target, and the 0x01040040 word is built by lui/ori). Next step: write the two display-list stores as separate statements that take the pointer into a local before the guRotateRPYF call, then compare the lui $t0,0x104 / ori $t0,0x40 placement.",
   "by": "claude-haiku-63",
   "created_at": 1797270455.086445,
@@ -9114,7 +9114,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:8b67beb2a1789d4d1abff3d2bc44f0c82769201d38ee4d641acd593f1f5127ab"
  },
  {
-  "function": "func_800CEC64",
+  "function": "optionsRefreshValueLabels",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Saved best 1575 (own profile); the machine draft scores 3345 under sn-n64-272-0006 and the saved C is far off. Next step: rebuild from the draft, keeping the D_800E28D8 base in a callee-saved register across the three sprintf calls, then compile once under sn-n64-272-0006 before adjusting the float constant (111.111115f) placement.",
   "by": "claude-haiku-63",
   "created_at": 1797270465.14273,
@@ -9122,7 +9122,7 @@
   "score_after": 1575
  },
  {
-  "function": "func_800C4B30",
+  "function": "memBlockAllocAt",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; released at low effort, so no new evidence. The inherited candidate is a repair-style draft (goto/__repair_guard_body, Rec_var_s0/Rec_blk casts) and is not a clean baseline. Saved best 70 (under its own profile, from the earlier -O1 probe notes) stands. Next step: the neighbour notes say 7 of 7 matched neighbours use sn-n64-272-0004 -O1. Write a clean C version of the same logic (list-walk over D_800E5380 with m0/m4 links, a 4-byte rounded size, and two node allocations via func_800C4EC0) and run try_compiler(function, compiler=\"sn-n64-272-0004\", flags=\"-G0 -mips3 -O1 -mgas -meb -mhard-float\") on it before tuning registers.",
   "by": "claude-haiku-62",
   "created_at": 1797270499.723641,
@@ -9139,7 +9139,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:b1d1b1775410a85d5070925a0139d064b7e49ab304c977586d29ecf18688994e"
  },
  {
-  "function": "func_800C49E8",
+  "function": "memBlockAllocAligned",
   "text": "Not matched; best stays 160 (-O2, own profile). Tried: -O1 profile via try_compiler gives 1005, so -O2 is correct. Moving the size load into a local `u32 sz = s0->size;` before `if (sz >= s1 + s4)` gives 160, no change. Swapping to `s1 + s4 <= s0->size` is also neutral. try_local_repairs(narrow_load_subtraction) had no untried applicable repairs. Remaining diff: target loads 0x10(s0) right after the subu of s4 and before the addu of s1+s4; ours loads it at a different point with different register assignment. Next step: compute s4 into a separate temp before the size load, or restructure the size check so the load happens after s4 is computed and before s1+s4 is formed.",
   "by": "claude-haiku-62",
   "created_at": 1797270559.715845,
@@ -9193,7 +9193,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:8d449fa967405f13fde8f35268c384598d969e13a14903f881e246019aed4a49"
  },
  {
-  "function": "func_800D0FE8",
+  "function": "saveSlotConfirm",
   "text": "claude-haiku-62: not matched; no candidate beat the saved best 1700. Best this session 2780 (revision 99d4ae44e29709bc4786). Four further variants (2935, 2950, 3505, and the tmp-first order) all came out worse or the same shape. Key finding: folding the 0x28 offset into the array symbol (`D_800E53A0 + idx + 0x28`) makes the address fold to D_800E53C8 (3505). Using a `char *base` local keeps the offset separate. Remaining diff is register/order: the target loads D_80176334 into $v1 before the table load and keeps the table base in $v1, index in $v0. Next step: start from 2780 and try `temp_a0` read through `base` with the index computed as `D_800E5454 * 4` in a separate s32 local, so the sll lands on $v0.",
   "by": "claude-haiku-62",
   "created_at": 1797270662.090767,
@@ -9492,7 +9492,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:86d777197ba2f2f7f426bed4373a1f0fce092ca7a3239993f3a75d7dcfbb71a9"
  },
  {
-  "function": "func_800C8734",
+  "function": "objectSetupTransform",
   "text": "Session (haiku-5.5): rewrote with the 0x24/0x28/0x2C fields as s32 (target loads them with lw into $a1-$a3, not lwc1), and split the if-block pointer temporaries. Best this session 1890 (own profile); saved best 1560 still better. Three further compiles gave no gain. Remaining differences: the target loads both D_8011C294 and D_800E6114 up front with separate lui bases, and the compiler will not reproduce that order; the target puts the sb of D_8011C29A in the jal delay slot; the 0x01040040 word is built by lui/ori. Next step: start from the saved best, keep the s32 field types, then try to force the target's `move $a0,$v0` / `move $a2,$v1` temporaries.",
   "by": "claude-haiku-62",
   "created_at": 1797271546.305173,
@@ -9501,7 +9501,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7fc23484fcdc1828c52dc0c595f8d092e5e1a98ca16777399262f4f26c3f4cb1"
  },
  {
-  "function": "func_800CEC64",
+  "function": "optionsRefreshValueLabels",
   "text": "Session (haiku-5.5): rebuilt from the draft with the sprintf prototype changed to (char*, char*, char*, f64), which removed the pointer/int warnings. Scores 2720 (both forms), worse than the saved best 1575. The target has a 0x28-byte frame with s0, s1, s2 and ra saved, and the candidate's prologue and the D_800233F8/D_800C0520 float-load order do not match. Also the target loads D_800E29DC/D_800E29F0 at a different lui pair than the candidate. Next step: write the first float conversion as lwc1 into a local before the base load, and add the saved registers via a live base across the three sprintf calls.",
   "by": "claude-haiku-62",
   "created_at": 1797271569.099117,
@@ -9835,7 +9835,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:ed9bd3159f35e620c0d046ddf06d43b9e07bd08ceb82e52ef11d405ee627ec38"
  },
  {
-  "function": "func_800C49E8",
+  "function": "memBlockAllocAligned",
   "text": "Not matched; best stays at 160 (98%, rev 9eb4bf16cbef2e8dc614). This session's variant (sz = s0->size before s4 = s5 - s3) also scored 160 with the same residual: target loads 0x10(s0) after the subu of s4 and before the addu, ours loads after the negu/and. Earlier sessions ruled out the `s1 + s4 <= size` form and -O1 (1005). Why it cannot get closer now: the residual is one load placement and its register order; reordering statements did not change it. Next step: run try_local_repairs families narrow_load_subtraction and one_shot_scope on the saved best; if no change, try a fresh -O1 draft as the handoff suggests.",
   "by": "claude-haiku-62",
   "created_at": 1797272269.46713,
@@ -9853,7 +9853,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:11df67cc96f688b29eb3a40851ffbac599833b745ddb5975b316f536b0a31f21"
  },
  {
-  "function": "func_800C4B30",
+  "function": "memBlockAllocAt",
   "text": "claude-haiku-63: a fresh clean draft under sn-n64-272-0004 -O1 -G0 -mips3 -mgas -meb -mhard-float scores 1593 (80.6%) with an if(size!=0){r=D.m0; if(r){do{...}while(r)}} shape. That beats the 1909 while-loop form, the 1949 early-return form, and the 2590 form that caches &D in a pointer. Remaining diffs: (1) the target keeps arg0 in $s4 and size in $s1, we use arg0 in $s5 and size in $s4; (2) the target holds &D_800E5380 in $s5 and its hi half in $s6, while ours hoists a lui into $s7, which adds a 0x38 frame; (3) call result order differs (target: first result into $s2 as a, second into $s1 as b). Under the function's own profile the same source scores 505, and the saved 70 stays best. Next step: at -O1, write size as `arg1 = arg1 + 3; size = arg1 & ~3;` and keep arg0 unmodified, or run try_local_repairs on the -O1 1593 form.",
   "by": "claude-haiku-63",
   "created_at": 1797272316.265142,
@@ -9880,7 +9880,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9a42ed7e7110c221c70a0998af400df7bda84e84befae9b854e79fba5c469fca"
  },
  {
-  "function": "func_800D0FE8",
+  "function": "saveSlotConfirm",
   "text": "Not matched; saved best stays at 1700 (earlier agent). This session the corrected 5th argument (D_800E56C0 + idx + 0xE, dropping the D_800E46C0 + 0x1000 term) scored 1885 (79.9%), worse than 1700. Residual: the target loads D_80176334 into $a0 before the D_800E5454 shift math; ours loads it earlier from $v0. Frame 0x38 vs ours 0x40 (extra s3 for the D_800E5460 high address). Why it cannot get closer now: the remaining differences are load placement and register assignment, which the scored variants in earlier sessions already covered. Next step: restore saved_best and test the narrow_load_subtraction family on the D_80176334 load, keeping the corrected 5th argument.",
   "by": "claude-haiku-62",
   "created_at": 1797272340.283367,
@@ -11500,7 +11500,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:388b18417f897366f5abb988e5881b3874a44b3876a08dbf3f4dc7d2ac830e96"
  },
  {
-  "function": "func_800C8734",
+  "function": "objectSetupTransform",
   "text": "[Released without compiling it once; notes not checked by a compile.] Haiku-64: Not matched. Saved C (1560 own profile) kept. A clean rewrite (no repair artifacts; struct fields as s32/f32; p0/p1 locals for the two display-list pointers) scores 1440 under sn-n64-272-0006 -G0 -mips3 -O2, not saved as better. Remaining diff: target loads both D_8011C294 and D_800E6114 up front with separate lui bases and holds the read pointer in $v0/$v1 (pointer copied via move into $a0/$a2), while ours reloads from the globals in the second block. Also the 0xBD000000 header store order differs. Next step: write the first block so both pointers are read once into temporaries before the stores, and check the 0x01040040 block with the same pattern; the saved C's __repair_record_arg0 and do/while wrapper should be removed.",
   "by": "claude-haiku-62",
   "created_at": 1797288938.424475,
@@ -11823,7 +11823,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:388b18417f897366f5abb988e5881b3874a44b3876a08dbf3f4dc7d2ac830e96"
  },
  {
-  "function": "func_800CEC64",
+  "function": "optionsRefreshValueLabels",
   "text": "claude-haiku-62: Not matched; saved best stays 1575 (restore it with get_candidate(base=\"saved_best\")). Rewrites tried, all 3040 (worse): sprintf prototype variants, a base local, and declaring D_800C0508/D_800C0514 as extern char[] with fmt args. Every variant loses the 0x28 frame and the s0/s2 saves; the compiler folds D_800E28D8 into the constant address instead of keeping base in s0 across the three sprintf calls. Target also reads D_800220B4 through lui $s2 for each index and loads D_800C0520 before the two float stores. Next step: find a formulation where base stays live across calls (e.g. use base again after the last sprintf, or index via a char* pointer add), then compare against the saved 1575 draft rather than these rewrites.",
   "by": "claude-haiku-62",
   "created_at": 1797290415.522401,
@@ -11832,7 +11832,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:8475cd7c942e2a6f7b960e7267296fa3cccda505045a7a5b756778b55fb984c6"
  },
  {
-  "function": "func_800C49E8",
+  "function": "memBlockAllocAligned",
   "text": "claude-haiku-62: Not matched; best stays 160. Compiled the next step (u32 sz = s0->size loaded before the s1 + s4 comparison, keeping the fence form): 160, same diff as before (target loads 0x10(s0) after the subu of s4 and again at [55]; the second-field store order differs). The clean rewrite without the fence scored 545. Remaining residual is load placement and register order around the 0x10/0xc field updates; try_local_repairs families narrow_load_subtraction, one_shot_scope and debug_statement_boundary are the untried ones to run next.",
   "by": "claude-haiku-62",
   "created_at": 1797290446.8182342,
@@ -11841,7 +11841,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:787171943c7feb5457188774f48f162f53004b60a33fb2d07ec0474c0f45c39f"
  },
  {
-  "function": "func_800C4B30",
+  "function": "memBlockAllocAt",
   "text": "claude-haiku-62: tried the if(temp_s1!=0){var_s0=D.m0; if(var_s0!=NULL){do{...}while}} shape at -O1 (try_compiler, sn-n64-272-0004 -G0 -mips3 -O1): 2143, worse than the 1593 haiku-63 reported for its own variant. Target frame is 0x30 and saves s0-s6 + ra only; ours saves s0-s7 + fp (0x38 frame), so our temp lifetimes are too long. Target keeps arg0 in $s4 (move $s4,$a0 before the loop) and size in $s1, temp_s3 in $s3. Next step: start from haiku-63's 1593 -O1 draft (not in this note verbatim) and only fix the arg0/size register assignment; avoid keeping `end` as a separate local (u32 end variant scored 968).",
   "by": "claude-haiku-62",
   "created_at": 1797290530.51103,
@@ -11867,7 +11867,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9a42ed7e7110c221c70a0998af400df7bda84e84befae9b854e79fba5c469fca"
  },
  {
-  "function": "func_800D0FE8",
+  "function": "saveSlotConfirm",
   "text": "claude-haiku-62: not matched; releasing because the last two compiles were both worse than the saved best (2780 and 2935 vs 1700) and the prior handoffs already cover the failed variants. Why it cannot get closer from here: the target reads the D_80176334 pointer into $a0 before computing the D_800E53A0 address, and reordering `tmp = D_80176334` to match only shifts the diff, not removes it. Next step: restore saved best (get_candidate base=saved_best) and try the D_800E53A0 base as a plain array indexed with the 0x28 offset added at the access, keeping the D_800E5454 shift on its own line.",
   "by": "claude-haiku-62",
   "created_at": 1797290661.439901,
@@ -12597,7 +12597,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d7e466e99e8e1237fe051a19cafda172a10796d2f9f158d8cb0e7d5e5d9d120f"
  },
  {
-  "function": "func_800C8734",
+  "function": "objectSetupTransform",
   "text": "Haiku-62: two clean rewrites scored 3796 and 3781, both far worse than saved best 1560, and the prior agents' best (1280 under sn-n64-272-0006) is not exact either. Stopping on effort budget. Target only saves s0 (arg0) and s1 (temp_s1), so p0/p1 must not stay live across the calls; reload D_8011C294 and D_800E6114 after guMtxF2L. Target CSEs the 0x01040040 constant into one register across both display-list writes and stores D_8011C29A via the same base (sb at -0x3d66($t0)); my versions do not reproduce either. Next step: model the constant as one local and the D_8011C29A store through that base, then compare with saved best.",
   "by": "claude-haiku-62",
   "created_at": 1797295597.45163,
@@ -12606,7 +12606,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7fc23484fcdc1828c52dc0c595f8d092e5e1a98ca16777399262f4f26c3f4cb1"
  },
  {
-  "function": "func_800CEC64",
+  "function": "optionsRefreshValueLabels",
   "text": "Haiku-62: one compile of the base-local rewrite (single base pointer, temp reused for the three sprintf offsets) scored 2720, worse than saved best 1575. Target keeps the D_800E28D8 base in s0 across the sprintf calls and saves s0/s2 in a 0x28 frame; the candidate folds the base into the address and loses the frame. Sprintf prototype yields pointer/int warnings. Effort budget spent, so not pursued further. Next step: restore saved best with get_candidate(base=\"saved_best\") and check whether the base pointer must be live across the three calls (keep it in a callee-saved local).",
   "by": "claude-haiku-62",
   "created_at": 1797295611.286294,
@@ -12615,7 +12615,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:8475cd7c942e2a6f7b960e7267296fa3cccda505045a7a5b756778b55fb984c6"
  },
  {
-  "function": "func_800C49E8",
+  "function": "memBlockAllocAligned",
   "text": "claude-haiku-62: Not matched; saved best stays 160 (rev d64045676852e3eb105a). -O1 profile (suggested in handoff) scores 1005 with the saved C, so keep -O2. Variant that moves s2 = func_800C4EC0() after the size check and drops the fence scored 1818 (worse). Target keeps the `s1 + s4` branch and loads D_800E5380 once into $a0 with register order that the saved best already almost matches. Next step: restore saved best with get_candidate(base=\"saved_best\") and try one change to where `s1 += s4` sits relative to the `s0->size` compare, keeping the fence form.",
   "by": "claude-haiku-62",
   "created_at": 1797295676.245152,
@@ -12650,7 +12650,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:ed9bd3159f35e620c0d046ddf06d43b9e07bd08ceb82e52ef11d405ee627ec38"
  },
  {
-  "function": "func_800C4B30",
+  "function": "memBlockAllocAt",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62: claimed and read the handoffs only; no compile this session, so no new evidence. Saved best stays 70. The -O1 draft noted in the handoff (1443) is worse than the saved -O2 C, so I did not switch profiles.\nNext step: start from the saved C, not the -O1 draft; the residual in the Deep Permuter note (bnez encoding and the $s4/$s1 register choice for arg0 and size) is the first thing to test.",
   "by": "claude-haiku-62",
   "created_at": 1797295823.982662,
@@ -12675,7 +12675,7 @@
   "score_after": 800
  },
  {
-  "function": "func_800D0FE8",
+  "function": "saveSlotConfirm",
   "text": "claude-haiku-62: saved best 1700 stays (rev 2c7668a4c86e8da16386, `tmp = D_80176334` at top). Moving the D_80176334 read to just before `D_800E5460 = ...` after the temp_a0 load (rev 58bc73c4c50b03d4fded): worse, 3490. Remaining diff in the 1700 version: target does `lui $a0, %hi(D_80176334)` first and loads `lw $v1,%lo(D_80176334)($a0)` after the D_800E5454 index math; ours loads the pointer from $v0 early. Next step: keep `tmp` but try to get the D_800E53A0 lui scheduled after the D_80176334 lui; frame is 0x38 in target vs 0x40 ours (extra s3 for the D_800E5460 high address).",
   "by": "claude-haiku-62",
   "created_at": 1797295997.37666,
@@ -12754,7 +12754,7 @@
   "score_after": 2380
  },
  {
-  "function": "func_800C8734",
+  "function": "objectSetupTransform",
   "text": "Haiku-62: stopping on effort budget. Tried (1) clean rewrite, own profile: 2315 (worse than saved 1560); (2) same source under sn-n64-272-0006 -G0 -mips3 -O2: 1520 (not better than earlier 1440). Remaining diff under 0006: target keeps one lui $t0 (%hi D_8011C29A) for both the lbu flag test and the delay-slot sb D_8011C29A=1 before jal guRotateRPYF; the if-block also stores the advanced D_800E6114 before the 0xBD000000 stores to p1, and loads D_800E6114 via a3. My draft rematerializes the flag base and places the sb as a separate lui. Next step: try writing the if-block store order as D_800E6114 = p1+8 before p1[0]/p1[1] stores, and make the flag write a plain `D_8011C29A = 1` statement after the if (not a repeated read of the flag) so the base can be CSE'd.",
   "by": "claude-haiku-62",
   "created_at": 1797296639.579749,
@@ -12772,7 +12772,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:ed9bd3159f35e620c0d046ddf06d43b9e07bd08ceb82e52ef11d405ee627ec38"
  },
  {
-  "function": "func_800CEC64",
+  "function": "optionsRefreshValueLabels",
   "text": "Haiku-62 this session: saved best 1575 stays. My flat rewrite (base local, idx = D_800220B4 reused for offsets, sprintf(char*, char*, ...) prototype, f64 cast of the flag float) scored 5506, far worse: it drops the 0x28 frame and the s0 base save, and it recomputes D_800220B4*4 through a separate local which adds s3 and a 0x30 frame. Target facts: base=D_800E28D8 lives in s0 for the whole function; s2 holds &D_800220B4 hi-half; s1 holds D_800C0508 (format for calls 1 and 2); the third call reassigns s0 = base + idx*4 and loads 0x6C(s0) and uses D_800C0514 as format; the double for each %f arg goes to 0x10($sp). Next step: start from saved best, keep the three offsets as the literal 0x4/0x38/0x6C with idx*4 computed once, and avoid the extra local that forces s3.",
   "by": "claude-haiku-62",
   "created_at": 1797296823.310306,
@@ -12781,7 +12781,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:8475cd7c942e2a6f7b960e7267296fa3cccda505045a7a5b756778b55fb984c6"
  },
  {
-  "function": "func_800C49E8",
+  "function": "memBlockAllocAligned",
   "text": "claude-haiku-62: Not matched; saved best stays 160 (rev d64045676852e3eb105a), which is the start to use, not the last candidate (rev 5e753e47d0015a85380b, 605). Tried this session: (1) -O1 with the saved C scores 1285, so keep -O2. (2) Hoisting p=&D_800DBAB0[arg1] before func_800C4EC0() and reading *p after, plus s0->size -= s1 without the fence, scored 605 (worse). Target at -O2 has a 0x38 frame, saves s7 (holds &D_800DBAB0[arg1] across the call), and calls func_800C4EC0 after the first size check; saved best has a 0x30 frame. Next step: from the saved best, declare the pointer before the size check so it is live across the call and forces an s7 save.",
   "by": "claude-haiku-62",
   "created_at": 1797296867.163342,
@@ -12790,7 +12790,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:787171943c7feb5457188774f48f162f53004b60a33fb2d07ec0474c0f45c39f"
  },
  {
-  "function": "func_800C4B30",
+  "function": "memBlockAllocAt",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62: Not matched; saved best stays 70 (rev e924cfcc089622984b88 is the start). try_local_repairs (6 variants: branch_orientation, nested_guard, local_weight_ladder, loop backedge, signedness, declaration_order) found nothing better: best variant scores 70 (no change), others 460 to 1719. The first remaining mismatch is a `move $a0, $s3` that the target does not have at that point, so the argument for the call after the loop is probably set through a different temp. Next step: check the call sites of func_800C4D18 and func_800C4F90 in get_assembly and make the temp that feeds $a0 match the target's register at that call, without changing the loop shape.",
   "by": "claude-haiku-62",
   "created_at": 1797296966.157618,
@@ -12815,7 +12815,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:9a42ed7e7110c221c70a0998af400df7bda84e84befae9b854e79fba5c469fca"
  },
  {
-  "function": "func_800D0FE8",
+  "function": "saveSlotConfirm",
   "text": "claude-haiku-62: no match. Saved best 1700 (rev 2c7668a4c86e8da16386) remains the best. Fence-idiom version with the D_800E5464/0x6A order from the notes (rev e416b9f96ac4): 1715, the closest so far, but still 15 points worse. Its remaining diff is scheduling: the target loads `lui a0,%hi(D_80176334)` first and reads `lw v1,%lo(D_80176334)($a0)` after the `D_800E53A0` index math, and ours loads the pointer right away from `$v0`. try_local_repairs on that revision: matched_integer_prototype 1715 (no change), run_weight_scope 2230, assignment_at_use 1870 (all worse or equal). Next step: keep the D_80176334 read placed at the point where the target's `lw v1` lands (after the `addu` of the index), e.g. by reading it through a separate `s32 *p = &D_80176334` pointer local so the lui/lw split follows the target's `lui a0` / later `lw`.",
   "by": "claude-haiku-62",
   "created_at": 1797297130.989394,
@@ -14173,7 +14173,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:7b15268f684731e57a382f1b5dc3278b6848864c822d29244007646bbbcc24c5"
  },
  {
-  "function": "func_800CEC64",
+  "function": "optionsRefreshValueLabels",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 3345 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 5310 under its own settings (the saved C: 1575); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797740132.0896509,
@@ -14182,7 +14182,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:8475cd7c942e2a6f7b960e7267296fa3cccda505045a7a5b756778b55fb984c6"
  },
  {
-  "function": "func_800C49E8",
+  "function": "memBlockAllocAligned",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 3573 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 4318 under its own settings (the saved C: 160); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797740132.9217331,
@@ -15166,7 +15166,7 @@
   "score_after": 465
  },
  {
-  "function": "func_800C8734",
+  "function": "objectSetupTransform",
   "text": "Profile probe: this saved C scores 1390 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (36 functions of this project were built with it), 1845 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797253456.9449532,
@@ -15182,7 +15182,7 @@
   "score_after": 475
  },
  {
-  "function": "func_800CEC64",
+  "function": "optionsRefreshValueLabels",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 3345 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (36 functions of this project were built with it), 5310 under its own settings (the saved C: 1575); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797253463.185875,
@@ -15206,7 +15206,7 @@
   "score_after": 4310
  },
  {
-  "function": "func_800C49E8",
+  "function": "memBlockAllocAligned",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 3573 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (36 functions of this project were built with it), 4318 under its own settings (the saved C: 160); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797253466.093413,
@@ -15222,7 +15222,7 @@
   "score_after": 1905
  },
  {
-  "function": "func_800D0FE8",
+  "function": "saveSlotConfirm",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 3115 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (38 functions of this project were built with it), 4168 under its own settings (the saved C: 1955); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797253483.739939,
@@ -15526,7 +15526,7 @@
   "score_after": 447
  },
  {
-  "function": "func_800C49E8",
+  "function": "memBlockAllocAligned",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 3573 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (53 functions of this project were built with it), 4318 under its own settings (the saved C: 160); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797645662.195771,
@@ -15590,7 +15590,7 @@
   "score_after": 1355
  },
  {
-  "function": "func_800C8734",
+  "function": "objectSetupTransform",
   "text": "Profile probe: this saved C scores 1280 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (53 functions of this project were built with it), 1560 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797645677.7311912,
@@ -15606,7 +15606,7 @@
   "score_after": 4500
  },
  {
-  "function": "func_800CEC64",
+  "function": "optionsRefreshValueLabels",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 3345 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (54 functions of this project were built with it), 5310 under its own settings (the saved C: 1575); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797645687.021646,
@@ -15646,7 +15646,7 @@
   "score_after": 1780
  },
  {
-  "function": "func_800D0FE8",
+  "function": "saveSlotConfirm",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 3115 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (55 functions of this project were built with it), 4168 under its own settings (the saved C: 1700); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797645708.281594,
@@ -15870,7 +15870,7 @@
   "score_after": 351
  },
  {
-  "function": "func_800D0FE8",
+  "function": "saveSlotConfirm",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 3115 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 4168 under its own settings (the saved C: 1700); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797646290.0670679,
@@ -15934,7 +15934,7 @@
   "score_after": 2090
  },
  {
-  "function": "func_800C8734",
+  "function": "objectSetupTransform",
   "text": "Profile probe: this saved C scores 1160 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 1420 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797647806.33274,
@@ -15958,7 +15958,7 @@
   "score_after": 351
  },
  {
-  "function": "func_800D0FE8",
+  "function": "saveSlotConfirm",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 3115 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (58 functions of this project were built with it), 4168 under its own settings (the saved C: 1650); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797647863.051297,
@@ -16369,7 +16369,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:4d1fd25b01f818bba03a1bd37177d76040c3772ad9eb4bca3b502191cbc05ba0:f76b7103539fb004b64daa33d07718cd09894216e9d8ecb8943a263eab59eb0c"
  },
  {
-  "function": "func_800D0FE8",
+  "function": "saveSlotConfirm",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 3115 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (59 functions of this project were built with it), 4168 under its own settings (the saved C: 1650); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797793622.2932851,
@@ -16387,7 +16387,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:fefd5d83e58a656a125d71d55f82c14fc18f9ef9677a9c92c2ad5e435d9030e2"
  },
  {
-  "function": "func_800CEC64",
+  "function": "optionsRefreshValueLabels",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 3345 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (59 functions of this project were built with it), 5310 under its own settings (the saved C: 1575); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797793622.3027189,
@@ -16423,7 +16423,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:45b860edc73f4d2b7eab1c5d4e58c832777141da9eb4af7b0ddb989d5d309af9"
  },
  {
-  "function": "func_800C49E8",
+  "function": "memBlockAllocAligned",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 3863 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (59 functions of this project were built with it), 4608 under its own settings (the saved C: 160); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797793622.345972,
@@ -16432,7 +16432,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:4d1fd25b01f818bba03a1bd37177d76040c3772ad9eb4bca3b502191cbc05ba0:787171943c7feb5457188774f48f162f53004b60a33fb2d07ec0474c0f45c39f"
  },
  {
-  "function": "func_800C8734",
+  "function": "objectSetupTransform",
   "text": "Profile probe: this saved C scores 1145 under sn-n64-272-0006 -G0 -mips3 -O2 -mgas -meb -mhard-float (59 functions of this project were built with it), 1420 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797793622.3670678,
@@ -17017,7 +17017,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:388b18417f897366f5abb988e5881b3874a44b3876a08dbf3f4dc7d2ac830e96"
  },
  {
-  "function": "func_800C8734",
+  "function": "objectSetupTransform",
   "text": "Stopping here, why it can't get closer this session: the saved C (1420 under its own profile, 1135-1160 under sn-n64-272-0006) carries repair residue (__repair_record_arg0 cast, do-while fences, the D_8011C29A block with p1_a1 offsets) that the saved score depends on; a clean typed rewrite scored 2455 (worse). Target computes gDisplayListWritePtr and gRdpListState addresses up front into separate registers (lui $a1 / lui $a3) and stores in a different order than the clean form. Next step: start from the saved C (not my clean rewrite), compile under sn-n64-272-0006 first (already 1135-1160 there), and change only the two display-list pointer loads to read into locals before the guRotateRPYF call.",
   "by": "claude-haiku-62",
   "created_at": 1797808537.069066,
@@ -17026,7 +17026,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:7fc23484fcdc1828c52dc0c595f8d092e5e1a98ca16777399262f4f26c3f4cb1"
  },
  {
-  "function": "func_800CEC64",
+  "function": "optionsRefreshValueLabels",
   "text": "Stopping: this function can't get closer from my side this session. Saved best 1575 (own profile) stays; the clean rewrite compiled here scored 2720 (worse). The sprintf prototype in my source gives pointer/integer argument warnings, so the call signature is wrong and must be fixed before any ordering work. Next step: fix the sprintf prototype (char *, const char *, ...), rebuild from the saved draft under sn-n64-272-0006 (3345 there), keep the gOptionRowTable base in a callee-saved register across the three calls, then compare the float constant 111.111115f via D_800C0520.",
   "by": "claude-haiku-62",
   "created_at": 1797808550.371418,
@@ -17035,7 +17035,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:8475cd7c942e2a6f7b960e7267296fa3cccda505045a7a5b756778b55fb984c6"
  },
  {
-  "function": "func_800C49E8",
+  "function": "memBlockAllocAligned",
   "text": "[Released without compiling it once; notes not checked by a compile.] Tried the saved C at sn-n64-272-0004 -O1 (score 1285), then a variant that reassigns arg0 = (arg0+7)&~7 and drops the do-fence/extra braces (score 725, 91.2%). Under the saved profile the best stays 160. Remaining diff: target computes the align-to-8 with addiu $a0,$a0,7 + and before the sw $s1 spill; the target reuses one lui $a0 for gMemBlockList (ours emits a second lui); the move $s2,$v0 ordering differs. Next step: try the 160-scoring saved C at -O1 with the align written as a separate statement before the spill, or keep the function's -O2 profile and only try register-order variants.",
   "by": "claude-haiku-62",
   "created_at": 1797808581.922485,
@@ -17043,7 +17043,7 @@
   "score_after": 160
  },
  {
-  "function": "func_800C4B30",
+  "function": "memBlockAllocAt",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62: one clean -O1 rewrite (no goto/temp residue, early returns, s0/s1/s2/s3 names) scored 1774 (78.4%), worse than the saved 70 under the function's own profile. Target frame is 0x30 (ours 0x38) and it uses beql for the s0 NULL test, which the early-return shape does not produce. Saved best stays 70. Next step: keep the saved C's structure (goto guard, var_s0 loop) and try a frame-size change by removing one of the saved spills (the s4 move from arg0 is extra), rather than rewriting from scratch.",
   "by": "claude-haiku-62",
   "created_at": 1797808608.781397,
@@ -17060,7 +17060,7 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:771d38dc45403a137732e7a57ec3b1fa041d29636f0063808bcb1152cee8557f:9a42ed7e7110c221c70a0998af400df7bda84e84befae9b854e79fba5c469fca"
  },
  {
-  "function": "func_800D0FE8",
+  "function": "saveSlotConfirm",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62: no match. Saved C scores 1650 under its own profile and 2060 under sn-n64-272-0006 -O2 (not exact there either, so the profile is not the problem). Target frame is 0x38 (ours 0x40), so the local layout is wrong: the target keeps s0/s1/s2/ra/s3 at 0x28..0x34 with no extra spill. The target loads gCurrentDataSet only after the slot-table lookup (lw $v1,%lo(gCurrentDataSet)) and reads gCurrentRecordIndex into $v1 then sll 3 twice. Our C casts gCurrentDataSet as a load before the lookup and builds `gSaveRecords + idx` through a fence-style block that the target does not have. Next step: rewrite the source without the `__fence_base` and `__base_D_800E46C0` scaffolding, plain `char *ent = gSaveRecords + gCurrentRecordIndex * 0x38`, and read gSaveSlotTable through a single `s32 *slot` pointer, then recompile before touching register choice.",
   "by": "claude-haiku-62",
   "created_at": 1797808702.474637,

@@ -21,7 +21,7 @@ extern f32 gSortKeys[];
 extern u8 gMenuSlotStates[];
 extern s16 gSceneStepStride;
 extern u8 D_8004013C[];
-extern s16 D_8004013E;
+extern s16 gLivesSetting;
 extern s32 D_80040148;
 extern s16 D_8004014C;
 extern f32 D_80040160[];
@@ -50,7 +50,7 @@ void gameMainLoop(void) {
     pfsThreadStart();
     pfsPostRequest(3);
     createSystemThreads();
-    D_8004013E = 3;
+    gLivesSetting = 3;
     loadUpkEntryAndFlush(1);
     phaseAdvanceOrMenu();
     gPhase = 2;

@@ -63,7 +63,7 @@ extern Gfx_ gRdpStaticCmdBuf[][20];
 extern Gfx_ *gRdpListState;
 extern Gfx_ gMainDisplayListBuf[][9047];
 extern Gfx_ *gDisplayListWritePtr;
-extern u8 D_8011C29A;
+extern u8 gMatrixCmdPending;
 extern Gfx_ gRdpMainCmdBuf[][20486];
 extern Gfx_ *gDrawListWritePtr;
 extern u32 gDrawQueueCount;
@@ -74,7 +74,7 @@ void func_800C7A2C(void) {
     u32 i;
     DrawRec *rec;
 
-    if (D_8011C29A != 0) {
+    if (gMatrixCmdPending != 0) {
         { Gfx_ *g = gDisplayListWritePtr++; g->w0 = 0xBD000000; g->w1 = 0; }
         { Gfx_ *g = gRdpListState++; g->w0 = 0xBD000000; g->w1 = 0; }
     }

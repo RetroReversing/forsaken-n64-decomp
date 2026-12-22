@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1797954400.081117,
- "revision": 3162,
+ "saved_at": 1797954815.545309,
+ "revision": 3169,
  "title": "Forsaken",
  "platform": "n64",
  "game": {
@@ -3134,7 +3134,7 @@
   },
   "8439936:2148289328": {
    "vram": 2148289328,
-   "function": "func_800C4B30",
+   "function": "memBlockAllocAt",
    "toolchain": "sn-n64-272-0004",
    "flags": [
     "-G0",
@@ -3351,7 +3351,7 @@
   },
   "8490296:2148339688": {
    "vram": 2148339688,
-   "function": "func_800D0FE8",
+   "function": "saveSlotConfirm",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -3639,7 +3639,7 @@
   },
   "8455300:2148304692": {
    "vram": 2148304692,
-   "function": "func_800C8734",
+   "function": "objectSetupTransform",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -3665,7 +3665,7 @@
   },
   "8439608:2148289000": {
    "vram": 2148289000,
-   "function": "func_800C49E8",
+   "function": "memBlockAllocAligned",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -4030,7 +4030,7 @@
   },
   "8481204:2148330596": {
    "vram": 2148330596,
-   "function": "func_800CEC64",
+   "function": "optionsRefreshValueLabels",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -7602,16 +7602,15 @@
    "readable": true,
    "build": "src/program_800B82B0/memBlockPoolInit.c"
   },
-  "func_800C49E8": {
+  "memBlockAllocAligned": {
    "vram": 2148289000,
    "matched_by": "manual-62a2629b1dae437a",
-   "readable": false,
-   "build": "src/program_800B82B0/func_800C49E8.c"
+   "readable": true
   },
-  "func_800C4B30": {
+  "memBlockAllocAt": {
    "vram": 2148289328,
    "matched_by": "manual-c695c541f3344892",
-   "readable": false
+   "readable": true
   },
   "func_800C4C78": {
    "vram": 2148289656,
@@ -7841,8 +7840,7 @@
   "upkLoadEntryAlloc": {
    "vram": 2148295288,
    "matched_by": "",
-   "readable": true,
-   "build": "src/program_800B82B0_80CEE0/upkLoadEntryAlloc.c"
+   "readable": true
   },
   "upkLoadEntryBuffer": {
    "vram": 2148295444,
@@ -7914,11 +7912,10 @@
    "readable": true,
    "build": "src/program_800B82B0_80CEE0/drawFontChar.c"
   },
-  "func_800C8734": {
+  "objectSetupTransform": {
    "vram": 2148304692,
    "matched_by": "manual-7493ec7603384099",
-   "readable": false,
-   "build": "src/program_800B82B0_80CEE0/func_800C8734.c"
+   "readable": true
   },
   "pfsUnusedRoutineTrap": {
    "vram": 2148304988,
@@ -8045,8 +8042,7 @@
   "phaseResetToStateThree": {
    "vram": 2148315220,
    "matched_by": "claude-haiku-62",
-   "readable": true,
-   "build": "src/program_800B82B0_80CEE0/phaseResetToStateThree.c"
+   "readable": true
   },
   "phaseResetToStateFour": {
    "vram": 2148315252,
@@ -8270,17 +8266,15 @@
    "matched_by": "manual-d1a1b2f52aa7440e",
    "readable": true
   },
-  "func_800CEC64": {
+  "optionsRefreshValueLabels": {
    "vram": 2148330596,
    "matched_by": "manual-60ecbe6ba197440e",
-   "readable": false,
-   "build": "src/program_800B82B0_80CEE0/func_800CEC64.c"
+   "readable": true
   },
   "optionsUpdateVolumeRows": {
    "vram": 2148330908,
    "matched_by": "claude-haiku-62",
-   "readable": true,
-   "build": "src/program_800B82B0_80CEE0/optionsUpdateVolumeRows.c"
+   "readable": true
   },
   "optionsRefreshLabels": {
    "vram": 2148331228,
@@ -8316,8 +8310,7 @@
   "menuApplyPhaseFlagEnables": {
    "vram": 2148332456,
    "matched_by": "claude-haiku-63",
-   "readable": true,
-   "build": "src/program_800B82B0_80CEE0/menuApplyPhaseFlagEnables.c"
+   "readable": true
   },
   "missionSelectEntry": {
    "vram": 2148332628,
@@ -8445,10 +8438,10 @@
    "matched_by": "claude-haiku-62",
    "readable": true
   },
-  "func_800D0FE8": {
+  "saveSlotConfirm": {
    "vram": 2148339688,
    "matched_by": "manual-f6f1fe2494484656",
-   "readable": false
+   "readable": true
   },
   "sceneCheckSlotTransition": {
    "vram": 2148340064,
@@ -8503,8 +8496,7 @@
   "frameBuffersInit": {
    "vram": 2148340944,
    "matched_by": "",
-   "readable": true,
-   "build": "src/program_800B82B0_80CEE0/frameBuffersInit.c"
+   "readable": true
   },
   "func_800D1538": {
    "vram": 2148341048,
@@ -8600,7 +8592,7 @@
   "func_80021920": "local_source_382252089778",
   "phaseAdvanceOrMenu": "local_source_382252089782",
   "memBlockPoolInit": "local_source_382252089783",
-  "func_800C49E8": "local_source_382252089784",
+  "memBlockAllocAligned": "local_source_382252089784",
   "memBlockDefrag": "local_source_382252089787",
   "func_800C4FC0": "local_source_382252089791",
   "func_800C5070": "local_source_382252089961",
@@ -8626,7 +8618,7 @@
   "queueSpriteDraw": "local_source_382252089838",
   "drawFontTextFaded": "local_source_382252089839",
   "drawFontChar": "local_source_382252089840",
-  "func_800C8734": "local_source_382252089841",
+  "objectSetupTransform": "local_source_382252089841",
   "pfsUnusedRoutineTrapCopy": "local_source_382252089843",
   "drawFontGlyph": "local_source_382252089845",
   "drawFadingText": "local_source_382252089846",
@@ -8669,7 +8661,7 @@
   "menuTransitionUpdate": "local_source_382252089905",
   "func_800CE63C": "local_source_382252089906",
   "updateMenuList": "local_source_382252089907",
-  "func_800CEC64": "local_source_382252089908",
+  "optionsRefreshValueLabels": "local_source_382252089908",
   "optionsUpdateVolumeRows": "local_source_382252089909",
   "optionsRefreshLabels": "local_source_382252089910",
   "cspDrawInfoLines": "local_source_382252089911",
@@ -8693,7 +8685,7 @@
   "updateSaveListScroll": "local_source_382252089939",
   "func_800D0DFC": "local_source_382252089940",
   "updateSceneSlotEvents": "local_source_382252089941",
-  "func_800D0FE8": "local_source_382252089942",
+  "saveSlotConfirm": "local_source_382252089942",
   "sceneCheckSlotTransition": "local_source_382252089943",
   "func_800D1218": "local_source_382252089944",
   "applySaveSlotFlags": "local_source_382252089945",
@@ -11346,13 +11338,13 @@
    "status": "open"
   },
   {
-   "name": "func_800C49E8",
+   "name": "memBlockAllocAligned",
    "vram": 2148289000,
    "size": 328,
    "status": "open"
   },
   {
-   "name": "func_800C4B30",
+   "name": "memBlockAllocAt",
    "vram": 2148289328,
    "size": 328,
    "status": "open"
@@ -11694,7 +11686,7 @@
    "status": "open"
   },
   {
-   "name": "func_800C8734",
+   "name": "objectSetupTransform",
    "vram": 2148304692,
    "size": 296,
    "status": "open"
@@ -12096,7 +12088,7 @@
    "status": "open"
   },
   {
-   "name": "func_800CEC64",
+   "name": "optionsRefreshValueLabels",
    "vram": 2148330596,
    "size": 312,
    "status": "open"
@@ -12300,7 +12292,7 @@
    "status": "open"
   },
   {
-   "name": "func_800D0FE8",
+   "name": "saveSlotConfirm",
    "vram": 2148339688,
    "size": 376,
    "status": "open"
@@ -15734,6 +15726,12 @@
    "kind": "data"
   },
   {
+   "name": "gLivesSetting",
+   "address": 2147746110,
+   "size": 2,
+   "kind": "data"
+  },
+  {
    "name": "gSceneStepTable",
    "address": 2147746128,
    "size": 8,
@@ -16742,6 +16740,18 @@
    "kind": "func"
   },
   {
+   "name": "memBlockAllocAligned",
+   "address": 2148289000,
+   "size": 328,
+   "kind": "func"
+  },
+  {
+   "name": "memBlockAllocAt",
+   "address": 2148289328,
+   "size": 328,
+   "kind": "func"
+  },
+  {
    "name": "memBlockDefrag",
    "address": 2148289816,
    "size": 424,
@@ -17039,6 +17049,12 @@
    "name": "drawFontChar",
    "address": 2148304516,
    "size": 176,
+   "kind": "func"
+  },
+  {
+   "name": "objectSetupTransform",
+   "address": 2148304692,
+   "size": 296,
    "kind": "func"
   },
   {
@@ -17378,6 +17394,12 @@
    "kind": "func"
   },
   {
+   "name": "optionsRefreshValueLabels",
+   "address": 2148330596,
+   "size": 312,
+   "kind": "func"
+  },
+  {
    "name": "optionsUpdateVolumeRows",
    "address": 2148330908,
    "size": 320,
@@ -17564,6 +17586,12 @@
    "kind": "func"
   },
   {
+   "name": "saveSlotConfirm",
+   "address": 2148339688,
+   "size": 376,
+   "kind": "func"
+  },
+  {
    "name": "sceneCheckSlotTransition",
    "address": 2148340064,
    "size": 184,
@@ -17645,6 +17673,12 @@
    "name": "gPhaseSequence",
    "address": 2148383392,
    "size": 16,
+   "kind": "data"
+  },
+  {
+   "name": "gMemAlignValues",
+   "address": 2148383408,
+   "size": 128,
    "kind": "data"
   },
   {
@@ -18431,6 +18465,12 @@
    "name": "gFullscreenStripCursor",
    "address": 2148647576,
    "size": 2,
+   "kind": "data"
+  },
+  {
+   "name": "gMatrixCmdPending",
+   "address": 2148647578,
+   "size": 6,
    "kind": "data"
   },
   {
@@ -19624,6 +19664,11 @@
   {
    "address": 2147746076,
    "type": "Gfx_ *",
+   "source": "match"
+  },
+  {
+   "address": 2147746110,
+   "type": "s16",
    "source": "match"
   },
   {
@@ -21163,7 +21208,7 @@
   },
   {
    "address": 2148422528,
-   "type": "Head",
+   "type": "Rec_D_800E5380",
    "source": "match"
   },
   {
@@ -21188,7 +21233,7 @@
   },
   {
    "address": 2148422560,
-   "type": "SlotTable",
+   "type": "Tb",
    "source": "match"
   },
   {
@@ -21243,7 +21288,7 @@
   },
   {
    "address": 2148422752,
-   "type": "char *",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -21313,12 +21358,12 @@
   },
   {
    "address": 2148423248,
-   "type": "s32",
+   "type": "char[]",
    "source": "match"
   },
   {
    "address": 2148423360,
-   "type": "SaveRec[]",
+   "type": "Rec[]",
    "source": "match"
   },
   {
@@ -21328,7 +21373,7 @@
   },
   {
    "address": 2148424260,
-   "type": "char[]",
+   "type": "s8",
    "source": "match"
   },
   {
@@ -21538,7 +21583,7 @@
   },
   {
    "address": 2149016372,
-   "type": "MenuRec *",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -21548,7 +21593,7 @@
   },
   {
    "address": 2149021560,
-   "type": "f32 *",
+   "type": "s32",
    "source": "match"
   },
   {
