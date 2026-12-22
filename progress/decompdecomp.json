@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1797955458.905284,
- "revision": 3206,
+ "saved_at": 1797955553.051286,
+ "revision": 3209,
  "title": "Forsaken",
  "platform": "n64",
  "game": {
@@ -1986,7 +1986,7 @@
   },
   "8441104:2148290496": {
    "vram": 2148290496,
-   "function": "func_800C4FC0",
+   "function": "memBlockCheckLists",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -3069,7 +3069,7 @@
   },
   "8440264:2148289656": {
    "vram": 2148289656,
-   "function": "func_800C4C78",
+   "function": "memBlockFreeById",
    "toolchain": "sn-n64-272-0004",
    "flags": [
     "-G0",
@@ -3730,7 +3730,7 @@
   },
   "8466968:2148316360": {
    "vram": 2148316360,
-   "function": "func_800CB4C8",
+   "function": "scenePrevFreeSlot",
    "toolchain": "sn-n64-272-0006",
    "flags": [
     "-G0",
@@ -7632,11 +7632,10 @@
    "matched_by": "manual-c695c541f3344892",
    "readable": true
   },
-  "func_800C4C78": {
+  "memBlockFreeById": {
    "vram": 2148289656,
    "matched_by": "manual-9f42a1cdad714ddc",
-   "readable": false,
-   "build": "src/program_800B82B0/func_800C4C78.c"
+   "readable": true
   },
   "memBlockDefrag": {
    "vram": 2148289816,
@@ -7661,11 +7660,10 @@
    "readable": true,
    "build": "src/mem/memBlockAppend.c"
   },
-  "func_800C4FC0": {
+  "memBlockCheckLists": {
    "vram": 2148290496,
    "matched_by": "manual-66ca409fbede4741",
-   "readable": false,
-   "build": "src/program_800B82B0/func_800C4FC0.c"
+   "readable": true
   },
   "menuAdvanceByScene": {
    "vram": 2148290672,
@@ -8148,11 +8146,10 @@
    "matched_by": "manual-71c88069f29546f6",
    "readable": true
   },
-  "func_800CB4C8": {
+  "scenePrevFreeSlot": {
    "vram": 2148316360,
    "matched_by": "manual-c5ef2cfbbd96462f",
-   "readable": false,
-   "build": "src/program_800B82B0_80CEE0/func_800CB4C8.c"
+   "readable": true
   },
   "sceneInitStepTable": {
    "vram": 2148316524,
@@ -8688,7 +8685,7 @@
   "memBlockPoolInit": "local_source_382252089783",
   "memBlockAllocAligned": "local_source_382252089784",
   "memBlockDefrag": "local_source_382252089787",
-  "func_800C4FC0": "local_source_382252089791",
+  "memBlockCheckLists": "local_source_382252089791",
   "menuAdvanceByScene": "local_source_382252089961",
   "advanceSlotMark": "local_source_382252089801",
   "sceneSlotCountdownTick": "local_source_382252089811",
@@ -8734,7 +8731,7 @@
   "sceneTransitionInit": "local_source_382252089871",
   "syncSaveStatusFlags": "local_source_382252089873",
   "sceneNextFreeSlot": "local_source_382252089874",
-  "func_800CB4C8": "local_source_382252089875",
+  "scenePrevFreeSlot": "local_source_382252089875",
   "func_800CBD78": "local_source_382252089881",
   "menuNextEnabledEntry": "local_source_382252089883",
   "menuCursorStep": "local_source_382252089886",
@@ -11444,7 +11441,7 @@
    "status": "open"
   },
   {
-   "name": "func_800C4C78",
+   "name": "memBlockFreeById",
    "vram": 2148289656,
    "size": 160,
    "status": "open"
@@ -11474,7 +11471,7 @@
    "status": "open"
   },
   {
-   "name": "func_800C4FC0",
+   "name": "memBlockCheckLists",
    "vram": 2148290496,
    "size": 164,
    "status": "open"
@@ -11984,7 +11981,7 @@
    "status": "open"
   },
   {
-   "name": "func_800CB4C8",
+   "name": "scenePrevFreeSlot",
    "vram": 2148316360,
    "size": 164,
    "status": "open"
@@ -16942,6 +16939,12 @@
    "kind": "func"
   },
   {
+   "name": "memBlockFreeById",
+   "address": 2148289656,
+   "size": 160,
+   "kind": "func"
+  },
+  {
    "name": "memBlockDefrag",
    "address": 2148289816,
    "size": 424,
@@ -16963,6 +16966,12 @@
    "name": "memBlockAppend",
    "address": 2148290448,
    "size": 48,
+   "kind": "func"
+  },
+  {
+   "name": "memBlockCheckLists",
+   "address": 2148290496,
+   "size": 164,
    "kind": "func"
   },
   {
@@ -17449,6 +17458,12 @@
    "name": "sceneNextFreeSlot",
    "address": 2148316180,
    "size": 180,
+   "kind": "func"
+  },
+  {
+   "name": "scenePrevFreeSlot",
+   "address": 2148316360,
+   "size": 164,
    "kind": "func"
   },
   {
@@ -18517,6 +18532,12 @@
    "name": "gMemBlockList",
    "address": 2148422528,
    "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gMemAllocList",
+   "address": 2148422532,
+   "size": 12,
    "kind": "data"
   },
   {
@@ -21526,7 +21547,7 @@
   },
   {
    "address": 2148422528,
-   "type": "Rec_D_800E5380",
+   "type": "Head",
    "source": "match"
   },
   {

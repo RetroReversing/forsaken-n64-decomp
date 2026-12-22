@@ -6,7 +6,7 @@ s32 guRandom(void);
 void sfxStart(s32, void *, f32);
 void drawMenuItemModel(f32 (*)[4], f32, f32, f32, s16, s8, f32, s32);
 s16 sceneNextFreeSlot(s32);
-s16 func_800CB4C8(s32);
+s16 scenePrevFreeSlot(s32);
 void playerSelectSetDone(void);
 void guRotateRPYF(f32 (*)[4], f32, f32, f32);
 
@@ -107,7 +107,7 @@ void func_800CB70C(void) {
             }
         }
         if (prev && !gPlayerSelectLocked) {
-            gSceneStepTable[gPlayerSelectIndex] = func_800CB4C8(gSceneStepTable[gPlayerSelectIndex]);
+            gSceneStepTable[gPlayerSelectIndex] = scenePrevFreeSlot(gSceneStepTable[gPlayerSelectIndex]);
             gPlayerSelectFeedbackActive = 1;
             gPlayerSelectFeedbackFrame = 0;
             sfxStart(0x21, 0, 1.0f);

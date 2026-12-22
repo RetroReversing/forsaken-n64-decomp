@@ -22,7 +22,7 @@ typedef struct {
 void *memBlockAlloc(void);
 void memBlockAppend(void *, void *);
 void memBlockDefrag(void);
-void func_800C4FC0(void);
+void memBlockCheckLists(void);
 
 /* Reserves blockSize bytes at a fixed address by carving them out of the free block that contains that range; returns the address or 0 if no free block covers it. */ u32 memBlockAllocAt(u32 address, s32 reqSize) {
     s32 blockSize; Rec_var_s0 *n, *a, *b; 
@@ -46,7 +46,7 @@ void func_800C4FC0(void);
                 else gMemBlockList.m4 = a;
                 if (gMemBlockList.m4 != NULL) memBlockAppend(b, gMemBlockList.m0);
                 memBlockDefrag();
-                func_800C4FC0();
+                memBlockCheckLists();
                 return a->mC;
             }
     }
