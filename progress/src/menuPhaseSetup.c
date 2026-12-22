@@ -84,33 +84,33 @@ extern Cell gFullscreenBuffer[2][0x960];
 extern Menu *gCurrentDataSet;
 extern f32 *gSavedSceneDataPtr;
 
-void menuPhaseSetup(void) {
+/* Loads menu resources and save status, clears the fullscreen buffers, then picks the starting menu for the current gPhase. */ void menuPhaseSetup(void) {
     EntryList entries;
     EntryIds ids;
-    s16 i;
-    s32 status;
+    s16 idx;
+    s32 saveStatus;
     f32 *data;
     Menu *menu;
 
     entries = D_800B8B8C;
     ids = D_800B8CE4;
     pfsPostRequest(1);
-    for (i = 0; i < 43; i++) {
-        D_800E54C0[i].a = upkLoadEntryBuffer(entries.e[i].a, entries.e[i].b, 0);
-        if (i == 18) {
-            D_800E54C0[i].b = upkLoadEntryBuffer(entries.e[i].a, entries.e[i].b, 0);
+    for (idx = 0; idx < 43; idx++) {
+        D_800E54C0[idx].a = upkLoadEntryBuffer(entries.e[idx].a, entries.e[idx].b, 0);
+        if (idx == 18) {
+            D_800E54C0[idx].b = upkLoadEntryBuffer(entries.e[idx].a, entries.e[idx].b, 0);
         } else {
-            D_800E54C0[i].b = 0;
+            D_800E54C0[idx].b = 0;
         }
     }
-    for (i = 0; i < 7; i++) {
-        gFadeOverlayParam[i] = upkLoadEntryAlloc(ids.v[i], &D_80040128);
+    for (idx = 0; idx < 7; idx++) {
+        gFadeOverlayParam[idx] = upkLoadEntryAlloc(ids.v[idx], &D_80040128);
     }
-    for (i = 0; i < 0x960; i++) {
-        gFullscreenBuffer[1][i].m6 = 0;
-        gFullscreenBuffer[0][i].m6 = 0;
-        gFullscreenBuffer[1][i].mF = 0;
-        gFullscreenBuffer[0][i].mF = 0;
+    for (idx = 0; idx < 0x960; idx++) {
+        gFullscreenBuffer[1][idx].m6 = 0;
+        gFullscreenBuffer[0][idx].m6 = 0;
+        gFullscreenBuffer[1][idx].mF = 0;
+        gFullscreenBuffer[0][idx].mF = 0;
     }
     gSceneFillR = 8;
     gSceneFillG = 8;
@@ -125,7 +125,7 @@ void menuPhaseSetup(void) {
     while (D_800287B8 == 0) {
         func_8000DAB0();
     }
-    status = pakCheckSaveFiles();
+    saveStatus = pakCheckSaveFiles();
     debugPrintf(s_Complete_read_done_800B8D08);
     switch (gPhase) {
     case 1:
@@ -178,19 +178,19 @@ void menuPhaseSetup(void) {
         break;
     case 3:
         if (gPlayerFrags == 1) {
-            for (i = 0; i < 8; i++) {
-                if (gMissionEntryTable[i][gLanguageIndex].id == gMenuSlotIndex) {
+            for (idx = 0; idx < 8; idx++) {
+                if (gMissionEntryTable[idx][gLanguageIndex].id == gMenuSlotIndex) {
                     break;
                 }
             }
-            if (i == 7) {
+            if (idx == 7) {
                 gMenuStack[gMenuStackDepth++] = &gRootMenu;
                 gMenuStack[gMenuStackDepth++] = &D_800E35A0;
                 gCurrentMenu = &gModeMenuRecord;
                 data = gModeMenuRecord.data;
             } else {
                 data = gSceneParamTable;
-                gMenuSlotIndex = gMissionEntryTable[i + 1][gLanguageIndex].id;
+                gMenuSlotIndex = gMissionEntryTable[idx + 1][gLanguageIndex].id;
                 gMenuStack[gMenuStackDepth++] = &gRootMenu;
                 gCurrentMenu = &D_800E3CD0;
                 gMenuStack[gMenuStackDepth++] = &D_800E35A0;
@@ -218,13 +218,13 @@ void menuPhaseSetup(void) {
         if (gPhaseArg != 0) {
             gCurrentMenu = gMenuStack[--gMenuStackDepth];
             data = gCurrentMenu->data;
-        } else if (status == 3 || status == 4 || status == 6 || status == 10) {
+        } else if (saveStatus == 3 || saveStatus == 4 || saveStatus == 6 || saveStatus == 10) {
             gCurrentDataSet = &gStorageDataSet;
             gCurrentMenu = &gPakFallbackDataSet;
             gSavedSceneDataPtr = gStorageDataSet.data;
             data = gSavedSceneDataPtr;
         } else if (gSaveFileCount == 0x10 || gStorageFreeSpace / 256 == 0) {
-            if (status != 0) {
+            if (saveStatus != 0) {
                 gCurrentMenu = &gStorageDataSet;
                 data = gCurrentMenu->data;
             } else {
@@ -235,7 +235,7 @@ void menuPhaseSetup(void) {
                 }
                 data = gCurrentMenu->data;
             }
-        } else if (status != 0) {
+        } else if (saveStatus != 0) {
             gCurrentMenu = &gStorageDataSet;
             data = gCurrentMenu->data;
         } else {
