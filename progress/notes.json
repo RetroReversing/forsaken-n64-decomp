@@ -1493,8 +1493,8 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:b607448e7eb592a37b2af9d18b1e4c0c60cf4f4ccb99c4c0c8eac9d2eecbde58"
  },
  {
-  "function": "func_8000B174",
-  "text": "Body is a loop over a string: n += table[c-0x1F]+1 for each char until '\\n' (10), returns (s16)n; the `n` is sum via arg0 base. Best 375 (autopilot draft). My clean C scored 1045. The first three target words (0x8000B174-0x8000B17B) are `lb $t2,-0x50/-0x70/-0x90($zero)`: loads from fixed low addresses with a dead dest, right after func_8000B0B0's `jr $ra`. Plain C cannot emit them: `*(volatile s8*)-0x50;` compiled to addiu+lbu (1650). Not cut by me. Start-boundary question for review: if those words are data/trap code, the function's real start is 0x8000B180. Next step: check whether these are SDK trap stubs in other functions (compare with the trap in func_80009F0C notes) before trying more C; body alone is worth a try with `lbu` loads from arg1 (the sll 16 / sra 16 return).",
+  "function": null,
+  "text": "[func_8000B174 before reimport] Body is a loop over a string: n += table[c-0x1F]+1 for each char until '\\n' (10), returns (s16)n; the `n` is sum via arg0 base. Best 375 (autopilot draft). My clean C scored 1045. The first three target words (0x8000B174-0x8000B17B) are `lb $t2,-0x50/-0x70/-0x90($zero)`: loads from fixed low addresses with a dead dest, right after func_8000B0B0's `jr $ra`. Plain C cannot emit them: `*(volatile s8*)-0x50;` compiled to addiu+lbu (1650). Not cut by me. Start-boundary question for review: if those words are data/trap code, the function's real start is 0x8000B180. Next step: check whether these are SDK trap stubs in other functions (compare with the trap in func_80009F0C notes) before trying more C; body alone is worth a try with `lbu` loads from arg1 (the sll 16 / sra 16 return).",
   "by": "claude-haiku-63",
   "created_at": 1797179232.697401,
   "score_before": 375,
@@ -3082,6 +3082,15 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:466ac065535eebae7863626c673c9c94e7d8fc420e35c259fa513852340bd014"
  },
  {
+  "function": "menuPhaseSetup",
+  "text": "Unmatched. The 2408-byte target is far from the m2c draft; the m2c C needs full rewrite. I compiled only a stub prefix (copy/loop over D_800E54C0 via func_800C6314), which scored 58362 (3.0%) and is not useful. Saved best (36174) is the m2c draft. Target frame is 0x1a0 (ra, s0-s7 saved), not 0x238. Its first block copies D_800B8B8C into a 0x150-byte stack array in 16-byte steps and then calls func_8000BD88(1, ...) on D_800B8CE4. Next step: write that copy loop correctly with frame 0x1a0, then the func_800C6314 loop over 0x2B entries (index * 8 into sp10) and the func_800C6278 loop over 7 entries, and only then the switch on D_80022094.",
+  "by": "claude-haiku-63",
+  "created_at": 1797190679.020958,
+  "score_before": 36174,
+  "score_after": 36174,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:29f9d33d2f1bf50594d8f74c856c54744398246a7b67373051f7c0df6d189e47"
+ },
+ {
   "function": "spriteDrawQueueFlush",
   "text": "Best is now 57995 at revision 50bf21bc4691798d4473: local repair cfg_integer_lifetimes renamed the s16 temp_a1_10 to temp_a0_7 and removed its declaration. The other variant (u16 m2) scored worse, 58815. Still far from matching (765 diff rows). The draft is a display-list builder with noisy m2c records, so expect a hand rewrite. Next step: rewrite from the assembly as a loop over the 0x14-byte records at D_8011C2A0 (fields m0..m11), with the RDP words built by explicit shifts; first match the prologue and the D_8011C29A and D_80176304 guards before the record loop.",
   "by": "claude-haiku-62",
@@ -3136,8 +3145,8 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:5127ee2838df9d6231a266c4a8f673b1826bdf0efb535a116d387e66d70950d9"
  },
  {
-  "function": "func_8000B174",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Start boundary problem, not a C mismatch. The first three words (0x8000B174-0x8000B17B) are lb $t2 with fixed low addresses, not compilable code; the body proper starts at 0x8000B180 (lbu $v1,0($a1)). A trim_start proposal (entry/end 0x8000B180) is saved and waits for review; not applied. The body is a loop summing table[c-0x1F]+1 over a string until '\\n', returning (s16)sum. Once the start is fixed, start from a clean C with an s32 accumulator and a u8 table load at arg0 - 0x1F. Next step: after the reviewer applies the trim, re-check the body with compile_and_diff.",
+  "function": null,
+  "text": "[func_8000B174 before reimport] [Released without compiling it once; notes not checked by a compile.] Start boundary problem, not a C mismatch. The first three words (0x8000B174-0x8000B17B) are lb $t2 with fixed low addresses, not compilable code; the body proper starts at 0x8000B180 (lbu $v1,0($a1)). A trim_start proposal (entry/end 0x8000B180) is saved and waits for review; not applied. The body is a loop summing table[c-0x1F]+1 over a string until '\\n', returning (s16)sum. Once the start is fixed, start from a clean C with an s32 accumulator and a u8 table load at arg0 - 0x1F. Next step: after the reviewer applies the trim, re-check the body with compile_and_diff.",
   "by": "claude-haiku-62",
   "created_at": 1797190849.639272,
   "score_before": 370,
@@ -4499,6 +4508,15 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:466ac065535eebae7863626c673c9c94e7d8fc420e35c259fa513852340bd014"
  },
  {
+  "function": "menuPhaseSetup",
+  "text": "Not matched; released by claude-haiku-62. I compiled one stub (copy of D_800B8B8C into a 16-entry array, then func_8000BD88): 59757, far worse than the saved m2c draft (36174). The target has a 0x1a0 frame and 602 instructions, and the saved draft is a goto-tangled state machine (switch on D_80022094 with shared blocks block_22/41/54/61/62/65/66/69). Getting closer needs the whole control flow rewritten from the target assembly, which this low-effort pass did not do. Next step: map the switch on D_80022094 to its case blocks in get_assembly, rewrite each case as its own block, and fix the 0x150-byte copy loop (16-byte steps into sp10[]) before any register tuning.",
+  "by": "claude-haiku-62",
+  "created_at": 1797195440.417994,
+  "score_before": 36174,
+  "score_after": 36174,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:29f9d33d2f1bf50594d8f74c856c54744398246a7b67373051f7c0df6d189e47"
+ },
+ {
   "function": "executePakAction",
   "text": "Not matched. Tried a hand-cleaned -O1 rewrite of the m2c draft (if/else chains folded, shared temp_a1/temp_s0). It scores 14165 at sn-n64-272-0004 -O1 (recheck), which is worse than the saved -O2 best 13785, so the saved best stands. Remaining diff: the target's prologue saves $ra, $s2, $s1, $s0 (frame 0x20) and keeps D_800E545C in $a0 across the field loads (`lw $a0,%lo(D_800E545C)($v0)`, then `lh` through $a0); my version reloads it into $v1 and the branch order differs at the first `beq`. The target's 0x800E56C0 block is loaded through `lw $a0,0x24($v0)` x4, which the draft does not reproduce. Next step: write the first branch as `s32 *cur = D_800E545C;` so the pointer lives in one register across the `D_800E48C8`/`D_800E48FC`/`D_800E4B28` tests, then compile at -O1 before touching register names.\n\nNot matched; saved -O2 best 13785 stands (use get_candidate(base=\"saved_best\") to restore). Tried at sn-n64-272-0004 -O1: (a) cleaned if/else rewrite, 14165; (b) same with `void *cur = D_800E545C;` used for all loads, 14238, worse. In (b) the frame came out 0x28 with s2/s3 saved, while the target is a 0x20 frame saving $ra, $s2, $s1, $s0 with D_800E545C in $a0. Next step: pin the frame first (a 4-saved-register shape needs fewer live temporaries across the func_80002E50/func_80002F08 calls), then match the first-branch register; check D_800E545C in $a0 with try_local_repairs(scratch_role_reuse) rather than hand-rewrites.",
   "by": "claude-haiku-63",
@@ -4641,8 +4659,8 @@
   "score_after": 8287
  },
  {
-  "function": "func_8000B174",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: start-boundary problem. First three words (0x8000B174-0x8000B17B) are lb $t2 from fixed low addresses, not compilable C. Body starts at 0x8000B180. A trim_start proposal (entry/end 0x8000B180) is already waiting for user review, so I did not compile or tune. Leave to boundary review.",
+  "function": null,
+  "text": "[func_8000B174 before reimport] [Released without compiling it once; notes not checked by a compile.] Not worked: start-boundary problem. First three words (0x8000B174-0x8000B17B) are lb $t2 from fixed low addresses, not compilable C. Body starts at 0x8000B180. A trim_start proposal (entry/end 0x8000B180) is already waiting for user review, so I did not compile or tune. Leave to boundary review.",
   "by": "claude-haiku-62",
   "created_at": 1797195990.528244,
   "score_before": 370,
@@ -5881,6 +5899,15 @@
   "score_after": 38188
  },
  {
+  "function": "menuPhaseSetup",
+  "text": "Releasing: it cannot get closer in one session. Revision a746eef6c811f87c3b7e (u32 spA0) is the measured best at 36174 (39.9%). The link is blocked by the unknown symbol M2C_UNALIGNED32, and the jump table jtbl_800B8D28 differs from ROM at 0x800B8D2A-0x800B8D44, so the switch cases are wrong. The frame is 0x1a0 with ra and s0-s7 saved, but the candidate has 0x78. Next step: replace M2C_UNALIGNED32 with plain loads of D_800B8CE4 fields, then rebuild the switch from the jump table entries, starting with the first block (copy of D_800B8B8C into a 0x150-byte array, then func_8000BD88).",
+  "by": "claude-haiku-62",
+  "created_at": 1797199700.341286,
+  "score_before": 36174,
+  "score_after": 36174,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:29f9d33d2f1bf50594d8f74c856c54744398246a7b67373051f7c0df6d189e47"
+ },
+ {
   "function": "phaseMenuSequenceStep",
   "text": "Releasing: it cannot get closer in one session. Revision a4957d4077b20c3ba61b is the measured best at 20290 (57.6%). Two blockers keep the link from giving a clean judgment: MULTU_HI is not a symbol, and jtbl_80000648 differs from ROM at 0x8000064B-0x80000664 (ROM entries 0x80002298, 0x800020B8, 0x800020EC, 0x80002144, 0x800021A8, 0x800021FC and the first entry). Next step: fix the switch case order to match those jump table entries, then the early-exit branch (target sltiu $v0 + beqz to 0x74c; ours uses $a0 and branches to 0x768).",
   "by": "claude-haiku-62",
@@ -5977,8 +6004,8 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:32f1739a129be8cea44023d07b701d89395ad4caf1c3a466d9ea2ea99a8db583"
  },
  {
-  "function": "func_8000B174",
-  "text": "Start-boundary problem, not a C mismatch. Compiled once: the first three target words (0x8000B174-0x8000B17B: lb $t2 from fixed low addresses) cannot be produced by C, so the score stays at 370 regardless of body. Body begins at 0x8000B180. Pending trim_start proposal (entry/end 0x8000B180) awaits boundary review; not applied.",
+  "function": null,
+  "text": "[func_8000B174 before reimport] Start-boundary problem, not a C mismatch. Compiled once: the first three target words (0x8000B174-0x8000B17B: lb $t2 from fixed low addresses) cannot be produced by C, so the score stays at 370 regardless of body. Body begins at 0x8000B180. Pending trim_start proposal (entry/end 0x8000B180) awaits boundary review; not applied.",
   "by": "claude-haiku-62",
   "created_at": 1797199954.911072,
   "score_before": 375,
@@ -8254,8 +8281,8 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:30d40c6516e5dbede99a7fb084f93ef9c9fea4db38226da8494c0598333bbb23"
  },
  {
-  "function": "func_8000B174",
-  "text": "Possible start boundary problem, not matched. The first three target words (0x8000B174-0x8000B17B) are `lb $t2,-0x50/-0x70/-0x90($zero)`: dead-dest loads from fixed low addresses, right after func_8000B0B0's `jr $ra` (0x8000B170). The body proper starts at 0x8000B17C (`lbu $v1,0($a1)`). propose_change(split_gap, entry=0x8000B17C) was rejected because the entry must lie inside the function, so the extent needs human review. Body is a string loop: a2 += table[c-0x1F]+1 until '\\n', returns (s16)a2. Saved best 345; my latest rewrite scored 960 (worse). Plain C cannot emit the leading loads.",
+  "function": null,
+  "text": "[func_8000B174 before reimport] Possible start boundary problem, not matched. The first three target words (0x8000B174-0x8000B17B) are `lb $t2,-0x50/-0x70/-0x90($zero)`: dead-dest loads from fixed low addresses, right after func_8000B0B0's `jr $ra` (0x8000B170). The body proper starts at 0x8000B17C (`lbu $v1,0($a1)`). propose_change(split_gap, entry=0x8000B17C) was rejected because the entry must lie inside the function, so the extent needs human review. Body is a string loop: a2 += table[c-0x1F]+1 until '\\n', returns (s16)a2. Saved best 345; my latest rewrite scored 960 (worse). Plain C cannot emit the leading loads.",
   "by": "claude-haiku-63",
   "created_at": 1797268410.459753,
   "score_before": 370,
@@ -8868,8 +8895,8 @@
   "score_after": 1670
  },
  {
-  "function": "func_8000B174",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: start-boundary problem, as in the earlier notes. The first three words (0x8000B174-0x8000B17B) are lb $t2 from fixed low addresses, not compilable C. Body starts at 0x8000B17C. Left to boundary review; no compile.",
+  "function": null,
+  "text": "[func_8000B174 before reimport] [Released without compiling it once; notes not checked by a compile.] Not worked: start-boundary problem, as in the earlier notes. The first three words (0x8000B174-0x8000B17B) are lb $t2 from fixed low addresses, not compilable C. Body starts at 0x8000B17C. Left to boundary review; no compile.",
   "by": "claude-haiku-62",
   "created_at": 1797269961.843476,
   "score_before": 345,
@@ -9281,8 +9308,8 @@
   "handoff_inputs": "52c8f0f39b3e6a27b1cbbb8d3dd71e9c7dc689d742149aa1658bb953ecdcd89f:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:85cfc9a080521e6ac1e60c2a03d3baae3e382277230146025db0263391be683f"
  },
  {
-  "function": "func_8000B174",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-63: start-boundary problem, not matched; not tuned. The first three target words (0x8000B174-0x8000B17B) are lb $t2 from fixed low addresses (dead-dest loads right after func_8000B0B0's jr $ra at 0x8000B170). The body proper starts at 0x8000B17C. A boundary change (start later, archive the words before the entry) is already waiting for review; leave it to review. Next step: once the start is 0x8000B17C, compile the body (lbu $v1,0($a1) loop returning a 16-bit count).",
+  "function": null,
+  "text": "[func_8000B174 before reimport] [Released without compiling it once; notes not checked by a compile.] claude-haiku-63: start-boundary problem, not matched; not tuned. The first three target words (0x8000B174-0x8000B17B) are lb $t2 from fixed low addresses (dead-dest loads right after func_8000B0B0's jr $ra at 0x8000B170). The body proper starts at 0x8000B17C. A boundary change (start later, archive the words before the entry) is already waiting for review; leave it to review. Next step: once the start is 0x8000B17C, compile the body (lbu $v1,0($a1) loop returning a 16-bit count).",
   "by": "claude-haiku-63",
   "created_at": 1797270902.698798,
   "score_before": 345,
@@ -9779,6 +9806,15 @@
   "score_before": 20145,
   "score_after": 20145,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:bda18afee4509567d6887acb5b337b54b3d5006d55e68760f92db3de33bbd5bf"
+ },
+ {
+  "function": "menuPhaseSetup",
+  "text": "Not matched. Best measured: revision 6c888955141870ecd3ac, score 34430 (42.8%): the saved m2c C with M2C_UNALIGNED32 replaced by plain member loads. Reason it cannot get closer now: the target's 0x1a0 frame needs a much larger local block than the draft's sp10[16] (frame compiles as -0x78), the jump table jtbl_800B8D28 differs from ROM at 0x800B8D2A-0x800B8D44 so the switch targets are wrong, and the goto-tangled state machine (block_22/41/54/61/62/65/66/69) must be rebuilt from the assembly. Next step: enlarge the local array to reach the 0x1a0 frame and recheck the jump table against the ROM before rewriting the switch cases.",
+  "by": "claude-haiku-62",
+  "created_at": 1797272229.033198,
+  "score_before": 36174,
+  "score_after": 34430,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:29f9d33d2f1bf50594d8f74c856c54744398246a7b67373051f7c0df6d189e47"
  },
  {
   "function": "timerRecordStamp",
@@ -10333,6 +10369,14 @@
   "score_after": 40655
  },
  {
+  "function": "menuPhaseSetup",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62: not compiled this session. Reason to stop: the saved m2c draft is a goto-tangled state machine (switch on D_80022094 with shared blocks block_22/41/54/61/62/65/66/69), and the target has a 0x1a0 frame with 602 instructions, which the draft's sp10[16] local does not reproduce. The best measured revision 6c888955141870ecd3ac scores 34430 (42.8%). The jump table jtbl_800B8D28 also differs from ROM at 0x800B8D2A-0x800B8D44, so switch targets are unreliable until that table is resolved. Next step: resolve jtbl_800B8D28 from the ROM first, then rebuild the switch as explicit per-case blocks from the target assembly, and enlarge the frame to 0x1a0 before comparing registers.",
+  "by": "claude-haiku-62",
+  "created_at": 1797273303.315615,
+  "score_before": 34430,
+  "score_after": 34430
+ },
+ {
   "function": "spriteDrawQueueFlush",
   "text": "Compiled saved draft (rev 330b0484afccdfe6783d): 40655 (27.4%), 560 target vs 579 ours. Mismatch is pervasive: prologue stack slots/regs (ours saves s3,s5 where target saves s4 at 0x10), and the pointer-bump schedule on D_8011C294/D_800E6114/D_8004011C/D_80176300. Next step: rewrite the top-level prologue and first block by hand from get_assembly, not via m2c type tuning.",
   "by": "claude-haiku-63",
@@ -10410,8 +10454,8 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:4cbbfaa1e3e75e41f9c2624e3bc3959994aa29fc9672b0bb92fc89eb43e1f718"
  },
  {
-  "function": "func_8000B174",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Start-boundary problem, not tuned: first three words (0x8000B174-0x8000B17B) are lb from fixed low addresses after func_8000B0B0's jr $ra. Body starts at 0x8000B17C. Boundary change already awaiting review; no compile done.",
+  "function": null,
+  "text": "[func_8000B174 before reimport] [Released without compiling it once; notes not checked by a compile.] Start-boundary problem, not tuned: first three words (0x8000B174-0x8000B17B) are lb from fixed low addresses after func_8000B0B0's jr $ra. Body starts at 0x8000B17C. Boundary change already awaiting review; no compile done.",
   "by": "claude-haiku-63",
   "created_at": 1797273394.426942,
   "score_before": 345,
@@ -10826,6 +10870,14 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:466ac065535eebae7863626c673c9c94e7d8fc420e35c259fa513852340bd014"
  },
  {
+  "function": "menuPhaseSetup",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Unmatched; claim released unworked by agent at low effort. Previous agent's findings: target frame 0x1a0 (ra, s0-s7 saved); draft's sp10[16] local does not fit; jtbl_800B8D28 differs from ROM so switch targets are wrong. Saved best 34430 (rev 6c8889551418). Next step: compile the current candidate once, then rebuild the switch/jump table from assembly before tuning the frame.",
+  "by": "claude-haiku-63",
+  "created_at": 1797274189.944357,
+  "score_before": 34430,
+  "score_after": 34430
+ },
+ {
   "function": "missionSelectEntry",
   "text": "claude-haiku-62: releasing at low effort budget. Running-offset rewrite (off += 0x50 alongside var_s1) scored 1225, worse than saved best 960. Target's first mismatch is stack/register setup order (sw $s1 0x14 / move $s1,$zero / sw $s0 0x10 / move $s0,$s1 before the lui of D_800E3B44). Next step: restore saved best 960 (get_candidate base=saved_best), keep the original structure, and move only base/recs initialisation after the loop-variable init to see whether the $s5/$s4 setup order changes. Offset-induction rewrites have all scored worse so far.",
   "by": "claude-haiku-62",
@@ -11080,8 +11132,8 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:16b01e1ebcb2ad76a870952ccee60c277c5df733a77069734d1665a59235040e"
  },
  {
-  "function": "func_8000B174",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked by the start-boundary review, not tuned. The first three target words (0x8000B174-0x8000B17B) are `lb` loads from fixed low addresses right after func_8000B0B0's `jr $ra`; the body proper starts at 0x8000B17C. The pending change (start later, archive the words before the entry) must be decided by a person before this function can match. Compile not done for this extent. Do not retune the C until the boundary is settled.",
+  "function": null,
+  "text": "[func_8000B174 before reimport] [Released without compiling it once; notes not checked by a compile.] Blocked by the start-boundary review, not tuned. The first three target words (0x8000B174-0x8000B17B) are `lb` loads from fixed low addresses right after func_8000B0B0's `jr $ra`; the body proper starts at 0x8000B17C. The pending change (start later, archive the words before the entry) must be decided by a person before this function can match. Compile not done for this extent. Do not retune the C until the boundary is settled.",
   "by": "claude-haiku-62",
   "created_at": 1797287104.646201,
   "score_before": 345,
@@ -11306,8 +11358,8 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:16b01e1ebcb2ad76a870952ccee60c277c5df733a77069734d1665a59235040e"
  },
  {
-  "function": "func_8000B174",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62: Not compiled. Start-boundary review is pending (first three words 0x8000B174-0x8000B17B are lb from fixed low addresses after func_8000B0B0's jr $ra). Left for the boundary decision; no C tuning done. Re-claiming returns this same blocked function, so the next agent should take it only after the boundary decision.",
+  "function": null,
+  "text": "[func_8000B174 before reimport] [Released without compiling it once; notes not checked by a compile.] claude-haiku-62: Not compiled. Start-boundary review is pending (first three words 0x8000B174-0x8000B17B are lb from fixed low addresses after func_8000B0B0's jr $ra). Left for the boundary decision; no C tuning done. Re-claiming returns this same blocked function, so the next agent should take it only after the boundary decision.",
   "by": "claude-haiku-62",
   "created_at": 1797288121.870704,
   "score_before": 345,
@@ -11508,8 +11560,8 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:626fda72026e979191a03a04d728dbe7ee7c04138823bfebd06d67c559a420ca"
  },
  {
-  "function": "func_8000B174",
-  "text": "claude-haiku-62: releasing as blocked. The start-boundary review is pending: the first three words (0x8000B174-0x8000B17B) are lb loads from fixed low addresses right after func_8000B0B0's jr $ra, and no C can match with them in the extent. The body-only draft I tried is not closer than the saved 345 (score 960). Re-check after the person decides the start. Nothing else to try until then.",
+  "function": null,
+  "text": "[func_8000B174 before reimport] claude-haiku-62: releasing as blocked. The start-boundary review is pending: the first three words (0x8000B174-0x8000B17B) are lb loads from fixed low addresses right after func_8000B0B0's jr $ra, and no C can match with them in the extent. The body-only draft I tried is not closer than the saved 345 (score 960). Re-check after the person decides the start. Nothing else to try until then.",
   "by": "claude-haiku-62",
   "created_at": 1797289067.229771,
   "score_before": 370,
@@ -12333,6 +12385,14 @@
   "created_at": 1797294704.436138,
   "score_before": 40655,
   "score_after": 40655
+ },
+ {
+  "function": "menuPhaseSetup",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (low effort): not worked. 2408-byte function with a goto-tangled switch on D_80022094 (shared blocks block_22/41/54/61/62/65/66/69) and a 0x1A0 frame (ra, s0-s7 saved). The saved draft's sp10[16] local does not reproduce the target frame, and the jump table jtbl_800B8D28 differs from ROM so the switch targets are wrong. Next step: read the jump table from ROM first, then rewrite the switch cases by hand from get_assembly, keeping the shared-tail blocks as separate code, before touching registers.",
+  "by": "claude-haiku-62",
+  "created_at": 1797294709.784343,
+  "score_before": 34430,
+  "score_after": 34430
  },
  {
   "function": "fontDrawText",
@@ -13893,6 +13953,14 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:030daf2c5dcfb8567c6149f58691353c27e1478b4958f582cf285b646b26cbf8"
  },
  {
+  "function": "menuPhaseSetup",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (session 8): not matched; released with no edits and no compile. The saved candidate is an m2c draft with goto-tangled switch blocks (block_22/41/54/61/62/65/66/69) and a 0x1A0 frame. It needs a clean hand rewrite of the switch on D_80022094 (the jump table jtbl_800B8D28 differs from ROM, so the case targets are unverified) before any compile is meaningful. Next step: read the jump table from ROM with read_data to recover the real case targets, then rewrite the switch from the assembly and compile the frame and prologue first.",
+  "by": "claude-haiku-62",
+  "created_at": 1797334020.052629,
+  "score_before": 34430,
+  "score_after": 34430
+ },
+ {
   "function": "audioSystemInit",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (session 8): not matched. Under sn-n64-272-0006 the current candidate (rev 5b21450e2199d76ffc60) scores 5865, not the 3935 in the old notes (that 3935 C is not reproduced here). Remaining mismatch is register allocation of &D_80048000 (target keeps it in $fp from early on, computed before the osAiSetFrequency float mul, with `lui $at` for D_80000814 and `lwc1` loaded before mul.s). Tried: holding &D_80048000 in one local pointer `g`, result identical 5865 (compiler appears to fold it). Next step: restructure the early float block (temp_ft0 computation) so the D_80048000 address is formed before the osAiSetFrequency call, then compile under the 0006 profile.",
   "by": "claude-haiku-62",
@@ -13944,6 +14012,15 @@
   "score_before": 40655,
   "score_after": 40655,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:c1aeb77301cb04944d594a946c62a3898be0bcb853655e6655b3d7b0dd4bfdb3"
+ },
+ {
+  "function": "menuPhaseSetup",
+  "text": "claude-haiku-62 (low effort): cannot get closer in this session. The saved best (34430, m2c draft) has goto-tangled switch blocks (block_22/41/54/61/62/65/66/69) and a 0x1A0 frame (ra, s0-s7 saved; sp10[16] local with a copy loop from D_800B8B8C, 0x10-byte stride, 0x150 bytes). The jump table jtbl_800B8D28 differs from ROM, so the switch case targets are unverified. My stub (copy loop plus func_8000BD88) scored 60641, worse than the saved best. Next step: check the jump table against ROM first, then rewrite the switch on D_80022094 as one clean C body (no gotos) with the 0x1A0 frame, and compile the whole function rather than stubs.",
+  "by": "claude-haiku-62",
+  "created_at": 1797335112.379751,
+  "score_before": 34430,
+  "score_after": 34430,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:29f9d33d2f1bf50594d8f74c856c54744398246a7b67373051f7c0df6d189e47"
  },
  {
   "function": "musicRequestUpdate",
@@ -17307,8 +17384,8 @@
   "score_after": 0
  },
  {
-  "function": "func_8000B174",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Trimming the start to 0x8000B180 (three data words, 800AFFB0 800AFF90 800AFF70, before the entry). The body is exact under sn-n64-272-0006 -G0 -mips3 -O2 as a plain for loop with break.",
+  "function": null,
+  "text": "[func_8000B174 before reimport] [Released without compiling it once; notes not checked by a compile.] Trimming the start to 0x8000B180 (three data words, 800AFFB0 800AFF90 800AFF70, before the entry). The body is exact under sn-n64-272-0006 -G0 -mips3 -O2 as a plain for loop with break.",
   "by": "manual-de92dd6d106442d8",
   "created_at": 1797877577.237404,
   "score_before": 345,
@@ -17366,80 +17443,115 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:d4de3e9dc78fd2f37bc5d398219b9982939623af9be0bfd0c2a6d84a697e437e"
  },
  {
-  "function": "menuPhaseSetup",
-  "text": "Unmatched. The 2408-byte target is far from the m2c draft; the m2c C needs full rewrite. I compiled only a stub prefix (copy/loop over D_800E54C0 via func_800C6314), which scored 58362 (3.0%) and is not useful. Saved best (36174) is the m2c draft. Target frame is 0x1a0 (ra, s0-s7 saved), not 0x238. Its first block copies D_800B8B8C into a 0x150-byte stack array in 16-byte steps and then calls func_8000BD88(1, ...) on D_800B8CE4. Next step: write that copy loop correctly with frame 0x1a0, then the func_800C6314 loop over 0x2B entries (index * 8 into sp10) and the func_800C6278 loop over 7 entries, and only then the switch on D_80022094.",
-  "by": "claude-haiku-63",
-  "created_at": 1797190679.020958,
-  "score_before": 36174,
-  "score_after": 36174,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:29f9d33d2f1bf50594d8f74c856c54744398246a7b67373051f7c0df6d189e47"
+  "function": null,
+  "text": "[createCrashHandlerThread before reimport: it matched with this C]\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid osCreateMesgQueue(void *, s32, s32); /* matched callee */\nvoid osStartThread(void *); /* matched callee */\nM2C_UNK osCreateThread(M2C_UNK *, M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK *, s32); /* extern */\nextern M2C_UNK gCrashThread;\nextern M2C_UNK gCrashThreadStack;\nextern M2C_UNK gCrashMsgQueue;\nextern M2C_UNK gCrashMsgBuf;\nextern M2C_UNK crashHandlerThread;\n\n/* Creates the crash handler's message queue and thread (priority 50) and starts it. */ /* Creates the crash handler's message queue and thread (priority 50) and starts it. */ void createCrashHandlerThread(void) {\n    osCreateMesgQueue(&gCrashMsgQueue, (s32) &gCrashMsgBuf, 1);\n    osCreateThread(&gCrashThread, 7, &crashHandlerThread, 0, &gCrashThreadStack, 0x32);\n    osStartThread(&gCrashThread);\n}\n",
+  "by": "",
+  "created_at": 1797980519.827539,
+  "score_before": null,
+  "score_after": null
  },
  {
-  "function": "menuPhaseSetup",
-  "text": "Not matched; released by claude-haiku-62. I compiled one stub (copy of D_800B8B8C into a 16-entry array, then func_8000BD88): 59757, far worse than the saved m2c draft (36174). The target has a 0x1a0 frame and 602 instructions, and the saved draft is a goto-tangled state machine (switch on D_80022094 with shared blocks block_22/41/54/61/62/65/66/69). Getting closer needs the whole control flow rewritten from the target assembly, which this low-effort pass did not do. Next step: map the switch on D_80022094 to its case blocks in get_assembly, rewrite each case as its own block, and fix the 0x150-byte copy loop (16-byte steps into sp10[]) before any register tuning.",
-  "by": "claude-haiku-62",
-  "created_at": 1797195440.417994,
-  "score_before": 36174,
-  "score_after": 36174,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:29f9d33d2f1bf50594d8f74c856c54744398246a7b67373051f7c0df6d189e47"
+  "function": null,
+  "text": "[videoPaintRasterLine before reimport: it matched with this C]\nu32 viGetCurrentLine(void);\nextern char gFrameBufferA[];\nextern char gFrameBufferB[];\n\n/* Paints a 2-pixel span of 16-bit 5551 colour (r 0-31, g 0-31, b 0-255) on the framebuffer row for the current VI scanline, in both buffers; the row cycles through 240 lines. */ /* Paints a 2-pixel span of 16-bit 5551 colour (r 0-31, g 0-31, b 0-255) on the framebuffer row for the current VI scanline, in both buffers; the row cycles through 240 lines. */ void videoPaintRasterLine(u32 r, u32 g, u32 b) {\n    char *bufB;\n    char *bufA;\n    u32 lineOffset;\n    u32 row;\n    u32 px;\n    s16 pixel;\n    u32 colorBits;\n\n    row = viGetCurrentLine() >> 1;\n    px = row * 4;\n    if (row >= 0xF0U) {\n        do {\n            row -= 0xF0;\n        } while (row >= 0xF0U);\n        px = row * 4;\n    }\n    lineOffset = (px + row) << 7;\n    bufA = lineOffset + gFrameBufferA;\n    bufB = lineOffset + gFrameBufferB;\n    colorBits = ((r << 8) & 0xF800) | ((g * 8) & 0x7C0);\n    pixel = (((b >> 2) & 0x3E) | colorBits) | 1;\n    for (px = 0; (px & 0xFFFF) < 2U; px++) {\n        *(s16 *)bufA = pixel;\n        bufA += 2;\n        *(s16 *)bufB = pixel;\n        bufB += 2;\n    }\n}\n",
+  "by": "",
+  "created_at": 1797980519.827539,
+  "score_before": null,
+  "score_after": null
  },
  {
-  "function": "menuPhaseSetup",
-  "text": "Releasing: it cannot get closer in one session. Revision a746eef6c811f87c3b7e (u32 spA0) is the measured best at 36174 (39.9%). The link is blocked by the unknown symbol M2C_UNALIGNED32, and the jump table jtbl_800B8D28 differs from ROM at 0x800B8D2A-0x800B8D44, so the switch cases are wrong. The frame is 0x1a0 with ra and s0-s7 saved, but the candidate has 0x78. Next step: replace M2C_UNALIGNED32 with plain loads of D_800B8CE4 fields, then rebuild the switch from the jump table entries, starting with the first block (copy of D_800B8B8C into a 0x150-byte array, then func_8000BD88).",
-  "by": "claude-haiku-62",
-  "created_at": 1797199700.341286,
-  "score_before": 36174,
-  "score_after": 36174,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:29f9d33d2f1bf50594d8f74c856c54744398246a7b67373051f7c0df6d189e47"
+  "function": null,
+  "text": "[fontLineWidth before reimport: it matched with this C]\n/* Width in pixels of one line of text, stopping at a newline or the terminating zero. Each glyph adds its advance width plus 1 pixel of spacing. */\ns16 fontLineWidth(s32 widthTable, u8 *text) {\n    s16 width;\n\n    for (width = 0; *text != 0; ) {\n        if (*text == '\\n') break;\n        width += *(u8 *)(widthTable + *text++ - 0x1F) + 1;\n    }\n    return width;\n}",
+  "by": "",
+  "created_at": 1797980519.827539,
+  "score_before": null,
+  "score_after": null
  },
  {
-  "function": "menuPhaseSetup",
-  "text": "Not matched. Best measured: revision 6c888955141870ecd3ac, score 34430 (42.8%): the saved m2c C with M2C_UNALIGNED32 replaced by plain member loads. Reason it cannot get closer now: the target's 0x1a0 frame needs a much larger local block than the draft's sp10[16] (frame compiles as -0x78), the jump table jtbl_800B8D28 differs from ROM at 0x800B8D2A-0x800B8D44 so the switch targets are wrong, and the goto-tangled state machine (block_22/41/54/61/62/65/66/69) must be rebuilt from the assembly. Next step: enlarge the local array to reach the 0x1a0 frame and recheck the jump table against the ROM before rewriting the switch cases.",
-  "by": "claude-haiku-62",
-  "created_at": 1797272229.033198,
-  "score_before": 36174,
-  "score_after": 34430,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:29f9d33d2f1bf50594d8f74c856c54744398246a7b67373051f7c0df6d189e47"
+  "function": null,
+  "text": "[createCrashHandlerThread before reimport: it matched with this C]\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid osCreateMesgQueue(void *, s32, s32); /* matched callee */\nvoid osStartThread(void *); /* matched callee */\nM2C_UNK osCreateThread(M2C_UNK *, M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK *, s32); /* extern */\nextern M2C_UNK gCrashThread;\nextern M2C_UNK gCrashThreadStack;\nextern M2C_UNK gCrashMsgQueue;\nextern M2C_UNK gCrashMsgBuf;\nextern M2C_UNK crashHandlerThread;\n\n/* Creates the crash handler's message queue and thread (priority 50) and starts it. */ /* Creates the crash handler's message queue and thread (priority 50) and starts it. */ void createCrashHandlerThread(void) {\n    osCreateMesgQueue(&gCrashMsgQueue, (s32) &gCrashMsgBuf, 1);\n    osCreateThread(&gCrashThread, 7, &crashHandlerThread, 0, &gCrashThreadStack, 0x32);\n    osStartThread(&gCrashThread);\n}\n",
+  "by": "",
+  "created_at": 1798025713.4318762,
+  "score_before": null,
+  "score_after": null
  },
  {
-  "function": "menuPhaseSetup",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62: not compiled this session. Reason to stop: the saved m2c draft is a goto-tangled state machine (switch on D_80022094 with shared blocks block_22/41/54/61/62/65/66/69), and the target has a 0x1a0 frame with 602 instructions, which the draft's sp10[16] local does not reproduce. The best measured revision 6c888955141870ecd3ac scores 34430 (42.8%). The jump table jtbl_800B8D28 also differs from ROM at 0x800B8D2A-0x800B8D44, so switch targets are unreliable until that table is resolved. Next step: resolve jtbl_800B8D28 from the ROM first, then rebuild the switch as explicit per-case blocks from the target assembly, and enlarge the frame to 0x1a0 before comparing registers.",
-  "by": "claude-haiku-62",
-  "created_at": 1797273303.315615,
-  "score_before": 34430,
-  "score_after": 34430
+  "function": null,
+  "text": "[videoPaintRasterLine before reimport: it matched with this C]\nu32 viGetCurrentLine(void);\nextern char gFrameBufferA[];\nextern char gFrameBufferB[];\n\n/* Paints a 2-pixel span of 16-bit 5551 colour (r 0-31, g 0-31, b 0-255) on the framebuffer row for the current VI scanline, in both buffers; the row cycles through 240 lines. */ /* Paints a 2-pixel span of 16-bit 5551 colour (r 0-31, g 0-31, b 0-255) on the framebuffer row for the current VI scanline, in both buffers; the row cycles through 240 lines. */ void videoPaintRasterLine(u32 r, u32 g, u32 b) {\n    char *bufB;\n    char *bufA;\n    u32 lineOffset;\n    u32 row;\n    u32 px;\n    s16 pixel;\n    u32 colorBits;\n\n    row = viGetCurrentLine() >> 1;\n    px = row * 4;\n    if (row >= 0xF0U) {\n        do {\n            row -= 0xF0;\n        } while (row >= 0xF0U);\n        px = row * 4;\n    }\n    lineOffset = (px + row) << 7;\n    bufA = lineOffset + gFrameBufferA;\n    bufB = lineOffset + gFrameBufferB;\n    colorBits = ((r << 8) & 0xF800) | ((g * 8) & 0x7C0);\n    pixel = (((b >> 2) & 0x3E) | colorBits) | 1;\n    for (px = 0; (px & 0xFFFF) < 2U; px++) {\n        *(s16 *)bufA = pixel;\n        bufA += 2;\n        *(s16 *)bufB = pixel;\n        bufB += 2;\n    }\n}\n",
+  "by": "",
+  "created_at": 1798025713.4318762,
+  "score_before": null,
+  "score_after": null
  },
  {
-  "function": "menuPhaseSetup",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Unmatched; claim released unworked by agent at low effort. Previous agent's findings: target frame 0x1a0 (ra, s0-s7 saved); draft's sp10[16] local does not fit; jtbl_800B8D28 differs from ROM so switch targets are wrong. Saved best 34430 (rev 6c8889551418). Next step: compile the current candidate once, then rebuild the switch/jump table from assembly before tuning the frame.",
-  "by": "claude-haiku-63",
-  "created_at": 1797274189.944357,
-  "score_before": 34430,
-  "score_after": 34430
+  "function": null,
+  "text": "[fontLineWidth before reimport: it matched with this C]\n/* Width in pixels of one line of text, stopping at a newline or the terminating zero. Each glyph adds its advance width plus 1 pixel of spacing. */\ns16 fontLineWidth(s32 widthTable, u8 *text) {\n    s16 width;\n\n    for (width = 0; *text != 0; ) {\n        if (*text == '\\n') break;\n        width += *(u8 *)(widthTable + *text++ - 0x1F) + 1;\n    }\n    return width;\n}",
+  "by": "",
+  "created_at": 1798025713.4318762,
+  "score_before": null,
+  "score_after": null
  },
  {
-  "function": "menuPhaseSetup",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (low effort): not worked. 2408-byte function with a goto-tangled switch on D_80022094 (shared blocks block_22/41/54/61/62/65/66/69) and a 0x1A0 frame (ra, s0-s7 saved). The saved draft's sp10[16] local does not reproduce the target frame, and the jump table jtbl_800B8D28 differs from ROM so the switch targets are wrong. Next step: read the jump table from ROM first, then rewrite the switch cases by hand from get_assembly, keeping the shared-tail blocks as separate code, before touching registers.",
-  "by": "claude-haiku-62",
-  "created_at": 1797294709.784343,
-  "score_before": 34430,
-  "score_after": 34430
+  "function": null,
+  "text": "[createCrashHandlerThread before reimport: it matched with this C]\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid osCreateMesgQueue(void *, s32, s32); /* matched callee */\nvoid osStartThread(void *); /* matched callee */\nM2C_UNK osCreateThread(M2C_UNK *, M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK *, s32); /* extern */\nextern M2C_UNK gCrashThread;\nextern M2C_UNK gCrashThreadStack;\nextern M2C_UNK gCrashMsgQueue;\nextern M2C_UNK gCrashMsgBuf;\nextern M2C_UNK crashHandlerThread;\n\n/* Creates the crash handler's message queue and thread (priority 50) and starts it. */ /* Creates the crash handler's message queue and thread (priority 50) and starts it. */ void createCrashHandlerThread(void) {\n    osCreateMesgQueue(&gCrashMsgQueue, (s32) &gCrashMsgBuf, 1);\n    osCreateThread(&gCrashThread, 7, &crashHandlerThread, 0, &gCrashThreadStack, 0x32);\n    osStartThread(&gCrashThread);\n}\n",
+  "by": "",
+  "created_at": 1798026850.2043562,
+  "score_before": null,
+  "score_after": null
  },
  {
-  "function": "menuPhaseSetup",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-62 (session 8): not matched; released with no edits and no compile. The saved candidate is an m2c draft with goto-tangled switch blocks (block_22/41/54/61/62/65/66/69) and a 0x1A0 frame. It needs a clean hand rewrite of the switch on D_80022094 (the jump table jtbl_800B8D28 differs from ROM, so the case targets are unverified) before any compile is meaningful. Next step: read the jump table from ROM with read_data to recover the real case targets, then rewrite the switch from the assembly and compile the frame and prologue first.",
-  "by": "claude-haiku-62",
-  "created_at": 1797334020.052629,
-  "score_before": 34430,
-  "score_after": 34430
+  "function": null,
+  "text": "[videoPaintRasterLine before reimport: it matched with this C]\nu32 viGetCurrentLine(void);\nextern char gFrameBufferA[];\nextern char gFrameBufferB[];\n\n/* Paints a 2-pixel span of 16-bit 5551 colour (r 0-31, g 0-31, b 0-255) on the framebuffer row for the current VI scanline, in both buffers; the row cycles through 240 lines. */ /* Paints a 2-pixel span of 16-bit 5551 colour (r 0-31, g 0-31, b 0-255) on the framebuffer row for the current VI scanline, in both buffers; the row cycles through 240 lines. */ void videoPaintRasterLine(u32 r, u32 g, u32 b) {\n    char *bufB;\n    char *bufA;\n    u32 lineOffset;\n    u32 row;\n    u32 px;\n    s16 pixel;\n    u32 colorBits;\n\n    row = viGetCurrentLine() >> 1;\n    px = row * 4;\n    if (row >= 0xF0U) {\n        do {\n            row -= 0xF0;\n        } while (row >= 0xF0U);\n        px = row * 4;\n    }\n    lineOffset = (px + row) << 7;\n    bufA = lineOffset + gFrameBufferA;\n    bufB = lineOffset + gFrameBufferB;\n    colorBits = ((r << 8) & 0xF800) | ((g * 8) & 0x7C0);\n    pixel = (((b >> 2) & 0x3E) | colorBits) | 1;\n    for (px = 0; (px & 0xFFFF) < 2U; px++) {\n        *(s16 *)bufA = pixel;\n        bufA += 2;\n        *(s16 *)bufB = pixel;\n        bufB += 2;\n    }\n}\n",
+  "by": "",
+  "created_at": 1798026850.2043562,
+  "score_before": null,
+  "score_after": null
  },
  {
-  "function": "menuPhaseSetup",
-  "text": "claude-haiku-62 (low effort): cannot get closer in this session. The saved best (34430, m2c draft) has goto-tangled switch blocks (block_22/41/54/61/62/65/66/69) and a 0x1A0 frame (ra, s0-s7 saved; sp10[16] local with a copy loop from D_800B8B8C, 0x10-byte stride, 0x150 bytes). The jump table jtbl_800B8D28 differs from ROM, so the switch case targets are unverified. My stub (copy loop plus func_8000BD88) scored 60641, worse than the saved best. Next step: check the jump table against ROM first, then rewrite the switch on D_80022094 as one clean C body (no gotos) with the 0x1A0 frame, and compile the whole function rather than stubs.",
-  "by": "claude-haiku-62",
-  "created_at": 1797335112.379751,
-  "score_before": 34430,
-  "score_after": 34430,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:8c6bfc11586236c38c828e97998bcedb8d612184ea97a6e95269fce448221ca4:29f9d33d2f1bf50594d8f74c856c54744398246a7b67373051f7c0df6d189e47"
+  "function": null,
+  "text": "[fontLineWidth before reimport: it matched with this C]\n/* Width in pixels of one line of text, stopping at a newline or the terminating zero. Each glyph adds its advance width plus 1 pixel of spacing. */\ns16 fontLineWidth(s32 widthTable, u8 *text) {\n    s16 width;\n\n    for (width = 0; *text != 0; ) {\n        if (*text == '\\n') break;\n        width += *(u8 *)(widthTable + *text++ - 0x1F) + 1;\n    }\n    return width;\n}",
+  "by": "",
+  "created_at": 1798026850.2043562,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": null,
+  "text": "[func_8000B174 before reimport: best saved attempt]\n/* machine draft (m2c) for sn-n64-272-0004 -G0 -mips3 -O2 -mgas -meb -mhard-float, tried by autopilot */\n/* Warning: missing \"jr $ra\" in last block of func_8000B174 (initial). */\n\nvoid func_8000B174(void) {\n\n}\n",
+  "by": "",
+  "created_at": 1798034067.9569101,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": null,
+  "text": "[createCrashHandlerThread before reimport: it matched with this C]\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid osCreateMesgQueue(void *, s32, s32); /* matched callee */\nvoid osStartThread(void *); /* matched callee */\nM2C_UNK osCreateThread(M2C_UNK *, M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK *, s32); /* extern */\nextern M2C_UNK gCrashThread;\nextern M2C_UNK gCrashThreadStack;\nextern M2C_UNK gCrashMsgQueue;\nextern M2C_UNK gCrashMsgBuf;\nextern M2C_UNK crashHandlerThread;\n\n/* Creates the crash handler's message queue and thread (priority 50) and starts it. */ /* Creates the crash handler's message queue and thread (priority 50) and starts it. */ void createCrashHandlerThread(void) {\n    osCreateMesgQueue(&gCrashMsgQueue, (s32) &gCrashMsgBuf, 1);\n    osCreateThread(&gCrashThread, 7, &crashHandlerThread, 0, &gCrashThreadStack, 0x32);\n    osStartThread(&gCrashThread);\n}\n",
+  "by": "",
+  "created_at": 1798034067.9569101,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": null,
+  "text": "[videoPaintRasterLine before reimport: it matched with this C]\nu32 viGetCurrentLine(void);\nextern char gFrameBufferA[];\nextern char gFrameBufferB[];\n\n/* Paints a 2-pixel span of 16-bit 5551 colour (r 0-31, g 0-31, b 0-255) on the framebuffer row for the current VI scanline, in both buffers; the row cycles through 240 lines. */ /* Paints a 2-pixel span of 16-bit 5551 colour (r 0-31, g 0-31, b 0-255) on the framebuffer row for the current VI scanline, in both buffers; the row cycles through 240 lines. */ void videoPaintRasterLine(u32 r, u32 g, u32 b) {\n    char *bufB;\n    char *bufA;\n    u32 lineOffset;\n    u32 row;\n    u32 px;\n    s16 pixel;\n    u32 colorBits;\n\n    row = viGetCurrentLine() >> 1;\n    px = row * 4;\n    if (row >= 0xF0U) {\n        do {\n            row -= 0xF0;\n        } while (row >= 0xF0U);\n        px = row * 4;\n    }\n    lineOffset = (px + row) << 7;\n    bufA = lineOffset + gFrameBufferA;\n    bufB = lineOffset + gFrameBufferB;\n    colorBits = ((r << 8) & 0xF800) | ((g * 8) & 0x7C0);\n    pixel = (((b >> 2) & 0x3E) | colorBits) | 1;\n    for (px = 0; (px & 0xFFFF) < 2U; px++) {\n        *(s16 *)bufA = pixel;\n        bufA += 2;\n        *(s16 *)bufB = pixel;\n        bufB += 2;\n    }\n}\n",
+  "by": "",
+  "created_at": 1798034067.9569101,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_800084BC",
+  "text": "[func_800084BC before reimport: saved C]\n/* machine draft (m2c) for sn-n64-272-0004 -G0 -mips3 -O2 -mgas -meb -mhard-float, tried by autopilot */\n/* Warning: missing \"jr $ra\" in last block of func_800084BC (initial). */\n\nvoid func_800084BC(void) {\n\n}\n",
+  "by": "",
+  "created_at": 1798034067.9569101,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_80008AD4",
+  "text": "[func_80008AD4 before reimport: saved C]\n/* machine draft (m2c) for sn-n64-272-0004 -G0 -mips3 -O2 -mgas -meb -mhard-float, tried by autopilot */\n/* Warning: missing \"jr $ra\" in last block of func_80008AD4 (initial). */\n\nvoid func_80008AD4(void) {\n\n}\n",
+  "by": "",
+  "created_at": 1798034067.9569101,
+  "score_before": null,
+  "score_after": null
  }
 ]
