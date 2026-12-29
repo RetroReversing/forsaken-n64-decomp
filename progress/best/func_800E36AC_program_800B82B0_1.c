@@ -1,25 +1,24 @@
-/* machine draft (m2c) for sn-n64-272-0004 -G0 -mips3 -O2 -mgas -meb -mhard-float, tried by autopilot */
+/* fitted from the matched look-alike alParamFree (75% similar) by autopilot; 860 with the settings that one is built with: gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 */
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
 
-typedef struct {
-    char pad0[0x284];
-    void *m284;
-    s32 m288;
-} Rec_func_800E36AC_program_800B82B0_1_D_8014B970_program_800B82B0_1;
-extern Rec_func_800E36AC_program_800B82B0_1_D_8014B970_program_800B82B0_1 D_8014B970_program_800B82B0_1;
-typedef struct {
-    char pad0[0x4];
-    s32 m4;
-} Rec_func_800E36AC_program_800B82B0_1_temp_a0;
-typedef struct {
-    char pad0[0x4];
-    s32 m4;
-} Rec_func_800E36AC_program_800B82B0_1_arg0;
+extern void *alSynth;
 
-void *func_800E36AC_program_800B82B0_1(void *arg0) {
-    void *temp_a0;
+void func_800E36AC_program_800B82B0_1(M2C_UNK *param) {
+    void *__repair_link_base;
 
-    temp_a0 = arg0 + 4;
-    D_8014B970_program_800B82B0_1.m284 = (void *) (temp_a0 + 8);
-    D_8014B970_program_800B82B0_1.m288 = (s32) (((Rec_func_800E36AC_program_800B82B0_1_temp_a0 *) temp_a0)->m4);
-    return temp_a0 + (((Rec_func_800E36AC_program_800B82B0_1_arg0 *) arg0)->m4);
+    __repair_link_base = alSynth;
+    *param = M2C_FIELD(__repair_link_base, M2C_UNK **, 0x4);
+    M2C_FIELD(__repair_link_base, M2C_UNK **, 0x288) = param;
 }

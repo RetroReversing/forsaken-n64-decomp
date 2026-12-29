@@ -72,10 +72,12 @@ u64 unsignedDiv64(u64 n, u64 d, u64 *rp)
 	  count_leading_zeros (bm, d0);
 	  if (bm != 0)
 	    {
+do {
 	      d0 = d0 << bm;
 	      n1 = (n1 << bm) | (n0 >> (32 - bm));
 	      n0 = n0 << bm;
-	    }
+} while (0);
+}
 	  udiv_qrnnd (q0, n0, n1, n0, d0);
 	  q1 = 0;
 	}
