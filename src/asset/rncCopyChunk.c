@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 s32 romReadWord(s32);
 s32 piReadWord(s32 *, s32 *);
 extern s32 gChunkSizeErrorMsg[];
@@ -51,3 +51,4 @@ s32 rncCopyChunk(s32 srcAddr, s32 *dstIn) {
     }
     return size;
 }
+

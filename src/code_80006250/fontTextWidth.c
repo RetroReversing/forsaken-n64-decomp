@@ -1,5 +1,5 @@
-#include "common_local_source_382252089433.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* Returns the pixel width of a string: each character adds its glyph advance from advanceTable (indexed from the space character, 0x1F) plus one pixel of spacing. */ s16 fontTextWidth(s32 advanceTable, u8 *text) {
     s16 index;
     s16 width;
@@ -11,3 +11,4 @@
     }
     return width;
 }
+

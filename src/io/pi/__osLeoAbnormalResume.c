@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* identical to __osLeoAbnormalResume in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 extern s32 gIntMask;
 extern u8 D_800AFFCC[];
@@ -37,3 +37,4 @@ extern void __osLeoResume(void);
   *(volatile u32 *)0xA4600010 = 2;
   gIntMask |= 0x100401;
 }
+

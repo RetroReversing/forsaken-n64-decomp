@@ -1,5 +1,5 @@
-#include "common_local_source_382252089821.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 extern f32 D_800B8A88;
 
 /* Writes the transpose of the 3x3 rotation in src into dst, negates src's translation row into dst, and sets dst to a homogeneous identity corner (1.0 at +0x3C). */ void matrixTransposeRotation(void *src, void *dst) {
@@ -24,3 +24,4 @@ extern f32 D_800B8A88;
     *(f32 *)((s8 *)dst + 0x34) = -*(f32 *)((s8 *)src + 0x34);
     *(f32 *)((s8 *)dst + 0x38) = -*(f32 *)((s8 *)src + 0x38);
 }
+

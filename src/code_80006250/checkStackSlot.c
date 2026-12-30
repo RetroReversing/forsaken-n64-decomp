@@ -1,5 +1,5 @@
-#include "common_local_source_382252089389.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 s32 debugPrintf();
 s32 checksumBytes();
 extern char gChecksumMismatchFmt[];
@@ -34,3 +34,4 @@ extern char sStackRegions[];
     }
     return 0;
 }
+

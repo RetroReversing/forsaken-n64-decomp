@@ -1,5 +1,5 @@
-#include "common_local_source_382252089890.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 typedef struct { u32 w0, w1; } Gfx;
 #define CMD(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (a); _g->w1 = (b); }
 void drawModelInstance(void *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4, s16 arg5, f32 arg6);
@@ -66,3 +66,4 @@ void menuDrawFadingCells(void *ctx, f32 scroll) {
         }
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to func_8013C1CC in V8: SECOND OFFENSE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80130344 in VIGILANTE 8 (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -32,3 +32,4 @@ void *func_8010B02C_program_800B82B0_1(void *arg0, void *arg1) {
     M2C_FIELD(arg1, u16 *, 0x10) = (u16) M2C_FIELD(arg0, u16 *, 0x10);
     return arg1;
 }
+

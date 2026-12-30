@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* identical to func_800689D4 in Command&Conquer (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8009E714 in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _loadOutputBuffer in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
@@ -8236,3 +8236,4 @@ f32 updateModulator(ALDelay *d, s32 count);
 
     return cmd;
 }
+

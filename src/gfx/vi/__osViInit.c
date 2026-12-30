@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* identical to func_80028890 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8009C880 in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8000D620 in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -50,3 +50,4 @@ extern void bzero(void *, s32);
     *(volatile u32 *)0xA4400000 = 0;
     __osViSwapContext();
 }
+

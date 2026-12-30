@@ -1,5 +1,5 @@
-#include "common_program_800B82B0.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* Removes a block from the doubly linked memory block list (gMemBlockList holds the first and last block) and clears its
    list-owner field at 0x14. */
 #ifndef M2C_DEFINES

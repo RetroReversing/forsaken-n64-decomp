@@ -1,5 +1,5 @@
-#include "common_local_source_382252089379.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 typedef struct Slot {
     volatile s32 state;
     volatile s16 sndId;
@@ -144,3 +144,4 @@ void sfxUpdate(void) {
         break;
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_382252089443.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 typedef struct {
     u16 *buttons;
     s32 slot;
@@ -71,3 +71,4 @@ void cheatCodeUpdate(void) {
         }
     }
 }
+

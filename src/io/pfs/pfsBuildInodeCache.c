@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* identical to pfsBuildInodeCache in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to pfsBuildInodeCache in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to pfsBuildInodeCache in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
@@ -5430,3 +5430,4 @@ s32 pfsCountInodeHits(OSPfs* pfs, __OSInodeUnit fpage, __OSInodeCache* cache);
     }
     return 0;
 }
+

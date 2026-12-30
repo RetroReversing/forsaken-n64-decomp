@@ -1,5 +1,5 @@
-#include "common_local_source_382252089924.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 extern s16 gMenuStackDepth;
 extern char gMenuRecordStack[];
 extern u16 gSceneFlags;
@@ -14,3 +14,4 @@ extern s32 gCurrentSceneData;
     record = ((s32 **)gMenuRecordStack)[gMenuStackDepth];
     gCurrentSceneData = record[7];
 }
+

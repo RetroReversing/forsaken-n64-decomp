@@ -1,9 +1,5 @@
-#ifndef DECOMP_MIPS_DEBUG_BREAK_CODES
-#define DECOMP_MIPS_DEBUG_BREAK_CODES
-#define __builtin_mips_debug_break_1_1() __asm__ volatile("break 1025" : : : "memory")
-#endif
-#include "common_local_source_382252089886.h"
-
+#include "decompdecomp_sync_76d675dfdf6e6fcff5e0.h"
+#line 1 "func.c"
 extern void resolveRefTable(s32, s32);
 extern u16 gMenuSlotIndex;
 extern char *pfsErrorMsg;
@@ -73,3 +69,4 @@ s32 menuCursorStep(u32 dirMask, u8 doMove, u8 loadModels, u8 checkEmpty) {
     }
     return 0;
 }
+

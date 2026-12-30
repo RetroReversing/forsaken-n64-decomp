@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* identical to alSynAllocVoice in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSynAllocVoice in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSynAllocVoice in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
@@ -8185,3 +8185,4 @@ s32 allocatePVoice(ALSynth *drvr, PVoice **pvoice, s16 priority);
 
     return (pvoice != 0);
 }
+

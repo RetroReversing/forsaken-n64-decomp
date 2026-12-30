@@ -1,5 +1,5 @@
-#include "common_local_source_382252089837.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 typedef struct { u32 w0; u32 w1; } Gfx_;
 typedef struct {
     s16 x;
@@ -111,3 +111,4 @@ extern Gfx_ *gDisplayListPtr;
     { Gfx_ *g = gDrawListWritePtr++; g->w0 = 0xB8000000; g->w1 = 0; }
     { Gfx_ *g = gDisplayListPtr++; g->w0 = 0x06000000; g->w1 = (u32)gRdpMainCmdBuf[gMatrixBufferIndex]; }
 }
+

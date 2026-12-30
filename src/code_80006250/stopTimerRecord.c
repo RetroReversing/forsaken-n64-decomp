@@ -1,5 +1,5 @@
-#include "common_local_source_382252089425.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 typedef struct {
     f32 *out;
     s64 time;
@@ -42,3 +42,4 @@ void stopTimerRecord(f32 *dest, s32 mode) {
         }
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* identical to cheatGetPressedButtons (matched), with its names changed by decompdecomp */
 extern char D_800BBF4C_program_800B82B0_1[];
 extern s32 *pfsErrorMsg;

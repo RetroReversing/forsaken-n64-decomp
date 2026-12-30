@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* identical to _bnkfPatchBank in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _bnkfPatchBank in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _bnkfPatchBank in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
@@ -40,3 +40,4 @@ void patchInstrument(s32, s32, s32);
     }
   }
 }
+

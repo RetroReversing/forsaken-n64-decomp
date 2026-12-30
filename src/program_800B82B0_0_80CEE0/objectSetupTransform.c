@@ -1,5 +1,5 @@
-#include "common_local_source_382252089841.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 void guScaleF(void *, f32, f32, f32);
 s32 matrixPoolAlloc();
 void guMtxCatF(void *, void *, void *);
@@ -33,3 +33,4 @@ void objectSetupTransform(Obj_ *obj) {
     { Gfx_ *g = gDisplayListWritePtr++; g->w0 = 0x01040040; g->w1 = matrixIndex; }
     { Gfx_ *g = gRdpListState++; g->w0 = 0x01040040; g->w1 = matrixIndex; }
 }
+

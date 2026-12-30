@@ -1,5 +1,5 @@
-#include "common_local_source_382252089888.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 extern void resolveRefTable(s32, s32);
 extern s16 gMenuSlotIndex;
 extern s32 gPhaseFlags;
@@ -25,3 +25,4 @@ typedef struct { s32 a, b; } Ref; extern Ref D_800E54C0[]; typedef struct { u8 a
         gPhaseFlags &= ~0x2000;
     }
 }
+

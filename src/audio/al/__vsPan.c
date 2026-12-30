@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* identical to func_800A0374 in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __vsPan in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __vsPan in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
@@ -17,3 +17,4 @@
     }
     return pan & 0xFF;
 }
+

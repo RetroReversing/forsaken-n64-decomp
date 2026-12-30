@@ -1,5 +1,5 @@
-#include "common_local_source_382252089833.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 typedef struct { u32 w0; u32 w1; } Gfx_;
 extern Gfx_ *gDisplayListPtr;
 extern s16 gFadeAlpha;

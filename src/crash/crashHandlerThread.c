@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 void *osSetEventMesg(s32, void *, void *);
 s32 osRecvMesg(void *, void *, s32);
 s32 osViSwapBuffer(void *);
@@ -40,3 +40,4 @@ extern char gCrashFramebuffer[];
         osInvalICache((void *)0x80000000, osMemSize);
     }
 }
+

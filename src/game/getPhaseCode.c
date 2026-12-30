@@ -1,5 +1,5 @@
-#include "common_main_text_27C0.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 typedef struct {
     s32 w[30];
 } Blob;
@@ -43,3 +43,4 @@ s32 getPhaseCode(void) {
         return -1;
     }
 }
+

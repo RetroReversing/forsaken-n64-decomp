@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* identical to func_8001AF4C in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alMainBusNew in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alMainBusNew in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
@@ -41,3 +41,4 @@ extern s32 audioPoolCommand;
     M2C_FIELD(bus, s32 *, 0x18) = outId;
     M2C_FIELD(bus, s32 *, 0x1C) = id;
 }
+

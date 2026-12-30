@@ -1,5 +1,5 @@
-#include "common_local_source_382252089858.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 typedef struct { s16 ob[3]; u16 flag; s16 tc[2]; u8 cn[4]; } V_;
 typedef struct { u32 w0; u32 w1; } Gfx_;
 extern s32 gScrollPhase;
@@ -18,3 +18,4 @@ extern s16 gMatrixBufferIndex;
  { Gfx_ *g = gDisplayListPtr++; g->w0 = 0x040030BF; g->w1 = (u32)gScrollVertices[gMatrixBufferIndex]; }
  { Gfx_ *g = gDisplayListPtr++; g->w0 = 0x06000000; g->w1 = (u32)gScrollSubDl; }
 }
+

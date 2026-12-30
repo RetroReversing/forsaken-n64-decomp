@@ -1,5 +1,5 @@
-#include "common_local_source_382252089932.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 typedef struct { u8 pad0[0x20]; u8 name[0x16]; u8 m36; u8 m37; } SaveRec;
 typedef struct { u8 pad0[0x24]; u8 *lines[5]; } MenuText;
 typedef struct { u8 pad0[6]; s16 m6; } MenuRec;

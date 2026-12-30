@@ -1,5 +1,5 @@
-#include "common_local_source_382252089402.h"
-
+#include "decompdecomp_sync_cf2bb7e9a177b70e11bb.h"
+#line 1 "func.c"
 void crashBlitGlyph(u8 *bitmap, s32 x, s32 y, s32 width, s32 height);
 
 /* Draws one crash-font glyph at (x, y) and returns the advance to the next glyph. The glyph

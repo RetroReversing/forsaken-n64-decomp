@@ -1,5 +1,5 @@
-#include "common_local_source_382252089915.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 extern s16 gMenuSlotIndex;
 extern s16 gSceneStepStride;
 extern s16 gSceneStepRemaining;
@@ -16,3 +16,4 @@ extern s32 D_800E3CEC;
     baseCount = D_800E35A6;
     gSceneStepStride = baseCount + 1;
 }
+

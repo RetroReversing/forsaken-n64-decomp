@@ -1,5 +1,5 @@
-#include "common_local_source_382252089369.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 typedef struct { u32 type; u32 flags; void *ucode_boot; u32 ucode_boot_size; void *ucode; u32 ucode_size; void *ucode_data; u32 ucode_data_size; void *dram_stack; u32 dram_stack_size; void *output_buff; void *output_buff_size; void *data_ptr; u32 data_size; void *yield_data_ptr; u32 yield_data_size; } AudTask;
 typedef struct { u8 type; u8 pad[7]; void *next; AudTask *task; s32 pad10; } AudMsg;
 typedef struct { u32 w0; u32 w1; } Cmd;
@@ -80,3 +80,4 @@ void audioBuildFrameTask(void) {
     D_80047D30[D_800233F0].data_ptr = D_80048280[D_800233F0];
     D_80047D30[D_800233F0].data_size = (cmdPtr - D_80048280[D_800233F0]) * sizeof(Cmd);
 }
+

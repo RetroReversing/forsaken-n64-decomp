@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 s32 __osClearPage(u8 *, s32, s32, u8);
 
 /* Finds free pages in the bank's page table (value 3 = free) and chains up to

@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* identical to func_8001C8E0 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80011090 in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alMainBusPull in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
@@ -4237,3 +4237,4 @@ s32 alMainBusParam(void *filter, s32 paramID, void *param);
 
     return ptr;
 }
+

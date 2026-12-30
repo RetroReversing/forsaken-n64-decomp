@@ -1,5 +1,5 @@
-#include "common_local_source_382252089350.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 u32 guRandom(void);
 void sndPostRequest(s32, s16);
 void sndStopAndResetLevel(void);
@@ -187,3 +187,4 @@ extern s16 gSceneStepRemaining;
         return 0;
     }
 }
+

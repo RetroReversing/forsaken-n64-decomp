@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* identical to alSeqpPlay in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006B9C0 in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80099460 in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
@@ -19,3 +19,5 @@ s32 alEvtqPostEvent(s32, s16 *, s32);
     char __repair_stack_padding[8];
   }
 }
+
+

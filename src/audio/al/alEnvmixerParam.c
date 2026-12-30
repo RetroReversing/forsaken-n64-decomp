@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* Sets or forwards a parameter on an envmixer-style object. Codes 1, 3, 4 and 9
  * store the value or activate the child object; any other code is forwarded to
  * the child's method table (child at +0, method pointer at +8). */

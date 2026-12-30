@@ -1,5 +1,5 @@
-#include "common_local_source_382252089395.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -59,3 +59,4 @@ extern char sStackRegions[];
     M2C_FIELD(head, u32 *, 0xC) = checksum;
     debugPrintf(gChecksumFmt, checksum);
 }
+

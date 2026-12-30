@@ -1,5 +1,5 @@
-#include "common_program_800B82B0.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -31,3 +31,4 @@ void memBlockAppend(M2C_UNK *block, M2C_UNK *list) {
         M2C_FIELD(block, M2C_UNK **, 4) = tail;
     }
 }
+

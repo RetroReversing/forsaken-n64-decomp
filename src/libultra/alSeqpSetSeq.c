@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* identical to alSeqpSetSeq in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006BDB0 in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80099850 in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
@@ -23,3 +23,4 @@ typedef struct {
     ev.type = 0xD;
     alEvtqPostEvent(seqp + 0x48, &ev, 0);
 }
+

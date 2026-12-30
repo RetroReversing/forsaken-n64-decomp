@@ -1,5 +1,5 @@
-#include "common_local_source_382252089349.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 void debugPrintf();
 void piReadWord(int, u32 *);
 extern u32 osTvType;

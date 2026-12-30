@@ -1,5 +1,5 @@
-#include "common_local_source_382252089365.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 typedef struct Sync {
     s32 kind;
 } Sync;
@@ -209,3 +209,4 @@ void gfxTaskThreadLoop(void *arg) {
         }
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* identical to upkLoadEntry (matched), with its names changed by decompdecomp */
 s32 piQueueDma();
 s32 romReadWord();
@@ -23,3 +23,4 @@ extern s32 *pfsErrorMsg;
     entryParam = romReadWord(table[0] + entryOffset + 8);
     piQueueDma(romAddr, dest, 0, entryParam, romReadWord(table[0] + entryOffset + 4), flags);
 }
+

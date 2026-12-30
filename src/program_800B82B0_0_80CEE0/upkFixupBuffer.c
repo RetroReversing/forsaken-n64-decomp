@@ -1,5 +1,5 @@
-#include "common_local_source_382252089826.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* Fixes up a loaded UPK buffer in place. The header words hold offsets from the
  * buffer start, so each one gets the base address added. The relocation list
  * at word 1 is applied first. Then the display list commands that load a
@@ -44,3 +44,4 @@ void upkFixupBuffer(void *arg0, u32 arg1) {
     }
     base[3] = n >> 1;
 }
+

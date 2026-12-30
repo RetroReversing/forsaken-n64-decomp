@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* identical to func_8001E044 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to timeToSamplesNoRound in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
 /* identical to timeToSamplesNoRound in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -34,3 +34,4 @@ extern f64 D_800016F8;
 /* Converts a time in microseconds to samples: usec * obj->rate(+0x44) / 1e6, plus a 0.5 offset that is added in double precision before the float cast. */ s32 timeToSamplesNoRound(void *obj, s32 usec) {
     return (s32) (f32) (((f64) ((f32) usec * (f32) M2C_FIELD(obj, s32 *, 0x44)) / D_800016F0) + D_800016F8);
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_382252089717.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* identical to func_80059A5C in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
 
 
@@ -737,3 +737,4 @@ s32 func_80059830(OSPfs* pfs, u16 company_code, u32 game_code, u8* game_name, u8
     *lastPage = nextPage;
     return 0;
 }
+

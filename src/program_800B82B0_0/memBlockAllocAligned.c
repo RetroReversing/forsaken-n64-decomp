@@ -1,5 +1,5 @@
-#include "common_local_source_382252089784.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 typedef struct Blk {
     struct Blk *next;
     struct Blk *f4;
@@ -65,3 +65,4 @@ s32 memBlockCheckLists(void);
     }
     return 0;
 }
+

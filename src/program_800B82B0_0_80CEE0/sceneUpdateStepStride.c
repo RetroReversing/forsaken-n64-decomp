@@ -1,5 +1,5 @@
-#include "common_local_source_382252089881.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 extern s16 gSceneStepStride;
 extern s16 gSceneStepRemaining;
 extern u16 gSceneStepCounter;

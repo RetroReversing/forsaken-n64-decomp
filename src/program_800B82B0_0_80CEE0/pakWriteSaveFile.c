@@ -1,5 +1,5 @@
-#include "common_local_source_382252089929.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 s32 debugPrintf();
 s32 pfsRequest();
 s32 encodeFontString();
@@ -123,3 +123,4 @@ void pakWriteSaveFile(void) {
     gSaveFileMissingFlag = 0;
     gSceneFlags |= 0xA;
 }
+

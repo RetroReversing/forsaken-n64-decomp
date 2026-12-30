@@ -1,5 +1,5 @@
-#include "common_local_source_382252089380.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 typedef struct DMABuffer {
     struct DMABuffer *next;
     struct DMABuffer *prev;
@@ -91,3 +91,4 @@ s32 audioDmaGetBuffer(s32 addr, s32 len, void *state) {
     }
     return osVirtualToPhysical(buf) + delta;
 }
+

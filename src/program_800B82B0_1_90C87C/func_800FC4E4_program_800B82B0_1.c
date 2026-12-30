@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* machine draft (m2c) for sn-n64-272-0004 -G0 -mips3 -O2 -mgas -meb -mhard-float, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -23,3 +23,4 @@ s32 func_800C7A10_program_800B82B0_1(s32, f32, f32, f32, f32, s32, s32, s32, s32
 void func_800FC4E4_program_800B82B0_1(s32 arg0, void *arg1) {
     func_800C7A10_program_800B82B0_1(M2C_FIELD(arg1, u8 *, 0x88) + 0x27, (f32) M2C_FIELD(arg1, s16 *, 0), (f32) M2C_FIELD(arg1, s16 *, 2), (f32) M2C_FIELD(arg1, s16 *, 4), (f32) M2C_FIELD(arg1, s16 *, 0x80), 0xFF, 0xFF, 0xFF, 0xE0);
 }
+

@@ -1,5 +1,5 @@
-#include "common_program_800B82B0.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 extern char gMemBlockPool[];
 
 /* Allocates the first free 24-byte block from gMemBlockPool (64 blocks), clears it, marks it in use, and returns it; returns NULL when the pool is full. */ void *memBlockAlloc(void) {
@@ -26,3 +26,4 @@ extern char gMemBlockPool[];
         }
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* identical to func_8001E140 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800121C0 in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSynAllocFX in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -46,3 +46,4 @@ M2C_UNK alFxStoreIfModeOne(s32, M2C_UNK, s32);           /* extern */
     audioPoolCommand(M2C_FIELD(synth, s32 *, 0x30), 2, M2C_FIELD(synth, s32 *, 0x34) + slotOffset + 0x20);
     return M2C_FIELD(synth, s32 *, 0x34) + slotOffset + 0x20;
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_382252089921.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* Points the scene at its float data: the built-in default block when the data set is the default one, otherwise the saved scene data. Sets scene flags 0x0E/0x2E/0x6E accordingly. */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES

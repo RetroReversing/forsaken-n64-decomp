@@ -1,9 +1,5 @@
-#ifndef DECOMP_MIPS_DEBUG_BREAK_CODES
-#define DECOMP_MIPS_DEBUG_BREAK_CODES
-#define __builtin_mips_debug_break_1_1() __asm__ volatile("break 1025" : : : "memory")
-#endif
-#include "common_local_source_382252089955.h"
-
+#include "decompdecomp_sync_76d675dfdf6e6fcff5e0.h"
+#line 1 "func.c"
 typedef struct { u32 w0; u32 w1; } Gfx_;
 typedef struct { u32 type; u32 flags; void *ucode_boot; u32 ucode_boot_size; void *ucode; u32 ucode_size; void *ucode_data; u32 ucode_data_size; void *dram_stack; u32 dram_stack_size; void *output_buff; void *output_buff_size; void *data_ptr; u32 data_size; void *yield_data_ptr; u32 yield_data_size; } GfxTask;
 typedef struct { u8 type; u8 pad[3]; void *fb; void *mq; GfxTask *task; s32 pad10; } GfxMsg;
@@ -68,3 +64,4 @@ void gfxSubmitFrame(void) {
     func_8000DAB0();
     osSendMesg(&gGfxMsgQueue, &D_80177780[gMatrixBufferIndex], 0);
 }
+

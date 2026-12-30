@@ -1,5 +1,5 @@
-#include "common_local_source_382252089845.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 typedef struct { u32 w0; u32 w1; } Gfx_;
 typedef struct { s16 x; s16 y; s16 z; u16 flag; s16 s; s16 t; u8 cn[4]; } Vtx_;
 typedef struct { u16 width; u16 height; u8 *tex; } Glyph_;

@@ -1,5 +1,5 @@
-#include "common_local_source_382252089428.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 s32 fontDrawChar(u8 *, s16, s16, u8);
 
 /* Draws a string starting at (startX, y). A 0x0A byte starts a new line at

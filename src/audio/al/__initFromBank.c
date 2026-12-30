@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* identical to func_800A058C in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __initFromBank in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __initFromBank in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
@@ -49,3 +49,4 @@ __repair_literal = 0;
         setInstChanState(player, M2C_FIELD(bank, s32 *, 8), 9);
     }
 }
+

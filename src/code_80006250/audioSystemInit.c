@@ -1,5 +1,5 @@
-#include "common_local_source_382252089368.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 typedef struct ALLink_s { struct ALLink_s *next; struct ALLink_s *prev; } ALLink;
 typedef struct { s32 maxVVoices; s32 maxPVoices; s32 maxUpdates; s32 maxFXbusses; void *dmaproc; void *heap; s32 outputRate; u8 fxType; s32 *params; } SynConfig;
 typedef struct { s32 maxVoices; s32 maxEvents; u8 maxChannels; u8 debugFlags; void *heap; void *initOsc; void *updateOsc; void *stopOsc; } SeqpConfig;
@@ -149,3 +149,4 @@ void audioSystemInit(void) {
     stackRegionAdd(D_80046720, 0x6D60, 4);
     stackRegionAdd(D_80046724, 0x4E20, 4);
 }
+

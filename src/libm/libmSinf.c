@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* identical to func_80020030 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80096140 in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80005F70 in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -3507,3 +3507,4 @@ libmSinf ( float angle )
 
     return ( zero.f );
 }
+

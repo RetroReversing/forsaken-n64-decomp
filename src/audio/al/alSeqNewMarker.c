@@ -1,5 +1,5 @@
-#include "common_exact_match_382252089574_3.h"
-
+#include "decompdecomp_sync_e96cb924e33c5637cd1b.h"
+#line 1 "func.c"
 /* Stores in marker m the sequence position reached after ticks ticks. The sequence's own read
  * state is saved first and restored afterwards. */
 void alSeqNewMarker(ALSeq *seq, ALSeqMarker *m, u32 ticks)
@@ -53,3 +53,4 @@ void alSeqNewMarker(ALSeq *seq, ALSeqMarker *m, u32 ticks)
         seq->lastTicks  = saveTicks;
     }
 }
+

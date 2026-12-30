@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* identical to func_8009C0B8 in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800623D8 in Monaco Grand Prix (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8009DF38 in RAZOR FREESTYLE (local match library) (matched), with its names changed by decompdecomp */
@@ -36,3 +36,4 @@ s32 sndFadeTimeLeft(void *fade, s32 now) {
     }
     return 0x3E8;
 }
+

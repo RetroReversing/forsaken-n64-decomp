@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* identical to __alCSeqNextDelta in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __alCSeqNextDelta in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __alCSeqNextDelta in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
@@ -50,3 +50,4 @@ if (track < 0x10U) goto __repair_rows;
     *nextDelta = minDelta;
     return 1;
 }
+

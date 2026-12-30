@@ -1,5 +1,5 @@
-#include "common_local_source_382252089906.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 typedef struct { s32 *values; u16 count; } SlotList;
 typedef struct { SlotList *list; s32 unk4; } SlotEntry;
 s32 recordStoreSlotWords();
@@ -15,3 +15,4 @@ extern s16 gListSelectedIndex;
     gMenuSlotEntry = &gMenuSlotLists[gMenuSlotIndex][gLanguageIndex];
     recordStoreSlotWords(gMenuSlotEntry->list->values, gMenuTextRecords, gMenuSlotEntry->list->count);
 }
+

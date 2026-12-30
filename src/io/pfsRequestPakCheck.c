@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,3 +19,4 @@ M2C_UNK pfsPostRequest(M2C_UNK);                     /* extern */
 /* Queues a controller-pak request of type 3 for the PFS thread. */ void pfsRequestPakCheck(void) {
     pfsPostRequest(3);
 }
+

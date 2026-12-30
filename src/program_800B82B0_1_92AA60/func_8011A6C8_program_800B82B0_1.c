@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* fitted from the matched look-alike resolveRefTable (100% similar) by autopilot */
 extern s32 D_80137590_program_800B82B0_1;
 extern s32 D_801375AC_program_800B82B0_1;

@@ -1,5 +1,5 @@
-#include "common_local_source_382252089942.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 typedef struct { u8 p[0x28]; s32 f[8]; } Tb;
 typedef struct { u8 p0[4]; s32 f4; u16 f8; u8 fA[4]; u8 fE[0x29]; u8 f37; } Rec;
 extern char gSaveStatusMenu[];
@@ -47,3 +47,4 @@ s32 pakWriteSaveFile();
         }
     }
 }
+

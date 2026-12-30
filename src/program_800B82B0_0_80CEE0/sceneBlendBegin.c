@@ -1,5 +1,5 @@
-#include "common_local_source_382252089831.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 extern f32 *gSceneBlendSource;
 extern u8 gSceneBlendDirection;
 extern u32 gSceneBlendVecA;
@@ -30,3 +30,4 @@ void bezierCubicCoeffs(void *, void *, f32 *, f32 *, f32 *);
         }
     }
 }
+

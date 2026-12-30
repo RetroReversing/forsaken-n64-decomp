@@ -1,5 +1,5 @@
-#include "common_local_source_382252089930.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 extern s32 pfsRequest(s32, void *, u8, s32, s32, s32, u8 *, s32, s32);
 extern u8 gOptionsRowSavedValues;
 extern s16 gPhase;
@@ -83,3 +83,4 @@ void pakReadSaveFile(void) {
     }
     gSceneFlags |= 0xA;
 }
+

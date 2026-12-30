@@ -1,5 +1,5 @@
-#include "common_local_source_382252089439.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 s32 osSendMesg();
 typedef struct { s32 type; u8 pad[0x20]; } PfsRequest;
 extern volatile s32 gPfsRequestIndex;

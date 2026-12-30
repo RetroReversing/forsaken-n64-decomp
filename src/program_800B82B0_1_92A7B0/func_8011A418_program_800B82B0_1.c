@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_02c2d9d6e4cbd174f947.h"
+#line 1 "func.c"
 /* fitted from the matched look-alike upkFixupBuffer (96% similar) by autopilot */
 void func_8011A418_program_800B82B0_1(void *arg0, u32 arg1) {
     u32 *base = arg0;
@@ -47,3 +47,4 @@ void func_8011A418_program_800B82B0_1(void *arg0, u32 arg1) {
     }
     base[1] = n >> 1;
 }
+

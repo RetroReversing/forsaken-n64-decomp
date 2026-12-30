@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* identical to func_8001CC3C in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alResampleParam in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 typedef void (*CbFn)(void *, s32, s32);
@@ -76,3 +76,4 @@ typedef s32 ParamWord;
     }
     return 0;
 }
+

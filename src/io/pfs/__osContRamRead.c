@@ -1,5 +1,5 @@
-#include "common_local_source_382252089714.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* identical to func_80062E00 in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
 
 
@@ -689,3 +689,4 @@ static void __osPackRamReadData(int channel, u16 address);
     siReleaseAccess();
     return ret;
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_382252089776.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* Converts a float to an unsigned 64-bit integer. Negative input returns 0.
  * The high 32 bits are taken first, then the remainder is added or subtracted
  * so that large values keep their low bits. */
@@ -22,3 +22,4 @@ u64 f32ToU64(f32 value)
         v += (u32) a;
     return v;
 }
+

@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* identical to __osCheckId in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800A8F50 in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osCheckId in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
@@ -35,3 +35,4 @@ compare:
     }
     return 0;
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_382252089398.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 typedef struct {
     u64 at, v0, v1, a0, a1, a2, a3;
     u64 t0, t1, t2, t3, t4, t5, t6, t7;
@@ -199,3 +199,4 @@ extern Rec D_800236D8[];
     }
     crashDrawString(x, 0x28, buf2);
 }
+

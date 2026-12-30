@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* identical to alCSeqGetLoc in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alCSeqGetLoc in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alCSeqGetLoc in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
@@ -48,3 +48,4 @@ typedef s32 M2C_UNK32;
     }
 if (i < 0x10) goto __repair_rows;
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_382252089436.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 typedef struct { u16 type; u8 status; u8 err; } ContStatus;
 typedef struct { u8 pad[0x68]; } Pfs;
 typedef struct { u8 present; u8 state; } Pak;

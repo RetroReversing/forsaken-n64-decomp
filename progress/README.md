@@ -9,13 +9,14 @@ Want to start your own decompilation? Follow [RetroReversing's AI-assisted N64 d
 ## Project details
 
 <!-- decompdecomp:details:start -->
-- **Game:** Forsaken
+- **Game:** Forsaken 64
 - **Platform:** n64
 - **Compiler:** sn-n64-272-0004
 <!-- decompdecomp:details:end -->
 <!-- decompdecomp:progress:start -->
-- **Progress:** 734 matching function(s), 730 best attempt(s)
-- **Completion:** 734 / 1,441 functions (50.9%). 78 set aside, excluded from completion.
+- **Completion:** 734 / 1,441 functions (50.9%) match byte for byte.
+- **Left:** 707 functions, 681 with an attempt saved.
+- **Set aside:** 78 that aren't counted, such as hand-written assembly and SDK code.
 <!-- decompdecomp:progress:end -->
 
 ## What's in this folder
@@ -55,6 +56,8 @@ files; unresolved conflicts pause synchronization.
 ![Decompilation completion treemap](decompdecomp-progress.svg)
 
 ![Decompilation completion and function map](decompdecomp-function-map.svg)
+
+![Map of the game's ROM by type of data](decompdecomp-rom-map.svg)
 
 Green: matched. Gold: attempted. Grey: open. Red: set aside. Functions follow address, then source unit and name order.
 The images and tagged counts update on save. Keep project notes outside the hidden `decompdecomp` comment pairs to preserve them.

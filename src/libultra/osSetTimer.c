@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* identical to func_80021500 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guScaleF in Donald Duck Goin' Qu (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osSetTimer in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
@@ -42,3 +42,4 @@ extern void __osSetTimerIntr(OSTime);
 
     return 0;
 }
+

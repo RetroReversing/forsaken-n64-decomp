@@ -1,9 +1,5 @@
-#ifndef DECOMP_MIPS_DEBUG_BREAK_CODES
-#define DECOMP_MIPS_DEBUG_BREAK_CODES
-#define __builtin_mips_debug_break_1_1() __asm__ volatile("break 1025" : : : "memory")
-#endif
-#include "common_main_text_27C0.h"
-
+#include "decompdecomp_sync_76d675dfdf6e6fcff5e0.h"
+#line 1 "func.c"
 extern s32 D_80040110[];
 extern s32 D_80040128[];
 extern s32 D_80040130[];

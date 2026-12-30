@@ -1,5 +1,5 @@
-#include "common_local_source_382252089835.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 typedef struct { u16 button; s8 stick_x; s8 stick_y; u8 errnum; } Pad_;
 typedef struct { u16 type; u8 status; u8 errnum; } PadStatus_;
 typedef struct {
@@ -193,3 +193,4 @@ extern s32 gNextMenu;
         }
     }
 }
+

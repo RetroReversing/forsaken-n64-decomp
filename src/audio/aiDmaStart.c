@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* identical to func_80007A20 in Donald Duck Goin' Qu (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006BFE0 in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80036160 in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
@@ -41,3 +41,4 @@ extern s32 aiDmaIsFull(void);
   }
   return -1;
 }
+

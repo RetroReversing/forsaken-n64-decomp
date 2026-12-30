@@ -1,5 +1,5 @@
-#include "common_local_source_382252089408.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 s32 rncCopyChunk(s32, s32 *);
 s32 romReadWord(s32);
 void func_8000A1A0(s32 *, u8 *);
@@ -79,3 +79,4 @@ void upkExpandMem(s32 srcAddr, u8 *dstPtr, u32 expectedSum, u32 size) {
         *(s32 *) 0 = -1;
     }
 }
+

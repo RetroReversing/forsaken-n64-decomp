@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* identical to func_80020DFC in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osSpTaskStartGo in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osSpTaskStartGo in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
@@ -38,3 +38,4 @@ void __osSpSetStatus(u32 value);
     } while (__osSpDeviceBusy() != 0);
     __osSpSetStatus(0x125);
 }
+

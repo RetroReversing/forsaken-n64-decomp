@@ -1,5 +1,5 @@
-#include "common_code_80006250.h"
-
+#include "decompdecomp_sync_ef50537ec77316eb192f.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -17,3 +17,4 @@ typedef s32 M2C_UNK32;
 /* Returns the sequence player's active flag (field at 0x2C), nonzero while a sequence is still playing. */ s32 sndSeqpIsPlaying(void *seqp) {
     return M2C_FIELD(seqp, s32 *, 0x2C);
 }
+
