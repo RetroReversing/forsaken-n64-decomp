@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_code_80006250.h"
+
 /* identical to func_800206E0 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to sprintf in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to sprintf in TARZAN (local match library) (matched), with its names changed by decompdecomp */
@@ -42,4 +42,3 @@ extern s32 copyBytesAdvance;
     }
     return written;
 }
-

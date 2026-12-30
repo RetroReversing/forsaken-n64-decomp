@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_code_80006250.h"
+
 /* identical to func_800A12E0 in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osLeoInterrupt in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osLeoInterrupt in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
@@ -174,4 +174,3 @@ extern void __osLeoResume(void),__osLeoAbnormalResume(void);
     __osLeoAbnormalResume();
     return 1;
 }
-

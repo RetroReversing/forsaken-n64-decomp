@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_code_80006250.h"
+
 /* identical to func_80094E80 in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in signedDiv64 in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 typedef union { struct { s32 high; u32 low; } s; s64 ll; } DIunion;

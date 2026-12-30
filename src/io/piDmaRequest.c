@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_local_source_382252089406.h"
+
 s32 osRecvMesg(void *, void *, s32);
 s32 osSendMesg(void *, void *, s32);
 extern s32 piMgrMesgQ;
@@ -16,4 +16,3 @@ extern s32 piMgrMesgQ;
     osSendMesg(&piMgrMesgQ, ioMsg, 1);
     osRecvMesg(replyQ, NULL, 1);
 }
-

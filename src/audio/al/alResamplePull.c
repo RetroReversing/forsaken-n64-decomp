@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_code_80006250.h"
+
 /* identical to func_8001CA50 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alResamplePull in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800735A0 in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
@@ -7497,4 +7497,3 @@ s32 alResampleParam(void *filter, s32 paramID, void *param);
 
     return cmdPtr;
 }
-

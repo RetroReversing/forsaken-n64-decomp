@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_code_80006250.h"
+
 /* identical to __osContRamWrite in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8000EFC0 in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alFxFillDecay in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
@@ -7538,4 +7538,3 @@ void alSaveNew(ALSave *f);
         filter->fcvec.fccoef[i] = (s16)(coef * 16384 );
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_program_800B82B0.h"
+
 extern u8 gPointLights[];
 
 /* Clears the flag at +0x13 in all 10 object slots, so every slot is free. */
@@ -15,4 +15,3 @@ void objectSlotClearAll(void) {
         slot += 0x3C;
     } while (index < 10);
 }
-

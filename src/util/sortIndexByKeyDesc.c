@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_local_source_382252089896.h"
+
 extern f32 gSortKeys[];
 extern s16 gSceneStepStride;
 extern s16 gSceneStepRemaining;

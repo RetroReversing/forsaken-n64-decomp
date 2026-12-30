@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_code_80006250.h"
+
 /* identical to func_8001C4B8 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _frexpf in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _frexpf in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -7592,4 +7592,3 @@ _frexpf(f64 value, s32 *eptr)
         --*eptr;
     return (value > 0.0 ? absvalue : -absvalue);
 }
-

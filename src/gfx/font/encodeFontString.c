@@ -1,5 +1,9 @@
-#include "decompdecomp_sync_76d675dfdf6e6fcff5e0.h"
-#line 1 "func.c"
+#ifndef DECOMP_MIPS_DEBUG_BREAK_CODES
+#define DECOMP_MIPS_DEBUG_BREAK_CODES
+#define __builtin_mips_debug_break_1_1() __asm__ volatile("break 1025" : : : "memory")
+#endif
+#include "common_local_source_382252089816.h"
+
 extern s32 *pfsErrorMsg;
 extern char gFontCodeErrorText[];
 extern u8 gFontCharMap[];
@@ -28,4 +32,3 @@ extern u8 gFontCharMap[];
     }
     *dst = 0;
 }
-

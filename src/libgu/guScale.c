@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_code_80006250.h"
+
 /* identical to guScale in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guScale in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8005F110 in Command&Conquer (local match library) (matched), with its names changed by decompdecomp */
@@ -26,4 +26,3 @@ void guMtxF2L(f32 *, void *);
     m[15] = 1.0f;
     guMtxF2L(m, mtx);
 }
-

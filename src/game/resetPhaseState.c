@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_local_source_382252089863.h"
+
 extern s16 gPhase;
 extern s16 gMenuSlotIndex;
 extern s32 gPhaseFlags;
@@ -38,4 +38,3 @@ extern s16 gMenuRow;
     D_800400F1 = 2; } while (0);
     gPhaseSequenceIndex = 0;
 }
-

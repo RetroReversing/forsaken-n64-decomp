@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_code_80006250.h"
+
 /* identical to __n_setUsptFromTempo in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
 /* identical to setUsptFromTempo in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to setUsptFromTempo in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
@@ -15,4 +15,3 @@
         *(s32 *)((s8 *)player + 0x24) = 0x1E8;
     }
 }
-

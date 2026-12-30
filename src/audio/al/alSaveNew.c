@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_code_80006250.h"
+
 /* identical to func_8001AFA8 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSaveNew in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSaveNew in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
@@ -40,4 +40,3 @@ extern s32 alSavePull;
     M2C_FIELD(save, s32 *, 0x14) = 0;
     M2C_FIELD(save, s32 *, 0x18) = 1;
 }
-

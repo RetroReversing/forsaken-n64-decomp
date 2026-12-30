@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_program_800B82B0.h"
+
 extern f32 D_800B8B78;
 extern u16 gSceneFlags;
 extern u16 gFadeAlpha;

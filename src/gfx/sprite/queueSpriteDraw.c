@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef6ae49aab48f5ca2481.h"
-#line 1 "func.c"
+#include "common_local_source_382252089838.h"
+
 extern char gSpriteOverflowWarning[];
 extern char gDrawQueue[];
 extern u32 gDrawQueueCount;
@@ -29,4 +29,3 @@ void queueSpriteDraw(s16 x, s16 y, s16 sx, s16 sy, s32 data, u16 flagsLo, u16 fl
     ((SpriteDrawRec *)(base + gDrawQueueCount * 0x14))->extra = extra;
     gDrawQueueCount += 1;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_code_80006250.h"
+
 u32 romReadWord();
 extern char D_80000F00[];
 extern s32 *pfsErrorMsg;
@@ -31,4 +31,3 @@ extern s32 *pfsErrorMsg;
         } while (i < size);
     }
 }
-

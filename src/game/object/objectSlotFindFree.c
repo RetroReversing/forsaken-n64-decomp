@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_program_800B82B0.h"
+
 extern u8 gPointLights[];
 
 /* Returns the first of the 10 object slots whose flag at +0x13 is clear, or 0 if they are all in use. */ void *objectSlotFindFree(void) {
@@ -17,4 +17,3 @@ extern u8 gPointLights[];
     }
     return 0;
 }
-

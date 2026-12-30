@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_code_80006250.h"
+
 /* identical to osPiStartDma in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osPiStartDma in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8000BC20 in Donald Duck Goin' Qu (local match library) (matched), with its names changed by decompdecomp */
@@ -41,4 +41,3 @@ extern s32 piInitialized;
     }
     return osJamMesg(osPiGetCommandQueuePtr(dramAddr), mesg, 0);
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_code_80006250.h"
+
 /* Audio pool command: when op is 2, appends item to the owner's item array (count at +0x14, array at +0x1C). Other ops do nothing. */
 int audioPoolCommand(char *owner, int op, int item)
 {
@@ -11,4 +11,3 @@ int audioPoolCommand(char *owner, int op, int item)
     }
     return 0;
 }
-

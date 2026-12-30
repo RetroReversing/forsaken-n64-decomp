@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_program_800B82B0.h"
+
 extern s16 gPhase;
 extern u16 D_8002209A;
 extern u16 gLivesSetting;
@@ -11,4 +11,3 @@ extern u16 gLivesSetting;
     tmp = gLivesSetting;
     D_8002209A = tmp;
 }
-

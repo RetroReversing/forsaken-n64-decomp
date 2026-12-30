@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_code_80006250.h"
+
 /* identical to func_8001D770 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80011F5C in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _filterBuffer in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
@@ -42,4 +42,3 @@ s32 osVirtualToPhysical();
     *((s32 *) ((char *) lp + 0x2C)) = 0;
     return next;
 }
-

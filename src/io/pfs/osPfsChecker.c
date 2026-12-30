@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_local_source_382252089727.h"
+
 /* identical to func_80064020 in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
 
 
@@ -804,4 +804,3 @@ s32 pfsCountInodeHits(OSPfs* pfs, __OSInodeUnit fpage, __OSInodeCache* cache) {
     }
     return hit;
 }
-

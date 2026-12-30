@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_code_80006250.h"
+
 /* identical to osCreateViManager in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osCreateViManager in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osCreateViManager in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
@@ -73,4 +73,3 @@ static void viMgrMain(void *arg);
         osSetThreadPri(0, oldPri);
     }
 }
-

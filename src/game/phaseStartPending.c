@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_local_source_382252089864.h"
+
 extern void resetPhaseState(void);
 extern s16 gPhase;
 extern u16 gMenuSlotIndex;
@@ -43,4 +43,3 @@ extern s32 *gNextMenu;
         gPhaseFlags |= 0x1C000;
     }
 }
-

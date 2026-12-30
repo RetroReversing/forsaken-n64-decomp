@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_code_80006250.h"
+
 s32 alEvtqPostEvent(s32, void *, s32);
 
 typedef struct {
@@ -17,4 +17,3 @@ void alSeqpSetVol(s32 seqp, s16 vol) {
     event.type = 0xA;
     alEvtqPostEvent(seqp + 0x48, &event, 0);
 }
-

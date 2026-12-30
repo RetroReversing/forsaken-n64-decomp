@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_program_800B82B0.h"
+
 /* machine draft (m2c) for sn-n64-272-0004 -G0 -mips3 -O2 -mgas -meb -mhard-float, tried by autopilot */
 extern s32 gPhaseFlags;
 extern s32 phaseState;
@@ -13,4 +13,3 @@ extern s32 phaseState;
     phaseState = 1;
     gPhaseFlags |= 0x4000;
 }
-

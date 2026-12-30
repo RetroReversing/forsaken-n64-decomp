@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_local_source_382252089440.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -55,4 +55,3 @@ break;
 }
     return result;
 }
-

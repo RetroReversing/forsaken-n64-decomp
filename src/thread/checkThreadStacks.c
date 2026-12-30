@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_local_source_382252089390.h"
+
 s32 checkStackSlot(s32);
 s32 sprintf(char *, char *, ...);
 extern char gStacksErrorFmt[];
@@ -29,4 +29,3 @@ extern char *pfsErrorMsg;
         *(s32 *)0 = -1;
     }
 }
-

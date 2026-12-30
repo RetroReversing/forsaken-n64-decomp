@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_code_80006250.h"
+
 typedef u64 OSTime;
 typedef void *OSMesg;
 typedef struct OSMesgQueue_s { void *mtqueue; void *fullqueue; s32 validCount; s32 first; s32 msgCount; OSMesg *msg; } OSMesgQueue;
@@ -36,4 +36,3 @@ OSTime __osInsertTimer(OSTimer* t) {
     __osRestoreInt(savedMask);
     return delay;
 }
-

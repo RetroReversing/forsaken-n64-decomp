@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_code_80006250.h"
+
 /* identical to func_800086F0 in Donald Duck Goin' Qu (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006C530 in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800602D0 in Command&Conquer (local match library) (matched), with its names changed by decompdecomp */
@@ -33,4 +33,3 @@ s32 siIsBusy(void);
     *out = word;
     return 0;
 }
-

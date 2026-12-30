@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_code_80006250.h"
+
 /* identical to func_8001E290 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osContStartQuery in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osContStartQuery in TARZAN (local match library) (matched), with its names changed by decompdecomp */
@@ -33,4 +33,3 @@ extern u8 contRamReadPending;
     siReleaseAccess();
     return result;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_program_800B82B0.h"
+
 /* machine draft (m2c) for sn-n64-272-0004 -G0 -mips3 -O2 -mgas -meb -mhard-float, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -56,4 +56,3 @@ extern Rec_func_800CB118_D_8008ED40 gPakStatus;
     sceneInitStepTable();
     sceneSetPhaseIndex(guRandom() % 150);
 }
-

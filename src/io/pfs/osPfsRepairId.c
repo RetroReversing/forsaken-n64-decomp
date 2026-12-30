@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_code_80006250.h"
+
 /* identical to osPfsRepairId in CAL SPEED (matched), with its names changed by decompdecomp */
 /* identical to func_80070300 in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osPfsRepairId in NFL Quarterback Club (local match library) (matched), with its names changed by decompdecomp */
@@ -695,4 +695,3 @@ extern u8 D_800E81C8;
     result = __osContRamRead(pfs->queue, pfs->channel, 7, pfs->label); if (result != 0) return result;
     return 0;
 }
-

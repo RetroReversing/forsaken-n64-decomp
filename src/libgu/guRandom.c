@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_code_80006250.h"
+
 /* identical to func_8001FCE0 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guRandom in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guRandom in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
@@ -27,4 +27,3 @@ extern u32 guRandomSeed;
     guRandomSeed = (u32) ((scaledSeed + 2) * (scaledSeed + 3)) >> 2;
     return guRandomSeed;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_code_80006250.h"
+
 /* identical to func_80073850 in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alFxPull in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alFxPull in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
@@ -130,4 +130,3 @@ Acmd *_filterBuffer(void *lp, s32 buff, s32 count, Acmd *p);
     aDMEMMove(ptr++, output, 0x6C0, outCount << 1);
     return ptr;
 }
-

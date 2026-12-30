@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_local_source_382252089873.h"
+
 extern s16 gMenuSlotIndex;
 extern s32 gPhaseFlags;
 extern s32 D_80040138;
@@ -22,4 +22,3 @@ extern s32 gMatchingSaveFileCount;
     D_8004017C = D_80040151;
     D_80040138 = gMenuSlotIndex;
 }
-

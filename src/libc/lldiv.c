@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_local_source_382252089770.h"
+
 /* Signed 64-bit divide returning quotient and remainder, rounded toward zero like C's / and %. */
 typedef struct lldiv_t {
     long long quot;

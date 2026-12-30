@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_code_80006250.h"
+
 /* identical to func_80025330 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guMtxXFMF in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guMtxXFMF in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
@@ -32,4 +32,3 @@ typedef s32 M2C_UNK32;
     *outY = (M2C_FIELD(mtx, f32 *, 4) * vecX) + (M2C_FIELD(mtx, f32 *, 0x14) * vecY) + (M2C_FIELD(mtx, f32 *, 0x24) * vecZ) + M2C_FIELD(mtx, f32 *, 0x34);
     *outZ = (M2C_FIELD(mtx, f32 *, 8) * vecX) + (M2C_FIELD(mtx, f32 *, 0x18) * vecY) + (M2C_FIELD(mtx, f32 *, 0x28) * vecZ) + M2C_FIELD(mtx, f32 *, 0x38);
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_code_80006250.h"
+
 s32 __osCheckId(void *arg0);
 s32 __osPfsRWInode(void *arg0, u16 *arg1, s32 arg2, s32 arg3);
 typedef struct {

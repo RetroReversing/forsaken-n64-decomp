@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_local_source_382252089894.h"
+
 extern s16 gPhase;
 extern s16 gMenuSlotIndex;
 extern s32 gPhaseFlags;
@@ -43,4 +43,3 @@ s32 menuRefreshOptionLabels(void);
     }
     menuRefreshOptionLabels();
 }
-

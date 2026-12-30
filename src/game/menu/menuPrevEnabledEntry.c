@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_program_800B82B0.h"
+
 extern char gEntryEnabledFlags[];
 /* Returns the previous enabled menu entry before entry, wrapping from 0 to 0x95. */
 s32 menuPrevEnabledEntry(s32 entry) {

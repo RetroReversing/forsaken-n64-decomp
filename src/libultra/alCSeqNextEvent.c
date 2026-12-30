@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_code_80006250.h"
+
 /* identical to alCSeqNextEvent in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alCSeqNextEvent in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alCSeqNextEvent in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
@@ -41,4 +41,3 @@ void __alCSeqGetTrackEvent(void *, u32, void *);
     }
     *(s32 *)(seq + 0x14) = 1;
 }
-

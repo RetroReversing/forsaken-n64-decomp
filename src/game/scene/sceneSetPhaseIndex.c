@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_program_800B82B0.h"
+
 s16 menuNextEnabledEntry(s16);
 extern s16 gMenuSlotIndex;
 
@@ -13,4 +13,3 @@ extern s16 gMenuSlotIndex;
         } while (remaining-- != 0);
     }
 }
-

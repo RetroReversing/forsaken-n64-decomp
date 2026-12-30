@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_program_800B82B0.h"
+
 extern u8 gSaveRecords[];
 
 /* Returns the save record holding the wantedIndex-th used slot. Records are 0x38 bytes apart, 16 slots; a slot is used when byte +0x37 is nonzero. Returns NULL if not found. */ void *saveRecordFindUsed(s32 wantedIndex) {
@@ -22,4 +22,3 @@ extern u8 gSaveRecords[];
     }
     return NULL;
 }
-

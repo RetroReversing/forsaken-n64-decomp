@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_local_source_382252089377.h"
+
 extern u32 gSfxBadIdMsg;
 typedef struct Slot {
     volatile s32 state;
@@ -63,4 +63,3 @@ void sfxStart(u32 sfxId, void (*onDone)(u32, Slot *, s32), f32 volume) {
         }
     }
 }
-

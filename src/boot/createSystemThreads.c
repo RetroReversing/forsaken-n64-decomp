@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_code_80006250.h"
+
 s32 audioSystemInit();
 s32 threadStackBind();
 void osCreateMesgQueue();
@@ -31,4 +31,3 @@ extern s32 gfxTaskThreadLoop;
     threadStackBind(stack4 - 0x4000, 4);
     threadStackBind(stack5 - 0x2000, 5);
 }
-

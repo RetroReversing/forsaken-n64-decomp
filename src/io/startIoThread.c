@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_code_80006250.h"
+
 s32 threadStackBind();
 s32 osCreateThread();
 s32 osStartThread();
@@ -20,4 +20,3 @@ extern s32 upkThreadLoop;
     threadStackBind(D_80089FC8 + 0x4200, 3);
     threadStackBind(D_80089FCC + 0x4200, 3);
 }
-

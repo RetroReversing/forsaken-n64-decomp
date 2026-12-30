@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_local_source_382252089902.h"
+
 s32 sfxStart(s32 a, s32 b, float c);
 extern char gSaveSlotTable[];
 extern u16 gSceneFlags;
@@ -16,4 +16,3 @@ extern s16 gActiveSlotIndex;
         }
     }
 }
-

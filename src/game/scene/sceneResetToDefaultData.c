@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_local_source_382252089937.h"
+
 extern u32 gSceneDefaultData;
 extern u16 gSceneFlags;
 extern u32 *gCurrentSceneData;
@@ -13,4 +13,3 @@ extern u32 *gCurrentSceneData;
     *dataPtrSlot = defaultData;
     *flagsPtr = flags | 0x60;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ef50537ec77316eb192f.h"
-#line 1 "func.c"
+#include "common_code_80006250.h"
+
 void *__allocParam();
 /* Queues an effects-mix change for a voice. If the voice has a handler and a message block can
  * be allocated, the block gets type 0x10, the mix value (low byte), a time of the synth's time
